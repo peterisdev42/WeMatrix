@@ -18,7 +18,15 @@
         "format:check": "prettier --check src/ e2e/ \"*.ts\" index.html",
         "check:licensing": "node scripts/check-licensing.mts",
         "audit:licensing": "node scripts/audit-licensing.mts",
-        "build:release": "npm run check:licensing && npm run type-check && vite build --mode release"
+        "build:release": "npm run check:licensing && npm run type-check && vite build --mode release",
+        "test:recovery:types": "npm run type-check && tsc -p tsconfig.recovery.json",
+        "test:recovery:lint": "oxlint src/services/recovery tests/recovery scripts/check-recovery-boundaries.mjs *.recovery.config.ts && eslint src/services/recovery tests/recovery scripts/check-recovery-boundaries.mjs *.recovery.config.ts && prettier --check src/services/recovery tests/recovery scripts/check-recovery-boundaries.mjs *.recovery.config.ts tsconfig.recovery.json",
+        "test:recovery:boundary": "node scripts/check-recovery-boundaries.mjs",
+        "test:recovery:unit": "vitest run --config vitest.recovery.config.ts .unit.spec.ts",
+        "test:recovery:integration": "vitest run --config vitest.recovery.config.ts .integration.spec.ts",
+        "test:recovery:browser": "playwright test --config playwright.recovery.config.ts",
+        "test:recovery:coverage": "vitest run --config vitest.recovery.config.ts --coverage",
+        "test:recovery": "run-s test:recovery:types test:recovery:lint test:recovery:boundary test:recovery:unit test:recovery:integration test:recovery:browser test:recovery:coverage"
     },
     "dependencies": {
         "@tanstack/vue-virtual": "^3.13.54",
@@ -37,6 +45,7 @@
         "@types/jsdom": "^30.0.0",
         "@types/node": "^24.13.4",
         "@vitejs/plugin-vue": "^6.0.8",
+        "@vitest/coverage-v8": "4.1.12",
         "@vitest/eslint-plugin": "^1.6.27",
         "@vue/eslint-config-typescript": "^14.9.0",
         "@vue/test-utils": "^2.4.11",

@@ -1,0 +1,5 @@
+export { createBrowserPasskeyPort } from './browser-passkey'
+export { RecoveryError } from './errors'
+export { createRecoveryService, createRecoveryServiceV2 } from './recovery-service'
+export type * from './types'
+export { createBrowserRpDiscoveryPort } from './browser-rp-discovery'
