@@ -2,6 +2,8 @@
 
 Recovery Service 将现有 Matrix 默认 Secret Storage（4S）密钥封装成可由恢复专用 Passkey 打开的密文。输入为原始 32 字节 `Uint8Array`。恢复成功时，通过受信任的 Matrix port 交付临时密钥副本，公开结果只包含 `keyId`。
 
+模块已完成独立自动化验收，现封存待 WeMatrix 正式接入 Matrix JS SDK。维护约束、后续 Adapter 接线和历史设计分别见[模块 AGENTS.md](AGENTS.md)、[集成指南](INTEGRATION.md)和[原始 SPEC v1.0](../../../docs/WeMatrix-Recovery-Service-SPEC.md)。
+
 ## 运行测试
 
 使用仓库 `package.json` 声明的 Node 版本和 npm。浏览器安装属于工具准备。验收使用无界面 Chromium、CDP 虚拟认证器和本地拦截的空白测试页面。
@@ -29,7 +31,9 @@ npm run test:recovery
 
 唯一公开入口为 `src/services/recovery/index.ts`。每个实例固定绑定同一已认证会话的 `AccountDataPort`、`MatrixRecoveryPort`、`SessionGuard`。切换会话时，旧 guard 需要永久返回失效，新会话创建新实例。导入模块和创建实例均无浏览器凭据操作。生产浏览器使用 `createBrowserPasskeyPort()`，运行时默认使用全局原生 Web Crypto。Node 测试显式注入 `node:crypto` 的 `webcrypto`。
 
-下面仅用仓库的本地测试替身演示新实例的恢复路径。完整可执行用例位于 `tests/recovery/service.integration.spec.ts` 的 I04。
+[公开类型](types.ts)定义了 `RecoveryDependencies` 和端口。核心协调会话、绑定流程和读回确认，浏览器适配器负责 WebAuthn，codec 和 Web Crypto 负责校验、封装与解封。调用方通过 `context` 提供可信用户、应用 origin、RP ID 和事件类型，通过 `passkeys` 注入浏览器适配器或测试替身。密钥输入必须为由普通 `ArrayBuffer` 支持的 32 字节 `Uint8Array`，调用方负责管理自己的副本。
+
+下面的示例以 `tests/recovery/` 为所在目录，使用本地测试替身。可执行的新实例恢复用例见[集成测试 I04](../../../tests/recovery/service.integration.spec.ts)。
 
 ```ts
 import { webcrypto } from 'node:crypto'
@@ -69,30 +73,32 @@ try {
 | 方法                                              | 行为                                                                                              |
 | ------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | `isSupported()`                                   | 无交互能力探测。返回 `unsupported`、`unknown` 或 `available`。实际 PRF 以显式 ceremony 的结果为准 |
-| `getStatus({ signal }?)`                          | 读取能力、配置状态、默认 4S 密钥存在性和凭据 ID。状态读取不进行 credential ceremony 或写入        |
+| `getStatus(options?)`                             | 读取能力、配置状态、默认 4S 密钥存在性和凭据 ID。状态读取不进行 credential ceremony 或写入        |
 | `setup({ recoveryKey, signal? })`                 | 验证当前默认 4S 密钥，注册凭据并执行两次独立 PRF assertion，读回确认后返回 `credentialId`         |
 | `recover({ credentialId?, signal? })`             | 单绑定可省略 ID，多绑定需选择 ID。解封后验证当前 4S 密钥和记录，再向 Matrix port 交付一次         |
 | `addPasskey({ proof, signal? })`                  | 用有效手动密钥或已有绑定证明持有密钥，增加一个可独立恢复的绑定。最多八个                          |
 | `removePasskey({ credentialId, proof, signal? })` | 用保留的绑定或手动密钥证明后移除指定绑定。保留最后一个绑定供显式停用                              |
 | `disable({ manualRecoveryKey, signal? })`         | 验证手动密钥后写入空绑定的停用记录。已有合法停用记录时幂等成功                                    |
 
+`getStatus(options?)` 的选项可传 `signal`。状态分别报告 `capability`、`configuration`、默认密钥的 `secretStorage` 存在性和 `bindings` 的凭据 ID。合法活动记录只有在 key ID 匹配时为 `enabled`，否则为 `stale`。此外会报告 `unconfigured`、`disabled`、`corrupt`、`unsupported-version` 或 `context-mismatch`。添加和删除绑定使用 `{ kind: 'passkey', credentialId }` 或 `{ kind: 'manual', recoveryKey }` 作为证明。
+
 ## 错误和副作用
 
-公开方法都返回 `Result<T>`。失败包含稳定的 `code` 和 `retryable`，适配器只用 `RecoveryError` 传递稳定错误码。调用方可以根据下列语义单独处理失败。
+公开方法都返回 `Result<T>`。失败包含稳定的 `code` 和 `retryable`，原生浏览器适配器用 `RecoveryError` 传递稳定错误码。`retryable` 只是调用方处理提示。具体写入结果和重试条件需要结合当前状态判断。
 
-| 错误码                                                                        | 含义                                                         |
-| ----------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| `INVALID_INPUT`                                                               | 原始密钥、凭据 ID 或证明不符合契约，或者多绑定时缺少选择     |
-| `UNSUPPORTED_ENVIRONMENT` / `PRF_UNAVAILABLE`                                 | 运行能力不足，或者认证器没有给出有效 PRF                     |
-| `USER_CANCELLED_OR_TIMEOUT` / `CREDENTIAL_UNAVAILABLE` / `ABORTED`            | 浏览器拒绝或超时、凭据不可用、或操作收到取消信号             |
-| `BUSY` / `SESSION_CHANGED`                                                    | 同账户的秘密操作正在执行，或者会话已经失效                   |
-| `NO_SECRET_STORAGE_KEY` / `STALE_SECRET_STORAGE_KEY` / `INVALID_RECOVERY_KEY` | 缺少默认 4S 密钥、ID 变化或密钥验证未通过                    |
-| `NOT_CONFIGURED` / `ALREADY_CONFIGURED` / `BINDING_NOT_FOUND`                 | 配置或请求的绑定缺失，或者已有活动配置                       |
-| `DUPLICATE_CREDENTIAL` / `BINDING_LIMIT` / `LAST_BINDING`                     | 凭据重复、已达到上限，或尝试移除最后一个绑定                 |
-| `CORRUPT_DATA` / `UNSUPPORTED_VERSION` / `CONTEXT_MISMATCH`                   | 存储格式非法、遇到未来整数版本，或当前登录及部署上下文不匹配 |
-| `DECRYPT_FAILED`                                                              | 密文认证、解封或新绑定的重复解封确认失败                     |
-| `READ_FAILED` / `WRITE_FAILED` / `WRITE_UNCERTAIN` / `CONFLICT`               | 读取失败、写回后仍看到旧记录、写入结果无法确认，或记录变化   |
-| `MATRIX_VALIDATION_FAILED` / `MATRIX_HANDOFF_FAILED` / `INTERNAL_ERROR`       | Matrix 验证端口、密钥交付端口，或其他底层操作失败            |
+| 错误码                                                                        | 含义                                                             |
+| ----------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `INVALID_INPUT`                                                               | 原始密钥、凭据 ID 或证明不符合契约，或者多绑定时缺少选择         |
+| `UNSUPPORTED_ENVIRONMENT` / `PRF_UNAVAILABLE`                                 | 运行能力不足，或者认证器没有给出有效 PRF                         |
+| `USER_CANCELLED_OR_TIMEOUT` / `CREDENTIAL_UNAVAILABLE` / `ABORTED`            | 浏览器拒绝或超时、凭据不可用、或操作收到取消信号                 |
+| `BUSY` / `SESSION_CHANGED`                                                    | 同账户的秘密操作正在执行，或者会话已经失效                       |
+| `NO_SECRET_STORAGE_KEY` / `STALE_SECRET_STORAGE_KEY` / `INVALID_RECOVERY_KEY` | 缺少默认 4S 密钥、ID 变化或密钥验证未通过                        |
+| `NOT_CONFIGURED` / `ALREADY_CONFIGURED` / `BINDING_NOT_FOUND`                 | 配置或请求的绑定缺失，或者已有活动配置                           |
+| `DUPLICATE_CREDENTIAL` / `BINDING_LIMIT` / `LAST_BINDING`                     | 凭据重复、已达到上限，或尝试移除最后一个绑定                     |
+| `CORRUPT_DATA` / `UNSUPPORTED_VERSION` / `CONTEXT_MISMATCH`                   | 存储格式非法、遇到未来整数版本，或当前登录及部署上下文不匹配     |
+| `DECRYPT_FAILED`                                                              | 密文认证、解封或新绑定的重复解封确认失败                         |
+| `READ_FAILED` / `WRITE_FAILED` / `WRITE_UNCERTAIN` / `CONFLICT`               | 读取失败、写入报错且读回仍是旧记录、写入结果无法确认，或记录变化 |
+| `MATRIX_VALIDATION_FAILED` / `MATRIX_HANDOFF_FAILED` / `INTERNAL_ERROR`       | Matrix 验证端口、密钥交付端口，或其他底层操作失败                |
 
 `NotAllowedError` 可来自用户取消、超时或缺少可用凭据，统一映射为 `USER_CANCELLED_OR_TIMEOUT`。写操作发出后会尝试读回确认。如果会话失效、读回无法确认或取消，结果可能是 `WRITE_UNCERTAIN`。确认保存且默认密钥已轮换时会返回 `STALE_SECRET_STORAGE_KEY`。读回仍是原记录不能排除晚到提交。遇到写入失败、结果不确定或冲突时先重新读取状态。已发出的 Matrix handoff 也可能在取消之后产生副作用。创建后失败可能在认证器中留下孤立凭据。
 
