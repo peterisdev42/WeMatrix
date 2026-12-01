@@ -1,0 +1,5103 @@
+{
+    "entries": [
+        {
+            "id": "sdk:api:MatrixClient/ban",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:MatrixClient",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/client.d.ts",
+                    "symbol": "ban",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "f1737b00b564f033ab91f2bde8124c5c601dc50758745003dae1277e2eb648ae",
+            "stability": "unknown",
+            "symbol": "ban"
+        },
+        {
+            "id": "sdk:api:MatrixClient/createAlias",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:MatrixClient",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/client.d.ts",
+                    "symbol": "createAlias",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "d710a65343bcba6db282d66e8948b98dff66052bb7480bee1d74f8416e602aa2",
+            "stability": "unknown",
+            "symbol": "createAlias"
+        },
+        {
+            "id": "sdk:api:MatrixClient/createRoom",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:MatrixClient",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/client.d.ts",
+                    "symbol": "createRoom",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "7ae65be206ca88a7adecfdba986c9afa886bce0c7198d1046a679209bc7ddc73",
+            "stability": "unknown",
+            "symbol": "createRoom"
+        },
+        {
+            "id": "sdk:api:MatrixClient/deleteAlias",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:MatrixClient",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/client.d.ts",
+                    "symbol": "deleteAlias",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "b92b874d1d4fe5ca2c0881bff00eb3d212bc804ab0e4d313b39394fdd5c6a169",
+            "stability": "unknown",
+            "symbol": "deleteAlias"
+        },
+        {
+            "id": "sdk:api:MatrixClient/getAccountData",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:MatrixClient",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/client.d.ts",
+                    "symbol": "getAccountData",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "96d931216835aa5ac1967cecc41417b436ac27258d81e6bc144fccab9778f8b1",
+            "stability": "unknown",
+            "symbol": "getAccountData"
+        },
+        {
+            "id": "sdk:api:MatrixClient/getCapabilities",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:MatrixClient",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/client.d.ts",
+                    "symbol": "getCapabilities",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "6da2980b70ef54e9349914ad75eeb7c1b5b2900d94419dbbc9cd98294e3bc46c",
+            "stability": "unknown",
+            "symbol": "getCapabilities"
+        },
+        {
+            "id": "sdk:api:MatrixClient/getRoomDirectoryVisibility",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:MatrixClient",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/client.d.ts",
+                    "symbol": "getRoomDirectoryVisibility",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "5956251abc7b07334144884b757de890f7807f87884199c6bc48b125eff7cbe7",
+            "stability": "unknown",
+            "symbol": "getRoomDirectoryVisibility"
+        },
+        {
+            "id": "sdk:api:MatrixClient/getRoomHierarchy",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:MatrixClient",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/client.d.ts",
+                    "symbol": "getRoomHierarchy",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "86a804f9aa9c5eaf94f601fba55fc7fdb5ebc2a5570ab988879b0dd55984d2e2",
+            "stability": "unknown",
+            "symbol": "getRoomHierarchy"
+        },
+        {
+            "id": "sdk:api:MatrixClient/getRoomIdForAlias",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:MatrixClient",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/client.d.ts",
+                    "symbol": "getRoomIdForAlias",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "a4e84516f41191937e1ff7f4a98a72548f83adb2c1774fd3fca07f03670fc812",
+            "stability": "unknown",
+            "symbol": "getRoomIdForAlias"
+        },
+        {
+            "id": "sdk:api:MatrixClient/getRoomPushRule",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:MatrixClient",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/client.d.ts",
+                    "symbol": "getRoomPushRule",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "fd200a46c1fadb0bdbb215bf32015bab21634bec580d583aaa0d90619d8a1312",
+            "stability": "unknown",
+            "symbol": "getRoomPushRule"
+        },
+        {
+            "id": "sdk:api:MatrixClient/getStateEvent",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:MatrixClient",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/client.d.ts",
+                    "symbol": "getStateEvent",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "16df511bfacb28d7cfc45b53122adf4897d584b6c403cc1246c7334436599b5a",
+            "stability": "unknown",
+            "symbol": "getStateEvent"
+        },
+        {
+            "id": "sdk:api:MatrixClient/invite",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:MatrixClient",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/client.d.ts",
+                    "symbol": "invite",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "15845d9fb416eac6660a656e34c565ea33bc1c796caa051211cf2fb5dce66152",
+            "stability": "unknown",
+            "symbol": "invite"
+        },
+        {
+            "id": "sdk:api:MatrixClient/inviteByThreePid",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:MatrixClient",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/client.d.ts",
+                    "symbol": "inviteByThreePid",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "532248932c92dccc150299a2c214cdb809700574659f182a9461af7164a5a4f5",
+            "stability": "unknown",
+            "symbol": "inviteByThreePid"
+        },
+        {
+            "id": "sdk:api:MatrixClient/kick",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:MatrixClient",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/client.d.ts",
+                    "symbol": "kick",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "828a893095ffdb27560faa5e7966b76b314254e3412857eb7ccce193348698b8",
+            "stability": "unknown",
+            "symbol": "kick"
+        },
+        {
+            "id": "sdk:api:MatrixClient/leave",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:MatrixClient",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/client.d.ts",
+                    "symbol": "leave",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "d0b4ccf8ce637c3ed94e2b04b176d24858746a7135e90bdc649b191baff31da9",
+            "stability": "unknown",
+            "symbol": "leave"
+        },
+        {
+            "id": "sdk:api:MatrixClient/reportRoom",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:MatrixClient",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/client.d.ts",
+                    "symbol": "reportRoom",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "c5aea5034129dc69c23ab2ecf1c57be95430fc93497244bc4af1114fea4c6020",
+            "stability": "unknown",
+            "symbol": "reportRoom"
+        },
+        {
+            "id": "sdk:api:MatrixClient/sendStateEvent",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:MatrixClient",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/client.d.ts",
+                    "symbol": "sendStateEvent",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "56cfa68379e8356ae3b02de236bad380dbb6422dc89a08161563e9c7eb901172",
+            "stability": "unknown",
+            "symbol": "sendStateEvent"
+        },
+        {
+            "id": "sdk:api:MatrixClient/setAccountData",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:MatrixClient",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/client.d.ts",
+                    "symbol": "setAccountData",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "0b08c5735aacb75a7bcb726b6f4e279997ba799a7356878c3ea013752d15bc5f",
+            "stability": "unknown",
+            "symbol": "setAccountData"
+        },
+        {
+            "id": "sdk:api:MatrixClient/setRoomDirectoryVisibility",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:MatrixClient",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/client.d.ts",
+                    "symbol": "setRoomDirectoryVisibility",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "0244670f813d3ffd87fd0372899a0b2c009cd81dcb7f86d8c4553c716a89facd",
+            "stability": "unknown",
+            "symbol": "setRoomDirectoryVisibility"
+        },
+        {
+            "id": "sdk:api:MatrixClient/setRoomMutePushRule",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:MatrixClient",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/client.d.ts",
+                    "symbol": "setRoomMutePushRule",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "ca0996eb2da3ae62b21acbeb197f38ed2f0421e511be13a0aca830b5b877c5c4",
+            "stability": "unknown",
+            "symbol": "setRoomMutePushRule"
+        },
+        {
+            "id": "sdk:api:MatrixClient/setRoomName",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:MatrixClient",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/client.d.ts",
+                    "symbol": "setRoomName",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "d89fa95f856b807d500917cc19cbfd9d45811fc001e4f5e5ac7517bec69b1818",
+            "stability": "unknown",
+            "symbol": "setRoomName"
+        },
+        {
+            "id": "sdk:api:MatrixClient/setRoomTopic",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:MatrixClient",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/client.d.ts",
+                    "symbol": "setRoomTopic",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "576656fe447cea4b53a45eb3d93bb83e5e18a32019bd80d67d22dc84fc8c21e1",
+            "stability": "unknown",
+            "symbol": "setRoomTopic"
+        },
+        {
+            "id": "sdk:api:MatrixClient/unban",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:MatrixClient",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/client.d.ts",
+                    "symbol": "unban",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "6eef94bd7d0359b7bbcad51a38726f841c5618e57952f831f7e81c83232d1a2e",
+            "stability": "unknown",
+            "symbol": "unban"
+        },
+        {
+            "id": "sdk:api:MatrixClient/upgradeRoom",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:MatrixClient",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/client.d.ts",
+                    "symbol": "upgradeRoom",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "cc0750f1574a540d238a9beb3fc623a31c8a439be62a178b946048f6f9e475fe",
+            "stability": "unknown",
+            "symbol": "upgradeRoom"
+        },
+        {
+            "id": "sdk:api:MatrixClient/uploadContent",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:MatrixClient",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/client.d.ts",
+                    "symbol": "uploadContent",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "c1c30eee81a678bd432517e25b6d632bb1cb97ddb4757f9e52d50b95ad79ba88",
+            "stability": "unknown",
+            "symbol": "uploadContent"
+        },
+        {
+            "id": "sdk:api:Room/getJoinRule",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:Room",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/models/room.d.ts",
+                    "symbol": "getJoinRule",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "6222eca11e19a740f1a88d5a6d655d3451467b5d540728a6eb29a66611cacc11",
+            "stability": "unknown",
+            "symbol": "getJoinRule"
+        },
+        {
+            "id": "sdk:api:Room/getMembers",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:Room",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/models/room.d.ts",
+                    "symbol": "getMembers",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "aa19dcc9a750ff10aa221ab853c794880d94fac3a76def2dc58e18566c388b72",
+            "stability": "unknown",
+            "symbol": "getMembers"
+        },
+        {
+            "id": "sdk:api:Room/getMyMembership",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:Room",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/models/room.d.ts",
+                    "symbol": "getMyMembership",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "ea6ab086e087b88049d5be194fc8b6b836d0449f4f3d387f2e85bf9920795873",
+            "stability": "unknown",
+            "symbol": "getMyMembership"
+        },
+        {
+            "id": "sdk:api:Room/getType",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:Room",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/models/room.d.ts",
+                    "symbol": "getType",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "45a750433016d4e9a3ac8eb32ff003ec400755d814d2e341c14d0121a0410a3d",
+            "stability": "unknown",
+            "symbol": "getType"
+        },
+        {
+            "id": "sdk:api:Room/getVersion",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:Room",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/models/room.d.ts",
+                    "symbol": "getVersion",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "0a86b68e166febc3eb77bc1602394ae13d4e670e3f188dd43a8107f1f8259813",
+            "stability": "unknown",
+            "symbol": "getVersion"
+        },
+        {
+            "id": "sdk:api:Room/isSpaceRoom",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:Room",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/models/room.d.ts",
+                    "symbol": "isSpaceRoom",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "89d812e591070e2835bb9a3b8cf83b351990022fa8ab9a605f8c497b9f7dadda",
+            "stability": "unknown",
+            "symbol": "isSpaceRoom"
+        },
+        {
+            "id": "sdk:api:RoomState/getJoinRule",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:RoomState",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/models/room-state.d.ts",
+                    "symbol": "getJoinRule",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "bf23e97e8c54abc3c0cc656be29b39d6b5a8c442ae387b59047181ae850b1b27",
+            "stability": "unknown",
+            "symbol": "getJoinRule"
+        },
+        {
+            "id": "sdk:api:RoomState/getMembers",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:RoomState",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/models/room-state.d.ts",
+                    "symbol": "getMembers",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "f09fcbe72988a5920d416b6e0a4bc05c52fd936666156ed93bd1d1d899683ea6",
+            "stability": "unknown",
+            "symbol": "getMembers"
+        },
+        {
+            "id": "sdk:api:RoomState/getStateEvents",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:RoomState",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/models/room-state.d.ts",
+                    "symbol": "getStateEvents",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "2b1f4b5738ab60c1b652f9088d661409199b63fb7094ed5a57b30dff79d7c110",
+            "stability": "unknown",
+            "symbol": "getStateEvents"
+        },
+        {
+            "id": "sdk:api:RoomState/maySendEvent",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:RoomState",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/models/room-state.d.ts",
+                    "symbol": "maySendEvent",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "b87533427e05d26122b726064bf62d1d26f12a9eeb6a0e7d826cc0a556fd9f33",
+            "stability": "unknown",
+            "symbol": "maySendEvent"
+        },
+        {
+            "id": "sdk:api:RoomState/maySendStateEvent",
+            "kind": "sdk-api",
+            "origin": "sdk",
+            "parentId": "sdk:type:RoomState",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/models/room-state.d.ts",
+                    "symbol": "maySendStateEvent",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "b904fc394e903597af3fd74ff68e9eb173dad936e766679a1bb58d0eccdbdc2b",
+            "stability": "unknown",
+            "symbol": "maySendStateEvent"
+        },
+        {
+            "id": "sdk:enum:GuestAccess/CanJoin",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:GuestAccess",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/partials.d.ts",
+                    "symbol": "CanJoin",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "ff9bd7801305fd5670922de552448bcf5fd7a5aa3f6d988f55d168b9a4bee3c7",
+            "stability": "unknown",
+            "symbol": "CanJoin",
+            "value": "can_join",
+            "wireName": "can_join"
+        },
+        {
+            "id": "sdk:enum:GuestAccess/Forbidden",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:GuestAccess",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/partials.d.ts",
+                    "symbol": "Forbidden",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "bd2ece92c687f878616553c543c27cd6f8561b4279d4f355202154aeb3ac4528",
+            "stability": "unknown",
+            "symbol": "Forbidden",
+            "value": "forbidden",
+            "wireName": "forbidden"
+        },
+        {
+            "id": "sdk:enum:HistoryVisibility/Invited",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:HistoryVisibility",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/partials.d.ts",
+                    "symbol": "Invited",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "f4fb3c5fe23e1d3e288451123362bf5008d26f3df401f0ee9cacd78c681477bf",
+            "stability": "unknown",
+            "symbol": "Invited",
+            "value": "invited",
+            "wireName": "invited"
+        },
+        {
+            "id": "sdk:enum:HistoryVisibility/Joined",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:HistoryVisibility",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/partials.d.ts",
+                    "symbol": "Joined",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "0c239c32fdf2c6dd80fcfe2935dc6ffc40faffef0a00432d463869c603eac1ff",
+            "stability": "unknown",
+            "symbol": "Joined",
+            "value": "joined",
+            "wireName": "joined"
+        },
+        {
+            "id": "sdk:enum:HistoryVisibility/Shared",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:HistoryVisibility",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/partials.d.ts",
+                    "symbol": "Shared",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "e2fbd61e908a750c14479df5f733cba47f4d2cee6e8e45706dca47a4ac637ed0",
+            "stability": "unknown",
+            "symbol": "Shared",
+            "value": "shared",
+            "wireName": "shared"
+        },
+        {
+            "id": "sdk:enum:HistoryVisibility/WorldReadable",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:HistoryVisibility",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/partials.d.ts",
+                    "symbol": "WorldReadable",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "6e5e20022b2e8f895bf3bb7b4dc631798e4326e5a38e59e4e47964c7fdcab942",
+            "stability": "unknown",
+            "symbol": "WorldReadable",
+            "value": "world_readable",
+            "wireName": "world_readable"
+        },
+        {
+            "id": "sdk:enum:JoinRule/Invite",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:JoinRule",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/partials.d.ts",
+                    "symbol": "Invite",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "e93dec6cd5ca4e627e5067e12c55094c6f26afffd0975bd912b9a60e363746fc",
+            "stability": "unknown",
+            "symbol": "Invite",
+            "value": "invite",
+            "wireName": "invite"
+        },
+        {
+            "id": "sdk:enum:JoinRule/Knock",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:JoinRule",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/partials.d.ts",
+                    "symbol": "Knock",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "d9a97a815fe7b1c837e81c8b1e6fe0589819e7a44b10864364970fad245b4c8f",
+            "stability": "unknown",
+            "symbol": "Knock",
+            "value": "knock",
+            "wireName": "knock"
+        },
+        {
+            "id": "sdk:enum:JoinRule/KnockRestricted",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:JoinRule",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/partials.d.ts",
+                    "symbol": "KnockRestricted",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "da3ad65c80498f6514b88751da646198ecc1e3572c7d4d503bdf632b76eeb273",
+            "stability": "unknown",
+            "symbol": "KnockRestricted",
+            "value": "knock_restricted",
+            "wireName": "knock_restricted"
+        },
+        {
+            "id": "sdk:enum:JoinRule/Private",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:JoinRule",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/partials.d.ts",
+                    "symbol": "Private",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "8a4717013b353407e6b92001a38bb399b5f6c953edc1b30923de08dd55cd69eb",
+            "stability": "deprecated",
+            "symbol": "Private",
+            "value": "private",
+            "wireName": "private"
+        },
+        {
+            "id": "sdk:enum:JoinRule/Public",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:JoinRule",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/partials.d.ts",
+                    "symbol": "Public",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "6e0e2bf3348322db50734c96cf0c822009c5b34352f9a8afe706cb68f40791e7",
+            "stability": "unknown",
+            "symbol": "Public",
+            "value": "public",
+            "wireName": "public"
+        },
+        {
+            "id": "sdk:enum:JoinRule/Restricted",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:JoinRule",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/partials.d.ts",
+                    "symbol": "Restricted",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "8a1c25198e8bbdfe640c4ef38fac6e8af5e682fa9c405a7d209728e2c04c32e4",
+            "stability": "unknown",
+            "symbol": "Restricted",
+            "value": "restricted",
+            "wireName": "restricted"
+        },
+        {
+            "id": "sdk:enum:KnownMembership/Ban",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:KnownMembership",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/membership.d.ts",
+                    "symbol": "Ban",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "a7a247f6abd37682b6fcb37252567970df9d5bbf887b19b3e9247b91cc7a9e7d",
+            "stability": "unknown",
+            "symbol": "Ban",
+            "value": "ban",
+            "wireName": "ban"
+        },
+        {
+            "id": "sdk:enum:KnownMembership/Invite",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:KnownMembership",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/membership.d.ts",
+                    "symbol": "Invite",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "3bf65bddffe5433ba15230b66e3a4a210a19c3903d3257834926b9e568100066",
+            "stability": "unknown",
+            "symbol": "Invite",
+            "value": "invite",
+            "wireName": "invite"
+        },
+        {
+            "id": "sdk:enum:KnownMembership/Join",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:KnownMembership",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/membership.d.ts",
+                    "symbol": "Join",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "7c9a957094fc7476bcc3089d0c194b953a6ee5360970553e48e053a1dbfef9eb",
+            "stability": "unknown",
+            "symbol": "Join",
+            "value": "join",
+            "wireName": "join"
+        },
+        {
+            "id": "sdk:enum:KnownMembership/Knock",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:KnownMembership",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/membership.d.ts",
+                    "symbol": "Knock",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "ac909c81ea77c7052091b7aa8b8816f06b878f8b949e5e9bb497feb0dd0cfac1",
+            "stability": "unknown",
+            "symbol": "Knock",
+            "value": "knock",
+            "wireName": "knock"
+        },
+        {
+            "id": "sdk:enum:KnownMembership/Leave",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:KnownMembership",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/membership.d.ts",
+                    "symbol": "Leave",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "817856283a7d6629f2fcde70dab7fa7a73b02f7ea25d0e34cbeee8bdc3c21491",
+            "stability": "unknown",
+            "symbol": "Leave",
+            "value": "leave",
+            "wireName": "leave"
+        },
+        {
+            "id": "sdk:enum:Preset/PrivateChat",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:Preset",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/partials.d.ts",
+                    "symbol": "PrivateChat",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "a10bca5802927218fa8b4c674e172a68901cae126b6e4e028e0bd58b8ccfdf49",
+            "stability": "unknown",
+            "symbol": "PrivateChat",
+            "value": "private_chat",
+            "wireName": "private_chat"
+        },
+        {
+            "id": "sdk:enum:Preset/PublicChat",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:Preset",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/partials.d.ts",
+                    "symbol": "PublicChat",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "259a803bc08df4e33288125b93314462b1f0ed058b1c1c85f1a9fc5d199d38fe",
+            "stability": "unknown",
+            "symbol": "PublicChat",
+            "value": "public_chat",
+            "wireName": "public_chat"
+        },
+        {
+            "id": "sdk:enum:Preset/TrustedPrivateChat",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:Preset",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/partials.d.ts",
+                    "symbol": "TrustedPrivateChat",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "871f441dce2c6fe7103604c0c85448b339cf5e4ba9f8da2a88b12f07f50344a2",
+            "stability": "unknown",
+            "symbol": "TrustedPrivateChat",
+            "value": "trusted_private_chat",
+            "wireName": "trusted_private_chat"
+        },
+        {
+            "id": "sdk:enum:RestrictedAllowType/RoomMembership",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:RestrictedAllowType",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/partials.d.ts",
+                    "symbol": "RoomMembership",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "d9d132c995ee363fcb9cc0f3162aa68d4a5443960a8d3cccc52b55a20b344821",
+            "stability": "unknown",
+            "symbol": "RoomMembership",
+            "value": "m.room_membership",
+            "wireName": "m.room_membership"
+        },
+        {
+            "id": "sdk:enum:RoomType/ElementVideo",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:RoomType",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/event.d.ts",
+                    "symbol": "ElementVideo",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "c171d7c020893e5f05cd4bc41f773576cbe1412f7459ea05b0dddf2b0a5c3218",
+            "stability": "unknown",
+            "symbol": "ElementVideo",
+            "value": "io.element.video",
+            "wireName": "io.element.video"
+        },
+        {
+            "id": "sdk:enum:RoomType/Space",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:RoomType",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/event.d.ts",
+                    "symbol": "Space",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "5febd6ef6a89b49dc512f93beb9af94cced11b9f9ee3de8a3fd451925aa505b5",
+            "stability": "unknown",
+            "symbol": "Space",
+            "value": "m.space",
+            "wireName": "m.space"
+        },
+        {
+            "id": "sdk:enum:RoomType/UnstableCall",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:RoomType",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/event.d.ts",
+                    "symbol": "UnstableCall",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "e9707c6c903e1bd0e12cb407d0c9f0f4a836319e470a95ba65ad528f01ba0ac1",
+            "stability": "unknown",
+            "symbol": "UnstableCall",
+            "value": "org.matrix.msc3417.call",
+            "wireName": "org.matrix.msc3417.call"
+        },
+        {
+            "id": "sdk:enum:Visibility/Private",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:Visibility",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/partials.d.ts",
+                    "symbol": "Private",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "59eeb50c4be5308d4df6a8dfb19a0cdbcbb92545e019e7f3aeae84596f457b6a",
+            "stability": "unknown",
+            "symbol": "Private",
+            "value": "private",
+            "wireName": "private"
+        },
+        {
+            "id": "sdk:enum:Visibility/Public",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:Visibility",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/partials.d.ts",
+                    "symbol": "Public",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "d01c58d1927367513032e87ecc3e02ba1d1b8f46f9f36829cdfbc7554cf1a259",
+            "stability": "unknown",
+            "symbol": "Public",
+            "value": "public",
+            "wireName": "public"
+        },
+        {
+            "eventCategory": "account-data",
+            "id": "sdk:event:account-data/m.direct",
+            "kind": "sdk-event",
+            "origin": "sdk",
+            "parentId": "sdk:type:AccountDataEvents",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/event.d.ts",
+                    "symbol": "m.direct",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "a4f35f367769801cf22f786f348d964d47dd2a6c921eeb36e12e208592794396",
+            "stability": "unknown",
+            "symbol": "m.direct",
+            "wireName": "m.direct"
+        },
+        {
+            "eventCategory": "state",
+            "id": "sdk:event:state/m.room.avatar",
+            "kind": "sdk-event",
+            "origin": "sdk",
+            "parentId": "sdk:type:StateEvents",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/event.d.ts",
+                    "symbol": "m.room.avatar",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "21750938599d51c5835c3e989a19645077f3bc39d92c62b3454f9a1f6a0f1740",
+            "stability": "unknown",
+            "symbol": "m.room.avatar",
+            "wireName": "m.room.avatar"
+        },
+        {
+            "id": "sdk:event:state/m.room.avatar/field/info",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.avatar",
+            "path": ["info"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "info",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "dca41930eeaa48d94005313f51806a63ad81c27133d49929de061b0e32f1460e",
+            "stability": "unknown",
+            "symbol": "info"
+        },
+        {
+            "id": "sdk:event:state/m.room.avatar/field/url",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.avatar",
+            "path": ["url"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "url",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "bb87a28042c5d89d9dbb6137238cfee542012e6caabb70620867b3417fb2314b",
+            "stability": "unknown",
+            "symbol": "url"
+        },
+        {
+            "eventCategory": "state",
+            "id": "sdk:event:state/m.room.canonical_alias",
+            "kind": "sdk-event",
+            "origin": "sdk",
+            "parentId": "sdk:type:StateEvents",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/event.d.ts",
+                    "symbol": "m.room.canonical_alias",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "25013e066347b04a0b4b5def752e0eac8f3cd31c4e306d9689266d5a1ac1deb1",
+            "stability": "unknown",
+            "symbol": "m.room.canonical_alias",
+            "wireName": "m.room.canonical_alias"
+        },
+        {
+            "id": "sdk:event:state/m.room.canonical_alias/field/alias",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.canonical_alias",
+            "path": ["alias"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "alias",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "40b4e769dde23b9fe22f34b95854d0ba2b3e47f146943df2214fcfedf8ffc25f",
+            "stability": "unknown",
+            "symbol": "alias"
+        },
+        {
+            "id": "sdk:event:state/m.room.canonical_alias/field/alt_aliases",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.canonical_alias",
+            "path": ["alt_aliases"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "alt_aliases",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "f2f3e5a3dc6f2a9b0f39e1afe22da9a464ab48b7ce053292aced0db09c0808b9",
+            "stability": "unknown",
+            "symbol": "alt_aliases"
+        },
+        {
+            "eventCategory": "state",
+            "id": "sdk:event:state/m.room.create",
+            "kind": "sdk-event",
+            "origin": "sdk",
+            "parentId": "sdk:type:StateEvents",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/event.d.ts",
+                    "symbol": "m.room.create",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "71d392162776535823a1c81ee987e157ca1ac30c812b75e1e57c713ca6687d21",
+            "stability": "unknown",
+            "symbol": "m.room.create",
+            "wireName": "m.room.create"
+        },
+        {
+            "id": "sdk:event:state/m.room.create/field/creator",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.create",
+            "path": ["creator"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "creator",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "a67030c924815ce8c737ee7bf64f5e2869c4008672e5ab4d602c1a4333e8683a",
+            "stability": "unknown",
+            "symbol": "creator"
+        },
+        {
+            "id": "sdk:event:state/m.room.create/field/m.federate",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.create",
+            "path": ["m.federate"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "m.federate",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "5972a4206d11f449970e3d94e7f84e4c749e2c95587b2d07ea77637d54f7efe4",
+            "stability": "unknown",
+            "symbol": "m.federate"
+        },
+        {
+            "id": "sdk:event:state/m.room.create/field/m.federate/value/false",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.create/field/m.federate",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "m.federate",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "02538e3cfe94b745901d2acbc53cb64eac39343945f847dafbe1ce3da15c5d93",
+            "stability": "unknown",
+            "symbol": "m.federate",
+            "value": false
+        },
+        {
+            "id": "sdk:event:state/m.room.create/field/m.federate/value/true",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.create/field/m.federate",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "m.federate",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "261a088b04636d03f3fe83037fc3529a1c657344a473e7eddaafc85fc47cc920",
+            "stability": "unknown",
+            "symbol": "m.federate",
+            "value": true
+        },
+        {
+            "id": "sdk:event:state/m.room.create/field/predecessor",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.create",
+            "path": ["predecessor"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "predecessor",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "82775e9aebe6f8da826525d85b982b751b55e1357fe902c8586d75d7986959d7",
+            "stability": "unknown",
+            "symbol": "predecessor"
+        },
+        {
+            "id": "sdk:event:state/m.room.create/field/predecessor/event_id",
+            "kind": "sdk-field",
+            "optional": false,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.create/field/predecessor",
+            "path": ["predecessor", "event_id"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "event_id",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "d4c81e8acde346210f821db7938d6968c46336d7a55664550fcf95f9bc3b58e3",
+            "stability": "unknown",
+            "symbol": "event_id"
+        },
+        {
+            "id": "sdk:event:state/m.room.create/field/predecessor/room_id",
+            "kind": "sdk-field",
+            "optional": false,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.create/field/predecessor",
+            "path": ["predecessor", "room_id"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "room_id",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "fee0b042f94964375feadfbbabf701b32ef04d95b6c0cc6506d898fc3b64bc8a",
+            "stability": "unknown",
+            "symbol": "room_id"
+        },
+        {
+            "id": "sdk:event:state/m.room.create/field/room_version",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.create",
+            "path": ["room_version"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "room_version",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "93b011f7323a96a8d970e1a016d78d6d05f2d3899d09e8b24f81a2a9b6931e69",
+            "stability": "unknown",
+            "symbol": "room_version"
+        },
+        {
+            "id": "sdk:event:state/m.room.create/field/type",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.create",
+            "path": ["type"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "type",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "bdc7d8907bd7345e6545a86709603e792c50bdec06477cd912e8b76b70f69320",
+            "stability": "unknown",
+            "symbol": "type"
+        },
+        {
+            "id": "sdk:event:state/m.room.create/field/type/value/%22io.element.video%22",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.create/field/type",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "type",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "3d4378d7708a7d880e8368ab326ac8b5dd0f6e6401de699c33e3f447501f273c",
+            "stability": "unknown",
+            "symbol": "type",
+            "value": "io.element.video",
+            "wireName": "io.element.video"
+        },
+        {
+            "id": "sdk:event:state/m.room.create/field/type/value/%22m.space%22",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.create/field/type",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "type",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "3258573024a0e1aae716de51de511fb9ac804f3f98691dd3e0ab5fbe251c08cb",
+            "stability": "unknown",
+            "symbol": "type",
+            "value": "m.space",
+            "wireName": "m.space"
+        },
+        {
+            "id": "sdk:event:state/m.room.create/field/type/value/%22org.matrix.msc3417.call%22",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.create/field/type",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "type",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "9d0ca7f53c7cbde3927bc37ac51b4b938c1df671dcd07010f26fc1c7ecea5c0b",
+            "stability": "unknown",
+            "symbol": "type",
+            "value": "org.matrix.msc3417.call",
+            "wireName": "org.matrix.msc3417.call"
+        },
+        {
+            "eventCategory": "state",
+            "id": "sdk:event:state/m.room.encryption",
+            "kind": "sdk-event",
+            "origin": "sdk",
+            "parentId": "sdk:type:StateEvents",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/event.d.ts",
+                    "symbol": "m.room.encryption",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "6649e983face47938995384c8796a800fee1ad463ddccb4d92d905b4f8c70ff1",
+            "stability": "unknown",
+            "symbol": "m.room.encryption",
+            "wireName": "m.room.encryption"
+        },
+        {
+            "id": "sdk:event:state/m.room.encryption/field/algorithm",
+            "kind": "sdk-field",
+            "optional": false,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.encryption",
+            "path": ["algorithm"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "algorithm",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "81f53b8d1a46c72ff6d6409f9134d1378ef4866a20bb964ca465831ca472a285",
+            "stability": "unknown",
+            "symbol": "algorithm"
+        },
+        {
+            "id": "sdk:event:state/m.room.encryption/field/io.element.msc4362.encrypt_state_events",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.encryption",
+            "path": ["io.element.msc4362.encrypt_state_events"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "io.element.msc4362.encrypt_state_events",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "7a5812b640608fc399ac437eedb2d75c65054a019c1150329dd87dc9507ac004",
+            "stability": "unknown",
+            "symbol": "io.element.msc4362.encrypt_state_events"
+        },
+        {
+            "id": "sdk:event:state/m.room.encryption/field/io.element.msc4362.encrypt_state_events/value/false",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.encryption/field/io.element.msc4362.encrypt_state_events",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "io.element.msc4362.encrypt_state_events",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "7af7c590bec85991a579e1d9998a9513ff54b165a158dc06111144929196e35d",
+            "stability": "unknown",
+            "symbol": "io.element.msc4362.encrypt_state_events",
+            "value": false
+        },
+        {
+            "id": "sdk:event:state/m.room.encryption/field/io.element.msc4362.encrypt_state_events/value/true",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.encryption/field/io.element.msc4362.encrypt_state_events",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "io.element.msc4362.encrypt_state_events",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "1411f8f97a41cdfbf45c9ea1ebcf611afcfaf4d48bc0eeac77be04c41d596cb0",
+            "stability": "unknown",
+            "symbol": "io.element.msc4362.encrypt_state_events",
+            "value": true
+        },
+        {
+            "id": "sdk:event:state/m.room.encryption/field/rotation_period_ms",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.encryption",
+            "path": ["rotation_period_ms"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "rotation_period_ms",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "6486afd3743bd6c0af9945ae301c6cb54202f0681adf3e54def041670c712a78",
+            "stability": "unknown",
+            "symbol": "rotation_period_ms"
+        },
+        {
+            "id": "sdk:event:state/m.room.encryption/field/rotation_period_msgs",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.encryption",
+            "path": ["rotation_period_msgs"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "rotation_period_msgs",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "9efbf291c955a31283e4982e5215d2a4e39416464ee84cfeedb4fc16ad56c382",
+            "stability": "unknown",
+            "symbol": "rotation_period_msgs"
+        },
+        {
+            "eventCategory": "state",
+            "id": "sdk:event:state/m.room.guest_access",
+            "kind": "sdk-event",
+            "origin": "sdk",
+            "parentId": "sdk:type:StateEvents",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/event.d.ts",
+                    "symbol": "m.room.guest_access",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "3bebd172c91e8bc63f67ecd4a8cd1585ac3ae3233d0eba5cadc761fd95f07008",
+            "stability": "unknown",
+            "symbol": "m.room.guest_access",
+            "wireName": "m.room.guest_access"
+        },
+        {
+            "id": "sdk:event:state/m.room.guest_access/field/guest_access",
+            "kind": "sdk-field",
+            "optional": false,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.guest_access",
+            "path": ["guest_access"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "guest_access",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "bb068119f962d7172e7e6bb195945ecc20acbca41dd5c59333210999c4eda5fd",
+            "stability": "unknown",
+            "symbol": "guest_access"
+        },
+        {
+            "id": "sdk:event:state/m.room.guest_access/field/guest_access/value/%22can_join%22",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.guest_access/field/guest_access",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "guest_access",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "4a9e48f29bc4e67d3e14c4ddf51032e3cbbdb1009e86b2c43b96a7b539b1cb79",
+            "stability": "unknown",
+            "symbol": "guest_access",
+            "value": "can_join",
+            "wireName": "can_join"
+        },
+        {
+            "id": "sdk:event:state/m.room.guest_access/field/guest_access/value/%22forbidden%22",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.guest_access/field/guest_access",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "guest_access",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "5c5f7cee76f84b8129cd04bc0e32ad67efcd73fe87c9713f46ca3880a0752683",
+            "stability": "unknown",
+            "symbol": "guest_access",
+            "value": "forbidden",
+            "wireName": "forbidden"
+        },
+        {
+            "eventCategory": "state",
+            "id": "sdk:event:state/m.room.history_visibility",
+            "kind": "sdk-event",
+            "origin": "sdk",
+            "parentId": "sdk:type:StateEvents",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/event.d.ts",
+                    "symbol": "m.room.history_visibility",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "fbe71821ec3b649a095961e84c0e137f76c25844f69d791675c61c589f3f2317",
+            "stability": "unknown",
+            "symbol": "m.room.history_visibility",
+            "wireName": "m.room.history_visibility"
+        },
+        {
+            "id": "sdk:event:state/m.room.history_visibility/field/history_visibility",
+            "kind": "sdk-field",
+            "optional": false,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.history_visibility",
+            "path": ["history_visibility"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "history_visibility",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "3a9b368eba2613ffab29cafc6952778ad031ebe650d698303f3b9d9d9a382bea",
+            "stability": "unknown",
+            "symbol": "history_visibility"
+        },
+        {
+            "id": "sdk:event:state/m.room.history_visibility/field/history_visibility/value/%22invited%22",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.history_visibility/field/history_visibility",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "history_visibility",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "9ea43a7ac7640e9291efd4e304506256fcdf2722290efb4d6d2b2bcbe5612e23",
+            "stability": "unknown",
+            "symbol": "history_visibility",
+            "value": "invited",
+            "wireName": "invited"
+        },
+        {
+            "id": "sdk:event:state/m.room.history_visibility/field/history_visibility/value/%22joined%22",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.history_visibility/field/history_visibility",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "history_visibility",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "f6c9fc7a8d9d7e304c0304e167bddcf1436fdbec6492f3c49a1a4c6a0fd7c347",
+            "stability": "unknown",
+            "symbol": "history_visibility",
+            "value": "joined",
+            "wireName": "joined"
+        },
+        {
+            "id": "sdk:event:state/m.room.history_visibility/field/history_visibility/value/%22shared%22",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.history_visibility/field/history_visibility",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "history_visibility",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "813da3cf43eecc2834bfa5310d27c11010e2998ababf7e85c3010d8a6380a068",
+            "stability": "unknown",
+            "symbol": "history_visibility",
+            "value": "shared",
+            "wireName": "shared"
+        },
+        {
+            "id": "sdk:event:state/m.room.history_visibility/field/history_visibility/value/%22world_readable%22",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.history_visibility/field/history_visibility",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "history_visibility",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "70953a7db8678b1ce2405cb090367998aa081438ef9a876c80b49782d600f26a",
+            "stability": "unknown",
+            "symbol": "history_visibility",
+            "value": "world_readable",
+            "wireName": "world_readable"
+        },
+        {
+            "eventCategory": "state",
+            "id": "sdk:event:state/m.room.join_rules",
+            "kind": "sdk-event",
+            "origin": "sdk",
+            "parentId": "sdk:type:StateEvents",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/event.d.ts",
+                    "symbol": "m.room.join_rules",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "624801144ca3603bb72c545b9d790a278c9376c5e2f68c1f06fb9f2996a1ed43",
+            "stability": "unknown",
+            "symbol": "m.room.join_rules",
+            "wireName": "m.room.join_rules"
+        },
+        {
+            "id": "sdk:event:state/m.room.join_rules/field/allow",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.join_rules",
+            "path": ["allow"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "allow",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "ece788ab5d4691aedd0acdd0ffb85e06299f67937fe6109591f432d05753b6f1",
+            "stability": "unknown",
+            "symbol": "allow"
+        },
+        {
+            "id": "sdk:event:state/m.room.join_rules/field/allow/%5B%5D/room_id",
+            "kind": "sdk-field",
+            "optional": false,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.join_rules/field/allow",
+            "path": ["allow", "[]", "room_id"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "room_id",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "3ff54e884a86cefbf580b9352a791562ce9ecf3361e70eb4c1372612a42c482c",
+            "stability": "unknown",
+            "symbol": "room_id"
+        },
+        {
+            "id": "sdk:event:state/m.room.join_rules/field/allow/%5B%5D/type",
+            "kind": "sdk-field",
+            "optional": false,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.join_rules/field/allow",
+            "path": ["allow", "[]", "type"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "type",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "46ccbdc23c5447805c4e27d2c0db722177862a64fff6f2dc112f64f9ec538ada",
+            "stability": "unknown",
+            "symbol": "type"
+        },
+        {
+            "id": "sdk:event:state/m.room.join_rules/field/join_rule",
+            "kind": "sdk-field",
+            "optional": false,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.join_rules",
+            "path": ["join_rule"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "join_rule",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "78a2fd7d39f0abc47f910f586acdbd67996eff9d0016dbacb6cbee2cffd2cf98",
+            "stability": "unknown",
+            "symbol": "join_rule"
+        },
+        {
+            "id": "sdk:event:state/m.room.join_rules/field/join_rule/value/%22invite%22",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.join_rules/field/join_rule",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "join_rule",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "2f421445ce1bdda25da35d784a5626b88e1f5bddc2f371c69897886d3e1cfe04",
+            "stability": "unknown",
+            "symbol": "join_rule",
+            "value": "invite",
+            "wireName": "invite"
+        },
+        {
+            "id": "sdk:event:state/m.room.join_rules/field/join_rule/value/%22knock%22",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.join_rules/field/join_rule",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "join_rule",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "64ab35997b333042ba5ced6c210dc748b20a1969a01301290ec5bf777b876d6b",
+            "stability": "unknown",
+            "symbol": "join_rule",
+            "value": "knock",
+            "wireName": "knock"
+        },
+        {
+            "id": "sdk:event:state/m.room.join_rules/field/join_rule/value/%22knock_restricted%22",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.join_rules/field/join_rule",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "join_rule",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "45791b311f5c4e57a86aa1efb60a9bcf0285ff9ea4804ea6afbd30564d367173",
+            "stability": "unknown",
+            "symbol": "join_rule",
+            "value": "knock_restricted",
+            "wireName": "knock_restricted"
+        },
+        {
+            "id": "sdk:event:state/m.room.join_rules/field/join_rule/value/%22private%22",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.join_rules/field/join_rule",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "join_rule",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "c671ebfb21c9c4b8c70dca809a369751e146d288847f5003d41f85a0fcbd6759",
+            "stability": "unknown",
+            "symbol": "join_rule",
+            "value": "private",
+            "wireName": "private"
+        },
+        {
+            "id": "sdk:event:state/m.room.join_rules/field/join_rule/value/%22public%22",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.join_rules/field/join_rule",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "join_rule",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "315eca1c8075b8dd4e4ac03dcb32f304ea7bbec4a3cd89544be7bfd40a8fde3f",
+            "stability": "unknown",
+            "symbol": "join_rule",
+            "value": "public",
+            "wireName": "public"
+        },
+        {
+            "id": "sdk:event:state/m.room.join_rules/field/join_rule/value/%22restricted%22",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.join_rules/field/join_rule",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "join_rule",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "5d1094fe03ef85a74207354b02520b4e5934cced39239fde86786599a30ca8c1",
+            "stability": "unknown",
+            "symbol": "join_rule",
+            "value": "restricted",
+            "wireName": "restricted"
+        },
+        {
+            "eventCategory": "state",
+            "id": "sdk:event:state/m.room.member",
+            "kind": "sdk-event",
+            "origin": "sdk",
+            "parentId": "sdk:type:StateEvents",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/event.d.ts",
+                    "symbol": "m.room.member",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "124ec6f32d9ebfaa6067bf40cb7beeaf672d9ff2280e9df84fa6f2975caacc34",
+            "stability": "unknown",
+            "symbol": "m.room.member",
+            "wireName": "m.room.member"
+        },
+        {
+            "id": "sdk:event:state/m.room.member/field/avatar_url",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.member",
+            "path": ["avatar_url"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "avatar_url",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "3a4c126811f1e5a5d85e8d6eb6ec30d943677ad84453631a3906ee27b7597d1c",
+            "stability": "unknown",
+            "symbol": "avatar_url"
+        },
+        {
+            "id": "sdk:event:state/m.room.member/field/displayname",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.member",
+            "path": ["displayname"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "displayname",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "57f35b4e7a3e7374fd8dd7cffa85a572581b2acafea465d44e55407761dafdff",
+            "stability": "unknown",
+            "symbol": "displayname"
+        },
+        {
+            "id": "sdk:event:state/m.room.member/field/is_direct",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.member",
+            "path": ["is_direct"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "is_direct",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "fe9046baf7527542ba195ed0216c5f648d329c71c940d93692f5c0d81b29c473",
+            "stability": "unknown",
+            "symbol": "is_direct"
+        },
+        {
+            "id": "sdk:event:state/m.room.member/field/is_direct/value/false",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.member/field/is_direct",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "is_direct",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "8937340637db00e9bf721cbdd5a302d24d3261eda9938e2a4c5179af5d5383b3",
+            "stability": "unknown",
+            "symbol": "is_direct",
+            "value": false
+        },
+        {
+            "id": "sdk:event:state/m.room.member/field/is_direct/value/true",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.member/field/is_direct",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "is_direct",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "6c1b4870dc458fa0d57325106acb35d8df659cfe57bd73987a5fcfb9d5dd1a35",
+            "stability": "unknown",
+            "symbol": "is_direct",
+            "value": true
+        },
+        {
+            "id": "sdk:event:state/m.room.member/field/join_authorised_via_users_server",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.member",
+            "path": ["join_authorised_via_users_server"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "join_authorised_via_users_server",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "e921bd0cfcc17fc2f1be050dd4315e2b6a78c23cfed9ea924381d2137dd1d149",
+            "stability": "unknown",
+            "symbol": "join_authorised_via_users_server"
+        },
+        {
+            "id": "sdk:event:state/m.room.member/field/membership",
+            "kind": "sdk-field",
+            "optional": false,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.member",
+            "path": ["membership"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "membership",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "fd9e4ecb52db42d3a2d2275240394f0a65532a35ed334ff37d165dbb1e87eb2d",
+            "stability": "unknown",
+            "symbol": "membership"
+        },
+        {
+            "id": "sdk:event:state/m.room.member/field/membership/value/%22ban%22",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.member/field/membership",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "membership",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "6075a6c3fe2bfc97dda1b86d04d8f83e9ba21b817652dcd918de28e289968539",
+            "stability": "unknown",
+            "symbol": "membership",
+            "value": "ban",
+            "wireName": "ban"
+        },
+        {
+            "id": "sdk:event:state/m.room.member/field/membership/value/%22invite%22",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.member/field/membership",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "membership",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "2a5cf038a43df631e219b1c87c4888239f5ca2b3df28df9121c182fbd52fa74d",
+            "stability": "unknown",
+            "symbol": "membership",
+            "value": "invite",
+            "wireName": "invite"
+        },
+        {
+            "id": "sdk:event:state/m.room.member/field/membership/value/%22join%22",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.member/field/membership",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "membership",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "2a1df869fdb152ff5b2d001247e5a23dbfa0eb902ea03a77451d48cff77f0539",
+            "stability": "unknown",
+            "symbol": "membership",
+            "value": "join",
+            "wireName": "join"
+        },
+        {
+            "id": "sdk:event:state/m.room.member/field/membership/value/%22knock%22",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.member/field/membership",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "membership",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "51cbd2cf6bd77ea957ae2f30804dbbbea798c767b063c770ebfb3e9ce7d44dc3",
+            "stability": "unknown",
+            "symbol": "membership",
+            "value": "knock",
+            "wireName": "knock"
+        },
+        {
+            "id": "sdk:event:state/m.room.member/field/membership/value/%22leave%22",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.member/field/membership",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "membership",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "f308564e292d6ca73c3925414e609c5a92c153445202c16614b1232b8f766d03",
+            "stability": "unknown",
+            "symbol": "membership",
+            "value": "leave",
+            "wireName": "leave"
+        },
+        {
+            "id": "sdk:event:state/m.room.member/field/reason",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.member",
+            "path": ["reason"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "reason",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "24597bd49c6a78d73e2cfc3f2f7a3152a0e5fd98cef3bce53de140353f51887c",
+            "stability": "unknown",
+            "symbol": "reason"
+        },
+        {
+            "id": "sdk:event:state/m.room.member/field/third_party_invite",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.member",
+            "path": ["third_party_invite"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "third_party_invite",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "6bdc58b3a53aa7299be9604f75f9781ef6e20d0dfb3a6c28229657c4561425a6",
+            "stability": "unknown",
+            "symbol": "third_party_invite"
+        },
+        {
+            "id": "sdk:event:state/m.room.member/field/third_party_invite/display_name",
+            "kind": "sdk-field",
+            "optional": false,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.member/field/third_party_invite",
+            "path": ["third_party_invite", "display_name"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "display_name",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "14369a1a37d4311a8b66cb2a6146e18dc4b517707be456aa8c5058b235d7c0a3",
+            "stability": "unknown",
+            "symbol": "display_name"
+        },
+        {
+            "id": "sdk:event:state/m.room.member/field/third_party_invite/signed",
+            "kind": "sdk-field",
+            "optional": false,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.member/field/third_party_invite",
+            "path": ["third_party_invite", "signed"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "signed",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "0bb01a09cb8e9e333e354724e7e66be5392d9f87640ac102147abdbad310a155",
+            "stability": "unknown",
+            "symbol": "signed"
+        },
+        {
+            "id": "sdk:event:state/m.room.member/field/third_party_invite/signed/mxid",
+            "kind": "sdk-field",
+            "optional": false,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.member/field/third_party_invite/signed",
+            "path": ["third_party_invite", "signed", "mxid"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "mxid",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "0830ed3aa62bdd0f250d04529d9a6929ef8978661520a262824e3298b516e657",
+            "stability": "unknown",
+            "symbol": "mxid"
+        },
+        {
+            "id": "sdk:event:state/m.room.member/field/third_party_invite/signed/token",
+            "kind": "sdk-field",
+            "optional": false,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.member/field/third_party_invite/signed",
+            "path": ["third_party_invite", "signed", "token"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "token",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "87435a322247b0ad34f69c79167facdcb5031806617421f2cc4d161fa1005b1c",
+            "stability": "unknown",
+            "symbol": "token"
+        },
+        {
+            "id": "sdk:event:state/m.room.member/field/third_party_invite/signed/ts",
+            "kind": "sdk-field",
+            "optional": false,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.member/field/third_party_invite/signed",
+            "path": ["third_party_invite", "signed", "ts"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "ts",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "26db27d95b7ddd098debf0169b43cfedec54f0450c8723e4459f7a446b6eabcb",
+            "stability": "unknown",
+            "symbol": "ts"
+        },
+        {
+            "eventCategory": "state",
+            "id": "sdk:event:state/m.room.name",
+            "kind": "sdk-event",
+            "origin": "sdk",
+            "parentId": "sdk:type:StateEvents",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/event.d.ts",
+                    "symbol": "m.room.name",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "c4512de032a60eceb512eeb3825721286e267e313caf5d872120742fe18068d1",
+            "stability": "unknown",
+            "symbol": "m.room.name",
+            "wireName": "m.room.name"
+        },
+        {
+            "id": "sdk:event:state/m.room.name/field/name",
+            "kind": "sdk-field",
+            "optional": false,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.name",
+            "path": ["name"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "name",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "4b861e2fbb5c8e6f328e86ff3fcc002af8fe45d2bdd8251dd2073c3b5d6479d6",
+            "stability": "unknown",
+            "symbol": "name"
+        },
+        {
+            "eventCategory": "state",
+            "id": "sdk:event:state/m.room.pinned_events",
+            "kind": "sdk-event",
+            "origin": "sdk",
+            "parentId": "sdk:type:StateEvents",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/event.d.ts",
+                    "symbol": "m.room.pinned_events",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "b0415f7aa5b04b9237458163b2be30b83308ac6d96daddd54b3dad0cde357090",
+            "stability": "unknown",
+            "symbol": "m.room.pinned_events",
+            "wireName": "m.room.pinned_events"
+        },
+        {
+            "id": "sdk:event:state/m.room.pinned_events/field/pinned",
+            "kind": "sdk-field",
+            "optional": false,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.pinned_events",
+            "path": ["pinned"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "pinned",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "f2cc09181843f0546cbc833614b5146d5075a6bcf56a12fac5391d33fa4900bb",
+            "stability": "unknown",
+            "symbol": "pinned"
+        },
+        {
+            "eventCategory": "state",
+            "id": "sdk:event:state/m.room.power_levels",
+            "kind": "sdk-event",
+            "origin": "sdk",
+            "parentId": "sdk:type:StateEvents",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/event.d.ts",
+                    "symbol": "m.room.power_levels",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "76f58180b535522f969a039423261cabf4e921b208ad0d3337232ec653af1315",
+            "stability": "unknown",
+            "symbol": "m.room.power_levels",
+            "wireName": "m.room.power_levels"
+        },
+        {
+            "id": "sdk:event:state/m.room.power_levels/field/ban",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.power_levels",
+            "path": ["ban"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "ban",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "3012e53f729bd44306353155fb56f5da45c9966e2fa045806cd8e7f1d5a5d138",
+            "stability": "unknown",
+            "symbol": "ban"
+        },
+        {
+            "id": "sdk:event:state/m.room.power_levels/field/events",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.power_levels",
+            "path": ["events"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "events",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "7b8195d79e523d5ac2c85da5dc983d215993b6f58c4b91d7052a957a282eece2",
+            "stability": "unknown",
+            "symbol": "events"
+        },
+        {
+            "id": "sdk:event:state/m.room.power_levels/field/events_default",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.power_levels",
+            "path": ["events_default"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "events_default",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "9bfc2994efddbc5e7acac67dfc2ed03e5afec8e66ceb237f9d481b4375d19413",
+            "stability": "unknown",
+            "symbol": "events_default"
+        },
+        {
+            "id": "sdk:event:state/m.room.power_levels/field/invite",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.power_levels",
+            "path": ["invite"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "invite",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "4cda353a65752328e5af9eae72c080114924fc1172e2c7651958defba6737f1b",
+            "stability": "unknown",
+            "symbol": "invite"
+        },
+        {
+            "id": "sdk:event:state/m.room.power_levels/field/kick",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.power_levels",
+            "path": ["kick"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "kick",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "eb13b416c5079c596548e70932231348c92bccd2c8016985413dc5ab9fe0c305",
+            "stability": "unknown",
+            "symbol": "kick"
+        },
+        {
+            "id": "sdk:event:state/m.room.power_levels/field/notifications",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.power_levels",
+            "path": ["notifications"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "notifications",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "ebda23d60495aeeffdefde2df0d5535c9672c00f9434159fc0b0aa586afccb51",
+            "stability": "unknown",
+            "symbol": "notifications"
+        },
+        {
+            "id": "sdk:event:state/m.room.power_levels/field/notifications/room",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.power_levels/field/notifications",
+            "path": ["notifications", "room"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "room",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "3f03594c8df7f1603c23cc62bbf5e2b9d1606af8839d493c8b205904af0f9986",
+            "stability": "unknown",
+            "symbol": "room"
+        },
+        {
+            "id": "sdk:event:state/m.room.power_levels/field/redact",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.power_levels",
+            "path": ["redact"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "redact",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "3b2975bb670f0ad58d14665d6ac43ed68c4d4c7ba1989c509b814b68a7a7bdc2",
+            "stability": "unknown",
+            "symbol": "redact"
+        },
+        {
+            "id": "sdk:event:state/m.room.power_levels/field/state_default",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.power_levels",
+            "path": ["state_default"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "state_default",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "682d6600286247caa178b53958be6621f59f72cce120a792c766421596e220b7",
+            "stability": "unknown",
+            "symbol": "state_default"
+        },
+        {
+            "id": "sdk:event:state/m.room.power_levels/field/users",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.power_levels",
+            "path": ["users"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "users",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "56b1fadf19430781fbe7b028478ce204d00f09f5ab17c47950f130835b532c90",
+            "stability": "unknown",
+            "symbol": "users"
+        },
+        {
+            "id": "sdk:event:state/m.room.power_levels/field/users_default",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.power_levels",
+            "path": ["users_default"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "users_default",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "8c2f5590a2a00198564a41c8f6abc5194184c8b6a534732f35fc38a457cb2b03",
+            "stability": "unknown",
+            "symbol": "users_default"
+        },
+        {
+            "eventCategory": "state",
+            "id": "sdk:event:state/m.room.retention",
+            "kind": "sdk-event",
+            "origin": "sdk",
+            "parentId": "sdk:type:StateEvents",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/event.d.ts",
+                    "symbol": "m.room.retention",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "5d21b44baf4fd2b8274a716442a8efc7e88d673190295698cf2a6d8ba6637917",
+            "stability": "unknown",
+            "symbol": "m.room.retention",
+            "wireName": "m.room.retention"
+        },
+        {
+            "id": "sdk:event:state/m.room.retention/field/max_lifetime",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.retention",
+            "path": ["max_lifetime"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/retention.d.ts",
+                    "symbol": "max_lifetime",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "9d1e90292d210b4e94e684d74154c79409c85a36bef2397a953c85e8b203f792",
+            "stability": "unknown",
+            "symbol": "max_lifetime"
+        },
+        {
+            "id": "sdk:event:state/m.room.retention/field/min_lifetime",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.retention",
+            "path": ["min_lifetime"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/retention.d.ts",
+                    "symbol": "min_lifetime",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "8de93156ce10f141242d1f2a9a292a6755871dd99765fb7af77c99c4585119b9",
+            "stability": "unknown",
+            "symbol": "min_lifetime"
+        },
+        {
+            "eventCategory": "state",
+            "id": "sdk:event:state/m.room.server_acl",
+            "kind": "sdk-event",
+            "origin": "sdk",
+            "parentId": "sdk:type:StateEvents",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/event.d.ts",
+                    "symbol": "m.room.server_acl",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "94b9d900f1d8d648d5d92cfaabd3ec52505dac1ccc42e65602d47508253a957e",
+            "stability": "unknown",
+            "symbol": "m.room.server_acl",
+            "wireName": "m.room.server_acl"
+        },
+        {
+            "id": "sdk:event:state/m.room.server_acl/field/allow",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.server_acl",
+            "path": ["allow"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "allow",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "28b8f6076d73d748f49445ade1d99fe94f98ad7350391e3a8067ab2b04c88849",
+            "stability": "unknown",
+            "symbol": "allow"
+        },
+        {
+            "id": "sdk:event:state/m.room.server_acl/field/allow_ip_literals",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.server_acl",
+            "path": ["allow_ip_literals"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "allow_ip_literals",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "5cc5fb9a9edd0b507830daad9d874ce891491581653a06ab7642f05269de999b",
+            "stability": "unknown",
+            "symbol": "allow_ip_literals"
+        },
+        {
+            "id": "sdk:event:state/m.room.server_acl/field/allow_ip_literals/value/false",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.server_acl/field/allow_ip_literals",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "allow_ip_literals",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "0d90cee958dbae9a6ef96521ff58498830550f471acdf48369851b419b6cce9a",
+            "stability": "unknown",
+            "symbol": "allow_ip_literals",
+            "value": false
+        },
+        {
+            "id": "sdk:event:state/m.room.server_acl/field/allow_ip_literals/value/true",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.server_acl/field/allow_ip_literals",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "allow_ip_literals",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "1c7adec80bd8a71a58422589ddb43c09c93d01ec8fa053404d26d1ee42e324d9",
+            "stability": "unknown",
+            "symbol": "allow_ip_literals",
+            "value": true
+        },
+        {
+            "id": "sdk:event:state/m.room.server_acl/field/deny",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.server_acl",
+            "path": ["deny"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "deny",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "78a5c996cecf0e89dace49b9a966f4fd0371d9e49a3019054afc41706806a2a5",
+            "stability": "unknown",
+            "symbol": "deny"
+        },
+        {
+            "eventCategory": "state",
+            "id": "sdk:event:state/m.room.third_party_invite",
+            "kind": "sdk-event",
+            "origin": "sdk",
+            "parentId": "sdk:type:StateEvents",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/event.d.ts",
+                    "symbol": "m.room.third_party_invite",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "9efd1b69a3114e59786f5888499996d8e5db1453bac56a3cfc95edc51a0e9176",
+            "stability": "unknown",
+            "symbol": "m.room.third_party_invite",
+            "wireName": "m.room.third_party_invite"
+        },
+        {
+            "id": "sdk:event:state/m.room.third_party_invite/field/display_name",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.third_party_invite",
+            "path": ["display_name"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "display_name",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "9dde6d51912b891907b59dd620e2f4ffcc497ff5b0e06d62371ef2257a725b7f",
+            "stability": "unknown",
+            "symbol": "display_name"
+        },
+        {
+            "id": "sdk:event:state/m.room.third_party_invite/field/key_validity_url",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.third_party_invite",
+            "path": ["key_validity_url"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "key_validity_url",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "78d408df13de9baf39d5455bc076ee82065a81c82b64823b1060371cd278e0d6",
+            "stability": "unknown",
+            "symbol": "key_validity_url"
+        },
+        {
+            "id": "sdk:event:state/m.room.third_party_invite/field/public_key",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.third_party_invite",
+            "path": ["public_key"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "public_key",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "cd265b8bfa9266b3ca9c4a62f6955de3d9b965b0fee46814c0580e015d03af26",
+            "stability": "unknown",
+            "symbol": "public_key"
+        },
+        {
+            "id": "sdk:event:state/m.room.third_party_invite/field/public_keys",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.third_party_invite",
+            "path": ["public_keys"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "public_keys",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "477a55e0f906bb5e03b67f704501ce66f63a8f112001d2b922094a5f615ab116",
+            "stability": "unknown",
+            "symbol": "public_keys"
+        },
+        {
+            "id": "sdk:event:state/m.room.third_party_invite/field/public_keys/%5B%5D/key_validity_url",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.third_party_invite/field/public_keys",
+            "path": ["public_keys", "[]", "key_validity_url"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "key_validity_url",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "d366c996b7e1786ffd812f5e2cf10ff0e41bc3d0e311c85371d9a5133899fb7c",
+            "stability": "unknown",
+            "symbol": "key_validity_url"
+        },
+        {
+            "id": "sdk:event:state/m.room.third_party_invite/field/public_keys/%5B%5D/public_key",
+            "kind": "sdk-field",
+            "optional": false,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.third_party_invite/field/public_keys",
+            "path": ["public_keys", "[]", "public_key"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "public_key",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "4e1d567ecd064c001dd739ab8a3f029668e93f45edbd75f578da108884a2178b",
+            "stability": "unknown",
+            "symbol": "public_key"
+        },
+        {
+            "eventCategory": "state",
+            "id": "sdk:event:state/m.room.tombstone",
+            "kind": "sdk-event",
+            "origin": "sdk",
+            "parentId": "sdk:type:StateEvents",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/event.d.ts",
+                    "symbol": "m.room.tombstone",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "bbdb770a599b599e0c6062cdae4d4f057cd4469c8a3b1840e37e4da4d1c51234",
+            "stability": "unknown",
+            "symbol": "m.room.tombstone",
+            "wireName": "m.room.tombstone"
+        },
+        {
+            "id": "sdk:event:state/m.room.tombstone/field/body",
+            "kind": "sdk-field",
+            "optional": false,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.tombstone",
+            "path": ["body"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "body",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "d886ee7f57f92667b480525ebbfa4b0e83d263b6c201b6ee156b23b42ecdec98",
+            "stability": "unknown",
+            "symbol": "body"
+        },
+        {
+            "id": "sdk:event:state/m.room.tombstone/field/replacement_room",
+            "kind": "sdk-field",
+            "optional": false,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.tombstone",
+            "path": ["replacement_room"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "replacement_room",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "7eeaac3c0e513ad70ea62e387e7d895d2b56f1e9c738b902211bb1325ecee29b",
+            "stability": "unknown",
+            "symbol": "replacement_room"
+        },
+        {
+            "eventCategory": "state",
+            "id": "sdk:event:state/m.room.topic",
+            "kind": "sdk-event",
+            "origin": "sdk",
+            "parentId": "sdk:type:StateEvents",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/event.d.ts",
+                    "symbol": "m.room.topic",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "babbbfdeed63fde554a12edb291cae9fc9da769f1476c1759706802d336d0a04",
+            "stability": "unknown",
+            "symbol": "m.room.topic",
+            "wireName": "m.room.topic"
+        },
+        {
+            "id": "sdk:event:state/m.room.topic/field/topic",
+            "kind": "sdk-field",
+            "optional": false,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.room.topic",
+            "path": ["topic"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "topic",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "98a1a7b19326101c364ea99dc02b1ff6a5fb8f58df354fb8fc8a3aac0d60dd9a",
+            "stability": "unknown",
+            "symbol": "topic"
+        },
+        {
+            "eventCategory": "state",
+            "id": "sdk:event:state/m.space.child",
+            "kind": "sdk-event",
+            "origin": "sdk",
+            "parentId": "sdk:type:StateEvents",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/event.d.ts",
+                    "symbol": "m.space.child",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "b4f21bd9d4bc411ca9288a332888f682403f6c94a5e12e6a349d7b98edd4f06d",
+            "stability": "unknown",
+            "symbol": "m.space.child",
+            "wireName": "m.space.child"
+        },
+        {
+            "id": "sdk:event:state/m.space.child/field/order",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.space.child",
+            "path": ["order"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "order",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "d1ce03941333936b0974d3dec7e723028c06672f2cf84981180d6484ed20f30b",
+            "stability": "unknown",
+            "symbol": "order"
+        },
+        {
+            "id": "sdk:event:state/m.space.child/field/suggested",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.space.child",
+            "path": ["suggested"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "suggested",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "de15a9a8a5778bf3ddce84cfa1d556b0bf34ddfad5f0a75b40d30f3067499015",
+            "stability": "unknown",
+            "symbol": "suggested"
+        },
+        {
+            "id": "sdk:event:state/m.space.child/field/suggested/value/false",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.space.child/field/suggested",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "suggested",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "108e6193d5707cdd3ba672b4511345e3f271352d655975e9dad57c6833d9ce7b",
+            "stability": "unknown",
+            "symbol": "suggested",
+            "value": false
+        },
+        {
+            "id": "sdk:event:state/m.space.child/field/suggested/value/true",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.space.child/field/suggested",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "suggested",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "fcdfbda34c0b163d322ad5f364d8d8ad60bc86d84ee5718d6ea487e074a023c9",
+            "stability": "unknown",
+            "symbol": "suggested",
+            "value": true
+        },
+        {
+            "id": "sdk:event:state/m.space.child/field/via",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.space.child",
+            "path": ["via"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "via",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "f4aeb5cacc8a47f46e4e3cc9c2e78fc0764c42207cd8c29d3420f7f7c0e422eb",
+            "stability": "unknown",
+            "symbol": "via"
+        },
+        {
+            "eventCategory": "state",
+            "id": "sdk:event:state/m.space.parent",
+            "kind": "sdk-event",
+            "origin": "sdk",
+            "parentId": "sdk:type:StateEvents",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/event.d.ts",
+                    "symbol": "m.space.parent",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "e8ab7f1fdecd477bf1572379a6800a022f966fc94986964b06391fca6566f868",
+            "stability": "unknown",
+            "symbol": "m.space.parent",
+            "wireName": "m.space.parent"
+        },
+        {
+            "id": "sdk:event:state/m.space.parent/field/canonical",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.space.parent",
+            "path": ["canonical"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "canonical",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "db057c6aca0c216c364af80006d632e9403923c13933f04d82b7e9340917d921",
+            "stability": "unknown",
+            "symbol": "canonical"
+        },
+        {
+            "id": "sdk:event:state/m.space.parent/field/canonical/value/false",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.space.parent/field/canonical",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "canonical",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "483b912c97e905d607b3d9f0e0e19e4f8b7a09c967c8ef56caf63e548c730bcd",
+            "stability": "unknown",
+            "symbol": "canonical",
+            "value": false
+        },
+        {
+            "id": "sdk:event:state/m.space.parent/field/canonical/value/true",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.space.parent/field/canonical",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "canonical",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "73820b55c7cbc11f225142cfb0051c1d8a60c83f1318198b50b69859fa0e992e",
+            "stability": "unknown",
+            "symbol": "canonical",
+            "value": true
+        },
+        {
+            "id": "sdk:event:state/m.space.parent/field/via",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/m.space.parent",
+            "path": ["via"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/state_events.d.ts",
+                    "symbol": "via",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "52f432201e94eab07ea40863c6b1f36d09513856a7429064d90e0051685c3f88",
+            "stability": "unknown",
+            "symbol": "via"
+        },
+        {
+            "eventCategory": "state",
+            "id": "sdk:event:state/org.matrix.msc1763.retention",
+            "kind": "sdk-event",
+            "origin": "sdk",
+            "parentId": "sdk:type:StateEvents",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/event.d.ts",
+                    "symbol": "org.matrix.msc1763.retention",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "5a86503a50c9d6d6c9fa976300422d4e116ec1668145168c8619d79ec85e4ccb",
+            "stability": "unknown",
+            "symbol": "org.matrix.msc1763.retention",
+            "wireName": "org.matrix.msc1763.retention"
+        },
+        {
+            "id": "sdk:event:state/org.matrix.msc1763.retention/field/max_lifetime",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/org.matrix.msc1763.retention",
+            "path": ["max_lifetime"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/retention.d.ts",
+                    "symbol": "max_lifetime",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "0a90bc39fc9903ace64ec3a485cf5880bf926d91795ea35de1a3221739355f46",
+            "stability": "unknown",
+            "symbol": "max_lifetime"
+        },
+        {
+            "id": "sdk:event:state/org.matrix.msc1763.retention/field/min_lifetime",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:event:state/org.matrix.msc1763.retention",
+            "path": ["min_lifetime"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/retention.d.ts",
+                    "symbol": "min_lifetime",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "ac30513825e312ef36de9fdfe5567f41a17e3f7adc772b310b897239999f504a",
+            "stability": "unknown",
+            "symbol": "min_lifetime"
+        },
+        {
+            "id": "sdk:type:AccountDataEvents",
+            "kind": "sdk-type",
+            "origin": "sdk",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/event.d.ts",
+                    "symbol": "AccountDataEvents",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "d936733949368bc5cd73605d00e1fc7e65fd235a86823f9787453251ccfb01ca",
+            "stability": "unknown",
+            "symbol": "AccountDataEvents"
+        },
+        {
+            "id": "sdk:type:GuestAccess",
+            "kind": "sdk-type",
+            "origin": "sdk",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/partials.d.ts",
+                    "symbol": "GuestAccess",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "5ecbfcf7a47fbab4984e8701f202628d6139b28fb73bfa1b5c98f1ffe33dc021",
+            "stability": "unknown",
+            "symbol": "GuestAccess"
+        },
+        {
+            "id": "sdk:type:HistoryVisibility",
+            "kind": "sdk-type",
+            "origin": "sdk",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/partials.d.ts",
+                    "symbol": "HistoryVisibility",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "e34375a184715b618a2c49fd82b0683bb6ae4c96098ed5c4aa3d41491572a753",
+            "stability": "unknown",
+            "symbol": "HistoryVisibility"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts",
+            "kind": "sdk-type",
+            "origin": "sdk",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "ICreateRoomOpts",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "2d4cefa2fc7fb009904777952434ffd5c96e2be55d4efdf20e55bd9b9218161a",
+            "stability": "unknown",
+            "symbol": "ICreateRoomOpts"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/creation_content",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts",
+            "path": ["creation_content"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "creation_content",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "bb361bdd1c3d3883447fa7f6b97b4cdf0440fdf4f5bea41ec9397f3b49113ef5",
+            "stability": "unknown",
+            "symbol": "creation_content"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/initial_state",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts",
+            "path": ["initial_state"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "initial_state",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "2ea0356b5c5c839da57eed2f68391352d27b4f69845b3f3fb3d84a737ac73ad5",
+            "stability": "unknown",
+            "symbol": "initial_state"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content",
+            "kind": "sdk-field",
+            "optional": false,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/initial_state",
+            "path": ["initial_state", "[]", "content"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "content",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "fd9cb9a6adefefbefe14175e4ff85733fdd668ae6b52e1d43e7571012c665e20",
+            "stability": "unknown",
+            "symbol": "content"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content/avatar_url",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content",
+            "path": ["initial_state", "[]", "content", "avatar_url"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/models/event.d.ts",
+                    "symbol": "avatar_url",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "f1b1392ee6c28382fb1ac1323c2d4f459514d4953b10e77e15c63e6135ceaff6",
+            "stability": "unknown",
+            "symbol": "avatar_url"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content/displayname",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content",
+            "path": ["initial_state", "[]", "content", "displayname"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/models/event.d.ts",
+                    "symbol": "displayname",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "67815b2263682bc92712aafda912a8e193be41230044eba98a8b3858fa14257f",
+            "stability": "unknown",
+            "symbol": "displayname"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content/m.mentions",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content",
+            "path": ["initial_state", "[]", "content", "m.mentions"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/models/event.d.ts",
+                    "symbol": "m.mentions",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "dfe2458a85913bacc960532cfabe0dd63e737fc743de68a33faf7c0c37b5bd67",
+            "stability": "unknown",
+            "symbol": "m.mentions"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content/m.mentions/room",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content/m.mentions",
+            "path": ["initial_state", "[]", "content", "m.mentions", "room"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/models/event.d.ts",
+                    "symbol": "room",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "41d4805fac40009e7b10d095134ff8b04f4b9fb877af5a2f68436338a57c1893",
+            "stability": "unknown",
+            "symbol": "room"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content/m.mentions/room/value/false",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content/m.mentions/room",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/models/event.d.ts",
+                    "symbol": "room",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "3ba4ee16ecb6effa9d974a64ace309a20e6c5e096613fe958f13d7e74c772087",
+            "stability": "unknown",
+            "symbol": "room",
+            "value": false
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content/m.mentions/room/value/true",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content/m.mentions/room",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/models/event.d.ts",
+                    "symbol": "room",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "91aa9b85bc4a7bd22016627c6959eeaf6b1baeabec2af7483ecc32249ead8d6b",
+            "stability": "unknown",
+            "symbol": "room",
+            "value": true
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content/m.mentions/user_ids",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content/m.mentions",
+            "path": ["initial_state", "[]", "content", "m.mentions", "user_ids"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/models/event.d.ts",
+                    "symbol": "user_ids",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "bbc954c1454d07d5c92d9265b9525a7f65b4a3bf11d8459b0f25ad09f017d904",
+            "stability": "unknown",
+            "symbol": "user_ids"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content/m.relates_to",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content",
+            "path": ["initial_state", "[]", "content", "m.relates_to"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/models/event.d.ts",
+                    "symbol": "m.relates_to",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "2f82c7311f993fd8109dbb64b41f0d0136a6bb5c5cd415eccf2ddc26967568f2",
+            "stability": "unknown",
+            "symbol": "m.relates_to"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content/m.relates_to/event_id",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content/m.relates_to",
+            "path": ["initial_state", "[]", "content", "m.relates_to", "event_id"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/models/event.d.ts",
+                    "symbol": "event_id",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "2da7db9d44fc0cebee5bd77c2cb8078a3322425bbc09d438b27892ee6b3e8ef1",
+            "stability": "unknown",
+            "symbol": "event_id"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content/m.relates_to/is_falling_back",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content/m.relates_to",
+            "path": ["initial_state", "[]", "content", "m.relates_to", "is_falling_back"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/models/event.d.ts",
+                    "symbol": "is_falling_back",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "bbf8088ef3ed4f97b66ba6416ebd4474505b06e6c225dc4f4eed4b8eb68e919c",
+            "stability": "unknown",
+            "symbol": "is_falling_back"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content/m.relates_to/is_falling_back/value/false",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content/m.relates_to/is_falling_back",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/models/event.d.ts",
+                    "symbol": "is_falling_back",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "b5f234c8182cd17d568fb40d474829916c2c98f719863ae7c586685998687df6",
+            "stability": "unknown",
+            "symbol": "is_falling_back",
+            "value": false
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content/m.relates_to/is_falling_back/value/true",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content/m.relates_to/is_falling_back",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/models/event.d.ts",
+                    "symbol": "is_falling_back",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "352037ef5d7d48a096ec8acc464fcd6a5ee2ee0982303f3e0261653b97911b78",
+            "stability": "unknown",
+            "symbol": "is_falling_back",
+            "value": true
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content/m.relates_to/key",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content/m.relates_to",
+            "path": ["initial_state", "[]", "content", "m.relates_to", "key"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/models/event.d.ts",
+                    "symbol": "key",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "bb9eccc3cfbc4bb0963bf09137a0d41d6f60b76fa78c921d3808e33e6d373b56",
+            "stability": "unknown",
+            "symbol": "key"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content/m.relates_to/m.in_reply_to",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content/m.relates_to",
+            "path": ["initial_state", "[]", "content", "m.relates_to", "m.in_reply_to"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/models/event.d.ts",
+                    "symbol": "m.in_reply_to",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "c780f7671d9612bd86ddaef32c95ad522b14467dcb8101a974bd0af5f89b28d8",
+            "stability": "unknown",
+            "symbol": "m.in_reply_to"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content/m.relates_to/m.in_reply_to/event_id",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content/m.relates_to/m.in_reply_to",
+            "path": ["initial_state", "[]", "content", "m.relates_to", "m.in_reply_to", "event_id"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/models/event.d.ts",
+                    "symbol": "event_id",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "dd01e8aa245a009091396c314eabc502ffc46b3801d8bd869108b0c29c2eabfa",
+            "stability": "unknown",
+            "symbol": "event_id"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content/m.relates_to/rel_type",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content/m.relates_to",
+            "path": ["initial_state", "[]", "content", "m.relates_to", "rel_type"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/models/event.d.ts",
+                    "symbol": "rel_type",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "f4661837a8b5063fa9f53fa41fd54638b32482fdeefcbce07cd46851189f0ff3",
+            "stability": "unknown",
+            "symbol": "rel_type"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content/membership",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content",
+            "path": ["initial_state", "[]", "content", "membership"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/models/event.d.ts",
+                    "symbol": "membership",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "911ebf137e3bc001360a2a629dc132c18054c4bdc94d539622d2667bac38f68b",
+            "stability": "unknown",
+            "symbol": "membership"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content/msgtype",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/content",
+            "path": ["initial_state", "[]", "content", "msgtype"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/models/event.d.ts",
+                    "symbol": "msgtype",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "05165afbd4eb325159a59afc314fb4ffa31f3059b5c5e844f45da1a4af097e6f",
+            "stability": "unknown",
+            "symbol": "msgtype"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/state_key",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/initial_state",
+            "path": ["initial_state", "[]", "state_key"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "state_key",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "8bb3953ea1b9be28da7e12614584167b24d689a1ba9148fea404cbd640925281",
+            "stability": "unknown",
+            "symbol": "state_key"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/initial_state/%5B%5D/type",
+            "kind": "sdk-field",
+            "optional": false,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/initial_state",
+            "path": ["initial_state", "[]", "type"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "type",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "995c09e658e926e4ceef0aef1546c3359f3b510755157bbff2e9762d8d062b31",
+            "stability": "unknown",
+            "symbol": "type"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/invite",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts",
+            "path": ["invite"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "invite",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "34c2bba08df7d0e1898d9a7e854360d9bbdb3523ce506a0f4783eb9bbd6c818d",
+            "stability": "unknown",
+            "symbol": "invite"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/invite_3pid",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts",
+            "path": ["invite_3pid"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "invite_3pid",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "72f1d2a156a91f8ef013bd37261a4cc278e01d2f7037b55c80e7b0bed61a460b",
+            "stability": "unknown",
+            "symbol": "invite_3pid"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/invite_3pid/%5B%5D/address",
+            "kind": "sdk-field",
+            "optional": false,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/invite_3pid",
+            "path": ["invite_3pid", "[]", "address"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "address",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "07ffcdcc7edf2a015003a50a70bfcc22c9c570f02a2dfffcf74d7bdef94811b1",
+            "stability": "unknown",
+            "symbol": "address"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/invite_3pid/%5B%5D/id_access_token",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/invite_3pid",
+            "path": ["invite_3pid", "[]", "id_access_token"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "id_access_token",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "5349736e89f800779ef833dad17fb36f18d62bb7e810f19df0cd681097973195",
+            "stability": "unknown",
+            "symbol": "id_access_token"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/invite_3pid/%5B%5D/id_server",
+            "kind": "sdk-field",
+            "optional": false,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/invite_3pid",
+            "path": ["invite_3pid", "[]", "id_server"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "id_server",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "49020884a10484aa9b2d56f95a4e2bfbd82f532b4c8cbef087e55c4f7694c40f",
+            "stability": "unknown",
+            "symbol": "id_server"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/invite_3pid/%5B%5D/medium",
+            "kind": "sdk-field",
+            "optional": false,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/invite_3pid",
+            "path": ["invite_3pid", "[]", "medium"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "medium",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "4975b99ef482db8894405140da35b9847715c0ea5a20da2f8e4c37f5a2cc7922",
+            "stability": "unknown",
+            "symbol": "medium"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/is_direct",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts",
+            "path": ["is_direct"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "is_direct",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "ea27dc0cc71a4a2bdaf5940833ef0145e9c139fedc59c3070154af2b68b8a5c2",
+            "stability": "unknown",
+            "symbol": "is_direct"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/is_direct/value/false",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/is_direct",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "is_direct",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "a018844486b32d5a3ac2e63af0954f7110d1e4b54eb7d0c2745bd33089929ea2",
+            "stability": "unknown",
+            "symbol": "is_direct",
+            "value": false
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/is_direct/value/true",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/is_direct",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "is_direct",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "28f556e27c56492dea9bf94a2cf1773bb7385a928a4b2397ea4b0cebe5a8c28f",
+            "stability": "unknown",
+            "symbol": "is_direct",
+            "value": true
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/name",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts",
+            "path": ["name"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "name",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "ada98b7dd5b8145f37704414a6dc7e22036d9a601d0f9d7e12616df6993fc755",
+            "stability": "unknown",
+            "symbol": "name"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/power_level_content_override",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts",
+            "path": ["power_level_content_override"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "power_level_content_override",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "758d5f3bb0f7f3a5e3812d54ab0d581a82a802f8777470302e5bc7d1f585265e",
+            "stability": "unknown",
+            "symbol": "power_level_content_override"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/power_level_content_override/ban",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/power_level_content_override",
+            "path": ["power_level_content_override", "ban"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "ban",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "b6f3ba8069e6cb7da96fbc6bd81794d5ab8b8595b3fdd2e60cd9436f46e322fd",
+            "stability": "unknown",
+            "symbol": "ban"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/power_level_content_override/events",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/power_level_content_override",
+            "path": ["power_level_content_override", "events"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "events",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "853b86d1dc4eeac64ae1b6ac063efddc3ff76aaa2afdd8a506a8465a4062ea60",
+            "stability": "unknown",
+            "symbol": "events"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/power_level_content_override/events_default",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/power_level_content_override",
+            "path": ["power_level_content_override", "events_default"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "events_default",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "a842d2d16931da2aab11bac79407dfa277248d222e04d3f8bb50532f63039625",
+            "stability": "unknown",
+            "symbol": "events_default"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/power_level_content_override/invite",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/power_level_content_override",
+            "path": ["power_level_content_override", "invite"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "invite",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "f5575b2deab626e6c07ef2d978cf75e5db187f335f8ed8371ca7a8486274a764",
+            "stability": "unknown",
+            "symbol": "invite"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/power_level_content_override/kick",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/power_level_content_override",
+            "path": ["power_level_content_override", "kick"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "kick",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "c7d13280decf312b888af5f3fc7449ebfd06394d058d2be91d979fdf2cf530b6",
+            "stability": "unknown",
+            "symbol": "kick"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/power_level_content_override/notifications",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/power_level_content_override",
+            "path": ["power_level_content_override", "notifications"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "notifications",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "223aa10490f6227efc78b7d2b50dccc42a8f40e47485fd2f2f64282acdb8ba70",
+            "stability": "unknown",
+            "symbol": "notifications"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/power_level_content_override/redact",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/power_level_content_override",
+            "path": ["power_level_content_override", "redact"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "redact",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "5651635ee4a0d729c28930da46b1207d7e896f83e52ccba67863e5ff8fc72369",
+            "stability": "unknown",
+            "symbol": "redact"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/power_level_content_override/state_default",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/power_level_content_override",
+            "path": ["power_level_content_override", "state_default"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "state_default",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "962d7fa7417b26f4ad09722dd8a50683b45b2139054eb9b8a46b1e91be7167e1",
+            "stability": "unknown",
+            "symbol": "state_default"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/power_level_content_override/users",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/power_level_content_override",
+            "path": ["power_level_content_override", "users"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "users",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "8ad332ccbd3990c53e563edb886b1ecbfac175db2a5ab0aa613083a38d9097b9",
+            "stability": "unknown",
+            "symbol": "users"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/power_level_content_override/users_default",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/power_level_content_override",
+            "path": ["power_level_content_override", "users_default"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "users_default",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "c7fea750ca18c8901bc2be310c0af6a6c314d0455e24d95ddce7a757663bcf28",
+            "stability": "unknown",
+            "symbol": "users_default"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/preset",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts",
+            "path": ["preset"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "preset",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "21528170eb18eebf9e9d8e6f75a195c65aa0f706e40589eeeb1e25604e7bd879",
+            "stability": "unknown",
+            "symbol": "preset"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/preset/value/%22private_chat%22",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/preset",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "preset",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "25aa98dba0bc8bc982318320a04146a45d73a8f44ce5fdc7fcfe214809857431",
+            "stability": "unknown",
+            "symbol": "preset",
+            "value": "private_chat",
+            "wireName": "private_chat"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/preset/value/%22public_chat%22",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/preset",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "preset",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "49de20847c9c3879cfe0f38718543e40cc55dcd8371ed621d5f71e25fa558dc3",
+            "stability": "unknown",
+            "symbol": "preset",
+            "value": "public_chat",
+            "wireName": "public_chat"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/preset/value/%22trusted_private_chat%22",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/preset",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "preset",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "38c64bac56da5c462ea764cfa28c22921072b021fb4ce167452ea648b9ca37f2",
+            "stability": "unknown",
+            "symbol": "preset",
+            "value": "trusted_private_chat",
+            "wireName": "trusted_private_chat"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/room_alias_name",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts",
+            "path": ["room_alias_name"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "room_alias_name",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "717f60793b6d0337de860e2f24541b239023ef0ec30b902bc3efb16e8d2867fb",
+            "stability": "unknown",
+            "symbol": "room_alias_name"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/room_version",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts",
+            "path": ["room_version"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "room_version",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "25f16285a33266e281b1cf3d6eb00bef3db05a2b1972b5b630932fd37cbae654",
+            "stability": "unknown",
+            "symbol": "room_version"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/topic",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts",
+            "path": ["topic"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "topic",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "0d8429f8601b894588845971cf92f04cd3e079dc04cdc9a6d8233b384c270017",
+            "stability": "unknown",
+            "symbol": "topic"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/visibility",
+            "kind": "sdk-field",
+            "optional": true,
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts",
+            "path": ["visibility"],
+            "readonly": false,
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "visibility",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "f6d3b78bcac412cb6947587921661022a14de95c12b9a50c9d072d86feb723e7",
+            "stability": "unknown",
+            "symbol": "visibility"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/visibility/value/%22private%22",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/visibility",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "visibility",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "53d0d55f14ffe7be9188d0f3bc2f8d8d2b8a61a5a7cf7d249bcb264c914d4920",
+            "stability": "unknown",
+            "symbol": "visibility",
+            "value": "private",
+            "wireName": "private"
+        },
+        {
+            "id": "sdk:type:ICreateRoomOpts/field/visibility/value/%22public%22",
+            "kind": "sdk-enum-value",
+            "origin": "sdk",
+            "parentId": "sdk:type:ICreateRoomOpts/field/visibility",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/requests.d.ts",
+                    "symbol": "visibility",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "de4f9bcce252adc024500d6fbe9870a2a749c263986b6cf868aa004dc5900b43",
+            "stability": "unknown",
+            "symbol": "visibility",
+            "value": "public",
+            "wireName": "public"
+        },
+        {
+            "id": "sdk:type:JoinRule",
+            "kind": "sdk-type",
+            "origin": "sdk",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/partials.d.ts",
+                    "symbol": "JoinRule",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "9dc2188294584168416cb47c1c350140b7648323747280875a39686298c2ef9f",
+            "stability": "unknown",
+            "symbol": "JoinRule"
+        },
+        {
+            "id": "sdk:type:KnownMembership",
+            "kind": "sdk-type",
+            "origin": "sdk",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/membership.d.ts",
+                    "symbol": "KnownMembership",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "99166bed154f98a607a212c24486417442b41a70959c79697808acf05b4ad5cf",
+            "stability": "unknown",
+            "symbol": "KnownMembership"
+        },
+        {
+            "id": "sdk:type:MatrixClient",
+            "kind": "sdk-type",
+            "origin": "sdk",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/client.d.ts",
+                    "symbol": "MatrixClient",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "5e3af1513e9c859d659b01503860eeb3dbee55693264d1070697abe09a69a5ca",
+            "stability": "unknown",
+            "symbol": "MatrixClient"
+        },
+        {
+            "id": "sdk:type:Preset",
+            "kind": "sdk-type",
+            "origin": "sdk",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/partials.d.ts",
+                    "symbol": "Preset",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "6a536951604b490704e0995894cdd73b71258e8369c629e473c1fbb5e74c5634",
+            "stability": "unknown",
+            "symbol": "Preset"
+        },
+        {
+            "id": "sdk:type:RestrictedAllowType",
+            "kind": "sdk-type",
+            "origin": "sdk",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/partials.d.ts",
+                    "symbol": "RestrictedAllowType",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "c81c53a154ee70fbaae6e94c49b379462fca4370ac099c6f1a3803d74870afe5",
+            "stability": "unknown",
+            "symbol": "RestrictedAllowType"
+        },
+        {
+            "id": "sdk:type:Room",
+            "kind": "sdk-type",
+            "origin": "sdk",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/models/room.d.ts",
+                    "symbol": "Room",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "e236eb3c7cff73c2428d331f3ec710c413d274067151234ddc03ad06556fe29b",
+            "stability": "unknown",
+            "symbol": "Room"
+        },
+        {
+            "id": "sdk:type:RoomState",
+            "kind": "sdk-type",
+            "origin": "sdk",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/models/room-state.d.ts",
+                    "symbol": "RoomState",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "bd21c5c4d7c9fb1cd00b9bd38a59b9e9bcded893874fefcf6998fe143e17b606",
+            "stability": "unknown",
+            "symbol": "RoomState"
+        },
+        {
+            "id": "sdk:type:RoomType",
+            "kind": "sdk-type",
+            "origin": "sdk",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/event.d.ts",
+                    "symbol": "RoomType",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "7ff9ad7f1501b54f24abd9b8089d0b94272395418b56cbc6b26367eaa512edda",
+            "stability": "unknown",
+            "symbol": "RoomType"
+        },
+        {
+            "id": "sdk:type:StateEvents",
+            "kind": "sdk-type",
+            "origin": "sdk",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/event.d.ts",
+                    "symbol": "StateEvents",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "5cae3f1845f7af93d72c75ffcc3f135c7beae85406b2beca4772945b77d638d7",
+            "stability": "unknown",
+            "symbol": "StateEvents"
+        },
+        {
+            "id": "sdk:type:Visibility",
+            "kind": "sdk-type",
+            "origin": "sdk",
+            "refs": [
+                {
+                    "kind": "sdk",
+                    "package": "matrix-js-sdk",
+                    "path": "lib/@types/partials.d.ts",
+                    "symbol": "Visibility",
+                    "version": "45.2.0"
+                }
+            ],
+            "signatureHash": "285d6e4c3afada6b7044fd72c9878d917956cb20abc319c8c717fbfc19069760",
+            "stability": "unknown",
+            "symbol": "Visibility"
+        },
+        {
+            "id": "spec:room/create",
+            "kind": "protocol",
+            "origin": "matrix-spec",
+            "refs": [
+                {
+                    "kind": "spec",
+                    "url": "https://spec.matrix.org/v1.16/client-server-api/#post_matrixclientv3createroom",
+                    "version": "v1.16"
+                }
+            ],
+            "signatureHash": "58344aa9c6f8fb2e5e530df0259ac45e3c60a1e60dcc43b9c2f341cb968e7a8e",
+            "stability": "stable"
+        },
+        {
+            "id": "spec:room/direct",
+            "kind": "protocol",
+            "origin": "matrix-spec",
+            "refs": [
+                {
+                    "kind": "spec",
+                    "url": "https://spec.matrix.org/v1.16/client-server-api/#mdirect",
+                    "version": "v1.16"
+                }
+            ],
+            "signatureHash": "89885d93b65e50eb71061df60514789e53b6231eed07690b139524110e219b9e",
+            "stability": "stable"
+        },
+        {
+            "id": "spec:room/encryption",
+            "kind": "protocol",
+            "origin": "matrix-spec",
+            "refs": [
+                {
+                    "kind": "spec",
+                    "url": "https://spec.matrix.org/v1.16/client-server-api/#mroomencryption",
+                    "version": "v1.16"
+                }
+            ],
+            "signatureHash": "adf1de155d1134eb4d3c4d279bd0723daf9198b5f8bfda6d16abcf92d6a124c0",
+            "stability": "stable"
+        },
+        {
+            "id": "spec:room/join-rules",
+            "kind": "protocol",
+            "origin": "matrix-spec",
+            "refs": [
+                {
+                    "kind": "spec",
+                    "url": "https://spec.matrix.org/v1.16/client-server-api/#mroomjoin_rules",
+                    "version": "v1.16"
+                }
+            ],
+            "signatureHash": "8345317afe40e829276f4dd0436834c6c6dc08502d0ab7a9b1ff0795c2e576e7",
+            "stability": "stable"
+        },
+        {
+            "id": "spec:room/push-rules",
+            "kind": "protocol",
+            "origin": "matrix-spec",
+            "refs": [
+                {
+                    "kind": "spec",
+                    "url": "https://spec.matrix.org/v1.16/client-server-api/#push-rules",
+                    "version": "v1.16"
+                }
+            ],
+            "signatureHash": "9d79165a26098e1cf1cc7a3ececb44a91a6c1937caad42aefe9a76d500c4587d",
+            "stability": "stable"
+        },
+        {
+            "id": "spec:room/report",
+            "kind": "protocol",
+            "origin": "matrix-spec",
+            "refs": [
+                {
+                    "kind": "spec",
+                    "url": "https://spec.matrix.org/v1.16/client-server-api/#post_matrixclientv3roomsroomidreport",
+                    "version": "v1.16"
+                }
+            ],
+            "signatureHash": "1077e1d4d0cb33ec113c088156148a262bb298c407f24b96ba02994e0fe45480",
+            "stability": "stable"
+        },
+        {
+            "id": "spec:room/v12-create",
+            "kind": "protocol",
+            "origin": "matrix-spec",
+            "refs": [
+                {
+                    "kind": "spec",
+                    "url": "https://spec.matrix.org/v1.16/rooms/v12/#authorization-rules",
+                    "version": "v1.16"
+                }
+            ],
+            "signatureHash": "e8624dabf061ab5a607615f3b224c9455bc5f4d35043fb97be0b2d1ac831e138",
+            "stability": "stable"
+        },
+        {
+            "id": "spec:server/room-versions",
+            "kind": "protocol",
+            "origin": "matrix-spec",
+            "refs": [
+                {
+                    "kind": "spec",
+                    "url": "https://spec.matrix.org/v1.16/client-server-api/#capabilities-negotiation",
+                    "version": "v1.16"
+                }
+            ],
+            "signatureHash": "5e82e85523591e989809861721d12a1f67283a5625b65b915fe60cd0bb648ddb",
+            "stability": "stable"
+        },
+        {
+            "id": "spec:space/leave",
+            "kind": "protocol",
+            "origin": "matrix-spec",
+            "refs": [
+                {
+                    "kind": "spec",
+                    "url": "https://spec.matrix.org/v1.16/client-server-api/#post_matrixclientv3roomsroomidleave",
+                    "version": "v1.16"
+                }
+            ],
+            "signatureHash": "bc25a34b1852b6566465078d24842c92fa006612b0d719f704561bed6b186f1a",
+            "stability": "stable"
+        },
+        {
+            "id": "spec:space/relations",
+            "kind": "protocol",
+            "origin": "matrix-spec",
+            "refs": [
+                {
+                    "kind": "spec",
+                    "url": "https://spec.matrix.org/v1.16/client-server-api/#spaces",
+                    "version": "v1.16"
+                }
+            ],
+            "signatureHash": "987960f3f86c25f2407bed03054dc949105f8823aa17f76a0471fbbdfb6abedf",
+            "stability": "stable"
+        }
+    ],
+    "schemaVersion": 1
+}

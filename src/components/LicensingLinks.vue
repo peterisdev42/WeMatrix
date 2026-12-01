@@ -1,17 +1,3 @@
-<script setup lang="ts">
-import { licensing } from 'virtual:wematrix-licensing'
-import SettingsRow from './SettingsRow.vue'
-
-defineProps<{ asRows?: boolean }>()
-
-const links = [
-    { label: 'licensing.source', href: licensing.source },
-    { label: 'licensing.openSourceLicenses', href: licensing.license },
-    { label: 'licensing.notices', href: licensing.notices },
-    { label: 'licensing.commercial', href: licensing.commercial },
-] as const
-</script>
-
 <template>
     <template v-if="asRows">
         <SettingsRow :title="$t('licensing.license')" :description="$t('licensing.warranty')" note="AGPL-3.0-only" />
@@ -28,6 +14,20 @@ const links = [
         </ul>
     </section>
 </template>
+
+<script setup lang="ts">
+import { licensing } from 'virtual:wematrix-licensing'
+import SettingsRow from './SettingsRow.vue'
+
+defineProps<{ asRows?: boolean }>()
+
+const links = [
+    { label: 'licensing.source', href: licensing.source },
+    { label: 'licensing.openSourceLicenses', href: licensing.license },
+    { label: 'licensing.notices', href: licensing.notices },
+    { label: 'licensing.commercial', href: licensing.commercial },
+] as const
+</script>
 
 <style scoped>
 .licensing-links {
