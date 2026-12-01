@@ -1,5 +1,9 @@
 # Contributor License Agreement — DRAFT / NOT FOR SIGNATURE
 
+**Pending approval.** The WeMatrix CLA is a draft and signing is unavailable. Maintainers are holding external copyrightable contributions until the agreement and intake process are approved.
+
+See the [contribution policy](CONTRIBUTING.md) and the [earlier CLA review draft](docs/legal/CLA-DRAFT.md).
+
 **Version:** 1.0 (proposed final text)  
 **Project:** WeMatrix  
 **Canonical repository:** https://github.com/peterisdev42/WeMatrix  

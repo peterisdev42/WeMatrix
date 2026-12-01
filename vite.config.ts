@@ -1,3 +1,4 @@
+import process from 'node:process'
 import { fileURLToPath, URL } from 'node:url'
 
 import { defineConfig } from 'vite'
@@ -8,11 +9,15 @@ import AutoImport from 'unplugin-auto-import/vite'
 import Components from 'unplugin-vue-components/vite'
 import { TDesignResolver } from '@tdesign-vue-next/auto-import-resolver'
 
+import { VitePWA } from 'vite-plugin-pwa'
+import { licensingPlugin } from './scripts/licensing-vite.mts'
+
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(async ({ mode }) => ({
     plugins: [
         vue(),
-        vueDevTools(),
+        await licensingPlugin(mode),
+        process.env.WEMATRIX_DEVTOOLS === '1' && vueDevTools(),
         AutoImport({
             resolvers: [
                 TDesignResolver({
@@ -27,10 +32,18 @@ export default defineConfig({
                 }),
             ],
         }),
+        VitePWA({
+            registerType: 'autoUpdate',
+            workbox: {
+                globPatterns: ['**/*.{js,css,html}', 'licensing/**/{LICENSE,*.txt,*.md}'],
+                navigateFallbackDenylist: [/\/licensing\//],
+                sourcemap: process.env.WEMATRIX_LICENSE_AUDIT === '1',
+            },
+        }),
     ],
     resolve: {
         alias: {
             '@': fileURLToPath(new URL('./src', import.meta.url)),
         },
     },
-})
+}))

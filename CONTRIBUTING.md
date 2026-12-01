@@ -1,8 +1,14 @@
 # Contributing to WeMatrix
 
-## Contributor licensing
+Bug reports, feedback, and discussions are welcome. You can use, modify, fork, and self-host WeMatrix under its open-source license without signing a CLA.
 
-The planned contribution policy for WeMatrix is a non-exclusive CLA, separate from the public open-source license. The [proposed CLA](CLA.md) is **not yet effective**; do not sign it or merge external copyrightable contributions until the final agreement and checks are active.
+A CLA will be required to merge external copyrightable contributions, including code, documentation, translations, and artwork. It will let WeMatrix distribute the contribution under the AGPL and offer alternative commercial terms under a separate agreement. Contributors retain their copyright.
+
+Signing is currently unavailable and maintainers are holding these contributions. Once the [CLA](CLA.md) is approved, follow the version-specific instructions published there. Individuals must have authority over their work. When an employer or another entity controls the rights, an authorized representative must use the approved entity process. A Git commit, pull request, or DCO sign-off does not grant the planned commercial relicensing rights.
+
+Disclose copied, adapted, third-party, and AI-assisted material and identify any known sources, licenses, and rights limitations. Share private identity details, employment documentation, and agreements only through an approved private channel.
+
+## CLA signing and records
 
 The GitHub Actions workflow will direct contributors to the immutable approved agreement and provide the exact signing comment. Before acceptance, clearly explain the broad commercial, proprietary, cross-project and transferable licensing rights, the absence of a perpetual open-source commitment, and the public signature metadata. Implement any separately required privacy consent and preserve evidence of the accepted agreement and declaration. The CLA covers eligible historical, current and future submissions only after actual valid acceptance; ordinary feedback is excluded. Signature metadata is stored publicly on the [cla-signatures branch](https://github.com/peterisdev42/WeMatrix/tree/cla-signatures); do not submit sensitive personal information. Contributors retain their copyright. No DCO or separate service account is required.
 
