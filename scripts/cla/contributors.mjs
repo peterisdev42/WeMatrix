@@ -1,7 +1,7 @@
 import { human, id, requireThat, sha } from './protocol.mjs'
 
 const sensitive = /^(?:\.github\/(?:workflows\/|actions\/|CODEOWNERS$)|(?:docs\/cla|scripts\/cla)\/|CLA(?:-PRIVACY)?\.md$|CONTRIBUTING\.md$|CODEOWNERS$|docs\/CODEOWNERS$)/i
-const rightsConcern = /(?:\b(?:minor|underage|co[- ]owned|joint copyright|corporate CLA|on behalf of|no right to|cannot grant|rights (?:are )?reserved|rights restrict(?:ed|ion)|third[- ]party (?:copyright|license|rights)|employer owns|withdraw(?:al)?|privacy request)\b)/i
+const rightsConcern = /(?:\b(?:(?:i am|i'm|contributor is) (?:a )?minor|underage|co[- ]owned|joint copyright|corporate CLA|on behalf of|no right to|cannot grant|rights (?:are )?reserved|rights restrict(?:ed|ion)|third[- ]party (?:copyright|license|rights)|employer owns|withdraw(?:al)?|privacy request)\b)/i
 const coauthor = /^[\t >-]*co[ \t_-]*authored[ \t_-]*by\b/im
 
 export const hasRightsConcern = text => typeof text === 'string' && rightsConcern.test(text)

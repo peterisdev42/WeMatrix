@@ -65,6 +65,7 @@ export function github(config, { token, runId, transport = globalThis.fetch }) {
         const output = await response.json()
         return { output, headers: response.headers }
       } catch {
+        if (readOnly && attempt < 2) continue
         throw new ClaError(uncertain ? 'UNCERTAIN' : 'ERROR')
       }
     }
@@ -104,7 +105,7 @@ export function github(config, { token, runId, transport = globalThis.fetch }) {
       Number.isSafeInteger(file.size) && isEncoded(file.content))
     const content = Buffer.from(file.content, 'base64')
     requireThat(file.size === content.length)
-    return new TextDecoder('utf-8', { fatal: true }).decode(content)
+    return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(content)
   }
   return Object.freeze({
     repo: () => rest(),

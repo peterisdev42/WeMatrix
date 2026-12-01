@@ -43,6 +43,9 @@ test('A03 reject wrong hashes, approval flags, time and approval metadata', asyn
     await hold(h, 'ERROR')
     assert.equal(h.invites.length, 0)
   }
+  const changedBytes = fixture()
+  changedBytes.files['CLA.md'] = '\uFEFF' + changedBytes.files['CLA.md']
+  await hold(changedBytes, 'ERROR')
 })
 
 test('A04 prove trusted ancestry and repository before reading documents', async () => {
@@ -304,6 +307,9 @@ test('A27 disclosed rights limitations enter manual review', async () => {
     assert.match(h.invites.at(-1).body, /Contact privacy@example.invalid privately/)
     await commentHold(h, h.makeComment('approve CLA', 5, owner), 'IRRELEVANT')
   }
+  const disclosed = fixture({ authors: [owner] })
+  disclosed.add(disclosed.makeComment('I submit on behalf of a company.', 2, owner))
+  await hold(disclosed, 'MANUAL_REVIEW')
 })
 
 test('A28 opaque user input cannot join URLs or forge notice provenance', async () => {

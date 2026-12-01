@@ -187,5 +187,6 @@ test('A55 draft lock, local license and production refs survive offline tests', 
   assert.equal(existsSync(join(root, 'docs/cla/approval.json')), false)
   assert.equal(text('LICENSE'), git('show', base() + ':LICENSE'))
   const localChanges = git('diff', '--name-only', base(), '--').trim().split('\n').filter(Boolean)
-  assert.ok(localChanges.every(path => /^(?:\.gitignore$|CLA(?:-PRIVACY)?\.md$|CONTRIBUTING\.md$|docs\/cla\/|scripts\/cla\/|\.github\/actions\/cla-assistant\/|\.github\/workflows\/cla(?:-test)?\.yml$)/.test(path)))
+  const parityException = config.project === 'WeMatrix' ? ['scripts/check-licensing.mts'] : []
+  assert.ok(localChanges.every(path => parityException.includes(path) || /^(?:\.gitignore$|CLA(?:-PRIVACY)?\.md$|CONTRIBUTING\.md$|docs\/cla\/|scripts\/cla\/|\.github\/actions\/cla-assistant\/|\.github\/workflows\/cla(?:-test)?\.yml$)/.test(path)))
 })

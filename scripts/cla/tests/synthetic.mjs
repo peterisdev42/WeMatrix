@@ -3,6 +3,9 @@ import { github } from '../github.mjs'
 import { hash, notice, statements } from '../protocol.mjs'
 import { verify } from '../verify.mjs'
 
+// A missing test transport must fail before it can use global fetch.
+globalThis.fetch = () => { throw new Error('External fetch is disabled in synthetic CLA tests') }
+
 export const S = Object.freeze({
   config: { project: 'Synthetic CLA fixture', repository: 'synthetic-owner/synthetic-repo',
     repositoryId: 900000001, ownerId: 900000002, base: 'main',

@@ -243,6 +243,8 @@ test('A47 tests inject transport and record API cannot address other paths', asy
   }
   assert.throws(() => api.file('https://example.invalid', S.agreement), /ERROR/)
   await assert.rejects(api.branchHead('main/../signed'), /ERROR/)
+  const accidental = github(S.config, { token: 'synthetic-token', runId: 3 })
+  await assert.rejects(accidental.repo(), /ERROR/)
 })
 
 test('A49 derived storage API rejects forged candidates and comments inserted during writes', async () => {
