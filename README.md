@@ -14,3 +14,7 @@ WeMatrix follows a dual-licensing model for its project-owned code.
 Commercial use is permitted under the AGPLv3, subject to its terms. Activities permitted under that license need no separate agreement. Third-party components are subject to their [respective licenses](THIRD-PARTY-NOTICES.md).
 
 See [Contributing](CONTRIBUTING.md) for the current external contribution policy and the [deployment guide](docs/legal/DEPLOYMENT.md) for corresponding source and notices.
+
+## Matrix Capability Registry
+
+MCR 在本机 macOS 使用 `npm run mcr:accept` 完成离线验收。命令、当前门禁与历史规范的适用范围见 [MCR 操作手册](scripts/mcr/README.md)。

@@ -43,3 +43,6 @@ playwright-report/
 
 # Local licensing audit and release evidence
 /artifacts/licensing/
+
+# Local Matrix Capability Registry acceptance evidence
+/artifacts/mcr/

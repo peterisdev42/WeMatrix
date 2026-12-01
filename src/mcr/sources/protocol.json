@@ -1,0 +1,15 @@
+{
+    "schemaVersion": 1,
+    "entries": [
+        { "id": "spec:room/create", "version": "v1.16", "anchor": "client-server-api/#post_matrixclientv3createroom", "summary": "Directory visibility is independent of the preset. Initial state follows preset events, while explicit name/topic and invitations follow initial state.", "related": ["sdk:api:MatrixClient/createRoom", "sdk:type:ICreateRoomOpts"] },
+        { "id": "spec:room/join-rules", "version": "v1.16", "anchor": "client-server-api/#mroomjoin_rules", "summary": "Restricted and knock-restricted rules depend on room version and use room membership allow conditions.", "related": ["sdk:event:state/m.room.join_rules"] },
+        { "id": "spec:room/v12-create", "version": "v1.16", "anchor": "rooms/v12/#authorization-rules", "summary": "Room v12 changes creator authorization and ownership. Existing room creation attributes are immutable.", "related": ["sdk:event:state/m.room.create"] },
+        { "id": "spec:room/encryption", "version": "v1.16", "anchor": "client-server-api/#mroomencryption", "summary": "Clients must treat enabled encryption as irreversible; Megolm is the stable algorithm used by this pilot.", "related": ["sdk:event:state/m.room.encryption"] },
+        { "id": "spec:space/relations", "version": "v1.16", "anchor": "client-server-api/#spaces", "summary": "Child events live on the space and parent events live on the child. State keys identify the other room, with via providing routing candidates.", "related": ["sdk:event:state/m.space.child", "sdk:event:state/m.space.parent"] },
+        { "id": "spec:server/room-versions", "version": "v1.16", "anchor": "client-server-api/#capabilities-negotiation", "summary": "Server capabilities advertise available room versions and a default. Version choices are conditional on server evidence.", "related": ["sdk:api:MatrixClient/getCapabilities"] },
+        { "id": "spec:room/push-rules", "version": "v1.16", "anchor": "client-server-api/#push-rules", "summary": "Room notification preferences are per-user push rules, outside room state.", "related": ["sdk:api:MatrixClient/getRoomPushRule", "sdk:api:MatrixClient/setRoomMutePushRule"] },
+        { "id": "spec:room/direct", "version": "v1.16", "anchor": "client-server-api/#mdirect", "summary": "The user account data mapping for direct chats is separate from the invitation marker.", "related": ["sdk:event:account-data/m.direct", "sdk:type:ICreateRoomOpts/field/is_direct"] },
+        { "id": "spec:room/report", "version": "v1.16", "anchor": "client-server-api/#post_matrixclientv3roomsroomidreport", "summary": "Room reporting is an independent moderation endpoint. The pilot defers server support and reporting policy.", "related": ["sdk:api:MatrixClient/reportRoom"] },
+        { "id": "spec:space/leave", "version": "v1.16", "anchor": "client-server-api/#post_matrixclientv3roomsroomidleave", "summary": "Leaving a space leaves the specified room only. Associated child membership is separate.", "related": ["sdk:api:MatrixClient/leave"] }
+    ]
+}

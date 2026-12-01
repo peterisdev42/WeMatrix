@@ -18,7 +18,15 @@
         "format:check": "prettier --check src/ e2e/ \"*.ts\" index.html",
         "check:licensing": "node scripts/check-licensing.mts",
         "audit:licensing": "node scripts/audit-licensing.mts",
-        "build:release": "npm run check:licensing && npm run type-check && vite build --mode release"
+        "build:release": "npm run check:licensing && npm run type-check && vite build --mode release",
+        "mcr:generate": "node scripts/mcr/cli.mjs generate",
+        "mcr:check": "node scripts/mcr/cli.mjs check",
+        "mcr:diff": "node scripts/mcr/cli.mjs diff",
+        "mcr:audit": "node scripts/mcr/cli.mjs audit",
+        "mcr:accept": "node scripts/mcr/cli.mjs accept",
+        "mcr:report": "node scripts/mcr/cli.mjs report",
+        "mcr:review-baseline": "node scripts/mcr/cli.mjs review-baseline",
+        "mcr:test": "vitest run --config scripts/mcr/vitest.config.mjs --coverage"
     },
     "dependencies": {
         "@tanstack/vue-virtual": "^3.13.54",
@@ -37,6 +45,7 @@
         "@types/jsdom": "^30.0.0",
         "@types/node": "^24.13.4",
         "@vitejs/plugin-vue": "^6.0.8",
+        "@vitest/coverage-v8": "4.1.12",
         "@vitest/eslint-plugin": "^1.6.27",
         "@vue/eslint-config-typescript": "^14.9.0",
         "@vue/test-utils": "^2.4.11",

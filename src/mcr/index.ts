@@ -1,0 +1,8 @@
+export { Registry } from './core/registry.ts'
+export { pilotInput } from './domains/pilot.ts'
+export { compileRoomDraft, simulateCreationState } from './contracts/room.ts'
+export { simulateOperation } from './contracts/mock.ts'
+export type * from './core/types.ts'
+export type * from './contracts/room.ts'
+export type * from './contracts/mock.ts'
+export { createPilotRegistry } from './adapters.ts'

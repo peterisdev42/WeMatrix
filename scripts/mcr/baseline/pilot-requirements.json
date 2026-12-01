@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "surfaces": [
+    "room.create",
+    "room.detail",
+    "space.create",
+    "space.detail"
+  ],
+  "requirements": {
+    "room.name": [
+      "V",
+      "V",
+      "V",
+      "V"
+    ],
+    "room.topic": [
+      "V",
+      "V",
+      "V",
+      "V"
+    ],
+    "room.avatar": [
+      "V",
+      "V",
+      "V",
+      "V"
+    ],
+    "room.alias": [
+      "A",
+      "V",
+      "A",
+      "V"
+    ],
+    "room.directory.visibility": [
+      "V",
+      "V",
+      "V",
+      "V"
+    ],
+    "room.joinRules": [
+      "V",
+      "V",
+      "V",
+      "V"
+    ],
+    "room.historyVisibility": [
+      "A",
+      "A",
+      "H",
+      "H"
+    ],
+    "room.guestAccess": [
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "room.encryption": [
+      "V",
+      "C",
+      "H",
+      "H"
+    ],
+    "room.version": [
+      "A",
+      "R",
+      "A",
+      "R"
+    ],
+    "room.federation": [
+      "A",
+      "R",
+      "A",
+      "R"
+    ],
+    "room.preset": [
+      "A",
+      "H",
+      "A",
+      "H"
+    ],
+    "room.directMarker": [
+      "C",
+      "H",
+      "H",
+      "H"
+    ],
+    "room.type": [
+      "H",
+      "R",
+      "H",
+      "R"
+    ],
+    "permission.powerLevels": [
+      "A",
+      "V",
+      "A",
+      "V"
+    ],
+    "membership.invite": [
+      "V",
+      "V",
+      "V",
+      "V"
+    ],
+    "membership.inviteThirdParty": [
+      "C",
+      "C",
+      "C",
+      "C"
+    ],
+    "membership.list": [
+      "H",
+      "V",
+      "H",
+      "V"
+    ],
+    "membership.kick": [
+      "H",
+      "C",
+      "H",
+      "C"
+    ],
+    "membership.ban": [
+      "H",
+      "C",
+      "H",
+      "C"
+    ],
+    "membership.unban": [
+      "H",
+      "C",
+      "H",
+      "C"
+    ],
+    "moderation.serverAcl": [
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "room.retention": [
+      "C",
+      "C",
+      "H",
+      "H"
+    ],
+    "room.pinnedEvents": [
+      "H",
+      "A",
+      "H",
+      "H"
+    ],
+    "space.parent": [
+      "C",
+      "V",
+      "C",
+      "V"
+    ],
+    "space.childRoom": [
+      "H",
+      "H",
+      "C",
+      "V"
+    ],
+    "space.childSpace": [
+      "H",
+      "H",
+      "C",
+      "V"
+    ],
+    "notification.roomPreferences": [
+      "H",
+      "V",
+      "H",
+      "C"
+    ],
+    "room.upgrade": [
+      "H",
+      "C",
+      "H",
+      "C"
+    ],
+    "membership.leave": [
+      "H",
+      "V",
+      "H",
+      "V"
+    ],
+    "room.report": [
+      "H",
+      "C",
+      "H",
+      "C"
+    ],
+    "room.directMapping": [
+      "H",
+      "C",
+      "H",
+      "H"
+    ]
+  },
+  "deferred": [
+    "membership.inviteThirdParty",
+    "room.retention",
+    "room.pinnedEvents",
+    "room.report"
+  ]
+}

@@ -1,0 +1,180 @@
+{
+    "configurationFingerprint": "f7116f16adcf367bf24ebfff9800f6ec35669089d38588600fd14b72344a5ffe",
+    "declarationFiles": 154,
+    "declarationFingerprint": "08e46edd35c663cfe1c45cbdea6cd420abaf6e4bf63244b56c8473d9fa8ff731",
+    "entries": {
+        "matrix-js-sdk": "lib/index.d.ts",
+        "matrix-js-sdk/lib/crypto-api/index.js": "lib/crypto-api/index.d.ts"
+    },
+    "exports": null,
+    "extractorVersion": 2,
+    "package": "matrix-js-sdk",
+    "requiredRoots": {
+        "AccountDataEvents": [
+            {
+                "kind": "sdk",
+                "package": "matrix-js-sdk",
+                "path": "lib/@types/event.d.ts",
+                "symbol": "AccountDataEvents",
+                "version": "45.2.0"
+            }
+        ],
+        "ClientEvent": [
+            {
+                "kind": "sdk",
+                "package": "matrix-js-sdk",
+                "path": "lib/client.d.ts",
+                "symbol": "ClientEvent",
+                "version": "45.2.0"
+            }
+        ],
+        "EventType": [
+            {
+                "kind": "sdk",
+                "package": "matrix-js-sdk",
+                "path": "lib/@types/event.d.ts",
+                "symbol": "EventType",
+                "version": "45.2.0"
+            }
+        ],
+        "GuestAccess": [
+            {
+                "kind": "sdk",
+                "package": "matrix-js-sdk",
+                "path": "lib/@types/partials.d.ts",
+                "symbol": "GuestAccess",
+                "version": "45.2.0"
+            }
+        ],
+        "HistoryVisibility": [
+            {
+                "kind": "sdk",
+                "package": "matrix-js-sdk",
+                "path": "lib/@types/partials.d.ts",
+                "symbol": "HistoryVisibility",
+                "version": "45.2.0"
+            }
+        ],
+        "ICreateRoomOpts": [
+            {
+                "kind": "sdk",
+                "package": "matrix-js-sdk",
+                "path": "lib/@types/requests.d.ts",
+                "symbol": "ICreateRoomOpts",
+                "version": "45.2.0"
+            }
+        ],
+        "JoinRule": [
+            {
+                "kind": "sdk",
+                "package": "matrix-js-sdk",
+                "path": "lib/@types/partials.d.ts",
+                "symbol": "JoinRule",
+                "version": "45.2.0"
+            }
+        ],
+        "KnownMembership": [
+            {
+                "kind": "sdk",
+                "package": "matrix-js-sdk",
+                "path": "lib/@types/membership.d.ts",
+                "symbol": "KnownMembership",
+                "version": "45.2.0"
+            }
+        ],
+        "MatrixClient": [
+            {
+                "kind": "sdk",
+                "package": "matrix-js-sdk",
+                "path": "lib/client.d.ts",
+                "symbol": "MatrixClient",
+                "version": "45.2.0"
+            }
+        ],
+        "Preset": [
+            {
+                "kind": "sdk",
+                "package": "matrix-js-sdk",
+                "path": "lib/@types/partials.d.ts",
+                "symbol": "Preset",
+                "version": "45.2.0"
+            }
+        ],
+        "RestrictedAllowType": [
+            {
+                "kind": "sdk",
+                "package": "matrix-js-sdk",
+                "path": "lib/@types/partials.d.ts",
+                "symbol": "RestrictedAllowType",
+                "version": "45.2.0"
+            }
+        ],
+        "Room": [
+            {
+                "kind": "sdk",
+                "package": "matrix-js-sdk",
+                "path": "lib/models/room.d.ts",
+                "symbol": "Room",
+                "version": "45.2.0"
+            }
+        ],
+        "RoomAccountDataEvents": [
+            {
+                "kind": "sdk",
+                "package": "matrix-js-sdk",
+                "path": "lib/@types/event.d.ts",
+                "symbol": "RoomAccountDataEvents",
+                "version": "45.2.0"
+            }
+        ],
+        "RoomState": [
+            {
+                "kind": "sdk",
+                "package": "matrix-js-sdk",
+                "path": "lib/models/room-state.d.ts",
+                "symbol": "RoomState",
+                "version": "45.2.0"
+            }
+        ],
+        "RoomType": [
+            {
+                "kind": "sdk",
+                "package": "matrix-js-sdk",
+                "path": "lib/@types/event.d.ts",
+                "symbol": "RoomType",
+                "version": "45.2.0"
+            }
+        ],
+        "StateEvents": [
+            {
+                "kind": "sdk",
+                "package": "matrix-js-sdk",
+                "path": "lib/@types/event.d.ts",
+                "symbol": "StateEvents",
+                "version": "45.2.0"
+            }
+        ],
+        "TimelineEvents": [
+            {
+                "kind": "sdk",
+                "package": "matrix-js-sdk",
+                "path": "lib/@types/event.d.ts",
+                "symbol": "TimelineEvents",
+                "version": "45.2.0"
+            }
+        ],
+        "Visibility": [
+            {
+                "kind": "sdk",
+                "package": "matrix-js-sdk",
+                "path": "lib/@types/partials.d.ts",
+                "symbol": "Visibility",
+                "version": "45.2.0"
+            }
+        ]
+    },
+    "schemaVersion": 1,
+    "sdkVersion": "45.2.0",
+    "typescriptVersion": "6.0.3",
+    "typings": "./lib/index.d.ts"
+}

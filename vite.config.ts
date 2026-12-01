@@ -19,6 +19,7 @@ export default defineConfig(async ({ mode }) => ({
         await licensingPlugin(mode),
         process.env.WEMATRIX_DEVTOOLS === '1' && vueDevTools(),
         AutoImport({
+            dts: 'node_modules/.tmp/auto-imports.d.ts',
             resolvers: [
                 TDesignResolver({
                     library: 'mobile-vue',

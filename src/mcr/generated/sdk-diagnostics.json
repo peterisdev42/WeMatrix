@@ -1,0 +1,838 @@
+{
+    "diagnostics": [
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/_unstable_sendDelayedEvent",
+            "path": ["content"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/_unstable_sendDelayedEvent",
+            "path": ["eventType"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/_unstable_sendDelayedStateEvent",
+            "path": ["content"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/_unstable_sendDelayedStateEvent",
+            "path": ["eventType"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/_unstable_sendStickyDelayedEvent",
+            "path": ["content"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/_unstable_sendStickyDelayedEvent",
+            "path": ["eventType"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/_unstable_sendStickyEvent",
+            "path": ["content"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/_unstable_sendStickyEvent",
+            "path": ["eventType"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/addListener",
+            "path": ["event"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/addListener",
+            "path": ["listener"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/backPaginateRoomEventsSearch",
+            "path": ["return"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/backPaginateRoomEventsSearch",
+            "path": ["searchResults"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/deleteAccountData",
+            "path": ["eventType"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/emit",
+            "path": ["args"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/emit",
+            "path": ["event"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/emitPromised",
+            "path": ["args"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/emitPromised",
+            "path": ["event"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/getAccountData",
+            "path": ["constraint"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/getAccountData",
+            "path": ["eventType"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/getAccountDataFromServer",
+            "path": ["constraint"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/getAccountDataFromServer",
+            "path": ["eventType"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/getAccountDataFromServer",
+            "path": ["return"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/off",
+            "path": ["event"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/off",
+            "path": ["listener"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/on",
+            "path": ["event"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/on",
+            "path": ["listener"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/once",
+            "path": ["event"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/once",
+            "path": ["listener"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/prependListener",
+            "path": ["event"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/prependListener",
+            "path": ["listener"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/prependOnceListener",
+            "path": ["event"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/prependOnceListener",
+            "path": ["listener"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/processRoomEventsSearch",
+            "path": ["return"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/processRoomEventsSearch",
+            "path": ["searchResults"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/removeListener",
+            "path": ["event"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/removeListener",
+            "path": ["listener"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/sendEvent",
+            "path": ["content"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/sendEvent",
+            "path": ["eventType"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/sendStateEvent",
+            "path": ["content"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/sendStateEvent",
+            "path": ["eventType"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/setAccountData",
+            "path": ["constraint"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/setAccountData",
+            "path": ["content"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/setAccountData",
+            "path": ["eventType"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/setAccountDataRaw",
+            "path": ["constraint"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/setAccountDataRaw",
+            "path": ["content"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/setAccountDataRaw",
+            "path": ["eventType"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/setRoomAccountData",
+            "path": ["content"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:MatrixClient/setRoomAccountData",
+            "path": ["eventType"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:Room/addListener",
+            "path": ["event"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:Room/addListener",
+            "path": ["listener"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:Room/emit",
+            "path": ["args"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:Room/emit",
+            "path": ["event"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:Room/emitPromised",
+            "path": ["args"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:Room/emitPromised",
+            "path": ["event"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:Room/off",
+            "path": ["event"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:Room/off",
+            "path": ["listener"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:Room/on",
+            "path": ["event"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:Room/on",
+            "path": ["listener"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:Room/once",
+            "path": ["event"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:Room/once",
+            "path": ["listener"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:Room/prependListener",
+            "path": ["event"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:Room/prependListener",
+            "path": ["listener"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:Room/prependOnceListener",
+            "path": ["event"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:Room/prependOnceListener",
+            "path": ["listener"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:Room/removeListener",
+            "path": ["event"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:Room/removeListener",
+            "path": ["listener"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:RoomState/addListener",
+            "path": ["event"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:RoomState/addListener",
+            "path": ["listener"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:RoomState/emit",
+            "path": ["args"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:RoomState/emit",
+            "path": ["event"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:RoomState/emitPromised",
+            "path": ["args"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:RoomState/emitPromised",
+            "path": ["event"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:RoomState/off",
+            "path": ["event"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:RoomState/off",
+            "path": ["listener"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:RoomState/on",
+            "path": ["event"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:RoomState/on",
+            "path": ["listener"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:RoomState/once",
+            "path": ["event"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:RoomState/once",
+            "path": ["listener"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:RoomState/prependListener",
+            "path": ["event"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:RoomState/prependListener",
+            "path": ["listener"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:RoomState/prependOnceListener",
+            "path": ["event"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:RoomState/prependOnceListener",
+            "path": ["listener"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:RoomState/removeListener",
+            "path": ["event"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:api:RoomState/removeListener",
+            "path": ["listener"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:type:AnyMemberCountCondition",
+            "path": []
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:type:DefaultNever",
+            "path": []
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:type:IPartialEvent",
+            "path": []
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:type:IPushRuleCondition",
+            "path": []
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:type:IWellKnownConfig",
+            "path": []
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:type:InteractiveAuth",
+            "path": []
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:type:Listener",
+            "path": []
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:type:MatrixHttpApi",
+            "path": []
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:type:MatrixScheduler",
+            "path": []
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:type:MemberCountCondition",
+            "path": []
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:type:NonEmptyArray",
+            "path": ["0"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:type:NonEmptyArray",
+            "path": ["1"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:type:OAuthRegistrationRequest",
+            "path": ["[key]"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:type:RelatesToRelationship",
+            "path": []
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:type:TSNamespace",
+            "path": []
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:type:TSNamespaceValue",
+            "path": []
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:type:Tweak",
+            "path": []
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:type:TypedEventEmitter",
+            "path": []
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:type:UIARequest",
+            "path": []
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:type:UIAuthCallback",
+            "path": []
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:type:XOR",
+            "path": []
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "COMPLEX_TYPE",
+            "id": "sdk:type:matrix-js-sdk%2Flib%2Fcrypto-api%2Findex.js%23KeyBackupSession",
+            "path": []
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "MAPPED_TYPE",
+            "id": "sdk:api:MatrixClient/sendMessage",
+            "path": ["content"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "MAPPED_TYPE",
+            "id": "sdk:event:timeline/m.room.message",
+            "path": []
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "MAPPED_TYPE",
+            "id": "sdk:type:ListenerMap",
+            "path": []
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "MAPPED_TYPE",
+            "id": "sdk:type:Without",
+            "path": []
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "MAPPED_TYPE",
+            "id": "sdk:type:Writeable",
+            "path": []
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "OPEN_ANY",
+            "id": "sdk:api:MatrixClient/deactivateAccount",
+            "path": ["auth", "[key]"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "OPEN_ANY",
+            "id": "sdk:api:MatrixClient/deleteDevice",
+            "path": ["auth", "[key]"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "OPEN_ANY",
+            "id": "sdk:api:MatrixClient/deleteMultipleDevices",
+            "path": ["auth", "[key]"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "OPEN_ANY",
+            "id": "sdk:api:MatrixClient/getStateEvent",
+            "path": ["return", "[key]"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "OPEN_ANY",
+            "id": "sdk:api:MatrixClient/requestLoginToken",
+            "path": ["auth", "[key]"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "OPEN_ANY",
+            "id": "sdk:api:MatrixClient/sendReceipt",
+            "path": ["body", "[key]"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "OPEN_ANY",
+            "id": "sdk:api:MatrixClient/sendToDevice",
+            "path": ["contentMap", "[key]"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "OPEN_ANY",
+            "id": "sdk:api:MatrixClient/setPassword",
+            "path": ["authDict", "[key]"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "OPEN_ANY",
+            "id": "sdk:api:MatrixClient/uploadDeviceSigningKeys",
+            "path": ["auth", "[key]"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "OPEN_ANY",
+            "id": "sdk:api:Room/_unstable_getStickyEvents",
+            "path": ["return"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "OPEN_ANY",
+            "id": "sdk:event:account-data/m.policies",
+            "path": ["[key]"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "OPEN_ANY",
+            "id": "sdk:event:account-data/org.matrix.msc3847.policies",
+            "path": ["[key]"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "OPEN_ANY",
+            "id": "sdk:type:AuthDict",
+            "path": ["[key]"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "OPEN_ANY",
+            "id": "sdk:type:Body",
+            "path": ["[key]"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "OPEN_ANY",
+            "id": "sdk:type:Body",
+            "path": []
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "OPEN_ANY",
+            "id": "sdk:type:ICreateRoomOpts",
+            "path": ["initial_state", "[]", "content", "[key]"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "OPEN_ANY",
+            "id": "sdk:type:SendToDeviceContentMap",
+            "path": ["[key]"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "OPEN_ANY",
+            "id": "sdk:type:UIARequest",
+            "path": ["auth", "[key]"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "OPEN_ANY",
+            "id": "sdk:type:UserIdentifier",
+            "path": ["[key]"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "UNKNOWN",
+            "id": "sdk:api:MatrixClient/getExtendedProfile",
+            "path": ["return", "[key]"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "UNKNOWN",
+            "id": "sdk:api:MatrixClient/getExtendedProfileProperty",
+            "path": ["return"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "UNKNOWN",
+            "id": "sdk:api:MatrixClient/patchExtendedProfile",
+            "path": ["profile", "[key]"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "UNKNOWN",
+            "id": "sdk:api:MatrixClient/patchExtendedProfile",
+            "path": ["return", "[key]"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "UNKNOWN",
+            "id": "sdk:api:MatrixClient/setExtendedProfile",
+            "path": ["profile", "[key]"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "UNKNOWN",
+            "id": "sdk:api:MatrixClient/setExtendedProfileProperty",
+            "path": ["value"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "UNKNOWN",
+            "id": "sdk:type:ClientEventHandlerMap",
+            "path": ["userProfileUpdate", "profile", "[key]"]
+        },
+        {
+            "code": "OPAQUE",
+            "detail": "UNKNOWN",
+            "id": "sdk:type:isValidAuthMetadata",
+            "path": ["authMetadata"]
+        },
+        {
+            "code": "OPTIONAL_ENTRY_UNRESOLVED",
+            "detail": "No published declaration at this import path",
+            "id": "matrix-js-sdk/crypto-api"
+        }
+    ],
+    "schemaVersion": 1
+}

@@ -1,0 +1,11 @@
+{
+    "extends": "../../tsconfig.node.json",
+    "compilerOptions": {
+        "strict": true,
+        "noUncheckedIndexedAccess": true,
+        "resolveJsonModule": true,
+        "lib": ["ES2024"],
+        "incremental": false
+    },
+    "include": ["../../src/mcr/**/*.ts"]
+}
