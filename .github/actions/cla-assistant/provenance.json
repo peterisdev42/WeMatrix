@@ -1,0 +1,14 @@
+{
+  "upstream": "step-security/contributor-assistant-github-action",
+  "commit": "b9bd60bf1b766fa48dae03427059187137236239",
+  "license": "Apache-2.0",
+  "noticePresent": false,
+  "hashes": {
+    "LICENSE": "ce9187f6b2f39aea04f14cbdfb779bdff20852154a55641b2c34ac549dc21633",
+    "upstream/persistence.ts": "1ce9fe0671e76e70ece475c756e44e5a8f9e9d48f537df906c66fc8846fb9983",
+    "upstream/package-lock.json": "0ffbea06cea8240e84ca3a13fc7a545fe5babfd164e440888495fc6e5c133544",
+    "cla-persistence.patch": "f937ee90711e477be808ee3f7c0a110896879d71fee8a09a470f44875997f4eb",
+    "dist/persistence.mjs": "af104c86254ac1f3b59d9de35dff7bae66c24fc06d0515b0f6a0d37c073ec02e"
+  },
+  "sourceArchiveSha256": "f0079a22e71246f7c6a6f09fa09d75ad206242a55bec0bfce5c5fc3fead191c6"
+}

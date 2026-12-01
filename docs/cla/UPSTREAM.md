@@ -1,0 +1,9 @@
+# StepSecurity provenance
+
+The vendored persistence routines originate at StepSecurity `contributor-assistant-github-action@b9bd60bf1b766fa48dae03427059187137236239`. The directory `.github/actions/cla-assistant` contains the original persistence source and dependency lock, Apache-2.0 license, the local patch, its compiled-as-ESM output, and SHA-256 provenance. This upstream revision has no standalone NOTICE file. The patch is marked as modified and introduces no runtime npm dependencies. The runtime executes the committed ESM as distributed.
+
+The derived module retains the upstream `signedContributors` shape, append logic, format and Base64 encoding. The guarded caller supplies only validated candidates. The patched read/write ports replace configurable repositories, raw comment/actor commit messages, and the independent Contents API mutations with one fixed-path GitHub GraphQL commit on the expected branch head. A single JSON document holds the compatible signatures array and its evidence, committed atomically. The upstream entrypoint, comment scanner, author collector and rerun code are outside the runtime. The standalone verifier owns `license/cla`.
+
+Upgrade by manually selecting and recording a full commit, comparing upstream persistence and schema, reviewing security changes, and updating hashes and the patch in both repositories. Test exact patch reconstruction, schema round-trip, negative and concurrency assertions, and cross-repository parity before review. The test reconstructs the committed artifact from the source and patch without invoking npm. The upstream npm lock is retained to anchor the original source, with zero runtime install steps for this derivative.
+
+[StepSecurity pinned source](https://github.com/step-security/contributor-assistant-github-action/tree/b9bd60bf1b766fa48dae03427059187137236239)

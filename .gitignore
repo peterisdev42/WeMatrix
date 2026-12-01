@@ -43,3 +43,7 @@ playwright-report/
 
 # Local licensing audit and release evidence
 /artifacts/licensing/
+
+# CLA offline acceptance evidence
+/.build/cla-acceptance/
+/.cla-peer/

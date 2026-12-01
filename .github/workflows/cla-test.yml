@@ -1,0 +1,55 @@
+name: CLA offline acceptance
+
+'on':
+  pull_request:
+    paths: &cla_paths
+      - CLA.md
+      - CLA-PRIVACY.md
+      - CONTRIBUTING.md
+      - docs/cla/**
+      - scripts/cla/**
+      - .github/actions/cla-assistant/**
+      - .github/workflows/cla.yml
+      - .github/workflows/cla-test.yml
+  push:
+    paths: *cla_paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cla-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Fetch matching peer branch as input data
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          repository: ${{ github.repository == 'peterisdev42/WeMatrix' && 'peterisdev42/scad-ai-ide' || 'peterisdev42/WeMatrix' }}
+          ref: ${{ github.head_ref || github.ref_name }}
+          path: .cla-peer
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/cla
+            docs/cla
+            .github/actions/cla-assistant
+            .github/workflows/cla.yml
+            .github/workflows/cla-test.yml
+      - uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Run offline acceptance
+        run: node scripts/cla/acceptance.mjs --offline --report-dir .build/cla-acceptance --peer .cla-peer
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: cla-acceptance
+          path: .build/cla-acceptance/
+          retention-days: 7
