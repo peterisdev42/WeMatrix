@@ -3,15 +3,7 @@
     <Textarea v-else-if="config.widget === 'textarea'" :value="text" :disabled="disabled" :aria-label="label" :required="required" :maxlength="limits.maxLength" :indicator="limits.maxLength !== undefined" autosize @change="change" />
     <Search v-else-if="config.widget === 'search'" :value="text" :disabled="disabled" :placeholder="label" @change="change" @submit="!composing && emit('search', text)" @compositionstart="composing = true" @compositionend="finishComposition" />
     <Stepper v-else-if="config.widget === 'stepper'" :value="finite(value) ? value : 0" :disabled="disabled" :aria-label="label" v-bind="numbers" @change="changeStepper" />
-    <div v-else-if="config.widget === 'slider' || config.widget === 'range-slider'" class="widget-sliders">
-        <Slider :value="slider" :range="config.widget === 'range-slider'" :disabled="disabled" aria-hidden="true" v-bind="numbers" label @change="emit('change', $event)" />
-        <div class="widget-range-inputs">
-            <label v-for="control in sliderControls" :key="control.index">
-                {{ control.label }}
-                <input type="range" :aria-label="control.label" :value="control.value" :min="control.min" :max="control.max" :step="numbers.step ?? 1" :disabled="disabled" @input="adjustSlider(control.index, $event)" />
-            </label>
-        </div>
-    </div>
+    <NativeSlider v-else-if="config.widget === 'slider' || config.widget === 'range-slider'" :value="slider" :range="config.widget === 'range-slider'" :disabled="disabled" :label="label" v-bind="numbers" @change="emit('change', $event)" />
     <div v-else class="widget-input" @compositionstart="composing = true" @compositionend="finishComposition">
         <Input :value="text" :name="config.id" :label="label" :disabled="disabled" :required="required" :maxlength="limits.maxLength" :clearable="config.widget !== 'password'" :type="config.widget === 'password' && !revealed ? 'password' : 'text'" :autocomplete="config.widget === 'password' ? 'new-password' : 'off'" :inputmode="config.widget === 'number' ? 'decimal' : config.widget === 'otp' ? 'numeric' : undefined" @change="change" @enter="addTagIfNeeded" />
         <Button v-if="config.widget === 'password'" variant="text" :disabled="disabled" :aria-pressed="revealed" @click="revealed = !revealed">{{ $t(revealed ? 'widgets.hide' : 'widgets.show') }}</Button>
@@ -41,11 +33,11 @@
 
 <script setup lang="ts">
 import { computed, shallowRef, watch } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { Input, Search, Slider, Stepper, Textarea, Tag, Button } from 'tdesign-mobile-vue'
+import { Input, Search, Stepper, Textarea, Tag, Button } from 'tdesign-mobile-vue'
 import type { FieldProps } from './field'
 import { array, finite, string } from '../core/values'
 import AsyncChoices from './AsyncChoices.vue'
+import NativeSlider from './NativeSlider.vue'
 
 const props = defineProps<FieldProps>()
 const emit = defineEmits<{ change: [value: unknown]; invalid: []; search: [query: string] }>()
@@ -62,26 +54,7 @@ const numbers = computed(() => {
     }
 })
 const limits = computed(() => ('maxLength' in props.config.props ? props.config.props : {}))
-const { t } = useI18n()
 const slider = computed(() => (finite(props.value) ? props.value : array(finite)(props.value) ? props.value : 0))
-const sliderControls = computed(() => {
-    const min = numbers.value.min ?? 0
-    const max = numbers.value.max ?? 100
-    if (!Array.isArray(slider.value)) return [{ index: 0, min, max, value: slider.value, label: props.label }]
-    const lower = slider.value[0] ?? min
-    const upper = slider.value[1] ?? max
-    return [
-        { index: 0, min, max: upper, value: lower, label: t('widgets.rangeStart') },
-        { index: 1, min: lower, max, value: upper, label: t('widgets.rangeEnd') },
-    ]
-})
-function adjustSlider(index: number, event: Event) {
-    if (props.disabled || !(event.target instanceof HTMLInputElement)) return
-    const value = event.target.valueAsNumber
-    if (!finite(value)) return
-    if (Array.isArray(slider.value)) emit('change', index === 0 ? [value, slider.value[1]] : [slider.value[0], value])
-    else emit('change', value)
-}
 watch(
     () => props.value,
     (value) => {
@@ -132,17 +105,6 @@ function addTag() {
 </script>
 
 <style scoped>
-.widget-range-inputs label {
-    display: grid;
-    grid-template-columns: minmax(4rem, 1fr) minmax(4rem, 2fr);
-    align-items: center;
-    gap: 8px;
-}
-.widget-range-inputs input {
-    width: 100%;
-    min-height: 44px;
-    accent-color: var(--accent);
-}
 .widget-input {
     min-width: 0;
 }

@@ -17,13 +17,7 @@ declare module 'vue-router' {
 }
 
 const galleryPage = () => import('@/pages/WidgetGalleryPage.vue')
-const galleryRoutes = [
-    { path: '/setting/debug/widgets', name: 'widget-gallery', component: galleryPage },
-    { path: '/setting/debug/widgets/category/:category', name: 'widget-gallery-category', component: galleryPage },
-    { path: '/setting/debug/widgets/play/:widget', name: 'widget-gallery-playground', component: galleryPage },
-    { path: '/setting/debug/widgets/demo/:demo', name: 'widget-gallery-infrastructure', component: galleryPage },
-    { path: '/setting/debug/widgets/scenario/:scenario', name: 'widget-gallery-scenario', component: galleryPage },
-]
+const galleryRoute = { path: '/setting/debug/widgets', name: 'widget-gallery', component: galleryPage }
 const homeTabs = ['message', 'space', 'discover', 'me'] as const
 const entryKey = 'wematrixEntry'
 const resetKey = 'wematrixReset'
@@ -57,7 +51,7 @@ export function createAppRouter(pinia: Pinia, history: RouterHistory = createWeb
 
     const router = createRouter({
         history,
-        routes: [...galleryRoutes, { path: '/', redirect: { name: 'message' } }, { path: '/login', name: 'login', component: LoginPage }, ...homeTabs.map((tab) => ({ path: `/${tab}`, name: tab, component: HomePage, props: { tab } })), { path: '/create/room', name: 'create-room', component: CreateConversationPage, props: { kind: 'room' } }, { path: '/create/space', name: 'create-space', component: CreateConversationPage, props: { kind: 'space' } }, { path: '/room/:roomId', name: 'room', component: RoomPage, props: true }, { path: '/discover/:roomId', name: 'public-room', component: DetailsPage, props: (route) => ({ kind: 'room', id: route.params.roomId }) }, { path: '/user/:userId', name: 'user', component: DetailsPage, props: (route) => ({ kind: 'user', id: route.params.userId }) }, { path: '/setting/:category?', name: 'setting', component: SettingsPage, props: (route) => ({ category: route.params.category, id: typeof route.query.id === 'string' ? route.query.id : undefined, eventId: typeof route.query.event === 'string' ? route.query.event : undefined }) }, { path: '/:pathMatch(.*)*', redirect: { name: 'message' } }],
+        routes: [galleryRoute, { path: '/', redirect: { name: 'message' } }, { path: '/login', name: 'login', component: LoginPage }, ...homeTabs.map((tab) => ({ path: `/${tab}`, name: tab, component: HomePage, props: { tab } })), { path: '/create/room', name: 'create-room', component: CreateConversationPage, props: { kind: 'room' } }, { path: '/create/space', name: 'create-space', component: CreateConversationPage, props: { kind: 'space' } }, { path: '/room/:roomId', name: 'room', component: RoomPage, props: true }, { path: '/discover/:roomId', name: 'public-room', component: DetailsPage, props: (route) => ({ kind: 'room', id: route.params.roomId }) }, { path: '/user/:userId', name: 'user', component: DetailsPage, props: (route) => ({ kind: 'user', id: route.params.userId }) }, { path: '/setting/:category?', name: 'setting', component: SettingsPage, props: (route) => ({ category: route.params.category, id: typeof route.query.id === 'string' ? route.query.id : undefined, eventId: typeof route.query.event === 'string' ? route.query.event : undefined }) }, { path: '/:pathMatch(.*)*', redirect: { name: 'message' } }],
     })
 
     router.beforeEach((to) => {

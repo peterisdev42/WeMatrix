@@ -1,14 +1,14 @@
 <template>
     <div v-if="state.visible && !config" role="status" class="widget-error" data-widget-invalid>{{ $t('widgets.invalidConfig') }}</div>
     <div v-else-if="state.visible && config" :data-widget-id="config.widget" :data-widget-layout="config.combo.layout" :data-widget-editor="editor" :data-widget-variant="'variant' in config.combo ? config.combo.variant : undefined" :aria-busy="state.readStatus === 'loading' || state.writeStatus === 'pending'" :data-widget-focused="state.focused || undefined" :data-widget-required="state.required || undefined" :data-widget-dirty="state.dirty || undefined" @focusout="blur">
-        <WidgetCell :label="config.label" :description="config.description" :icon="config.icon" :required="state.required" :layout="config.combo.layout" :interactive="trigger" :indicator="indicator" @activate="activate">
-            <template v-if="config.combo.layout === 'cell' && !native && (inline || field || definition?.kind === 'information')" #note>
+        <WidgetCell :label="config.label" :description="config.description" :icon="config.icon" :required="state.required" :layout="config.combo.layout" :interactive="trigger" :href="config.widget === 'external-link' && editable ? config.value : undefined" :indicator="indicator" @activate="activate">
+            <template v-if="(config.combo.layout === 'cell' && native) || (inline && compact) || (!inline && field) || definition?.kind === 'information'" #note>
                 <WidgetField v-if="inline" :config="config" :combo="config.combo" :value="current" :label="config.label" :disabled="!editable" :required="state.required" @change="change" @invalid="invalid = true" @search="request('search', session?.id, definition?.sensitive ? undefined : $event)" />
                 <InformationWidget v-else-if="definition?.kind === 'information' && state.readStatus === 'idle'" :config="config" :enabled="editable" @copy="copy" />
                 <span v-else-if="field && state.readStatus === 'idle'">{{ summary }}</span>
             </template>
 
-            <template v-if="config.combo.layout !== 'cell' || native || config.widget === 'swipe-action'">
+            <template v-if="config.combo.layout !== 'cell' || native || (inline && !compact) || config.widget === 'swipe-action'" #default>
                 <NativeFiles v-if="native && (config.widget === 'file-picker' || config.widget === 'media-picker')" :label="$t('widgets.chooseFile')" :limits="config.props" :multiple="config.widget === 'media-picker' || config.props.multiple" :disabled="!editable" @open="start" @cancel="close(true)" @files="nativeFiles" @invalid="invalid = true" />
                 <WidgetField v-else-if="inline" :config="config" :combo="config.combo" :value="current" :label="config.label" :disabled="!editable" :required="state.required" @change="change" @invalid="invalid = true" @search="request('search', session?.id, definition?.sensitive ? undefined : $event)" />
                 <InformationWidget v-else-if="definition?.kind === 'information' && state.readStatus === 'idle'" :config="config" :enabled="editable" @copy="copy" />
@@ -34,11 +34,9 @@
             <div v-for="message in state.feedback" :key="message.messageKey" :role="message.severity === 'error' ? 'alert' : 'status'">{{ $t(message.messageKey) }}</div>
             <Button v-if="manual && editing" :disabled="invalid || !requiredValid" @click="commit">{{ $t('widgets.save') }}</Button>
         </div>
-        <EditorHost v-if="isModal && session" :request-id="session.id" :label="config.label" :editor="field ? editor : menu ? 'sheet' : 'dialog'" :pending="state.writeStatus === 'pending' || checking" :invalid="invalid || conflict || !requiredValid || (confirmation?.confirmation?.kind === 'typed-confirm' && typed !== confirmation.confirmation.text)" :destructive="confirmation?.confirmation?.kind === 'destructive' || confirmation?.confirmation?.kind === 'typed-confirm'" :menu="menu" @cancel="close(true)" @confirm="field ? commit() : confirmAction()">
+        <NativeChoiceOverlay v-if="isModal && session && nativeChoice" :config="config" :menu="menu" :request-id="session.id" @select="chooseNative" @path="finishNative" @cancel="!confirmation && close(true)" />
+        <EditorHost v-else-if="isModal && session" :request-id="session.id" :label="config.label" :editor="field ? editor : menu ? 'sheet' : 'dialog'" :pending="state.writeStatus === 'pending' || checking" :invalid="invalid || conflict || !requiredValid || (confirmation?.confirmation?.kind === 'typed-confirm' && typed !== confirmation.confirmation.text)" :destructive="confirmation?.confirmation?.kind === 'destructive' || confirmation?.confirmation?.kind === 'typed-confirm'" @cancel="close(true)" @confirm="field ? commit() : confirmAction()">
             <WidgetField v-if="field" :config="config" :combo="config.combo" :value="current" :label="config.label" :disabled="!editable" :required="state.required" @change="change" @invalid="invalid = true" @search="request('search', session.id, definition?.sensitive ? undefined : $event)" />
-            <template v-else-if="menu && config.widget === 'action-menu'">
-                <Button v-for="item in config.value" :key="item.actionId" block variant="text" @click="pickAction(item)">{{ $t('widgets.actions.' + item.actionId.split('.').pop()) }}</Button>
-            </template>
             <template v-else-if="confirmation?.confirmation">
                 <p>{{ confirmation.confirmation.message }}</p>
                 <Input v-if="confirmation.confirmation.kind === 'typed-confirm'" :label="$t('widgets.typeToConfirm', { text: confirmation.confirmation.text })" :value="typed" :disabled="checking" @change="typed = String($event)" />
@@ -58,12 +56,13 @@ import { initialState } from '../core/contracts'
 import { registry } from '../core/registry'
 import { createSession, widgetRequestId } from '../core/session'
 import { canEdit, hasValue, isWidgetConfig, validateValue } from '../core/validation'
-import { action, cloneValue, equalValue, inspectValue } from '../core/values'
+import { action, cloneValue, equalValue, file, flattenChoices, object, scalar } from '../core/values'
 import InformationWidget from '../implementations/InformationWidget.vue'
 import NativeFiles from '../implementations/NativeFiles.vue'
 import WidgetCell from './WidgetCell.vue'
 import WidgetField from './WidgetField.vue'
 import EditorHost from './EditorHost.vue'
+import NativeChoiceOverlay from './NativeChoiceOverlay.vue'
 import { widgetAdapters } from './adapters'
 
 const props = defineProps<{ config: unknown; state?: WidgetState; pageRequest?: string }>()
@@ -76,6 +75,7 @@ const state = computed(() => props.state ?? initialState)
 const editable = computed(() => Boolean(config.value) && canEdit(state.value))
 const field = computed(() => definition.value?.kind === 'field' || definition.value?.kind === 'custom')
 const editor = computed(() => config.value?.combo.editor ?? 'none')
+const compact = computed(() => config.value?.combo.layout === 'cell' && ['switch', 'checkbox', 'stepper', 'duration'].some((id) => id === config.value?.widget))
 const inline = computed(() => field.value && editor.value === 'inline' && canEdit({ ...state.value, writeStatus: 'idle' }))
 const native = computed(() => field.value && editor.value === 'native' && editable.value)
 const session = shallowRef<ReturnType<typeof createSession>>()
@@ -100,9 +100,25 @@ const summary = computed(() => {
     if (value === undefined || value === null) return t('widgets.empty')
     if (definition.value?.sensitive) return '••••••'
     if (typeof value === 'boolean') return t(value ? 'widgets.on' : 'widgets.off')
-    if (Array.isArray(value) || typeof value === 'object') return JSON.stringify(inspectValue(value))
-    const options = config.value?.props
-    if (options && 'options' in options) return options.options.find((item) => item.value === value)?.label ?? String(value)
+    const properties = config.value?.props
+    if (properties && 'options' in properties) {
+        const options = flattenChoices(properties.options)
+        const label = (item: unknown) => options.find(({ option }) => option.value === item)?.option.label ?? String(item)
+        if (scalar(value)) return label(value)
+        if (Array.isArray(value) && value.every(scalar)) return value.map(label).join(' · ')
+    }
+    if (file(value)) return value.name
+    if (Array.isArray(value)) {
+        if (!value.length) return t('widgets.empty')
+        if (value.every(file)) return value.map((item) => item.name).join('、')
+        return t('widgets.itemCount', { count: value.length })
+    }
+    if (object(value)) {
+        if (typeof value.start === 'string' && typeof value.end === 'string') return value.start + ' – ' + value.end
+        if (typeof value.name === 'string') return value.name
+        if (value.unlimited === true) return t('widgets.unlimited')
+        return t('widgets.itemCount', { count: Object.keys(value).length })
+    }
     return String(value)
 })
 const trigger = computed(() => editable.value && Boolean((field.value && ['dialog', 'sheet', 'page'].includes(editor.value)) || definition.value?.kind === 'navigation' || (definition.value?.kind === 'action' && config.value?.combo.layout === 'cell' && config.value.widget !== 'swipe-action')))
@@ -121,6 +137,11 @@ const indicator = computed(() => {
     }
 })
 const isModal = computed(() => Boolean(session.value) && (!field.value || ['dialog', 'sheet', 'page'].includes(editor.value)))
+const nativeChoice = computed(() => {
+    const record = config.value
+    if (!record) return false
+    return menu.value || record.widget === 'cascade-select' || record.widget === 'date-range' || ('variant' in record.combo && ((record.widget === 'single-select' && record.combo.variant === 'action-sheet') || (record.widget === 'date' && record.combo.variant === 'calendar')))
+})
 const page = computed(() => field.value && editor.value === 'page')
 const manual = computed(() => inline.value && ['on-confirm', 'manual'].includes(config.value?.intent ?? 'none'))
 const reason = computed(() => state.value.reasonKey || (state.value.availability !== 'available' ? 'widgets.' + state.value.availability : state.value.access !== 'editable' ? 'widgets.' + state.value.access : ''))
@@ -162,6 +183,24 @@ function close(cancel: boolean) {
     if (cancel) request('cancel', active.id)
     request('close', active.id)
     if (page.value) adapters.closePage?.(active.id)
+}
+function finishNative(value: unknown) {
+    change(value)
+    if (invalid.value) {
+        close(true)
+        invalid.value = true
+    } else commit()
+}
+function chooseNative(index: number) {
+    const record = config.value
+    if (record?.widget === 'action-menu') {
+        const item = record.value?.[index]
+        if (item) pickAction(item)
+    }
+    if (record?.widget === 'single-select') {
+        const option = record.props.options[index]
+        if (option && !option.disabled) finishNative(option.value)
+    }
 }
 function send(value: unknown, id: string) {
     const record = config.value

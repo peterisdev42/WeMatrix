@@ -1,5 +1,5 @@
 export { default as WidgetRenderer } from './components/WidgetRenderer.vue'
-export { default as WidgetCellGroup } from './components/WidgetCellGroup.vue'
+export { default as WidgetCellGroup } from '@/components/SettingsGroup.vue'
 export { widgetAdapters, type WidgetAdapters } from './components/adapters'
 export { registry, catalog, defaultConfig, isWidgetId, resolveWidgetId, type WidgetConfig, type WidgetId, type ValueOf, type PropsOf, type ComboOf } from './core/registry'
 export { isWidgetConfig } from './core/validation'

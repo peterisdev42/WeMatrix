@@ -1,8 +1,8 @@
 {
     "ActionSheet": {
-        "status": "composed",
+        "status": "mapped",
         "widgets": ["single-select", "action-menu"],
-        "reason": "The controlled editor uses Popup with accessible TDesign buttons so selection updates the draft and only host confirmation commits it.",
+        "reason": "原生组件直接参与实际 Widget 交互。逐项绑定与必要适配见 native-mapping.json 及 native-exceptions.json。",
         "reviewed": true
     },
     "ActionSheetPlugin": {
@@ -51,9 +51,9 @@
         "reviewed": true
     },
     "Cascader": {
-        "status": "composed",
+        "status": "mapped",
         "widgets": ["cascade-select"],
-        "reason": "A RadioGroup composition provides accessible full path updates within a single controlled editor overlay.",
+        "reason": "原生组件直接参与实际 Widget 交互。逐项绑定与必要适配见 native-mapping.json 及 native-exceptions.json。",
         "reviewed": true
     },
     "Cell": {
@@ -249,9 +249,9 @@
         "reviewed": true
     },
     "Link": {
-        "status": "composed",
+        "status": "mapped",
         "widgets": ["external-link"],
-        "reason": "The Cell emits a validated URL intent, with host-owned link opening policy.",
+        "reason": "原生组件直接参与实际 Widget 交互。逐项绑定与必要适配见 native-mapping.json 及 native-exceptions.json。",
         "reviewed": true
     },
     "List": {
@@ -509,9 +509,9 @@
         "reviewed": true
     },
     "TreeSelect": {
-        "status": "composed",
+        "status": "mapped",
         "widgets": ["tree-select"],
-        "reason": "A flattened TDesign Button composition retains nested labels and disabled ancestry beyond the three levels of the installed TreeSelect.",
+        "reason": "原生组件直接参与实际 Widget 交互。逐项绑定与必要适配见 native-mapping.json 及 native-exceptions.json。",
         "reviewed": true
     },
     "Typography": {
@@ -520,9 +520,9 @@
         "reviewed": true
     },
     "Upload": {
-        "status": "composed",
+        "status": "mapped",
         "widgets": ["file-upload", "avatar-upload", "image-upload"],
-        "reason": "The public Upload API was reviewed. NativeFiles with an injected adapter preserves request IDs, per-entry cancellation and isolated local previews.",
+        "reason": "原生组件直接参与实际 Widget 交互。逐项绑定与必要适配见 native-mapping.json 及 native-exceptions.json。",
         "reviewed": true
     },
     "version": {

@@ -1,78 +1,32 @@
 <template>
-    <div class="widget-cell" :class="'widget-cell--' + layout">
-        <Cell v-if="layout !== 'standalone'" class="widget-cell-row" :bordered="bordered ?? true" :title="label" :description="description" :required="required" :hover="interactive" :role="interactive ? 'button' : undefined" :tabindex="interactive ? 0 : undefined" @click="activate($event.e)" @keydown.enter.self="activate" @keydown.space.self="activate">
-            <template v-if="icon" #left-icon><component :is="leading[icon]" aria-hidden="true" /></template>
-
-            <template v-if="$slots.note" #note
-                ><div class="widget-cell-note"><slot name="note" /></div
-            ></template>
-            <template v-if="indicator && interactive" #right-icon><component :is="trailing[indicator]" class="widget-indicator" aria-hidden="true" :data-indicator="indicator" /></template>
-        </Cell>
-        <div v-if="$slots.default" class="widget-cell-content"><slot /></div>
-    </div>
+    <AppCell v-if="layout !== 'standalone'" :title="label" :description="description" :required="required" :action="interactive && !href" :arrow="interactive && indicator === 'arrow'" wrap @select="emit('activate')">
+        <template v-if="href" #title><Link :href="href" :content="label" target="_blank" rel="noopener noreferrer" @click.prevent="emit('activate')" /></template>
+        <template v-if="icon" #leftIcon><AppIcon class="widget-icon" :name="leading[icon]" size="20px" /></template>
+        <template v-if="$slots.note" #note><slot name="note" /></template>
+        <template v-if="interactive && indicator && indicator !== 'arrow'" #rightIcon><AppIcon :name="trailing[indicator]" size="20px" /></template>
+    </AppCell>
+    <div v-if="$slots.default" class="widget-content"><slot /></div>
 </template>
 
 <script setup lang="ts">
-import { Cell } from 'tdesign-mobile-vue'
-import { ArrowRightIcon, CalendarIcon, CopyIcon, DownloadIcon, EditIcon, FileIcon, InfoCircleIcon, LinkIcon, ShareIcon } from 'tdesign-icons-vue-next'
-const props = defineProps<{ label: string; description?: string; required?: boolean; icon?: 'info' | 'edit' | 'file' | 'calendar' | 'link'; indicator?: 'arrow' | 'link' | 'copy' | 'download' | 'share'; interactive?: boolean; layout: 'cell' | 'expanded' | 'standalone'; bordered?: boolean }>()
+import { Link } from 'tdesign-mobile-vue'
+import AppCell from '@/components/AppCell.vue'
+import AppIcon from '@/components/AppIcon.vue'
+import type { IconName } from '@/icons'
+defineProps<{ label: string; description?: string; required?: boolean; icon?: keyof typeof leading; indicator?: 'arrow' | keyof typeof trailing; interactive?: boolean; href?: string; layout: 'cell' | 'expanded' | 'standalone' }>()
 const emit = defineEmits<{ activate: [] }>()
-const leading = { info: InfoCircleIcon, edit: EditIcon, file: FileIcon, calendar: CalendarIcon, link: LinkIcon }
-const trailing = { arrow: ArrowRightIcon, link: LinkIcon, copy: CopyIcon, download: DownloadIcon, share: ShareIcon }
-function activate(event: Event) {
-    if (!props.interactive) return
-    if (event instanceof KeyboardEvent) event.preventDefault()
-    emit('activate')
-}
+const leading = { info: 'info-circle', edit: 'edit', file: 'file', calendar: 'calendar', link: 'link' } as const satisfies Record<string, IconName>
+const trailing = { link: 'link', copy: 'file-copy', download: 'download', share: 'share' } as const satisfies Record<string, IconName>
 </script>
 
 <style scoped>
-.widget-cell {
+.widget-icon {
+    color: var(--accent);
+}
+.widget-content {
     min-width: 0;
+    padding: 0 16px 12px;
     background: var(--surface);
-}
-.widget-cell-row {
-    min-height: 44px;
-    box-sizing: border-box;
-}
-.widget-cell-note {
-    min-width: 0;
     overflow-wrap: anywhere;
-}
-.widget-cell-row :deep(.t-cell__title),
-.widget-cell-row :deep(.t-cell__note) {
-    min-width: 0;
-    overflow-wrap: anywhere;
-}
-.widget-cell-row :deep(.t-cell__note) {
-    flex: 0 1 auto;
-    min-width: min(8ch, 35%);
-    max-width: 48%;
-}
-.widget-cell-row :deep(.t-cell__title) {
-    flex: 1 1 50%;
-}
-.widget-cell-row :deep(.t-cell__title-text) {
-    white-space: normal;
-}
-.widget-cell-content {
-    min-width: 0;
-    padding: 8px 16px;
-    overflow-wrap: anywhere;
-}
-.widget-cell--standalone .widget-cell-content {
-    padding-inline: 0;
-}
-@media (max-width: 420px) {
-    .widget-cell-row:has(.widget-cell-note :deep(input)),
-    .widget-cell-row:has(.widget-cell-note :deep(.t-segmented)) {
-        flex-wrap: wrap;
-    }
-    .widget-cell-row:has(.widget-cell-note :deep(input)) :deep(.t-cell__note),
-    .widget-cell-row:has(.widget-cell-note :deep(.t-segmented)) :deep(.t-cell__note) {
-        flex-basis: 100%;
-        max-width: 100%;
-        text-align: start;
-    }
 }
 </style>

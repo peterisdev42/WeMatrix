@@ -1,0 +1,9 @@
+[
+    { "component": "Picker", "reason": "滚轮原生实现以 TouchEvent 处理滚动和点选。", "adaptation": "使用官方 option 插槽把每个原选项内容设为按钮，提供桌面点选及键盘，保留原滚轮和统一确认。" },
+    { "component": "DateTimePicker", "reason": "1.17.2 没有范围模式，内部滚轮只处理触摸；空按钮标签会回退到默认文案。官方 time-only 示例支持 [null, 'minute']，发布类型遗漏 null。", "adaptation": "时间和日期时间范围使用两组原生滚轮；统一确认栏隐藏内建工具栏。原有滚轮选项接收桌面点选，键盘可调整最细粒度列；沿用已有时区后缀。" },
+    { "component": "Slider", "reason": "1.17.2 没有滑块手柄插槽，也未实现手柄键盘事件。", "adaptation": "给真实原生手柄补充 ARIA、焦点与方向键处理。鼠标点击和触摸拖动保留库行为。" },
+    { "component": "Dialog", "reason": "1.17.2 不向 Dialog 主容器转发 role 和 tabindex。", "adaptation": "通过公开的 class 和 content 插槽找到原生表面，仅补充语义、焦点限制与 Escape。按钮和遮罩继续使用原生实现。" },
+    { "component": "ActionSheet / Cascader / Calendar", "reason": "弹层缺少统一的可访问命名和焦点入口。", "adaptation": "通过 Popup 的配置或原生标题槽补充角色、可访问名称与关闭后焦点还原。" },
+    { "component": "Upload", "reason": "上传目的地由业务宿主决定，Gallery 需要在本地选择和验证文件。", "adaptation": "使用 Upload 的 files、select-change、remove 和 preview 保持受控列表，关闭默认网络上传，请求走现有 Widget adapter。" },
+    { "component": "TreeSelect", "reason": "原生组件值为当前导航路径与当前列值，Widget 契约保存叶项 ID。", "adaptation": "把选项路径转换为原生值，叶项变更时转换回原契约；多选时保留其它分支已选值。" }
+]

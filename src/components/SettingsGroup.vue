@@ -23,6 +23,9 @@ defineProps<{ title?: string }>()
     margin: 0;
     border-radius: var(--app-cell-card-radius);
 }
+.settings-group :deep(.t-cell-group > [data-widget-id]:not(:last-child)) {
+    border-block-end: 1px solid var(--line);
+}
 .settings-group :deep(.t-cell__title) {
     font-size: 15px;
 }

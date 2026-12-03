@@ -1,25 +1,19 @@
 <template>
-    <NativeFiles :label="$t(single && current.length ? 'widgets.replace' : 'widgets.chooseFile')" :limits="{ ...fileProps, maxFiles: single ? 1 : fileProps.maxFiles }" :multiple="!single" :disabled="disabled" @files="add" @invalid="emit('invalid')" />
-    <List>
-        <div v-for="item in current" :key="item.id" class="widget-attachment">
-            <Avatar v-if="config.widget === 'avatar-upload'" :image="previews[item.id]" :alt="item.name">{{ item.name.slice(0, 2) }}</Avatar>
-            <img v-else-if="previews[item.id]" class="widget-thumbnail" :src="previews[item.id]" :alt="item.name" />
-            <span>{{ item.name }} · {{ $t('widgets.uploadStatus.' + item.status) }}</span>
-            <Progress v-if="item.progress !== undefined" :percentage="item.progress" />
-            <Button v-if="item.status === 'uploading'" variant="text" @click="cancel(item.id)">{{ $t('widgets.cancel') }}</Button>
-            <Button v-if="item.status === 'failed' || item.status === 'canceled'" variant="text" @click="upload(item)">{{ $t('widgets.retry') }}</Button>
-            <Button variant="text" :disabled="disabled" @click="remove(item.id)">{{ $t('widgets.remove') }}</Button>
-        </div>
-    </List>
+    <Upload :files="files" :theme="config.widget === 'file-upload' ? 'list' : 'grid'" :accept="fileProps.accept" :multiple="!single" :max="single ? 1 : fileProps.maxFiles" :size-limit="fileProps.maxBytes === undefined ? undefined : { size: fileProps.maxBytes, unit: 'B' }" :auto-upload="false" :disabled="disabled" @select-change="add" @remove="removeFile" @preview="retry">
+        <template #addContent
+            ><button type="button" class="widget-upload-button" :disabled="disabled">{{ $t('widgets.chooseFile') }}</button></template
+        >
+    </Upload>
 </template>
 
 <script setup lang="ts">
 import { computed, inject, onBeforeUnmount, shallowRef, watch } from 'vue'
-import { Avatar, Button, List, Progress } from 'tdesign-mobile-vue'
+import { Upload } from 'tdesign-mobile-vue'
+import type { UploadFile, UploadRemoveContext } from 'tdesign-mobile-vue'
 import type { Attachment } from '../core/contracts'
 import { array, attachment } from '../core/values'
 import { widgetAdapters } from '../components/adapters'
-import NativeFiles from './NativeFiles.vue'
+import { matchesFile } from '../core/validation'
 import type { FieldProps } from './field'
 
 const props = defineProps<FieldProps>()
@@ -34,6 +28,17 @@ const fileProps = computed(() => {
 const current = shallowRef<Attachment[]>([])
 const jobs = new Map<string, AbortController>()
 const previews = shallowRef<Record<string, string>>({})
+const files = computed<UploadFile[]>(() =>
+    current.value.map((item) => ({
+        name: item.name,
+        size: item.size,
+        raw: item.file,
+        type: item.type,
+        url: previews.value[item.id],
+        status: item.status === 'done' ? 'success' : item.status === 'uploading' ? 'progress' : item.status === 'queued' ? 'waiting' : 'fail',
+        percent: item.progress,
+    })),
+)
 let sequence = 0
 watch(
     () => props.value,
@@ -59,11 +64,11 @@ function patch(id: string, update: Partial<Attachment>) {
 function add(files: File[]) {
     if (props.disabled) return
     const existing = single.value ? [] : current.value
-    if (existing.length + files.length > (fileProps.value.maxFiles ?? Infinity)) {
+    if (existing.length + files.length > (single.value ? 1 : (fileProps.value.maxFiles ?? Infinity)) || files.some((file) => !matchesFile(file, { ...fileProps.value }))) {
         emit('invalid')
         return
     }
-    if (single.value) current.value.forEach((item) => cancel(item.id))
+    if (single.value) current.value.forEach((item) => jobs.get(item.id)?.abort())
     const added = files.map((file): Attachment => {
         const id = 'upload-' + ++sequence
         if (['image/png', 'image/jpeg', 'image/webp', 'image/gif'].includes(file.type)) {
@@ -98,15 +103,16 @@ async function upload(item: Attachment) {
         if (jobs.get(item.id) === controller) jobs.delete(item.id)
     }
 }
-function cancel(id: string) {
-    jobs.get(id)?.abort()
-    jobs.delete(id)
-    patch(id, { status: 'canceled' })
+function removeFile({ index }: UploadRemoveContext) {
+    const item = index === undefined ? undefined : current.value[index]
+    if (!item || props.disabled) return
+    jobs.get(item.id)?.abort()
+    jobs.delete(item.id)
+    publish(current.value.filter((entry) => entry.id !== item.id))
 }
-function remove(id: string) {
-    jobs.get(id)?.abort()
-    jobs.delete(id)
-    publish(current.value.filter((item) => item.id !== id))
+function retry({ index }: { index: number }) {
+    const item = current.value[index]
+    if (item?.status === 'failed') void upload(item)
 }
 onBeforeUnmount(() => {
     for (const controller of jobs.values()) controller.abort()
@@ -115,13 +121,12 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.widget-attachment {
+.widget-upload-button {
+    min-height: 44px;
+    border: 0;
     padding: 8px;
-    overflow-wrap: anywhere;
-}
-.widget-thumbnail {
-    width: 64px;
-    height: 64px;
-    object-fit: cover;
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
 }
 </style>

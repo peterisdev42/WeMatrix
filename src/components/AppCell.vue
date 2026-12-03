@@ -1,7 +1,9 @@
 <template>
-    <t-cell class="app-cell" :class="{ 'app-cell--single': !descriptionText }" :title="href ? undefined : title" v-bind="descriptionText ? { description: descriptionText } : {}" align="middle" :arrow="arrow" :hover="selectable || Boolean(href)" :role="checkbox ? 'checkbox' : link ? 'link' : action ? 'button' : undefined" :aria-checked="checkbox?.checked" :tabindex="selectable ? 0 : undefined" @click="select" @keydown.enter="select" @keydown.space="onSpace">
-        <template v-if="href" #title>
-            <a class="app-cell__link" :href="href" target="_blank" rel="noopener noreferrer">{{ title }}</a>
+    <t-cell class="app-cell" :class="{ 'app-cell--single': !descriptionText && !wrap }" :title="href || $slots.title ? undefined : title" v-bind="descriptionText ? { description: descriptionText } : {}" align="middle" :arrow="arrow" :required="required" :hover="selectable || Boolean(href)" :role="checkbox ? 'checkbox' : link ? 'link' : action ? 'button' : undefined" :aria-checked="checkbox?.checked" :tabindex="selectable ? 0 : undefined" @click="select" @keydown.enter="select" @keydown.space="onSpace">
+        <template v-if="href || $slots.title" #title>
+            <slot name="title"
+                ><a v-if="href" class="app-cell__link" :href="href" target="_blank" rel="noopener noreferrer">{{ title }}</a></slot
+            >
         </template>
         <template v-if="$slots.leftIcon" #left-icon><slot name="leftIcon" /></template>
         <template v-if="$slots.note" #note
@@ -14,7 +16,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-const props = defineProps<{ title: string; description?: string; action?: boolean; checkbox?: { checked: boolean }; arrow?: boolean; link?: boolean; href?: string }>()
+const props = defineProps<{ title: string; description?: string; action?: boolean; checkbox?: { checked: boolean }; arrow?: boolean; link?: boolean; href?: string; wrap?: boolean; required?: boolean }>()
 const emit = defineEmits<{ select: [] }>()
 const selectable = computed(() => props.action || Boolean(props.checkbox))
 const descriptionText = computed(() => props.description?.trim() || undefined)

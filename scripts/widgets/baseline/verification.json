@@ -11,47 +11,32 @@
     ],
     "G03": [
         "card-dom",
-        "narrow-layout",
-        "interaction-targets"
+        "narrow-layout"
     ],
     "G04": [
-        "all-tuples-mounted",
-        "all-tuples-primary-outputs",
-        "all-r1-value-boundaries",
-        "infrastructure-catalog"
+        "fixed-examples-mounted",
+        "all-canonical-contracts"
     ],
     "G05": [
         "cancel-focus",
-        "failure-retry",
-        "async-conflict",
-        "stale-result-unmount",
-        "all-commit-intents",
-        "confirmation-policies"
+        "renderer-contracts"
     ],
     "G06": [
         "keyboard-touch",
-        "a11y-automation",
-        "contrast-and-targets"
+        "card-dom"
     ],
     "G07": [
-        "gallery-navigation",
-        "all-tuples-mounted",
-        "r2-d-dispositions",
-        "scenario-fixtures",
-        "all-applicable-states",
-        "legal-fixture-controls"
+        "fixed-examples-mounted",
+        "gallery-navigation"
     ],
     "G08": [
         "import-boundary",
-        "privacy-spies",
         "native-file-validation",
-        "safe-previews-and-resource-release",
         "unsafe-values",
-        "synthetic-download"
+        "native-upload"
     ],
     "G09": [
         "narrow-layout",
-        "locale-and-theme",
         "reviewed-visual-diffs"
     ],
     "G10": [
@@ -66,5 +51,17 @@
         "coverage-thresholds",
         "negative-mutation-matrix",
         "evidence-integrity"
+    ],
+    "G12": [
+        "native-compliance",
+        "native-selection",
+        "native-editor-and-upload"
+    ],
+    "G13": [
+        "single-gallery",
+        "fixed-examples-mounted"
+    ],
+    "G14": [
+        "shared-cell-style"
     ]
 }

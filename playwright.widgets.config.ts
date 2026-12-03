@@ -8,7 +8,7 @@ export default defineConfig({
     testMatch: 'widgets.spec.ts',
     forbidOnly: true,
     updateSnapshots: 'none',
-    snapshotPathTemplate: '{testDir}/widget-snapshots/{projectName}/{arg}{ext}',
+    snapshotPathTemplate: '{testDir}/widget-gallery-snapshots/{projectName}/{arg}{ext}',
     retries: 0,
     workers: 4,
     timeout: 180_000,

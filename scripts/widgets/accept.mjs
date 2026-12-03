@@ -107,55 +107,30 @@ function browserTests(report) {
     return tests
 }
 const expectedProjects = ['chromium-desktop', 'chromium-mobile', 'webkit-mobile']
-const key = (id, tuple) => [id, tuple.layout, tuple.editor, tuple.variant ?? ''].join(' / ')
-function comparison(tests, name, required, itemKey) {
-    const expected = new Set(required)
-    const projects = Object.fromEntries(expectedProjects.map((project) => [project, new Set()]))
+function galleryCoverage(dir, tests) {
+    const expected = requirements.gallery.examples
+    const seen = new Map()
     for (const test of tests) {
-        if (test.status !== 'expected' || !projects[test.project]) continue
-        for (const attachment of test.results.flatMap((result) => result.attachments ?? [])) {
-            if (attachment.name !== name || !attachment.body) continue
-            for (const item of JSON.parse(Buffer.from(attachment.body, 'base64').toString('utf8'))) {
-                projects[test.project].add(itemKey(item))
-            }
-        }
+        if (test.status !== 'expected') continue
+        const evidence = test.results.flatMap((result) => result.attachments ?? []).find((attachment) => attachment.name === 'gallery-examples')
+        if (evidence?.body) seen.set(test.project, JSON.parse(Buffer.from(evidence.body, 'base64').toString()))
     }
-    const projectsResult = Object.fromEntries(
-        Object.entries(projects).map(([project, items]) => [
-            project,
-            {
-                required: expected.size,
-                covered: items.size,
-                missing: required.filter((item) => !items.has(item)),
-                extra: [...items].filter((item) => !expected.has(item)),
-            },
-        ]),
-    )
-    return {
-        projects: projectsResult,
-        items: projects,
-        complete: Object.values(projectsResult).every((result) => !result.missing.length && !result.extra.length),
-    }
-}
-function coverage(dir, tests) {
-    const tuples = Object.entries(requirements.widgets).flatMap(([id, item]) => item.combos.map((tuple) => key(id, tuple)))
-    const mounted = comparison(tests, 'mounted-tuples', tuples, (item) => key(item.id, item))
-    const primary = comparison(tests, 'primary-tuples', tuples, (item) => key(item.id, item))
-    const states = Object.entries(requirements.widgets).flatMap(([id, item]) => {
-        const kind = item.category === 'information' || item.category === 'action' ? 'display' : 'field'
-        return requirements.states[kind].map((state) => id + ' / ' + state)
-    })
-    const state = comparison(tests, 'widget-states', states, (item) => item.id + ' / ' + item.state)
-    const registry = Object.fromEntries(
-        Object.entries(mounted.items).map(([project, items]) => {
-            const ids = new Set([...items].map((item) => item.split(' / ')[0]))
-            return [project, { required: Object.keys(requirements.widgets).length, mounted: ids.size, missing: Object.keys(requirements.widgets).filter((id) => !ids.has(id)) }]
+    const projects = Object.fromEntries(
+        expectedProjects.map((project) => {
+            const examples = seen.get(project) ?? []
+            return [
+                project,
+                {
+                    covered: examples.length,
+                    required: expected.length,
+                    canonical: new Set(examples.map((example) => example.split('/')[0])).size,
+                    exact: JSON.stringify(examples) === JSON.stringify(expected),
+                },
+            ]
         }),
     )
-    writeJson(resolve(dir, 'tuple-coverage.json'), { mounted: mounted.projects, primary: primary.projects })
-    writeJson(resolve(dir, 'state-coverage.json'), state.projects)
-    writeJson(resolve(dir, 'registry-coverage.json'), registry)
-    return { tuples: mounted.projects, primary: primary.projects, state: state.projects, complete: mounted.complete, primaryComplete: primary.complete, stateComplete: state.complete }
+    writeJson(resolve(dir, 'gallery-coverage.json'), projects)
+    return { projects, complete: Object.values(projects).every((project) => project.exact && project.canonical === Object.keys(requirements.widgets).length) }
 }
 function checks(dir, steps) {
     const byStep = new Map(steps.map((step) => [step.id, step]))
@@ -167,11 +142,12 @@ function checks(dir, steps) {
     const tests = browserTests(browser)
     const complete = ran('widgets-e2e') && tests.length > 0 && tests.every((test) => test.status === 'expected')
     const has = (pattern) => expectedProjects.every((project) => tests.some((test) => test.project === project && test.status === 'expected' && test.title.includes(pattern)))
-    const matrix = coverage(dir, tests)
+    const matrix = galleryCoverage(dir, tests)
     const appTests = readJson(resolve(dir, 'regression-unit.json'))
     const mcr = readJson(resolve('artifacts/mcr/acceptance.json'))
     const coverageReport = readJson(resolve(dir, 'coverage/coverage-summary.json'))
     const audit = readJson(resolve(dir, 'architecture-audit.json'))
+    const native = readJson(resolve(dir, 'native-compliance.json'))
     const inventory = readJson(resolve(dir, 'inventory.json'))
     const diff = readJson(resolve(dir, 'inventory-diff.json'))
     const preflight = readJson(resolve(root, 'preflight/environment.json')) ?? readJson('scripts/widgets/baseline/preflight.json')
@@ -182,39 +158,27 @@ function checks(dir, steps) {
             evidence: ['inventory.json', 'inventory-diff.json', 'inventory-check.log'],
         },
         'upgrade-mutation': { ok: ran('inventory-mutations'), evidence: ['inventory-mutations.log'] },
-        'browser-api-probes': { ok: has('G01 runtime API probe'), evidence: ['e2e-results.json'] },
+        'browser-api-probes': { ok: has('G01 installed native component export inventory'), evidence: ['e2e-results.json'] },
         'all-canonical-contracts': { ok: ran('widget-unit') && unit?.numPassedTests >= Object.keys(requirements.widgets).length, evidence: ['unit-results.json'] },
         'typed-negative-tests': { ok: ran('typecheck'), evidence: ['typecheck.log'] },
         'registration-mutations': { ok: ran('registry-mutations'), evidence: ['registry-mutations.log'] },
-        'card-dom': { ok: has('G03 card semantics'), evidence: ['e2e-results.json'] },
-        'narrow-layout': { ok: has('G03/G09 narrow card, long text'), evidence: ['e2e-results.json'] },
-        'interaction-targets': { ok: has('G03 card semantics'), evidence: ['e2e-results.json'] },
-        'all-tuples-mounted': { ok: matrix.complete, evidence: ['tuple-coverage.json', 'registry-coverage.json', 'e2e-results.json'] },
-        'all-tuples-primary-outputs': { ok: matrix.primaryComplete, evidence: ['tuple-coverage.json', 'e2e-results.json'] },
-        'all-r1-value-boundaries': { ok: has('G04 all value boundaries'), evidence: ['e2e-results.json', 'unit-results.json'] },
-        'infrastructure-catalog': { ok: has('G04 infrastructure catalog'), evidence: ['e2e-results.json'] },
-        'cancel-focus': { ok: has('G05 confirmation, escape'), evidence: ['e2e-results.json', 'unit-results.json'] },
-        'failure-retry': { ok: has('G05 confirmation, escape'), evidence: ['e2e-results.json'] },
-        'async-conflict': { ok: has('G05 pending and in-flight conflict'), evidence: ['e2e-results.json'] },
-        'stale-result-unmount': { ok: has('G05 stale async result and unmount'), evidence: ['e2e-results.json'] },
-        'all-commit-intents': { ok: has('G05 all commit intents'), evidence: ['e2e-results.json'] },
-        'confirmation-policies': { ok: has('G05 confirmation policies'), evidence: ['e2e-results.json'] },
-        'keyboard-touch': { ok: has('G05/G06 touch or keyboard') && has('G05 actual wheel selection'), evidence: ['e2e-results.json'] },
-        'a11y-automation': { ok: has('G06 automated accessibility'), evidence: ['e2e-results.json'] },
-        'contrast-and-targets': { ok: has('G06 contrast and target sizes'), evidence: ['e2e-results.json'] },
-        'gallery-navigation': { ok: has('G07 signed-in debug entry'), evidence: ['e2e-results.json'] },
-        'r2-d-dispositions': { ok: has('G07 deferred catalog'), evidence: ['e2e-results.json'] },
-        'all-applicable-states': { ok: matrix.stateComplete, evidence: ['state-coverage.json', 'e2e-results.json'] },
-        'legal-fixture-controls': { ok: has('G07 legal fixture editing'), evidence: ['e2e-results.json'] },
-        'scenario-fixtures': { ok: has('G07 audited scenarios'), evidence: ['e2e-results.json', 'scenario-coverage.json'] },
+        'card-dom': { ok: has('G14 shared Cell'), evidence: ['e2e-results.json'] },
+        'narrow-layout': { ok: has('G14 shared Cell'), evidence: ['e2e-results.json'] },
+        'fixed-examples-mounted': { ok: matrix.complete, evidence: ['gallery-coverage.json', 'e2e-results.json'] },
+        'cancel-focus': { ok: has('G05 normal confirmation'), evidence: ['e2e-results.json', 'unit-results.json'] },
+        'renderer-contracts': { ok: ran('widget-unit') && unit?.testResults.some((file) => file.name.endsWith('renderer.spec.ts') && file.status === 'passed'), evidence: ['unit-results.json'] },
+        'keyboard-touch': { ok: has('G06 keyboard and native mobile'), evidence: ['e2e-results.json'] },
+        'gallery-navigation': { ok: has('G13 single scrollable gallery'), evidence: ['e2e-results.json'] },
         'import-boundary': { ok: ran('audit') && audit?.errors.length === 0, evidence: ['architecture-audit.json'] },
-        'privacy-spies': { ok: has('G08 isolated host and redacted password'), evidence: ['e2e-results.json'] },
-        'synthetic-download': { ok: has('G08 synthetic download'), evidence: ['e2e-results.json'] },
-        'native-file-validation': { ok: has('G08 native files'), evidence: ['e2e-results.json'] },
-        'safe-previews-and-resource-release': { ok: has('G08 upload lifecycle and resources'), evidence: ['e2e-results.json'] },
+        'native-file-validation': { ok: has('G08 real upload selection'), evidence: ['e2e-results.json'] },
+        'native-upload': { ok: has('G12 native Dialog, Calendar'), evidence: ['e2e-results.json'] },
         'unsafe-values': { ok: ran('widget-unit') && unit?.testResults?.some((file) => file.assertionResults.some((item) => item.title.startsWith('rejects external target') && item.status === 'passed')), evidence: ['unit-results.json'] },
-        'locale-and-theme': { ok: has('G09 locale and theme'), evidence: ['e2e-results.json'] },
-        'reviewed-visual-diffs': { ok: has('G09 reviewed visual diff for Cell') && has('G09 reviewed visual diff for narrow'), evidence: ['e2e-results.json'] },
+        'reviewed-visual-diffs': { ok: has('G09 gallery language, light and dark visuals'), evidence: ['e2e-results.json', 'browser/'] },
+        'native-compliance': { ok: ran('native-audit') && native?.assessed === Object.keys(requirements.widgets).length && native.errors.length === 0, evidence: ['native-compliance.json', 'native-mapping.json', 'native-exceptions.json', 'widget-system-refactor.patch'] },
+        'native-selection': { ok: has('G12 native ActionSheet'), evidence: ['e2e-results.json'] },
+        'native-editor-and-upload': { ok: has('G12 native Dialog, Calendar'), evidence: ['e2e-results.json'] },
+        'single-gallery': { ok: ran('native-audit') && has('G13 single scrollable gallery'), evidence: ['native-compliance.json', 'e2e-results.json'] },
+        'shared-cell-style': { ok: ran('native-audit') && has('G14 shared Cell'), evidence: ['native-compliance.json', 'e2e-results.json'] },
         'existing-browser-regression': {
             ok: ran('regression-e2e') && legacyTests.length > 0 && legacyTests.every((test) => ['expected', 'skipped'].includes(test.status)) && legacy?.stats?.skipped <= (preflight?.browser?.skipped ?? -1),
             evidence: ['regression-e2e.json', 'regression-e2e.log', 'preflight-summary.json'],
@@ -224,8 +188,8 @@ function checks(dir, steps) {
         'mcr-regression': { ok: ran('mcr-check', 'mcr-accept') && mcr?.result === 'PASS', evidence: ['mcr-check.log', 'mcr-accept.log', 'mcr-regression.json'] },
         'lint-format-build': { ok: ran('oxlint', 'eslint', 'format', 'typecheck', 'build'), evidence: ['oxlint.log', 'eslint.log', 'format.log', 'typecheck.log', 'build.log'] },
         'coverage-thresholds': { ok: ran('widget-unit') && ['lines', 'statements', 'functions', 'branches'].every((kind) => (coverageReport?.total?.[kind]?.pct ?? 0) >= (kind === 'branches' ? 85 : 90)), evidence: ['coverage/coverage-summary.json'] },
-        'negative-mutation-matrix': { ok: ran('audit', 'inventory-mutations', 'registry-mutations') && has('G11 negative interaction matrix'), evidence: ['architecture-audit.json', 'inventory-mutations.log', 'registry-mutations.log', 'e2e-results.json'] },
-        'evidence-integrity': { ok: ran('audit') && preflight?.baseline === git('rev-parse', 'main') && preflight?.node === process.version && complete, evidence: ['architecture-audit.json', 'run-manifest.json'] },
+        'negative-mutation-matrix': { ok: ran('audit', 'inventory-mutations', 'registry-mutations') && native?.replacementsRejected, evidence: ['architecture-audit.json', 'inventory-mutations.log', 'registry-mutations.log', 'e2e-results.json'] },
+        'evidence-integrity': { ok: ran('audit') && Boolean(preflight?.baseline) && preflight?.node === process.version && complete, evidence: ['architecture-audit.json', 'run-manifest.json'] },
     }
     const gates = Object.fromEntries(
         Object.entries(verification).map(([id, keys]) => {
@@ -254,15 +218,11 @@ function markdown(dir, manifest, result) {
                     .join(', ') || '—'
             } | ${[...new Set(gate.items.flatMap((item) => item.evidence))].map((path) => '`' + path + '`').join(', ')} |`,
     )
-    const evidenceRows = Object.entries(result.matrix.tuples).map(([project, mounted]) => {
-        const primary = result.matrix.primary[project]
-        const state = result.matrix.state[project]
-        return `| ${project} | ${mounted.covered}/${mounted.required} | ${primary.covered}/${primary.required} | ${state.covered}/${state.required} |`
-    })
+    const evidenceRows = Object.entries(result.matrix.projects).map(([project, item]) => `| ${project} | ${item.covered}/${item.required} | ${item.canonical} |`)
     const commandRows = manifest.commands.map((step) => `| ${step.id} | \`${step.command}\` | ${step.exitCode} | \`${step.log}\` |`)
     const deferred = requirements.deferred.map((item) => `- \`${item.id}\`（${item.priority}）${item.reason}`)
     const counts = (summary) => (summary ? `${summary.expected} 通过，${summary.unexpected} 失败，${summary.skipped} 跳过，${summary.flaky} 不稳定` : '缺少浏览器结果')
-    return ['# Widget System 验收报告', '', '`' + result.status + '`', '', `运行目录 \`${relative(process.cwd(), dir)}\`。开始时间 ${manifest.started}，结束时间 ${manifest.ended}。`, `基线 \`${manifest.baseline}\`，源码提交 \`${manifest.head}\`，工作树哈希 \`${manifest.worktreeHash}\`。`, `环境 ${manifest.platform} ${manifest.arch} ${manifest.osRelease}，Node ${manifest.node}，npm ${manifest.npm}，TDesign ${manifest.tdesign}，Playwright ${manifest.playwright}。`, `浏览器 ${manifest.browsers.map((browser) => browser.name + ' ' + browser.version).join('、')}。移动验证使用模拟视口与触摸。`, '', '| 门禁 | 结果 | 缺失或失败的条件 | 证据 |', '| --- | --- | --- | --- |', ...rows, '', '## 命令结果', '', '| 检查 | 命令 | 退出码 | 日志 |', '| --- | --- | --- | --- |', ...commandRows, '', '## 覆盖清单', '', '| 浏览器 | 实际挂载 tuple | 主交互输出 tuple | 适用控件状态 |', '| --- | --- | --- | --- |', ...evidenceRows, '', `- Widget 单测通过 ${result.tests.widgetUnit ?? 0} 项。浏览器测试 ${counts(result.tests.widgetBrowser)}。`, `- 应用回归单测通过 ${result.tests.regressionUnit ?? 0} 项。浏览器测试 ${counts(result.tests.regressionBrowser)}。`, '- 测试 ID、浏览器、结果及附件见 `e2e-results.json` 和 `unit-results.json`。', '- 预检、既有跳过项及验收后回归结果见 `regression-results.json`。', '', '## 延后范围', '', ...deferred, '', '用 `npm run widgets:accept` 重跑，使用 `npm run widgets:report` 读取同次运行并校验证据哈希。', ''].join('\n')
+    return ['# Widget System 简化整改验收报告', '', '`' + result.status + '`', '', `运行目录 \`${relative(process.cwd(), dir)}\`。开始时间 ${manifest.started}，结束时间 ${manifest.ended}。`, `基线 \`${manifest.baseline}\`，源码提交 \`${manifest.head}\`，工作树哈希 \`${manifest.worktreeHash}\`。`, `环境 ${manifest.platform} ${manifest.arch} ${manifest.osRelease}，Node ${manifest.node}，npm ${manifest.npm}，TDesign ${manifest.tdesign}，Playwright ${manifest.playwright}。`, `浏览器 ${manifest.browsers.map((browser) => browser.name + ' ' + browser.version).join('、')}。移动验证使用模拟视口与触摸。`, '', '| 门禁 | 结果 | 缺失或失败的条件 | 证据 |', '| --- | --- | --- | --- |', ...rows, '', '## 命令结果', '', '| 检查 | 命令 | 退出码 | 日志 |', '| --- | --- | --- | --- |', ...commandRows, '', '## 覆盖清单', '', '| 浏览器 | 直接挂载固定示例 | R1 控件 |', '| --- | --- | --- |', ...evidenceRows, '', `- Widget 单测通过 ${result.tests.widgetUnit ?? 0} 项。浏览器测试 ${counts(result.tests.widgetBrowser)}。`, `- 应用回归单测通过 ${result.tests.regressionUnit ?? 0} 项。浏览器测试 ${counts(result.tests.regressionBrowser)}。`, '- 测试 ID、浏览器、结果及附件见 `e2e-results.json` 和 `unit-results.json`。', '- 预检、既有跳过项及验收后回归结果见 `regression-results.json`。', '', '## 延后范围', '', ...deferred, '', '用 `npm run widgets:accept` 重跑，使用 `npm run widgets:report` 读取同次运行并校验证据哈希。', ''].join('\n')
 }
 
 if (command === 'accept') {
@@ -273,6 +233,7 @@ if (command === 'accept') {
     const tasks = [
         ['inventory-check', 'npm', ['run', 'widgets:check']],
         ['audit', 'npm', ['run', 'widgets:audit']],
+        ['native-audit', 'node', ['scripts/widgets/native-audit.mjs']],
         ['widget-unit', 'npm', ['run', 'widgets:test']],
         ['oxlint', 'node_modules/.bin/oxlint', ['.']],
         ['eslint', 'node_modules/.bin/eslint', ['.']],

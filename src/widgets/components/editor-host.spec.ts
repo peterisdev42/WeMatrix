@@ -25,10 +25,10 @@ describe('G05 Editor Host focus, cancellation, confirmation', () => {
         launch.focus()
     })
     afterEach(() => launch.remove())
-    function open(config: { pending?: boolean; invalid?: boolean; menu?: boolean; editor?: 'sheet' | 'page' | 'dialog' } = {}) {
+    function open(config: { pending?: boolean; invalid?: boolean; editor?: 'sheet' | 'page' | 'dialog' } = {}) {
         return mount(EditorHost, {
             attachTo: document.body,
-            props: { requestId: 'id-12', label: 'Edit value', editor: 'dialog', pending: false, invalid: false, ...config },
+            props: { requestId: 'id-12', label: 'Edit value', editor: 'sheet', pending: false, invalid: false, ...config },
             slots: { default: '<input name="draft" aria-label="Draft">' },
             global: { stubs: { TPopup: Popup, TButton: Button }, mocks: { $t: (key: string) => key } },
         })
@@ -37,7 +37,7 @@ describe('G05 Editor Host focus, cancellation, confirmation', () => {
         const wrapper = open()
         await nextTick()
         const dialog = wrapper.get<HTMLElement>('[role=dialog]').element
-        expect(dialog.getAttribute('aria-labelledby')).toBe('id-12-title')
+        expect(dialog.getAttribute('aria-label')).toBe('Edit value')
         expect(document.activeElement).toBe(dialog)
         key(dialog, 'Enter')
         expect(wrapper.emitted('confirm')).toBeUndefined()
@@ -76,8 +76,6 @@ describe('G05 Editor Host focus, cancellation, confirmation', () => {
         await wrapper.setProps({ pending: false, invalid: false })
         await buttons[1]?.trigger('click')
         expect(wrapper.emitted('confirm')).toHaveLength(1)
-        await wrapper.setProps({ menu: true })
-        expect(wrapper.findAll('[role=dialog] button')).toHaveLength(1)
         wrapper.unmount()
     })
 })

@@ -1,0 +1,455 @@
+{
+    "version": "1.17.2",
+    "sourceCommit": "0b4f11a87117ef032ccb38fde29fcc96b9002d95",
+    "widgets": {
+        "text": {
+            "mode": "native",
+            "components": {
+                "Input": "src/widgets/implementations/InputWidget.vue"
+            }
+        },
+        "textarea": {
+            "mode": "native",
+            "components": {
+                "Textarea": "src/widgets/implementations/InputWidget.vue"
+            }
+        },
+        "password": {
+            "mode": "native",
+            "components": {
+                "Input": "src/widgets/implementations/InputWidget.vue"
+            }
+        },
+        "number": {
+            "mode": "native",
+            "components": {
+                "Input": "src/widgets/implementations/InputWidget.vue"
+            }
+        },
+        "stepper": {
+            "mode": "native",
+            "components": {
+                "Stepper": "src/widgets/implementations/InputWidget.vue"
+            }
+        },
+        "slider": {
+            "mode": "native",
+            "components": {
+                "Slider": "src/widgets/implementations/NativeSlider.vue"
+            }
+        },
+        "range-slider": {
+            "mode": "native",
+            "components": {
+                "Slider": "src/widgets/implementations/NativeSlider.vue"
+            }
+        },
+        "search": {
+            "mode": "native",
+            "components": {
+                "Search": "src/widgets/implementations/InputWidget.vue"
+            }
+        },
+        "otp": {
+            "mode": "composition",
+            "components": {
+                "Input": "src/widgets/implementations/InputWidget.vue"
+            },
+            "reason": "1.17.2 无独立验证码输入组件。Input 保留原有输入法与受控长度。"
+        },
+        "autocomplete": {
+            "mode": "composition",
+            "components": {
+                "List": "src/widgets/implementations/AsyncChoices.vue",
+                "Search": "src/widgets/implementations/AsyncChoices.vue"
+            },
+            "reason": "1.17.2 无独立自动补全组件。Search 与 List 提供查询与结果。"
+        },
+        "tag-input": {
+            "mode": "composition",
+            "components": {
+                "Input": "src/widgets/implementations/InputWidget.vue",
+                "Tag": "src/widgets/implementations/InputWidget.vue"
+            },
+            "reason": "1.17.2 无标签输入器。Input 与 Tag 表达输入与已选择值。"
+        },
+        "switch": {
+            "mode": "native",
+            "components": {
+                "Switch": "src/widgets/implementations/SelectionWidget.vue"
+            }
+        },
+        "checkbox": {
+            "mode": "native",
+            "components": {
+                "Checkbox": "src/widgets/implementations/SelectionWidget.vue"
+            }
+        },
+        "radio-group": {
+            "mode": "native",
+            "components": {
+                "RadioGroup": "src/widgets/implementations/SelectionWidget.vue",
+                "Radio": "src/widgets/implementations/SelectionWidget.vue"
+            }
+        },
+        "checkbox-group": {
+            "mode": "native",
+            "components": {
+                "CheckboxGroup": "src/widgets/implementations/SelectionWidget.vue",
+                "Checkbox": "src/widgets/implementations/SelectionWidget.vue"
+            }
+        },
+        "single-select": {
+            "mode": "native",
+            "components": {
+                "ActionSheet": "src/widgets/components/NativeChoiceOverlay.vue",
+                "Picker": "src/widgets/implementations/SelectionWidget.vue",
+                "RadioGroup": "src/widgets/implementations/SelectionWidget.vue"
+            }
+        },
+        "multi-select": {
+            "mode": "native",
+            "components": {
+                "CheckboxGroup": "src/widgets/implementations/SelectionWidget.vue"
+            }
+        },
+        "segmented": {
+            "mode": "native",
+            "components": {
+                "Segmented": "src/widgets/implementations/SelectionWidget.vue"
+            }
+        },
+        "cascade-select": {
+            "mode": "native",
+            "components": {
+                "Cascader": "src/widgets/components/NativeChoiceOverlay.vue"
+            }
+        },
+        "tree-select": {
+            "mode": "native",
+            "components": {
+                "TreeSelect": "src/widgets/implementations/SelectionWidget.vue"
+            }
+        },
+        "tag-select": {
+            "mode": "native",
+            "components": {
+                "CheckTag": "src/widgets/implementations/SelectionWidget.vue"
+            }
+        },
+        "color-picker": {
+            "mode": "native",
+            "components": {
+                "ColorPicker": "src/widgets/implementations/SelectionWidget.vue"
+            }
+        },
+        "date": {
+            "mode": "native",
+            "components": {
+                "Calendar": "src/widgets/components/NativeChoiceOverlay.vue",
+                "DateTimePicker": "src/widgets/implementations/TemporalWidget.vue"
+            }
+        },
+        "time": {
+            "mode": "native",
+            "components": {
+                "DateTimePicker": "src/widgets/implementations/TemporalWidget.vue"
+            }
+        },
+        "datetime": {
+            "mode": "native",
+            "components": {
+                "DateTimePicker": "src/widgets/implementations/TemporalWidget.vue"
+            }
+        },
+        "date-range": {
+            "mode": "native",
+            "components": {
+                "Calendar": "src/widgets/components/NativeChoiceOverlay.vue"
+            }
+        },
+        "time-range": {
+            "mode": "composition",
+            "components": {
+                "DateTimePicker": "src/widgets/implementations/TemporalWidget.vue"
+            },
+            "reason": "1.17.2 DateTimePicker 没有范围模式。两组原生滚轮使用一个确认栏。"
+        },
+        "datetime-range": {
+            "mode": "composition",
+            "components": {
+                "DateTimePicker": "src/widgets/implementations/TemporalWidget.vue"
+            },
+            "reason": "1.17.2 DateTimePicker 没有范围模式。两组原生滚轮使用一个确认栏。"
+        },
+        "month": {
+            "mode": "native",
+            "components": {
+                "DateTimePicker": "src/widgets/implementations/TemporalWidget.vue"
+            }
+        },
+        "year": {
+            "mode": "native",
+            "components": {
+                "DateTimePicker": "src/widgets/implementations/TemporalWidget.vue"
+            }
+        },
+        "duration": {
+            "mode": "composition",
+            "components": {
+                "Stepper": "src/widgets/implementations/TemporalWidget.vue",
+                "Checkbox": "src/widgets/implementations/TemporalWidget.vue"
+            },
+            "reason": "Stepper 提供数值输入，Checkbox 提供不限时长。"
+        },
+        "file-picker": {
+            "mode": "browser",
+            "components": {
+                "Button": "src/widgets/implementations/NativeFiles.vue"
+            },
+            "reason": "仅选择 File 对象，保留浏览器原生文件对话框。Upload 用于有上传语义的控件。"
+        },
+        "file-upload": {
+            "mode": "native",
+            "components": {
+                "Upload": "src/widgets/implementations/MediaWidget.vue"
+            }
+        },
+        "avatar-upload": {
+            "mode": "native",
+            "components": {
+                "Upload": "src/widgets/implementations/MediaWidget.vue"
+            }
+        },
+        "image-upload": {
+            "mode": "native",
+            "components": {
+                "Upload": "src/widgets/implementations/MediaWidget.vue"
+            }
+        },
+        "media-picker": {
+            "mode": "browser",
+            "components": {
+                "Button": "src/widgets/implementations/NativeFiles.vue"
+            },
+            "reason": "仅选择原始媒体文件，沿用浏览器 accept 过滤与本地校验。"
+        },
+        "display-text": {
+            "mode": "native",
+            "components": {
+                "Cell": "src/components/AppCell.vue",
+                "Text": "src/widgets/implementations/InformationWidget.vue"
+            }
+        },
+        "copyable-text": {
+            "mode": "composition",
+            "components": {
+                "Button": "src/widgets/implementations/InformationWidget.vue",
+                "Cell": "src/components/AppCell.vue"
+            },
+            "reason": "Cell 中组合文本与原生复制按钮，处理浏览器剪贴板权限。"
+        },
+        "secret-text": {
+            "mode": "composition",
+            "components": {
+                "Button": "src/widgets/implementations/InformationWidget.vue",
+                "Cell": "src/components/AppCell.vue"
+            },
+            "reason": "Cell 中组合文本与显示开关，默认保留遮蔽。"
+        },
+        "status": {
+            "mode": "native",
+            "components": {
+                "Tag": "src/widgets/implementations/InformationWidget.vue"
+            }
+        },
+        "tag": {
+            "mode": "native",
+            "components": {
+                "Tag": "src/widgets/implementations/InformationWidget.vue"
+            }
+        },
+        "badge": {
+            "mode": "native",
+            "components": {
+                "Badge": "src/widgets/implementations/InformationWidget.vue"
+            }
+        },
+        "avatar": {
+            "mode": "native",
+            "components": {
+                "Avatar": "src/widgets/implementations/InformationWidget.vue"
+            }
+        },
+        "avatar-group": {
+            "mode": "native",
+            "components": {
+                "AvatarGroup": "src/widgets/implementations/InformationWidget.vue",
+                "Avatar": "src/widgets/implementations/InformationWidget.vue"
+            }
+        },
+        "profile": {
+            "mode": "composition",
+            "components": {
+                "Cell": "src/components/AppCell.vue",
+                "Avatar": "src/widgets/implementations/InformationWidget.vue"
+            },
+            "reason": "Cell 与 Avatar 组合用户资料。"
+        },
+        "image": {
+            "mode": "native",
+            "components": {
+                "Image": "src/widgets/implementations/InformationWidget.vue"
+            }
+        },
+        "image-gallery": {
+            "mode": "composition",
+            "components": {
+                "Image": "src/widgets/implementations/InformationWidget.vue",
+                "ImageViewer": "src/widgets/implementations/InformationWidget.vue"
+            },
+            "reason": "Image 提供缩略图，ImageViewer 提供原生图片查看。"
+        },
+        "progress": {
+            "mode": "native",
+            "components": {
+                "Progress": "src/widgets/implementations/InformationWidget.vue"
+            }
+        },
+        "qrcode": {
+            "mode": "native",
+            "components": {
+                "QRCode": "src/widgets/implementations/InformationWidget.vue"
+            }
+        },
+        "countdown": {
+            "mode": "native",
+            "components": {
+                "CountDown": "src/widgets/implementations/InformationWidget.vue"
+            }
+        },
+        "key-value-list": {
+            "mode": "composition",
+            "components": {
+                "Cell": "src/components/AppCell.vue"
+            },
+            "reason": "语义化定义列表放在共用 Cell 中。"
+        },
+        "table": {
+            "mode": "native",
+            "components": {
+                "Table": "src/widgets/implementations/InformationWidget.vue"
+            }
+        },
+        "result": {
+            "mode": "native",
+            "components": {
+                "Result": "src/widgets/implementations/InformationWidget.vue"
+            }
+        },
+        "navigation": {
+            "mode": "native",
+            "components": {
+                "Cell": "src/components/AppCell.vue"
+            }
+        },
+        "external-link": {
+            "mode": "native",
+            "components": {
+                "Cell": "src/components/AppCell.vue",
+                "Link": "src/widgets/components/WidgetCell.vue"
+            }
+        },
+        "action": {
+            "mode": "native",
+            "components": {
+                "Button": "src/widgets/components/WidgetRenderer.vue",
+                "Cell": "src/components/AppCell.vue"
+            }
+        },
+        "action-menu": {
+            "mode": "native",
+            "components": {
+                "ActionSheet": "src/widgets/components/NativeChoiceOverlay.vue"
+            }
+        },
+        "copy-action": {
+            "mode": "native",
+            "components": {
+                "Cell": "src/components/AppCell.vue"
+            }
+        },
+        "download-action": {
+            "mode": "native",
+            "components": {
+                "Cell": "src/components/AppCell.vue"
+            }
+        },
+        "share-action": {
+            "mode": "native",
+            "components": {
+                "Cell": "src/components/AppCell.vue"
+            }
+        },
+        "swipe-action": {
+            "mode": "native",
+            "components": {
+                "SwipeCell": "src/widgets/components/WidgetRenderer.vue",
+                "Button": "src/widgets/components/WidgetRenderer.vue"
+            }
+        },
+        "editable-list": {
+            "mode": "composition",
+            "components": {
+                "List": "src/widgets/implementations/CompositeWidget.vue",
+                "Input": "src/widgets/implementations/CompositeWidget.vue"
+            },
+            "reason": "List 与 Input 组合应用专用可编辑字段。"
+        },
+        "key-value-editor": {
+            "mode": "composition",
+            "components": {
+                "List": "src/widgets/implementations/CompositeWidget.vue",
+                "Input": "src/widgets/implementations/CompositeWidget.vue"
+            },
+            "reason": "List 与 Input 组合键和值。"
+        },
+        "repeater": {
+            "mode": "composition",
+            "components": {
+                "List": "src/widgets/implementations/CompositeWidget.vue",
+                "Textarea": "src/widgets/implementations/CompositeWidget.vue"
+            },
+            "reason": "List 与 Textarea 组合可重复字段。"
+        },
+        "sortable-list": {
+            "mode": "composition",
+            "components": {
+                "List": "src/widgets/implementations/CompositeWidget.vue",
+                "Button": "src/widgets/implementations/CompositeWidget.vue"
+            },
+            "reason": "List 与 Button 提供可键盘操作的排序。"
+        },
+        "entity-picker": {
+            "mode": "composition",
+            "components": {
+                "Search": "src/widgets/implementations/AsyncChoices.vue",
+                "List": "src/widgets/implementations/AsyncChoices.vue"
+            },
+            "reason": "Search 与 List 组合业务无关的实体筛选。"
+        },
+        "json-editor": {
+            "mode": "native",
+            "components": {
+                "Textarea": "src/widgets/implementations/CompositeWidget.vue"
+            }
+        },
+        "custom": {
+            "mode": "composition",
+            "components": {
+                "Button": "src/widgets/implementations/CompositeWidget.vue"
+            },
+            "reason": "示例自定义记录由真实 Button 操作。"
+        }
+    }
+}
