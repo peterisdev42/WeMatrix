@@ -555,6 +555,10 @@
         }
     },
     "widgets": {
+        "cancelOperation": "取消操作",
+        "actionCanceled": "已取消模拟操作。",
+        "fixtureValue": "示例值",
+        "fixtureValuePlaceholder": "输入合法 JSON 值",
         "longExample": "多语言阅读测试，包含会在窄屏自然折行的长文字和标点。",
         "gallery": "控件展示",
         "search": "搜索控件",

@@ -10,9 +10,12 @@
     </div>
     <Tag v-else-if="config.widget === 'status' && config.value" variant="light" :theme="config.value.tone === 'info' ? 'primary' : config.value.tone === 'error' ? 'danger' : config.value.tone">{{ config.value.label }}</Tag>
     <div v-else-if="config.widget === 'tag'" class="widget-information">
-        <Tag v-for="(item, index) in config.value" :key="index">{{ item }}</Tag>
+        <Tag v-for="(item, index) in tags" :key="index">{{ item }}</Tag>
     </div>
-    <Badge v-else-if="config.widget === 'badge'" :count="config.value" :show-zero="true" />
+    <template v-else-if="config.widget === 'badge'">
+        <Badge v-if="typeof config.value === 'number'" :count="config.value" :show-zero="true" />
+        <Tag v-else-if="config.value" variant="light" :theme="config.value.status === 'error' ? 'danger' : config.value.status === 'info' ? 'primary' : config.value.status">{{ config.value.label }}</Tag>
+    </template>
     <Avatar v-else-if="config.widget === 'avatar' && config.value" :image="config.value.src" :alt="config.value.label">{{ config.value.label }}</Avatar>
     <AvatarGroup v-else-if="config.widget === 'avatar-group'" :max="3">
         <Avatar v-for="(item, index) in config.value" :key="index" :image="item.src" :alt="item.label">{{ item.label }}</Avatar>
@@ -34,10 +37,13 @@
         <span v-if="!gallery.length">{{ $t('widgets.empty') }}</span>
         <ImageViewer v-if="viewer !== undefined" :visible="true" show-index :images="gallery.flatMap((item) => (item.src ? [item.src] : []))" :index="viewer" @close="viewer = undefined" />
     </div>
-    <Progress v-else-if="config.widget === 'progress' && config.combo.layout === 'expanded'" :percentage="config.value ?? 0" />
-    <span v-else-if="config.widget === 'progress'">{{ config.value ?? 0 }}%</span>
+    <div v-else-if="config.widget === 'progress' && config.combo.layout === 'expanded'">
+        <Progress :percentage="progress.percentage" :status="progress.status" />
+        <span v-if="progress.label">{{ progress.label }}</span>
+    </div>
+    <span v-else-if="config.widget === 'progress'">{{ progress.percentage }}% {{ progress.label }}</span>
     <div v-else-if="config.widget === 'qrcode' && config.value" role="img" :aria-label="config.label"><QRCode :value="config.value" :size="144" /></div>
-    <CountDown v-else-if="config.widget === 'countdown' && config.value !== undefined" :time="config.value" />
+    <CountDown v-else-if="config.widget === 'countdown' && config.value !== undefined" :time="countdown" />
     <dl v-else-if="config.widget === 'key-value-list'">
         <div v-for="item in config.value" :key="item.id">
             <dt>{{ item.key }}</dt>
@@ -61,6 +67,18 @@ const { locale } = useI18n()
 const shown = shallowRef(false)
 const viewer = shallowRef<number>()
 const gallery = computed(() => (props.config.widget === 'image-gallery' ? (props.config.value ?? []).filter((item) => item.src) : []))
+const tags = computed(() => {
+    if (props.config.widget !== 'tag' || props.config.value === undefined) return []
+    return Array.isArray(props.config.value) ? props.config.value : [props.config.value]
+})
+const progress = computed(() => {
+    const value = props.config.widget === 'progress' ? props.config.value : undefined
+    return typeof value === 'object' ? value : { percentage: typeof value === 'number' ? value : 0, status: undefined, label: undefined }
+})
+const countdown = computed(() => {
+    const value = props.config.widget === 'countdown' ? props.config.value : undefined
+    return typeof value === 'object' ? Math.max(0, Date.parse(value.end) - Date.now()) : typeof value === 'number' ? value : 0
+})
 const summary = computed(() => {
     if (props.config.widget !== 'display-text') return ''
     const {

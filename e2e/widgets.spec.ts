@@ -141,7 +141,7 @@ test('G05 actual wheel selection by desktop click and confirmation', async ({ pa
     await expect(events(page, 'commit')).toHaveCount(1)
 })
 
-test('G08 native files, validation and same selection after reset', async ({ page }) => {
+test('G08 native files, validation and repeated selection', async ({ page }) => {
     await login(page)
     await show(page, 'file-picker')
     const row = widget(page, 'file-picker')
@@ -149,10 +149,12 @@ test('G08 native files, validation and same selection after reset', async ({ pag
         const chooser = page.waitForEvent('filechooser')
         await row.getByRole('button', { name: '选择文件' }).click()
         await (await chooser).setFiles({ name: 'synthetic.txt', mimeType: 'text/plain', buffer: Buffer.from('sample') })
+        await expect(events(page, 'resolve')).toHaveCount(i + 1)
+        await expect(events(page, 'commit')).toHaveCount(i + 1)
         await expect(values(page)).toContainText('synthetic.txt')
-        await expect(events(page, 'commit')).toHaveCount(1)
-        await page.getByRole('button', { name: '重置' }).click()
     }
+    await page.getByRole('button', { name: '重置' }).click()
+    await expect(events(page, 'commit')).toHaveCount(0)
     const chooser = page.waitForEvent('filechooser')
     await row.getByRole('button', { name: '选择文件' }).click()
     await (await chooser).setFiles({ name: 'oversize.txt', mimeType: 'text/plain', buffer: Buffer.alloc(1_048_577) })
@@ -224,7 +226,7 @@ test('G03 card semantics, indicator exclusivity and basic interaction targets', 
     await expect(row.locator('[data-indicator="arrow"]')).toHaveCount(1)
     await expect(row.locator('button,input,select,textarea,a[href],[role=button]')).toHaveCount(0)
     const radius = await row.evaluate((el) => {
-        const card = el.closest('section')?.firstElementChild?.nextElementSibling
+        const card = el.closest('[data-widget-id]')?.parentElement
         return card ? getComputedStyle(card).borderTopLeftRadius : undefined
     })
     expect(radius).toBe('15px')
@@ -487,6 +489,11 @@ test('G07 audited scenarios use actual widgets and isolated per-example state', 
             expect(await page.locator('[data-widget-id]').evaluateAll((items) => items.map((item) => item.getAttribute('data-widget-id')))).toEqual(ids)
         }
     }
+    await page.goto(gallery + '/scenario/mixed')
+    const groupRows = page.locator('[data-widget-group-row]')
+    await expect(groupRows).toHaveCount(5)
+    const borders = await groupRows.evaluateAll((items) => items.map((item) => getComputedStyle(item).borderBottomWidth))
+    expect(borders).toEqual(['1px', '1px', '1px', '1px', '0px'])
     await page.goto(gallery + '/scenario/permissions')
     await expect(widget(page, 'switch').getByRole('switch')).toHaveCount(0)
     await expect(widget(page, 'switch')).toContainText('编辑已禁用')
@@ -643,6 +650,38 @@ test('G09 reviewed visual diff for Cell, layouts and editor families', async ({ 
     }
 })
 
+test('G09 reviewed visual diff for narrow long text, errors and disabled controls', async ({ page }, info) => {
+    await login(page)
+    await page.setViewportSize({ width: 320, height: 780 })
+    async function capture(name: string, subject: ReturnType<typeof widget>) {
+        await expect(subject).toBeVisible()
+        expect(await subject.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true)
+        await expect(subject).toHaveScreenshot(name, { animations: 'disabled', caret: 'hide', scale: 'css' })
+        const path = info.outputPath(name)
+        await subject.screenshot({ path, animations: 'disabled', caret: 'hide', scale: 'css' })
+        await info.attach(name, { path, contentType: 'image/png' })
+    }
+    for (const scheme of ['light', 'dark'] as const) {
+        await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' })
+        await show(page, 'display-text')
+        const title = '窄屏上的长标题，在卡片内自然折行。'.repeat(5)
+        await page.getByRole('textbox', { name: '标题', exact: true }).fill(title)
+        await expect(widget(page, 'display-text')).toContainText(title)
+        await capture(scheme + '-narrow-long-text.png', widget(page, 'display-text'))
+        await show(page, 'number', 2)
+        const number = widget(page, 'number')
+        await number.getByRole('textbox').fill('3x')
+        await expect(number.getByRole('alert')).toContainText('请检查输入值')
+        await capture(scheme + '-narrow-error.png', number)
+        await show(page, 'switch')
+        await page.getByLabel('状态', { exact: true }).selectOption('disabled')
+        const toggle = widget(page, 'switch')
+        await expect(toggle).toContainText('编辑已禁用')
+        await expect(toggle.getByRole('switch')).toHaveCount(0)
+        await capture(scheme + '-narrow-disabled.png', toggle)
+    }
+})
+
 async function verifyState(row: ReturnType<typeof widget>, name: string) {
     const notices: Record<string, string> = {
         readonly: '只读',
@@ -686,3 +725,38 @@ for (const category of ['input', 'selection', 'temporal', 'media', 'information'
         await info.attach('widget-states', { body: JSON.stringify(stateCoverage), contentType: 'application/json' })
     })
 }
+
+test('G08 synthetic download uses the local adapter and supports cancellation and failure', async ({ page }) => {
+    await login(page)
+    await show(page, 'download-action')
+    const row = widget(page, 'download-action')
+    await page.getByLabel('模拟响应').selectOption('delay')
+    await row.getByRole('button').click()
+    await page.getByRole('button', { name: '取消操作', exact: true }).click()
+    await expect(page.getByRole('status', { name: '' }).filter({ hasText: '已取消模拟操作。' })).toBeVisible()
+    await expect(events(page, 'action-cancel')).toHaveCount(1)
+    await page.getByLabel('模拟响应').selectOption('error')
+    await row.getByRole('button').click()
+    await expect(page.getByRole('alert')).toHaveText('模拟操作无法完成。')
+    await expect(events(page, 'reject')).toHaveCount(1)
+    await page.getByLabel('模拟响应').selectOption('success')
+    const pending = page.waitForEvent('download')
+    await row.getByRole('button').click()
+    const download = await pending
+    expect(download.suggestedFilename()).toBe('sample.txt')
+    expect(await download.failure()).toBeNull()
+    await expect(events(page, 'resolve')).toHaveCount(1)
+})
+
+test('G07 legal fixture editing supports scalar and multiple choices in the same Playground', async ({ page }) => {
+    await login(page)
+    await show(page, 'tag-select')
+    await page.getByLabel('示例值').fill('"b"')
+    const row = widget(page, 'tag-select')
+    await expect(row.getByRole('button', { name: 'B', exact: true })).toHaveAttribute('aria-pressed', 'true')
+    await page.getByLabel('选择模式').selectOption({ label: '多项模式' })
+    await expect(page.locator('[data-widget-inspector]')).toContainText('"multiple": true')
+    await row.getByRole('button', { name: 'A', exact: true }).click()
+    await expect(events(page, 'commit')).toHaveCount(1)
+    await expect(row.getByRole('button', { name: 'A', exact: true })).toHaveAttribute('aria-pressed', 'true')
+})

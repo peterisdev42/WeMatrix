@@ -78,6 +78,15 @@ describe('G02/G04 bound and temporal values', () => {
         expect(validateValue(fixture, valid)).toBe(true)
         expect(validateValue(fixture, invalid)).toBe(false)
     })
+    it('validates informational status, collection and deadline representations', () => {
+        expect(validateValue(defaultConfig('tag'), 'Alpha')).toBe(true)
+        expect(validateValue(defaultConfig('badge'), { status: 'warning', label: 'Attention' })).toBe(true)
+        expect(validateValue(defaultConfig('badge'), { status: 'unknown', label: 'Attention' })).toBe(false)
+        expect(validateValue(defaultConfig('progress'), { percentage: 50, status: 'active' })).toBe(true)
+        expect(validateValue(defaultConfig('progress'), { percentage: 101, status: 'success' })).toBe(false)
+        expect(validateValue(defaultConfig('countdown'), { end: '2028-02-29T21:00:00Z' })).toBe(true)
+        expect(validateValue(defaultConfig('countdown'), { end: '2028-02-29' })).toBe(false)
+    })
     it('requires dated offsets, compares actual time points and handles explicitly overnight ranges', () => {
         const range = defaultConfig('time-range')
         const overnight = { start: '23:30', end: '01:00' }

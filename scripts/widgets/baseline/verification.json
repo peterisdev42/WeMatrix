@@ -38,14 +38,16 @@
         "all-tuples-mounted",
         "r2-d-dispositions",
         "scenario-fixtures",
-        "all-applicable-states"
+        "all-applicable-states",
+        "legal-fixture-controls"
     ],
     "G08": [
         "import-boundary",
         "privacy-spies",
         "native-file-validation",
         "safe-previews-and-resource-release",
-        "unsafe-values"
+        "unsafe-values",
+        "synthetic-download"
     ],
     "G09": [
         "narrow-layout",

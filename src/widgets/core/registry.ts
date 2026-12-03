@@ -89,6 +89,15 @@ const duration = (value: unknown): value is number | { unlimited: true } => v.wh
 const percent = (value: unknown): value is number => v.finite(value) && value >= 0 && value <= 100
 const nullableAttachment = (value: unknown): value is import('./contracts').Attachment | null => value === null || v.attachment(value)
 const tone = (value: unknown): value is 'info' | 'success' | 'warning' | 'error' => ['info', 'success', 'warning', 'error'].some((item) => item === value)
+type Tone = 'info' | 'success' | 'warning' | 'error'
+type TagValue = string | string[]
+type BadgeValue = number | { status: Tone; label: string }
+type ProgressValue = number | { percentage: number; status: 'active' | 'success' | 'error'; label?: string }
+type CountdownValue = number | { end: string }
+const tagValue = (value: unknown): value is TagValue => v.string(value) || strings(value)
+const badgeValue = (value: unknown): value is BadgeValue => v.whole(value) || (v.object(value) && v.hasOnly(value, ['status', 'label']) && tone(value.status) && v.nonempty(value.label))
+const progressValue = (value: unknown): value is ProgressValue => percent(value) || (v.object(value) && v.hasOnly(value, ['percentage', 'status', 'label']) && percent(value.percentage) && ['active', 'success', 'error'].some((item) => item === value.status) && v.optional(value.label, v.string))
+const countdownValue = (value: unknown): value is CountdownValue => v.whole(value) || (v.object(value) && v.hasOnly(value, ['end']) && v.datetime(value.end))
 const status = (value: unknown): value is { tone: 'info' | 'success' | 'warning' | 'error'; label: string } => v.object(value) && v.hasOnly(value, ['tone', 'label']) && tone(value.tone) && v.string(value.label)
 const profile = (value: unknown): value is { title: string; subtitle: string; avatar: import('./contracts').Media } => v.object(value) && v.hasOnly(value, ['title', 'subtitle', 'avatar']) && v.string(value.title) && v.string(value.subtitle) && v.media(value.avatar)
 const table = (value: unknown): value is { columns: string[]; rows: (string | number)[][] } => v.object(value) && v.hasOnly(value, ['columns', 'rows']) && strings(value.columns) && new Set(value.columns).size === value.columns.length && v.array(scalars)(value.rows) && value.rows.every((row) => row.length === (Array.isArray(value.columns) ? value.columns.length : 0))
@@ -210,16 +219,16 @@ export const registry = {
     'copyable-text': def('information', 'information', 'information', [C0], v.string, () => 'DEMO-014', noProps, empty, ['Button', 'Cell']),
     'secret-text': def('information', 'information', 'information', [C0], v.string, () => '', noProps, empty, ['Button', 'Cell'], { sensitive: true }),
     status: def('information', 'information', 'information', [C0], status, sampleStatus, noProps, empty, ['Tag']),
-    tag: def('information', 'information', 'information', [C0, E0], strings, () => ['Alpha', 'Beta'], noProps, empty, ['Tag']),
-    badge: def('information', 'information', 'information', [C0], v.whole, () => 3, noProps, empty, ['Badge']),
+    tag: def('information', 'information', 'information', [C0, E0], tagValue, () => ['Alpha', 'Beta'], noProps, empty, ['Tag']),
+    badge: def('information', 'information', 'information', [C0], badgeValue, () => 3, noProps, empty, ['Badge']),
     avatar: def('information', 'information', 'information', [C0, E0], v.media, sampleMedia, noProps, empty, ['Avatar']),
     'avatar-group': def('information', 'information', 'information', [C0, E0], mediaList, () => [{ label: 'A' }, { label: 'B' }, { label: 'C' }, { label: 'D' }], noProps, empty, ['AvatarGroup', 'Avatar']),
     profile: def('information', 'information', 'information', [C0, E0], profile, () => ({ title: 'Alex', subtitle: '@sample', avatar: sampleMedia() }), noProps, empty, ['Cell', 'Avatar']),
     image: def('information', 'information', 'information', [E0, C0], v.media, sampleMedia, noProps, empty, ['Image']),
     'image-gallery': def('information', 'information', 'information', [E0], mediaList, () => [{ label: 'A' }, { label: 'B' }], noProps, empty, ['Image', 'ImageViewer']),
-    progress: def('information', 'information', 'information', [E0, C0], percent, () => 45, noProps, empty, ['Progress']),
+    progress: def('information', 'information', 'information', [E0, C0], progressValue, () => 45, noProps, empty, ['Progress']),
     qrcode: def('information', 'information', 'information', [E0], v.string, () => 'WeMatrix sample', noProps, empty, ['QRCode']),
-    countdown: def('information', 'information', 'information', [C0, E0], v.whole, () => 60000, noProps, empty, ['CountDown']),
+    countdown: def('information', 'information', 'information', [C0, E0], countdownValue, () => 60000, noProps, empty, ['CountDown']),
     'key-value-list': def('information', 'information', 'information', [E0], entries, () => [{ id: 'a', key: 'Region', value: 'North' }], noProps, empty, ['Cell']),
     table: def(
         'information',

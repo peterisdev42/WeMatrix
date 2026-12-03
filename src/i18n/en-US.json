@@ -555,6 +555,10 @@
         }
     },
     "widgets": {
+        "cancelOperation": "Cancel operation",
+        "actionCanceled": "Mock operation canceled.",
+        "fixtureValue": "Example value",
+        "fixtureValuePlaceholder": "Enter a valid JSON value",
         "longExample": "A long localized title with punctuation that wraps naturally on a narrow display. ",
         "gallery": "Widget Gallery",
         "search": "Search widgets",

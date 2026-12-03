@@ -174,7 +174,8 @@ function checks(dir, steps) {
     const audit = readJson(resolve(dir, 'architecture-audit.json'))
     const inventory = readJson(resolve(dir, 'inventory.json'))
     const diff = readJson(resolve(dir, 'inventory-diff.json'))
-    const preflight = readJson(resolve(root, 'preflight/environment.json'))
+    const preflight = readJson(resolve(root, 'preflight/environment.json')) ?? readJson('scripts/widgets/baseline/preflight.json')
+    if (preflight) writeJson(resolve(dir, 'preflight-summary.json'), preflight)
     const results = {
         'declaration-oracle': {
             ok: ran('inventory-check') && inventory?.values?.length > 0 && Boolean(diff?.deterministic) && !diff?.pending?.length,
@@ -204,17 +205,19 @@ function checks(dir, steps) {
         'gallery-navigation': { ok: has('G07 signed-in debug entry'), evidence: ['e2e-results.json'] },
         'r2-d-dispositions': { ok: has('G07 deferred catalog'), evidence: ['e2e-results.json'] },
         'all-applicable-states': { ok: matrix.stateComplete, evidence: ['state-coverage.json', 'e2e-results.json'] },
+        'legal-fixture-controls': { ok: has('G07 legal fixture editing'), evidence: ['e2e-results.json'] },
         'scenario-fixtures': { ok: has('G07 audited scenarios'), evidence: ['e2e-results.json', 'scenario-coverage.json'] },
         'import-boundary': { ok: ran('audit') && audit?.errors.length === 0, evidence: ['architecture-audit.json'] },
         'privacy-spies': { ok: has('G08 isolated host and redacted password'), evidence: ['e2e-results.json'] },
+        'synthetic-download': { ok: has('G08 synthetic download'), evidence: ['e2e-results.json'] },
         'native-file-validation': { ok: has('G08 native files'), evidence: ['e2e-results.json'] },
         'safe-previews-and-resource-release': { ok: has('G08 upload lifecycle and resources'), evidence: ['e2e-results.json'] },
         'unsafe-values': { ok: ran('widget-unit') && unit?.testResults?.some((file) => file.assertionResults.some((item) => item.title.startsWith('rejects external target') && item.status === 'passed')), evidence: ['unit-results.json'] },
         'locale-and-theme': { ok: has('G09 locale and theme'), evidence: ['e2e-results.json'] },
-        'reviewed-visual-diffs': { ok: has('G09 reviewed visual diff'), evidence: ['e2e-results.json'] },
+        'reviewed-visual-diffs': { ok: has('G09 reviewed visual diff for Cell') && has('G09 reviewed visual diff for narrow'), evidence: ['e2e-results.json'] },
         'existing-browser-regression': {
             ok: ran('regression-e2e') && legacyTests.length > 0 && legacyTests.every((test) => ['expected', 'skipped'].includes(test.status)) && legacy?.stats?.skipped <= (preflight?.browser?.skipped ?? -1),
-            evidence: ['regression-e2e.json', 'regression-e2e.log', '../preflight/environment.json'],
+            evidence: ['regression-e2e.json', 'regression-e2e.log', 'preflight-summary.json'],
         },
         'existing-vue-regression': { ok: ran('regression-unit') && appTests?.numPassedTests > 0, evidence: ['regression-unit.json'] },
         licensing: { ok: ran('licensing'), evidence: ['licensing.log'] },

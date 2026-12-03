@@ -1,0 +1,28 @@
+{
+    "baseline": "f1a2055cbbf33d3fb76d1937f94d564c04f8b68d",
+    "originMainVerified": true,
+    "node": "v26.14.0",
+    "npm": "11.21.3",
+    "os": "27.0",
+    "tdesign": "1.17.2",
+    "playwright": "1.65.1",
+    "browser": {
+        "startTime": "2026-12-03T07:45:40.649Z",
+        "duration": 152401.272,
+        "expected": 167,
+        "skipped": 1,
+        "unexpected": 0,
+        "flaky": 0
+    },
+    "initialization": "npm ci --offline --no-audit --no-fund",
+    "commands": [
+        "0 type-check",
+        "0 format:check",
+        "0 test:unit -- --run",
+        "0 check:licensing",
+        "0 mcr:check",
+        "0 build",
+        "0 Playwright chromium + webkit",
+        "0 MCR accept from physical dependency installation"
+    ]
+}

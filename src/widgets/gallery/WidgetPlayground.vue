@@ -1,5 +1,5 @@
 <template>
-    <section class="playground">
+    <section class="playground" :data-widget-group-row="bare || undefined">
         <component :is="bare ? 'div' : WidgetCellGroup" :title="bare ? undefined : compact ? configuration.label : $t('widgets.preview')">
             <WidgetRenderer :key="epoch" :config="configuration" :state="state" :page-request="pageRequest" @intent="receive" />
         </component>
@@ -40,6 +40,18 @@
             </label>
             <Input v-if="hasLimits" :label="$t('widgets.limit')" :value="constraint" @change="constraint = String($event)" />
             <Input v-if="options.length" :label="$t('widgets.options')" :value="optionsText" @change="optionsText = String($event)" />
+            <label v-if="canEditFixture">
+                {{ $t('widgets.fixtureValue') }}
+                <input v-model="fixtureValue" :aria-label="$t('widgets.fixtureValue')" :placeholder="$t('widgets.fixtureValuePlaceholder')" />
+            </label>
+            <label v-if="selectionMode">
+                {{ $t('widgets.modeSelect') }}
+                <select v-model="variantValue" :aria-label="$t('widgets.modeSelect')">
+                    <option :value="undefined">{{ $t('widgets.default') }}</option>
+                    <option :value="false">{{ $t('widgets.singleMode') }}</option>
+                    <option :value="true">{{ $t('widgets.multipleMode') }}</option>
+                </select>
+            </label>
             <label v-if="widget === 'action'"
                 >{{ $t('widgets.confirmation') }}
                 <select :aria-label="$t('widgets.confirmation')" v-model="confirmation">
@@ -60,7 +72,9 @@
                 <Button @click="reset">{{ $t('widgets.reset') }}</Button>
             </div>
         </div>
-        <div v-if="response" :role="response === 'error' ? 'alert' : 'status'">{{ $t(response === 'error' ? 'widgets.actionFailure' : 'widgets.actionSucceeded') }}</div>
+        <Button v-if="operationPending" @click="cancel">{{ $t('widgets.cancelOperation') }}</Button>
+        <div v-if="response" :role="response === 'error' ? 'alert' : 'status'">{{ $t(response === 'error' ? 'widgets.actionFailure' : response === 'canceled' ? 'widgets.actionCanceled' : 'widgets.actionSucceeded') }}</div>
+        <div v-if="target" data-widget-mock-target>{{ target }}</div>
         <details v-if="!compact" open>
             <summary>{{ $t('widgets.inspector') }}</summary>
             <Tag>{{ $t(isWidgetConfig(configuration) ? 'widgets.validConfig' : 'widgets.invalidConfig') }}</Tag>
@@ -88,6 +102,7 @@ import { isWidgetConfig } from '../core/validation'
 import { inspectValue } from '../core/values'
 import { galleryFixture } from './fixtures'
 import { useMockWidget, waitForMock, type MockMode } from './mock'
+import { useMockActions } from './mock-actions'
 
 const props = defineProps<{ widget: WidgetId; initialCombo?: number; compact?: boolean; bare?: boolean; pageRequest?: string; preset?: string }>()
 const emit = defineEmits<{ openPage: [requestId: string]; closePage: [requestId: string] }>()
@@ -109,13 +124,16 @@ const constraint = shallowRef('')
 const optionsText = shallowRef('')
 const confirmation = shallowRef('confirm')
 const variantValue = shallowRef<boolean>()
-const response = shallowRef<'success' | 'error'>()
 const selectionMode = computed(() => 'multiple' in fixture.value.props)
 const valueMode = shallowRef('default')
+const fixtureValue = shallowRef('')
+const canEditFixture = computed(() => !definition.value.sensitive && !['media', 'action'].includes(definition.value.category))
+
 const epoch = shallowRef(0)
 const fixture = computed(() => galleryFixture(props.widget, label.value || t('widgets.names.' + props.widget), definition.value.supportedCombos[chosen.value]))
 const mock = useMockWidget({ initial: () => fixture.value.value, secret: () => definition.value.sensitive, mode: () => mode.value })
 const { value, draft, state, log } = mock
+const { dispatch, cancel, reset: resetAction, pending: operationPending, response, target } = useMockActions(() => mode.value, mock.append)
 const configuration = computed(() => {
     const base = fixture.value
     const properties: Record<string, unknown> = { ...base.props }
@@ -173,6 +191,22 @@ const selectStates: Record<string, Partial<WidgetState>> = {
     warning: { feedback: [{ severity: 'warning', messageKey: 'widgets.warning' }] },
 }
 watch(stateName, (name) => mock.patch({ ...initialState, dirty: false, required: false, focused: false, feedback: [], ...selectStates[name] }), { immediate: true })
+watch(fixtureValue, (text) => {
+    if (!canEditFixture.value) return
+    if (!text.trim()) {
+        value.value = fixture.value.value
+        return
+    }
+    let parsed: unknown
+    try {
+        parsed = JSON.parse(text)
+    } catch (error) {
+        if (!(error instanceof SyntaxError)) throw error
+        return
+    }
+    const candidate = { ...configuration.value, value: parsed }
+    if (isWidgetConfig(candidate)) value.value = parsed
+})
 watch(chosen, () => {
     epoch.value++
     mock.reset()
@@ -202,13 +236,7 @@ provide(widgetAdapters, {
 })
 function receive(event: WidgetEvent) {
     mock.receive(event)
-    if (event.type === 'external-link' || event.type === 'navigate' || event.type === 'action') {
-        response.value = mode.value === 'error' ? 'error' : 'success'
-        if (event.type === 'action' && event.action.actionId === 'sample.share' && !navigator.canShare?.({ text: 'DEMO-014' })) {
-            mock.append('share-fallback', event.requestId, 'sample.copy')
-        }
-        mock.append(response.value === 'error' ? 'reject' : 'resolve', event.requestId, event.type)
-    }
+    if (event.type === 'external-link' || event.type === 'navigate' || event.type === 'action') void dispatch(event)
 }
 function reset() {
     chosen.value = props.initialCombo ?? 0
@@ -221,9 +249,10 @@ function reset() {
     mode.value = 'success'
     intent.value = undefined
     valueMode.value = 'default'
+    fixtureValue.value = ''
     confirmation.value = 'confirm'
     variantValue.value = undefined
-    response.value = undefined
+    resetAction()
     epoch.value++
     mock.reset()
 }
