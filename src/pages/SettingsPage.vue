@@ -36,7 +36,7 @@
 import { locale, t } from '@/i18n'
 import { computed, nextTick, shallowRef, useTemplateRef } from 'vue'
 import { useNotificationDiagnostics } from '@/composables/use-notification-diagnostics'
-import { categories, contextualSettings, createDebugControls, noticeDebugSettings, notificationDiagnosticsSettings, noticeRoomDetails, announcementDetails, settings, type SelectionSetting, type Setting } from '@/settings'
+import { categories, contextualSettings, widgetGallerySetting, noticeDebugSettings, notificationDiagnosticsSettings, noticeRoomDetails, announcementDetails, settings, type SelectionSetting, type Setting } from '@/settings'
 import { useMatrixStore } from '@/stores/matrix'
 import { roomLocation } from '@/router'
 import { useNavigation } from '@/router/navigation'
@@ -52,7 +52,6 @@ import VirtualList from '@/components/VirtualList.vue'
 const props = defineProps<{ category?: string; id?: string; eventId?: string }>()
 const matrix = useMatrixStore()
 const navigation = useNavigation()
-const debugControls = props.category === 'debug' ? createDebugControls() : undefined
 const notificationDiagnostics = props.category === 'notifications' ? useNotificationDiagnostics() : undefined
 const diagnosticsSection = notificationDiagnostics && notificationDiagnosticsSettings(() => notificationDiagnostics.value)
 const active = computed(() => categories.find(({ id }) => id === (props.category || 'general')))
@@ -61,7 +60,7 @@ const space = computed(() => (props.category === 'space' ? matrix.spaces.find(({
 const title = computed(() => (props.category === 'announcement' ? t('notices.detailPage.announcement') : props.category === 'debug' ? t('settings.debug') : props.category === 'room' ? contextualSettings.room.title : props.category === 'space' ? contextualSettings.space.title : (active.value?.title ?? t('settings.title'))))
 const sections = computed(() => {
     if (diagnosticsSection) return [...settings.notifications, diagnosticsSection]
-    if (debugControls) return matrix.noticeScenarios ? [noticeDebugSettings(), debugControls] : [debugControls]
+    if (props.category === 'debug') return matrix.noticeScenarios ? [noticeDebugSettings(), widgetGallerySetting()] : [widgetGallerySetting()]
     if (props.category === 'announcement' && props.id && props.eventId) return announcementDetails(matrix, props.id, props.eventId)
     if (room.value) return [...noticeRoomDetails(matrix, room.value.room_id), ...contextualSettings.room.sections(room.value)]
     if (space.value) return contextualSettings.space.sections(space.value)

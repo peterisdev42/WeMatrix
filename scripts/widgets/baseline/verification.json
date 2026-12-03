@@ -1,0 +1,68 @@
+{
+    "G01": [
+        "declaration-oracle",
+        "upgrade-mutation",
+        "browser-api-probes"
+    ],
+    "G02": [
+        "all-canonical-contracts",
+        "typed-negative-tests",
+        "registration-mutations"
+    ],
+    "G03": [
+        "card-dom",
+        "narrow-layout",
+        "interaction-targets"
+    ],
+    "G04": [
+        "all-tuples-mounted",
+        "all-tuples-primary-outputs",
+        "all-r1-value-boundaries",
+        "infrastructure-catalog"
+    ],
+    "G05": [
+        "cancel-focus",
+        "failure-retry",
+        "async-conflict",
+        "stale-result-unmount",
+        "all-commit-intents",
+        "confirmation-policies"
+    ],
+    "G06": [
+        "keyboard-touch",
+        "a11y-automation",
+        "contrast-and-targets"
+    ],
+    "G07": [
+        "gallery-navigation",
+        "all-tuples-mounted",
+        "r2-d-dispositions",
+        "scenario-fixtures",
+        "all-applicable-states"
+    ],
+    "G08": [
+        "import-boundary",
+        "privacy-spies",
+        "native-file-validation",
+        "safe-previews-and-resource-release",
+        "unsafe-values"
+    ],
+    "G09": [
+        "narrow-layout",
+        "locale-and-theme",
+        "reviewed-visual-diffs"
+    ],
+    "G10": [
+        "existing-browser-regression",
+        "existing-vue-regression",
+        "licensing",
+        "mcr-regression",
+        "lint-format-build"
+    ],
+    "G11": [
+        "import-boundary",
+        "coverage-thresholds",
+        "negative-mutation-matrix",
+        "evidence-integrity"
+    ]
+}

@@ -21,7 +21,7 @@ defineProps<{ title?: string }>()
 }
 .settings-group :deep(.t-cell-group) {
     margin: 0;
-    border-radius: 15px;
+    border-radius: var(--app-cell-card-radius);
 }
 .settings-group :deep(.t-cell__title) {
     font-size: 15px;

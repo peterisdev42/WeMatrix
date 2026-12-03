@@ -1,0 +1,538 @@
+{
+    "ActionSheet": {
+        "status": "composed",
+        "widgets": ["single-select", "action-menu"],
+        "reason": "The controlled editor uses Popup with accessible TDesign buttons so selection updates the draft and only host confirmation commits it.",
+        "reviewed": true
+    },
+    "ActionSheetPlugin": {
+        "status": "infrastructure",
+        "reason": "Selectable editor or confirmation presentation and its public companion API.",
+        "reviewed": true
+    },
+    "Avatar": {
+        "status": "composed",
+        "widgets": ["avatar-upload", "avatar", "avatar-group", "profile"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "AvatarGroup": {
+        "status": "mapped",
+        "widgets": ["avatar-group"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "BackTop": {
+        "status": "excluded",
+        "reason": "Screen-wide navigation, gestures or policy belong to the enclosing application.",
+        "reviewed": true
+    },
+    "Badge": {
+        "status": "mapped",
+        "widgets": ["badge"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "BaseTable": {
+        "status": "excluded",
+        "reason": "The project uses the public Table alias.",
+        "reviewed": true
+    },
+    "Button": {
+        "status": "composed",
+        "widgets": ["copyable-text", "secret-text", "action", "copy-action", "download-action", "share-action", "swipe-action", "sortable-list", "custom"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "Calendar": {
+        "status": "mapped",
+        "widgets": ["date", "date-range"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "Cascader": {
+        "status": "composed",
+        "widgets": ["cascade-select"],
+        "reason": "A RadioGroup composition provides accessible full path updates within a single controlled editor overlay.",
+        "reviewed": true
+    },
+    "Cell": {
+        "status": "composed",
+        "widgets": ["file-picker", "media-picker", "display-text", "copyable-text", "secret-text", "profile", "key-value-list", "navigation", "external-link", "action", "copy-action", "download-action", "share-action"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "CellGroup": {
+        "status": "infrastructure",
+        "reason": "Gallery layout, structural composition or isolated form-host example.",
+        "reviewed": true
+    },
+    "Checkbox": {
+        "status": "mapped",
+        "widgets": ["checkbox", "checkbox-group"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "CheckboxGroup": {
+        "status": "mapped",
+        "widgets": ["checkbox-group", "multi-select"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "CheckTag": {
+        "status": "mapped",
+        "widgets": ["tag-select"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "Col": {
+        "status": "infrastructure",
+        "reason": "Gallery layout, structural composition or isolated form-host example.",
+        "reviewed": true
+    },
+    "Collapse": {
+        "status": "infrastructure",
+        "reason": "Gallery layout, structural composition or isolated form-host example.",
+        "reviewed": true
+    },
+    "CollapsePanel": {
+        "status": "infrastructure",
+        "reason": "Gallery layout, structural composition or isolated form-host example.",
+        "reviewed": true
+    },
+    "ColorPicker": {
+        "status": "mapped",
+        "widgets": ["color-picker"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "Comment": {
+        "status": "excluded",
+        "reason": "Conversation or carousel presentation is outside generic Cell editing.",
+        "reviewed": true
+    },
+    "ConfigProvider": {
+        "status": "infrastructure",
+        "reason": "App shell, shared header and component-wide locale or theme integration.",
+        "reviewed": true
+    },
+    "CountDown": {
+        "status": "mapped",
+        "widgets": ["countdown"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "DateTimePicker": {
+        "status": "mapped",
+        "widgets": ["date", "time", "datetime", "time-range", "datetime-range", "month", "year"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "default": {
+        "status": "infrastructure",
+        "reason": "App shell, shared header and component-wide locale or theme integration.",
+        "reviewed": true
+    },
+    "Dialog": {
+        "status": "infrastructure",
+        "reason": "Selectable editor or confirmation presentation and its public companion API.",
+        "reviewed": true
+    },
+    "DialogPlugin": {
+        "status": "infrastructure",
+        "reason": "Selectable editor or confirmation presentation and its public companion API.",
+        "reviewed": true
+    },
+    "Divider": {
+        "status": "infrastructure",
+        "reason": "Gallery layout, structural composition or isolated form-host example.",
+        "reviewed": true
+    },
+    "Drawer": {
+        "status": "deferred",
+        "reason": "App-wide side panel is outside the editor presentation scope.",
+        "trigger": "A workflow requires dedicated side-by-side panels.",
+        "reviewed": true
+    },
+    "DrawerPlugin": {
+        "status": "deferred",
+        "reason": "App-wide side panel is outside the editor presentation scope.",
+        "trigger": "A workflow requires dedicated side-by-side panels.",
+        "reviewed": true
+    },
+    "DropdownItem": {
+        "status": "infrastructure",
+        "reason": "Selectable editor or confirmation presentation and its public companion API.",
+        "reviewed": true
+    },
+    "DropdownMenu": {
+        "status": "infrastructure",
+        "reason": "Selectable editor or confirmation presentation and its public companion API.",
+        "reviewed": true
+    },
+    "Empty": {
+        "status": "infrastructure",
+        "reason": "Gallery feedback, loading and empty-state examples or public companion API.",
+        "reviewed": true
+    },
+    "Fab": {
+        "status": "excluded",
+        "reason": "Screen-wide navigation, gestures or policy belong to the enclosing application.",
+        "reviewed": true
+    },
+    "Footer": {
+        "status": "infrastructure",
+        "reason": "Gallery layout, structural composition or isolated form-host example.",
+        "reviewed": true
+    },
+    "Form": {
+        "status": "infrastructure",
+        "reason": "Gallery layout, structural composition or isolated form-host example.",
+        "reviewed": true
+    },
+    "FormItem": {
+        "status": "infrastructure",
+        "reason": "Gallery layout, structural composition or isolated form-host example.",
+        "reviewed": true
+    },
+    "Grid": {
+        "status": "infrastructure",
+        "reason": "Gallery layout, structural composition or isolated form-host example.",
+        "reviewed": true
+    },
+    "GridItem": {
+        "status": "infrastructure",
+        "reason": "Gallery layout, structural composition or isolated form-host example.",
+        "reviewed": true
+    },
+    "Guide": {
+        "status": "excluded",
+        "reason": "Screen-wide navigation, gestures or policy belong to the enclosing application.",
+        "reviewed": true
+    },
+    "Icon": {
+        "status": "infrastructure",
+        "reason": "App shell, shared header and component-wide locale or theme integration.",
+        "reviewed": true
+    },
+    "Image": {
+        "status": "composed",
+        "widgets": ["image-upload", "image", "image-gallery"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "ImageViewer": {
+        "status": "mapped",
+        "widgets": ["image-gallery"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "Indexes": {
+        "status": "excluded",
+        "reason": "Screen-wide navigation, gestures or policy belong to the enclosing application.",
+        "reviewed": true
+    },
+    "IndexesAnchor": {
+        "status": "excluded",
+        "reason": "Screen-wide navigation, gestures or policy belong to the enclosing application.",
+        "reviewed": true
+    },
+    "Input": {
+        "status": "composed",
+        "widgets": ["text", "password", "number", "otp", "autocomplete", "tag-input", "editable-list", "key-value-editor", "repeater"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "install": {
+        "status": "infrastructure",
+        "reason": "App shell, shared header and component-wide locale or theme integration.",
+        "reviewed": true
+    },
+    "Link": {
+        "status": "composed",
+        "widgets": ["external-link"],
+        "reason": "The Cell emits a validated URL intent, with host-owned link opening policy.",
+        "reviewed": true
+    },
+    "List": {
+        "status": "composed",
+        "widgets": ["autocomplete", "single-select", "multi-select", "editable-list", "key-value-editor", "repeater", "sortable-list", "entity-picker"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "Loading": {
+        "status": "infrastructure",
+        "reason": "Gallery feedback, loading and empty-state examples or public companion API.",
+        "reviewed": true
+    },
+    "LoadingPlugin": {
+        "status": "infrastructure",
+        "reason": "Gallery feedback, loading and empty-state examples or public companion API.",
+        "reviewed": true
+    },
+    "Message": {
+        "status": "infrastructure",
+        "reason": "Gallery feedback, loading and empty-state examples or public companion API.",
+        "reviewed": true
+    },
+    "MessagePlugin": {
+        "status": "infrastructure",
+        "reason": "Gallery feedback, loading and empty-state examples or public companion API.",
+        "reviewed": true
+    },
+    "Navbar": {
+        "status": "infrastructure",
+        "reason": "App shell, shared header and component-wide locale or theme integration.",
+        "reviewed": true
+    },
+    "NoticeBar": {
+        "status": "infrastructure",
+        "reason": "Gallery feedback, loading and empty-state examples or public companion API.",
+        "reviewed": true
+    },
+    "Overlay": {
+        "status": "infrastructure",
+        "reason": "Selectable editor or confirmation presentation and its public companion API.",
+        "reviewed": true
+    },
+    "Paragraph": {
+        "status": "infrastructure",
+        "reason": "Typography and headings for informational content.",
+        "reviewed": true
+    },
+    "Picker": {
+        "status": "mapped",
+        "widgets": ["single-select"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "Popover": {
+        "status": "infrastructure",
+        "reason": "Selectable editor or confirmation presentation and its public companion API.",
+        "reviewed": true
+    },
+    "Popup": {
+        "status": "composed",
+        "widgets": ["multi-select"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "PrimaryTable": {
+        "status": "excluded",
+        "reason": "The project uses the public Table alias.",
+        "reviewed": true
+    },
+    "Progress": {
+        "status": "mapped",
+        "widgets": ["progress"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "PullDownRefresh": {
+        "status": "excluded",
+        "reason": "Screen-wide navigation, gestures or policy belong to the enclosing application.",
+        "reviewed": true
+    },
+    "QRCode": {
+        "status": "mapped",
+        "widgets": ["qrcode"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "Radio": {
+        "status": "mapped",
+        "widgets": ["radio-group"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "RadioGroup": {
+        "status": "mapped",
+        "widgets": ["radio-group", "single-select"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "Rate": {
+        "status": "deferred",
+        "reason": "R2 rating has no confirmed product use.",
+        "trigger": "A product workflow requires rating input.",
+        "reviewed": true
+    },
+    "Result": {
+        "status": "mapped",
+        "widgets": ["result"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "Row": {
+        "status": "infrastructure",
+        "reason": "Gallery layout, structural composition or isolated form-host example.",
+        "reviewed": true
+    },
+    "Search": {
+        "status": "mapped",
+        "widgets": ["search", "entity-picker"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "Segmented": {
+        "status": "mapped",
+        "widgets": ["segmented"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "SideBar": {
+        "status": "infrastructure",
+        "reason": "Gallery layout, structural composition or isolated form-host example.",
+        "reviewed": true
+    },
+    "SideBarItem": {
+        "status": "infrastructure",
+        "reason": "Gallery layout, structural composition or isolated form-host example.",
+        "reviewed": true
+    },
+    "Skeleton": {
+        "status": "infrastructure",
+        "reason": "Gallery feedback, loading and empty-state examples or public companion API.",
+        "reviewed": true
+    },
+    "Slider": {
+        "status": "mapped",
+        "widgets": ["slider", "range-slider"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "StepItem": {
+        "status": "infrastructure",
+        "reason": "Gallery layout, structural composition or isolated form-host example.",
+        "reviewed": true
+    },
+    "Stepper": {
+        "status": "mapped",
+        "widgets": ["stepper", "duration"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "Steps": {
+        "status": "infrastructure",
+        "reason": "Gallery layout, structural composition or isolated form-host example.",
+        "reviewed": true
+    },
+    "Sticky": {
+        "status": "infrastructure",
+        "reason": "Gallery layout, structural composition or isolated form-host example.",
+        "reviewed": true
+    },
+    "SwipeCell": {
+        "status": "mapped",
+        "widgets": ["swipe-action"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "Swiper": {
+        "status": "excluded",
+        "reason": "Conversation or carousel presentation is outside generic Cell editing.",
+        "reviewed": true
+    },
+    "SwiperItem": {
+        "status": "excluded",
+        "reason": "Conversation or carousel presentation is outside generic Cell editing.",
+        "reviewed": true
+    },
+    "Switch": {
+        "status": "mapped",
+        "widgets": ["switch"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "TabBar": {
+        "status": "excluded",
+        "reason": "Screen-wide navigation, gestures or policy belong to the enclosing application.",
+        "reviewed": true
+    },
+    "TabBarItem": {
+        "status": "excluded",
+        "reason": "Screen-wide navigation, gestures or policy belong to the enclosing application.",
+        "reviewed": true
+    },
+    "Table": {
+        "status": "mapped",
+        "widgets": ["table"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "tableInternalKey": {
+        "status": "excluded",
+        "reason": "Exported metadata or internal context key with no public widget UI role.",
+        "reviewed": true
+    },
+    "TabPanel": {
+        "status": "infrastructure",
+        "reason": "Gallery layout, structural composition or isolated form-host example.",
+        "reviewed": true
+    },
+    "Tabs": {
+        "status": "infrastructure",
+        "reason": "Gallery layout, structural composition or isolated form-host example.",
+        "reviewed": true
+    },
+    "Tag": {
+        "status": "composed",
+        "widgets": ["tag-input", "status", "tag"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "Text": {
+        "status": "mapped",
+        "widgets": ["display-text"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "Textarea": {
+        "status": "mapped",
+        "widgets": ["textarea", "json-editor"],
+        "reason": "Public component mapping or public API reference for the registered widget. Adaptations are listed in the guide.",
+        "reviewed": true
+    },
+    "Title": {
+        "status": "infrastructure",
+        "reason": "Typography and headings for informational content.",
+        "reviewed": true
+    },
+    "Toast": {
+        "status": "infrastructure",
+        "reason": "Gallery feedback, loading and empty-state examples or public companion API.",
+        "reviewed": true
+    },
+    "ToastPlugin": {
+        "status": "infrastructure",
+        "reason": "Gallery feedback, loading and empty-state examples or public companion API.",
+        "reviewed": true
+    },
+    "TreeSelect": {
+        "status": "composed",
+        "widgets": ["tree-select"],
+        "reason": "A flattened TDesign Button composition retains nested labels and disabled ancestry beyond the three levels of the installed TreeSelect.",
+        "reviewed": true
+    },
+    "Typography": {
+        "status": "infrastructure",
+        "reason": "Typography and headings for informational content.",
+        "reviewed": true
+    },
+    "Upload": {
+        "status": "composed",
+        "widgets": ["file-upload", "avatar-upload", "image-upload"],
+        "reason": "The public Upload API was reviewed. NativeFiles with an injected adapter preserves request IDs, per-entry cancellation and isolated local previews.",
+        "reviewed": true
+    },
+    "version": {
+        "status": "excluded",
+        "reason": "Exported metadata or internal context key with no public widget UI role.",
+        "reviewed": true
+    },
+    "Watermark": {
+        "status": "excluded",
+        "reason": "Screen-wide navigation, gestures or policy belong to the enclosing application.",
+        "reviewed": true
+    }
+}

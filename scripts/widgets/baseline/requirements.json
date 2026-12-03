@@ -1,0 +1,1032 @@
+{
+    "specSha256": "6c6dd3c6832765959e06adf602b038d9f5dc876983205e81b662692f63634454",
+    "widgets": {
+        "text": {
+            "category": "input",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "dialog"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "inline"
+                },
+                {
+                    "layout": "expanded",
+                    "editor": "inline"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "sheet"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "page"
+                },
+                {
+                    "layout": "standalone",
+                    "editor": "inline"
+                }
+            ]
+        },
+        "textarea": {
+            "category": "input",
+            "combos": [
+                {
+                    "layout": "expanded",
+                    "editor": "inline"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "dialog"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "sheet"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "page"
+                },
+                {
+                    "layout": "standalone",
+                    "editor": "inline"
+                }
+            ]
+        },
+        "password": {
+            "category": "input",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "dialog"
+                },
+                {
+                    "layout": "expanded",
+                    "editor": "inline"
+                },
+                {
+                    "layout": "standalone",
+                    "editor": "inline"
+                }
+            ]
+        },
+        "number": {
+            "category": "input",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "dialog"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "inline"
+                },
+                {
+                    "layout": "expanded",
+                    "editor": "inline"
+                },
+                {
+                    "layout": "standalone",
+                    "editor": "inline"
+                }
+            ]
+        },
+        "stepper": {
+            "category": "input",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "inline"
+                },
+                {
+                    "layout": "expanded",
+                    "editor": "inline"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "dialog"
+                }
+            ]
+        },
+        "slider": {
+            "category": "input",
+            "combos": [
+                {
+                    "layout": "expanded",
+                    "editor": "inline"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "sheet"
+                }
+            ]
+        },
+        "range-slider": {
+            "category": "input",
+            "combos": [
+                {
+                    "layout": "expanded",
+                    "editor": "inline"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "sheet"
+                }
+            ]
+        },
+        "search": {
+            "category": "input",
+            "combos": [
+                {
+                    "layout": "expanded",
+                    "editor": "inline"
+                },
+                {
+                    "layout": "standalone",
+                    "editor": "inline"
+                }
+            ]
+        },
+        "otp": {
+            "category": "input",
+            "combos": [
+                {
+                    "layout": "expanded",
+                    "editor": "inline"
+                },
+                {
+                    "layout": "standalone",
+                    "editor": "inline"
+                }
+            ]
+        },
+        "autocomplete": {
+            "category": "input",
+            "combos": [
+                {
+                    "layout": "expanded",
+                    "editor": "inline"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "sheet"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "page"
+                }
+            ]
+        },
+        "tag-input": {
+            "category": "input",
+            "combos": [
+                {
+                    "layout": "expanded",
+                    "editor": "inline"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "page"
+                }
+            ]
+        },
+        "switch": {
+            "category": "selection",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "inline"
+                }
+            ]
+        },
+        "checkbox": {
+            "category": "selection",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "inline"
+                },
+                {
+                    "layout": "standalone",
+                    "editor": "inline"
+                }
+            ]
+        },
+        "radio-group": {
+            "category": "selection",
+            "combos": [
+                {
+                    "layout": "expanded",
+                    "editor": "inline"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "dialog"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "sheet"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "page"
+                }
+            ]
+        },
+        "checkbox-group": {
+            "category": "selection",
+            "combos": [
+                {
+                    "layout": "expanded",
+                    "editor": "inline"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "dialog"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "sheet"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "page"
+                }
+            ]
+        },
+        "single-select": {
+            "category": "selection",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "sheet",
+                    "variant": "action-sheet"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "sheet",
+                    "variant": "wheel"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "sheet",
+                    "variant": "list"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "dialog"
+                },
+                {
+                    "layout": "expanded",
+                    "editor": "inline"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "page"
+                }
+            ]
+        },
+        "multi-select": {
+            "category": "selection",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "sheet"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "dialog"
+                },
+                {
+                    "layout": "expanded",
+                    "editor": "inline"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "page"
+                }
+            ]
+        },
+        "segmented": {
+            "category": "selection",
+            "combos": [
+                {
+                    "layout": "expanded",
+                    "editor": "inline"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "inline"
+                }
+            ]
+        },
+        "cascade-select": {
+            "category": "selection",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "sheet"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "page"
+                }
+            ]
+        },
+        "tree-select": {
+            "category": "selection",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "page"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "sheet"
+                }
+            ]
+        },
+        "tag-select": {
+            "category": "selection",
+            "combos": [
+                {
+                    "layout": "expanded",
+                    "editor": "inline"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "sheet"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "page"
+                }
+            ]
+        },
+        "color-picker": {
+            "category": "selection",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "sheet"
+                },
+                {
+                    "layout": "expanded",
+                    "editor": "inline"
+                }
+            ]
+        },
+        "date": {
+            "category": "temporal",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "sheet",
+                    "variant": "calendar"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "sheet",
+                    "variant": "wheel"
+                }
+            ]
+        },
+        "time": {
+            "category": "temporal",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "sheet"
+                }
+            ]
+        },
+        "datetime": {
+            "category": "temporal",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "sheet"
+                }
+            ]
+        },
+        "date-range": {
+            "category": "temporal",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "sheet"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "page"
+                }
+            ]
+        },
+        "time-range": {
+            "category": "temporal",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "sheet"
+                }
+            ]
+        },
+        "datetime-range": {
+            "category": "temporal",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "sheet"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "page"
+                }
+            ]
+        },
+        "month": {
+            "category": "temporal",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "sheet"
+                }
+            ]
+        },
+        "year": {
+            "category": "temporal",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "sheet"
+                }
+            ]
+        },
+        "duration": {
+            "category": "temporal",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "sheet"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "inline"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "dialog"
+                }
+            ]
+        },
+        "file-picker": {
+            "category": "media",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "native"
+                }
+            ]
+        },
+        "file-upload": {
+            "category": "media",
+            "combos": [
+                {
+                    "layout": "expanded",
+                    "editor": "inline"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "sheet"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "page"
+                }
+            ]
+        },
+        "avatar-upload": {
+            "category": "media",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "sheet"
+                },
+                {
+                    "layout": "expanded",
+                    "editor": "inline"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "page"
+                }
+            ]
+        },
+        "image-upload": {
+            "category": "media",
+            "combos": [
+                {
+                    "layout": "expanded",
+                    "editor": "inline",
+                    "variant": "single"
+                },
+                {
+                    "layout": "expanded",
+                    "editor": "inline",
+                    "variant": "gallery"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "sheet",
+                    "variant": "single"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "sheet",
+                    "variant": "gallery"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "page",
+                    "variant": "single"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "page",
+                    "variant": "gallery"
+                }
+            ]
+        },
+        "media-picker": {
+            "category": "media",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "native"
+                }
+            ]
+        },
+        "display-text": {
+            "category": "information",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "none"
+                },
+                {
+                    "layout": "expanded",
+                    "editor": "none"
+                }
+            ]
+        },
+        "copyable-text": {
+            "category": "information",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "none"
+                }
+            ]
+        },
+        "secret-text": {
+            "category": "information",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "none"
+                }
+            ]
+        },
+        "status": {
+            "category": "information",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "none"
+                }
+            ]
+        },
+        "tag": {
+            "category": "information",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "none"
+                },
+                {
+                    "layout": "expanded",
+                    "editor": "none"
+                }
+            ]
+        },
+        "badge": {
+            "category": "information",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "none"
+                }
+            ]
+        },
+        "avatar": {
+            "category": "information",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "none"
+                },
+                {
+                    "layout": "expanded",
+                    "editor": "none"
+                }
+            ]
+        },
+        "avatar-group": {
+            "category": "information",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "none"
+                },
+                {
+                    "layout": "expanded",
+                    "editor": "none"
+                }
+            ]
+        },
+        "profile": {
+            "category": "information",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "none"
+                },
+                {
+                    "layout": "expanded",
+                    "editor": "none"
+                }
+            ]
+        },
+        "image": {
+            "category": "information",
+            "combos": [
+                {
+                    "layout": "expanded",
+                    "editor": "none"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "none"
+                }
+            ]
+        },
+        "image-gallery": {
+            "category": "information",
+            "combos": [
+                {
+                    "layout": "expanded",
+                    "editor": "none"
+                }
+            ]
+        },
+        "progress": {
+            "category": "information",
+            "combos": [
+                {
+                    "layout": "expanded",
+                    "editor": "none"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "none"
+                }
+            ]
+        },
+        "qrcode": {
+            "category": "information",
+            "combos": [
+                {
+                    "layout": "expanded",
+                    "editor": "none"
+                }
+            ]
+        },
+        "countdown": {
+            "category": "information",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "none"
+                },
+                {
+                    "layout": "expanded",
+                    "editor": "none"
+                }
+            ]
+        },
+        "key-value-list": {
+            "category": "information",
+            "combos": [
+                {
+                    "layout": "expanded",
+                    "editor": "none"
+                }
+            ]
+        },
+        "table": {
+            "category": "information",
+            "combos": [
+                {
+                    "layout": "expanded",
+                    "editor": "none"
+                }
+            ]
+        },
+        "result": {
+            "category": "information",
+            "combos": [
+                {
+                    "layout": "expanded",
+                    "editor": "none"
+                }
+            ]
+        },
+        "navigation": {
+            "category": "action",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "none"
+                }
+            ]
+        },
+        "external-link": {
+            "category": "action",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "none"
+                }
+            ]
+        },
+        "action": {
+            "category": "action",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "none",
+                    "variant": "row"
+                },
+                {
+                    "layout": "expanded",
+                    "editor": "none",
+                    "variant": "button"
+                },
+                {
+                    "layout": "expanded",
+                    "editor": "none",
+                    "variant": "icon-button"
+                }
+            ]
+        },
+        "action-menu": {
+            "category": "action",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "sheet"
+                }
+            ]
+        },
+        "copy-action": {
+            "category": "action",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "none"
+                }
+            ]
+        },
+        "download-action": {
+            "category": "action",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "none"
+                }
+            ]
+        },
+        "share-action": {
+            "category": "action",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "none"
+                }
+            ]
+        },
+        "swipe-action": {
+            "category": "action",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "none"
+                }
+            ]
+        },
+        "editable-list": {
+            "category": "composite",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "page"
+                },
+                {
+                    "layout": "expanded",
+                    "editor": "inline"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "sheet"
+                }
+            ]
+        },
+        "key-value-editor": {
+            "category": "composite",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "page"
+                },
+                {
+                    "layout": "expanded",
+                    "editor": "inline"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "sheet"
+                }
+            ]
+        },
+        "repeater": {
+            "category": "composite",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "page"
+                },
+                {
+                    "layout": "expanded",
+                    "editor": "inline"
+                }
+            ]
+        },
+        "sortable-list": {
+            "category": "composite",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "page"
+                },
+                {
+                    "layout": "expanded",
+                    "editor": "inline"
+                }
+            ]
+        },
+        "entity-picker": {
+            "category": "composite",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "page"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "sheet"
+                }
+            ]
+        },
+        "json-editor": {
+            "category": "composite",
+            "combos": [
+                {
+                    "layout": "cell",
+                    "editor": "page"
+                },
+                {
+                    "layout": "expanded",
+                    "editor": "inline"
+                }
+            ]
+        },
+        "custom": {
+            "category": "composite",
+            "combos": [
+                {
+                    "layout": "expanded",
+                    "editor": "inline"
+                },
+                {
+                    "layout": "cell",
+                    "editor": "page"
+                }
+            ]
+        }
+    },
+    "deferred": [
+        {
+            "id": "rating",
+            "priority": "R2；暂无业务需求",
+            "reason": "R2；暂无业务需求"
+        },
+        {
+            "id": "image-cropper",
+            "priority": "R2；不假定 Upload 含裁剪 API",
+            "reason": "R2；不假定 Upload 含裁剪 API"
+        },
+        {
+            "id": "camera-capture",
+            "priority": "R2；权限/设备兼容另行验收",
+            "reason": "R2；权限/设备兼容另行验收"
+        },
+        {
+            "id": "qr-scanner",
+            "priority": "R2；权限/设备兼容另行验收",
+            "reason": "R2；权限/设备兼容另行验收"
+        },
+        {
+            "id": "member-picker",
+            "priority": "D；本阶段仅验证通用 entity-picker",
+            "reason": "D；本阶段仅验证通用 entity-picker"
+        },
+        {
+            "id": "room-picker",
+            "priority": "D；本阶段仅验证通用 entity-picker",
+            "reason": "D；本阶段仅验证通用 entity-picker"
+        },
+        {
+            "id": "space-picker",
+            "priority": "D；本阶段仅验证通用 entity-picker",
+            "reason": "D；本阶段仅验证通用 entity-picker"
+        },
+        {
+            "id": "permission-editor",
+            "priority": "D",
+            "reason": "D"
+        },
+        {
+            "id": "join-rule-editor",
+            "priority": "D",
+            "reason": "D"
+        },
+        {
+            "id": "server-acl-editor",
+            "priority": "D",
+            "reason": "D"
+        },
+        {
+            "id": "alias-editor",
+            "priority": "D",
+            "reason": "D"
+        },
+        {
+            "id": "relation-editor",
+            "priority": "D",
+            "reason": "D"
+        }
+    ],
+    "states": {
+        "field": [
+            "normal",
+            "focused",
+            "required",
+            "readonly",
+            "disabled",
+            "hidden",
+            "invalid",
+            "warning",
+            "loading",
+            "pending",
+            "dirty",
+            "saved",
+            "failed",
+            "unsupported",
+            "unknown",
+            "conflict"
+        ],
+        "display": [
+            "normal",
+            "readonly",
+            "disabled",
+            "hidden",
+            "warning",
+            "loading",
+            "failed",
+            "unsupported",
+            "unknown"
+        ]
+    }
+}

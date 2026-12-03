@@ -4,8 +4,10 @@
   "include": [
     "vite.config.*",
     "vitest.config.*",
+    "vitest.widgets.config.ts",
     "cypress.config.*",
     "playwright.config.*",
+    "playwright.widgets.config.ts",
     "eslint.config.*"
   ],
   "compilerOptions": {
