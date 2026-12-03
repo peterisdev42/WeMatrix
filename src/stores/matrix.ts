@@ -1,3 +1,4 @@
+import type { McrIntent } from '@/mcr-ui/model'
 import { t } from '@/i18n'
 import { computed, onScopeDispose, shallowRef, watch } from 'vue'
 import { defineStore } from 'pinia'
@@ -312,6 +313,18 @@ export function createMatrixStore(serviceFactory: () => MatrixService) {
             signIn: (input: MatrixLogin) => invoke(() => service.login(input)),
             openRoom: (id: string) => invoke(() => service.markRead(id, readReceipts.value)),
             joinRoom: (id: string) => invoke(() => service.joinRoom(id)),
+            mcr: computed(() => snapshot.value?.mcr),
+            confirmMcr: (intent: McrIntent) =>
+                invoke(() => {
+                    if (!service.confirmMcr) throw new Error(t('errors.permission'))
+                    return Promise.resolve(service.confirmMcr(intent))
+                }),
+            cancelMcr: (token: string) => service.cancelMcr?.(token),
+            commitMcr: (intent: McrIntent, token?: string, signal?: AbortSignal) =>
+                invoke(() => {
+                    if (!service.commitMcr) throw new Error(t('errors.permission'))
+                    return service.commitMcr(intent, token, signal)
+                }),
             createConversation: (input: CreateConversation) => invoke(() => service.createConversation(input)),
             openDirectChat: (userId: string) => invoke(() => service.openDirectChat(userId)),
             setDisplayName: (name: string) => invoke(() => service.setDisplayName(name)),

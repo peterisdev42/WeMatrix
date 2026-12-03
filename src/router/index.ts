@@ -6,7 +6,6 @@ import HomePage from '@/pages/HomePage.vue'
 import RoomPage from '@/pages/RoomPage.vue'
 import SettingsPage from '@/pages/SettingsPage.vue'
 import DetailsPage from '@/pages/DetailsPage.vue'
-import CreateConversationPage from '@/pages/CreateConversationPage.vue'
 
 type TransitionName = 'page-forward' | 'page-back' | 'page-instant'
 
@@ -49,7 +48,7 @@ export function createAppRouter(pinia: Pinia, history: RouterHistory = createWeb
 
     const router = createRouter({
         history,
-        routes: [{ path: '/', redirect: { name: 'message' } }, { path: '/login', name: 'login', component: LoginPage }, ...homeTabs.map((tab) => ({ path: `/${tab}`, name: tab, component: HomePage, props: { tab } })), { path: '/create/room', name: 'create-room', component: CreateConversationPage, props: { kind: 'room' } }, { path: '/create/space', name: 'create-space', component: CreateConversationPage, props: { kind: 'space' } }, { path: '/room/:roomId', name: 'room', component: RoomPage, props: true }, { path: '/discover/:roomId', name: 'public-room', component: DetailsPage, props: (route) => ({ kind: 'room', id: route.params.roomId }) }, { path: '/user/:userId', name: 'user', component: DetailsPage, props: (route) => ({ kind: 'user', id: route.params.userId }) }, { path: '/setting/:category?', name: 'setting', component: SettingsPage, props: (route) => ({ category: route.params.category, id: typeof route.query.id === 'string' ? route.query.id : undefined, eventId: typeof route.query.event === 'string' ? route.query.event : undefined }) }, { path: '/:pathMatch(.*)*', redirect: { name: 'message' } }],
+        routes: [{ path: '/', redirect: { name: 'message' } }, { path: '/login', name: 'login', component: LoginPage }, ...homeTabs.map((tab) => ({ path: `/${tab}`, name: tab, component: HomePage, props: { tab } })), { path: '/create/room', name: 'create-room', component: SettingsPage, props: { category: 'room', creating: true } }, { path: '/create/space', name: 'create-space', component: SettingsPage, props: { category: 'space', creating: true } }, { path: '/room/:roomId', name: 'room', component: RoomPage, props: true }, { path: '/discover/:roomId', name: 'public-room', component: DetailsPage, props: (route) => ({ kind: 'room', id: route.params.roomId }) }, { path: '/user/:userId', name: 'user', component: DetailsPage, props: (route) => ({ kind: 'user', id: route.params.userId }) }, { path: '/setting/:category?', name: 'setting', component: SettingsPage, props: (route) => ({ category: route.params.category, id: typeof route.query.id === 'string' ? route.query.id : undefined, eventId: typeof route.query.event === 'string' ? route.query.event : undefined }) }, { path: '/:pathMatch(.*)*', redirect: { name: 'message' } }],
     })
 
     router.beforeEach((to) => {

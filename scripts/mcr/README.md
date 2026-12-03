@@ -1,6 +1,6 @@
 # Matrix Capability Registry
 
-WeMatrix 的 MCR 将已安装 SDK 的声明库存映射为产品能力。当前试点提供 Room 与 Space 创建及详情的 headless 描述符和离线 Mock 契约。现有页面继续使用原来的服务和交互。
+WeMatrix 的 MCR 将已安装 SDK 的声明库存映射为产品能力。当前试点提供 Room 与 Space 创建及详情的 headless 描述符和离线 Mock 契约。房间和空间的创建及详情通过轻量入口使用这些契约，见 [MCR UI 集成](../../docs/mcr-ui-integration.md)。
 
 ## 安装与验收
 

@@ -1,10 +1,9 @@
-import { readFileSync, readdirSync } from 'node:fs'
-import { join } from 'node:path'
 import { describe, expect, test } from 'vitest'
 import { Registry, createPilotRegistry, compileRoomDraft, simulateCreationState, simulateOperation } from '../../../src/mcr/index.ts'
 import { ruleFailure } from '../../../src/mcr/core/runtime.ts'
 import { extract } from '../discover.mjs'
-import { fingerprint, root } from '../canonical.mjs'
+import { fingerprint } from '../canonical.mjs'
+import { consumerIssues, verifyBoundary } from '../boundary.mjs'
 import { audit } from '../audit.mjs'
 import { pilotRequirements, projectInput } from '../project.mjs'
 import { context, smallInput, source } from './helpers.mjs'
@@ -371,11 +370,13 @@ describe('Room and Space offline contracts', () => {
         expect(mock(acl, safe, checked(acl, { serverFeatures: { serverAcl: 'yes' }, confirmations: { [acl]: 'yes' } })).kind).toBe('mock-receipt')
     })
 
-    test('RT-14 runtime remains separate from existing application source entry points', () => {
-        const src = join(root, 'src')
-        const checked = readdirSync(src, { recursive: true }).filter((path) => /\.(vue|ts)$/.test(path) && !path.startsWith('mcr/'))
-        expect(checked.length).toBeGreaterThan(30)
-        for (const path of checked) expect(readFileSync(join(src, path), 'utf8')).not.toMatch(/(?:from\s+|import\()['"][^'"]*mcr\b/)
+    test('RT-14 application consumes the lightweight entry and observes service and tooling boundaries', () => {
+        expect(verifyBoundary()).toEqual([])
+        const consumer = 'mcr-ui/adapter.ts'
+        expect(consumerIssues(consumer, "import { Registry } from '@/mcr'")).toEqual([])
+        expect(consumerIssues(consumer, "import data from '@/mcr/generated/sdk-base.json'")).toContainEqual(expect.objectContaining({ code: 'CONSUMER_MCR_ENTRY' }))
+        expect(consumerIssues(consumer, "import ts from 'typescript'")).toContainEqual(expect.objectContaining({ code: 'CONSUMER_RUNTIME_TOOL' }))
+        expect(consumerIssues('components/mcr/Editor.vue', "import { createClient } from 'matrix-js-sdk'")).toContainEqual(expect.objectContaining({ code: 'CONSUMER_SERVICE_BOUNDARY' }))
     })
 })
 

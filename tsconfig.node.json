@@ -6,6 +6,9 @@
     "vitest.config.*",
     "cypress.config.*",
     "playwright.config.*",
+    "playwright.mcr-ui.config.ts",
+    "vitest.mcr-ui.config.ts",
+    "vite.mcr-ui*.config.ts",
     "eslint.config.*"
   ],
   "compilerOptions": {

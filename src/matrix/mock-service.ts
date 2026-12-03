@@ -14,12 +14,32 @@ import { createMockNoticeProvider, directDemoRoom, groupDemoRoom, mockServerNoti
 import { ready, type RoomNoticeData, type ServerNoticeRoom } from './notices/data'
 import { currentEventPermissions, megolm, outgoingEventType, pollEnd, pollResponse } from './room-state'
 import { canSendRoomEvent, composerEventType, selectRoomComposer } from './composer'
+import { productionRegistry, type McrSnapshot } from '@/mcr-ui/model'
+import { createMcrTransaction, refreshMcrMemberSummary } from './mcr-transaction'
+import { mockMcrServer, projectMcrRoom } from './mcr-state'
+import type { Registry } from '@/mcr'
 import type { MatrixService, MatrixSession, MatrixSnapshot, MessageInput, MessageTarget, RoomSnapshot } from './service'
 
 const sessionKey = 'wematrix.demo.session'
 const demoDevice = 'WEMATRIX'
 const initialCallRoom = '!weekend:matrix.example'
 const emptyTimeline: readonly MatrixEvent[] = []
+
+type WireFixture = Pick<ReturnType<typeof makeFixtures>, 'sync' | 'directory'>
+export type MockMcrOptions = {
+    registry?: Registry
+    beforeMcrCommit?: () => Promise<void>
+    setupFixture?: (fixture: WireFixture) => void
+    observeWire?: (fixture: WireFixture) => void
+}
+
+function freezeProjection<T>(value: T): T {
+    if (value && typeof value === 'object' && !Object.isFrozen(value)) {
+        Object.values(value).forEach(freezeProjection)
+        Object.freeze(value)
+    }
+    return value
+}
 
 function loadSession(): MatrixSession | null {
     try {
@@ -57,7 +77,7 @@ function messageRelation(target?: MessageTarget): IEventRelation | undefined {
     if (target?.replyTo) return { 'm.in_reply_to': { event_id: target.replyTo } }
 }
 
-export function createMockMatrixService(restoredSession = loadSession()): MatrixService {
+export function createMockMatrixService(restoredSession = loadSession(), { registry = productionRegistry, beforeMcrCommit, setupFixture, observeWire }: MockMcrOptions = {}): MatrixService {
     const listeners = new Set<(snapshot: MatrixSnapshot) => void>()
     const urls = new Map<string, string>()
     const projections = new Map<string, { events: readonly MatrixEvent[]; messages: TimelineMessage[] }>()
@@ -71,6 +91,7 @@ export function createMockMatrixService(restoredSession = loadSession()): Matrix
     let snapshotLocale = locale.value
     let stopLocaleWatch: WatchHandle | undefined
     let sequence = 0
+    let revision = 0
     let sessionId: string
     let noticeProvider: ReturnType<typeof createMockNoticeProvider>
 
@@ -80,6 +101,7 @@ export function createMockMatrixService(restoredSession = loadSession()): Matrix
         urls.clear()
         projections.clear()
         fixture = makeFixtures(session?.user_id ?? ownSender)
+        setupFixture?.(fixture)
         const direct = account(EventType.Direct).content
         const demoPeer = Object.entries(direct).find(([id, rooms]) => id !== session?.user_id && rooms.includes(directDemoRoom))?.[0]
         noticeProvider = createMockNoticeProvider(demoPeer)
@@ -134,7 +156,11 @@ export function createMockMatrixService(restoredSession = loadSession()): Matrix
         return projected
     }
 
-    function publish() {
+    function publish(protocolChanged = true) {
+        if (protocolChanged) {
+            revision += 1
+            mcr.invalidate()
+        }
         snapshotLocale = locale.value
         const directory = fixture.directory.map((entry) => ({ ...entry, name: entry.name && localizeDemoText(entry.name), topic: entry.topic && localizeDemoText(entry.topic) }))
         const rooms: Record<string, RoomSnapshot> = {}
@@ -145,6 +171,8 @@ export function createMockMatrixService(restoredSession = loadSession()): Matrix
         const joinedRoomIds = []
         const noticeRooms: Record<string, RoomNoticeData> = {}
         const serverRooms: ServerNoticeRoom[] = []
+        const mcrRooms: Record<string, ReturnType<typeof projectMcrRoom>> = {}
+        const isSpace = (id: string) => state(room(id), EventType.RoomCreate)?.type === RoomType.Space
         const projected: Record<string, TimelineMessage[]> = {}
         for (const id of roomOrder) {
             const data = room(id)
@@ -180,9 +208,24 @@ export function createMockMatrixService(restoredSession = loadSession()): Matrix
             } satisfies RoomSnapshot
             rooms[id] = summary
             if (roomNotice) noticeRooms[id] = roomNotice
-            if (state(data, EventType.RoomCreate)?.type === RoomType.Space) {
+            if (owner)
+                mcrRooms[id] = structuredClone(
+                    projectMcrRoom(
+                        events,
+                        owner,
+                        isSpace,
+                        {
+                            directPeers: Object.entries(direct)
+                                .filter(([, ids]) => ids.includes(id))
+                                .map(([peer]) => peer),
+                            muted: summary.muted,
+                        },
+                        directory.some((entry) => entry.room_id === id),
+                    ),
+                )
+            if (isSpace(id)) {
                 const children = (data.state?.events ?? []).filter((event) => event.type === EventType.SpaceChild && event.content.via?.length)
-                spaces.push({ ...summary, children: children.map((event) => event.state_key) })
+                if (!session || summary.membership === KnownMembership.Join) spaces.push({ ...summary, children: children.map((event) => event.state_key) })
             } else {
                 if (!session || summary.membership === KnownMembership.Join) joinedRoomIds.push(id)
                 projected[id] = messages(id)
@@ -207,6 +250,7 @@ export function createMockMatrixService(restoredSession = loadSession()): Matrix
             }
         }
         snapshot = {
+            mcr: session ? freezeProjection({ generation: sessionId, revision, actor: session.user_id, defaultVersion: mockMcrServer.defaultVersion, features: mockMcrServer.features, creation: mockMcrServer.creation, rooms: mcrRooms }) : undefined,
             session,
             noticeScenarios: session ? noticeProvider.scenarios() : undefined,
             noticeData: session ? { account: noticeProvider.account(session, sessionId, serverRooms), direct: ready(direct), rooms: noticeRooms } : undefined,
@@ -224,6 +268,7 @@ export function createMockMatrixService(restoredSession = loadSession()): Matrix
             stickers: [{ uri: stickerContent.url, preview: resolveMedia(stickerContent.info.thumbnail_url) }],
             calls: rtc.snapshots(),
         }
+        if (observeWire) observeWire(structuredClone({ sync: fixture.sync, directory: fixture.directory }))
         for (const listener of listeners) listener(snapshot)
     }
 
@@ -267,6 +312,13 @@ export function createMockMatrixService(restoredSession = loadSession()): Matrix
     function join(id: string) {
         user()
         if (room(id)) {
+            const data = room(id)!
+            const member = state(data, EventType.RoomMember, user())
+            if (member?.membership === KnownMembership.Leave) {
+                if (!fixture.directory.some((entry) => entry.room_id === id && entry.join_rule === JoinRule.Public)) throw new Error(t('errors.cannotJoin'))
+                setState({ ...stamp(id), type: EventType.RoomMember, state_key: user(), content: { ...member, membership: KnownMembership.Join } })
+                refreshMcrMemberSummary(data, user())
+            }
             if (id === groupDemoRoom && snapshot.noticeData?.rooms[id]?.canAttemptJoin) noticeProvider.setScenario('group', 'normal')
             return
         }
@@ -352,11 +404,50 @@ export function createMockMatrixService(restoredSession = loadSession()): Matrix
         }
     }
 
+    function setMuted(id: string, muted: boolean) {
+        const { content, event } = account(EventType.PushRules)
+        const rules = (content.global.room ?? []).filter((rule) => rule.rule_id !== id)
+        if (muted) rules.push({ rule_id: id, enabled: true, default: false, actions: [PushRuleActionName.DontNotify] })
+        event.content = { global: { ...content.global, room: rules } } satisfies IPushRules
+    }
+
+    function currentMcr(): McrSnapshot {
+        user()
+        return snapshot.mcr!
+    }
+
+    function nextMcrRoomId(kind: string) {
+        return `!mock-${kind}-${sequence + 1}:${mockMcrServer.name}`
+    }
+
+    const mcr = createMcrTransaction(
+        registry,
+        {
+            currentMcr,
+            nextMcrRoomId,
+            fixture: () => fixture,
+            room,
+            roomState,
+            state,
+            stamp,
+            setState,
+            setMuted,
+            directAccount: () => account(EventType.Direct),
+            insertRoom(id, data) {
+                sequence += 1
+                fixture.sync.rooms.join[id] = data
+                roomOrder = [id, ...roomOrder]
+            },
+            publish,
+        },
+        beforeMcrCommit,
+    )
+
     reset()
 
     function republishTranslations() {
         projections.clear()
-        publish()
+        publish(false)
     }
 
     return {
@@ -428,14 +519,13 @@ export function createMockMatrixService(restoredSession = loadSession()): Matrix
         },
         async createConversation({ kind, name, topic }) {
             user()
-            const title = name.trim()
-            if (!title) throw new Error(t('create.nameRequired'))
-            const id = `!mock-${kind}-${++sequence}:matrix.example`
-            fixture.sync.rooms.join[id] = fixture.createdRoom(id, { kind, name: title, topic: topic.trim() })
-            roomOrder = [id, ...roomOrder]
-            publish()
-            return id
+            if (!name.trim()) throw new Error(t('create.nameRequired'))
+            const { generation, revision } = currentMcr()
+            return (await mcr.commitMcr({ target: { kind }, generation, revision, values: { 'room.name': name, 'room.topic': topic } })).roomId
         },
+        confirmMcr: mcr.confirmMcr,
+        cancelMcr: mcr.cancelMcr,
+        commitMcr: mcr.commitMcr,
         async openDirectChat(peer) {
             if (peer === user() || !fixture.profiles[peer]) throw new Error(t('errors.directChat'))
             const { event, content } = account(EventType.Direct)
@@ -488,13 +578,11 @@ export function createMockMatrixService(restoredSession = loadSession()): Matrix
             publish()
         },
         async setRoomMuted(id, muted) {
-            user()
-            if (!room(id)) throw new Error(t('errors.joinRoomFirst'))
-            const { content, event } = account(EventType.PushRules)
-            const rules = (content.global.room ?? []).filter((rule) => rule.rule_id !== id)
-            if (muted) rules.push({ rule_id: id, enabled: true, default: false, actions: [PushRuleActionName.DontNotify] })
-            event.content = { global: { ...content.global, room: rules } } satisfies IPushRules
-            publish()
+            const current = currentMcr()
+            const target = Object.hasOwn(current.rooms, id) ? current.rooms[id] : undefined
+            if (!target) throw new Error(t('errors.joinRoomFirst'))
+            const { generation, revision } = current
+            await mcr.commitMcr({ target: { kind: target.kind, roomId: id }, generation, revision, values: { 'notification.roomPreferences': muted } })
         },
         async sendMessage(id, input, target) {
             send(id, input, target)

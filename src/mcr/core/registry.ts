@@ -57,6 +57,9 @@ export class Registry {
     getValue(id: string) {
         return this.#values.get(id)
     }
+    getRule(id: string) {
+        return this.#rules.get(id)
+    }
     listSources(filter: Partial<Pick<SourceEntry, 'kind' | 'origin'>> = {}) {
         return this.#input.sources.filter((source) => (!filter.kind || source.kind === filter.kind) && (!filter.origin || source.origin === filter.origin)).sort((a, b) => compare(a.id, b.id))
     }

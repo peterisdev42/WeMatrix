@@ -18,3 +18,7 @@ See [Contributing](CONTRIBUTING.md) for the current external contribution policy
 ## Matrix Capability Registry
 
 MCR 在本机 macOS 使用 `npm run mcr:accept` 完成离线验收。命令、当前门禁与历史规范的适用范围见 [MCR 操作手册](scripts/mcr/README.md)。
+
+### Matrix Capability Registry UI
+
+房间和空间的创建及详情使用 MCR Surface 和会话内 Mock 协议状态。集成架构、操作约定和 macOS 本地验收见 [MCR UI 集成文档](docs/mcr-ui-integration.md)。

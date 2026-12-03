@@ -4,7 +4,10 @@
             <slot name="avatar"><AppIcon v-if="icon" :name="icon" class="setting-icon" size="20px" /></slot>
         </template>
         <template v-if="note" #note>{{ note }}</template>
-        <template v-if="$slots.control" #rightIcon><slot name="control" /></template>
+        <template v-if="toggle || $slots.control" #rightIcon>
+            <t-switch v-if="toggle" role="switch" tabindex="0" :aria-label="toggle.label ?? title" :aria-checked="toggle.checked" :value="toggle.checked" :disabled="toggle.disabled" @change="emit('toggle', Boolean($event))" @keydown.enter.prevent="toggleFromKeyboard" @keydown.space.prevent="toggleFromKeyboard" />
+            <slot v-else name="control" />
+        </template>
     </AppCell>
 </template>
 
@@ -13,8 +16,12 @@ import type { IconName } from '@/icons'
 import AppIcon from './AppIcon.vue'
 import AppCell from './AppCell.vue'
 
-defineProps<{ title: string; description?: string; note?: string; icon?: IconName; action?: boolean; checkbox?: { checked: boolean }; link?: boolean; href?: string }>()
-const emit = defineEmits<{ select: [] }>()
+const props = defineProps<{ title: string; description?: string; note?: string; icon?: IconName; action?: boolean; checkbox?: { checked: boolean }; toggle?: { checked: boolean; label?: string; disabled?: boolean }; link?: boolean; href?: string }>()
+const emit = defineEmits<{ select: []; toggle: [checked: boolean] }>()
+
+function toggleFromKeyboard() {
+    if (props.toggle && !props.toggle.disabled) emit('toggle', !props.toggle.checked)
+}
 </script>
 
 <style scoped>

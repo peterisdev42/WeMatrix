@@ -23,16 +23,17 @@ export function currentEventPermissions(events: readonly IStateEvent[], userId: 
     const version = create?.content.room_version
     const additionalCreators: unknown = create?.content.additional_creators
     const creator = typeof version === 'string' && shouldUseHydraForRoomVersion(version) && (create?.sender === userId || (Array.isArray(additionalCreators) && additionalCreators.includes(userId)))
-    const explicit: unknown = levels?.users?.[userId]
+    const explicit: unknown = levels?.users && Object.hasOwn(levels.users, userId) ? levels.users[userId] : undefined
     const power = creator ? Infinity : typeof explicit === 'number' && Number.isInteger(explicit) ? explicit : (levels?.users_default ?? 0)
     const required = (type: string, state: boolean) => {
-        const threshold: unknown = levels?.events?.[type]
+        const threshold: unknown = levels?.events && Object.hasOwn(levels.events, type) ? levels.events[type] : undefined
         if (typeof threshold === 'number' && Number.isSafeInteger(threshold)) return threshold
         const fallback: unknown = state ? levels?.state_default : levels?.events_default
         if (typeof fallback === 'number' && Number.isSafeInteger(fallback)) return fallback
         return state && levels ? 50 : 0
     }
     return {
+        power,
         canSend: (type: string) => power >= required(type, false),
         canSendState: (type: string) => power >= required(type, true),
     }

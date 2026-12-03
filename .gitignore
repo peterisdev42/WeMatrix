@@ -46,3 +46,4 @@ playwright-report/
 
 # Local Matrix Capability Registry acceptance evidence
 /artifacts/mcr/
+/artifacts/mcr-ui/

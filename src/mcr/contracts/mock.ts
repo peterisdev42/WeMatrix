@@ -6,7 +6,7 @@ import { acceptsRoomVersion } from '../domains/room-versions.ts'
 
 export type MockResult = { kind: 'rejected'; reasons: readonly string[] } | { kind: 'draft-patch'; capabilityId: string; next: ReturnType<typeof compileRoomDraft> } | { kind: 'post-create-intent'; target: 'parent' | 'childRoom' | 'childSpace'; state: StateEvent } | { kind: 'mock-receipt'; operationId: string; scope: string; roomId: string; value: unknown; state?: StateEvent }
 
-const draftKeys: Readonly<Record<string, keyof RoomDraft>> = {
+export const draftKeys: Readonly<Record<string, keyof RoomDraft>> = Object.freeze({
     'room.name': 'name',
     'room.topic': 'topic',
     'room.avatar': 'avatar',
@@ -23,12 +23,12 @@ const draftKeys: Readonly<Record<string, keyof RoomDraft>> = {
     'permission.powerLevels': 'powerLevels',
     'membership.invite': 'invite',
     'moderation.serverAcl': 'serverAcl',
-}
-const relationTargets: Readonly<Record<string, 'parent' | 'childRoom' | 'childSpace'>> = {
+})
+export const relationTargets: Readonly<Record<string, 'parent' | 'childRoom' | 'childSpace'>> = Object.freeze({
     'space.parent': 'parent',
     'space.childRoom': 'childRoom',
     'space.childSpace': 'childSpace',
-}
+})
 const rejected = (...reasons: string[]): MockResult => ({ kind: 'rejected', reasons })
 
 function valueValid(shape: ValueShape, value: unknown, context: RuntimeContext) {

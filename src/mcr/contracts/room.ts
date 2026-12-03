@@ -97,7 +97,7 @@ export function relationEvent(kind: 'parent' | 'child', relation: SpaceRelation)
     )
 }
 
-const powerFields = ['ban', 'events_default', 'invite', 'kick', 'redact', 'state_default', 'users_default']
+export const powerFields = Object.freeze(['ban', 'events_default', 'invite', 'kick', 'redact', 'state_default', 'users_default'])
 export const powerLevelsValid = (value: unknown) => fields(value, powerFields) && Object.keys(value).length > 0 && Object.values(value).every((level) => Number.isSafeInteger(level))
 export const aclValid = (value: unknown) => fields(value, ['allow', 'deny', 'allowIpLiterals']) && strings(value.allow, (item) => typeof item === 'string' && /^[a-z0-9*?.:-]+$/i.test(item)) && Array.isArray(value.deny) && value.deny.every((item) => typeof item === 'string' && /^[a-z0-9*?.:-]+$/i.test(item)) && typeof value.allowIpLiterals === 'boolean'
 

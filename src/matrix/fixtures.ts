@@ -298,7 +298,7 @@ export function makeFixtures(userId: string) {
         },
         account_data: { events: accountData },
     } satisfies ISyncResponse
-    const directory = publicRooms.map(
+    const directory: IPublicRoomsChunkRoom[] = publicRooms.map(
         (room) =>
             ({
                 room_id: room.id,
