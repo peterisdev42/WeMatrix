@@ -19,16 +19,16 @@ const policy = read('LICENSE-COMMERCIAL.md')
 for (const boundary of ['separate written agreement', 'grants no alternative license', 'permits commercial use', 'third-party components']) {
     requireCheck(policy.includes(boundary), `Commercial policy needs review: missing "${boundary}".`)
 }
-requireCheck(read('CLA.md').includes('**Pending approval.**') && read('docs/legal/CLA-DRAFT.md').includes('DRAFT — NOT EFFECTIVE — DO NOT SIGN'), 'Review the CLA signing and approval configuration before changing its state.')
+requireCheck(read('CLA.md').startsWith('# 贡献者许可协议 — 草案，禁止签署（DRAFT / NOT FOR SIGNATURE）') && read('docs/legal/CLA-DRAFT.md').includes('DRAFT — NOT EFFECTIVE — DO NOT SIGN'), 'Review the CLA signing and approval configuration before changing its state.')
 const claWorkflow = read('.github/workflows/cla.yml')
 requireCheck(
     claWorkflow.includes("vars.CLA_DOCUMENT_SHA != ''") &&
         claWorkflow.includes('uses: step-security/contributor-assistant-github-action@b9bd60bf1b766fa48dae03427059187137236239') &&
-        read('CLA-PRIVACY.md').startsWith('# CLA Privacy Notice — DRAFT / NOT FOR SIGNATURE'),
+        read('CLA-PRIVACY.md').startsWith('# CLA 隐私声明 — 草案，禁止签署（DRAFT / NOT FOR SIGNATURE）'),
     'The standard CLA workflow must require an explicitly configured agreement and the privacy notice must remain a draft.',
 )
 requireCheck(!existsSync(join(root, 'CLA-ENTITY.md')), 'Review the CLA signing and approval configuration before enabling entity signing.')
-for (const file of ['README.md', 'LICENSE-COMMERCIAL.md', 'CLA.md', 'CONTRIBUTING.md', 'THIRD-PARTY-NOTICES.md', 'docs/legal/DEPLOYMENT.md', 'docs/legal/CLA-DRAFT.md', 'docs/legal/LICENSING-MAINTAINER-GUIDE.md']) {
+for (const file of ['README.md', 'LICENSE-COMMERCIAL.md', 'CLA.md', 'CLA.en.md', 'CLA-PRIVACY.md', 'CLA-PRIVACY.en.md', 'CONTRIBUTING.md', 'THIRD-PARTY-NOTICES.md', 'docs/legal/DEPLOYMENT.md', 'docs/legal/CLA-DRAFT.md', 'docs/legal/LICENSING-MAINTAINER-GUIDE.md']) {
     for (const [, target] of read(file).matchAll(/\]\(([^)\s]+)\)/g)) {
         if (/^(?:[a-z]+:|#)/i.test(target!)) continue
         requireCheck(existsSync(join(root, dirname(file), target!.split('#')[0]!)), `Broken licensing link in ${file}: ${target}`)
