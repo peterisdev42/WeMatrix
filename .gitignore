@@ -46,3 +46,6 @@ playwright-report/
 
 # Local Matrix Capability Registry acceptance evidence
 /artifacts/mcr/
+
+# Local Cell Widget V2 acceptance evidence
+/artifacts/widget-system-v2/

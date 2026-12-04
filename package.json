@@ -19,6 +19,7 @@
         "check:licensing": "node scripts/check-licensing.mts",
         "audit:licensing": "node scripts/audit-licensing.mts",
         "build:release": "npm run check:licensing && npm run type-check && vite build --mode release",
+        "widgets:accept": "node scripts/accept-widgets.mjs",
         "mcr:generate": "node scripts/mcr/cli.mjs generate",
         "mcr:check": "node scripts/mcr/cli.mjs check",
         "mcr:diff": "node scripts/mcr/cli.mjs diff",
