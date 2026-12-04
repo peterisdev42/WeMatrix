@@ -40,8 +40,8 @@ const editors = [
 
 const arrowIds = new Set([...editors.map(([id]) => id), 'navigation', 'file-picker'])
 const nativeRows = [
-    ['status', '.t-tag--success'],
-    ['tag', '.t-tag--default'],
+    ['status', '.t-tag--success.t-tag--light'],
+    ['tag', '.t-tag--default.t-tag--dark'],
     ['badge', '.t-badge'],
     ['avatar', '.t-avatar'],
     ['stepper', '.t-stepper'],

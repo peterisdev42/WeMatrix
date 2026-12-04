@@ -11,7 +11,7 @@
         <template v-else-if="widget.kind === 'stepper' || widget.kind === 'status' || widget.kind === 'tag' || widget.kind === 'badge' || widget.kind === 'avatar' || actionIcon" #control>
             <span class="widget-right">
                 <t-stepper v-if="widget.kind === 'stepper'" :value="widget.value" :min="0" :max="20" :step="1" size="small" integer :disabled="disabled" @change="!disabled && emit('update:value', Number($event))" />
-                <t-tag v-else-if="widget.kind === 'status' || widget.kind === 'tag'" size="small" :theme="widget.kind === 'status' ? 'success' : 'default'" variant="light">{{ widget.value }}</t-tag>
+                <t-tag v-else-if="widget.kind === 'status' || widget.kind === 'tag'" size="small" :theme="widget.kind === 'status' ? 'success' : 'default'" :variant="widget.kind === 'status' ? 'light' : undefined">{{ widget.value }}</t-tag>
                 <t-badge v-else-if="widget.kind === 'badge'" :count="widget.value" />
                 <t-avatar v-else-if="widget.kind === 'avatar'" shape="circle" size="32px">{{ widget.value }}</t-avatar>
                 <t-button v-else-if="actionIcon" variant="text" shape="square" size="extra-small" :disabled="disabled" :aria-label="actionLabel" @click.stop="invoke">
