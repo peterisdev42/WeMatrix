@@ -1,3 +1,4 @@
+import { noticeDebugSettings } from '@/settings'
 import { ToastPlugin } from 'tdesign-mobile-vue'
 import { showToast } from '@/feedback'
 import { createPinia, disposePinia } from 'pinia'
@@ -5,7 +6,6 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { projectTimeline, standardMessageTypes, summarizeMessage } from '@/matrix/events'
 import { fixtureMedia, makeFixtures, noticeRoomId, sampleRoomId } from '@/matrix/fixtures'
 import { createMockMatrixService } from '@/matrix/mock-service'
-import { createDebugControls, noticeDebugSettings, type Setting } from '@/settings'
 import { validateLogin } from '@/matrix/login'
 import { createMatrixStore } from '@/stores/matrix'
 
@@ -155,42 +155,10 @@ describe('WeMatrix demo', () => {
         }
     })
 
-    it('defines independent debug controls with explicit selection presentations', async () => {
-        const { matrix } = setupStore()
-        await login(matrix)
-        const controls = createDebugControls()
-        const items = [...controls.items, ...noticeDebugSettings().items]
+    it('keeps the notice debug scenarios independent of the Gallery', () => {
+        const { items } = noticeDebugSettings()
         expect(new Set(items.map(({ id }) => id)).size).toBe(items.length)
-        expect(items.every(({ id }) => id.startsWith('debug-') || id.startsWith('notice-'))).toBe(true)
-        const supportedKinds = {
-            readonly: true,
-            link: true,
-            input: true,
-            file: true,
-            switch: true,
-            checkbox: true,
-            choice: true,
-            calendar: true,
-            datetime: true,
-            action: true,
-        } satisfies Record<Setting['kind'], true>
-        expect(new Set(controls.items.map(({ kind }) => kind))).toEqual(new Set(Object.keys(supportedKinds)))
-        const widgets = controls.items.map((item) => {
-            if (item.kind === 'choice') return item.presentation
-            if (item.kind === 'input' && item.inputType === 'textarea') return 'textarea'
-            return item.kind
-        })
-        expect(new Set(widgets).size).toBe(controls.items.length)
-        expect(controls.items.flatMap((item) => (item.kind === 'choice' ? [[item.presentation, item.options.length]] : []))).toEqual([
-            ['sheet', 5],
-            ['picker', 5],
-        ])
-
-        const input = controls.items.find(({ id }) => id === 'debug-input')
-        if (input?.kind !== 'input') throw new Error('Missing text input demo')
-        await input.write(matrix, '控件文本')
-        expect(input.read(matrix)).toBe('控件文本')
-        expect(matrix.profileName).toBe('demo')
+        expect(items.every(({ id }) => id.startsWith('notice-') && id.length > 7)).toBe(true)
     })
 
     it.each([

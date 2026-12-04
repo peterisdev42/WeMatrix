@@ -1,0 +1,243 @@
+<template>
+    <SettingsRow ref="row" :data-widget-id="widget.id" class="widget-row" :class="{ 'widget-row--avatar': kind === 'avatar', 'widget-row--icon-action': actionIcon, 'widget-row--danger': kind === 'danger-action' }" :bordered="extended ? false : undefined" :title="label" :icon="widget.icon" :note="note" :action="arrow && !disabled" :arrow="arrow" :link="widget.kind === 'navigation'" :aria-disabled="disabled || undefined" :checkbox="widget.kind === 'checkbox' && !disabled ? { checked: widget.value } : undefined" @select="select" @keydown="activateNativeButton">
+        <template v-if="widget.kind === 'switch'" #control>
+            <t-switch :value="widget.value" :disabled="disabled" role="switch" :tabindex="disabled ? -1 : 0" :aria-label="label" :aria-checked="widget.value" @change="!disabled && emit('update:value', Boolean($event))" @keydown.space.prevent="!disabled && emit('update:value', !widget.value)" @keydown.enter.prevent="!disabled && emit('update:value', !widget.value)" />
+        </template>
+        <template v-else-if="widget.kind === 'checkbox'" #control>
+            <span @click.stop @keydown.stop>
+                <t-checkbox :checked="widget.value" :disabled="disabled" icon="rectangle" borderless aria-hidden="true" @change="!disabled && emit('update:value', $event)" />
+            </span>
+        </template>
+        <template v-else-if="widget.kind === 'stepper' || widget.kind === 'status' || widget.kind === 'tag' || widget.kind === 'badge' || widget.kind === 'avatar' || actionIcon" #control>
+            <span class="widget-right">
+                <t-stepper v-if="widget.kind === 'stepper'" :value="widget.value" :min="0" :max="20" :step="1" size="small" integer :disabled="disabled" @change="!disabled && emit('update:value', Number($event))" />
+                <t-tag v-else-if="widget.kind === 'status' || widget.kind === 'tag'" size="small" :theme="widget.kind === 'status' ? 'success' : 'default'" variant="light">{{ widget.value }}</t-tag>
+                <t-badge v-else-if="widget.kind === 'badge'" :count="widget.value" />
+                <t-avatar v-else-if="widget.kind === 'avatar'" shape="circle" size="32px">{{ widget.value }}</t-avatar>
+                <t-button v-else-if="actionIcon" variant="text" shape="square" size="extra-small" :disabled="disabled" :aria-label="actionLabel" @click.stop="invoke">
+                    <template #icon><AppIcon :name="actionIcon" size="16px" /></template>
+                </t-button>
+            </span>
+        </template>
+    </SettingsRow>
+    <div v-if="extended" ref="extendedControl" class="widget-extended" @keydown="handleExtendedKey" @pointerdown="!disabled && forwardSliderPointer($event)" @pointermove="forwardSliderPointer" @pointerup="forwardSliderPointer" @pointercancel="forwardSliderPointer">
+        <t-slider v-if="widget.kind === 'slider' || widget.kind === 'range-slider'" :value="widget.value" :range="widget.kind === 'range-slider'" :min="0" :max="100" :step="1" :label="dragging" :disabled="disabled" @dragstart="dragging = true" @dragend="dragging = false" @change="updateSlider" />
+        <t-segmented v-else-if="widget.kind === 'segmented'" :value="widget.value" :options="themeOptions" :disabled="disabled" block @change="!disabled && emit('update:value', String($event.value))" />
+    </div>
+    <input v-if="widget.kind === 'file-picker'" ref="fileInput" type="file" hidden @change="chooseFile" />
+    <CellWidgetEditor v-if="editor" :widget="widget" @update:value="emit('update:value', $event)" @action="emit('action', $event)" @close="closeEditor" />
+</template>
+
+<script setup lang="ts">
+import { computed, nextTick, shallowRef, useTemplateRef, watchEffect } from 'vue'
+import { t } from '@/i18n'
+import { showToast } from '@/feedback'
+import AppIcon from '@/components/AppIcon.vue'
+import SettingsRow from '@/components/SettingsRow.vue'
+import CellWidgetEditor from './CellWidgetEditor.vue'
+import { widgetNote } from './format'
+import { activateNativeButton, forwardSliderPointer, nativeButton, sliderBounds, sliderKey, sliderThumbs } from './native-accessibility'
+import type { IconName } from '@/icons'
+import type { Widget, WidgetAction, WidgetValue } from './types'
+
+const props = defineProps<{ widget: Widget; disabled?: boolean }>()
+const emit = defineEmits<{ 'update:value': [value: WidgetValue]; action: [id: WidgetAction] }>()
+const row = useTemplateRef('row')
+const fileInput = useTemplateRef<HTMLInputElement>('fileInput')
+const editor = shallowRef(false)
+const revealed = shallowRef(false)
+const dragging = shallowRef(false)
+const extendedControl = useTemplateRef<HTMLElement>('extendedControl')
+const kind = computed(() => props.widget.kind)
+const disabled = computed(() => props.disabled || props.widget.disabled)
+const note = computed(() => widgetNote(props.widget, revealed.value))
+const label = computed(() => t(props.widget.labelKey))
+const arrow = computed(() => {
+    switch (kind.value) {
+        case 'text':
+        case 'textarea':
+        case 'password':
+        case 'number':
+        case 'action-sheet':
+        case 'picker':
+        case 'radio':
+        case 'multi':
+        case 'cascade':
+        case 'tree':
+        case 'color':
+        case 'calendar':
+        case 'date-range':
+        case 'time':
+        case 'datetime':
+        case 'duration':
+        case 'file-picker':
+        case 'file-upload':
+        case 'image-upload':
+        case 'avatar-upload':
+        case 'navigation':
+        case 'action-menu':
+        case 'confirm-action':
+        case 'danger-action':
+            return true
+        default:
+            return false
+    }
+})
+const extended = computed(() => kind.value === 'slider' || kind.value === 'range-slider' || kind.value === 'segmented')
+const actionIcon = computed<IconName | undefined>(() => {
+    switch (kind.value) {
+        case 'copy-text':
+            return 'file-copy'
+        case 'secret':
+            return revealed.value ? 'browse-off' : 'browse'
+        case 'external-link':
+            return 'link'
+        case 'download':
+            return 'download'
+        case 'share':
+            return 'share'
+        default:
+            return undefined
+    }
+})
+const actionLabel = computed(() => {
+    if (kind.value === 'copy-text') return t('widgets.copy')
+    if (kind.value === 'secret') return t(revealed.value ? 'widgets.hide' : 'widgets.reveal') + ' ' + label.value
+    return label.value
+})
+const themeOptions = computed(() => [
+    { value: 'light', label: t('settings.light') },
+    { value: 'dark', label: t('settings.dark') },
+    { value: 'system', label: t('settings.system') },
+])
+
+function invoke() {
+    if (disabled.value) return
+    switch (kind.value) {
+        case 'secret':
+            revealed.value = !revealed.value
+            break
+        case 'copy-text':
+        case 'external-link':
+        case 'download':
+        case 'share':
+            emit('action', kind.value)
+    }
+}
+
+function updateSlider(value: number | number[]) {
+    if (disabled.value) return
+    if (typeof value === 'number') emit('update:value', value)
+    else if (value.length === 2 && value[0] !== undefined && value[1] !== undefined) emit('update:value', [value[0], value[1]])
+}
+
+watchEffect(
+    () => {
+        const widget = props.widget
+        if (widget.kind === 'stepper') {
+            const element: unknown = row.value?.$el
+            if (!(element instanceof HTMLElement)) return
+            const controls = element.querySelectorAll('.t-stepper__minus, .t-stepper__plus')
+            controls.forEach((control, index) => nativeButton(control, t(index === 0 ? 'widgets.decrease' : 'widgets.increase'), Boolean(disabled.value) || widget.value === (index === 0 ? 0 : 20)))
+            element.querySelector('.t-stepper input')?.setAttribute('aria-label', label.value)
+        }
+        if (widget.kind === 'segmented') {
+            extendedControl.value?.querySelectorAll('.t-segmented__item').forEach((segment, index) => {
+                nativeButton(segment, themeOptions.value[index]?.label, Boolean(disabled.value))
+                segment.setAttribute('aria-pressed', String(themeOptions.value[index]?.value === widget.value))
+            })
+        }
+        if (widget.kind !== 'slider' && widget.kind !== 'range-slider') return
+        const values = widget.kind === 'slider' ? [widget.value] : widget.value
+        sliderThumbs(extendedControl.value).forEach((thumb, index) => {
+            const [min, max] = sliderBounds(values, index)
+            thumb.tabIndex = disabled.value ? -1 : 0
+            thumb.setAttribute('role', 'slider')
+            thumb.setAttribute('aria-label', widget.kind === 'slider' ? label.value : label.value + ' · ' + t(index === 0 ? 'widgets.start' : 'widgets.end'))
+            thumb.setAttribute('aria-valuemin', String(min))
+            thumb.setAttribute('aria-valuemax', String(max))
+            thumb.setAttribute('aria-valuenow', String(values[index] ?? min))
+            thumb.setAttribute('aria-disabled', String(Boolean(disabled.value)))
+        })
+    },
+    { flush: 'post' },
+)
+
+function handleExtendedKey(event: KeyboardEvent) {
+    activateNativeButton(event)
+    const widget = props.widget
+    if (disabled.value || (widget.kind !== 'slider' && widget.kind !== 'range-slider') || !(event.target instanceof HTMLElement)) return
+    const index = sliderThumbs(extendedControl.value).indexOf(event.target)
+    const values = widget.kind === 'slider' ? [widget.value] : [...widget.value]
+    const current = values[index]
+    if (current === undefined) return
+    const next = sliderKey(event, current, ...sliderBounds(values, index))
+    if (next === undefined) return
+    event.preventDefault()
+    values[index] = next
+    updateSlider(widget.kind === 'slider' ? next : values)
+}
+
+function select() {
+    if (disabled.value) return
+    switch (props.widget.kind) {
+        case 'checkbox':
+            emit('update:value', !props.widget.value)
+            break
+        case 'navigation':
+            emit('action', 'navigation')
+            break
+        case 'file-picker':
+            if (fileInput.value) {
+                fileInput.value.value = ''
+                fileInput.value.click()
+            }
+            break
+        default:
+            if (arrow.value) editor.value = true
+    }
+}
+
+function chooseFile() {
+    if (disabled.value) return
+    const file = fileInput.value?.files?.[0]
+    if (!file) return
+    if (file.size > 10 * 1024 ** 2) {
+        showToast(t('widgets.fileSize', { size: 10 }))
+        return
+    }
+    emit('update:value', file)
+}
+
+async function closeEditor() {
+    editor.value = false
+    await nextTick()
+    const element: unknown = row.value?.$el
+    if (element instanceof HTMLElement) element.focus({ preventScroll: true })
+}
+</script>
+
+<style scoped>
+.widget-row {
+    --app-cell-note-max-width: min(45vw, 300px);
+}
+.widget-row--avatar {
+    --td-cell-vertical-padding: 12px;
+}
+.widget-row--icon-action {
+    --td-button-extra-small-height: 24px;
+}
+.widget-row--danger {
+    --td-cell-title-color: var(--td-error-color);
+    --setting-icon-color: var(--td-error-color);
+}
+.widget-right {
+    display: flex;
+    align-items: center;
+    line-height: 1;
+}
+.widget-extended {
+    background: var(--td-bg-color-container);
+    padding: 0 16px 12px;
+}
+</style>

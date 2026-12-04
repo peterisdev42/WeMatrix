@@ -64,6 +64,9 @@ function onSpace(event: KeyboardEvent) {
 .app-cell :deep(.t-cell__note) {
     min-width: 0;
 }
+.app-cell__note {
+    max-width: var(--app-cell-note-max-width, none);
+}
 .app-cell--single :deep(.t-cell__title-text),
 .app-cell--single .app-cell__note {
     display: block;

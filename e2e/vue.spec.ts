@@ -663,14 +663,16 @@ test('switches the demo between Chinese and English without resetting chat', asy
     await page.getByRole('button', { name: 'Back', exact: true }).click()
     await page.getByRole('tab', { name: 'Me', exact: true }).click()
     await page.getByRole('button', { name: 'Debug' }).click()
+    await page.getByRole('link', { name: 'Widget Gallery' }).click()
     const settings = page.getByRole('region', { name: 'Settings options' })
     await settings.evaluate((element) => {
         element.scrollTop = element.scrollHeight
     })
-    await settings.locator('[data-setting-id="debug-calendar"]').click()
+    await settings.locator('[data-widget-id="calendar"]').click()
     const calendar = page.locator('.t-calendar:visible')
     await expect(calendar.getByText('Sun', { exact: true })).toBeVisible()
     await calendar.getByText('Confirm', { exact: true }).click()
+    await page.getByRole('button', { name: 'Back', exact: true }).click()
     await page.getByRole('button', { name: 'Back', exact: true }).click()
     await page.getByRole('button', { name: 'General', exact: true }).click()
     await page.getByRole('button', { name: /Language/ }).click()
@@ -781,17 +783,19 @@ test('places Debug in its own untitled group and shows only debug items', async 
     await expect(page.getByRole('heading', { name: '调试', exact: true })).toBeVisible()
     const items = page.getByRole('region', { name: '设置项' })
     await expect(items.getByRole('heading', { name: 'Matrix 持久提示演示' })).toBeVisible()
-    await expect(items.locator('[data-setting-id]:not([data-setting-id^="notice-"]):not([data-setting-id^="debug-"])')).toHaveCount(0)
+    await expect(items.locator('[data-setting-id]:not([data-setting-id^="notice-"])')).toHaveCount(1)
+    await items.getByRole('link', { name: '控件展示', exact: true }).click()
+    await expect(page).toHaveURL(/\/setting\/debug\/widgets$/)
 })
 
-test('exercises every TDesign control in the settings debug page', async ({ page }) => {
+test('exercises the original twelve controls in Widget Gallery', async ({ page }) => {
     await login(page)
-    await page.goto('/setting/debug')
+    await page.goto('/setting/debug/widgets')
     const settings = page.getByRole('region', { name: '设置项' })
     await settings.evaluate((element) => {
         element.scrollTop = element.scrollHeight
     })
-    const row = (id: string) => settings.locator(`[data-setting-id="debug-${id}"]`)
+    const row = (id: string) => settings.locator(`[data-widget-id="${id}"]`)
 
     await expect(row('readonly')).toContainText('示例值')
     await expect(row('readonly')).not.toHaveAttribute('tabindex', '0')
@@ -840,32 +844,32 @@ test('exercises every TDesign control in the settings debug page', async ({ page
     await picker.getByText('确定', { exact: true }).click()
     await expect(row('datetime')).toContainText('09:31')
 
-    await row('input').click()
+    await row('text').click()
     const confirm = page.getByRole('button', { name: '确定', exact: true })
     await page.getByRole('textbox', { name: '文本输入', exact: true }).fill('演示输入')
     await confirm.click()
-    await expect(row('input')).toContainText('演示输入')
+    await expect(row('text')).toContainText('演示输入')
 
     await row('textarea').click()
-    const textarea = page.locator('textarea[name="debug-textarea"]')
+    const textarea = page.locator('textarea[name="textarea"]')
     await textarea.fill('第一行\n第二行')
     await confirm.click()
     await expect(row('textarea')).toContainText(/第一行\s+第二行/)
 
     const chooser = page.waitForEvent('filechooser')
-    await row('file').click()
+    await row('file-picker').click()
     await (await chooser).setFiles({ name: 'demo.txt', mimeType: 'text/plain', buffer: Buffer.from('demo') })
-    await expect(row('file')).toContainText('demo.txt')
+    await expect(row('file-picker')).toContainText('demo.txt')
 
-    await row('confirm').click()
+    await row('confirm-action').click()
     await expect(page.getByText('这是一项演示操作。')).toBeVisible()
     await confirm.click()
     await expect(page.locator('.t-toast').getByRole('status')).toHaveText('已确认演示操作')
 
-    await row('link').getByText('链接', { exact: true }).click()
+    await row('navigation').getByText('链接', { exact: true }).click()
     await expect(page).toHaveURL(/\/setting\/about$/)
     await page.getByRole('button', { name: '返回', exact: true }).click()
-    await expect(page).toHaveURL(/\/setting\/debug$/)
+    await expect(page).toHaveURL(/\/setting\/debug\/widgets$/)
 })
 
 test('fills the visible viewport and keeps the header and footer around the scroll region', async ({ page }) => {
