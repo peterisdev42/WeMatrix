@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { spawnSync } from 'node:child_process'
-import { createWriteStream, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { createWriteStream, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { arch, platform, release, tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import process from 'node:process'
@@ -82,11 +82,9 @@ await runCheck('unit-and-app', 'npm', ['run', 'test:unit', '--', '--run'])
 await runCheck('mcr', 'npm', ['run', 'mcr:accept'])
 const firefoxData = platform() === 'darwin' ? mkdtempSync(join(tmpdir(), 'wematrix-widget-firefox-')) : undefined
 if (firefoxData) env.WEMATRIX_E2E_FIREFOX_DATA = firefoxData
-try {
-    await runCheck('playwright', 'npm', ['run', 'test:e2e', '--', '--reporter=list', '--workers=4', '--output=' + join(run, 'playwright-results')])
-} finally {
-    if (firefoxData) rmSync(firefoxData, { recursive: true, force: true })
-}
+// macOS owns cleanup of its temporary volume. Firefox may protect directories
+// it created inside the isolated application data root even after it exits.
+await runCheck('playwright', 'npm', ['run', 'test:e2e', '--', '--reporter=list', '--workers=4', '--output=' + join(run, 'playwright-results')])
 check('visual-evidence', () => {
     const folder = join(env.WIDGET_EVIDENCE, 'chromium')
     for (const width of [320, 390, 768, 1280]) {
