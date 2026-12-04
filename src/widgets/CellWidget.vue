@@ -1,5 +1,13 @@
 <template>
-    <SettingsRow ref="row" :data-widget-id="widget.id" class="widget-row" :class="{ 'widget-row--avatar': kind === 'avatar', 'widget-row--icon-action': actionIcon, 'widget-row--danger': kind === 'danger-action' }" :bordered="extended ? false : undefined" :title="label" :icon="widget.icon" :note="note" :action="arrow && !disabled" :arrow="arrow" :link="widget.kind === 'navigation'" :aria-disabled="disabled || undefined" :checkbox="widget.kind === 'checkbox' && !disabled ? { checked: widget.value } : undefined" @select="select" @keydown="activateNativeButton">
+    <SettingsRow ref="row" :data-widget-id="widget.id" class="widget-row" :class="{ 'widget-row--inline-input': inlineInput, 'widget-row--title-badge': widget.titleBadge !== undefined, 'widget-row--avatar': kind === 'avatar', 'widget-row--icon-action': actionIcon, 'widget-row--danger': kind === 'danger-action' }" :bordered="extended ? false : undefined" :title="label" :icon="widget.icon" :note="note" :action="arrow && !disabled" :arrow="arrow" :link="widget.kind === 'navigation'" :aria-disabled="disabled || undefined" :checkbox="widget.kind === 'checkbox' && !disabled ? { checked: widget.value } : undefined" @select="select" @keydown="activateNativeButton">
+        <template v-if="widget.titleBadge !== undefined" #title>
+            <t-badge :count="widget.titleBadge" :offset="[4, 2]"
+                ><span>{{ label }}</span></t-badge
+            >
+        </template>
+        <template v-if="widget.kind === 'color'" #note>
+            <span class="widget-color-note">{{ note }}<span class="widget-color-preview" :style="{ backgroundColor: widget.value }" aria-hidden="true" /></span>
+        </template>
         <template v-if="widget.kind === 'switch'" #control>
             <t-switch :value="widget.value" :disabled="disabled" role="switch" :tabindex="disabled ? -1 : 0" :aria-label="label" :aria-checked="widget.value" @change="!disabled && emit('update:value', Boolean($event))" @keydown.space.prevent="!disabled && emit('update:value', !widget.value)" @keydown.enter.prevent="!disabled && emit('update:value', !widget.value)" />
         </template>
@@ -8,11 +16,18 @@
                 <t-checkbox :checked="widget.value" :disabled="disabled" icon="rectangle" borderless aria-hidden="true" @change="!disabled && emit('update:value', $event)" />
             </span>
         </template>
-        <template v-else-if="widget.kind === 'stepper' || widget.kind === 'status' || widget.kind === 'tag' || widget.kind === 'badge' || widget.kind === 'avatar' || actionIcon" #control>
+        <template v-else-if="widget.kind === 'text' || widget.kind === 'password' || widget.kind === 'number'" #control>
+            <div class="widget-inline-input">
+                <input :name="widget.kind" :type="widget.kind === 'password' && !passwordVisible ? 'password' : 'text'" :value="numberDraft ?? widget.value" :inputmode="widget.kind === 'number' ? 'decimal' : undefined" :aria-invalid="numberDraft !== undefined && parseNumber(numberDraft) === undefined ? true : undefined" :aria-label="label" :placeholder="widget.kind === 'text' ? $t('widgets.textPlaceholder') : undefined" :disabled="disabled" maxlength="64" @input="updateInlineInput" @blur="finishInlineNumber" @keydown.enter="finishInlineNumber" />
+                <t-button v-if="widget.kind === 'password'" variant="text" shape="square" size="extra-small" :disabled="disabled" :aria-label="$t(passwordVisible ? 'widgets.hide' : 'widgets.reveal') + ' ' + label" @click="passwordVisible = !passwordVisible">
+                    <template #icon><AppIcon :name="passwordVisible ? 'browse-off' : 'browse'" size="16px" /></template>
+                </t-button>
+            </div>
+        </template>
+        <template v-else-if="widget.kind === 'stepper' || widget.kind === 'status' || widget.kind === 'tag' || widget.kind === 'avatar' || actionIcon" #control>
             <span class="widget-right">
-                <t-stepper v-if="widget.kind === 'stepper'" :value="widget.value" :min="0" :max="20" :step="1" size="small" integer :disabled="disabled" @change="!disabled && emit('update:value', Number($event))" />
+                <t-stepper v-if="widget.kind === 'stepper'" :value="widget.value" :min="0" :max="20" :step="1" size="large" integer :disabled="disabled" @change="!disabled && emit('update:value', Number($event))" />
                 <t-tag v-else-if="widget.kind === 'status' || widget.kind === 'tag'" size="small" :theme="widget.kind === 'status' ? 'success' : 'default'" :variant="widget.kind === 'status' ? 'light' : undefined">{{ widget.value }}</t-tag>
-                <t-badge v-else-if="widget.kind === 'badge'" :count="widget.value" />
                 <t-avatar v-else-if="widget.kind === 'avatar'" shape="circle" size="32px">{{ widget.value }}</t-avatar>
                 <t-button v-else-if="actionIcon" variant="text" shape="square" size="extra-small" :disabled="disabled" :aria-label="actionLabel" @click.stop="invoke">
                     <template #icon><AppIcon :name="actionIcon" size="16px" /></template>
@@ -21,7 +36,7 @@
         </template>
     </SettingsRow>
     <div v-if="extended" ref="extendedControl" class="widget-extended" @keydown="handleExtendedKey" @pointerdown="!disabled && forwardSliderPointer($event)" @pointermove="forwardSliderPointer" @pointerup="forwardSliderPointer" @pointercancel="forwardSliderPointer">
-        <t-slider v-if="widget.kind === 'slider' || widget.kind === 'range-slider'" :value="widget.value" :range="widget.kind === 'range-slider'" :min="0" :max="100" :step="1" :label="dragging" :disabled="disabled" @dragstart="dragging = true" @dragend="dragging = false" @change="updateSlider" />
+        <t-slider v-if="widget.kind === 'slider' || widget.kind === 'range-slider'" :value="widget.value" :range="widget.kind === 'range-slider'" :min="0" :max="100" :step="1" :label="false" :disabled="disabled" @change="updateSlider" />
         <t-segmented v-else-if="widget.kind === 'segmented'" :value="widget.value" :options="themeOptions" :disabled="disabled" block @change="!disabled && emit('update:value', String($event.value))" />
     </div>
     <input v-if="widget.kind === 'file-picker'" ref="fileInput" type="file" hidden @change="chooseFile" />
@@ -35,7 +50,7 @@ import { showToast } from '@/feedback'
 import AppIcon from '@/components/AppIcon.vue'
 import SettingsRow from '@/components/SettingsRow.vue'
 import CellWidgetEditor from './CellWidgetEditor.vue'
-import { widgetNote } from './format'
+import { parseNumber, widgetNote } from './format'
 import { activateNativeButton, forwardSliderPointer, nativeButton, sliderBounds, sliderKey, sliderThumbs } from './native-accessibility'
 import type { IconName } from '@/icons'
 import type { Widget, WidgetAction, WidgetValue } from './types'
@@ -46,18 +61,17 @@ const row = useTemplateRef('row')
 const fileInput = useTemplateRef<HTMLInputElement>('fileInput')
 const editor = shallowRef(false)
 const revealed = shallowRef(false)
-const dragging = shallowRef(false)
+const passwordVisible = shallowRef(false)
+const numberDraft = shallowRef<string>()
 const extendedControl = useTemplateRef<HTMLElement>('extendedControl')
 const kind = computed(() => props.widget.kind)
 const disabled = computed(() => props.disabled || props.widget.disabled)
+const inlineInput = computed(() => kind.value === 'text' || kind.value === 'password' || kind.value === 'number')
 const note = computed(() => widgetNote(props.widget, revealed.value))
 const label = computed(() => t(props.widget.labelKey))
 const arrow = computed(() => {
     switch (kind.value) {
-        case 'text':
         case 'textarea':
-        case 'password':
-        case 'number':
         case 'action-sheet':
         case 'picker':
         case 'radio':
@@ -123,6 +137,24 @@ function invoke() {
         case 'share':
             emit('action', kind.value)
     }
+}
+
+function updateInlineInput(event: Event) {
+    if (disabled.value || !(event.target instanceof HTMLInputElement)) return
+    const value = event.target.value
+    if (kind.value === 'number') {
+        numberDraft.value = value
+        const parsed = parseNumber(value)
+        if (parsed !== undefined) emit('update:value', parsed)
+    } else {
+        emit('update:value', value)
+    }
+}
+
+function finishInlineNumber() {
+    if (numberDraft.value === undefined) return
+    if (parseNumber(numberDraft.value) === undefined) showToast(t('widgets.numberError'))
+    numberDraft.value = undefined
 }
 
 function updateSlider(value: number | number[]) {
@@ -221,6 +253,9 @@ async function closeEditor() {
 .widget-row {
     --app-cell-note-max-width: min(45vw, 300px);
 }
+.widget-row--title-badge :deep(.t-cell__title-text) {
+    overflow: visible;
+}
 .widget-row--avatar {
     --td-cell-vertical-padding: 12px;
 }
@@ -235,6 +270,57 @@ async function closeEditor() {
     display: flex;
     align-items: center;
     line-height: 1;
+}
+.widget-row--inline-input :deep(.t-cell__title) {
+    flex: 0 1 auto;
+}
+.widget-row--inline-input :deep(.t-cell__right) {
+    flex: 1 1 0;
+    min-width: 0;
+}
+.widget-row--inline-input :deep(.t-cell__right-icon) {
+    width: 100%;
+    min-width: 0;
+}
+.widget-inline-input {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 24px;
+    max-width: 100%;
+    --td-button-extra-small-height: 24px;
+}
+.widget-inline-input input {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--td-text-color-primary);
+    font-size: 16px;
+    text-align: end;
+}
+.widget-inline-input input::placeholder {
+    color: var(--td-text-color-placeholder);
+}
+.widget-row :deep(input:focus) {
+    outline: none;
+    box-shadow: none;
+}
+.widget-color-note {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    gap: 6px;
+}
+.widget-color-preview {
+    display: block;
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--td-component-border);
+    border-radius: 4px;
 }
 .widget-extended {
     background: var(--td-bg-color-container);

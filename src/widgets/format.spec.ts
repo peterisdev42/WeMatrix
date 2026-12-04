@@ -42,7 +42,7 @@ describe('Widget Gallery values', () => {
         expect(selectionPath('a', '')).toBeUndefined()
     })
 
-    it('formats range and duration locally and masks a password', () => {
+    it('formats range and duration locally and leaves inline values to their inputs', () => {
         const oldLocale = locale.value
         try {
             setLocale('zh-CN')
@@ -50,7 +50,7 @@ describe('Widget Gallery values', () => {
             expect(widgetNote({ id: 'duration', kind: 'duration', icon: 'time', labelKey: 'widgets.duration', value: null })).toBe('永久')
             setLocale('en-US')
             expect(widgetNote({ id: 'duration', kind: 'duration', icon: 'time', labelKey: 'widgets.duration', value: 604800000 })).toBe('7 days')
-            expect(widgetNote({ id: 'password', kind: 'password', icon: 'lock-on', labelKey: 'widgets.password', value: 'private example' })).toBe('••••••')
+            expect(widgetNote({ id: 'password', kind: 'password', icon: 'lock-on', labelKey: 'widgets.password', value: 'private example' })).toBeUndefined()
         } finally {
             setLocale(oldLocale)
         }

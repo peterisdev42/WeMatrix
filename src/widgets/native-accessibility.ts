@@ -48,13 +48,40 @@ export function sliderKey(event: KeyboardEvent, current: number, min: number, ma
 }
 
 export function forwardSliderPointer(event: PointerEvent) {
-    if (event.pointerType === 'touch' || !(event.target instanceof HTMLElement)) return
-    const thumb = event.target.closest<HTMLElement>('.t-slider__dot')
+    forwardPointer(event, '.t-slider__dot', true)
+}
+
+const colorSurfaces = '.t-color-picker__saturation, .t-color-picker__slider'
+
+export function forwardColorPointer(event: PointerEvent) {
+    forwardPointer(event, colorSurfaces, false)
+}
+
+export function adjustColorWithKeyboard(event: KeyboardEvent) {
+    const target = event.target
+    if (!(target instanceof HTMLElement) || !target.matches(colorSurfaces)) return
+    const step = 8
+    const shifts: Partial<Record<string, [number, number]>> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }
+    const shift = shifts[event.key]
+    const thumb = target.querySelector('.t-color-picker__thumb')?.getBoundingClientRect()
+    if (!shift || !thumb) return
+    const surface = target.getBoundingClientRect()
+    const palette = target.matches('.t-color-picker__saturation')
+    const horizontal = palette ? shift[0] : shift[0] || -shift[1]
+    const clientX = Math.min(surface.right, Math.max(surface.left, thumb.x + thumb.width / 2 + horizontal))
+    const clientY = palette ? Math.min(surface.bottom, Math.max(surface.top, thumb.y + thumb.height / 2 + shift[1])) : surface.y + surface.height / 2
+    event.preventDefault()
+    sendTouch(target, 'touchstart', { clientX, clientY, pageX: clientX + window.scrollX, pageY: clientY + window.scrollY })
+}
+
+function forwardPointer(event: PointerEvent, selector: string, focus: boolean) {
+    if (event.pointerType === 'touch' || !(event.target instanceof Element)) return
+    const thumb = event.target.closest<HTMLElement>(selector)
     if (!thumb) return
     if (event.type === 'pointerdown') {
         if (event.button !== 0) return
         thumb.setPointerCapture(event.pointerId)
-        thumb.focus()
+        if (focus) thumb.focus()
     } else if (!thumb.hasPointerCapture(event.pointerId)) {
         return
     }
@@ -78,12 +105,7 @@ export function activateNativeButton(event: KeyboardEvent) {
     event.preventDefault()
     event.stopPropagation()
     if (target.matches('.t-picker-item__item')) pickOption(target)
-    else {
-        target.dispatchEvent(new MouseEvent('click', { bubbles: true }))
-        if (target.closest('.t-input__wrap--suffix-icon')) {
-            requestAnimationFrame(() => activeNativeEditor()?.querySelector<SVGElement>('.t-input__wrap--suffix-icon svg')?.focus())
-        }
-    }
+    else target.dispatchEvent(new MouseEvent('click', { bubbles: true }))
 }
 
 export function activeNativeEditor() {
@@ -112,9 +134,16 @@ export function nameEditorControls(panel: HTMLElement, label: string) {
     panel.querySelectorAll('.t-upload__item--add').forEach((button) => nativeButton(button, t('widgets.upload')))
     panel.querySelectorAll('.t-upload__delete-btn, .t-upload__list-item-delete').forEach((button) => nativeButton(button, t('widgets.removeFile')))
 
-    const password = panel.querySelector<HTMLInputElement>('input[name="password"]')
-    const toggle = panel.querySelector('.t-input__wrap--suffix-icon svg')
-    if (password && toggle) nativeButton(toggle, t(password.type === 'password' ? 'widgets.reveal' : 'widgets.hide') + ' ' + label)
+    const colorBody = panel.querySelector('.t-color-picker__body--multiple')
+    // An empty swatch list falls through to a literal zero in TDesign 1.17.2.
+    for (const node of colorBody?.childNodes ?? []) {
+        if (node.nodeType === Node.TEXT_NODE && node.textContent === '0') node.textContent = ''
+    }
+    panel.querySelectorAll<HTMLElement>(colorSurfaces).forEach((surface) => {
+        surface.tabIndex = 0
+        surface.setAttribute('role', 'group')
+        surface.setAttribute('aria-label', t(surface.matches('.t-color-picker__saturation') ? 'widgets.colorPalette' : 'widgets.colorHue'))
+    })
     panel.querySelectorAll('.t-radio input').forEach((field) => {
         const name = field.closest('.t-radio')?.querySelector('.t-radio__content')?.textContent?.trim()
         if (name) field.setAttribute('aria-label', name)

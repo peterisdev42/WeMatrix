@@ -1,14 +1,21 @@
 <template>
-    <t-dialog v-if="confirmInput || kind === 'confirm-action' || kind === 'danger-action'" :visible="visible" :title="label" :cancel-btn="$t('common.cancel')" :confirm-btn="{ content: $t('common.confirm'), theme: kind === 'danger-action' ? 'danger' : 'primary' }" close-on-overlay-click @confirm="confirm" @close="close">
+    <t-dialog v-if="kind === 'confirm-action' || kind === 'danger-action'" :visible="visible" :title="label" :cancel-btn="$t('common.cancel')" :confirm-btn="{ content: $t('common.confirm'), theme: kind === 'danger-action' ? 'danger' : 'primary' }" close-on-overlay-click @confirm="confirm" @close="close">
         <template #content>
-            <InlineFeedback :message="error" />
-            <label v-if="confirmInput" ref="inputLabel" :aria-label="label">
-                <t-textarea v-if="kind === 'textarea'" v-model="input" name="textarea" :maxlength="256" bordered :autosize="{ minRows: 2, maxRows: 4 }" />
-                <t-input v-else v-model="input" :name="kind" :type="kind === 'password' ? 'password' : 'text'" :inputmode="kind === 'number' ? 'decimal' : undefined" :placeholder="kind === 'text' ? $t('widgets.textPlaceholder') : undefined" :maxlength="kind === 'number' ? undefined : 64" @keydown.enter="confirm" />
-            </label>
-            <p v-else>{{ $t(kind === 'danger-action' ? 'widgets.dangerMessage' : 'settings.confirmDemoMessage') }}</p>
+            <p>{{ $t(kind === 'danger-action' ? 'widgets.dangerMessage' : 'settings.confirmDemoMessage') }}</p>
         </template>
     </t-dialog>
+    <t-popup v-else-if="kind === 'textarea'" class="widget-textarea-popup" :visible="visible" placement="bottom" destroy-on-close @update:visible="!$event && close()">
+        <section class="widget-popup widget-textarea-sheet">
+            <AppHeader :title="label" back @back="close">
+                <template #action>
+                    <t-button theme="primary" variant="text" @pointerdown.prevent @click="commit(input)">{{ $t('common.confirm') }}</t-button>
+                </template>
+            </AppHeader>
+            <label ref="inputLabel" class="widget-textarea-sheet__editor" :aria-label="label">
+                <t-textarea v-model="input" name="textarea" :maxlength="textareaMaxLength" :indicator="textareaMaxLength !== undefined" />
+            </label>
+        </section>
+    </t-popup>
     <t-action-sheet v-else-if="kind === 'action-sheet' || kind === 'action-menu'" :visible="visible" :description="label" :items="sheetItems" align="left" :cancel-text="$t('common.cancel')" @selected="chooseSheet" @update:visible="!$event && close()" />
     <t-calendar v-else-if="kind === 'calendar' || kind === 'date-range'" :visible="visible" :title="label" :type="kind === 'calendar' ? 'single' : 'range'" :value="calendarDate" :min-date="minDate" :max-date="maxDate" :confirm-btn="$t('common.confirm')" switch-mode="month" @confirm="chooseDate" @close="$event !== 'confirm-btn' && close()" />
     <t-popup v-else-if="widget.kind === 'picker' || widget.kind === 'duration' || widget.kind === 'time' || widget.kind === 'datetime'" :visible="visible" placement="bottom" destroy-on-close @update:visible="!$event && close()">
@@ -18,14 +25,16 @@
         </div>
     </t-popup>
     <t-cascader v-else-if="widget.kind === 'cascade'" :visible="visible" :title="label" :value="widget.value[1]" :options="branches" @change="chooseCascade" @close="close" />
-    <t-popup v-else-if="kind === 'radio' || kind === 'multi' || kind === 'tree' || kind === 'color' || isUpload" :visible="visible" placement="bottom" destroy-on-close @update:visible="!$event && close()">
+    <t-popup v-else-if="kind === 'radio' || kind === 'multi' || kind === 'tree' || kind === 'color' || isUpload" :visible="visible" placement="bottom" destroy-on-close @opened="colorPickerReady = true" @update:visible="!$event && close()">
         <section class="widget-popup" role="dialog" aria-modal="true" :aria-label="label">
             <h2 class="widget-popup__title">{{ label }}</h2>
             <div class="widget-popup__content">
-                <t-radio-group v-if="kind === 'radio'" :value="choice" :options="options" :aria-label="label" @change="choice = String($event)" />
-                <t-checkbox-group v-else-if="kind === 'multi'" :value="checked" :options="options" :aria-label="label" @change="chooseCheckboxes" />
+                <t-radio-group v-if="kind === 'radio'" class="widget-choice-group" :value="choice" :options="options" :aria-label="label" @change="choice = String($event)" />
+                <t-checkbox-group v-else-if="kind === 'multi'" class="widget-choice-group" :value="checked" :options="multiOptions" :aria-label="label" @change="chooseCheckboxes" />
                 <t-tree-select v-else-if="kind === 'tree'" :value="path" :options="branches" :height="240" @change="chooseTree" />
-                <t-color-picker v-else-if="kind === 'color'" v-model="color" format="HEX" :enable-alpha="false" />
+                <div v-else-if="kind === 'color' && colorPickerReady" class="widget-color-editor" @pointerdown="forwardColorPointer" @pointermove="forwardColorPointer" @pointerup="forwardColorPointer" @pointercancel="forwardColorPointer">
+                    <t-color-picker v-model="color" type="multiple" format="HEX" :enable-alpha="false" :swatch-colors="[]" fixed @palette-bar-change="color = $event.color.hex" />
+                </div>
                 <template v-else-if="isUpload">
                     <InlineFeedback :message="error" />
                     <t-upload :files="files" :theme="imageUpload ? 'grid' : 'list'" :accept="imageUpload ? imageTypes.join(',') : undefined" :max="uploadMax" :multiple="kind === 'image-upload'" :preview="imageUpload" :size-limit="{ size: fileLimit, unit: 'MB', message: $t('widgets.fileSize', { size: fileLimit }) }" :before-upload="beforeUpload" :request-method="uploadLocally" :use-mock-progress="false" @change="updateFiles" @select-change="beginUpload" @success="uploading = false" @fail="uploading = false" @validate="uploadValidation">
@@ -44,8 +53,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed, h, nextTick, onMounted, onUnmounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { computed, h, nextTick, onMounted, onUnmounted, shallowRef, useTemplateRef } from 'vue'
 import { t } from '@/i18n'
+import AppHeader from '@/components/AppHeader.vue'
 import AppIcon from '@/components/AppIcon.vue'
 import InlineFeedback from '@/components/InlineFeedback.vue'
 import type { CalendarValue } from 'tdesign-mobile-vue/es/calendar/type'
@@ -53,10 +63,10 @@ import type { PickerValue } from 'tdesign-mobile-vue/es/picker/type'
 import type { DateTimePickerMode, DateValue } from 'tdesign-mobile-vue/es/date-time-picker/type'
 import type { TreeOptionData } from 'tdesign-mobile-vue/es/common'
 import type { TreeSelectValue } from 'tdesign-mobile-vue/es/tree-select/type'
-import type { CheckboxGroupValue } from 'tdesign-mobile-vue/es/checkbox/type'
+import type { CheckboxGroupValue, CheckboxOption } from 'tdesign-mobile-vue/es/checkbox/type'
 import type { RequestMethodResponse, UploadFile, UploadValidateType } from 'tdesign-mobile-vue/es/upload/type'
-import { dateValue, durations, imageTypes, localDate, parseNumber, selectionPath } from './format'
-import { activateNativeButton, activeNativeEditor, containEditorTab, nameEditorControls, pickWithPointer } from './native-accessibility'
+import { dateValue, durations, imageTypes, localDate, selectionPath } from './format'
+import { activateNativeButton, activeNativeEditor, adjustColorWithKeyboard, containEditorTab, forwardColorPointer, nameEditorControls, pickWithPointer } from './native-accessibility'
 import type { Widget, WidgetAction, WidgetValue } from './types'
 
 const props = defineProps<{ widget: Widget }>()
@@ -65,9 +75,11 @@ const visible = shallowRef(false)
 const label = computed(() => t(props.widget.labelKey))
 const kind = computed(() => props.widget.kind)
 const input = shallowRef(String(props.widget.value ?? ''))
+const textareaMaxLength = computed(() => (props.widget.kind === 'textarea' ? props.widget.maxLength : undefined))
 const inputLabel = useTemplateRef<HTMLLabelElement>('inputLabel')
 const error = shallowRef('')
 const options = computed(() => ['1', '2', '3', '4', '5'].map((value) => ({ value, label: t('settings.option', { count: value }) })))
+const multiOptions = computed<CheckboxOption[]>(() => options.value.map((option) => ({ ...option, icon: 'rectangle' })))
 const durationOptions = computed(() => durations.map(({ value, key }) => ({ value, label: t('widgets.' + key) })))
 const sheetItems = computed(() => (props.widget.kind === 'action-menu' ? [1, 2].map((count) => ({ label: t('widgets.operation', { count }) })) : options.value.map(({ label, value }) => ({ label, suffixIcon: props.widget.value === value ? () => h(AppIcon, { name: 'check' }) : undefined }))))
 const branches = computed(() => [
@@ -102,6 +114,7 @@ const calendarDate = computed(() => {
 const choice = shallowRef(props.widget.kind === 'radio' ? props.widget.value : '')
 const checked = shallowRef(props.widget.kind === 'multi' ? [...props.widget.value] : [])
 const path = shallowRef<string[]>(props.widget.kind === 'tree' ? [...props.widget.value] : [])
+const colorPickerReady = shallowRef(false)
 const color = shallowRef(props.widget.kind === 'color' ? props.widget.value : '')
 
 const isUpload = computed(() => kind.value === 'file-upload' || kind.value === 'image-upload' || kind.value === 'avatar-upload')
@@ -111,7 +124,6 @@ const fileLimit = computed(() => (imageUpload.value ? 5 : 10))
 const previewUrls = new Set<string>()
 const files = shallowRef<UploadFile[]>(initialFiles())
 const uploading = shallowRef(false)
-const confirmInput = computed(() => ['text', 'textarea', 'password', 'number'].includes(kind.value))
 
 function initialFiles(): UploadFile[] {
     const widget = props.widget
@@ -148,16 +160,6 @@ function confirm() {
         case 'danger-action':
             act(kind.value)
             break
-        case 'number': {
-            const value = parseNumber(input.value)
-            if (value === undefined) error.value = t('widgets.numberError')
-            else commit(value)
-            break
-        }
-        case 'text':
-        case 'textarea':
-        case 'password':
-            commit(input.value)
     }
 }
 
@@ -279,6 +281,7 @@ function handleKey(event: KeyboardEvent) {
         close()
     } else if (overlay) {
         activateNativeButton(event)
+        adjustColorWithKeyboard(event)
         containEditorTab(event, overlay)
     }
 }
@@ -289,6 +292,7 @@ function connectEditor() {
     if (!panel) return
     observer?.disconnect()
     overlay = panel
+    inputLabel.value?.querySelector('input, textarea')?.setAttribute('aria-label', label.value)
     nameEditorControls(panel, label.value)
     observer = new MutationObserver(() => nameEditorControls(panel, label.value))
     observer.observe(panel, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'type'] })
@@ -300,8 +304,6 @@ onMounted(async () => {
     window.addEventListener('keydown', handleKey, true)
     await nextTick()
     if (!visible.value) return
-    const field = inputLabel.value?.querySelector<HTMLElement>('input, textarea')
-    field?.setAttribute('aria-label', label.value)
     connectEditor()
     if (!overlay) {
         // A bottom Popup can mount its teleported content after its visible prop changes.
@@ -314,13 +316,45 @@ onUnmounted(() => {
     observer?.disconnect()
     for (const url of previewUrls) URL.revokeObjectURL(url)
 })
-
-watch(input, () => {
-    error.value = ''
-})
 </script>
 
 <style scoped>
+:global(.t-popup.widget-textarea-popup) {
+    bottom: var(--app-viewport-bottom, 0px);
+    padding-bottom: 0;
+    --td-popup-border-radius: 0px;
+}
+.widget-popup.widget-textarea-sheet {
+    height: var(--app-viewport-height, 100dvh);
+    max-height: none;
+    padding-top: 0;
+    --safe-top: env(safe-area-inset-top, 0px);
+}
+.widget-textarea-sheet__editor {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    padding: 16px 16px max(16px, var(--app-popup-safe-bottom, env(safe-area-inset-bottom, 0px)));
+}
+.widget-textarea-sheet__editor :deep(.t-textarea) {
+    width: 100%;
+    --td-textarea-padding: 0;
+}
+.widget-textarea-sheet__editor :deep(.t-textarea__wrapper) {
+    min-height: 0;
+}
+.widget-textarea-sheet__editor :deep(.t-textarea__wrapper-inner) {
+    flex: 1 1 0;
+    min-height: 0;
+}
+.widget-textarea-sheet__editor :deep(.t-textarea__indicator) {
+    flex: none;
+}
+.widget-popup :deep(input:focus),
+.widget-popup :deep(textarea:focus) {
+    outline: none;
+    box-shadow: none;
+}
 .widget-popup {
     display: flex;
     flex-direction: column;
@@ -328,6 +362,13 @@ watch(input, () => {
     padding-top: env(safe-area-inset-top, 0px);
     background: var(--td-bg-color-container);
     color: var(--td-text-color-primary);
+}
+.widget-color-editor {
+    --td-color-picker-panel-width: 100%;
+}
+.widget-choice-group :deep(.t-radio:last-child > .t-radio__border),
+.widget-choice-group :deep(.t-checkbox:last-child > .t-checkbox__border) {
+    display: none;
 }
 .widget-popup__title {
     margin: 0;

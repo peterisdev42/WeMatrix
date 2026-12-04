@@ -844,16 +844,15 @@ test('exercises the original twelve controls in Widget Gallery', async ({ page }
     await picker.getByText('确定', { exact: true }).click()
     await expect(row('datetime')).toContainText('09:31')
 
-    await row('text').click()
     const confirm = page.getByRole('button', { name: '确定', exact: true })
-    await page.getByRole('textbox', { name: '文本输入', exact: true }).fill('演示输入')
-    await confirm.click()
-    await expect(row('text')).toContainText('演示输入')
+    const input = row('text').getByRole('textbox', { name: '文本输入', exact: true })
+    await input.fill('演示输入')
+    await expect(input).toHaveValue('演示输入')
 
     await row('textarea').click()
     const textarea = page.locator('textarea[name="textarea"]')
     await textarea.fill('第一行\n第二行')
-    await confirm.click()
+    await page.getByRole('dialog', { name: '多行文本' }).getByRole('button', { name: '确定' }).click()
     await expect(row('textarea')).toContainText(/第一行\s+第二行/)
 
     const chooser = page.waitForEvent('filechooser')

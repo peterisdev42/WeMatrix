@@ -1,8 +1,9 @@
 <template>
-    <t-cell class="app-cell" :class="{ 'app-cell--single': !descriptionText }" :title="href ? undefined : title" v-bind="descriptionText ? { description: descriptionText } : {}" align="middle" :arrow="arrow" :hover="selectable || Boolean(href)" :role="checkbox ? 'checkbox' : link ? 'link' : action ? 'button' : undefined" :aria-checked="checkbox?.checked" :tabindex="selectable ? 0 : undefined" @click="select" @keydown.enter="select" @keydown.space="onSpace">
+    <t-cell class="app-cell" :class="{ 'app-cell--single': !descriptionText }" :title="href || $slots.title ? undefined : title" v-bind="descriptionText ? { description: descriptionText } : {}" align="middle" :arrow="arrow" :hover="selectable || Boolean(href)" :role="checkbox ? 'checkbox' : link ? 'link' : action ? 'button' : undefined" :aria-checked="checkbox?.checked" :tabindex="selectable ? 0 : undefined" @click="select" @keydown.enter="select" @keydown.space="onSpace">
         <template v-if="href" #title>
             <a class="app-cell__link" :href="href" target="_blank" rel="noopener noreferrer">{{ title }}</a>
         </template>
+        <template v-else-if="$slots.title" #title><slot name="title" /></template>
         <template v-if="$slots.leftIcon" #left-icon><slot name="leftIcon" /></template>
         <template v-if="$slots.note" #note
             ><div class="app-cell__note"><slot name="note" /></div

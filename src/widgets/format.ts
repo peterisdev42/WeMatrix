@@ -37,17 +37,12 @@ export function widgetNote(widget: Widget, revealed = false): string | undefined
     switch (widget.kind) {
         case 'readonly':
         case 'copy-text':
-        case 'text':
         case 'textarea':
         case 'time':
         case 'color':
             return widget.value
         case 'secret':
             return revealed ? widget.value : '••••••'
-        case 'password':
-            return widget.value ? '••••••' : undefined
-        case 'number':
-            return String(widget.value)
         case 'action-sheet':
         case 'picker':
         case 'radio':

@@ -64,7 +64,7 @@ check('original-baseline', () => {
 })
 check('scope-and-isolation', () => {
     const directory = 'src/widgets'
-    const allowed = ['CellWidget.vue', 'CellWidgetEditor.vue', 'format.ts', 'format.spec.ts', 'gallery.ts', 'native-accessibility.ts', 'types.ts']
+    const allowed = ['CellWidget.vue', 'CellWidgetEditor.vue', 'CellWidgetEditor.spec.ts', 'format.ts', 'format.spec.ts', 'gallery.ts', 'native-accessibility.ts', 'types.ts']
     const actual = readdirSync(directory)
     if (actual.some((name) => !allowed.includes(name))) throw new Error('Unexpected file in the Widget module')
     const sources = actual.map((name) => readFileSync(join(directory, name), 'utf8')).join('\n')
@@ -102,8 +102,8 @@ check('visual-evidence', () => {
     for (const variant of variants) {
         if (!existsSync(join(folder, variant, 'geometry.json'))) throw new Error(`Missing row comparison: ${variant}`)
     }
-    if (readdirSync(join(folder, 'editors')).filter((name) => name.endsWith('.png')).length !== 22) throw new Error('Expected 22 opened native editor screenshots')
-    return '16 viewport/locale/theme variants, scroll segments, 22 native editors and five baseline comparisons'
+    if (readdirSync(join(folder, 'editors')).filter((name) => name.endsWith('.png')).length !== 20) throw new Error('Expected 20 opened native editor screenshots')
+    return '16 viewport/locale/theme variants, scroll segments, 20 native editors and five baseline comparisons'
 })
 
 const passed = Object.values(checks).every(({ passed }) => passed)

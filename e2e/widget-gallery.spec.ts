@@ -4,8 +4,8 @@ import { join } from 'node:path'
 import process from 'node:process'
 
 const groups = [
-    ['information', ['readonly', 'copy-text', 'secret', 'status', 'tag', 'badge', 'avatar']],
-    ['input', ['text', 'textarea', 'password', 'number', 'stepper']],
+    ['information', ['readonly', 'copy-text', 'secret', 'status', 'tag', 'avatar']],
+    ['input', ['text', 'textarea', 'textarea-limited', 'password', 'number', 'stepper']],
     ['selection', ['switch', 'checkbox', 'action-sheet', 'picker', 'radio', 'multi', 'cascade', 'tree', 'color']],
     ['date-time', ['calendar', 'date-range', 'time', 'datetime', 'duration']],
     ['files', ['file-picker', 'file-upload', 'image-upload', 'avatar-upload']],
@@ -14,17 +14,15 @@ const groups = [
 ] as const
 
 const editors = [
-    ['text', '.t-dialog .t-input'],
-    ['textarea', '.t-dialog .t-textarea'],
-    ['password', '.t-dialog input[type="password"]'],
-    ['number', '.t-dialog input[inputmode="decimal"]'],
+    ['textarea', '.widget-textarea-sheet .t-textarea'],
+    ['textarea-limited', '.widget-textarea-sheet .t-textarea'],
     ['action-sheet', '.t-action-sheet'],
     ['picker', '.t-picker'],
     ['radio', '.widget-popup .t-radio-group'],
     ['multi', '.widget-popup .t-checkbox-group'],
     ['cascade', '.t-cascader'],
     ['tree', '.t-tree-select'],
-    ['color', '.t-color-picker__swatches-items'],
+    ['color', '.t-color-picker__saturation'],
     ['calendar', '.t-calendar'],
     ['date-range', '.t-calendar'],
     ['time', '.t-date-time-picker'],
@@ -42,9 +40,11 @@ const arrowIds = new Set([...editors.map(([id]) => id), 'navigation', 'file-pick
 const nativeRows = [
     ['status', '.t-tag--success.t-tag--light'],
     ['tag', '.t-tag--default.t-tag--dark'],
-    ['badge', '.t-badge'],
     ['avatar', '.t-avatar'],
-    ['stepper', '.t-stepper'],
+    ['text', 'input[type="text"]'],
+    ['number', 'input[inputmode="decimal"]'],
+    ['password', 'input[type="password"]'],
+    ['stepper', '.t-stepper--large'],
     ['switch', '.t-switch'],
     ['checkbox', '.t-checkbox'],
     ['slider', '.t-slider'],
@@ -136,68 +136,145 @@ test('keeps the fixed seven groups and a single native Cell per row', async ({ p
     }
     await expect(row(page, 'avatar').locator('.t-avatar')).toHaveCSS('width', '32px')
     await expect(row(page, 'avatar').locator('.t-avatar')).toHaveText('W')
-    await expect(row(page, 'badge')).toContainText('3')
+    await expect(row(page, 'tag').locator('.t-cell__title .t-badge')).toHaveText('标签3')
+    await expect(row(page, 'tag').locator('.t-cell__right .t-badge')).toHaveCount(0)
     await expect(page.locator('[data-widget-id="status"] [tabindex], [data-widget-id="tag"] [tabindex]')).toHaveCount(0)
 })
 
-test('validates numeric input, discards drafts and reapplies the password mask', async ({ page }) => {
+test('edits numbers inline with a decimal keyboard and rejects values outside the accepted format', async ({ page }) => {
     await enterGallery(page)
-    const number = await open(page, 'number')
-    const field = page.getByRole('textbox', { name: '数字', exact: true })
+    const field = row(page, 'number').getByRole('textbox', { name: '数字', exact: true })
+    await expect(field).toHaveAttribute('inputmode', 'decimal')
+    await expect(field).toHaveValue('100')
     for (const invalid of ['-1', '1000.01', '0.001', '1e2', 'Infinity']) {
         await field.fill(invalid)
-        await confirm(page).click()
-        await expect(page.getByRole('alert')).toContainText('最多两位小数')
-        await expect(note(page, 'number')).toHaveText('100')
+        await expect(field).toHaveAttribute('aria-invalid', 'true')
+        await field.press('Enter')
+        await expect(field).toHaveValue('100')
     }
-    await field.fill('0')
-    await page.keyboard.press('Escape')
-    await expect(number).toBeFocused()
-    await expect(note(page, 'number')).toHaveText('100')
-    await number.press('Enter')
     await field.fill('999.25')
-    await confirm(page).click()
-    await expect(note(page, 'number')).toHaveText('999.25')
-    await number.press('Space')
+    await field.blur()
+    await expect(field).toHaveValue('999.25')
     await field.fill('1000')
-    await page
-        .locator('.t-overlay:visible')
-        .last()
-        .click({ position: { x: 1, y: 1 } })
-    await expect(note(page, 'number')).toHaveText('999.25')
+    await field.blur()
+    await expect(field).toHaveValue('1000')
+    await field.fill('0')
+    await field.blur()
+    await expect(field).toHaveValue('0')
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+})
 
-    const password = await open(page, 'password')
-    const input = page.locator('input[name="password"]')
+test('edits text and password inline and submits multiline drafts from the sheet header', async ({ page }) => {
+    await enterGallery(page)
+    const singleLine = row(page, 'text').getByRole('textbox', { name: '文本输入' })
+    const password = row(page, 'password')
+    const input = password.locator('input[name="password"]')
+    await singleLine.fill('行内文本')
+    await input.fill('Demo password')
     await expect(input).toHaveAttribute('type', 'password')
-    await input.fill('Demo secret')
-    await page.getByRole('button', { name: /显示.*密码/ }).press('Enter')
+    await password.getByRole('button', { name: /显示.*密码/ }).press('Enter')
     await expect(input).toHaveAttribute('type', 'text')
-    await confirm(page).click()
-    await expect(note(page, 'password')).toHaveText('••••••')
-    await password.press('Enter')
+    await password.getByRole('button', { name: /隐藏.*密码/ }).click()
     await expect(input).toHaveAttribute('type', 'password')
-    await expect(input).toHaveValue('Demo secret')
-    await input.fill('Draft discarded')
-    await cancel(page).click()
-    await expect(password).toBeFocused()
-    await password.press('Enter')
-    await expect(input).toHaveValue('Demo secret')
+    await expect(input).toHaveValue('Demo password')
+    await expect(singleLine).toHaveValue('行内文本')
+    const labelSize = await row(page, 'text')
+        .locator('.t-cell__title-text')
+        .evaluate((title) => getComputedStyle(title).fontSize)
+    await expect(singleLine).toHaveCSS('font-size', labelSize)
+    await expect(input).toHaveCSS('font-size', labelSize)
+    for (const field of [singleLine, input, row(page, 'number').locator('input')]) {
+        await expect(field).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+        await expect(field).toHaveCSS('border-top-width', '0px')
+    }
+    for (const field of [singleLine, input, row(page, 'number').locator('input'), row(page, 'stepper').locator('input')]) {
+        await field.focus()
+        await expect(field).toBeFocused()
+        await expect(field).toHaveCSS('outline-style', 'none')
+        await expect(field).toHaveCSS('box-shadow', 'none')
+    }
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+
+    const multiline = await open(page, 'textarea')
+    const sheet = page.getByRole('dialog', { name: '多行文本' })
+    const sheetHeight = await sheet.evaluate((element) => element.getBoundingClientRect().height / window.innerHeight)
+    expect(sheetHeight).toBeCloseTo(1, 2)
+    const header = sheet.getByRole('banner')
+    const back = header.getByRole('button', { name: '返回' })
+    const title = header.getByRole('heading', { name: '多行文本' })
+    const submit = header.getByRole('button', { name: '确定' })
+    expect(await back.boundingBox()).not.toBeNull()
+    expect((await back.boundingBox())!.x).toBeLessThan((await title.boundingBox())!.x)
+    expect((await title.boundingBox())!.x).toBeLessThan((await submit.boundingBox())!.x)
+    const text = sheet.getByRole('textbox', { name: '多行文本' })
+    await text.fill('丢弃的草稿')
+    await back.click()
+    await expect(multiline).toBeFocused()
+    await multiline.press('Enter')
+    await expect(text).toHaveValue('')
+    const long = '长文本'.repeat(180)
+    await text.fill(long)
+    await expect(text).toHaveValue(long)
+    await expect(text).toHaveCSS('outline-style', 'none')
+    await expect(text).toHaveCSS('border-top-width', '0px')
+    await expect(sheet.locator('.t-textarea--border, .t-textarea__indicator')).toHaveCount(0)
+    const expandedHeight = (await text.boundingBox())!.height
+    await page.evaluate(() => {
+        const visual = window.visualViewport!
+        Object.defineProperties(visual, {
+            height: { configurable: true, value: 430 },
+            offsetTop: { configurable: true, value: 16 },
+        })
+        visual.dispatchEvent(new Event('resize'))
+    })
+    await expect.poll(async () => (await sheet.boundingBox())?.height).toBe(430)
+    await expect.poll(async () => (await sheet.boundingBox())?.y).toBe(16)
+    expect((await text.boundingBox())!.height).toBeLessThan(expandedHeight - 200)
+    await expect(text).toHaveValue(long)
+    await page.evaluate(() => {
+        const visual = window.visualViewport!
+        Reflect.deleteProperty(visual, 'height')
+        Reflect.deleteProperty(visual, 'offsetTop')
+        visual.dispatchEvent(new Event('resize'))
+    })
+    await expect.poll(async () => (await text.boundingBox())?.height).toBeCloseTo(expandedHeight, 0)
+    await submit.click()
+    await expect(note(page, 'textarea')).toHaveText(long)
+    await expect(multiline).toHaveCSS('height', '56px')
+    await multiline.press('Enter')
+    await expect(text).toHaveValue(long)
+    await text.fill('不会提交')
     await page.keyboard.press('Escape')
-    await expect(note(page, 'number')).toHaveText('999.25')
+    await expect(note(page, 'textarea')).toHaveText(long)
+})
+
+test('limits the separate multiline example to 200 characters and preserves independent values', async ({ page }) => {
+    await enterGallery(page)
+    await open(page, 'textarea-limited')
+    const sheet = page.getByRole('dialog', { name: '多行文本（限 200 字）' })
+    const text = sheet.getByRole('textbox', { name: '多行文本（限 200 字）' })
+    await expect(sheet.getByText('0/200', { exact: true })).toBeVisible()
+    await text.fill('字'.repeat(125))
+    await expect(sheet.getByText('125/200', { exact: true })).toBeVisible()
+    const limit = '字'.repeat(200)
+    await text.fill(limit + '超出')
+    await expect(text).toHaveValue(limit)
+    await expect(sheet.getByText('200/200', { exact: true })).toBeVisible()
+    await sheet.getByRole('button', { name: '确定' }).click()
+    await expect(note(page, 'textarea-limited')).toHaveText(limit)
+    await expect(note(page, 'textarea')).toHaveCount(0)
 
     await open(page, 'textarea')
-    const text = page.getByRole('textbox', { name: '多行文本', exact: true })
-    const long = '长文本'.repeat(75)
-    await text.fill(long)
-    await confirm(page).click()
-    await expect(row(page, 'textarea')).toHaveCSS('height', '56px')
-    await open(page, 'textarea')
-    await expect(text).toHaveValue(long)
+    const unlimited = page.getByRole('dialog', { name: '多行文本', exact: true })
+    await expect(unlimited.getByRole('textbox')).toHaveValue('')
+    await expect(unlimited.locator('.t-textarea__indicator')).toHaveCount(0)
 })
 
 test('changes only the selected field through native choice editors', async ({ page }) => {
     await enterGallery(page)
     await open(page, 'radio')
+    await expect(panel(page, '.widget-popup').locator('.t-radio__icon-circle')).toHaveCount(5)
+    await expect(panel(page, '.widget-popup').locator('.t-radio__border:visible')).toHaveCount(4)
     await panel(page, '.widget-popup').getByText('选项 4', { exact: true }).click()
     await cancel(page).click()
     await expect(note(page, 'radio')).toHaveText('选项 1')
@@ -207,6 +284,8 @@ test('changes only the selected field through native choice editors', async ({ p
     await expect(note(page, 'radio')).toHaveText('选项 4')
 
     await open(page, 'multi')
+    await expect(panel(page, '.widget-popup').locator('.t-checkbox__icon-rectangle')).toHaveCount(5)
+    await expect(panel(page, '.widget-popup').locator('.t-checkbox__border:visible')).toHaveCount(4)
     await panel(page, '.widget-popup').getByText('选项 3', { exact: true }).click()
     await confirm(page).click()
     await expect(note(page, 'multi')).toHaveText('已选择 3 项')
@@ -232,15 +311,24 @@ test('changes only the selected field through native choice editors', async ({ p
     await confirm(page).click()
     await expect(note(page, 'tree')).toHaveText('B / 2')
 
-    await open(page, 'color')
-    await panel(page, '.t-color-picker__swatches-items').locator('.t-color-picker__swatches-item').first().click()
+    const colorRow = await open(page, 'color')
+    const preview = colorRow.locator('.t-cell__note .widget-color-preview')
+    const saturation = panel(page, '.t-color-picker__saturation')
+    await expect(preview).toHaveCSS('background-color', 'rgb(0, 82, 217)')
+    const followsValue = await preview.evaluate((element) => element.previousSibling?.textContent?.trim() === '#0052D9')
+    expect(followsValue).toBe(true)
+    await expect(page.locator('.t-color-picker__swatches-items')).toHaveCount(0)
+    await saturation.click({ position: { x: 18, y: 18 } })
     await cancel(page).click()
     await expect(note(page, 'color')).toHaveText('#0052D9')
+    await expect(preview).toHaveCSS('background-color', 'rgb(0, 82, 217)')
     await open(page, 'color')
-    await panel(page, '.t-color-picker__swatches-items').locator('.t-color-picker__swatches-item').first().click()
+    const palette = panel(page, '.widget-popup').getByRole('group', { name: '色板' })
+    await palette.press('ArrowLeft')
     await confirm(page).click()
     await expect(note(page, 'color')).toHaveText(/^#[0-9A-F]{6}$/)
     await expect(note(page, 'color')).not.toHaveText('#0052D9')
+    await expect(preview).not.toHaveCSS('background-color', 'rgb(0, 82, 217)')
 })
 
 test('commits two local dates and the minute-only and duration wheels', async ({ page }) => {
@@ -424,6 +512,9 @@ test('keeps native stepper and extended controls independent from app theme', as
     await range.press('End')
     await expect(note(page, 'range-slider')).toHaveText('75–75')
     await expect(note(page, 'slider')).toHaveText('99%')
+    await dragWithoutLabel(page, 'slider', single, '99%', -30)
+    await range.press('Home')
+    await dragWithoutLabel(page, 'range-slider', range, '0–75', 30)
 
     const segmented = row(page, 'segmented').locator('..').locator('.t-segmented')
     await expect(segmented.locator('.t-segmented__item--active')).toHaveText('跟随系统')
@@ -431,6 +522,22 @@ test('keeps native stepper and extended controls independent from app theme', as
     await expect(segmented.locator('.t-segmented__item--active')).toHaveText('深色')
     await expect(page.locator('html')).toHaveAttribute('theme-mode', 'light')
 })
+
+async function dragWithoutLabel(page: Page, id: string, thumb: ReturnType<Page['getByRole']>, initial: string, offset: number) {
+    await thumb.scrollIntoViewIfNeeded()
+    const bounds = await thumb.boundingBox()
+    if (!bounds) throw new Error('Slider thumb is not visible')
+    const { x, y, width, height } = bounds
+    await page.mouse.move(x + width / 2, y + height / 2)
+    await page.mouse.down()
+    try {
+        await page.mouse.move(x + width / 2 + offset, y + height / 2, { steps: 5 })
+        await expect(note(page, id)).not.toHaveText(initial)
+        await expect(row(page, id).locator('..').locator('.t-slider__dot-value')).toHaveCount(0)
+    } finally {
+        await page.mouse.up()
+    }
+}
 
 const baselineIds = [
     ['readonly', 'readonly'],
@@ -490,7 +597,8 @@ function compareRow(before: Geometry, after: Geometry, id: string) {
     if (before.note && after.note) {
         expect(Math.abs(before.note.x + before.note.width - after.note.x - after.note.width), id + ' note alignment').toBeLessThanOrEqual(2)
     }
-    expect(Boolean(after.arrow), id + ' arrow').toBe(Boolean(before.arrow))
+    // The revised text row keeps the baseline geometry with a new inline field.
+    expect(Boolean(after.arrow), id + ' arrow').toBe(id === 'input' ? false : Boolean(before.arrow))
     if (before.arrow && after.arrow) {
         expect(Math.abs(before.arrow.x - after.arrow.x), id + ' arrow position').toBeLessThanOrEqual(2)
         expect(after.arrow.color, id + ' arrow color').toBe(before.arrow.color)
@@ -512,6 +620,18 @@ async function captureVariant(page: Page, browser: string, path: string, variant
             expect.soft(Math.abs(actual.height - (id === 'switch' ? 60 : 56)), id).toBeLessThanOrEqual(2)
         }
     }
+    await reveal(page, 'text')
+    const textTitleFits = await row(page, 'text')
+        .locator('.t-cell__title-text')
+        .evaluate((title) => title.scrollWidth <= title.clientWidth)
+    expect(textTitleFits, 'inline text title fits beside the field').toBe(true)
+    const inputWidths = await row(page, 'text').evaluate((cell) => {
+        const input = cell.querySelector('input')!.getBoundingClientRect()
+        const title = cell.querySelector('.t-cell__title')!.getBoundingClientRect()
+        return { gap: input.x - title.right, field: input.width }
+    })
+    expect(inputWidths.gap, 'space between the title and input').toBeGreaterThanOrEqual(12)
+    expect(inputWidths.field, 'usable input width').toBeGreaterThan(100)
     const scroll = region(page)
     const { max, step } = await scroll.evaluate((el) => ({ max: el.scrollHeight - el.clientHeight, step: el.clientHeight - 115 }))
     for (let index = 0; index <= Math.ceil(max / step); index++) {

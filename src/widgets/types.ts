@@ -6,7 +6,6 @@ interface WidgetValues {
     secret: string
     status: string
     tag: string
-    badge: number
     avatar: string
     password: string
     number: number
@@ -46,13 +45,14 @@ interface WidgetValues {
 type WidgetKind = keyof WidgetValues
 export type Widget<K extends WidgetKind = WidgetKind> = {
     [Kind in K]: {
-        id: Kind
+        id: Kind extends 'textarea' ? Kind | 'textarea-limited' : Kind
         kind: Kind
         labelKey: string
         icon: IconName
         disabled?: boolean
+        titleBadge?: number
         value: WidgetValues[Kind]
-    }
+    } & (Kind extends 'textarea' ? { maxLength?: number } : unknown)
 }[K]
 
 export type WidgetValue = WidgetValues[WidgetKind]

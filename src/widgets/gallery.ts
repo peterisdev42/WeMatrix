@@ -11,8 +11,7 @@ export function createGallery(): { id: string; titleKey: string; items: Widget[]
                 { id: 'copy-text', kind: 'copy-text', labelKey: 'widgets.copy-text', icon: 'file-copy', value: '@demo:example.org' },
                 { id: 'secret', kind: 'secret', labelKey: 'widgets.secret', icon: 'lock-on', value: 'DEMO-1234' },
                 { id: 'status', kind: 'status', labelKey: 'widgets.status', icon: 'lock-checked', value: t('widgets.verified') },
-                { id: 'tag', kind: 'tag', labelKey: 'widgets.tag', icon: 'flag', value: t('widgets.admin') },
-                { id: 'badge', kind: 'badge', labelKey: 'widgets.badge', icon: 'notification', value: 3 },
+                { id: 'tag', kind: 'tag', labelKey: 'widgets.tag', icon: 'flag', value: t('widgets.admin'), titleBadge: 3 },
                 { id: 'avatar', kind: 'avatar', labelKey: 'widgets.avatar', icon: 'user', value: 'W' },
             ],
         },
@@ -22,6 +21,7 @@ export function createGallery(): { id: string; titleKey: string; items: Widget[]
             items: [
                 { id: 'text', kind: 'text', labelKey: 'settings.textInput', icon: 'edit', value: '' },
                 { id: 'textarea', kind: 'textarea', labelKey: 'settings.textarea', icon: 'edit', value: '' },
+                { id: 'textarea-limited', kind: 'textarea', labelKey: 'widgets.textareaLimited', icon: 'edit', value: '', maxLength: 200 },
                 { id: 'password', kind: 'password', labelKey: 'widgets.password', icon: 'lock-on', value: '' },
                 { id: 'number', kind: 'number', labelKey: 'widgets.number', icon: 'chart-bar', value: 100 },
                 { id: 'stepper', kind: 'stepper', labelKey: 'widgets.stepper', icon: 'chart-bar', value: 10 },
