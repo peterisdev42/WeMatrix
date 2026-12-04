@@ -22,8 +22,10 @@ for (const boundary of ['separate written agreement', 'grants no alternative lic
 requireCheck(read('CLA.md').includes('**Pending approval.**') && read('docs/legal/CLA-DRAFT.md').includes('DRAFT — NOT EFFECTIVE — DO NOT SIGN'), 'Review the CLA signing and approval configuration before changing its state.')
 const claWorkflow = read('.github/workflows/cla.yml')
 requireCheck(
-    claWorkflow.includes("vars.CLA_DOCUMENT_SHA != ''") && claWorkflow.includes('/DRAFT|NOT FOR SIGNATURE|'),
-    'The CLA workflow must require an explicitly configured agreement and reject drafts.',
+    claWorkflow.includes("vars.CLA_DOCUMENT_SHA != ''") &&
+        claWorkflow.includes('uses: step-security/contributor-assistant-github-action@b9bd60bf1b766fa48dae03427059187137236239') &&
+        read('CLA-PRIVACY.md').startsWith('# CLA Privacy Notice — DRAFT / NOT FOR SIGNATURE'),
+    'The standard CLA workflow must require an explicitly configured agreement and the privacy notice must remain a draft.',
 )
 requireCheck(!existsSync(join(root, 'CLA-ENTITY.md')), 'Review the CLA signing and approval configuration before enabling entity signing.')
 for (const file of ['README.md', 'LICENSE-COMMERCIAL.md', 'CLA.md', 'CONTRIBUTING.md', 'THIRD-PARTY-NOTICES.md', 'docs/legal/DEPLOYMENT.md', 'docs/legal/CLA-DRAFT.md', 'docs/legal/LICENSING-MAINTAINER-GUIDE.md']) {

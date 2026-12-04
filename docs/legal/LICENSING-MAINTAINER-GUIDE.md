@@ -1,6 +1,6 @@
 # WeMatrix licensing maintainer guide
 
-For the versioned StepSecurity workflow, follow the [maintainer activation and verification instructions](../../CONTRIBUTING.md#maintainer-activation-and-verification).
+For the versioned StepSecurity workflow, follow the [maintainer activation and verification instructions](../../CONTRIBUTING.md#maintainer-activation-and-review).
 
 ## Hold external contributions during initial setup
 
@@ -13,6 +13,8 @@ The [proposed v1.0 CLA](../../CLA.md) is pending approval. The [contribution pol
 5. The repository CI check is named `Licensing metadata and build`. It checks text and build evidence. It provides no CLA or contributor-identity status. Confirm the check name and its GitHub Actions source in the live repository before making it required.
 
 ## Earlier signing proposal
+
+This section records the earlier hosted-App proposal for historical reference. Follow the current StepSecurity workflow instructions above.
 
 The candidate signing service is the [CLA Assistant GitHub App](https://github.com/apps/cla-assistant). The hosted service connects a repository to a CLA Gist and stores signing records as a third-party processor. Keep it uninstalled while the draft is pending.
 
