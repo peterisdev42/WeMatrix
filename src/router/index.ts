@@ -9,10 +9,12 @@ import DetailsPage from '@/pages/DetailsPage.vue'
 import CreateConversationPage from '@/pages/CreateConversationPage.vue'
 
 type TransitionName = 'page-forward' | 'page-back' | 'page-instant'
+type HistoryEntry = { id: string; state: Map<string, unknown> }
 
 declare module 'vue-router' {
     interface RouteMeta {
         transition?: TransitionName
+        historyEntryId?: string
     }
 }
 
@@ -24,7 +26,7 @@ export function createAppRouter(pinia: Pinia, history: RouterHistory = createWeb
     let sequence = 0
     const appId = Math.random().toString(36).slice(2)
     const nextId = () => `${appId}-${++sequence}`
-    let entries: string[] = []
+    let entries: HistoryEntry[] = []
     let cursor = -1
     let operation: 'push' | 'replace' | 'reset' | 'pop' = 'reset'
     let delta = 0
@@ -62,26 +64,28 @@ export function createAppRouter(pinia: Pinia, history: RouterHistory = createWeb
         if (failure) return
         const stateId = history.state[entryKey]
         const id = typeof stateId === 'string' ? stateId : nextId()
+        const newEntry = (): HistoryEntry => ({ id, state: new Map() })
         let name: TransitionName = 'page-instant'
         if (operation === 'reset' || cursor < 0) {
-            entries = [id]
+            entries = [newEntry()]
             cursor = 0
         } else if (operation === 'push') {
-            entries = [...entries.slice(0, cursor + 1), id]
+            entries = [...entries.slice(0, cursor + 1), newEntry()]
             cursor++
             name = 'page-forward'
         } else if (operation === 'pop') {
             if (delta) name = delta < 0 ? 'page-back' : 'page-forward'
-            const position = entries.indexOf(id)
+            const position = entries.findIndex((entry) => entry.id === id)
             if (position >= 0) cursor = position
             else {
-                entries = [id]
+                entries = [newEntry()]
                 cursor = 0
             }
         } else {
-            entries = entries.map((entry, index) => (index === cursor ? id : entry))
+            entries[cursor] = newEntry()
         }
         to.meta.transition = name
+        to.meta.historyEntryId = id
     })
 
     function backTo(fallback: HomeTab | RouteLocationRaw) {
@@ -93,7 +97,7 @@ export function createAppRouter(pinia: Pinia, history: RouterHistory = createWeb
         return router.replace({ name, state: { [resetKey]: true } })
     }
 
-    return { router, backTo, replaceRoot }
+    return { router, backTo, replaceRoot, getEntryState: () => entries[cursor]?.state }
 }
 
 export type AppNavigation = ReturnType<typeof createAppRouter>

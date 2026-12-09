@@ -871,6 +871,47 @@ test('exercises the original twelve controls in Widget Gallery', async ({ page }
     await expect(page).toHaveURL(/\/setting\/debug\/widgets$/)
 })
 
+test('fills the installed app window before and after the software keyboard opens', async ({ page }) => {
+    await page.addInitScript(() => {
+        const matchMedia = window.matchMedia.bind(window)
+        window.matchMedia = (query) => {
+            const media = matchMedia(query)
+            if (query.includes('display-mode: fullscreen')) Object.defineProperty(media, 'matches', { value: true })
+            return media
+        }
+        Object.defineProperties(window.visualViewport!, {
+            height: { configurable: true, value: 700 },
+            offsetTop: { configurable: true, value: 12 },
+        })
+    })
+    await page.goto('/')
+
+    const appWindow = page.locator('.app-window')
+    await expect(appWindow).toHaveCSS('top', '0px')
+    await expect(appWindow).toHaveCSS('height', '744px')
+
+    const account = page.getByPlaceholder('@demo', { exact: true })
+    await account.focus()
+    await page.evaluate(() => {
+        const visual = window.visualViewport!
+        Object.defineProperty(visual, 'height', { configurable: true, value: 440 })
+        visual.dispatchEvent(new Event('resize'))
+    })
+    await expect(appWindow).toHaveCSS('top', '12px')
+    await expect(appWindow).toHaveCSS('height', '440px')
+    await expect(page.locator('html')).toHaveCSS('--app-viewport-height', '440px')
+
+    await page.evaluate(() => {
+        const visual = window.visualViewport!
+        Object.defineProperty(visual, 'height', { configurable: true, value: 700 })
+        visual.dispatchEvent(new Event('resize'))
+    })
+    await expect(account).toBeFocused()
+    await expect(appWindow).toHaveCSS('top', '0px')
+    await expect(appWindow).toHaveCSS('height', '744px')
+    await expect(page.locator('html')).toHaveCSS('--app-viewport-height', '')
+})
+
 test('fills the visible viewport and keeps the header and footer around the scroll region', async ({ page }) => {
     await login(page)
     await page.evaluate(() => {
@@ -1331,6 +1372,69 @@ test('opens room settings from the entire unencrypted warning', async ({ page })
     await page.getByRole('button', { name: '返回', exact: true }).click()
     await settings.press('Enter')
     await expect(page).toHaveURL(/\/setting\/room\?id=.*message-samples/)
+})
+
+test('restores the paginated timeline on back while a fresh room visit starts at the latest message', async ({ page }) => {
+    await login(page)
+    await page.getByRole('button', { name: /周末计划/ }).click()
+    const list = page.getByRole('region', { name: '聊天时间线' })
+    const latest = list.getByText('周六十点在湖边见！', { exact: true })
+    await expect(latest).toBeInViewport()
+
+    const initialHeight = await list.evaluate((element) => element.scrollHeight)
+    await list.evaluate((element) => {
+        element.scrollTop = 28
+    })
+    await expect.poll(() => list.evaluate((element) => element.scrollHeight)).toBeGreaterThan(initialHeight + 800)
+    await expect.poll(() => list.evaluate((element) => element.scrollTop)).toBeGreaterThan(700)
+    const anchor = await list.evaluate((element) => {
+        const top = element.getBoundingClientRect().top
+        const row = [...element.querySelectorAll<HTMLElement>('[data-row-id]')].find((item) => item.getBoundingClientRect().bottom > top + 1)
+        if (!row?.dataset.rowId) throw new Error('No visible timeline row')
+        return { id: row.dataset.rowId, offset: row.getBoundingClientRect().top - top }
+    })
+
+    await page.getByRole('banner').getByRole('button', { name: '房间设置' }).click()
+    await expect(page).toHaveURL(/\/setting\/room\?id=/)
+    await page.getByRole('button', { name: '返回', exact: true }).click()
+    await expect
+        .poll(() =>
+            list.evaluate((element, previous) => {
+                const row = [...element.querySelectorAll<HTMLElement>('[data-row-id]')].find((item) => item.dataset.rowId === previous.id)
+                return row ? Math.abs(row.getBoundingClientRect().top - element.getBoundingClientRect().top - previous.offset) : Infinity
+            }, anchor),
+        )
+        .toBeLessThan(4)
+
+    await page.getByRole('button', { name: '返回', exact: true }).click()
+    await page.getByRole('button', { name: /周末计划/ }).click()
+    await expect(latest).toBeInViewport()
+})
+
+test('restores settings scroll on browser back and forward', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 360 })
+    await login(page)
+    await tab(page, '我的')
+    await page.getByRole('button', { name: '调试', exact: true }).click()
+    const settings = page.getByRole('region', { name: '设置项' })
+    const galleryLink = settings.getByRole('link', { name: '控件展示', exact: true })
+    await galleryLink.scrollIntoViewIfNeeded()
+    const debugOffset = await settings.evaluate((element) => element.scrollTop)
+    expect(debugOffset).toBeGreaterThan(0)
+    await galleryLink.click()
+    await expect(page).toHaveURL(/\/setting\/debug\/widgets$/)
+    await settings.evaluate((element) => {
+        element.scrollTop = 250
+    })
+    const galleryOffset = await settings.evaluate((element) => element.scrollTop)
+    expect(galleryOffset).toBeGreaterThan(0)
+
+    await page.goBack()
+    await expect(page).toHaveURL(/\/setting\/debug$/)
+    await expect.poll(() => settings.evaluate((element) => element.scrollTop)).toBeCloseTo(debugOffset, 0)
+    await page.goForward()
+    await expect(page).toHaveURL(/\/setting\/debug\/widgets$/)
+    await expect.poll(() => settings.evaluate((element) => element.scrollTop)).toBeCloseTo(galleryOffset, 0)
 })
 
 test('localizes demo announcements and scrolls long text horizontally on one line', async ({ page }) => {

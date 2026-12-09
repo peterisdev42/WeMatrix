@@ -8,7 +8,7 @@
             </AppHeader>
         </template>
         <InlineFeedback :message="error" />
-        <VirtualList :rows="rows" :label="kind === 'room' ? $t('details.publicProfile') : $t('details.matrixProfile')" :estimate="160" :padding-start="16">
+        <VirtualList :rows="rows" :label="kind === 'room' ? $t('details.publicProfile') : $t('details.matrixProfile')" :estimate="160" restore-key="details" :padding-start="16">
             <template #default="{ row }">
                 <SettingsGroup v-if="row.id === 'identity'">
                     <SettingsRow :title="name" :description="identity">

@@ -34,6 +34,8 @@ export default defineConfig(async ({ mode }) => ({
             ],
         }),
         VitePWA({
+            // The static manifest linked by index.html is the sole app manifest.
+            manifest: false,
             registerType: 'autoUpdate',
             workbox: {
                 globPatterns: ['**/*.{js,css,html}', 'licensing/**/{LICENSE,*.txt,*.md}'],

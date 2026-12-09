@@ -1,7 +1,7 @@
 <template>
     <PageShell>
         <template #header><AppHeader :title="$t('widgets.title')" back @back="back" /></template>
-        <VirtualList :rows="sections" :label="$t('settings.items')" :estimate="150" :initial-offset="returning?.offset ?? 0" :padding-start="18" @scroll="scrollOffset = $event">
+        <VirtualList :rows="sections" :label="$t('settings.items')" :estimate="150" restore-key="gallery" :padding-start="18">
             <template #default="{ row }">
                 <div v-if="row.id === 'extended'" data-widget-group="extended">
                     <SettingsGroup v-for="(widget, index) in row.items" :key="widget.id" :title="index === 0 ? $t(row.titleKey) : undefined">
@@ -20,11 +20,11 @@
 import type { Router } from 'vue-router'
 
 // The About route unmounts the gallery. Hand its data back only on that round trip.
-const aboutReturn = new WeakMap<Router, { sections: ReturnType<typeof createGallery>; offset: number }>()
+const aboutReturn = new WeakMap<Router, ReturnType<typeof createGallery>>()
 </script>
 
 <script setup lang="ts">
-import { reactive, shallowRef } from 'vue'
+import { reactive } from 'vue'
 import { useNavigation } from '@/router/navigation'
 import { showToast } from '@/feedback'
 import { t } from '@/i18n'
@@ -40,8 +40,7 @@ const navigation = useNavigation()
 const { router } = navigation
 const returning = aboutReturn.get(router)
 aboutReturn.delete(router)
-const sections = reactive(returning?.sections ?? createGallery())
-const scrollOffset = shallowRef(returning?.offset ?? 0)
+const sections = reactive(returning ?? createGallery())
 
 function back() {
     navigation.backTo({ name: 'setting', params: { category: 'debug' } })
@@ -51,11 +50,10 @@ async function openAbout() {
     const failure = await router.push({ name: 'setting', params: { category: 'about' } })
     if (failure) return
 
-    const offset = scrollOffset.value
     const stop = router.afterEach((to, _from, failure) => {
         if (failure) return
         stop()
-        if (to.name === 'widget-gallery') aboutReturn.set(router, { sections, offset })
+        if (to.name === 'widget-gallery') aboutReturn.set(router, sections)
     })
 }
 

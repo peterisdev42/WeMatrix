@@ -1,7 +1,7 @@
 <template>
     <PageShell>
         <template #header><AppHeader :title="title" back @back="back" /></template>
-        <VirtualList :rows="sections" :label="$t('settings.items')" :estimate="150" :padding-start="18" :empty-text="$t('settings.noCategory')">
+        <VirtualList :rows="sections" :label="$t('settings.items')" :estimate="150" restore-key="settings" :padding-start="18" :empty-text="$t('settings.noCategory')">
             <template #default="{ row }">
                 <SettingsGroup :title="row.title" :class="{ 'application-settings': row.id === 'application' }">
                     <SettingsRow v-for="item in row.items" :key="item.id" :data-setting-id="item.id" :title="item.label" :description="item.description" :icon="item.icon" :note="note(item)" :link="item.kind === 'link'" :checkbox="item.kind === 'checkbox' ? { checked: item.read(matrix) } : undefined" :action="!['readonly', 'switch', 'checkbox'].includes(item.kind)" @select="select(item)">

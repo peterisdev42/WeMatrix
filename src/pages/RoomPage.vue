@@ -10,7 +10,7 @@
             </AppHeader>
             <PersistentNoticeBar :room-id="roomId" />
         </template>
-        <VirtualList v-if="room" ref="roomList" :rows="rows" :estimate="estimate" :label="$t('timeline.title')" anchor-end :padding-start="8" :padding-end="8" :empty-text="$t('timeline.empty')" @scroll="loadOlder">
+        <VirtualList v-if="room" ref="roomList" :rows="rows" :estimate="estimate" :label="$t('timeline.title')" restore-key="timeline" anchor-end :padding-start="8" :padding-end="8" :empty-text="$t('timeline.empty')" @scroll="loadOlder">
             <template #default="{ row }">
                 <MessageBubble v-if="row.type === 'message'" :message="row.message" :room-id="roomId" :pinned="pinned.includes(row.message.id)" @actions="openMessageActions" @preview="openPreview" @profile="openProfile" @thread="openThread" @jump-to-original="jumpToOriginal" />
                 <div v-else-if="row.type === 'date'" class="timeline-marker">
@@ -73,7 +73,11 @@ const showComposer = computed(() => decision.value.mode !== 'hidden')
 const allows = (kind: MessageInput['kind'] | RtcIntent) => matrix.maySendEvent(props.roomId, kind === 'm.audio' || kind === 'm.video' ? EventType.RTCMembership : composerEventType(kind))
 const timeline = computed(() => matrix.timeline(props.roomId))
 const historyBatchSize = 30
-const shown = shallowRef(historyBatchSize)
+const entryState = navigation.getEntryState()
+type TimelineState = { shown: number; firstMessage?: string; atEnd: boolean }
+const savedTimeline = entryState?.get('room-history') as TimelineState | undefined
+const firstSavedIndex = savedTimeline?.firstMessage ? timeline.value.findIndex(({ id }) => id === savedTimeline.firstMessage) : -1
+const shown = shallowRef(Math.max(savedTimeline?.shown ?? historyBatchSize, firstSavedIndex < 0 ? 0 : timeline.value.length - firstSavedIndex))
 const preview = shallowRef<string>()
 const threadRoot = shallowRef<string>()
 const threadTargetId = shallowRef<string>()
@@ -114,9 +118,6 @@ watch(
     { flush: 'sync' },
 )
 let active = true
-onBeforeUnmount(() => {
-    active = false
-})
 const replySummary = computed(() => reply.value && replyLabel(reply.value))
 const threadReplySummary = computed(() => activeThreadDraft.value?.reply && replyLabel(activeThreadDraft.value.reply))
 const composer = useTemplateRef<{ focus: () => void }>('composer')
@@ -124,7 +125,7 @@ const threadPopup = useTemplateRef<{ focusComposer: () => void }>('threadPopup')
 const messageMenu = useTemplateRef<{ open: (message: TimelineMessage, element: HTMLElement) => void; dismissOnScroll: () => void }>('messageMenu')
 const threadVisible = shallowRef(false)
 let threadTrigger: HTMLElement | undefined
-const list = useTemplateRef<{ scrollToEnd: () => void; scrollToRow: (id: string) => void }>('roomList')
+const list = useTemplateRef<{ atEnd: boolean; scrollToEnd: () => void; scrollToRow: (id: string) => void }>('roomList')
 let started = false
 let paginating = false
 let startingFrame = 0
@@ -162,9 +163,19 @@ onMounted(() => {
     if (!room.value) return
     void matrix.openRoom(props.roomId)
     startingFrame = requestAnimationFrame(() => {
-        list.value?.scrollToEnd()
+        if (!savedTimeline || savedTimeline.atEnd) list.value?.scrollToEnd()
         started = true
     })
+})
+onBeforeUnmount(() => {
+    active = false
+    if (list.value) {
+        entryState?.set('room-history', {
+            shown: shown.value,
+            firstMessage: timeline.value[Math.max(0, timeline.value.length - shown.value)]?.id,
+            atEnd: list.value.atEnd,
+        } satisfies TimelineState)
+    }
 })
 onUnmounted(() => {
     cancelAnimationFrame(startingFrame)

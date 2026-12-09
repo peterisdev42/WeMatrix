@@ -3,7 +3,7 @@
         <div class="app-window" :class="{ 'keyboard-open': viewport?.keyboardOpen }" :style="viewportStyle">
             <RouterView v-slot="{ Component, route }">
                 <Transition :name="route.meta.transition || 'page-instant'" :css="route.meta.transition === 'page-forward' || route.meta.transition === 'page-back'" @before-leave="disableOutgoingPage" @leave-cancelled="enablePage">
-                    <component :is="Component" :key="route.path" />
+                    <component :is="Component" :key="`${route.meta.historyEntryId}:${route.fullPath}`" />
                 </Transition>
             </RouterView>
         </div>
@@ -20,6 +20,7 @@ import zhCN from 'tdesign-mobile-vue/es/locale/zh_CN'
 const matrix = useMatrixStore()
 const tdesignLocale = computed(() => (locale.value === 'en-US' ? enUS : zhCN))
 const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
+const installedDisplay = window.matchMedia('(display-mode: fullscreen), (display-mode: standalone)')
 const systemDark = shallowRef(systemTheme.matches)
 const viewport = shallowRef<{ height: number; top: number; bottom: number; keyboardOpen: boolean }>()
 const viewportStyle = computed(
@@ -40,11 +41,10 @@ watchEffect(() => {
 
 watchEffect(() => {
     const frame = viewport.value
-    if (!frame) return
     const style = document.documentElement.style
-    style.setProperty('--app-viewport-height', `${frame.height}px`)
-    style.setProperty('--app-viewport-bottom', `${frame.bottom}px`)
-    style.setProperty('--app-popup-safe-bottom', frame.keyboardOpen ? '0px' : 'env(safe-area-inset-bottom, 0px)')
+    style.setProperty('--app-viewport-height', frame ? `${frame.height}px` : '')
+    style.setProperty('--app-viewport-bottom', frame ? `${frame.bottom}px` : '')
+    style.setProperty('--app-popup-safe-bottom', frame?.keyboardOpen ? '0px' : '')
 })
 
 function disableOutgoingPage(element: Element) {
@@ -66,12 +66,19 @@ function updateViewport() {
     if (!visual || visual.scale !== 1 || visual.height <= 0) return
     const field = document.activeElement
     const isEditing = field instanceof HTMLElement && (field.matches('textarea, input:not([type="button"], [type="submit"], [type="checkbox"], [type="radio"])') || field.isContentEditable)
+    const keyboardOpen = isEditing && window.innerHeight - visual.height > 60
+    const installed = installedDisplay.matches || ('standalone' in navigator && navigator.standalone === true)
+    // Installed apps use the CSS viewport when there is no software keyboard.
+    if (installed && !keyboardOpen) {
+        viewport.value = undefined
+        return
+    }
 
     viewport.value = {
         height: visual.height,
         top: Math.max(0, visual.offsetTop),
         bottom: Math.max(0, window.innerHeight - visual.height - Math.max(0, visual.offsetTop)),
-        keyboardOpen: isEditing && window.innerHeight - visual.height > 60,
+        keyboardOpen,
     }
 }
 
@@ -79,6 +86,7 @@ updateViewport()
 
 onMounted(() => {
     systemTheme.addEventListener('change', updateTheme)
+    installedDisplay.addEventListener('change', updateViewport)
     window.visualViewport?.addEventListener('resize', updateViewport)
     window.visualViewport?.addEventListener('scroll', updateViewport)
     window.addEventListener('resize', updateViewport)
@@ -92,6 +100,7 @@ onUnmounted(() => {
         document.documentElement.style.removeProperty(property)
     }
     systemTheme.removeEventListener('change', updateTheme)
+    installedDisplay.removeEventListener('change', updateViewport)
     window.visualViewport?.removeEventListener('resize', updateViewport)
     window.visualViewport?.removeEventListener('scroll', updateViewport)
     window.removeEventListener('resize', updateViewport)

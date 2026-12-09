@@ -7,7 +7,7 @@
                 </template>
             </AppHeader>
         </template>
-        <VirtualList :rows="rows" :estimate="320" :label="formLabel ?? title">
+        <VirtualList :rows="rows" :estimate="320" :label="formLabel ?? title" restore-key="form">
             <template #default>
                 <form :id="formId" class="page-form" novalidate @submit.prevent="!pending && emit('submit')">
                     <InlineFeedback :message="error" />

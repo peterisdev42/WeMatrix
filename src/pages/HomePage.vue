@@ -4,7 +4,7 @@
         <div class="home-content">
             <Transition :name="activeSpace ? 'page-forward' : 'page-back'" :css="tab === 'space'" @before-leave="hideList" @leave-cancelled="showList">
                 <div :key="scrollKey" class="home-content__list">
-                    <VirtualList :rows="rows" :label="$t('navigation.list', { title })" :estimate="estimate" :fixed="tab !== 'me'" :initial-offset="matrix.offsets[scrollKey] ?? 0" :padding-start="tab === 'me' ? 16 : 0" @scroll="rememberOffset">
+                    <VirtualList :rows="rows" :label="$t('navigation.list', { title })" :estimate="estimate" :fixed="tab !== 'me'" :initial-offset="matrix.offsets[scrollKey] ?? 0" :restore-key="scrollKey" :padding-start="tab === 'me' ? 16 : 0" @scroll="rememberOffset">
                         <template #default="{ row }">
                             <RoomRow v-if="row.kind === 'conversation'" :identity="row.room" :description="row.preview" :timestamp="row.timestamp" :unread="matrix.unread(row.room.room_id)" @select="openRoom(row.room.room_id)" />
                             <RoomRow v-else-if="row.kind === 'space'" :identity="row.space" arrow :unread="spaceUnread(row.space)" :description="$t('navigation.rooms', { count: row.space.children.length })" @select="matrix.openSpace(row.space.room_id)" />

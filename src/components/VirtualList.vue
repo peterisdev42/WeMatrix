@@ -10,8 +10,9 @@
 </template>
 
 <script setup lang="ts" generic="Row extends { id: string }">
-import { computed, useTemplateRef, type ComponentPublicInstance } from 'vue'
-import { observeElementRect, useVirtualizer, type Rect, type Virtualizer } from '@tanstack/vue-virtual'
+import { computed, onBeforeUnmount, useTemplateRef, type ComponentPublicInstance } from 'vue'
+import { observeElementRect, useVirtualizer, type Rect, type VirtualItem, type Virtualizer } from '@tanstack/vue-virtual'
+import { useNavigation } from '@/router/navigation'
 
 const props = withDefaults(
     defineProps<{
@@ -20,6 +21,7 @@ const props = withDefaults(
         estimate?: number | ((index: number) => number)
         fixed?: boolean
         initialOffset?: number
+        restoreKey?: string
         anchorEnd?: boolean
         paddingStart?: number
         paddingEnd?: number
@@ -30,6 +32,12 @@ const props = withDefaults(
 
 const emit = defineEmits<{ scroll: [offset: number] }>()
 const scrollElement = useTemplateRef<HTMLDivElement>('scrollElement')
+type ScrollSnapshot = { offset: number; measurements: VirtualItem[] }
+const restoreKey = props.restoreKey
+// Capture this entry in setup so leaving the page saves to the outgoing entry.
+const entryState = restoreKey === undefined ? undefined : useNavigation().getEntryState()
+const snapshot = restoreKey === undefined ? undefined : (entryState?.get(restoreKey) as ScrollSnapshot | undefined)
+
 function observeViewport(instance: Virtualizer<HTMLDivElement, HTMLElement>, update: (rect: Rect) => void) {
     let previousHeight: number | undefined
     return observeElementRect(instance, (rect) => {
@@ -48,7 +56,8 @@ const virtualizer = useVirtualizer(
         observeElementRect: observeViewport,
         getItemKey: (index: number) => props.rows[index]?.id ?? index,
         estimateSize: (index: number) => (typeof props.estimate === 'function' ? props.estimate(index) : props.estimate),
-        initialOffset: props.initialOffset,
+        initialOffset: snapshot?.offset ?? props.initialOffset,
+        initialMeasurementsCache: snapshot?.measurements,
         paddingStart: props.paddingStart,
         paddingEnd: props.paddingEnd,
         anchorTo: props.anchorEnd ? ('end' as const) : ('start' as const),
@@ -56,6 +65,12 @@ const virtualizer = useVirtualizer(
         overscan: 5,
     })),
 )
+
+onBeforeUnmount(() => {
+    if (restoreKey !== undefined && scrollElement.value) {
+        entryState?.set(restoreKey, { offset: scrollElement.value.scrollTop, measurements: virtualizer.value.takeSnapshot() } satisfies ScrollSnapshot)
+    }
+})
 
 const visibleItems = computed(() =>
     virtualizer.value.getVirtualItems().flatMap((item) => {
