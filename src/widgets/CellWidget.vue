@@ -1,5 +1,6 @@
 <template>
-    <SettingsRow ref="row" :data-widget-id="widget.id" class="widget-row" :class="{ 'widget-row--inline-input': inlineInput, 'widget-row--title-badge': widget.titleBadge !== undefined, 'widget-row--avatar': kind === 'avatar', 'widget-row--icon-action': actionIcon, 'widget-row--danger': kind === 'danger-action' }" :bordered="extended ? false : undefined" :title="label" :icon="widget.icon" :note="note" :action="arrow && !disabled" :arrow="arrow" :link="widget.kind === 'navigation'" :aria-disabled="disabled || undefined" :checkbox="widget.kind === 'checkbox' && !disabled ? { checked: widget.value } : undefined" @select="select" @keydown="activateNativeButton">
+    <SettingsRow v-if="widget.kind !== 'radio' || widget.commit !== 'inline'" ref="row" :data-widget-id="widget.id" class="widget-row" :class="{ 'widget-row--inline-input': inlineInput, 'widget-row--title-badge': widget.titleBadge !== undefined, 'widget-row--avatar': kind === 'avatar', 'widget-row--icon-action': actionIcon, 'widget-row--danger': kind === 'danger-action' || (widget.kind === 'editor' && widget.danger) }" :bordered="extended ? false : undefined" :title="label" :icon="widget.icon" :note="note" :description="description" :aria-label="widget.ariaLabel" :action="arrow && !disabled" :arrow="arrow" :link="widget.kind === 'navigation'" :aria-disabled="disabled || undefined" :checkbox="widget.kind === 'checkbox' && !disabled ? { checked: widget.value } : undefined" @select="select" @keydown="activateNativeButton">
+        <template v-if="$slots.avatar" #avatar><slot name="avatar" /></template>
         <template v-if="widget.titleBadge !== undefined" #title>
             <t-badge :count="widget.titleBadge" :offset="[4, 2]"
                 ><span>{{ label }}</span></t-badge
@@ -9,16 +10,17 @@
             <span class="widget-color-note">{{ note }}<span class="widget-color-preview" :style="{ backgroundColor: widget.value }" aria-hidden="true" /></span>
         </template>
         <template v-if="widget.kind === 'switch'" #control>
-            <t-switch :value="widget.value" :disabled="disabled" role="switch" :tabindex="disabled ? -1 : 0" :aria-label="label" :aria-checked="widget.value" @change="!disabled && emit('update:value', Boolean($event))" @keydown.space.prevent="!disabled && emit('update:value', !widget.value)" @keydown.enter.prevent="!disabled && emit('update:value', !widget.value)" />
+            <t-switch :value="widget.value" :disabled="disabled" role="switch" :tabindex="disabled ? -1 : 0" :aria-label="widget.ariaLabel ?? label" :aria-checked="widget.value" @change="!disabled && emit('update:value', Boolean($event))" @keydown.space.prevent="!disabled && emit('update:value', !widget.value)" @keydown.enter.prevent="!disabled && emit('update:value', !widget.value)" />
         </template>
         <template v-else-if="widget.kind === 'checkbox'" #control>
             <span @click.stop @keydown.stop>
                 <t-checkbox :checked="widget.value" :disabled="disabled" icon="rectangle" borderless aria-hidden="true" @change="!disabled && emit('update:value', $event)" />
             </span>
         </template>
-        <template v-else-if="widget.kind === 'text' || widget.kind === 'password' || widget.kind === 'number'" #control>
+        <template v-else-if="inlineInput && (widget.kind === 'text' || widget.kind === 'password' || widget.kind === 'number' || widget.kind === 'textarea')" #control>
             <div class="widget-inline-input">
-                <input :name="widget.kind" :type="widget.kind === 'password' && !passwordVisible ? 'password' : 'text'" :value="numberDraft ?? widget.value" :inputmode="widget.kind === 'number' ? 'decimal' : undefined" :aria-invalid="numberDraft !== undefined && parseNumber(numberDraft) === undefined ? true : undefined" :aria-label="label" :placeholder="widget.kind === 'text' ? $t('widgets.textPlaceholder') : undefined" :disabled="disabled" maxlength="64" @input="updateInlineInput" @blur="finishInlineNumber" @keydown.enter="finishInlineNumber" />
+                <textarea v-if="widget.kind === 'textarea'" :name="widget.name ?? widget.kind" :value="widget.value" :aria-label="widget.ariaLabel ?? label" :placeholder="widget.placeholder" :disabled="disabled" :maxlength="widget.maxLength" @input="updateInlineInput" />
+                <input v-else :name="widget.name ?? widget.kind" :type="widget.kind === 'password' && !passwordVisible ? 'password' : 'text'" :value="widget.kind === 'number' ? (widget.draft ?? numberDraft ?? widget.value) : widget.value" :inputmode="widget.inputMode ?? (widget.kind === 'number' ? 'decimal' : undefined)" :aria-invalid="numberInvalid || undefined" :aria-label="widget.ariaLabel ?? label" :placeholder="widget.placeholder" :disabled="disabled" :maxlength="widget.maxLength" @input="updateInlineInput" @blur="finishInlineNumber" @keydown.enter.prevent="handleEnter" />
                 <t-button v-if="widget.kind === 'password'" variant="text" shape="square" size="extra-small" :disabled="disabled" :aria-label="$t(passwordVisible ? 'widgets.hide' : 'widgets.reveal') + ' ' + label" @click="passwordVisible = !passwordVisible">
                     <template #icon><AppIcon :name="passwordVisible ? 'browse-off' : 'browse'" size="16px" /></template>
                 </t-button>
@@ -39,24 +41,27 @@
         <t-slider v-if="widget.kind === 'slider' || widget.kind === 'range-slider'" :value="widget.value" :range="widget.kind === 'range-slider'" :min="0" :max="100" :step="1" :label="false" :disabled="disabled" @change="updateSlider" />
         <t-segmented v-else-if="widget.kind === 'segmented'" :value="widget.value" :options="themeOptions" :disabled="disabled" block @change="!disabled && emit('update:value', String($event.value))" />
     </div>
+    <div v-if="widget.kind === 'radio' && widget.commit === 'inline'" :data-widget-id="widget.id" class="widget-inline-radio">
+        <t-radio-group :aria-label="widget.ariaLabel ?? label" :options="choiceOptions(widget.options)" :value="choiceToken(widget.value)" :disabled="disabled" @change="selectInlineChoice" />
+    </div>
     <input v-if="widget.kind === 'file-picker'" ref="fileInput" type="file" hidden @change="chooseFile" />
-    <CellWidgetEditor v-if="editor" :widget="widget" @update:value="emit('update:value', $event)" @action="emit('action', $event)" @close="closeEditor" />
+    <CellWidgetEditor v-if="editor && !disabled" :widget="widget" @update:value="emit('update:value', $event)" @action="emit('action', $event)" @close="closeEditor" />
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, shallowRef, useTemplateRef, watchEffect } from 'vue'
+import { computed, nextTick, shallowRef, useTemplateRef, watch, watchEffect } from 'vue'
 import { t } from '@/i18n'
 import { showToast } from '@/feedback'
 import AppIcon from '@/components/AppIcon.vue'
 import SettingsRow from '@/components/SettingsRow.vue'
 import CellWidgetEditor from './CellWidgetEditor.vue'
-import { parseNumber, widgetNote } from './format'
+import { choiceOptions, choiceToken, choiceValue, parseNumber, widgetLabel, widgetNote } from './format'
 import { activateNativeButton, forwardSliderPointer, nativeButton, sliderBounds, sliderKey, sliderThumbs } from './native-accessibility'
 import type { IconName } from '@/icons'
 import type { Widget, WidgetAction, WidgetValue } from './types'
 
 const props = defineProps<{ widget: Widget; disabled?: boolean }>()
-const emit = defineEmits<{ 'update:value': [value: WidgetValue]; action: [id: WidgetAction] }>()
+const emit = defineEmits<{ 'update:value': [value: WidgetValue]; action: [id: WidgetAction]; begin: [id: string]; draft: [id: string, value: string]; submit: [id: string] }>()
 const row = useTemplateRef('row')
 const fileInput = useTemplateRef<HTMLInputElement>('fileInput')
 const editor = shallowRef(false)
@@ -65,11 +70,23 @@ const passwordVisible = shallowRef(false)
 const numberDraft = shallowRef<string>()
 const extendedControl = useTemplateRef<HTMLElement>('extendedControl')
 const kind = computed(() => props.widget.kind)
-const disabled = computed(() => props.disabled || props.widget.disabled)
-const inlineInput = computed(() => kind.value === 'text' || kind.value === 'password' || kind.value === 'number')
+const disabled = computed(() => props.disabled || props.widget.disabled || props.widget.readOnly)
+const inlineInput = computed(() => props.widget.commit !== 'controlled' && (kind.value === 'text' || kind.value === 'password' || kind.value === 'number' || (kind.value === 'textarea' && props.widget.commit === 'inline')))
 const note = computed(() => widgetNote(props.widget, revealed.value))
-const label = computed(() => t(props.widget.labelKey))
+const label = computed(() => widgetLabel(props.widget))
+const description = computed(() => [props.widget.description, props.widget.disabledReason].filter(Boolean).join(' · ') || undefined)
+watch(disabled, (blocked) => {
+    if (blocked) editor.value = false
+})
+const numberInvalid = computed(() => {
+    const widget = props.widget
+    if (widget.kind !== 'number') return false
+    const raw = widget.draft ?? numberDraft.value
+    return raw !== undefined && !(widget.constraints?.optional && !raw.trim()) && parseNumber(raw, widget.constraints) === undefined
+})
 const arrow = computed(() => {
+    if (props.widget.commit === 'controlled') return true
+    if (inlineInput.value) return false
     switch (kind.value) {
         case 'textarea':
         case 'action-sheet':
@@ -119,11 +136,7 @@ const actionLabel = computed(() => {
     if (kind.value === 'secret') return t(revealed.value ? 'widgets.hide' : 'widgets.reveal') + ' ' + label.value
     return label.value
 })
-const themeOptions = computed(() => [
-    { value: 'light', label: t('settings.light') },
-    { value: 'dark', label: t('settings.dark') },
-    { value: 'system', label: t('settings.system') },
-])
+const themeOptions = computed(() => (props.widget.kind === 'segmented' ? props.widget.options : []))
 
 function invoke() {
     if (disabled.value) return
@@ -140,21 +153,35 @@ function invoke() {
 }
 
 function updateInlineInput(event: Event) {
-    if (disabled.value || !(event.target instanceof HTMLInputElement)) return
+    if (disabled.value || !(event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement)) return
     const value = event.target.value
-    if (kind.value === 'number') {
+    const widget = props.widget
+    if (widget.kind === 'number') {
+        if (widget.draft !== undefined) {
+            emit('draft', widget.id, value)
+            return
+        }
         numberDraft.value = value
-        const parsed = parseNumber(value)
-        if (parsed !== undefined) emit('update:value', parsed)
-    } else {
-        emit('update:value', value)
-    }
+        const parsed = parseNumber(value, widget.constraints)
+        if (parsed !== undefined || (widget.constraints?.optional && !value.trim())) emit('update:value', parsed)
+    } else emit('update:value', value)
+}
+
+function handleEnter() {
+    finishInlineNumber()
+    emit('submit', props.widget.id)
 }
 
 function finishInlineNumber() {
     if (numberDraft.value === undefined) return
-    if (parseNumber(numberDraft.value) === undefined) showToast(t('widgets.numberError'))
+    if (numberInvalid.value) showToast(t('widgets.numberError'))
     numberDraft.value = undefined
+}
+
+function selectInlineChoice(token: unknown) {
+    if (disabled.value || props.widget.kind !== 'radio') return
+    const selected = choiceValue(props.widget.options, token)
+    if (selected !== undefined) emit('update:value', selected)
 }
 
 function updateSlider(value: number | number[]) {
@@ -212,6 +239,10 @@ function handleExtendedKey(event: KeyboardEvent) {
 
 function select() {
     if (disabled.value) return
+    if (props.widget.commit === 'controlled') {
+        emit('begin', props.widget.id)
+        return
+    }
     switch (props.widget.kind) {
         case 'checkbox':
             emit('update:value', !props.widget.value)
@@ -250,6 +281,12 @@ async function closeEditor() {
 </script>
 
 <style scoped>
+.widget-inline-radio,
+.widget-inline-input textarea {
+    min-width: 0;
+    width: 100%;
+}
+
 .widget-row {
     --app-cell-note-max-width: min(45vw, 300px);
 }

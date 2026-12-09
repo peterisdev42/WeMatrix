@@ -15,6 +15,8 @@ const testPort = Number(process.env.WEMATRIX_E2E_PORT ?? (process.env.CI ? 4173 
  */
 export default defineConfig({
     testDir: './e2e',
+    // The dedicated MCR configuration also supplies Registry fixtures and PWA preview.
+    testIgnore: ['**/mcr-ia.spec.ts', '**/mcr-ui.spec.ts', '**/mcr-widget.spec.ts', '**/mcr-pwa.spec.ts'],
     /* Maximum time one test can run for. */
     timeout: 30 * 1000,
     expect: {

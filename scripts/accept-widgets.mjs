@@ -4,6 +4,7 @@ import { createWriteStream, existsSync, mkdirSync, mkdtempSync, readFileSync, re
 import { arch, platform, release, tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import process from 'node:process'
+import { consumerIssues } from './mcr/boundary.mjs'
 
 const artifacts = resolve('artifacts/widget-system-v2')
 const baseline = resolve(process.env.WIDGET_BASELINE ?? join(artifacts, 'baseline'))
@@ -18,6 +19,7 @@ const env = {
     WEMATRIX_E2E_PORT: process.env.WEMATRIX_E2E_PORT ?? '4194',
     WIDGET_BASELINE: baseline,
     WIDGET_EVIDENCE: join(run, 'visual'),
+    PLAYWRIGHT_JSON_OUTPUT_FILE: join(run, 'playwright.json'),
 }
 
 function check(name, inspect) {
@@ -64,11 +66,16 @@ check('original-baseline', () => {
 })
 check('scope-and-isolation', () => {
     const directory = 'src/widgets'
-    const allowed = ['CellWidget.vue', 'CellWidgetEditor.vue', 'CellWidgetEditor.spec.ts', 'format.ts', 'format.spec.ts', 'gallery.ts', 'native-accessibility.ts', 'types.ts']
+    const memberPrimitives = ['SegmentedControl.vue', 'SwipeRow.vue']
+    const allowed = [...memberPrimitives, 'CellWidget.vue', 'CellWidgetEditor.vue', 'CellWidgetEditor.spec.ts', 'CellWidget.spec.ts', 'format.ts', 'format.spec.ts', 'gallery.ts', 'native-accessibility.ts', 'types.ts']
     const actual = readdirSync(directory)
     if (actual.some((name) => !allowed.includes(name))) throw new Error('Unexpected file in the Widget module')
+    for (const name of memberPrimitives) {
+        const issues = consumerIssues(`widgets/${name}`, readFileSync(join(directory, name), 'utf8'))
+        if (issues.length) throw new Error(JSON.stringify(issues))
+    }
     const sources = actual.map((name) => readFileSync(join(directory, name), 'utf8')).join('\n')
-    if (/from\s+['"](?:matrix-js-sdk|@\/(?:matrix|mcr|stores)(?:\/|['"]))/u.test(sources)) throw new Error('Widget module depends on application or Matrix state')
+    if (/from\s+['"](?:matrix-js-sdk|@\/(?:matrix|mcr|mcr-ui|stores)(?:\/|['"]))/u.test(sources)) throw new Error('Widget module depends on application or Matrix state')
     return 'Widget module has the fixed structure and uses controlled local values'
 })
 
@@ -84,7 +91,7 @@ const firefoxData = platform() === 'darwin' ? mkdtempSync(join(tmpdir(), 'wematr
 if (firefoxData) env.WEMATRIX_E2E_FIREFOX_DATA = firefoxData
 // macOS owns cleanup of its temporary volume. Firefox may protect directories
 // it created inside the isolated application data root even after it exits.
-await runCheck('playwright', 'npm', ['run', 'test:e2e', '--', '--reporter=list', '--workers=4', '--output=' + join(run, 'playwright-results')])
+await runCheck('playwright', 'npm', ['run', 'test:e2e', '--', '--reporter=list,json', '--workers=4', '--output=' + join(run, 'playwright-results')])
 check('visual-evidence', () => {
     const folder = join(env.WIDGET_EVIDENCE, 'chromium')
     for (const width of [320, 390, 768, 1280]) {

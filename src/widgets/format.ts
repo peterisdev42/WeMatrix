@@ -1,5 +1,5 @@
 import { locale, t } from '@/i18n'
-import type { Widget } from './types'
+import type { ChoiceValue, NumberConstraints, Widget, WidgetBranch, WidgetLabel, WidgetOption } from './types'
 
 export const imageTypes = ['image/png', 'image/jpeg', 'image/webp']
 export const durations = [
@@ -22,18 +22,52 @@ function displayDate(value: string, short = false) {
     return new Intl.DateTimeFormat(locale.value, { year: short ? undefined : 'numeric', month: '2-digit', day: '2-digit' }).format(localDate(value))
 }
 
-export function parseNumber(input: string): number | undefined {
+export function parseNumber(input: string, constraints: NumberConstraints = {}): number | undefined {
     const normalized = input.trim()
-    if (!/^(?:\d+\.?\d{0,2}|\.\d{1,2})$/.test(normalized)) return
+    if (!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(normalized)) return
     const value = Number(normalized)
-    if (Number.isFinite(value) && value >= 0 && value <= 1000) return value
+    const { min = -Infinity, max = Infinity, step, integer } = constraints
+    if (!Number.isFinite(value) || value < min || value > max || (integer && !Number.isSafeInteger(value))) return
+    if (step !== undefined) {
+        const units = (value - (constraints.min ?? 0)) / step
+        if (!Number.isFinite(units) || step <= 0 || Math.abs(units - Math.round(units)) > 1e-9) return
+    }
+    return value
 }
 
-export function selectionPath(parent: unknown, child: unknown): [string, string] | undefined {
-    if ((parent === 'a' || parent === 'b') && (child === parent + '1' || child === parent + '2')) return [parent, child]
+export function widgetLabel(widget: WidgetLabel) {
+    return widget.label ?? t(widget.labelKey)
+}
+
+export function choiceToken(value: ChoiceValue | undefined) {
+    if (typeof value === 'number') {
+        if (!Number.isFinite(value)) return
+        if (Object.is(value, -0)) return '-0'
+    }
+    return JSON.stringify(value)
+}
+
+export function choiceOptions(options: readonly WidgetOption[]) {
+    const tokens = options.map(({ value }) => choiceToken(value))
+    return options.flatMap(({ label, disabled }, index) => {
+        const value = tokens[index]
+        return value !== undefined && tokens.indexOf(value) === tokens.lastIndexOf(value) ? [{ value, label, disabled }] : []
+    })
+}
+
+export function choiceValue(options: readonly WidgetOption[], token: unknown) {
+    if (typeof token !== 'string' || !choiceOptions(options).some((option) => option.value === token && !option.disabled)) return
+    return options.find(({ value }) => choiceToken(value) === token)?.value
+}
+
+export function selectionPath(branches: readonly WidgetBranch[], parent: unknown, child: unknown): [string, string] | undefined {
+    const branch = branches.find(({ value }) => value === parent)
+    const leaf = branch?.children.find(({ value }) => value === child)
+    if (branch && leaf) return [branch.value, leaf.value]
 }
 
 export function widgetNote(widget: Widget, revealed = false): string | undefined {
+    if (widget.note !== undefined) return widget.note
     switch (widget.kind) {
         case 'readonly':
         case 'copy-text':
@@ -46,13 +80,14 @@ export function widgetNote(widget: Widget, revealed = false): string | undefined
         case 'action-sheet':
         case 'picker':
         case 'radio':
-            return widget.value ? t('settings.option', { count: widget.value }) : t('widgets.choose')
+            return widget.options.find(({ value }) => Object.is(value, widget.value))?.label ?? (widget.value === undefined ? t('widgets.choose') : String(widget.value))
         case 'multi':
             return t('widgets.selected', { count: widget.value.length })
         case 'cascade':
         case 'tree': {
-            const path = selectionPath(...widget.value)
-            return path ? t(path[0] === 'a' ? 'widgets.pathA' : 'widgets.pathB') + ' / ' + t(path[1].endsWith('1') ? 'widgets.path1' : 'widgets.path2') : t('widgets.choose')
+            const branch = widget.branches.find(({ value }) => value === widget.value[0])
+            const leaf = branch?.children.find(({ value }) => value === widget.value[1])
+            return branch && leaf ? branch.label + ' / ' + leaf.label : t('widgets.choose')
         }
         case 'calendar':
             return widget.value ? displayDate(widget.value) : t('widgets.choose')

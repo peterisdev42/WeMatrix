@@ -1,7 +1,27 @@
 import { readFileSync, readdirSync, realpathSync } from 'node:fs'
-import { dirname, extname, join, relative, resolve } from 'node:path'
+import { dirname, extname, join, relative, resolve, posix } from 'node:path'
 import ts from 'typescript'
 import { readJson, root } from './canonical.mjs'
+
+export function consumerIssues(path, source) {
+    const issues = []
+    const add = (code, detail) => issues.push({ code, id: path, detail })
+    const modules = [...source.matchAll(/(?:from\s+|import\s*(?:\(\s*)?)['"]([^'"]+)['"]/g)].map((match) => match[1])
+    for (const id of modules) {
+        const local = id.startsWith('@/') ? id.slice(2) : id.startsWith('.') ? posix.normalize(posix.join(posix.dirname(path), id)) : id.startsWith('/src/') ? id.slice(5) : undefined
+        if (local?.startsWith('mcr/') && !/^mcr\/index(?:\.ts)?$/.test(local)) add('CONSUMER_MCR_ENTRY', id)
+        if (/^(?:matrix-js-sdk(?:$|\/(?!lib\/@types\/)))|(?:^|[/])mock-service(?:\.|$)/.test(id) && /^(?:components\/mcr\/|mcr-ui\/|pages\/SettingsPage\.vue$)/.test(path)) {
+            add('CONSUMER_SERVICE_BOUNDARY', id)
+        }
+        if (/^(?:node:|typescript$)|(?:sdk-base\.json|diagnostics\.json)|scripts\/mcr(?:-ui)?\//.test(id) && /^(?:components\/mcr\/|mcr-ui\/|matrix\/mcr-|widgets\/)/.test(path)) {
+            add('CONSUMER_RUNTIME_TOOL', id)
+        }
+        if (/^widgets\/(?!gallery\.ts$)(?!.*\.spec\.ts$)/.test(path) && (/^(?:mcr|mcr-ui|matrix|stores|pages|router)(?:[/.]|$)|^widgets\/gallery(?:\.|$)/.test(local ?? '') || /^matrix-js-sdk(?:$|\/)/.test(id))) {
+            add('WIDGET_DEPENDENCY', id)
+        }
+    }
+    return issues
+}
 
 export function verifyBoundary(workspace = root) {
     const runtime = join(workspace, 'src/mcr')
@@ -50,6 +70,12 @@ export function verifyBoundary(workspace = root) {
     }
     for (const entry of readdirSync(runtime, { recursive: true })) {
         if (entry.endsWith('.ts') && !entry.endsWith('.d.ts')) visit(join(runtime, entry))
+    }
+    const src = join(workspace, 'src')
+    for (const entry of readdirSync(src, { recursive: true })) {
+        if (/\.(?:vue|ts)$/.test(entry) && !entry.startsWith('mcr/') && !entry.startsWith('__tests__/')) {
+            issues.push(...consumerIssues(entry, readFileSync(join(src, entry), 'utf8')))
+        }
     }
     const manifest = readJson(join(workspace, 'package.json'))
     if (manifest.scripts?.['mcr:accept'] !== 'node scripts/mcr/cli.mjs accept') {

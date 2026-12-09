@@ -88,5 +88,10 @@ Chromium 主证据包含 16 种组合，112 张分组截图、72 张滚动分段
 
 - `src/widgets/` 固定类型、配置及初值、两层组件、值转换、可访问性适配和单测。
 - `WidgetGalleryPage.vue`、`SettingsPage.vue`、`settings.ts`、路由与中英文词条交付独立 Gallery 入口和迁移，保留原调试场景。
-- `AppCell.vue` 和 `SettingsRow.vue` 提供向后兼容的摘要宽度、箭头和图标颜色覆盖。生产设置仍由原页面与原选择组件负责。
+- `AppCell.vue` 和 `SettingsRow.vue` 提供向后兼容的摘要宽度、箭头和图标颜色覆盖。普通设置仍由原页面和 Setting 配置负责。MCR 四个 Surface 通过通用 CellWidget 和 CellWidgetEditor 消费 Registry。
 - Playwright、Vitest、聚合脚本、组件类型声明及本报告记录测试和证据。
+
+
+## MCR 生产消费者
+
+配置以稳定业务 ID 标识，kind 选择控件。同 kind 可用于同一组内多个字段。生产用例传入显式标签、说明、选项、约束和提交方式。Gallery 局部使用演示数据，MCR 的投影和结构化 codec 由 `src/mcr-ui/` 维护。MCR 本机联验使用 `npm run mcr-widget:accept </dev/null`，同时保留本页的 Gallery 技术验收。详情见 [MCR UI 集成文档](../mcr-ui-integration.md)。

@@ -26,7 +26,7 @@ describe('Widget Gallery values', () => {
         ['1e2', undefined],
         ['0x10', undefined],
     ])('converts decimal input %s', (raw, value) => {
-        expect(parseNumber(raw)).toBe(value)
+        expect(parseNumber(raw, { min: 0, max: 1000, step: 0.01 })).toBe(value)
     })
 
     it('interprets dates as local calendar components', () => {
@@ -37,9 +37,12 @@ describe('Widget Gallery values', () => {
     })
 
     it('accepts complete paths from the selected parent only', () => {
-        expect(selectionPath('b', 'b2')).toEqual(['b', 'b2'])
-        expect(selectionPath('a', 'b1')).toBeUndefined()
-        expect(selectionPath('a', '')).toBeUndefined()
+        const tree = createGallery()
+            .flatMap(({ items }) => items)
+            .find((widget) => widget.kind === 'tree')!
+        expect(selectionPath(tree.branches, 'b', 'b2')).toEqual(['b', 'b2'])
+        expect(selectionPath(tree.branches, 'a', 'b1')).toBeUndefined()
+        expect(selectionPath(tree.branches, 'a', '')).toBeUndefined()
     })
 
     it('formats range and duration locally and leaves inline values to their inputs', () => {

@@ -6,10 +6,9 @@ import HomePage from '@/pages/HomePage.vue'
 import RoomPage from '@/pages/RoomPage.vue'
 import SettingsPage from '@/pages/SettingsPage.vue'
 import DetailsPage from '@/pages/DetailsPage.vue'
-import CreateConversationPage from '@/pages/CreateConversationPage.vue'
 
 type TransitionName = 'page-forward' | 'page-back' | 'page-instant'
-type HistoryEntry = { id: string; state: Map<string, unknown> }
+type HistoryEntry = { path: string; id: string; state: Map<string, unknown> }
 
 declare module 'vue-router' {
     interface RouteMeta {
@@ -51,7 +50,7 @@ export function createAppRouter(pinia: Pinia, history: RouterHistory = createWeb
 
     const router = createRouter({
         history,
-        routes: [{ path: '/', redirect: { name: 'message' } }, { path: '/login', name: 'login', component: LoginPage }, ...homeTabs.map((tab) => ({ path: `/${tab}`, name: tab, component: HomePage, props: { tab } })), { path: '/create/room', name: 'create-room', component: CreateConversationPage, props: { kind: 'room' } }, { path: '/create/space', name: 'create-space', component: CreateConversationPage, props: { kind: 'space' } }, { path: '/room/:roomId', name: 'room', component: RoomPage, props: true }, { path: '/discover/:roomId', name: 'public-room', component: DetailsPage, props: (route) => ({ kind: 'room', id: route.params.roomId }) }, { path: '/user/:userId', name: 'user', component: DetailsPage, props: (route) => ({ kind: 'user', id: route.params.userId }) }, { path: '/setting/debug/widgets', name: 'widget-gallery', component: () => import('@/pages/WidgetGalleryPage.vue') }, { path: '/setting/:category?', name: 'setting', component: SettingsPage, props: (route) => ({ category: route.params.category, id: typeof route.query.id === 'string' ? route.query.id : undefined, eventId: typeof route.query.event === 'string' ? route.query.event : undefined }) }, { path: '/:pathMatch(.*)*', redirect: { name: 'message' } }],
+        routes: [{ path: '/', redirect: { name: 'message' } }, { path: '/login', name: 'login', component: LoginPage }, ...homeTabs.map((tab) => ({ path: `/${tab}`, name: tab, component: HomePage, props: { tab } })), { path: '/create/room', name: 'create-room', component: SettingsPage, props: { category: 'room', creating: true } }, { path: '/create/space', name: 'create-space', component: SettingsPage, props: { category: 'space', creating: true } }, { path: '/create/:kind(room|space)/members/:member', name: 'create-member', component: SettingsPage, props: (route) => ({ category: route.params.kind, creating: true, section: 'members', member: route.params.member }) }, { path: '/create/:kind(room|space)/:section', name: 'create-section', component: SettingsPage, props: (route) => ({ category: route.params.kind, creating: true, section: route.params.section }) }, { path: '/setting/:kind(room|space)/members/:member', name: 'setting-member', component: SettingsPage, props: (route) => ({ category: route.params.kind, section: 'members', member: route.params.member, id: typeof route.query.id === 'string' ? route.query.id : undefined }) }, { path: '/setting/:kind(room|space)/:section', name: 'setting-section', component: SettingsPage, props: (route) => ({ category: route.params.kind, section: route.params.section, id: typeof route.query.id === 'string' ? route.query.id : undefined }) }, { path: '/room/:roomId', name: 'room', component: RoomPage, props: true }, { path: '/discover/:roomId', name: 'public-room', component: DetailsPage, props: (route) => ({ kind: 'room', id: route.params.roomId }) }, { path: '/user/:userId', name: 'user', component: DetailsPage, props: (route) => ({ kind: 'user', id: route.params.userId }) }, { path: '/setting/debug/widgets', name: 'widget-gallery', component: () => import('@/pages/WidgetGalleryPage.vue') }, { path: '/setting/:category?', name: 'setting', component: SettingsPage, props: (route) => ({ category: route.params.category, id: typeof route.query.id === 'string' ? route.query.id : undefined, eventId: typeof route.query.event === 'string' ? route.query.event : undefined }) }, { path: '/:pathMatch(.*)*', redirect: { name: 'message' } }],
     })
 
     router.beforeEach((to) => {
@@ -64,7 +63,7 @@ export function createAppRouter(pinia: Pinia, history: RouterHistory = createWeb
         if (failure) return
         const stateId = history.state[entryKey]
         const id = typeof stateId === 'string' ? stateId : nextId()
-        const newEntry = (): HistoryEntry => ({ id, state: new Map() })
+        const newEntry = (): HistoryEntry => ({ id, path: to.fullPath, state: new Map() })
         let name: TransitionName = 'page-instant'
         if (operation === 'reset' || cursor < 0) {
             entries = [newEntry()]
@@ -93,11 +92,16 @@ export function createAppRouter(pinia: Pinia, history: RouterHistory = createWeb
         else void router.replace(typeof fallback === 'string' ? { name: fallback } : fallback)
     }
 
+    function backToParent(target: RouteLocationRaw) {
+        if (cursor > 0 && entries[cursor - 1]?.path === router.resolve(target).fullPath) router.back()
+        else void router.replace(target)
+    }
+
     function replaceRoot(name: 'login' | 'message') {
         return router.replace({ name, state: { [resetKey]: true } })
     }
 
-    return { router, backTo, replaceRoot, getEntryState: () => entries[cursor]?.state }
+    return { router, backTo, backToParent, replaceRoot, getEntryState: () => entries[cursor]?.state }
 }
 
 export type AppNavigation = ReturnType<typeof createAppRouter>

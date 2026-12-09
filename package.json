@@ -27,7 +27,13 @@
         "mcr:accept": "node scripts/mcr/cli.mjs accept",
         "mcr:report": "node scripts/mcr/cli.mjs report",
         "mcr:review-baseline": "node scripts/mcr/cli.mjs review-baseline",
-        "mcr:test": "vitest run --config scripts/mcr/vitest.config.mjs --coverage"
+        "mcr:test": "vitest run --config scripts/mcr/vitest.config.mjs --coverage",
+        "mcr-ui:test": "vitest run --config vitest.mcr-ui.config.ts --coverage",
+        "mcr-ui:e2e": "playwright test --config playwright.mcr-ui.config.ts",
+        "mcr-ui:audit": "node scripts/mcr-ui/audit.mjs",
+        "mcr-ui:accept": "node scripts/mcr-ui/accept.mjs",
+        "mcr-widget:accept": "node scripts/mcr-widget/accept.mjs",
+        "mcr-ia:accept": "node scripts/mcr-ia/accept.mjs"
     },
     "dependencies": {
         "@tanstack/vue-virtual": "^3.13.54",

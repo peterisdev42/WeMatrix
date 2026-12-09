@@ -1,0 +1,297 @@
+{
+    "root": {
+        "room.create": [
+            "profile",
+            "access",
+            "encryption",
+            "members",
+            "hierarchy",
+            "advanced"
+        ],
+        "room.detail": [
+            "profile",
+            "members",
+            "mute",
+            "hierarchy",
+            "access",
+            "security",
+            "permissions",
+            "advanced",
+            "leave"
+        ],
+        "space.create": [
+            "profile",
+            "access",
+            "members",
+            "hierarchy",
+            "advanced"
+        ],
+        "space.detail": [
+            "profile",
+            "hierarchy",
+            "members",
+            "mute",
+            "access",
+            "permissions",
+            "advanced",
+            "leave"
+        ]
+    },
+    "fields": {
+        "profile": [
+            "room.name",
+            "room.avatar",
+            "room.avatar.upload",
+            "room.topic"
+        ],
+        "access": [
+            "room.joinRules",
+            "room.directory.visibility",
+            "room.alias",
+            "room.historyVisibility",
+            "room.guestAccess"
+        ],
+        "security": [
+            "room.encryption",
+            "room.directMapping",
+            "room.retention"
+        ],
+        "permissions": [
+            "permission.powerLevels"
+        ],
+        "hierarchy": [
+            "space.parent",
+            "space.childSpace",
+            "space.childRoom"
+        ],
+        "members": [
+            "membership.list",
+            "membership.invite",
+            "membership.inviteThirdParty",
+            "room.directMarker",
+            "membership.kick",
+            "membership.ban",
+            "membership.unban"
+        ],
+        "advanced/create": [
+            "room.preset",
+            "room.version",
+            "room.federation",
+            "permission.powerLevels"
+        ],
+        "advanced/manage": [
+            "moderation.serverAcl",
+            "room.pinnedEvents",
+            "room.retention"
+        ],
+        "advanced/info": [
+            "room.type",
+            "room.version",
+            "room.federation"
+        ],
+        "advanced/maintenance": [
+            "room.upgrade",
+            "room.report"
+        ]
+    },
+    "owners": {
+        "room.name": [
+            "profile",
+            "profile",
+            "profile",
+            "profile"
+        ],
+        "room.topic": [
+            "profile",
+            "profile",
+            "profile",
+            "profile"
+        ],
+        "room.avatar": [
+            "profile",
+            "profile",
+            "profile",
+            "profile"
+        ],
+        "room.avatar.upload": [
+            "profile",
+            "profile",
+            "profile",
+            "profile"
+        ],
+        "room.alias": [
+            "access",
+            "access",
+            "access",
+            "access"
+        ],
+        "room.directory.visibility": [
+            "access",
+            "access",
+            "access",
+            "access"
+        ],
+        "room.joinRules": [
+            "access",
+            "access",
+            "access",
+            "access"
+        ],
+        "room.historyVisibility": [
+            "access",
+            "access",
+            null,
+            null
+        ],
+        "room.guestAccess": [
+            "access",
+            "access",
+            "access",
+            "access"
+        ],
+        "room.encryption": [
+            "root/encryption",
+            "security",
+            null,
+            null
+        ],
+        "room.version": [
+            "advanced/create",
+            "advanced/info",
+            "advanced/create",
+            "advanced/info"
+        ],
+        "room.federation": [
+            "advanced/create",
+            "advanced/info",
+            "advanced/create",
+            "advanced/info"
+        ],
+        "room.preset": [
+            "advanced/create",
+            null,
+            "advanced/create",
+            null
+        ],
+        "room.directMarker": [
+            "members",
+            null,
+            null,
+            null
+        ],
+        "room.directMapping": [
+            null,
+            "security",
+            null,
+            null
+        ],
+        "room.type": [
+            null,
+            "advanced/info",
+            null,
+            "advanced/info"
+        ],
+        "permission.powerLevels": [
+            "advanced/create",
+            "permissions",
+            "advanced/create",
+            "permissions"
+        ],
+        "membership.invite": [
+            "members",
+            "members",
+            "members",
+            "members"
+        ],
+        "membership.inviteThirdParty": [
+            "members",
+            "members",
+            "members",
+            "members"
+        ],
+        "membership.list": [
+            null,
+            "members",
+            null,
+            "members"
+        ],
+        "membership.kick": [
+            null,
+            "members",
+            null,
+            "members"
+        ],
+        "membership.ban": [
+            null,
+            "members",
+            null,
+            "members"
+        ],
+        "membership.unban": [
+            null,
+            "members",
+            null,
+            "members"
+        ],
+        "moderation.serverAcl": [
+            "advanced/manage",
+            "advanced/manage",
+            "advanced/manage",
+            "advanced/manage"
+        ],
+        "room.retention": [
+            "advanced/manage",
+            "security",
+            null,
+            null
+        ],
+        "room.pinnedEvents": [
+            null,
+            "advanced/manage",
+            null,
+            null
+        ],
+        "space.parent": [
+            "hierarchy",
+            "hierarchy",
+            "hierarchy",
+            "hierarchy"
+        ],
+        "space.childRoom": [
+            null,
+            null,
+            "hierarchy",
+            "hierarchy"
+        ],
+        "space.childSpace": [
+            null,
+            null,
+            "hierarchy",
+            "hierarchy"
+        ],
+        "notification.roomPreferences": [
+            null,
+            "root/mute",
+            null,
+            "root/mute"
+        ],
+        "room.upgrade": [
+            null,
+            "advanced/maintenance",
+            null,
+            "advanced/maintenance"
+        ],
+        "membership.leave": [
+            null,
+            "root/leave",
+            null,
+            "root/leave"
+        ],
+        "room.report": [
+            null,
+            "advanced/maintenance",
+            null,
+            "advanced/maintenance"
+        ]
+    }
+}

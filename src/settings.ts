@@ -4,7 +4,6 @@ import { activeServerNotices } from '@/matrix/notices/resolve'
 import { languageOptions, locale, setLocale, t } from '@/i18n'
 import type { IconName } from '@/icons'
 import type { NotificationDiagnostics } from '@/composables/use-notification-diagnostics'
-import type { RoomSnapshot, SpaceSnapshot } from '@/matrix/service'
 import type { Theme, useMatrixStore } from '@/stores/matrix'
 import { accountScenarios, directDemoRoom, directScenarios, groupDemoRoom, groupScenarios, type NoticeScenarioScope } from '@/matrix/notices/mock'
 import { roomLocation } from '@/router'
@@ -82,10 +81,10 @@ export type Setting = SettingBase & ({ kind: 'readonly'; read: (store: Store) =>
 
 export type SelectionSetting = Extract<Setting, { kind: 'choice' | 'calendar' | 'datetime' }>
 
-interface SettingsSection {
+export interface SettingsSection<Item = Setting> {
     id: string
-    title: string
-    items: Setting[]
+    title?: string
+    items: readonly Item[]
 }
 
 export const settings: Record<Category, SettingsSection[]> = {
@@ -335,113 +334,6 @@ export function notificationDiagnosticsSettings(readDiagnostics: () => Notificat
             },
         ],
     }
-}
-
-// Contextual settings use the same sections and cell renderer as personal settings.
-export const contextualSettings = {
-    room: {
-        get title() {
-            return t('settings.roomSettings')
-        },
-        sections: (room: RoomSnapshot): SettingsSection[] => [
-            {
-                id: 'info',
-                get title() {
-                    return t('settings.roomInfo')
-                },
-                items: [
-                    {
-                        id: 'room-name',
-                        get label() {
-                            return t('common.name')
-                        },
-                        kind: 'readonly',
-                        read: () => room.name,
-                    },
-                    {
-                        id: 'room-topic',
-                        get label() {
-                            return t('common.description')
-                        },
-                        kind: 'readonly',
-                        read: () => room.topic,
-                    },
-                    {
-                        id: 'room-members',
-                        get label() {
-                            return t('details.members')
-                        },
-                        kind: 'readonly',
-                        read: () => String(room.num_joined_members),
-                    },
-                    {
-                        id: 'room-id',
-                        get label() {
-                            return t('details.roomId')
-                        },
-                        kind: 'readonly',
-                        read: () => room.room_id,
-                    },
-                ],
-            },
-            {
-                id: 'notifications',
-                get title() {
-                    return t('settings.notifications')
-                },
-                items: [
-                    {
-                        id: 'mute-room',
-                        get label() {
-                            return t('settings.mute')
-                        },
-                        kind: 'switch',
-                        read: (store) => store.roomFor(room.room_id)?.muted ?? false,
-                        write: (store, value) => store.setRoomMuted(room.room_id, value),
-                    },
-                ],
-            },
-        ],
-    },
-    space: {
-        get title() {
-            return t('settings.spaceSettings')
-        },
-        sections: (space: SpaceSnapshot): SettingsSection[] => [
-            {
-                id: 'info',
-                get title() {
-                    return t('settings.spaceInfo')
-                },
-                items: [
-                    {
-                        id: 'space-name',
-                        get label() {
-                            return t('common.name')
-                        },
-                        kind: 'readonly',
-                        read: () => space.name,
-                    },
-                    {
-                        id: 'space-rooms',
-                        get label() {
-                            return t('settings.roomCount')
-                        },
-                        kind: 'readonly',
-                        read: () => String(space.children.length),
-                    },
-                    {
-                        id: 'space-id',
-                        get label() {
-                            return t('settings.spaceId')
-                        },
-                        kind: 'readonly',
-                        read: () => space.room_id,
-                    },
-                ],
-            },
-        ],
-    },
 }
 
 export function noticeDebugSettings(): SettingsSection {

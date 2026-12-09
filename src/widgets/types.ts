@@ -1,16 +1,17 @@
 import type { IconName } from '@/icons'
 
 interface WidgetValues {
-    readonly: string
+    readonly: string | undefined
+    editor: undefined
     'copy-text': string
     secret: string
     status: string
     tag: string
     avatar: string
     password: string
-    number: number
+    number: number | undefined
     stepper: number
-    radio: string
+    radio: ChoiceValue | undefined
     multi: string[]
     cascade: [string, string]
     tree: [string, string]
@@ -33,8 +34,8 @@ interface WidgetValues {
     textarea: string
     switch: boolean
     checkbox: boolean
-    'action-sheet': string
-    picker: string
+    'action-sheet': ChoiceValue | undefined
+    picker: ChoiceValue | undefined
     calendar: string
     datetime: string
     'file-picker': File | null
@@ -42,17 +43,52 @@ interface WidgetValues {
     'confirm-action': undefined
 }
 
+export type ChoiceValue = string | number | boolean
+export type WidgetLabel = { label: string; labelKey?: never } | { labelKey: string; label?: never }
+export interface WidgetOption {
+    value: ChoiceValue
+    label: string
+    disabled?: boolean
+}
+export interface WidgetBranch {
+    value: string
+    label: string
+    children: { value: string; label: string }[]
+}
+export interface NumberConstraints {
+    min?: number
+    max?: number
+    step?: number
+    integer?: boolean
+    optional?: boolean
+}
 type WidgetKind = keyof WidgetValues
+type ChoiceKind = 'action-sheet' | 'picker' | 'radio'
+type TextKind = 'text' | 'textarea' | 'password' | 'number'
+
 export type Widget<K extends WidgetKind = WidgetKind> = {
-    [Kind in K]: {
-        id: Kind extends 'textarea' ? Kind | 'textarea-limited' : Kind
+    [Kind in K]: WidgetLabel & {
+        id: string
         kind: Kind
-        labelKey: string
-        icon: IconName
+        icon?: IconName
+        description?: string
         disabled?: boolean
+        disabledReason?: string
+        readOnly?: boolean
+        note?: string
+        ariaLabel?: string
         titleBadge?: number
+        commit?: 'inline' | 'controlled'
         value: WidgetValues[Kind]
-    } & (Kind extends 'textarea' ? { maxLength?: number } : unknown)
+    } & (Kind extends TextKind ? { maxLength?: number; name?: string; placeholder?: string; inputMode?: 'text' | 'url' | 'decimal' | 'numeric' } : unknown) &
+        (Kind extends ChoiceKind ? { options: readonly WidgetOption[] } : unknown) &
+        (Kind extends 'number' ? { constraints?: NumberConstraints; draft?: string } : unknown) &
+        (Kind extends 'multi' ? { options: readonly WidgetOption[] } : unknown) &
+        (Kind extends 'segmented' ? { options: { value: string; label: string }[] } : unknown) &
+        (Kind extends 'tree' | 'cascade' ? { branches: WidgetBranch[] } : unknown) &
+        (Kind extends 'action-menu' ? { actions: { id: WidgetAction; label: string }[] } : unknown) &
+        (Kind extends 'confirm-action' | 'danger-action' ? { message?: string } : unknown) &
+        (Kind extends 'editor' ? { danger?: boolean } : unknown)
 }[K]
 
 export type WidgetValue = WidgetValues[WidgetKind]

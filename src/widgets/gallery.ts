@@ -2,6 +2,13 @@ import { t } from '@/i18n'
 import type { Widget } from './types'
 
 export function createGallery(): { id: string; titleKey: string; items: Widget[] }[] {
+    const choices = () => ['1', '2', '3', '4', '5'].map((value) => ({ value, label: t('settings.option', { count: value }) }))
+    const branches = () =>
+        (['a', 'b'] as const).map((value) => ({
+            value,
+            label: t(value === 'a' ? 'widgets.pathA' : 'widgets.pathB'),
+            children: [1, 2].map((index) => ({ value: value + index, label: t('widgets.path' + index) })),
+        }))
     return [
         {
             id: 'information',
@@ -19,11 +26,11 @@ export function createGallery(): { id: string; titleKey: string; items: Widget[]
             id: 'input',
             titleKey: 'widgets.input',
             items: [
-                { id: 'text', kind: 'text', labelKey: 'settings.textInput', icon: 'edit', value: '' },
+                { id: 'text', kind: 'text', maxLength: 64, placeholder: t('widgets.textPlaceholder'), labelKey: 'settings.textInput', icon: 'edit', value: '' },
                 { id: 'textarea', kind: 'textarea', labelKey: 'settings.textarea', icon: 'edit', value: '' },
                 { id: 'textarea-limited', kind: 'textarea', labelKey: 'widgets.textareaLimited', icon: 'edit', value: '', maxLength: 200 },
-                { id: 'password', kind: 'password', labelKey: 'widgets.password', icon: 'lock-on', value: '' },
-                { id: 'number', kind: 'number', labelKey: 'widgets.number', icon: 'chart-bar', value: 100 },
+                { id: 'password', kind: 'password', maxLength: 64, labelKey: 'widgets.password', icon: 'lock-on', value: '' },
+                { id: 'number', kind: 'number', constraints: { min: 0, max: 1000, step: 0.01 }, maxLength: 64, labelKey: 'widgets.number', icon: 'chart-bar', value: 100 },
                 { id: 'stepper', kind: 'stepper', labelKey: 'widgets.stepper', icon: 'chart-bar', value: 10 },
             ],
         },
@@ -33,12 +40,12 @@ export function createGallery(): { id: string; titleKey: string; items: Widget[]
             items: [
                 { id: 'switch', kind: 'switch', labelKey: 'settings.switch', icon: 'setting', value: false },
                 { id: 'checkbox', kind: 'checkbox', labelKey: 'settings.checkbox', icon: 'check-rectangle', value: false },
-                { id: 'action-sheet', kind: 'action-sheet', labelKey: 'settings.actionSheet', icon: 'view-module', value: '1' },
-                { id: 'picker', kind: 'picker', labelKey: 'settings.picker', icon: 'view-module', value: '1' },
-                { id: 'radio', kind: 'radio', labelKey: 'widgets.radio', icon: 'check', value: '1' },
-                { id: 'multi', kind: 'multi', labelKey: 'widgets.multi', icon: 'check-rectangle', value: ['1', '2'] },
-                { id: 'cascade', kind: 'cascade', labelKey: 'widgets.cascade', icon: 'view-module', value: ['a', 'a1'] },
-                { id: 'tree', kind: 'tree', labelKey: 'widgets.tree', icon: 'view-module', value: ['a', 'a1'] },
+                { id: 'action-sheet', kind: 'action-sheet', options: choices(), labelKey: 'settings.actionSheet', icon: 'view-module', value: '1' },
+                { id: 'picker', kind: 'picker', options: choices(), labelKey: 'settings.picker', icon: 'view-module', value: '1' },
+                { id: 'radio', kind: 'radio', options: choices(), labelKey: 'widgets.radio', icon: 'check', value: '1' },
+                { id: 'multi', kind: 'multi', options: choices(), labelKey: 'widgets.multi', icon: 'check-rectangle', value: ['1', '2'] },
+                { id: 'cascade', kind: 'cascade', branches: branches(), labelKey: 'widgets.cascade', icon: 'view-module', value: ['a', 'a1'] },
+                { id: 'tree', kind: 'tree', branches: branches(), labelKey: 'widgets.tree', icon: 'view-module', value: ['a', 'a1'] },
                 { id: 'color', kind: 'color', labelKey: 'widgets.color', icon: 'palette', value: '#0052D9' },
             ],
         },
@@ -69,11 +76,21 @@ export function createGallery(): { id: string; titleKey: string; items: Widget[]
             items: [
                 { id: 'navigation', kind: 'navigation', labelKey: 'settings.link', icon: 'link', value: undefined },
                 { id: 'external-link', kind: 'external-link', labelKey: 'widgets.external-link', icon: 'link', value: undefined },
-                { id: 'action-menu', kind: 'action-menu', labelKey: 'widgets.action-menu', icon: 'ellipsis', value: undefined },
-                { id: 'confirm-action', kind: 'confirm-action', labelKey: 'settings.confirmAction', icon: 'check', value: undefined },
+                {
+                    id: 'action-menu',
+                    kind: 'action-menu',
+                    actions: [
+                        { id: 'operation-1', label: t('widgets.operation', { count: 1 }) },
+                        { id: 'operation-2', label: t('widgets.operation', { count: 2 }) },
+                    ],
+                    labelKey: 'widgets.action-menu',
+                    icon: 'ellipsis',
+                    value: undefined,
+                },
+                { id: 'confirm-action', kind: 'confirm-action', message: t('settings.confirmDemoMessage'), labelKey: 'settings.confirmAction', icon: 'check', value: undefined },
                 { id: 'download', kind: 'download', labelKey: 'widgets.download', icon: 'download', value: undefined },
                 { id: 'share', kind: 'share', labelKey: 'widgets.share', icon: 'share', value: undefined },
-                { id: 'danger-action', kind: 'danger-action', labelKey: 'widgets.danger-action', icon: 'delete', value: undefined },
+                { id: 'danger-action', kind: 'danger-action', message: t('widgets.dangerMessage'), labelKey: 'widgets.danger-action', icon: 'delete', value: undefined },
             ],
         },
         {
@@ -82,7 +99,7 @@ export function createGallery(): { id: string; titleKey: string; items: Widget[]
             items: [
                 { id: 'slider', kind: 'slider', labelKey: 'widgets.slider', icon: 'sound', value: 50 },
                 { id: 'range-slider', kind: 'range-slider', labelKey: 'widgets.range-slider', icon: 'chart-bar', value: [25, 75] },
-                { id: 'segmented', kind: 'segmented', labelKey: 'widgets.segmented', icon: 'palette', value: 'system' },
+                { id: 'segmented', kind: 'segmented', options: ['light', 'dark', 'system'].map((value) => ({ value, label: t('settings.' + value) })), labelKey: 'widgets.segmented', icon: 'palette', value: 'system' },
             ],
         },
     ]

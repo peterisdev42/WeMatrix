@@ -1,3 +1,4 @@
+import type { McrCommit, McrIntent, McrMemberBatchIntent, McrMemberBatchResult, McrSnapshot } from '@/mcr-ui/model'
 import type { EventType, IJoinedRoom, IRoomEvent, IPresenceOpts, IPublicRoomsChunkRoom, LoginRequest, LoginResponse, MatrixClient, Membership, StateEvents, TimelineEvents } from 'matrix-js-sdk'
 import type { TimelineMessage } from './events'
 import type { MatrixNoticeData } from './notices/data'
@@ -34,6 +35,7 @@ export type RtcSnapshot = {
 }
 
 export interface MatrixSnapshot {
+    readonly mcr?: McrSnapshot
     readonly session: MatrixSession | null
     readonly noticeData?: MatrixNoticeData
     readonly noticeScenarios?: Readonly<Record<NoticeScenarioScope, string>>
@@ -65,6 +67,11 @@ export interface MatrixService {
     unignoreUser?(userId: string): Promise<void>
     joinRoom(roomId: string): Promise<void>
     createConversation(input: CreateConversation): Promise<string>
+    confirmMcrMemberBatch?(intent: McrMemberBatchIntent): string
+    commitMcrMemberBatch?(intent: McrMemberBatchIntent, token: string, signal?: AbortSignal): Promise<McrMemberBatchResult>
+    confirmMcr?(intent: McrIntent): string
+    cancelMcr?(token: string): void
+    commitMcr?(intent: McrIntent, token?: string, signal?: AbortSignal): Promise<McrCommit>
     openDirectChat(userId: string): Promise<string>
     markRead(roomId: string, shareReceipt: boolean): Promise<void>
     setDisplayName(name: string): Promise<void>

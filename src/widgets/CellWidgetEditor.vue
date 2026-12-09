@@ -1,7 +1,14 @@
 <template>
-    <t-dialog v-if="kind === 'confirm-action' || kind === 'danger-action'" :visible="visible" :title="label" :cancel-btn="$t('common.cancel')" :confirm-btn="{ content: $t('common.confirm'), theme: kind === 'danger-action' ? 'danger' : 'primary' }" close-on-overlay-click @confirm="confirm" @close="close">
+    <SettingsChoice v-if="controlled && (widget.kind === 'picker' || widget.kind === 'action-sheet')" :label="label" :visible="visible" :presentation="widget.kind === 'picker' ? 'picker' : 'sheet'" :options="options" :value="choiceToken(widget.value)" :require-selection="true" :error="controlled.error" @select="selectControlled" @close="close" />
+    <SettingsDialog v-else-if="controlled" :visible="visible" :title="label" :confirm-label="controlled.saveLabel" :pending="controlled.pending" close-on-overlay @confirm="saveControlled" @cancel="close">
+        <InlineFeedback :message="controlled.error || validationError" />
+        <SettingsTextEditor v-if="widget.kind === 'text' || widget.kind === 'textarea' || widget.kind === 'number'" :label="widget.ariaLabel ?? label" :name="widget.name" :input-type="widget.kind === 'textarea' ? 'textarea' : undefined" :inputmode="widget.inputMode ?? (widget.kind === 'number' ? 'decimal' : undefined)" :placeholder="widget.placeholder" :maxlength="widget.maxLength" :disabled="controlled.pending" :invalid="Boolean(validationError)" v-model="input" @submit="saveControlled" />
+        <t-radio-group v-else-if="widget.kind === 'radio'" :value="choice" :options="options" :aria-label="widget.ariaLabel ?? label" :disabled="controlled.pending" @change="choice = String($event)" />
+        <slot />
+    </SettingsDialog>
+    <t-dialog v-else-if="widget.kind === 'confirm-action' || widget.kind === 'danger-action'" :visible="visible" :title="label" :cancel-btn="$t('common.cancel')" :confirm-btn="{ content: $t('common.confirm'), theme: kind === 'danger-action' ? 'danger' : 'primary' }" close-on-overlay-click @confirm="confirm" @close="close">
         <template #content>
-            <p>{{ $t(kind === 'danger-action' ? 'widgets.dangerMessage' : 'settings.confirmDemoMessage') }}</p>
+            <p>{{ widget.message }}</p>
         </template>
     </t-dialog>
     <t-popup v-else-if="kind === 'textarea'" class="widget-textarea-popup" :visible="visible" placement="bottom" destroy-on-close @update:visible="!$event && close()">
@@ -20,7 +27,7 @@
     <t-calendar v-else-if="kind === 'calendar' || kind === 'date-range'" :visible="visible" :title="label" :type="kind === 'calendar' ? 'single' : 'range'" :value="calendarDate" :min-date="minDate" :max-date="maxDate" :confirm-btn="$t('common.confirm')" switch-mode="month" @confirm="chooseDate" @close="$event !== 'confirm-btn' && close()" />
     <t-popup v-else-if="widget.kind === 'picker' || widget.kind === 'duration' || widget.kind === 'time' || widget.kind === 'datetime'" :visible="visible" placement="bottom" destroy-on-close @update:visible="!$event && close()">
         <div @pointerup="pickWithPointer">
-            <t-picker v-if="widget.kind === 'picker' || widget.kind === 'duration'" :title="label" :columns="widget.kind === 'picker' ? [options] : [durationOptions]" :value="[widget.kind === 'picker' ? widget.value : widget.value === null ? 'forever' : String(widget.value)]" :cancel-btn="$t('common.cancel')" :confirm-btn="$t('common.confirm')" @confirm="choosePicker" @cancel="close" />
+            <t-picker v-if="widget.kind === 'picker' || widget.kind === 'duration'" :title="label" :columns="widget.kind === 'picker' ? [options] : [durationOptions]" :value="[widget.kind === 'picker' ? (choiceToken(widget.value) ?? '') : widget.value === null ? 'forever' : String(widget.value)]" :cancel-btn="$t('common.cancel')" :confirm-btn="$t('common.confirm')" @pick="recordPickerChoice" @confirm="choosePicker" @cancel="close" />
             <t-date-time-picker v-else :title="label" :value="widget.value" :mode="widget.kind === 'time' ? timeMode : ['date', 'minute']" :format="widget.kind === 'time' ? 'HH:mm' : 'YYYY-MM-DD HH:mm'" start="2026-01-01 00:00" end="2027-12-31 23:59" :cancel-btn="$t('common.cancel')" :confirm-btn="$t('common.confirm')" @confirm="chooseDateTime" @cancel="close" />
         </div>
     </t-popup>
@@ -46,18 +53,21 @@
             </div>
             <footer class="widget-popup__footer">
                 <t-button variant="outline" block @click="close">{{ $t('common.cancel') }}</t-button>
-                <t-button theme="primary" block :disabled="uploading || (kind === 'tree' && !selectionPath(path[0], path[1]))" @click="confirmPopup">{{ $t('common.confirm') }}</t-button>
+                <t-button theme="primary" block :disabled="uploading || (kind === 'tree' && !selectionPath(branches, path[0], path[1]))" @click="confirmPopup">{{ $t('common.confirm') }}</t-button>
             </footer>
         </section>
     </t-popup>
 </template>
 
 <script setup lang="ts">
-import { computed, h, nextTick, onMounted, onUnmounted, shallowRef, useTemplateRef } from 'vue'
+import { computed, h, nextTick, onMounted, onUnmounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { t } from '@/i18n'
 import AppHeader from '@/components/AppHeader.vue'
 import AppIcon from '@/components/AppIcon.vue'
 import InlineFeedback from '@/components/InlineFeedback.vue'
+import SettingsChoice from '@/components/SettingsChoice.vue'
+import SettingsDialog from '@/components/SettingsDialog.vue'
+import SettingsTextEditor from '@/components/SettingsTextEditor.vue'
 import type { CalendarValue } from 'tdesign-mobile-vue/es/calendar/type'
 import type { PickerValue } from 'tdesign-mobile-vue/es/picker/type'
 import type { DateTimePickerMode, DateValue } from 'tdesign-mobile-vue/es/date-time-picker/type'
@@ -65,41 +75,38 @@ import type { TreeOptionData } from 'tdesign-mobile-vue/es/common'
 import type { TreeSelectValue } from 'tdesign-mobile-vue/es/tree-select/type'
 import type { CheckboxGroupValue, CheckboxOption } from 'tdesign-mobile-vue/es/checkbox/type'
 import type { RequestMethodResponse, UploadFile, UploadValidateType } from 'tdesign-mobile-vue/es/upload/type'
-import { dateValue, durations, imageTypes, localDate, selectionPath } from './format'
+import { choiceOptions, choiceToken, choiceValue, parseNumber, widgetLabel, dateValue, durations, imageTypes, localDate, selectionPath } from './format'
 import { activateNativeButton, activeNativeEditor, adjustColorWithKeyboard, containEditorTab, forwardColorPointer, nameEditorControls, pickWithPointer } from './native-accessibility'
 import type { Widget, WidgetAction, WidgetValue } from './types'
 
-const props = defineProps<{ widget: Widget }>()
-const emit = defineEmits<{ 'update:value': [value: WidgetValue]; action: [id: WidgetAction]; close: [] }>()
+const props = defineProps<{ widget: Widget; controlled?: { saveLabel: string; pending?: boolean; error?: string } }>()
+const emit = defineEmits<{ 'update:value': [value: WidgetValue]; action: [id: WidgetAction]; close: []; save: [id: string, value?: WidgetValue] }>()
 const visible = shallowRef(false)
-const label = computed(() => t(props.widget.labelKey))
+const label = computed(() => widgetLabel(props.widget))
 const kind = computed(() => props.widget.kind)
 const input = shallowRef(String(props.widget.value ?? ''))
+const validationError = shallowRef('')
+watch(input, () => {
+    validationError.value = ''
+})
 const textareaMaxLength = computed(() => (props.widget.kind === 'textarea' ? props.widget.maxLength : undefined))
 const inputLabel = useTemplateRef<HTMLLabelElement>('inputLabel')
 const error = shallowRef('')
-const options = computed(() => ['1', '2', '3', '4', '5'].map((value) => ({ value, label: t('settings.option', { count: value }) })))
-const multiOptions = computed<CheckboxOption[]>(() => options.value.map((option) => ({ ...option, icon: 'rectangle' })))
+const rawOptions = computed(() => ('options' in props.widget ? props.widget.options : []))
+const options = computed(() => choiceOptions(rawOptions.value))
+const multiOptions = computed<CheckboxOption[]>(() => rawOptions.value.flatMap((option) => (typeof option.value === 'string' ? [{ ...option, value: option.value, icon: 'rectangle' as const }] : [])))
 const durationOptions = computed(() => durations.map(({ value, key }) => ({ value, label: t('widgets.' + key) })))
-const sheetItems = computed(() => (props.widget.kind === 'action-menu' ? [1, 2].map((count) => ({ label: t('widgets.operation', { count }) })) : options.value.map(({ label, value }) => ({ label, suffixIcon: props.widget.value === value ? () => h(AppIcon, { name: 'check' }) : undefined }))))
-const branches = computed(() => [
-    {
-        label: t('widgets.pathA'),
-        value: 'a',
-        children: [
-            { label: t('widgets.path1'), value: 'a1' },
-            { label: t('widgets.path2'), value: 'a2' },
-        ],
-    },
-    {
-        label: t('widgets.pathB'),
-        value: 'b',
-        children: [
-            { label: t('widgets.path1'), value: 'b1' },
-            { label: t('widgets.path2'), value: 'b2' },
-        ],
-    },
-])
+const sheetItems = computed(() => {
+    const widget = props.widget
+    if (widget.kind === 'action-menu') return widget.actions.map(({ label }) => ({ label }))
+    if (widget.kind !== 'action-sheet') return []
+    return options.value.map(({ label, value, disabled }) => ({
+        label,
+        disabled,
+        suffixIcon: choiceToken(widget.value) === value ? () => h(AppIcon, { name: 'check' }) : undefined,
+    }))
+})
+const branches = computed(() => (props.widget.kind === 'tree' || props.widget.kind === 'cascade' ? props.widget.branches : []))
 const minDate = localDate('2026-01-01')
 const maxDate = localDate('2027-12-31')
 // TDesign's time-only demo uses an omitted date mode. Its 1.17.2 declaration omits null.
@@ -111,7 +118,8 @@ const calendarDate = computed(() => {
     return undefined
 })
 
-const choice = shallowRef(props.widget.kind === 'radio' ? props.widget.value : '')
+const choice = shallowRef(props.widget.kind === 'radio' ? choiceToken(props.widget.value) : undefined)
+const pickerSelection = shallowRef(props.widget.kind === 'picker' ? choiceToken(props.widget.value) : undefined)
 const checked = shallowRef(props.widget.kind === 'multi' ? [...props.widget.value] : [])
 const path = shallowRef<string[]>(props.widget.kind === 'tree' ? [...props.widget.value] : [])
 const colorPickerReady = shallowRef(false)
@@ -137,7 +145,7 @@ function initialFiles(): UploadFile[] {
 
 function close() {
     if (!visible.value) return
-    visible.value = false
+    if (!props.controlled) visible.value = false
     emit('close')
 }
 
@@ -164,20 +172,46 @@ function confirm() {
 }
 
 function chooseSheet(_item: unknown, index: number) {
-    if (kind.value === 'action-menu') {
-        if (index === 0 || index === 1) act(index === 0 ? 'operation-1' : 'operation-2')
+    if (props.widget.kind === 'action-menu') {
+        const action = props.widget.actions[index]
+        if (action) act(action.id)
         return
     }
     const option = options.value[index]
-    if (option) commit(option.value)
+    commitChoice(option?.value)
 }
 
 function choosePicker([value]: PickerValue[]) {
     if (kind.value === 'duration') {
         if (durationOptions.value.some((option) => option.value === value)) commit(value === 'forever' ? null : Number(value))
-    } else if (typeof value === 'string' && options.value.some((option) => option.value === value)) {
-        commit(value)
-    }
+    } else if (pickerSelection.value === value) commitChoice(value)
+}
+
+function recordPickerChoice([token]: PickerValue[]) {
+    if (props.widget.kind === 'picker' && choiceValue(props.widget.options, token) !== undefined && typeof token === 'string') pickerSelection.value = token
+}
+
+function commitChoice(token: unknown) {
+    const value = choiceValue(rawOptions.value, token)
+    if (value !== undefined) commit(value)
+}
+
+function selectControlled(token: unknown) {
+    const value = choiceValue(rawOptions.value, token)
+    if (value !== undefined && !props.controlled?.pending && !props.widget.disabled && !props.widget.readOnly) emit('save', props.widget.id, value)
+}
+
+function saveControlled() {
+    const widget = props.widget
+    if (props.controlled?.pending || widget.disabled || widget.readOnly) return
+    if (widget.kind === 'number') {
+        const value = parseNumber(input.value, widget.constraints)
+        if (value !== undefined || (widget.constraints?.optional && !input.value.trim())) emit('save', widget.id, value)
+        else validationError.value = t('widgets.invalidNumber')
+    } else if (widget.kind === 'radio') selectControlled(choice.value)
+    else if (widget.kind === 'text' || widget.kind === 'textarea') {
+        emit('save', widget.id, input.value)
+    } else emit('save', widget.id)
 }
 
 function chooseDate(value: CalendarValue) {
@@ -194,7 +228,7 @@ function chooseDateTime(value: DateValue) {
 }
 
 function chooseCascade(_leaf: string | number, options: TreeOptionData[]) {
-    const fullPath = selectionPath(options[0]?.value, options[1]?.value)
+    const fullPath = selectionPath(branches.value, options[0]?.value, options[1]?.value)
     if (fullPath) commit(fullPath)
 }
 
@@ -209,13 +243,13 @@ function chooseCheckboxes(value: CheckboxGroupValue) {
 function confirmPopup() {
     switch (kind.value) {
         case 'radio':
-            commit(choice.value)
+            commitChoice(choice.value)
             break
         case 'multi':
             commit(checked.value)
             break
         case 'tree': {
-            const validPath = selectionPath(path.value[0], path.value[1])
+            const validPath = selectionPath(branches.value, path.value[0], path.value[1])
             if (validPath) commit(validPath)
             break
         }
@@ -301,6 +335,7 @@ function connectEditor() {
 
 onMounted(async () => {
     visible.value = true
+    if (props.controlled) return
     window.addEventListener('keydown', handleKey, true)
     await nextTick()
     if (!visible.value) return
