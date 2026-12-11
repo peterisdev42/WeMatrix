@@ -1,0 +1,57 @@
+# TDesign Mobile Vue 1.17.2 核验
+
+## 结论
+
+G0 为 `BLOCKED_SPEC_CHANGE_REQUIRED`。基线和安装包均为 `tdesign-mobile-vue@1.17.2`，以 lockfile、安装包的 `es/index.d.ts`、`es/index.mjs`、组件声明和运行时代码为依据。探针使用 Chromium 加载安装包。基线设置探针走正常路由、演示登录和真实 DOM。探针成功表示复现结果与断言一致。
+
+### 需要批准的最小修订
+
+| 条款 | 可复核事实 | 待批准修订 |
+|---|---|---|
+| §5.1、A14 `readonly-collapse` | `es/collapse/collapse-panel.mjs:120–143` 总是渲染一个 TDesign Cell，把 `header` TNode 放进这个 Cell 的 title。Chromium 探针传入一个 Cell 后测得一个外层 Cell，原生折叠仍由外层 Cell 触发。给 header 使用共用 CdpCell 会固定形成两层 Cell，两套标题容器。 | 允许 CollapsePanel 原生内置 Cell 作为该 kind 唯一标题 Cell，CDP 只提供封闭的标题、说明、图标和值投影，明确给 §4.1 的统一 CdpCell 规则这一特例。 |
+| §5.2、§6.1、A13/A15 `time-picker` | `es/date-time-picker/type.d.ts:27–29` 的 `DateTimePickerMode = TimeModeValues \| Array<TimeModeValues>` 不接受 null。严格 tsc 实测 TS2322。运行时 `es/date-time-picker/shared.mjs:12–34` 恰好支持跳过 null，浏览器实测两列并确认 `10:30`。 | 明确允许在 CDP 内对照已验证行为，仅为 `mode` 声明一次接受此精确元组的局部类型修正，或由维护者批准改用包含修正声明的依赖版本。当前仍使用 1.17.2。 |
+| §5.5 选择器完整性 | `es/index.mjs:68` 导出独立的 `CheckTag`，`es/tag/type.d.ts` 声明 `checked` 和 `onChange(boolean)`。Chromium 点击实测提交 `true`。它既未列入白名单，也未在 §5.5 排除。 | 在 §5.5 明确排除 CheckTag，保持 51/24 白名单及现有控件组合。 |
+| §8.1、A18 语言 | `src/settings.ts:142–152` 明确使用 `presentation: 'sheet'`，`SettingsChoice.vue:2` 的原生 ActionSheet 在选中时写入。Chromium 实测从 `/setting` 打开该 ActionSheet，选择 English 后立即切换并持久化。主题也使用 ActionSheet，与 SPEC 一致。 | 维护者批准语言值改为 Picker 确认后立即切换，或将 §8.1 的语言映射改为 `action-sheet` 以保留选中即写入。 |
+| §8.1、§8.2、A18 About 许可 | `LicensingLinks.vue:3–4,24–29` 有许可证文本及免责声明行，`scripts/licensing-vite.mts:24–31` 将预览构建 source 置为 null。Chromium 实测预览说明可见且无链接，其他三项分别提供有效链接。§8.1 仅列许可链接为 `external-link`，§5.3 要求该 kind 有 http/https URL。 | 显式将许可证文本/免责声明和预览版无 URL 的来源说明映射到已有 `readonly`，有 URL 的四项保持 `external-link`。 |
+| §5.3、§8.1、A18 Home 账户入口 | `HomePage.vue:12–16` 在账户导航行显示现有昵称、Matrix ID 和 TDesign Avatar。Chromium 实测头像与导航同一行。§8.1 只允许 `navigation`，§5.3 唯一组合仅 Cell arrow + Router adapter。 | 明确批准对 `navigation` 的头像配置扩展，或者明确批准 Home 保留该条既有入口，保持其头像和原路由。 |
+
+### 已记录的适配风险
+
+- SwipeCell 原生 `touchcancel` 与 `touchend` 走同一路径。Chromium 越过阈值后发送取消，原生打开右侧面板，动作调用数为 0。声明仅有 `opened`、`onChange`、`onDragstart`、`onDragend` 等，源码关闭时向 `onChange` 传 `undefined`，声明签名仅 string。没有 `fullSwipe` 配置，源码的拖动结束仅打开/关闭，按钮动作由点击触发。继续实现时需验证利用原生 `opened` 配合标准触摸取消事件严格关闭的可行性。证据为 `es/swipe-cell/type.d.ts:2–16`、`swipe-cell.mjs:151–165,255–333`、`useSwipe.mjs:89–112`。
+- Navbar 原生右侧 TNode 里放语义按钮，Enter、Space 各触发一次原生右区 click。原生左区 DOM 为无 tab stop、无 role 的 div，须使用 §2 允许的最小语义增强，验证返回键、焦点及名称。证据为 `es/navbar/type.d.ts:2–17`、`navbar.mjs:49–94`。
+- List 的原生 `load-more` 只在 `asyncLoading === 'load-more'` 时发出。自定义错误 TNode 不会触发该事件，重试动作须在规范允许的原生自定义提示中调用同一重试逻辑。探针外层 List 滚动会通知两个内层 List，滚动未触发分页，点击两个内层 footer 计数分别为 1 和 2。证据为 `es/list/type.d.ts`、`list.mjs:60–110`。
+- CellGroup 声明有 title、bordered、theme，未声明 description。原生读取内部标题区，可核实内建固定分组文案渲染方式。FormItem 自身没有 disabled/readonly props，Form 有整体属性，逐字段需用已批准控件对应的能力。有箭头的 FormItem 需实测交互、键盘和事件路由。
+- 安装包不含源代码 demo。上游 Dialog 示例中默认区放 Input，带描述版本的段落在 Input 前，间距 8/16px、输入顶部和底部 padding 12px、圆角 6px，使用页面背景 token。1.17.2 本地声明支持这些 Dialog/Input API，示例的视觉/DOM 对照留到 A12。 [TDesign Dialog 组件](https://tdesign.tencent.com/mobile-vue/components/dialog) [官方输入示例](https://github.com/Tencent/tdesign-mobile-vue/blob/develop/src/dialog/demos/input.vue)
+
+## 封闭组合的 API 核查范围
+
+文件路径以 `node_modules/tdesign-mobile-vue/es/` 为根，以下目录名指其中的 `type.d.ts` 及对应实现。此表覆盖 SPEC 的 51 个 Widget 和 24 个 FormField 依赖。核对了导出和可用声明。运行时证据列明确标注探针范围，未列为实测的业务交互仍待完整验收。
+
+| SPEC 类别与 kind | 锁定组件与接口 | 运行时证据 |
+|---|---|---|
+| Layout、Skeleton、初次失败/重试 | `navbar` leftArrow/title/titleMaxLength/right/onLeftClick/onRightClick，`list` asyncLoading/onLoadMore/onScroll，`cell` title/description/note/leftIcon/rightIcon/arrow；CellGroup title/theme/bordered；`skeleton` rowCol、loading、animation；`empty`、`result`、`loading`、`button` | Navbar 右侧键盘、嵌套 List 与两次独立 click 路由实测。六种 Skeleton 和布局匹配未运行。 |
+| Widget `readonly`、`readonly-multiline`、`readonly-collapse`、`copy-text`、`secret`、`status`、`tag`、`avatar` | `cell` note/description；`collapse` Collapse/CollapsePanel header、expandIcon、value/onChange；`icon` name；`badge` dot/color；`tag` theme；`avatar` image | Collapse 的双 Cell 冲突已复现。其余组合和业务场景待验。 |
+| Widget `text`、`textarea`、`password`、`number` | `dialog` visible/confirmBtn/cancelBtn/closeOnOverlayClick/onConfirm/onCancel；`input` type 支持 number/password、maxlength/value/onChange；`textarea` value/maxlength/onChange | 原生 Dialog 组合的 CDP 确认、取消与错误待验。 |
+| Widget `stepper`、`switch`、`checkbox`、`radio-group`、`checkbox-group` | `stepper` value/onChange；`switch` value/onChange；`checkbox` checked/onChange 与 CheckboxGroup value/onChange；`radio` RadioGroup value/onChange；`popup` placement/visible、`button` | 实际 CDP 写入时序待验。 |
+| Widget `action-sheet`、`picker`、`cascader`、`tree-select`、`segmented` | `action-sheet` items/visible/onSelected；`picker` columns/value/onConfirm/onCancel；`cascader` value 为末级标量，onChange 同时给出 selectedOptions；`tree-select` 支持 path 值和 level；`segmented` 支持 string/number 选项及 onChange | 旧设置主题/语言 ActionSheet 实测。CDP 选项动态变化、类型适配与取消待验。 |
+| Widget `slider`、`range-slider`、`rate`、`color-picker` | `slider` range、onChange、onDragstart、onDragend。点击轨道走 onChange，手势单次写入需分别验证；`rate` value/onChange；`color-picker` 字符串 value/onChange | CDP 触发次数和 Popup 确认待验。 |
+| Widget `calendar`、`date-range`、`date-picker`、`time-picker`、`datetime-picker` | `calendar` single/range、Date/number 或数组、onConfirm；`date-time-picker` format/mode/onConfirm/onCancel | DateTimePicker 三种模式实测 3/2/5 列，time-only 类型冲突已复现。Calendar 单选/范围和时区绑定待验。 |
+| Widget `duration`、`file-picker`、`file-upload`、`image-upload`、`avatar-upload` | `picker` 多列；浏览器固有 `input[type=file]`；`upload` autoUpload/max/accept/sizeLimit/onChange/onSelectChange/`UploadFile.raw`；`image-viewer` images/visible；`avatar` | `upload/hooks/useUpload.mjs` 明确区分自动上传和等待队列。文件取消、确认、预览和网络请求数待验。 |
+| Widget `navigation`、`external-link`、`action`、`action-menu`、`confirm-action`、`danger-action`、`download`、`share` | `cell` arrow/onClick；`icon` name；`action-sheet` onSelected；`dialog` confirmBtn ButtonProps；Router / 浏览器 adapter | 基线 Home 账户、About 许可实测。CDP action、禁止协议及剪贴板外浏览器能力待验。 |
+| Widget `swipe-navigation`、`swipe-avatar`、`swipe-status`、`swipe-action`、`swipe-form-page` | `swipe-cell` right TNode/disabled/opened/onChange/onDragstart/onDragend，原生 `button`，Cell 共用 | 原生 touchcancel 和零动作已复现。闭合像素对齐和键盘等价操作未验证。 |
+| Widget `form-dialog`、`form-page`、`swipe-form-page` 及独立 form block | `form` data/rules/onSubmit，实例 submit/validate/setValidateMessage/reset；FormItem label/name/help/rules/arrow | Form 实例方法存在，浏览器调用 submit 触发一次，服务错误以原生字段信息显示。完整表单入口、dirty 和异步验证待验。 |
+| FormField `text`、`textarea`、`password`、`number`、`stepper`、`switch`、`checkbox`、`radio-group`、`checkbox-group` | FormItem 加相应控件，RadioGroup/CheckboxGroup 使用原生 group | 仅 Form + 原生 Input 的实例探针，逐项待验。 |
+| FormField `picker`、`cascader`、`tree-select`、`calendar`、`date-range`、`date-picker`、`time-picker`、`datetime-picker`、`color-picker` | FormItem arrow 加上述已登记原生选择器，Picker 和 DateTimePicker 的底部容器为 `popup` | FormItem 选择器组合及 draft 隔离待验，time-only 同样有类型冲突。 |
+| FormField `slider`、`range-slider`、`rate`、`segmented`、`upload`、`readonly` | FormItem 加相应原生控件或纯文本，Upload autoUpload=false | 交互与值往返待验。 |
+
+选择器额外核对了 `DropdownMenu/DropdownItem`、`Tabs/TabPanel`、`SideBar/SideBarItem`、`TabBar/TabBarItem`、`Indexes`、`Search`、`Swiper` 的原生导出，均按 §5.5 排除。`CheckTag` 的排除需显式批准。
+
+## 复现
+
+在仓库根目录执行 `node docs/cdp/evidence/probe-native.mjs` 和 `node docs/cdp/evidence/probe-settings.mjs`。两者使用无头 Chromium 和本机 Vite。严格类型复现执行：
+
+```sh
+node_modules/.bin/tsc --ignoreConfig --strict --noEmit --skipLibCheck --module esnext --moduleResolution bundler docs/cdp/evidence/probe-time-mode.ts
+```
+
+类型探针预期返回退出码 2 并打印 TS2322。它放在正式类型检查的包含目录之外，未修改包声明或编译器配置。原始日志和回归命令结果见 [验收报告](acceptance-report.md)。

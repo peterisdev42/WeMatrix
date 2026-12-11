@@ -1,0 +1,15 @@
+# CDP Agent Rules
+
+These rules apply to all files under `src/cdp/` and all CDP consumers, including adapters outside this directory.
+
+- Before changing code, read the [approved CDP SPEC](../../docs/cdp/CDP-Unification-SPEC.md), the CDP README, the generated Widget Catalog, the actual public types, and the registry. If those implementation artifacts are pending, check the current [gate results](../../docs/cdp/acceptance-report.md) before proceeding.
+- Treat the approved SPEC and registry as closed contracts. Verify every widget kind, form field, prop, event, component, slot, and TDesign API against the actual declarations and implementation.
+- Use TDesign Mobile Vue at the lockfile version. Verify exports, types, examples, and actual runtime behavior. Desktop Vue, React, and mini-program references do not establish compatibility.
+- Use CdpPage, native Navbar API, TDesign List, and registered widgets for all standard CDP pages. The Navbar contains back, a title, and at most one right action. Custom Navbar slots and embedded business controls are prohibited.
+- VirtualList, TanStack Virtual, custom infinite scrolling, and a second widget renderer are prohibited in CDP.
+- Use Cell or SwipeCell with the common Cell renderer as specified by the catalog. Arbitrary components, VNodes, HTML, props, and presentation overrides are prohibited.
+- Use native Dialog input patterns, native selectors, native Collapse, native Skeleton, and native Form/FormItem. FormItem is used directly within Form.
+- Keep MCR, the Matrix SDK, and concrete business stores out of CDP core. Use business bindings and adapters. MCR migration requires separate approval.
+- If no registered kind fits, cite the applicable SPEC clause, record the supporting evidence, and propose the smallest explicit amendment. Obtain maintainer approval before implementing the amendment.
+- Apply an approved extension to the registry, strict types, renderer, skeleton, generated documentation, Playground, independent contract tests, and E2E evidence together.
+- Report actual gate results and blocked APIs, missing evidence, and regressions. Validation bypasses, weaker tests, and unverified completion claims are prohibited.

@@ -1,0 +1,67 @@
+# 普通设置迁移清单
+
+基线为 `main` 的 `1dc59b0bd8412f0c2cb9b54fc8205e549bdec2c3`。下表的测试 ID 是迁移后的拟用 ID，尚未注册。旧实现仍在使用中。
+
+## 导航和路由分支
+
+| 路径和旧入口 | 现有行为、条件和依赖 | SPEC 映射 | 拟用测试 ID |
+|---|---|---|---|
+| `/me` → `/setting/account` | 昵称、Matrix ID、52px TDesign Avatar，点击进入账户 | `navigation`，头像的保留方式待批准 | `cdp-entry-account` |
+| `/me` → `/setting/general` | 常驻，`setting` 图标 | `navigation` | `cdp-entry-general` |
+| `/me` → `/setting/notifications` | 常驻，`notification` 图标 | `navigation` | `cdp-entry-notifications` |
+| `/me` → `/setting/privacy` | 常驻，`lock-on` 图标 | `navigation` | `cdp-entry-privacy` |
+| `/me` → `/setting/about` | 常驻，`info-circle` 图标 | `navigation` | `cdp-entry-about` |
+| `/me` → `/setting/debug` | 独立无标题组，`bug` 图标 | `navigation` | `cdp-entry-debug` |
+| `/setting` | 等同通用设置，路由名 `setting` | 复用通用页面配置 | `cdp-route-default` |
+| `/setting/:category` 未知类别 | 设置标题和空态 | CDP List 空态 | `cdp-route-unknown` |
+| `/setting/announcement?id=…&event=…` | 由置顶公告的操作打开。缺少任一参数、公告不存在或失效时显示空态 | CDP List／公告项 | `cdp-route-announcement` |
+| `/setting/debug/widgets` | 路由名 `widget-gallery`，调试入口常驻，旧 Gallery 含返回、演示操作和 About 往返 | 兼容入口 → Playground | `cdp-widget-gallery` |
+| 未登录访问任一设置 URL | 全局守卫重定向至 `login`，已登录访问 `login` 返回 `message` | 保留 router 守卫 | `cdp-route-auth` |
+
+普通类别共用 `/setting/:category?`，未发现为 profile、appearance、diagnostics、visibility、application 或 notice-scenarios 创建独立路由。这些是内容分组。只有 room/space 拥有旧 MCR 子路由。根设置返回由应用导航适配处理，Home “我的”及调试 Gallery 的返回和浏览器历史行为已有回归用例。
+
+## 设置项和业务绑定
+
+| 类别／现有分组 | 旧 ID 或有稳定来源的行 | 旧控件、绑定和条件 | SPEC 映射 | 拟用测试 ID |
+|---|---|---|---|---|
+| account / profile | `nickname` | 对话框，`profileName` → trim → `setDisplayName`，长度上限 32，沿用服务错误 | `text` | `cdp-nickname` |
+| account / profile | `matrix-id` | 只读 `session.user_id` | `readonly` | `cdp-matrix-id` |
+| account / profile | `homeserver` | 只读 `session.baseUrl` | `readonly` | `cdp-homeserver` |
+| account / session | `logout` | 现有退出确认、`matrix.logout()`、应用导航重置至登录 | `confirm-action` | `cdp-logout` |
+| general / appearance | `language` | ActionSheet 选中即 `setLocale`，支持 zh-CN/en-US，持久化 `wematrix.locale` | `picker` 单列、确认提交，**阻塞** | `cdp-language` |
+| general / appearance | `theme` | ActionSheet，`theme` / `setTheme`，system/light/dark 即时应用 | `action-sheet` | `cdp-theme` |
+| notifications / notifications | `message-notifications` | Switch，`notifications` / `setNotifications`，保留现有 service 权限及错误反馈 | `switch` | `cdp-message-notifications` |
+| notifications / notifications | `notification-sound` | Switch，`notificationSound` / `setNotificationSound`。本基线路径未给行传业务 disabled 条件 | `switch` | `cdp-notification-sound` |
+| notifications / notifications | `notification-content` | ActionSheet，`notificationContent` / `setNotificationContent`，details/room/hidden，按账户持久化 | `action-sheet` | `cdp-notification-content` |
+| notifications / notification-diagnostics | `notification-permission` | `useNotificationDiagnostics` 读取真实 Notification 权限，含 checking/insecure/unsupported | `readonly` | `cdp-notification-permission` |
+| notifications / notification-diagnostics | `web-push-subscription` | 读取当前 service worker 和真实 Push subscription，含 workerNotReady/unsubscribed/subscribed/checkFailed 等。聚焦、可见性、controller 和权限变化时刷新 | `readonly` | `cdp-web-push-subscription` |
+| privacy / visibility | `read-receipts` | Switch，`readReceipts` / `setReadReceipts`，有描述 | `switch` | `cdp-read-receipts` |
+| privacy / visibility | `presence` | Switch，`showPresence` / `setPresence` 映射 online/offline，有描述 | `switch` | `cdp-presence` |
+| about / application | `app-name` | 只读 WeMatrix | `readonly` | `cdp-app-name` |
+| about / application | `version` | `licensing.version`、Mock 标记、可选 12 位 commit | `readonly` | `cdp-version` |
+| about / application | `protocol` | 只读 Matrix v1.19 | `readonly` | `cdp-protocol` |
+| about / application | `licensing.license`（许可证及免责声明行） | AGPL-3.0-only 文本，`licensing.warranty` 描述，无链接 | §8.1 未明确映射这条文本行，待批准 | `cdp-licensing-summary` |
+| about / application | `licensing.source` | 发布构建有来源链接，预览构建的 `licensing.source` 为 null，显示说明且没有链接 | 有链接时 `external-link`。无链接分支待批准 | `cdp-licensing-source` |
+| about / application | `licensing.openSourceLicenses` | `licensing.license` 指向构建下的 LICENSE，新窗口 | `external-link`，保留按部署 base 解析的同源目标 | `cdp-licensing-open-source` |
+| about / application | `licensing.notices` | `licensing.notices` 指向 THIRD-PARTY-NOTICES.txt，新窗口 | `external-link`，保留按部署 base 解析的同源目标 | `cdp-licensing-notices` |
+| about / application | `licensing.commercial` | `licensing.commercial` 指向 LICENSE-COMMERCIAL.md，新窗口 | `external-link`，保留按部署 base 解析的同源目标 | `cdp-licensing-commercial` |
+| debug / notice-scenarios | `notice-account` | 有 `noticeScenarios` 时显示，`accountScenarios` → `setNoticeScenario('account', value)` | `action-sheet` | `cdp-notice-account` |
+| debug / notice-scenarios | `notice-direct` | 同一可见条件，`directScenarios` → `setNoticeScenario('direct', value)` | `action-sheet` | `cdp-notice-direct` |
+| debug / notice-scenarios | `notice-open-direct` | 同一可见条件，`roomLocation(directDemoRoom)` | `navigation` | `cdp-notice-open-direct` |
+| debug / notice-scenarios | `notice-group` | 同一可见条件，`groupScenarios` → `setNoticeScenario('group', value)` | `action-sheet` | `cdp-notice-group` |
+| debug / notice-scenarios | `notice-open-group` | 同一可见条件，`roomLocation(groupDemoRoom)` | `navigation` | `cdp-notice-open-group` |
+| debug / widget-gallery | `widget-gallery` | 常驻，`view-module` 图标，导航至既有路由名 | `navigation` | `cdp-widget-gallery` |
+| announcement / event ID | `announcement-body` | `snapshot.noticeData.account.serverRooms` 和 `activeServerNotices` 匹配后显示原 body | `readonly-multiline` | `cdp-announcement-body` |
+| announcement / event ID | `announcement-limit` | `event.limited` 时显示，区分 monthly_active_user 与通用限制 | `readonly-multiline` | `cdp-announcement-limit` |
+| announcement / event ID | `announcement-contact` | 仅 `event.limited && event.adminContact` 时显示纯文本 | `readonly-multiline` | `cdp-announcement-contact` |
+
+核对入口与绑定的源文件为 [路由](../../src/router/index.ts)、[HomePage](../../src/pages/HomePage.vue)、[SettingsPage](../../src/pages/SettingsPage.vue)、[设置源配置](../../src/settings.ts)、[诊断](../../src/composables/use-notification-diagnostics.ts)、[公告入口](../../src/composables/use-notice-actions.ts)、[设置 store](../../src/stores/matrix.ts)、[语言](../../src/i18n/index.ts)、[许可显示](../../src/components/LicensingLinks.vue) 和 [许可构建](../../scripts/licensing-vite.mts)。既有回归覆盖见 [通用 E2E](../../e2e/vue.spec.ts)、[许可 E2E](../../e2e/licensing.spec.ts)、[Gallery E2E](../../e2e/widget-gallery.spec.ts) 和 [应用单元测试](../../src/__tests__/App.spec.ts)。G0 另外实测了头像入口、语言/主题和预览版许可行，见 [浏览器探针](evidence/probe-settings.mjs)。
+
+## Legacy 依赖与范围
+
+- `/setting/room`、`/setting/space`、`/create/room`、`/create/space`、`/setting/:kind/:section`、`/create/:kind/:section` 及两类 `members/:member` 共享旧 `SettingsPage.vue` 的 MCR 分支。房间通知详情仍通过 `noticeRoomDetails` 和 legacy 行渲染。
+- `McrSurface` 消费 `SettingsSection`、`SettingsDialog`、`CellWidget`、`CellWidgetEditor`、`VirtualList`。`MemberListPage` 继续使用 `SettingsDialog`、`SettingsTextEditor`、`CellWidget`、`VirtualList`。成员详情继续使用 `SettingsGroup`、`CellWidget`。
+- `CellWidget` 依赖 `SettingsRow`，`CellWidgetEditor` 依赖 `SettingsChoice`、`SettingsDialog`、`SettingsTextEditor`。非 CDP 的公开房间/用户详情同样依赖 `SettingsGroup` 和 `SettingsRow`。登录仍使用 `LicensingLinks`。
+- `RoomPage` Timeline 与 `HomePage` 房间/空间列表继续使用 `VirtualList`。当前阶段未删除旧 Gallery、任何 Settings 组件或旧 Widget V2 文件，MCR 与设置路由未分派至新入口。
+
+迁移覆盖为 0。冻结的配置契约和 Playground 通过后才能执行 G4。
