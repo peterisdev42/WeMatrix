@@ -38,7 +38,8 @@
         "cdp:test": "vitest run src/cdp",
         "cdp:docs": "node scripts/cdp/docs.mjs",
         "cdp:docs:check": "node scripts/cdp/docs.mjs --check",
-        "cdp:e2e": "playwright test --config playwright.cdp.config.ts"
+        "cdp:e2e": "playwright test --config playwright.cdp.config.ts",
+        "cdp:accept": "node scripts/cdp/accept.mjs"
     },
     "dependencies": {
         "@tanstack/vue-virtual": "^3.13.54",
