@@ -1,6 +1,6 @@
 import type { SkeletonTemplate } from '../list/types'
 import type { WidgetConfig, WidgetKind } from './types'
-import { widgetFixtures } from './fixtures'
+import { widgetFixtures, type FixtureBehavior } from './fixtures'
 
 type Container = 'cell' | 'swipe'
 type Renderer = 'information' | 'control' | 'editor' | 'action' | 'form'
@@ -22,7 +22,7 @@ const swipeAction = [...action, ...swipe, 'cancel'] as const
 const form = [...confirm, 'invalid', 'saving'] as const
 const nested = { swipe: 'swipe', cell: 'cell' } as const
 
-export interface WidgetEntry {
+export interface WidgetEntry<K extends WidgetKind = WidgetKind> {
     group: 'information' | 'input-selection' | 'file-action-form'
     container: Container
     renderer: Renderer
@@ -34,7 +34,7 @@ export interface WidgetEntry {
     required: readonly string[]
     optional: readonly string[]
     testId: string
-    fixture: (id: string) => WidgetConfig
+    fixture: (id: string, behavior?: FixtureBehavior) => WidgetConfig<K>
 }
 
 type SourceEntry = readonly [renderer: Renderer, composition: string, value: string, commit: Commit, skeleton: SkeletonTemplate, states: readonly State[], required?: readonly string[], optional?: readonly string[], container?: Container]
@@ -112,13 +112,13 @@ const actionEntries = {
     'swipe-form-page': ['form', 'SwipeCell + form-page Cell + right Buttons', 'FormConfig + actions', 'form-submit', 'S6', [...form, ...swipe], [...byForm, ...target, ...swipeFields], [], nested.swipe],
 } as const satisfies Partial<Record<WidgetKind, SourceEntry>>
 
-type Registry = Readonly<Record<WidgetKind, WidgetEntry>>
+type Registry = Readonly<{ [K in WidgetKind]: WidgetEntry<K> }>
 
-function register<K extends WidgetKind>(group: WidgetEntry['group'], definitions: Readonly<Record<K, SourceEntry>>): Readonly<Record<K, WidgetEntry>>
+function register<K extends WidgetKind>(group: WidgetEntry['group'], definitions: Readonly<Record<K, SourceEntry>>): Readonly<{ [Kind in K]: WidgetEntry<Kind> }>
 function register(group: WidgetEntry['group'], definitions: Readonly<Record<string, SourceEntry>>) {
     return Object.fromEntries(
         Object.entries(definitions).map(([kind, definition]) => {
-            if (!Object.hasOwn(widgetFixtures, kind)) throw new Error('Missing registry fixture for ' + kind)
+            if (!Object.hasOwn(definitions, kind)) throw new Error('Missing widget definition for ' + kind)
             const [renderer, composition, value, commit, skeleton, states, required = [], optional = [], container = nested.cell] = definition
             return [
                 kind,
@@ -134,7 +134,7 @@ function register(group: WidgetEntry['group'], definitions: Readonly<Record<stri
                     required: Object.freeze([...required]),
                     optional: Object.freeze([...optional]),
                     testId: 'cdp-' + kind,
-                    fixture: widgetFixtures[kind as WidgetKind],
+                    fixture: (id: string, behavior?: FixtureBehavior) => widgetFixtures(behavior)[kind as WidgetKind](id),
                 }),
             ]
         }),

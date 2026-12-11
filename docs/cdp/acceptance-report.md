@@ -101,3 +101,9 @@ MCR 三项已发布脚本的浏览器及分支要求来自 `scripts/mcr-ui/accep
 ## G2 核心门禁
 
 已加入 CdpPage、原生 Navbar、混合 List 与远程分页、六种 Skeleton 模板、统一 Cell/SwipeCell、编辑器、运行时操作以及原生 Form/FormItem。独立 Vitest DOM 用例通过 75 项，其中包含 51 个 Widget 同页挂载、24 个真实 FormItem、25 个按组合打开的编辑器以及提交、重试、刷新、离页和乱序用例。严格类型、架构检查和应用构建通过。构建报告保留现有主 chunk 体积提示。实际触摸、键盘、视觉、迁移和浏览器全量验收将在后续门禁继续执行。
+
+## G3 Playground 门禁
+
+`/setting/debug/widgets` 已接入由 CdpPage、Registry 和受控示例服务生成的 Playground。无头 Chromium 覆盖三组目录和全部 51 个默认实例的可达性、24 个真实表单项、文本提交和取消、三种日期时间、独立游标和错误重试、六种 Skeleton、五类 SwipeCell 手势与键盘等价操作、文件草稿及取消返回。375/390/768px 与深浅主题的截图附在浏览器测试产物。
+
+门禁首次全跑 12 项通过，3 项因目录按钮和实例共享测试 ID 出现过渡期歧义。分离目录 ID 后聚焦复验三组均通过。早期 Empty 缺少原生 action 插入点和 SwipeCell 的 ARIA 隐藏问题已修复。初始失败记录、聚焦复验和截图位于 `artifacts/cdp/g3/` 与 `artifacts/cdp/e2e/`。G5 将重新完整运行浏览器套件。

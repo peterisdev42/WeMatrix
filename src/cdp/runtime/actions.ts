@@ -6,8 +6,8 @@ export type NavigationTarget =
     | string
     | {
           name: string
-          params?: Record<string, RouteParam | readonly RouteParam[]>
-          query?: Record<string, RouteParam | null | undefined | readonly (RouteParam | null | undefined)[]>
+          params?: Record<string, RouteParam | RouteParam[]>
+          query?: Record<string, RouteParam | null | undefined | (RouteParam | null | undefined)[]>
           hash?: string
       }
 

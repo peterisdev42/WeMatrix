@@ -1,4 +1,28 @@
 {
+    "cdp": {
+        "swipeActions": "Row actions",
+        "back": "Back",
+        "contents": "Contents",
+        "loading": "Loading",
+        "loadMore": "Load more",
+        "retry": "Try again",
+        "empty": "Nothing to show",
+        "confirm": "Confirm",
+        "cancel": "Cancel",
+        "choose": "Choose",
+        "unavailable": "Unavailable",
+        "unknownValue": "Unrecognized value",
+        "invalidValue": "Invalid value",
+        "invalidNumber": "Enter a valid number",
+        "invalidLink": "Invalid link",
+        "actionDone": "Done",
+        "copied": "Copied",
+        "discardTitle": "Discard changes?",
+        "discardDescription": "Your unsaved edits will be lost.",
+        "keepEditing": "Keep editing",
+        "discard": "Discard",
+        "invalidConfiguration": "This page is unavailable."
+    },
     "licensing": {
         "license": "License",
         "source": "Source Code",

@@ -1,4 +1,28 @@
 {
+    "cdp": {
+        "swipeActions": "行操作",
+        "back": "返回",
+        "contents": "页面内容",
+        "loading": "加载中",
+        "loadMore": "加载更多",
+        "retry": "重试",
+        "empty": "暂无内容",
+        "confirm": "确认",
+        "cancel": "取消",
+        "choose": "请选择",
+        "unavailable": "不可用",
+        "unknownValue": "未识别的值",
+        "invalidValue": "值无效",
+        "invalidNumber": "请输入有效数字",
+        "invalidLink": "链接无效",
+        "actionDone": "操作完成",
+        "copied": "已复制",
+        "discardTitle": "放弃修改？",
+        "discardDescription": "未保存的编辑将丢失。",
+        "keepEditing": "继续编辑",
+        "discard": "放弃修改",
+        "invalidConfiguration": "页面暂不可用。"
+    },
     "licensing": {
         "license": "许可证",
         "source": "源代码",

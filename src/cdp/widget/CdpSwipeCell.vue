@@ -1,9 +1,9 @@
 <template>
-    <div v-if="available.length" @click.capture="tap" @touchcancel.capture="cancel" @keydown="keyboard">
+    <div v-if="available.length" tabindex="0" role="group" :aria-label="runtime.adapters.value.translate('cdp.swipeActions')" @click.capture="tap" @touchcancel.capture="cancel" @keydown="keyboard">
         <SwipeCell :opened="open" :disabled="disabled" @change="change" @dragstart="canceled = false" @dragend="gestureEnd">
             <slot />
             <template #right>
-                <div class="cdp-swipe-actions" :inert="!open">
+                <div class="cdp-swipe-actions" :inert="!open" :aria-hidden="!open ? true : undefined">
                     <Button v-for="option in available" :key="option.actionId" :theme="option.confirmation ? 'danger' : 'primary'" shape="square" @click.stop="action(option)">{{ resolveValue(option.label) }}</Button>
                 </div>
             </template>

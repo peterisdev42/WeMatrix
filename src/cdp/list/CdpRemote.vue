@@ -2,7 +2,9 @@
     <List ref="root" class="cdp-remote" :data-cdp-block="block.id" :async-loading="loading" @load-more="next">
         <template v-if="state === 'error' && !rows.length">
             <Empty :description="error" role="alert">
-                <Button size="small" @click="retry">{{ t('cdp.retry') }}</Button>
+                <template #action
+                    ><Button size="small" @click="retry">{{ t('cdp.retry') }}</Button></template
+                >
             </Empty>
         </template>
         <CdpGroup v-else-if="block.group && (state === 'initial' || rows.length)" v-bind="block.group">
