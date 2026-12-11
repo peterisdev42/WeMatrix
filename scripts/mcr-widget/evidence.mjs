@@ -3,6 +3,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs'
 import { relative, resolve } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
 import { consumerIssues } from '../mcr/boundary.mjs'
+import { acceptanceProjects } from '../mcr-ui/acceptance-targets.mjs'
 import { playwrightCases } from '../mcr-ui/evidence.mjs'
 
 export function digest(data) {
@@ -91,7 +92,7 @@ export function verifyBrowser(report, audit, oracle) {
     const operations = audit.operations.filter(({ deferred }) => !deferred)
     requireEvidence(audit.placements.length === 132 && audit.minimumIds.length === 32 && Object.keys(oracle).length === 33 && !audit.issues.length && audit.placements.every(({ pass }) => pass), 'Independent 33/132/32 requirement failed')
     const ledger = []
-    for (const project of ['chromium', 'webkit']) {
+    for (const project of acceptanceProjects) {
         const wv = cases.filter((item) => item.project === project && item.title.startsWith('WV-'))
         requireEvidence(
             wv.every((item) => item.status === 'expected' && item.expectedStatus === 'passed' && item.attempts.length === 1 && item.attempts[0].status === 'passed'),

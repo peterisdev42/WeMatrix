@@ -3,6 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, statSync, writeFileSync } from 'n
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { isDeepStrictEqual } from 'node:util'
+import { acceptanceBranches, acceptanceProjects } from './acceptance-targets.mjs'
 import ports from './ports.json' with { type: 'json' }
 import { runCommand } from '../mcr/accept.mjs'
 import { root } from '../mcr/canonical.mjs'
@@ -67,10 +68,7 @@ async function run(gate, name, command, args, extra = {}, timeoutMs = 120_000, a
 
 async function browser(gate, regression) {
     const prefix = regression ? 'regression' : 'browser'
-    const firefoxData = join(dir, 'firefox-application-data')
-    if (regression && process.platform === 'darwin') mkdirSync(firefoxData)
     const browserEnv = {
-        ...(regression && process.platform === 'darwin' ? { MCR_UI_FIREFOX_DATA: firefoxData } : {}),
         MCR_UI_BROWSER_MODE: regression ? 'regression' : 'integration',
         MCR_UI_PLAYWRIGHT_REPORT: join(dir, `${prefix}-list.json`),
         MCR_UI_PLAYWRIGHT_OUTPUT: join(dir, `${prefix}-output`),
@@ -82,7 +80,7 @@ async function browser(gate, regression) {
         const blocked = /Failed to launch the browser|Executable doesn't exist|EPERM|EADDRINUSE|Could not find profile folder|is already used/.test(result.output) || result.timedOut
         fail(gate, `${prefix} exited with ${result.exitCode}`, blocked ? 'BLOCKED' : 'FAIL')
     }
-    const report = checkBrowser(fresh(`${prefix}.json`), regression ? ['chromium', 'firefox', 'webkit'] : ['chromium', 'webkit'], { regression, listed: playwrightCases(fresh(`${prefix}-list.json`)) })
+    const report = checkBrowser(fresh(`${prefix}.json`), acceptanceProjects, { regression, listed: playwrightCases(fresh(`${prefix}-list.json`)) })
     for (const error of report.errors) fail(gate, error)
     write(`${prefix}-cases.json`, report)
     return report
@@ -107,10 +105,10 @@ async function accept() {
     const versions = Object.fromEntries(['matrix-js-sdk', '@playwright/test', 'typescript', 'vitest'].map((pkg) => [
         pkg, { locked: lock.packages[`node_modules/${pkg}`]?.version, installed: JSON.parse(readFileSync(join(root, `node_modules/${pkg}/package.json`), 'utf8')).version },
     ]))
-    write('environment.json', { branch: record.branch, commit: record.commit, node: process.version, platform: process.platform, arch: process.arch, macOS: process.platform === 'darwin' ? execFileSync('sw_vers', { encoding: 'utf8' }).trim() : null, versions, ports, isolatedFirefoxData: process.platform === 'darwin', input: record.before, playwrightBrowsersPath: process.env.PLAYWRIGHT_BROWSERS_PATH ?? null })
+    write('environment.json', { branch: record.branch, commit: record.commit, node: process.version, platform: process.platform, arch: process.arch, macOS: process.platform === 'darwin' ? execFileSync('sw_vers', { encoding: 'utf8' }).trim() : null, versions, ports, headless: true, browserProjects: acceptanceProjects, input: record.before, playwrightBrowsersPath: process.env.PLAYWRIGHT_BROWSERS_PATH ?? null })
     record.stages.G01 = { status: 'PASS', commands: [] }
     if (process.platform !== 'darwin' || process.arch !== 'arm64') fail('G01', 'Expected macOS arm64', 'BLOCKED')
-    if (record.branch !== 'feat/mcr-ui-integration') fail('G01', `Unexpected work branch ${record.branch}`)
+    if (!acceptanceBranches.includes(record.branch)) fail('G01', `Unexpected work branch ${record.branch}`)
     for (const [name, version] of Object.entries(versions)) if (version.locked !== version.installed) fail('G01', `Lockfile mismatch for ${name}`, 'BLOCKED')
     const lockedChanges = git('diff', '--name-only', 'origin/main', '--', 'package-lock.json', '.github').trim()
     if (lockedChanges) fail('G08', `Lockfile or workflows changed: ${lockedChanges}`)
@@ -120,7 +118,7 @@ async function accept() {
     if (browsers.exitCode) fail('G01', 'A locked Playwright browser could not start. See browser-inventory.log.', 'BLOCKED')
     else {
         const measured = JSON.parse(browsers.output)
-        if (['chromium', 'firefox', 'webkit'].some((name) => !measured[name]?.version)) fail('G01', 'Browser version evidence incomplete', 'BLOCKED')
+        if (acceptanceProjects.some((name) => !measured[name]?.version)) fail('G01', 'Browser version evidence incomplete', 'BLOCKED')
         write('running-browser-versions.json', measured)
     }
     const portCheck = await run('G01', 'loopback-ports', node, ['--input-type=module', '-e', `
@@ -185,7 +183,7 @@ async function accept() {
     const smoke = playwrightCases(fresh('pwa.json'))
     if (smoke.length !== 1 || smoke[0].status !== 'expected' || smoke[0].attempts[0]?.status !== 'passed') fail('G08', 'Production PWA smoke result missing or failing')
     const regression = await browser('G06', true)
-    const qualifiedNavigation = ['chromium', 'webkit'].every((project) => regression.cases.some((item) =>
+    const qualifiedNavigation = acceptanceProjects.every((project) => regression.cases.some((item) =>
         item.project === project && item.status === 'expected' && item.title === 'logs in locally, replaces tabs, and returns from a child room to its source'))
     const staticCases = [
         ...(!forbidden.length && graph?.length ? [{ title: 'AD-12 production module graph' }] : []),
@@ -203,7 +201,7 @@ async function accept() {
         const matches = mutationRows.filter((row) => row.id === id && row.input && row.result)
         if (matches.length !== 1) fail('G09', `Missing or duplicate new mutation execution ${id}`)
         if (['MU-01', 'MU-02', 'MU-03'].includes(id)) {
-            for (const project of ['chromium', 'webkit']) {
+            for (const project of acceptanceProjects) {
                 if (!integration.cases.some((item) => item.project === project && item.title.startsWith(id) && item.status === 'expected' && item.attempts[0]?.attachments.some(({ name }) => name === 'mcr-mutation.json'))) {
                     fail('G09', `Missing ${project} mutation artifact for ${id}`)
                 }

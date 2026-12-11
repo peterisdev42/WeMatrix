@@ -5,6 +5,7 @@ import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import ports from '../mcr-ui/ports.json' with { type: 'json' }
 import oracle from '../mcr-ui/spec-matrix.json' with { type: 'json' }
+import { acceptanceBranches, acceptanceProjects, integrationBaseline } from '../mcr-ui/acceptance-targets.mjs'
 import { runCommand } from '../mcr/accept.mjs'
 import { root } from '../mcr/canonical.mjs'
 import { worktreeFingerprint, worktreePaths } from '../mcr/worktree-fingerprint.mjs'
@@ -127,15 +128,16 @@ try {
                 throw error
             }
         })
-    write('git-diff.patch', [git('diff', '--binary', 'origin/feat/mcr-ui-integration'), ...additions].join(''))
-    write('environment.json', { branch, commit, input, baseline: git('rev-parse', 'origin/feat/mcr-ui-integration').trim(), main: git('rev-parse', 'origin/main').trim(), lockSha256: digest(readFileSync(join(root, 'package-lock.json'))), macOS: execFileSync('sw_vers', { encoding: 'utf8' }).trim(), arch: process.arch, node: process.version, ports: { ...ports, widgets: process.env.WEMATRIX_E2E_PORT ?? 4194 }, phase: 'offline npm and guarded Node network; dedicated Chromium/WebKit suites constrain browser traffic to loopback' })
-    check('J01', () => requireEvidence(process.platform === 'darwin' && branch === 'feat/mcr-ui-integration', 'Run acceptance on macOS on feat/mcr-ui-integration'), 'BLOCKED')
+    write('git-diff.patch', [git('diff', '--binary', integrationBaseline), ...additions].join(''))
+    write('environment.json', { branch, commit, input, baseline: git('rev-parse', integrationBaseline).trim(), main: git('rev-parse', 'origin/main').trim(), lockSha256: digest(readFileSync(join(root, 'package-lock.json'))), macOS: execFileSync('sw_vers', { encoding: 'utf8' }).trim(), arch: process.arch, node: process.version, ports: { ...ports, widgets: process.env.WEMATRIX_E2E_PORT ?? 4194 }, phase: 'offline npm and guarded Node network; headless Chromium suites constrain browser traffic to loopback' })
+    check('J01', () => requireEvidence(process.platform === 'darwin' && acceptanceBranches.includes(branch), 'Run acceptance on macOS on main or the legacy integration branch'), 'BLOCKED')
     await run('J01', 'npm-version', 'npm', ['--version'])
     const browsers = await run('J01', 'browsers', node, ['scripts/mcr-widget/browser-inventory.mjs'])
     check(
         'J01',
         () => {
-            for (const engine of ['chromium', 'firefox', 'webkit']) requireEvidence(browsers.output.includes(engine), `Missing browser: ${engine}`)
+            const measured = JSON.parse(browsers.output)
+            for (const engine of acceptanceProjects) requireEvidence(measured[engine]?.version, `Missing browser: ${engine}`)
         },
         'BLOCKED',
     )
@@ -177,8 +179,8 @@ try {
             const checks = ['type-check', 'lint-oxlint', 'lint-eslint', 'format-check', 'build', 'licensing', 'unit-and-app', 'playwright']
             for (const key of checks) requireEvidence(widgetStatus?.checks[key]?.passed && existsSync(join(widgetPath, key + '.log')), `Missing or failing regression: ${key}`)
             const listed = playwrightCases(file(runDir, 'gallery-regression-list.json'))
-            requireEvidence(listed.length >= 345, `Full browser discovery fell below baseline: ${listed.length}`)
-            const verified = checkBrowser(file(widgetPath, 'playwright.json'), ['chromium', 'firefox', 'webkit'], { regression: true, listed })
+            requireEvidence(listed.length >= 115 * acceptanceProjects.length, `Full browser discovery fell below baseline: ${listed.length}`)
+            const verified = checkBrowser(file(widgetPath, 'playwright.json'), acceptanceProjects, { regression: true, listed })
             write('gallery-regression-cases.json', verified)
             requireEvidence(!verified.errors.length, verified.errors.join('\n'))
         })

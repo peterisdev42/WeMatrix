@@ -2,12 +2,12 @@
 
 | 属性 | 内容 |
 |---|---|
-| 规范版本 | 1.0 |
+| 规范版本 | 1.1 |
 | 日期 | 2026-12-11 |
 | 目标仓库 | `peterisdev42/WeMatrix` |
 | 调研基线 | `main` @ `1dc59b0bd8412f0c2cb9b54fc8205e549bdec2c3` |
 | 技术基线 | Vue 3 / TypeScript / Pinia / Vue Router / TDesign Mobile Vue 1.17.2（package-lock.json） |
-| 推荐实施分支 | `feat/cdp-unification`（从实施时最新 main 创建，不自动合并） |
+| 实施分支 | `main`（同步远端，在全部门禁通过后正常推送） |
 | 任务范围 | 全新 CDP、Widget Catalog、设置与调试页面迁移、AGENTS.md、独立验收 |
 | 明确不在范围 | MCR 接入、房间/空间创建及管理迁移、成员管理迁移、Timeline/房间/空间列表重构 |
 | 状态 | 实施规范；尚未实现或验收 |
@@ -35,7 +35,7 @@
 
 ## 1. 架构定义与不变量
 
-CDP = Navbar + List + Widget。所有 CDP 页面由一个 `CdpPage` 管理页面 shell、一个标准 Navbar、一个主滚动内容区域（List），并由 Registry 渲染注册 Widget。常规 Widget 基于 Cell 或 SwipeCell + Cell；Form 是封闭且明确的编辑界面例外（§6），不允许把 FormItem 再强行包装成 Cell。Skeleton、Empty、Loading、Error、CellGroup、Form 是 List 容器/状态或标准编辑界面，不是随意注册的普通 Widget。
+CDP = Navbar + List + Widget。所有 CDP 页面由一个 `CdpPage` 管理页面 shell、一个标准 Navbar、一个主滚动内容区域（List），并由 Registry 渲染注册 Widget。常规 Widget 基于 Cell 或 SwipeCell + Cell；Form 是封闭且明确的编辑界面例外（§6），不允许把 FormItem 再强行包装成 Cell。Skeleton、Empty、Loading、Error、CellGroup、Form 是 List 容器/状态或标准编辑界面，不是随意注册的普通 Widget。`readonly-collapse` 的唯一标题 Cell 由原生 CollapsePanel 内置渲染（§5.1）。
 
 ```text
 Business page definition + bindings + service adapter
@@ -128,7 +128,7 @@ remote 支持一次加载和 cursor 分页（显式 `pagination: 'none' | 'curso
 
 ### 4.1 Cell / SwipeCell
 
-`CdpCell` 是唯一内容渲染器，必须使用 TDesign Cell。`CdpSwipeCell` 是 TDesign SwipeCell 包装同一个 CdpCell，不得复制其 markup 或独立 CSS。闭合时相同内容的高度、padding、字体、图标、Avatar、note、border、背景、圆角、对齐、交互反馈完全一致。支持单行/描述/多行自然高度；禁止固定所有行高度。分隔线和圆角由 CellGroup/Cell 原生能力及共同 token 决定。滑动按钮采用 TDesign Button；滑动能力仅在明确登记的 swipe kind 中启用；没有合法 action 时保持普通视觉且不可滑动。
+常规行以使用 TDesign Cell 的 `CdpCell` 为唯一内容渲染器。`readonly-collapse` 使用 §5.1 的原生标题 Cell 特例。`CdpSwipeCell` 是 TDesign SwipeCell 包装同一个 CdpCell，不得复制其 markup 或独立 CSS。闭合时相同内容的高度、padding、字体、图标、Avatar、note、border、背景、圆角、对齐、交互反馈完全一致。支持单行/描述/多行自然高度；禁止固定所有行高度。分隔线和圆角由 CellGroup/Cell 原生能力及共同 token 决定。滑动按钮采用 TDesign Button；滑动能力仅在明确登记的 swipe kind 中启用；没有合法 action 时保持普通视觉且不可滑动。
 
 滑动仅右侧操作区域，明确禁用 fullSwipe 自动执行；关闭时不暴露可聚焦按钮，打开一个关闭其他（同 List）；滑动完成不得触发导航；取消手势关闭；危险动作先确认；必须有键盘/非滑动等价操作（使用同一 action ID 的详情页菜单或标准 action-menu），不得新增 Cell 内任意按钮。不能把 Slider/RangeSlider/横向手势控件、Switch、Checkbox、Picker、Segmented 放入 SwipeCell。
 
@@ -150,14 +150,14 @@ Cell 标题、说明、图标、右侧值统一使用原生 Cell 对应 API。�
 |---|---|---|---|---|---|
 | `readonly` | Cell | Cell + 原生 note 文本 | 无 | string | S1 |
 | `readonly-multiline` | Cell | Cell + description 多行纯文本 | 无 | string | S5 |
-| `readonly-collapse` | Cell | Collapse + CollapsePanel；header 使用共用 Cell，panel body 为只读纯文本或结构化 label/value 列表 | 点击 header 切换展开，无写入 | `{text:string}` 或 `{items: {label:string;value:string}[]}` | S2 |
+| `readonly-collapse` | Cell | Collapse + CollapsePanel；使用 CollapsePanel 内置 Cell，panel body 为只读纯文本或结构化 label/value 列表 | 点击 header 切换展开，无写入 | `{text:string}` 或 `{items: {label:string;value:string}[]}` | S2 |
 | `copy-text` | Cell | Cell + note 文本 + TDesign Icon（copy） | 点击复制，成功/失败反馈 | string | S1 |
 | `secret` | Cell | Cell + masked note + TDesign Icon（显示/隐藏） | 点击切换显隐，不自动复制；离开时重新遮蔽 | string | S1 |
 | `status` | Cell | Cell + TDesign Badge（状态标记）+ 状态文本 | 无 | `{label:string; tone:'neutral'|'success'|'warning'|'error'}` | S1 |
 | `tag` | Cell | Cell + TDesign Tag | 无 | `{label:string;theme}`（theme 取真实 Tag 支持的封闭子集） | S1 |
 | `avatar` | Cell | Cell + TDesign Avatar | 无 | `{src?:string;fallback:string}` | S3 |
 
-Collapse 的 Cell 作为 panel header 的唯一标题内容；不得重复箭头/嵌套多重边距；body 不允许任意 HTML、交互控件或未经登记组件。必须使用原生 Collapse/CollapsePanel 状态；不自行实现折叠动画。折叠默认关闭，可配置 `defaultExpanded`。含动态内容时 skeleton 使用收起态。
+CollapsePanel 内置 Cell 为唯一标题 Cell。只通过已核实的 `header`、`headerLeftIcon`、`headerRightContent` 和 `expandIcon` 投影封闭的标题、说明、图标和值。不得嵌套 CdpCell、重复箭头或叠加行边距；body 不允许任意 HTML、交互控件或未经登记组件。必须使用原生 Collapse/CollapsePanel 状态；不自行实现折叠动画。折叠默认关闭，可配置 `defaultExpanded`。含动态内容时 skeleton 使用收起态。
 
 ### 5.2 输入及选择（23 种）
 
@@ -200,7 +200,7 @@ Collapse 的 Cell 作为 panel header 的唯一标题内容；不得重复箭头
 | `file-upload` | Cell | Cell → Popup + Upload + 确认/取消 Button | 确认后由业务上传 | File[]（单文件限制1） | S1 |
 | `image-upload` | Cell | Cell → Popup + Upload + ImageViewer + 确认/取消 Button | 确认后由业务上传 | File[] | S1 |
 | `avatar-upload` | Cell | Cell + Avatar → Popup + Upload + 确认/取消 Button | 单图片确认后上传 | File|null | S3 |
-| `navigation` | Cell | Cell arrow + Router adapter | 点击导航 | target | S6 |
+| `navigation` | Cell | Cell arrow + Router adapter；仅 Home 账户入口保留 Cell 内的原生 Avatar | 点击导航 | target；Home 账户入口保留昵称、Matrix ID 和头像 | S6 |
 | `external-link` | Cell | Cell + TDesign Icon（external link） | 点击安全外链 | http/https URL | S6 |
 | `action` | Cell | Cell + action label | 点击执行非危险操作 | actionId | S1 |
 | `action-menu` | Cell | Cell → ActionSheet | 选中 actionId 执行 | action options | S6 |
@@ -233,7 +233,9 @@ Collapse 的 Cell 作为 panel header 的唯一标题内容；不得重复箭头
 
 ### 5.5 原生选择器全量覆盖审查
 
-依据 TDesign Mobile Vue 组件索引及安装版本导出清单，逐一分类。上表覆盖 ActionSheet、Picker、Radio、Checkbox、Switch、Cascader、TreeSelect、Calendar、DateTimePicker、ColorPicker、Rate、Slider、Segmented、Stepper。以下非 Cell 值选择器明确排除：DropdownMenu（顶部菜单布局）、Tabs（内容导航）、SideBar（侧栏导航）、TabBar（应用级导航）、Indexes（列表索引导航）、Search（搜索输入）、Swiper（内容轮播）。如锁定版本存在表中未列出的选择器，报告为待批准 Catalog 变更，不得自动新增、静默遗漏或假称已覆盖。Radio/Checkbox 的单选/多选必须由原生 Group 控件处理，不能模拟成普通按钮。
+依据 TDesign Mobile Vue 组件索引及安装版本导出清单，逐一分类。上表覆盖 ActionSheet、Picker、Radio、Checkbox、Switch、Cascader、TreeSelect、Calendar、DateTimePicker、ColorPicker、Rate、Slider、Segmented、Stepper。以下非 Cell 值选择器明确排除：DropdownMenu（顶部菜单布局）、Tabs（内容导航）、SideBar（侧栏导航）、TabBar（应用级导航）、Indexes（列表索引导航）、Search（搜索输入）、Swiper（内容轮播）。如锁定版本存在表中未列出的选择器，报告为待批准 Catalog 变更，不得自动新增、静默遗漏或假称已覆盖。原生 CheckTag 已核实为独立可选控件，本版明确排除。Radio/Checkbox 的单选/多选必须由原生 Group 控件处理，不能模拟成普通按钮。
+
+锁定版本 DateTimePicker 运行时已验证支持 `[null, 'minute']`，只有类型声明遗漏 null。仅在 CDP 内部 DateTimePicker 适配处对 `mode` 补充该精确元组类型，共用于 Widget 和 FormField。禁止改写依赖包、全局扩大类型或加入双重断言。
 
 ### 5.6 Registry 为唯一事实来源
 
@@ -307,7 +309,7 @@ FormField kind 是独立枚举，不得直接传 WidgetConfig，不能嵌套 Cel
 | account/profile | matrix-id | readonly | 保留只读语义，不新增复制行为 |
 | account/profile | homeserver | readonly | 保留只读语义；长值可自然换行 |
 | account/session | logout | confirm-action | 保留原注销确认、安全清理及跳转 |
-| general/appearance | language | picker | Picker 单列；保留 i18n 与即时切换 |
+| general/appearance | language | picker | Picker 单列；确认时立即保存和切换 locale，取消保留现有语言 |
 | general/appearance | theme | action-sheet | 原浅色/深色/系统选项、即时切换 |
 | notifications | message-notifications | switch | 原权限/订阅及失败行为 |
 | notifications | notification-sound | switch | 原绑定/禁用条件 |
@@ -319,7 +321,8 @@ FormField kind 是独立枚举，不得直接传 WidgetConfig，不能嵌套 Cel
 | about/application | app-name | readonly | 保持当前展示 |
 | about/application | version | readonly | 保持真实构建版本 |
 | about/application | protocol | readonly | 保持真实协议值 |
-| about/application | LicensingLinks 中实际许可项 | external-link | 保持原链接、文字及许可信息，不修改法律文件 |
+| about/application | LicensingLinks 中有 URL 的实际许可项 | external-link | 保持原链接、文字及许可信息，不修改法律文件 |
+| about/application | 许可证及免责声明、预览版无 URL 的源代码说明 | readonly | 保留现有文字和可见条件，预览说明没有链接 |
 | debug/notice-scenarios | notice-${scope}（按实际 scope 枚举） | action-sheet | 保留原 Mock 场景选项、可见条件及切换语义 |
 | debug/notice-scenarios | notice-open-direct | navigation | 保留原 demo 路由和条件 |
 | debug/notice-scenarios | notice-open-group | navigation | 同上 |
@@ -330,7 +333,7 @@ FormField kind 是独立枚举，不得直接传 WidgetConfig，不能嵌套 Cel
 
 基线 `SettingsPage.vue` 同时承载普通设置和 MCR。迁移后必须分离为纯 CDP 的普通设置路由入口和 legacy MCR 专用入口；可以保留原 `SettingsPage.vue` 为 legacy MCR 入口或将其重命名并仅调整 router component 映射，不能让新 CDP 继续经过其旧普通设置模板。`/setting/:category?` 按 room/space 与普通 category 明确分派，保留 URL 和 route name；MCR 对应 `/create/room`、`/create/space`、`/create/:kind/:section`、`/setting/:kind/:section`、成员子路由及 legacy noticeRoomDetails 不在本次迁移范围。不得移动 MCR UI 的实际业务实现或调整其 Widget 契约。若旧 MCR 仍引用 `SettingsRow/SettingsSection/SettingsDialog` 等，保留其最小必要 legacy 版本，不删除仍有消费者的代码。
 
-注意：§8.1 中的选择器映射是本规范设计决策，G0 必须核对旧 `presentation` 和真实 UX，若与现有行为冲突（例如旧语言/主题选择器不是指定类型）记录差异并请求维护者批准修订；不得自动改写表格或静默迁移为不同选择器。
+已批准语言从旧 ActionSheet 选中即写入改为单列 Picker 确认后保存。主题维持原 ActionSheet。其余选择器如与旧真实 UX 冲突，继续依 §0 记录差异与审批。
 
 ### 8.2 迁移完整性
 
@@ -400,7 +403,7 @@ Scope: all files under src/cdp and all CDP consumers, including adapters outside
 | G4 Settings | 普通设置及对应子页/调试全迁移，旧路径清理，MCR 路由隔离，inventory 对应 | 不调整 MCR 业务契约 |
 | G5 Acceptance | 全部 §12 测试、文档、AGENTS、回归、最终报告，工作树状态及提交证据 | 不合并 main 或宣布未验证功能通过 |
 
-如果某个 Gate 受阻，记录 blocker 并允许在不违反依赖的独立项目上继续，但后续依赖 Gate 不得标 PASS。G0～G3 与业务设置迁移分开提交；建议分别提交 contract/core/playground/settings/docs+tests，避免混杂 MCR。分支保留，交由维护者审查后自行合并。
+如果某个 Gate 受阻，记录 blocker 并允许在不违反依赖的独立项目上继续，但后续依赖 Gate 不得标 PASS。G0～G3 与业务设置迁移分开提交；建议分别提交 contract/core/playground/settings/docs+tests，避免混杂 MCR。在 main 开发，全部验收通过后正常推送。
 
 ## 12. 自动化验收（不可放宽）
 
@@ -437,6 +440,8 @@ Scope: all files under src/cdp and all CDP consumers, including adapters outside
 
 
 覆盖率：Registry key、FormField key、组合、可达普通设置项、适用状态 fixture 必须 100% 覆盖。CDP 核心 statements/lines/functions ≥ 90%，branches ≥ 85%；不准通过删分支、扩大 ignore、跳过失败测试达到阈值。视觉验收记录真实截图与测量；至少 375px 和 390px 移动 viewport、768px、深浅主题。不要凭文字宣布像素一致。
+
+浏览器验收使用无头 Chromium。MCR 验收支持在 main 运行，调整浏览器和分支条件时保留所有非浏览器门禁、既有独立场景、单次运行、变异、模块图、业务与像素证据要求。按浏览器重复的同一断言只在 Chromium 执行。开发期间按受影响功能分组测试，最终验收执行全量规定脚本。
 
 运行现有 `npm run test:unit`（按 Vitest 非 watch 参数）、`npm run test:e2e`、`npm run mcr:test`、`npm run mcr-ui:test`、`npm run mcr-ui:e2e`、`npm run mcr-ui:accept`、`npm run mcr-widget:accept`、`npm run mcr-ia:accept` 及所有受影响已有测试；实际脚本名以 G0 核实为准。若现有已知失败，保留基线证据并区分回归；仍不得声称该项 PASS。不能用重复运行挑选成功结果掩盖不稳定测试；记录 flaky 并阻塞相应 Gate。不得添加线上服务依赖。
 

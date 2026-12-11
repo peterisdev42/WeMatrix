@@ -6,6 +6,7 @@ import { createServer } from 'node:net'
 import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { worktreeFingerprint, worktreePaths } from '../mcr/worktree-fingerprint.mjs'
+import { acceptanceProjects, integrationBaseline } from '../mcr-ui/acceptance-targets.mjs'
 import { playwrightCases, vitestCases } from '../mcr-ui/evidence.mjs'
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
@@ -158,8 +159,8 @@ try {
     if (process.platform !== 'darwin') throw new Error('Local MCR acceptance requires macOS')
     commit = git('rev-parse', 'HEAD')
     before = worktreeFingerprint(root, commit)
-    write('environment.json', { runId, branch: git('branch', '--show-current'), commit, before, remote: git('rev-parse', 'origin/feat/mcr-ui-integration'), main: git('rev-parse', 'origin/main'), macOS: execFileSync('sw_vers', { encoding: 'utf8' }).trim(), arch: process.arch, node: process.version, lockSha256: hash(readFileSync(join(root, 'package-lock.json'))), status: git('status', '--short', '--branch') })
-    writeFileSync(join(dir, 'git.diff'), execFileSync('git', ['diff', 'origin/feat/mcr-ui-integration', '--binary'], { cwd: root }))
+    write('environment.json', { runId, branch: git('branch', '--show-current'), commit, before, remote: git('rev-parse', integrationBaseline), main: git('rev-parse', 'origin/main'), macOS: execFileSync('sw_vers', { encoding: 'utf8' }).trim(), arch: process.arch, node: process.version, lockSha256: hash(readFileSync(join(root, 'package-lock.json'))), status: git('status', '--short', '--branch') })
+    writeFileSync(join(dir, 'git.diff'), execFileSync('git', ['diff', integrationBaseline, '--binary'], { cwd: root }))
     copyFileSync(join(root, 'scripts/mcr-ia/oracle.json'), join(dir, 'ia-oracle.json'))
     await run('IA01', 'browser-inventory', node, ['scripts/mcr-widget/browser-inventory.mjs'])
     await run('IA01', 'mcr-check', 'npm', ['run', 'mcr:check'])
@@ -182,7 +183,7 @@ try {
             attachments.push({ browser: item.project, test: item.title, name: attachment.name, sha256: hash(bytes), path: attachment.path })
         }
     }
-    for (const project of ['chromium', 'webkit']) {
+    for (const project of acceptanceProjects) {
         for (const gate of ['IA03', 'IA04', 'IA05']) {
             if (!cases.some((item) => item.project === project && item.status === 'expected' && item.title.includes(gate))) issue(gate, `Missing executed ${project} ${gate} scenario`)
         }

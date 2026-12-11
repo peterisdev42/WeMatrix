@@ -5,7 +5,7 @@ import { createServer } from 'vite'
 const server = await createServer({ server: { host: '127.0.0.1', port: 0, open: false } })
 try {
     await server.listen()
-    const browser = await chromium.launch()
+    const browser = await chromium.launch({ headless: true })
     try {
         const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
         const url = (path) => new URL(path, server.resolvedUrls.local[0]).href

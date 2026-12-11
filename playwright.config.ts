@@ -1,7 +1,6 @@
 import process from 'node:process'
 import { defineConfig, devices } from '@playwright/test'
 
-const firefoxData = process.env.WEMATRIX_E2E_FIREFOX_DATA
 const testPort = Number(process.env.WEMATRIX_E2E_PORT ?? (process.env.CI ? 4173 : 5174))
 
 /**
@@ -28,8 +27,7 @@ export default defineConfig({
     },
     /* Fail the build on CI if you accidentally left test.only in the source code. */
     forbidOnly: !!process.env.CI,
-    /* Retry on CI only */
-    retries: process.env.CI ? 2 : 0,
+    retries: 0,
     /* Opt out of parallel tests on CI. */
     workers: process.env.CI ? 1 : undefined,
     /* Reporter to use. See https://playwright.dev/docs/test-reporters */
@@ -44,11 +42,10 @@ export default defineConfig({
         /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
         trace: 'on-first-retry',
 
-        /* Only on CI systems run the tests headless */
-        headless: !!process.env.CI,
+        headless: true,
     },
 
-    /* Configure projects for major browsers */
+    /* Chromium automation */
     projects: [
         {
             name: 'chromium',
@@ -57,48 +54,6 @@ export default defineConfig({
                 launchOptions: { args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] },
             },
         },
-        {
-            name: 'firefox',
-            use: {
-                ...devices['Desktop Firefox'],
-                // Keep the bundled browser's application data independent on macOS 27.
-                launchOptions: firefoxData ? { env: { ...process.env, CFFIXED_USER_HOME: firefoxData } } : undefined,
-            },
-        },
-        {
-            name: 'webkit',
-            use: {
-                ...devices['Desktop Safari'],
-            },
-        },
-
-        /* Test against mobile viewports. */
-        // {
-        //   name: 'Mobile Chrome',
-        //   use: {
-        //     ...devices['Pixel 5'],
-        //   },
-        // },
-        // {
-        //   name: 'Mobile Safari',
-        //   use: {
-        //     ...devices['iPhone 12'],
-        //   },
-        // },
-
-        /* Test against branded browsers. */
-        // {
-        //   name: 'Microsoft Edge',
-        //   use: {
-        //     channel: 'msedge',
-        //   },
-        // },
-        // {
-        //   name: 'Google Chrome',
-        //   use: {
-        //     channel: 'chrome',
-        //   },
-        // },
     ],
 
     /* Folder for test artifacts such as screenshots, videos, traces, etc. */

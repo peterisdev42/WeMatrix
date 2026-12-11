@@ -39,6 +39,11 @@ createApp({
       h(td.Collapse, null, { default: () => h(td.CollapsePanel, {
         value: 1, header: () => h(td.Cell, { id: 'supplied-header', title: 'Single header requested' }),
       }, { default: () => 'Panel body' }) }),
+      h(td.Collapse, { id: 'approved-collapse' }, { default: () => h(td.CollapsePanel, {
+        value: 1,
+        header: () => h('span', { id: 'approved-header' }, 'Approved single header'),
+        headerRightContent: () => h('span', 'Value'),
+      }, { default: () => 'Approved panel body' }) }),
       h(td.SwipeCell, {
         id: 'swipe', onChange: (value) => events.swipe.push(value ?? 'closed'),
         right: () => h(td.Button, { style: { width: '80px' }, onClick: () => events.actions++ }, { default: () => 'Delete' }),
@@ -74,7 +79,7 @@ const server = await createServer({
 
 try {
     await server.listen()
-    const browser = await chromium.launch()
+    const browser = await chromium.launch({ headless: true })
     try {
         const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true })
         page.on('pageerror', (error) => console.error(error))
@@ -105,7 +110,12 @@ try {
         assert.equal(await supplied.locator('xpath=ancestor::*[contains(concat(" ", normalize-space(@class), " "), " t-cell ")]').count(), 1)
         await supplied.click()
         assert.equal(await page.locator('.t-collapse-panel__header--expanded').count(), 1)
-        console.log('BLOCKER: CollapsePanel wraps the supplied Cell inside its own Cell and expands from that native wrapper')
+        console.log('Original composition nests two Cells in the CollapsePanel header')
+        const approvedHeader = page.locator('#approved-header')
+        assert.equal(await page.locator('#approved-collapse .t-cell').count(), 1)
+        await approvedHeader.click()
+        assert.equal(await page.locator('#approved-collapse .t-collapse-panel__header--expanded').count(), 1)
+        console.log('Approved CollapsePanel header uses one native Cell and toggles expansion')
 
         await page.locator('#swipe .t-cell').evaluate((target) => {
             for (const [type, x] of [['touchstart', 200], ['touchmove', 45], ['touchcancel', 45]]) {

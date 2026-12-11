@@ -83,3 +83,13 @@ MCR 三项已发布脚本的浏览器及分支要求来自 `scripts/mcr-ui/accep
 ## 分组与无头执行
 
 小改动按功能运行现有 Vitest 文件或命名用例，例如 `npm run test:unit -- --run src/__tests__/App.spec.ts -t notification`。浏览器测试按文件或 `--grep` 过滤。通用套件可用 `CI=1 npm run test:e2e -- --project=chromium --retries=0 e2e/licensing.spec.ts`，该仓库在 CI 模式下使用预览服务器，需已有构建。MCR Playwright 配置本身使用无头浏览器。完成阶段门禁和正式验收时运行该阶段规定的完整套件，已阻塞的原验收脚本保留实际状态。
+
+## SPEC 1.1 复验记录
+
+本节更新上面的 1.0 阶段快照。G0 的规范变更已获批准，原阻塞项按 1.1 处理。远端新提交 `7d9c7e2` 已通过普通合并同步，工作区实现基线为合并提交 `3201e04`，依赖锁定版本未变。G0 复验通过，核心和迁移的正式覆盖仍以 G1–G5 的实跑证据为准。
+
+- 修订后的原生探针复验通过，包含单 Cell Collapse 和三种日期时间模式。局部类型修正的严格 TypeScript 探针通过，未改动安装包声明。
+- `npm run type-check` 和改动的验收配置/脚本 ESLint 通过。
+- `node --test scripts/mcr-widget/accept.test.mjs` 通过 6 项，`npm run mcr-ui:test -- scripts/mcr-ui/gates.test.mjs --coverage.enabled=false` 通过 4 项，该命令用于开发分组检查。正式覆盖率门禁仍由原 MCR UI 聚合脚本运行。
+- 无头 Chromium 分组回归通过 3 项，涵盖媒体设备、编辑器和语言。Chromium 的发现结果为通用 115、MCR UI 98、MCR 通用回归 87、IA 8、PWA 1。实跑日志见 `artifacts/cdp/g0-revalidation/`。
+- MCR 聚合执行范围已更新为 main 与无头 Chromium。G5 仍需真正执行三条完整聚合脚本。

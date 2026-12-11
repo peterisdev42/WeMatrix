@@ -45,9 +45,8 @@ export function checkBrowser(report, projects, { regression = false, listed = []
         const identity = JSON.stringify([item.project, item.file, item.title])
         if (identities.has(identity)) errors.push(`Duplicate browser assertion ${identity}`)
         identities.add(identity)
-        const explicitBaselineSkip = regression && item.project !== 'chromium' && item.file?.endsWith('vue.spec.ts') && item.title === 'captures images and audio and joins a MatrixRTC call with local devices' &&
-            item.attempts.length === 1 && item.attempts[0].status === 'skipped' && item.expectedStatus === 'skipped'
-        if (!explicitBaselineSkip && (item.status !== 'expected' || item.expectedStatus !== 'passed' || item.attempts.length !== 1 || item.attempts[0].status !== 'passed')) {
+        if (!projects.includes(item.project)) errors.push(`Unexpected browser project ${item.project}`)
+        if (item.status !== 'expected' || item.expectedStatus !== 'passed' || item.attempts.length !== 1 || item.attempts[0].status !== 'passed') {
             errors.push(`Browser case did not pass ${identity}`)
         }
     }
@@ -61,7 +60,8 @@ export function checkBrowser(report, projects, { regression = false, listed = []
         const titles = new Set(cases.map((item) => item.title))
         for (const project of projects) for (const title of titles) if (!cases.some((item) => item.project === project && item.title === title)) errors.push(`Missing ${project} parameter ${title}`)
     }
-    if (regression && cases.length < 252) errors.push(`Regression count below baseline 252 (${cases.length})`)
+    const baseline = projects.length * 84
+    if (regression && cases.length < baseline) errors.push(`Regression count below baseline ${baseline} (${cases.length})`)
     return { cases, errors }
 }
 

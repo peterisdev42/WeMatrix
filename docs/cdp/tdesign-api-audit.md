@@ -55,3 +55,16 @@ node_modules/.bin/tsc --ignoreConfig --strict --noEmit --skipLibCheck --module e
 ```
 
 类型探针预期返回退出码 2 并打印 TS2322。它放在正式类型检查的包含目录之外，未修改包声明或编译器配置。原始日志和回归命令结果见 [验收报告](acceptance-report.md)。
+
+## 1.1 维护者批准与 G0 复验
+
+维护者于 2026-12-11 批准审计中的最小修订。上文保留 1.0 冲突和负向复现。生效规范是 [1.1](CDP-Unification-SPEC.md)。
+
+| 原冲突 | 1.1 决定和核对结果 |
+|---|---|
+| Collapse 原生标题 | `probe-native.mjs` 同时复现旧组合双 Cell 和批准组合单 Cell，点击后原生折叠状态变为展开。 |
+| TimePicker 类型 | 原生时分列和确认结果均复验。`probe-approved-time-mode.ts` 通过严格 TypeScript 检查，补充的元组仅用于 DateTimePicker 内部适配器，不修改库声明。 |
+| CheckTag | 实测布尔切换，1.1 现已明确排除。 |
+| 语言、许可与账户 | 1.1 明确批准语言 Picker 确认后保存、带 URL 的许可使用 external-link、其余许可文案使用 readonly、Home 账户保留 Avatar。现有路由和 bindings 已记录，迁移及回归在 G4。 |
+
+重跑证据位于 `artifacts/cdp/g0-revalidation/`。MCR 分支和浏览器范围编入 1.1。Chrome 159.0.8154.6 无头启动成功，独立发现通用 115、MCR UI 98、MCR 通用回归 87、IA 8、PWA 1 个用例。其余验收检查继续使用原独立场景与阈值，完整执行在 G5。
