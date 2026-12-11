@@ -33,10 +33,7 @@ test('publishes license files before login and from About', async ({ page, reque
     await page.goto('/setting/about')
     await expect(page.getByRole('heading', { name: '关于' })).toBeVisible()
 
-    const applicationRows = page
-        .locator('.t-cell-group')
-        .filter({ has: page.locator('[data-setting-id="version"]') })
-        .locator(':scope > .t-cell')
+    const applicationRows = page.locator('[data-cdp-block="application"] .t-cell')
     await expect(applicationRows.filter({ hasText: 'AGPL-3.0-only' })).toBeVisible()
     await expect(applicationRows.filter({ hasText: '此预览构建未提供源代码链接。' })).toBeVisible()
     for (const link of [license, notices, commercial]) {

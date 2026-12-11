@@ -65,3 +65,17 @@
 - `RoomPage` Timeline 与 `HomePage` 房间/空间列表继续使用 `VirtualList`。当前阶段未删除旧 Gallery、任何 Settings 组件或旧 Widget V2 文件，MCR 与设置路由未分派至新入口。
 
 迁移覆盖为 0。冻结的配置契约和 Playground 通过后才能执行 G4。
+
+## G4 迁移结果
+
+上表是 G0 基线快照，G4 已将 Home 入口、默认设置、account/general/notifications/privacy/about/debug、公告详情和兼容 Playground 路由接入 CDP。各设置 ID 继续用于配置和 `data-cdp-widget`，Playwright 使用真实角色、原生控件与服务读回。Home 原有持久公告和底部标签在应用布局内保留。
+
+| 业务范围 | 实现与复验 |
+|---|---|
+| Home、账户与通用 | 确认账户头像和原导航，读真实会话 ID、Homeserver URL。昵称读写原服务，退出仍经原服务和登录根跳转。语言单列 Picker 按确认写入，取消保留 locale。原主题 ActionSheet 与持久化已实测。 |
+| 隐私、通知、诊断 | 原 store 的立即写入和权限诊断 getter 保留。隐私回执与在线状态实测，通知诊断、权限和内容级别继续由既有浏览器回归验收。 |
+| About 与公告 | 有 URL 的许可保留新窗口链接，预览说明无链接，许可证免责声明仍可读。公告只在原活动事件查询命中时显示，原有用量类型和管理联系人条件继续有效。 |
+| 调试 | 现有账号、私聊、群聊场景使用原 Mock 服务和原路由，Gallery 入口转到 CDP，滚动历史恢复实测。 |
+| Legacy | `SettingsPage.vue` 只负责 MCR 与 room 通知详情。删除普通 Settings 编辑器入口 `SettingsSelection.vue` 和生产 `WidgetGalleryPage.vue`。继续保留仍被旧 MCR、详情页或现有测试消费的 Widget V2、SettingsRow/Section/Group/Choice/Dialog/TextEditor 与 Gallery 数据。 |
+
+Widget V2 的原浏览器测试和视觉比较通过独立回归 Vite 配置，从已固定的基线提交读取旧 Gallery 模板，搭配当前工作树的 Widget V2 渲染器和真实浏览器操作。生产构建和 CDP E2E 不加载该配置。MCR 路由、调用、权限和成员业务未迁移。

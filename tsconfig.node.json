@@ -7,6 +7,8 @@
     "cypress.config.*",
     "playwright.config.*",
     "playwright.mcr-ui.config.ts",
+    "playwright.cdp.config.ts",
+    "vite.legacy-widget.config.ts",
     "vitest.mcr-ui.config.ts",
     "vite.mcr-ui*.config.ts",
     "eslint.config.*"

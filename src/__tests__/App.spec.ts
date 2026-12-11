@@ -1,4 +1,4 @@
-import { noticeDebugSettings } from '@/settings'
+import { noticeDebugWidgets } from '@/cdp/pages/settings/config'
 import { ToastPlugin } from 'tdesign-mobile-vue'
 import { showToast } from '@/feedback'
 import { createPinia, disposePinia } from 'pinia'
@@ -156,7 +156,9 @@ describe('WeMatrix demo', () => {
     })
 
     it('keeps the notice debug scenarios independent of the Gallery', () => {
-        const { items } = noticeDebugSettings()
+        const { matrix, pinia } = setupStore()
+        const items = noticeDebugWidgets(matrix)
+        disposePinia(pinia)
         expect(new Set(items.map(({ id }) => id)).size).toBe(items.length)
         expect(items.every(({ id }) => id.startsWith('notice-') && id.length > 7)).toBe(true)
     })

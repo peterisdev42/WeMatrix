@@ -1,5 +1,5 @@
 <template>
-    <CdpCell :title="title" :description="[description, unavailable].filter(Boolean).join('\n')" :icon="widget.icon" :avatar="avatar" :avatar-size="widget.kind === 'navigation' && widget.accountAvatar ? '52px' : undefined" :note="note" :right-icon="noteIcon" :arrow="arrow" :interactive="interactive" :disabled="disabled || (readonly && 'binding' in widget && !['copy-text', 'secret'].includes(widget.kind))" :busy="pending" :danger="widget.kind === 'danger-action'" @activate="emit('activate')">
+    <CdpCell :title="title" :href="href" :external="widget.kind === 'external-link'" :description="[description, unavailable].filter(Boolean).join('\n')" :icon="widget.icon" :avatar="avatar" :avatar-size="widget.kind === 'navigation' && widget.accountAvatar ? '52px' : undefined" :note="note" :right-icon="noteIcon" :arrow="arrow" :interactive="interactive" :disabled="disabled || (readonly && 'binding' in widget && !['copy-text', 'secret'].includes(widget.kind))" :busy="pending" :danger="widget.kind === 'danger-action'" @activate="emit('activate')">
         <template v-if="direct && !slider" #note>
             <CdpDirectControl :config="direct" :value="value" :label="title" :disabled="disabled || readonly || pending" @commit="emit('commit', $event)" />
         </template>
@@ -80,6 +80,18 @@ const noteIcon = computed(() => {
 const arrow = computed(() => {
     const kind = props.widget.kind
     return ['navigation', 'swipe-navigation', 'swipe-avatar', 'form-dialog', 'form-page', 'swipe-form-page'].includes(kind) || (!direct.value && 'binding' in props.widget && props.interactive && !['copy-text', 'secret'].includes(kind))
+})
+const href = computed(() => {
+    const widget = props.widget
+    if (widget.kind === 'external-link') {
+        try {
+            const url = new URL(resolveValue(widget.url))
+            if (url.protocol === 'https:' || url.protocol === 'http:') return url.href
+        } catch {
+            return
+        }
+    }
+    if ('target' in widget) return runtime.adapters.value.navigation.href?.(widget.target)
 })
 const unavailable = computed(() => {
     if (!props.disabled) return ''

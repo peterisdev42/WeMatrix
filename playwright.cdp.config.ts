@@ -1,6 +1,8 @@
 import { defineConfig } from '@playwright/test'
 import base from './playwright.config'
 
+const port = Number(process.env.WEMATRIX_E2E_PORT ?? 5176)
+
 export default defineConfig({
     ...base,
     testIgnore: [],
@@ -9,5 +11,10 @@ export default defineConfig({
     forbidOnly: true,
     reporter: 'line',
     outputDir: 'artifacts/cdp/e2e',
-    use: { ...base.use, headless: true, trace: 'retain-on-failure', screenshot: 'only-on-failure' },
+    use: { ...base.use, baseURL: `http://127.0.0.1:${port}`, headless: true, trace: 'retain-on-failure', screenshot: 'only-on-failure' },
+    webServer: {
+        command: `node node_modules/vite/bin/vite.js --host 127.0.0.1 --port ${port} --strictPort`,
+        port,
+        reuseExistingServer: false,
+    },
 })

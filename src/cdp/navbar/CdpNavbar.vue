@@ -32,6 +32,9 @@ function key(event: KeyboardEvent) {
 }
 
 onMounted(() => {
+    const heading = root.value?.querySelector('.t-navbar__center-title')
+    heading?.setAttribute('role', 'heading')
+    heading?.setAttribute('aria-level', '1')
     backRegion = root.value?.querySelector('.t-navbar__left') ?? null
     backRegion?.setAttribute('role', 'button')
     backRegion?.setAttribute('tabindex', '0')

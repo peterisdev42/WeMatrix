@@ -789,9 +789,9 @@ test('switches themes, follows system changes and restores the choice through lo
 test('places Debug in its own untitled group and shows only debug items', async ({ page }) => {
     await login(page)
     await tab(page, '我的')
-    const settingsGroup = page.locator('section.settings-group').filter({ has: page.getByRole('button', { name: '通用', exact: true }) })
+    const settingsGroup = page.locator('[data-cdp-block="settings"]').filter({ has: page.getByRole('button', { name: '通用', exact: true }) })
     const debug = page.getByRole('button', { name: '调试', exact: true })
-    const debugGroup = page.locator('section.settings-group').filter({ has: debug })
+    const debugGroup = page.locator('[data-cdp-block="debug"]').filter({ has: debug })
     await expect(settingsGroup.getByRole('heading')).toHaveCount(0)
     await expect(settingsGroup.getByRole('button')).toHaveCount(4)
     await expect(debugGroup.getByRole('heading')).toHaveCount(0)
@@ -800,9 +800,9 @@ test('places Debug in its own untitled group and shows only debug items', async 
     await debug.click()
     await expect(page).toHaveURL(/\/setting\/debug$/)
     await expect(page.getByRole('heading', { name: '调试', exact: true })).toBeVisible()
-    const items = page.getByRole('region', { name: '设置项' })
+    const items = page.getByRole('main', { name: '页面内容' })
     await expect(items.getByRole('heading', { name: 'Matrix 持久提示演示' })).toBeVisible()
-    await expect(items.locator('[data-setting-id]:not([data-setting-id^="notice-"])')).toHaveCount(1)
+    await expect(items.locator('[data-cdp-widget]:not([data-cdp-widget^="notice-"])')).toHaveCount(1)
     await items.getByRole('link', { name: '控件展示', exact: true }).click()
     await expect(page).toHaveURL(/\/setting\/debug\/widgets$/)
 })
@@ -1161,7 +1161,7 @@ test('captures images and audio and joins a MatrixRTC call with local devices', 
 })
 
 async function selectNoticeScenario(page: Page, scope: 'account' | 'direct' | 'group', label: string) {
-    const row = page.getByRole('region', { name: '设置项' }).locator(`[data-setting-id="notice-${scope}"]`)
+    const row = page.getByRole('main', { name: '页面内容' }).locator(`[data-cdp-widget="notice-${scope}"]`)
     await row.click()
     await page.locator('.t-action-sheet:visible').getByText(label, { exact: true }).click()
     await expect(row).toContainText(label)
@@ -1435,17 +1435,18 @@ test('restores settings scroll on browser back and forward', async ({ page }) =>
     await login(page)
     await tab(page, '我的')
     await page.getByRole('button', { name: '调试', exact: true }).click()
-    const settings = page.getByRole('region', { name: '设置项' })
+    const settings = page.getByRole('main', { name: '页面内容' })
+    const gallery = page.getByRole('region', { name: '设置项' })
     const galleryLink = settings.getByRole('link', { name: '控件展示', exact: true })
     await galleryLink.scrollIntoViewIfNeeded()
     const debugOffset = await settings.evaluate((element) => element.scrollTop)
     expect(debugOffset).toBeGreaterThan(0)
     await galleryLink.click()
     await expect(page).toHaveURL(/\/setting\/debug\/widgets$/)
-    await settings.evaluate((element) => {
+    await gallery.evaluate((element) => {
         element.scrollTop = 250
     })
-    const galleryOffset = await settings.evaluate((element) => element.scrollTop)
+    const galleryOffset = await gallery.evaluate((element) => element.scrollTop)
     expect(galleryOffset).toBeGreaterThan(0)
 
     await page.goBack()
@@ -1453,7 +1454,7 @@ test('restores settings scroll on browser back and forward', async ({ page }) =>
     await expect.poll(() => settings.evaluate((element) => element.scrollTop)).toBeCloseTo(debugOffset, 0)
     await page.goForward()
     await expect(page).toHaveURL(/\/setting\/debug\/widgets$/)
-    await expect.poll(() => settings.evaluate((element) => element.scrollTop)).toBeCloseTo(galleryOffset, 0)
+    await expect.poll(() => gallery.evaluate((element) => element.scrollTop)).toBeCloseTo(galleryOffset, 0)
 })
 
 test('localizes demo announcements and scrolls long text horizontally on one line', async ({ page }) => {
@@ -1468,7 +1469,8 @@ test('localizes demo announcements and scrolls long text horizontally on one lin
 
     await page.getByRole('button', { name: '通用', exact: true }).click()
     await page.getByRole('button', { name: /语言/ }).click()
-    await page.locator('.t-action-sheet:visible').getByRole('button', { name: 'English', exact: true }).click()
+    await page.locator('.t-picker:visible').getByRole('button', { name: 'English', exact: true }).click()
+    await page.locator('.t-picker:visible').getByRole('button', { name: '确认', exact: true }).click()
     await page.getByRole('button', { name: 'Back', exact: true }).click()
     await expect(banner).toContainText('The server will undergo maintenance on Sunday.')
     await expect(banner.locator('.t-notice-bar__operation')).toHaveText('View announcement')
@@ -1503,9 +1505,9 @@ test('reports notification permission and Web Push subscription independently', 
     await tab(page, '我的')
     await page.getByRole('button', { name: '通知', exact: true }).click()
     await expect(page).toHaveURL(/\/setting\/notifications$/)
-    const group = page.locator('section.settings-group').filter({ has: page.getByRole('heading', { name: '通知诊断' }) })
-    const permission = group.locator('[data-setting-id="notification-permission"]')
-    const push = group.locator('[data-setting-id="web-push-subscription"]')
+    const group = page.locator('[data-cdp-block="notification-diagnostics"]').filter({ has: page.getByRole('heading', { name: '通知诊断' }) })
+    const permission = group.locator('[data-cdp-widget="notification-permission"]')
+    const push = group.locator('[data-cdp-widget="web-push-subscription"]')
     await expect(permission).toContainText('已授权')
     await expect(push).toContainText('未订阅')
 
@@ -1536,7 +1538,7 @@ test('selects the notification content level with an Action Sheet and preserves 
     await mockUnsubscribedWebPush(page)
     await login(page)
     await page.goto('/setting/notifications')
-    const setting = page.locator('[data-setting-id="notification-content"]')
+    const setting = page.locator('[data-cdp-widget="notification-content"]')
     const sheet = page.locator('.t-action-sheet:visible')
     await expect(setting).toContainText('通知预览')
     await expect(setting).toContainText('仅显示「有新消息」')

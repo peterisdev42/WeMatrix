@@ -1,5 +1,8 @@
 <template>
-    <Cell class="cdp-cell" :class="{ 'cdp-cell--danger': danger }" :title="title" :description="description" :note="note" :hover="interactive && !disabled && !busy" :arrow="arrow" :bordered="true" :role="interactive ? 'button' : undefined" :tabindex="interactive && !disabled && !busy ? 0 : undefined" :aria-disabled="disabled || busy ? true : undefined" :aria-busy="busy || undefined" @click="activate" @keydown="key">
+    <Cell class="cdp-cell" :class="{ 'cdp-cell--danger': danger }" :title="href ? undefined : title" :description="description" :note="note" :hover="interactive && !disabled && !busy" :arrow="arrow" :bordered="true" :role="interactive && !href ? 'button' : undefined" :tabindex="interactive && !disabled && !busy && !href ? 0 : undefined" :aria-disabled="disabled || busy ? true : undefined" :aria-busy="busy || undefined" @click="activate" @keydown="key">
+        <template v-if="href" #title>
+            <a class="cdp-cell__link" :href="!disabled && !busy ? href : undefined" :target="external ? '_blank' : undefined" :rel="external ? 'noopener noreferrer' : undefined" @click.prevent>{{ title }}</a>
+        </template>
         <template v-if="icon" #left-icon><component :is="icons[icon]" aria-hidden="true" /></template>
         <template v-if="avatar" #image
             ><Avatar :image="avatar.src" :size="avatarSize ?? '40px'">{{ avatar.fallback }}</Avatar></template
@@ -18,6 +21,8 @@ import type { AvatarValue } from './types'
 
 const props = defineProps<{
     title: string
+    href?: string
+    external?: boolean
     description?: string
     note?: string
     icon?: CdpIconName
@@ -53,7 +58,12 @@ function key(event: KeyboardEvent) {
 .cdp-cell--danger :deep(.t-cell__title-text) {
     color: var(--td-error-color);
 }
-.cdp-cell:focus-visible {
+.cdp-cell__link {
+    color: inherit;
+    text-decoration: inherit;
+}
+.cdp-cell:focus-visible,
+.cdp-cell__link:focus-visible {
     outline: 2px solid var(--td-brand-color);
     outline-offset: -2px;
 }

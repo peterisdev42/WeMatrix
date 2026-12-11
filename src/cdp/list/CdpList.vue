@@ -1,5 +1,5 @@
 <template>
-    <main class="cdp-content" :aria-label="runtime.adapters.value.translate('cdp.contents')">
+    <main ref="scroll" class="cdp-content" @scroll.passive="remember" :aria-label="runtime.adapters.value.translate('cdp.contents')">
         <List class="cdp-list">
             <template v-for="block in blocks" :key="block.id">
                 <div v-if="block.kind === 'static'" class="cdp-static" :data-cdp-block="block.id">
@@ -17,6 +17,7 @@
 </template>
 
 <script setup lang="ts">
+import { onMounted, useTemplateRef } from 'vue'
 import { Empty, List } from 'tdesign-mobile-vue'
 import type { ListBlock } from './types'
 import { useRuntime } from '../runtime/context'
@@ -29,6 +30,13 @@ import CdpRemote from './CdpRemote.vue'
 defineProps<{ blocks: readonly ListBlock[] }>()
 const runtime = useRuntime()
 provideSwipeGroup()
+const scroll = useTemplateRef<HTMLElement>('scroll')
+onMounted(() => {
+    if (scroll.value) scroll.value.scrollTop = runtime.adapters.value.scroll?.read(runtime.config.value.id) ?? 0
+})
+function remember(event: Event) {
+    if (event.currentTarget instanceof HTMLElement) runtime.adapters.value.scroll?.write(runtime.config.value.id, event.currentTarget.scrollTop)
+}
 function saved() {
     void runtime.adapters.value.navigation.back(runtime.config.value.navbar.back?.fallback)
 }

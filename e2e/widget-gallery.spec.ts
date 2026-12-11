@@ -682,7 +682,7 @@ async function captureVariant(page: Page, browser: string, path: string, variant
         await page.getByRole('button', { name: locale === 'zh-CN' ? '返回' : 'Back', exact: true }).click()
         await page.getByRole('button', { name: locale === 'zh-CN' ? '返回' : 'Back', exact: true }).click()
         await page.getByRole('button', { name: locale === 'zh-CN' ? '通用' : 'General', exact: true }).click()
-        await page.locator('[data-setting-id]').first().waitFor()
+        await page.locator('[data-cdp-widget]').first().waitFor()
         await page.screenshot({ path: join(path, 'general.png'), animations: 'disabled' })
     }
 }

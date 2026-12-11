@@ -1,7 +1,7 @@
 import process from 'node:process'
 import { defineConfig, devices } from '@playwright/test'
 
-const testPort = Number(process.env.WEMATRIX_E2E_PORT ?? (process.env.CI ? 4173 : 5174))
+const testPort = Number(process.env.WEMATRIX_E2E_PORT ?? 5177)
 
 /**
  * Read environment variables from file.
@@ -62,12 +62,10 @@ export default defineConfig({
     /* Run your local dev server before starting the tests */
     webServer: {
         /**
-         * Use the dev server by default for faster feedback loop.
-         * Use the preview server on CI for more realistic testing.
-         * Playwright will re-use the local server if there is already a dev-server running.
+         * Exercise the retained Widget V2 renderer with its original Gallery fixture.
          */
-        command: `npm run ${process.env.CI ? 'preview' : 'dev'} -- --host 127.0.0.1 --port ${testPort} --strictPort`,
+        command: `node node_modules/vite/bin/vite.js --config vite.legacy-widget.config.ts --host 127.0.0.1 --port ${testPort} --strictPort`,
         port: testPort,
-        reuseExistingServer: !process.env.CI,
+        reuseExistingServer: false,
     },
 })

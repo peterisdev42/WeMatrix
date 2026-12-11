@@ -13,4 +13,5 @@ export interface PageAdapters {
     navigation: NavigationAdapter
     translate: (key: string) => string
     browser: BrowserAdapter
+    scroll?: { read: (pageId: string) => number; write: (pageId: string, offset: number) => void }
 }

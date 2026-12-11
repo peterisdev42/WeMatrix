@@ -1,6 +1,6 @@
 <template>
     <section class="cdp-group">
-        <CellGroup :title="resolveValue(title)" theme="card">
+        <CellGroup theme="card">
             <template #title>
                 <h2 class="cdp-group__title">{{ resolveValue(title) }}</h2>
                 <p v-if="description" class="cdp-group__description">{{ resolveValue(description) }}</p>

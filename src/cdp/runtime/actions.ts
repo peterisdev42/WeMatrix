@@ -32,6 +32,7 @@ export interface Confirmation {
 export interface NavigationAdapter {
     navigate: (target: NavigationTarget) => void | Promise<void>
     back: (fallback?: NavigationTarget) => void | Promise<void>
+    href?: (target: NavigationTarget) => string
 }
 
 export interface BrowserAdapter {

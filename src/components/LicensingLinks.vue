@@ -1,9 +1,5 @@
 <template>
-    <template v-if="asRows">
-        <SettingsRow :title="$t('licensing.license')" :description="$t('licensing.warranty')" note="AGPL-3.0-only" />
-        <SettingsRow v-for="{ label, href } in links" :key="label" :title="$t(label)" :href="href ?? undefined" :description="href ? undefined : $t('licensing.preview')" />
-    </template>
-    <section v-else class="licensing-links" :aria-label="$t('licensing.openSourceLicenses')">
+    <section class="licensing-links" :aria-label="$t('licensing.openSourceLicenses')">
         <p>{{ $t('licensing.license') }}: AGPL-3.0-only</p>
         <p>{{ $t('licensing.warranty') }}</p>
         <ul>
@@ -17,9 +13,6 @@
 
 <script setup lang="ts">
 import { licensing } from 'virtual:wematrix-licensing'
-import SettingsRow from './SettingsRow.vue'
-
-defineProps<{ asRows?: boolean }>()
 
 const links = [
     { label: 'licensing.source', href: licensing.source },

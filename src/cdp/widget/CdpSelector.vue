@@ -1,8 +1,8 @@
 <template>
-    <ActionSheet v-if="config.kind === 'action-sheet'" :visible="true" :description="error || title" :items="options.map((option) => ({ label: resolveValue(option.label), disabled: pending || resolveValue(option.disabled ?? false) }))" :cancel-text="t('cdp.cancel')" @selected="(_item, index) => options[index] && !resolveValue(options[index].disabled ?? false) && commit(options[index].value)" @cancel="cancel" @close="cancel" />
-    <Cascader v-else-if="config.kind === 'cascader'" :visible="true" :title="title" :value="selection.at(-1)" :options="treeNative" @change="(_value, path) => cascadeChange(path)" @close="(trigger) => trigger !== 'finish' && cancel()" />
-    <Calendar v-else-if="config.kind === 'calendar' || config.kind === 'date-range'" :visible="true" :title="title" :min-date="config.minDate" :max-date="config.maxDate" :type="config.kind === 'calendar' ? 'single' : 'range'" :value="date" :confirm-btn="{ content: t('cdp.confirm'), loading: pending, disabled: pending }" @confirm="calendarConfirm" @close="(trigger) => trigger !== 'confirm-btn' && trigger !== 'auto-close' && cancel()" />
-    <Popup v-else :visible="true" placement="bottom" :close-on-overlay-click="!pending" @update:visible="(visible) => !visible && cancel()">
+    <ActionSheet v-if="config.kind === 'action-sheet'" :visible="visible" :description="error || title" :items="options.map((option) => ({ label: resolveValue(option.label), disabled: pending || resolveValue(option.disabled ?? false) }))" :cancel-text="t('cdp.cancel')" @selected="(_item, index) => options[index] && !resolveValue(options[index].disabled ?? false) && commit(options[index].value)" @cancel="cancel" @close="cancel" />
+    <Cascader v-else-if="config.kind === 'cascader'" :visible="visible" :title="title" :value="selection.at(-1)" :options="treeNative" @change="(_value, path) => cascadeChange(path)" @close="(trigger) => trigger !== 'finish' && cancel()" />
+    <Calendar v-else-if="config.kind === 'calendar' || config.kind === 'date-range'" :visible="visible" :title="title" :min-date="config.minDate" :max-date="config.maxDate" :type="config.kind === 'calendar' ? 'single' : 'range'" :value="date" :confirm-btn="{ content: t('cdp.confirm'), loading: pending, disabled: pending }" @confirm="calendarConfirm" @close="(trigger) => trigger !== 'confirm-btn' && trigger !== 'auto-close' && cancel()" />
+    <Popup v-else :visible="visible" placement="bottom" :close-on-overlay-click="!pending" @update:visible="(visible) => !visible && cancel()">
         <section ref="content" class="cdp-selector" role="dialog" aria-modal="true" :aria-label="title" tabindex="-1" @keydown="keyboard" @pointerup="pointerUp" @pointerdown="colorPointer" @pointermove="colorPointer" @pointercancel="colorPointer">
             <h2 v-if="withButtons">{{ title }}</h2>
             <Picker v-if="config.kind === 'picker' || config.kind === 'duration'" :title="title" :columns="columns.map((column) => column.map(present))" :value="selection" :cancel-btn="t('cdp.cancel')" :confirm-btn="t('cdp.confirm')" @confirm="pickerConfirm" @cancel="cancel" />
@@ -43,7 +43,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onUpdated, onMounted, shallowRef, useTemplateRef } from 'vue'
+import { computed, onUpdated, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { ActionSheet, Button, Calendar, Cascader, Checkbox, CheckboxGroup, ColorPicker, Picker, Popup, Radio, RadioGroup, TreeSelect } from 'tdesign-mobile-vue'
 import type { CalendarValue } from 'tdesign-mobile-vue/es/calendar/type'
 import type { TreeOptionData } from 'tdesign-mobile-vue/es/common'
@@ -62,13 +62,19 @@ import { enhanceNativeButtons, forwardNativePointer, nativeButtonKey, nativePick
 type Shared = 'radio-group' | 'checkbox-group' | 'picker' | 'tree-select' | 'cascader' | 'calendar' | 'date-range' | 'color-picker' | 'date-picker' | 'time-picker' | 'datetime-picker'
 export type SelectorWidget = WidgetConfig<Shared | 'action-sheet' | 'duration'>
 export type SelectorField = FormFieldConfig<Shared>
-const props = defineProps<{ config: SelectorWidget | SelectorField; label: string; value: unknown; pending?: boolean; error?: string }>()
+const props = withDefaults(defineProps<{ config: SelectorWidget | SelectorField; label: string; value: unknown; pending?: boolean; error?: string; visible?: boolean }>(), { visible: true })
 const emit = defineEmits<{ commit: [value: EditorValue]; cancel: [] }>()
 const runtime = useRuntime()
 const t = (key: string) => runtime.adapters.value.translate(key)
 const draft = shallowRef<unknown>(props.value)
 const title = computed(() => ('title' in props.config && props.config.title ? resolveValue(props.config.title) : props.label))
 const content = useTemplateRef<HTMLElement>('content')
+watch(
+    () => props.visible,
+    (visible) => {
+        if (visible) draft.value = props.value
+    },
+)
 
 const options = computed(() => {
     const config = props.config
@@ -227,7 +233,7 @@ function enhance() {
 }
 onMounted(() => {
     enhance()
-    content.value?.focus()
+    if (props.visible) content.value?.focus()
 })
 onUpdated(enhance)
 </script>

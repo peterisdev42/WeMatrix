@@ -8,7 +8,7 @@
 
         <input v-if="widget.kind === 'file-picker'" ref="file" type="file" hidden :accept="widget.accept" @change="chooseFile" />
         <CdpTextDialog v-if="open && textEditor" :config="textEditor" :label="title" :value="value" :pending="pending" :error="error" @commit="commit" @cancel="cancel" />
-        <CdpSelector v-if="open && selector" :config="selector" :label="title" :value="value" :pending="pending" :error="error" @commit="commit" @cancel="cancel" />
+        <CdpSelector v-if="selector" :visible="open" :config="selector" :label="title" :value="value" :pending="pending" :error="error" @commit="commit" @cancel="cancel" />
         <CdpUploadDialog v-if="open && upload" :config="upload" :label="title" :value="value" :pending="pending" :error="error" @commit="commit" @cancel="cancel" />
         <Dialog v-if="open && formDialog" :visible="true" :title="resolveValue(formDialog.title)" :cancel-btn="{ content: t('cdp.cancel'), variant: 'text', disabled: formPending }" :confirm-btn="{ content: t('cdp.confirm'), variant: 'text', loading: formPending }" :close-on-overlay-click="!formPending" @confirm="form?.submit()" @close="cancel">
             <CdpForm ref="form" :config="formDialog" dialog @saved="close" />
