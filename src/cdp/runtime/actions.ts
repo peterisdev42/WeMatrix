@@ -11,7 +11,7 @@ export type NavigationTarget =
           hash?: string
       }
 
-export type FormWriteResult = WriteResult | { ok: false; error: string; fields: Readonly<Record<string, string>> }
+export type FormWriteResult = { ok: true } | { ok: false; error: string; fields?: Readonly<Record<string, string>> }
 type ActionContext = { signal: AbortSignal }
 
 export type PageAction = { available?: ValueSource<boolean> } & ({ kind?: 'action'; execute: (context: ActionContext) => WriteResult | Promise<WriteResult> } | { kind: 'form'; execute: (draft: Readonly<FormData>, context: ActionContext) => FormWriteResult | Promise<FormWriteResult> })

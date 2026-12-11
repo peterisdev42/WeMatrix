@@ -1,0 +1,68 @@
+<template>
+    <div class="cdp-form" :data-cdp-form="config.id">
+        <p v-if="config.description">{{ resolveValue(config.description) }}</p>
+        <Form ref="form" :id="config.id" :data="draft" :rules="rules" :disabled="pending" :show-error-message="true" scroll-to-first-error="smooth" @submit="handleSubmit">
+            <CdpFormField v-for="field in config.fields" :key="field.name" :field="field" :value="draft[field.name]" :locked="pending || !runtime.actionAvailable(actionId)" @change="(value) => set(field.name, value)" />
+        </Form>
+        <p v-if="operation.error.value" role="alert">{{ operation.error.value }}</p>
+    </div>
+</template>
+
+<script setup lang="ts">
+import { computed, onUnmounted, reactive, shallowRef, useTemplateRef } from 'vue'
+import { Form } from 'tdesign-mobile-vue'
+import type { FormInstanceFunctions, FormRules, FormValidateMessage, SubmitContext } from 'tdesign-mobile-vue/es/form/type'
+import type { FormConfig, FormData, FormValue } from './types'
+import { resolveValue } from '../core/values'
+import { useRuntime } from '../runtime/context'
+import { useOperation } from '../runtime/operation'
+import CdpFormField from './CdpFormField.vue'
+
+const props = defineProps<{ config: FormConfig; dialog?: boolean }>()
+const emit = defineEmits<{ saved: [] }>()
+const runtime = useRuntime()
+const operation = useOperation()
+const form = useTemplateRef<FormInstanceFunctions<FormData>>('form')
+const baseline = shallowRef({ ...(props.config.initial ?? props.config.read()) })
+const draft = reactive<FormData>({ ...baseline.value })
+const actionId = props.config.submitActionId
+const rules = computed<FormRules<FormData>>(() => Object.fromEntries(Object.entries(props.config.rules ?? {}).flatMap(([name, rules]) => (rules ? [[name, [...rules]]] : []))))
+const dirty = computed(() => Object.keys(draft).some((key) => draft[key] !== baseline.value[key]))
+const pending = operation.pending
+
+function set(name: string, value: FormValue) {
+    if (pending.value) return
+    draft[name] = value
+}
+function submit() {
+    if (!pending.value && runtime.actionAvailable(actionId)) form.value?.submit()
+}
+async function handleSubmit(context: SubmitContext<FormData>) {
+    if (context.validateResult !== true || pending.value) return
+    const result = await operation.run((signal) => runtime.form(actionId, { ...draft }, signal))
+    if (!result) return
+    if (result.ok) {
+        baseline.value = { ...draft }
+        emit('saved')
+    } else if (result.fields) {
+        const messages: FormValidateMessage<FormData> = {}
+        for (const { name } of props.config.fields) {
+            const message = result.fields[name]
+            if (message) messages[name] = [{ type: 'error', message }]
+        }
+        form.value?.setValidateMessage(messages)
+    }
+}
+const handle = { submit, dirty: () => dirty.value, pending: () => pending.value }
+if (!props.dialog) runtime.forms.set(actionId, handle)
+onUnmounted(() => {
+    if (runtime.forms.get(actionId) === handle) runtime.forms.delete(actionId)
+})
+defineExpose({ submit, dirty, pending })
+</script>
+
+<style scoped>
+.cdp-form > p {
+    padding: 0 16px;
+}
+</style>

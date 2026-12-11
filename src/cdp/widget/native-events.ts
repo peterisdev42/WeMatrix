@@ -1,0 +1,70 @@
+const pickerOption = '.t-picker-item__item:not(.t-picker-item__item--disabled)'
+const nativeButtons = [pickerOption, '.t-picker__confirm', '.t-picker__cancel', '.t-cascader__step', '.t-calendar__dates-item:not(.t-calendar__dates-item--disabled)', '.t-tree-select__item', '.t-color-picker__swatches-item', '.t-upload__item--add', '.t-upload__delete-btn'].join(', ')
+
+type Point = Pick<PointerEvent, 'clientX' | 'clientY' | 'pageX' | 'pageY'>
+
+function touch(target: Element, type: string, point: Point) {
+    const event = new Event(type, { bubbles: true, cancelable: true })
+    const touches = type === 'touchend' || type === 'touchcancel' ? [] : [point]
+    Object.defineProperties(event, {
+        touches: { value: touches },
+        changedTouches: { value: [point] },
+        targetTouches: { value: touches },
+    })
+    target.dispatchEvent(event)
+}
+
+function pick(target: Element) {
+    const { x, y, width, height } = target.getBoundingClientRect()
+    const clientX = x + width / 2
+    const clientY = y + height / 2
+    const point = { clientX, clientY, pageX: clientX + window.scrollX, pageY: clientY + window.scrollY }
+    touch(target, 'touchstart', point)
+    touch(target, 'touchend', point)
+}
+
+export function nativePickerPointer(event: PointerEvent) {
+    if (event.pointerType === 'touch' || event.button !== 0 || !(event.target instanceof Element)) return
+    const option = event.target.closest(pickerOption)
+    if (option) pick(option)
+}
+
+export function enhanceNativeButtons(panel: Element) {
+    for (const element of panel.querySelectorAll<HTMLElement>(nativeButtons)) {
+        const text = element.textContent?.trim() || element.querySelector<HTMLElement>('.t-color-picker__swatches-inner')?.style.backgroundColor
+        if (!text) continue
+        element.tabIndex = 0
+        element.setAttribute('role', 'button')
+        element.setAttribute('aria-label', text)
+    }
+}
+
+export function nativeButtonKey(event: KeyboardEvent) {
+    if (event.key !== 'Enter' && event.key !== ' ') return
+    const target = event.target
+    if (!(target instanceof HTMLElement) || !target.matches(nativeButtons) || target.tabIndex !== 0) return
+    event.preventDefault()
+    if (target.matches(pickerOption)) pick(target)
+    else target.click()
+}
+
+const touchEvent = {
+    pointerdown: 'touchstart',
+    pointermove: 'touchmove',
+    pointerup: 'touchend',
+    pointercancel: 'touchcancel',
+} as const
+
+export function forwardNativePointer(event: PointerEvent, selector: string) {
+    if (event.pointerType === 'touch' || !(event.target instanceof Element)) return
+    const target = event.target.closest<HTMLElement>(selector)
+    if (!target) return
+    if (event.type === 'pointerdown') {
+        if (event.button !== 0) return
+        target.setPointerCapture(event.pointerId)
+    } else if (!target.hasPointerCapture(event.pointerId)) {
+        return
+    }
+    const type = Object.entries(touchEvent).find(([name]) => name === event.type)?.[1]
+    if (type) touch(target, type, event)
+}

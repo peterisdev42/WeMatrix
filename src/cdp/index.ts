@@ -1,3 +1,5 @@
+export { default as CdpPage } from './CdpPage.vue'
+
 export type { PageAdapters, PageConfig } from './core/page'
 export type { CdpIconName, DateRange, LocalText, Option, Range, RowState, Scalar, TreeOption, ValueSource, WidgetBinding, WriteResult } from './core/values'
 export type { FormConfig, FormData, FormFieldConfig, FormFieldKind, FormFieldValues, FormValue } from './form/types'

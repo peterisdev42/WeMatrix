@@ -97,3 +97,7 @@ MCR 三项已发布脚本的浏览器及分支要求来自 `scripts/mcr-ui/accep
 ## G1 契约门禁
 
 51 个 Widget 和 24 个 FormField 的封闭类型、Registry、默认配置工厂、运行时校验和生成 Catalog 已交付。独立清单核对每个 kind、控件组合、容器、提交方式和 Skeleton，实际构建并校验全部默认配置。非法组合、未知字段、缺少 binding、重复 ID、失效操作引用、非法链接与 Navbar 控件均有负例。G1 通过 40 项 CDP 契约测试、专项类型检查、依赖检查、生成文档比对及改动文件 ESLint。此处仅表示配置契约通过，渲染与交互证据属于 G2–G5。
+
+## G2 核心门禁
+
+已加入 CdpPage、原生 Navbar、混合 List 与远程分页、六种 Skeleton 模板、统一 Cell/SwipeCell、编辑器、运行时操作以及原生 Form/FormItem。独立 Vitest DOM 用例通过 75 项，其中包含 51 个 Widget 同页挂载、24 个真实 FormItem、25 个按组合打开的编辑器以及提交、重试、刷新、离页和乱序用例。严格类型、架构检查和应用构建通过。构建报告保留现有主 chunk 体积提示。实际触摸、键盘、视觉、迁移和浏览器全量验收将在后续门禁继续执行。
