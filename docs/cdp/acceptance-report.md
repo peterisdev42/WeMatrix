@@ -93,3 +93,7 @@ MCR 三项已发布脚本的浏览器及分支要求来自 `scripts/mcr-ui/accep
 - `node --test scripts/mcr-widget/accept.test.mjs` 通过 6 项，`npm run mcr-ui:test -- scripts/mcr-ui/gates.test.mjs --coverage.enabled=false` 通过 4 项，该命令用于开发分组检查。正式覆盖率门禁仍由原 MCR UI 聚合脚本运行。
 - 无头 Chromium 分组回归通过 3 项，涵盖媒体设备、编辑器和语言。Chromium 的发现结果为通用 115、MCR UI 98、MCR 通用回归 87、IA 8、PWA 1。实跑日志见 `artifacts/cdp/g0-revalidation/`。
 - MCR 聚合执行范围已更新为 main 与无头 Chromium。G5 仍需真正执行三条完整聚合脚本。
+
+## G1 契约门禁
+
+51 个 Widget 和 24 个 FormField 的封闭类型、Registry、默认配置工厂、运行时校验和生成 Catalog 已交付。独立清单核对每个 kind、控件组合、容器、提交方式和 Skeleton，实际构建并校验全部默认配置。非法组合、未知字段、缺少 binding、重复 ID、失效操作引用、非法链接与 Navbar 控件均有负例。G1 通过 40 项 CDP 契约测试、专项类型检查、依赖检查、生成文档比对及改动文件 ESLint。此处仅表示配置契约通过，渲染与交互证据属于 G2–G5。

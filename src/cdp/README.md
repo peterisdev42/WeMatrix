@@ -1,0 +1,46 @@
+# Configuration-Driven Page System
+
+CDP definitions describe one Navbar, one List, and registered Widgets. Application adapters own navigation, locale, browser capabilities, and business operations. Core uses those interfaces without depending on Matrix services, stores, or MCR.
+
+Read the approved [SPEC](../../docs/cdp/CDP-Unification-SPEC.md), [generated catalog](../../docs/cdp/widget-catalog.md), and [agent rules](AGENTS.md) before changing the contract.
+
+## Public configuration
+
+Import CDP types and configuration validation from `@/cdp`. Page definitions use `PageConfig`, `NavbarConfig`, and an ordered list of `ListBlock` entries. Each `WidgetConfig` is a discriminated union. Form field kinds form a distinct union.
+
+```ts
+import { assertPageConfig, type PageConfig } from '@/cdp'
+
+export const about: PageConfig = {
+    id: 'about',
+    navbar: { title: 'About' },
+    blocks: [
+        {
+            id: 'application',
+            kind: 'group',
+            title: 'Application',
+            widgets: [
+                {
+                    id: 'application-name',
+                    kind: 'readonly',
+                    label: 'Name',
+                    binding: { read: () => 'WeMatrix' },
+                },
+            ],
+        },
+    ],
+}
+
+assertPageConfig(about)
+```
+
+Pass a getter for a reactive value such as a translated Navbar title. Use `labelKey` for translation through the page adapter. A writable binding returns `{ ok: true }` or `{ ok: false, error }` and receives an AbortSignal. Ordinary page actions and Form submissions use the same action registry. Forms use `FormConfig` with a local `initial` object or a `read` getter and a registered form submission action.
+
+Remote blocks have a fixed row kind, a Skeleton layout, and a `DataSource` accepting a cursor, query, and AbortSignal. One native List footer per cursor-paginated block exposes load more. A data source returns its next cursor or null to mark completion.
+
+## Verification
+
+- `npm run cdp:check` checks type contracts and module dependencies.
+- `npm run cdp:test -- -t 'CDP fail-closed'` runs a focused CDP unit group.
+- `npm run cdp:docs` regenerates the catalog. `npm run cdp:docs:check` verifies the generated content.
+- `npm run test:e2e -- --project=chromium --grep '<feature>'` runs a focused Playwright group in headless Chromium.

@@ -1,0 +1,8 @@
+{
+    "extends": "./tsconfig.app.json",
+    "include": ["env.d.ts", "src/cdp/**/*", "node_modules/.tmp/auto-imports.d.ts"],
+    "exclude": [],
+    "compilerOptions": {
+        "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.cdp.tsbuildinfo"
+    }
+}

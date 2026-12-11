@@ -7,7 +7,7 @@ These rules apply to all files under `src/cdp/` and all CDP consumers, including
 - Use TDesign Mobile Vue at the lockfile version. Verify exports, types, examples, and actual runtime behavior. Desktop Vue, React, and mini-program references do not establish compatibility.
 - Use CdpPage, native Navbar API, TDesign List, and registered widgets for all standard CDP pages. The Navbar contains back, a title, and at most one right action. Custom Navbar slots and embedded business controls are prohibited.
 - VirtualList, TanStack Virtual, custom infinite scrolling, and a second widget renderer are prohibited in CDP.
-- Use Cell or SwipeCell with the common Cell renderer as specified by the catalog. Arbitrary components, VNodes, HTML, props, and presentation overrides are prohibited.
+- Use Cell or SwipeCell with the common Cell renderer, and the native CollapsePanel header Cell for the approved collapse case, as specified by the catalog. Arbitrary components, VNodes, HTML, props, and presentation overrides are prohibited.
 - Use native Dialog input patterns, native selectors, native Collapse, native Skeleton, and native Form/FormItem. FormItem is used directly within Form.
 - Keep MCR, the Matrix SDK, and concrete business stores out of CDP core. Use business bindings and adapters. MCR migration requires separate approval.
 - If no registered kind fits, cite the applicable SPEC clause, record the supporting evidence, and propose the smallest explicit amendment. Obtain maintainer approval before implementing the amendment.

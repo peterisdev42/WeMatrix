@@ -1,0 +1,16 @@
+import type { ListBlock } from '../list/types'
+import type { NavbarConfig } from '../navbar/types'
+import type { BrowserAdapter, NavigationAdapter, PageAction } from '../runtime/actions'
+
+export interface PageConfig {
+    id: string
+    navbar: NavbarConfig
+    blocks: readonly ListBlock[]
+    actions?: Readonly<Record<string, PageAction>>
+}
+
+export interface PageAdapters {
+    navigation: NavigationAdapter
+    translate: (key: string) => string
+    browser: BrowserAdapter
+}

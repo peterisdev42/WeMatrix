@@ -33,7 +33,11 @@
         "mcr-ui:audit": "node scripts/mcr-ui/audit.mjs",
         "mcr-ui:accept": "node scripts/mcr-ui/accept.mjs",
         "mcr-widget:accept": "node scripts/mcr-widget/accept.mjs",
-        "mcr-ia:accept": "node scripts/mcr-ia/accept.mjs"
+        "mcr-ia:accept": "node scripts/mcr-ia/accept.mjs",
+        "cdp:check": "vue-tsc --build tsconfig.cdp.json && node scripts/cdp/check.mjs",
+        "cdp:test": "vitest run src/cdp",
+        "cdp:docs": "node scripts/cdp/docs.mjs",
+        "cdp:docs:check": "node scripts/cdp/docs.mjs --check"
     },
     "dependencies": {
         "@tanstack/vue-virtual": "^3.13.54",
