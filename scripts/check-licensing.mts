@@ -19,7 +19,7 @@ const policy = read('LICENSE-COMMERCIAL.md')
 for (const boundary of ['separate written agreement', 'grants no alternative license', 'permits commercial use', 'third-party components']) {
     requireCheck(policy.includes(boundary), `Commercial policy needs review: missing "${boundary}".`)
 }
-for (const file of ['README.md', 'LICENSE-COMMERCIAL.md', 'CONTRIBUTING.md', 'THIRD-PARTY-NOTICES.md', 'docs/legal/DEPLOYMENT.md', 'docs/legal/LICENSING-MAINTAINER-GUIDE.md']) {
+for (const file of ['README.md', 'LICENSE-COMMERCIAL.md', 'THIRD-PARTY-NOTICES.md', 'docs/legal/DEPLOYMENT.md', 'docs/legal/LICENSING-MAINTAINER-GUIDE.md']) {
     for (const [, target] of read(file).matchAll(/\]\(([^)\s]+)\)/g)) {
         if (/^(?:[a-z]+:|#)/i.test(target!)) continue
         requireCheck(existsSync(join(root, dirname(file), target!.split('#')[0]!)), `Broken licensing link in ${file}: ${target}`)

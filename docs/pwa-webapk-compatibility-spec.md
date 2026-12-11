@@ -19,7 +19,7 @@ The application drawer is a launcher-provided list of installed apps, not the ho
 - No installation service, Pinia store, custom installation state machine or platform detection.
 - No integration of `beforeinstallprompt`, `appinstalled`, `navigator.install()`, HTML `<install>`, or Android native WebAppManager.
 - No TWA/APK packaging, minting server, Android Studio, native wrapper or app-store release.
-- No changes to Matrix SDK, authentication, E2EE, business UI, routes, CLA, licensing policy or release approval workflow.
+- No changes to Matrix SDK, authentication, E2EE, business UI, routes, licensing policy or release approval workflow.
 - No promise that every Android browser, ROM or launcher will provide WebAPK or an app drawer.
 
 ## 3. Requirements

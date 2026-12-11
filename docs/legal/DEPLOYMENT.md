@@ -20,7 +20,7 @@ Use `npm ci` and `npm run build` for local builds. Preview builds include legal 
         "rights": "<approved project rights review reference>",
         "thirdParty": "<resolved dependency and asset review reference>",
         "correspondingSource": "<source archive contents/build review reference>",
-        "contributionGate": "<verified external contribution hold or effective gate reference>"
+        "contributionGate": "<verified contribution-rights review reference>"
       }
     }
     ```
