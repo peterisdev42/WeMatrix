@@ -147,13 +147,16 @@ function activate() {
         case 'swipe-avatar':
         case 'form-page':
         case 'swipe-form-page':
-            void runtime.adapters.value.navigation.navigate(widget.target)
+            void operation.run(async () => {
+                await runtime.adapters.value.navigation.navigate(widget.target)
+                return { ok: true }
+            })
             return
         case 'external-link':
-            void operation.run(() => {
+            void operation.run(async () => {
                 const url = new URL(resolveValue(widget.url))
                 if (url.protocol !== 'https:' && url.protocol !== 'http:') return { ok: false, error: t('cdp.invalidLink') }
-                runtime.adapters.value.browser.open(url)
+                await runtime.adapters.value.browser.open(url)
                 return { ok: true }
             })
             return
@@ -200,6 +203,8 @@ const textEditor = computed(() => {
         case 'password':
         case 'number':
             return props.widget
+        default:
+            return undefined
     }
 })
 const selector = computed(() => {
@@ -218,6 +223,8 @@ const selector = computed(() => {
         case 'color-picker':
         case 'duration':
             return props.widget
+        default:
+            return undefined
     }
 })
 const upload = computed(() => {
@@ -226,6 +233,8 @@ const upload = computed(() => {
         case 'image-upload':
         case 'avatar-upload':
             return props.widget
+        default:
+            return undefined
     }
 })
 const formDialog = computed(() => (props.widget.kind === 'form-dialog' ? props.widget.form : undefined))

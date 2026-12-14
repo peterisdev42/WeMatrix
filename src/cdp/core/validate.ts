@@ -72,7 +72,7 @@ function actionId(value: unknown, path: string, reference: Reference, form?: boo
 
 function route(target: unknown, path: string) {
     if (typeof target === 'string') {
-        if (!target.startsWith('/') || /^\/[\/\\]/u.test(target)) issue(path, 'expected an internal route')
+        if (!target.startsWith('/') || target.startsWith('//') || target.startsWith('/\\')) issue(path, 'expected an internal route')
         return
     }
     const config = shape(target, path, ['name'], ['params', 'query', 'hash'])

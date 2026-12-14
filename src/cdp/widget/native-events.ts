@@ -1,5 +1,5 @@
 const pickerOption = '.t-picker-item__item:not(.t-picker-item__item--disabled)'
-const nativeButtons = [pickerOption, '.t-picker__confirm', '.t-picker__cancel', '.t-cascader__step', '.t-calendar__dates-item:not(.t-calendar__dates-item--disabled)', '.t-tree-select__item', '.t-color-picker__swatches-item', '.t-upload__item--add', '.t-upload__delete-btn'].join(', ')
+const nativeButtons = [pickerOption, '.t-picker__confirm', '.t-picker__cancel', '.t-cascader__step', '.t-calendar__dates-item:not(.t-calendar__dates-item--disabled)', '.t-tree-select__item:not(.t-tree-select__item--disabled)', '.t-tree-select .t-side-bar-item:not(.t-side-bar-item--disabled)', '.t-color-picker__swatches-item', '.t-upload__item--add', '.t-upload__delete-btn'].join(', ')
 
 type Point = Pick<PointerEvent, 'clientX' | 'clientY' | 'pageX' | 'pageY'>
 

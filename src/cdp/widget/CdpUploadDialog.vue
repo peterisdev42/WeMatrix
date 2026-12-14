@@ -6,6 +6,7 @@
                 :value="files"
                 :accept="config.accept ?? (image ? 'image/*' : undefined)"
                 :label="label"
+                :images-only="image"
                 :preview="config.kind === 'image-upload'"
                 :disabled="pending"
                 :max-files="config.kind === 'image-upload' ? config.maxFiles : 1"

@@ -1,8 +1,8 @@
 <template>
-    <ActionSheet v-if="config.kind === 'action-sheet'" :visible="visible" :description="error || title" :items="options.map((option) => ({ label: resolveValue(option.label), disabled: pending || resolveValue(option.disabled ?? false) }))" :cancel-text="t('cdp.cancel')" @selected="(_item, index) => options[index] && !resolveValue(options[index].disabled ?? false) && commit(options[index].value)" @cancel="cancel" @close="cancel" />
+    <ActionSheet v-if="config.kind === 'action-sheet'" :visible="visible" :description="error || title" :items="sheetItems" :cancel-text="t('cdp.cancel')" @selected="(_item, index) => options[index] && !resolveValue(options[index].disabled ?? false) && commit(options[index].value)" @cancel="cancel" @close="cancel" />
     <Cascader v-else-if="config.kind === 'cascader'" :visible="visible" :title="title" :value="selection.at(-1)" :options="treeNative" @change="(_value, path) => cascadeChange(path)" @close="(trigger) => trigger !== 'finish' && cancel()" />
     <Calendar v-else-if="config.kind === 'calendar' || config.kind === 'date-range'" :visible="visible" :title="title" :min-date="config.minDate" :max-date="config.maxDate" :type="config.kind === 'calendar' ? 'single' : 'range'" :value="date" :confirm-btn="{ content: t('cdp.confirm'), loading: pending, disabled: pending }" @confirm="calendarConfirm" @close="(trigger) => trigger !== 'confirm-btn' && trigger !== 'auto-close' && cancel()" />
-    <Popup v-else :visible="visible" placement="bottom" :close-on-overlay-click="!pending" @update:visible="(visible) => !visible && cancel()">
+    <Popup v-else :visible="visible" placement="bottom" :close-on-overlay-click="!pending" @opened="focusPanel" @update:visible="(visible) => !visible && cancel()">
         <section ref="content" class="cdp-selector" role="dialog" aria-modal="true" :aria-label="title" tabindex="-1" @keydown="keyboard" @pointerup="pointerUp" @pointerdown="colorPointer" @pointermove="colorPointer" @pointercancel="colorPointer">
             <h2 v-if="withButtons">{{ title }}</h2>
             <Picker v-if="config.kind === 'picker' || config.kind === 'duration'" :title="title" :columns="columns.map((column) => column.map(present))" :value="selection" :cancel-btn="t('cdp.cancel')" :confirm-btn="t('cdp.confirm')" @confirm="pickerConfirm" @cancel="cancel" />
@@ -43,8 +43,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onUpdated, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { computed, h, onUpdated, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { ActionSheet, Button, Calendar, Cascader, Checkbox, CheckboxGroup, ColorPicker, Picker, Popup, Radio, RadioGroup, TreeSelect } from 'tdesign-mobile-vue'
+import { CheckIcon } from 'tdesign-icons-vue-next'
 import type { CalendarValue } from 'tdesign-mobile-vue/es/calendar/type'
 import type { TreeOptionData } from 'tdesign-mobile-vue/es/common'
 import type { TreeSelectValue } from 'tdesign-mobile-vue/es/tree-select/type'
@@ -80,6 +81,13 @@ const options = computed(() => {
     const config = props.config
     return config.kind === 'action-sheet' || config.kind === 'radio-group' || config.kind === 'checkbox-group' ? resolveValue(config.options) : []
 })
+const sheetItems = computed(() =>
+    options.value.map((option) => ({
+        label: resolveValue(option.label),
+        disabled: props.pending || resolveValue(option.disabled ?? false),
+        suffixIcon: option.value === props.value ? () => h(CheckIcon, { 'aria-hidden': 'true' }) : undefined,
+    })),
+)
 const tree = computed(() => {
     const config = props.config
     return config.kind === 'cascader' || config.kind === 'tree-select' ? resolveValue(config.options) : []
@@ -109,6 +117,7 @@ const date = computed(() => {
         const end = parseDate(value.end)
         if (start && end) return [start, end]
     }
+    return undefined
 })
 
 const selection = computed(() => {
@@ -231,10 +240,11 @@ function keyboard(event: KeyboardEvent) {
 function enhance() {
     if (content.value) enhanceNativeButtons(content.value)
 }
-onMounted(() => {
-    enhance()
-    if (props.visible) content.value?.focus()
-})
+function focusPanel() {
+    const panel = content.value
+    if (props.visible && panel && !panel.contains(document.activeElement)) panel.focus()
+}
+onMounted(enhance)
 onUpdated(enhance)
 </script>
 

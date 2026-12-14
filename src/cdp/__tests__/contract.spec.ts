@@ -37,10 +37,9 @@ describe('CDP SPEC 1.1 registry', () => {
             expect(() => assertPageConfig(page([example]))).not.toThrow()
             expect(entry.states).toEqual(expect.arrayContaining(['default', 'icon', 'description', 'long-text', 'light', 'dark', 'skeleton']))
             expect(new Set(entry.states).size).toBe(entry.states.length)
-            if (entry.container === 'swipe') expect(entry.states).toEqual(expect.arrayContaining(['swipe-open', 'swipe-switch', 'swipe-cancel', 'keyboard']))
-            if (['change', 'confirm', 'drag-end'].includes(entry.commit) && entry.renderer !== 'action') {
-                expect(entry.states).toEqual(expect.arrayContaining(['saving', 'error']))
-            }
+            const swipeStates = entry.container === 'swipe' ? ['swipe-open', 'swipe-switch', 'swipe-cancel', 'keyboard'] : []
+            const editStates = ['change', 'confirm', 'drag-end'].includes(entry.commit) && entry.renderer !== 'action' ? ['saving', 'error'] : []
+            expect(entry.states).toEqual(expect.arrayContaining([...swipeStates, ...editStates]))
         }
         expect(widgetRegistry.secret.states).toEqual(expect.arrayContaining(['hidden', 'shown', 'unmounted']))
         expect(widgetRegistry['readonly-collapse'].states).toEqual(expect.arrayContaining(['collapsed', 'expanded']))
@@ -127,5 +126,5 @@ it('type contract keeps config closed and binds values to kind', () => {
     const wrongValue: WidgetConfig<'text'> = { ...text, binding: { read: () => 1 } }
     // @ts-expect-error presentation cannot be overridden
     const wrongCombination: WidgetConfig<'text'> = { ...text, presentation: 'page' }
-    expect(() => assertPageConfig(page([wrongValue, wrongCombination]))).toThrow()
+    expect(() => assertPageConfig(page([wrongValue, wrongCombination]))).toThrow(/invalid value|duplicate ID|unknown property/)
 })

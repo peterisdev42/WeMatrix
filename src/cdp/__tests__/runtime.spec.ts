@@ -138,7 +138,7 @@ it('serializes writes and prevents canceled errors from replacing a newer result
     if (!operation) throw new Error('Missing scope')
     scopes.add(scope)
     const old = deferred<{ ok: false; error: string }>()
-    const work = vi.fn(() => old.promise)
+    const work = vi.fn<() => Promise<{ ok: false; error: string }>>(() => old.promise)
     const first = operation.run(work)
     expect(operation.pending.value).toBe(true)
     expect(await operation.run(work)).toBeUndefined()

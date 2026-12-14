@@ -137,7 +137,7 @@ test('keeps the SwipeCell closed geometry and supports a keyboard action menu', 
     await target.getByRole('group', { name: 'Row actions' }).press('Shift+F10')
     await expect(page).toHaveURL(/section=actions/)
     await page.getByTestId('equivalent-actions').getByRole('button').click()
-    await page.getByText('Run example action', { exact: true }).click()
+    await page.locator('.t-action-sheet:visible').getByRole('button', { name: 'Run example action', exact: true }).click()
     await expect(page.getByTestId('activity-row')).toContainText('Action ran')
 })
 
@@ -146,7 +146,12 @@ test('shows localized long content without horizontal overflow on mobile or tabl
         await page.setViewportSize({ width, height: 844 })
         for (const theme of ['light', 'dark']) {
             await open(page, 'runtime', 'long-text')
-            await page.evaluate((value) => document.documentElement.setAttribute('theme-mode', value), theme)
+            await page.getByTestId('preview-theme').getByRole('button').click()
+            await page
+                .locator('.t-action-sheet:visible')
+                .getByRole('button', { name: theme === 'light' ? 'Light' : 'Dark', exact: true })
+                .click()
+            await expect(page.locator('html')).toHaveAttribute('theme-mode', theme)
             await expect(page.getByTestId('runtime-text')).toContainText('中文标题')
             const overflow = await page.locator('.cdp-content').evaluate((element) => element.scrollWidth - element.clientWidth)
             expect(overflow).toBeLessThanOrEqual(1)
@@ -186,6 +191,59 @@ test('stages an Upload file locally and commits only after confirmation', async 
     await expect(row).not.toContainText('local-example.txt')
     await page.getByRole('button', { name: 'Confirm' }).click()
     await expect(row).toContainText('local-example.txt')
+})
+
+test('previews a chosen image with ImageViewer and revokes its local URL on cancel', async ({ page }) => {
+    await open(page, 'widget', 'image-upload')
+    const row = page.getByTestId('cdp-image-upload')
+    await row.getByRole('button').click()
+    await page.locator('.t-upload input[type=file]').setInputFiles({
+        name: 'pixel.png',
+        mimeType: 'image/png',
+        buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==', 'base64'),
+    })
+    const thumbnail = page.locator('.t-upload__image img')
+    await expect(thumbnail).toHaveAttribute('src', /^blob:/)
+    const url = await thumbnail.getAttribute('src')
+    await thumbnail.click()
+    const viewer = page.locator('.t-image-viewer:visible')
+    await expect(viewer).toBeVisible()
+    await expect(viewer.locator('img').first()).toHaveAttribute('src', /^blob:/)
+    await viewer.locator('.t-image-viewer__nav-close').click()
+    await page.getByRole('button', { name: 'Cancel', exact: true }).click()
+    await expect(row).not.toContainText('pixel.png')
+    expect(
+        await page.evaluate(
+            async (blob) =>
+                blob &&
+                fetch(blob).then(
+                    () => false,
+                    () => true,
+                ),
+            url,
+        ),
+    ).toBe(true)
+})
+
+test('displays real waiting, failed, and successful operations from the Playground catalog', async ({ page }) => {
+    await open(page, 'widget', 'copy-text')
+    const pending = page.getByTestId('cdp-copy-text-pending')
+    await pending.getByRole('button').click()
+    await expect(pending.getByRole('button')).toHaveAttribute('aria-busy', 'true')
+    await expect(pending.getByRole('status')).toContainText('Copied')
+    const failure = page.getByTestId('cdp-copy-text-error')
+    await failure.getByRole('button').click()
+    await expect(failure.getByRole('alert')).toContainText('Example copy failed')
+    await expect(failure.getByRole('status')).toHaveCount(0)
+    await open(page, 'widget', 'navigation')
+    const navigation = page.getByTestId('cdp-navigation-pending')
+    await navigation.getByRole('button').click()
+    await expect(navigation.getByRole('button')).toHaveAttribute('aria-busy', 'true')
+    await expect(page.getByTestId('navigation-complete')).toContainText('Navigation completed')
+    await open(page, 'widget', 'form-dialog')
+    await page.getByTestId('cdp-form-dialog-error').getByRole('button').click()
+    await page.locator('.t-dialog:visible').getByRole('button', { name: 'Confirm' }).click()
+    await expect(page.locator('.t-dialog:visible')).toContainText('This example name is unavailable')
 })
 
 test('opens registered SwipeCell actions with touch and closes a canceled gesture', async ({ page }) => {

@@ -50,6 +50,8 @@ const direct = computed(() => {
         case 'rate':
         case 'segmented':
             return props.field
+        default:
+            return undefined
     }
 })
 const selector = computed(() => {
@@ -64,6 +66,8 @@ const selector = computed(() => {
         case 'datetime-picker':
         case 'color-picker':
             return props.field
+        default:
+            return undefined
     }
 })
 const entries = computed(() => (props.field.kind === 'radio-group' || props.field.kind === 'checkbox-group' ? resolveValue(props.field.options) : []))

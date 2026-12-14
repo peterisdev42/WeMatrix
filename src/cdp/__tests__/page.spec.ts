@@ -1,15 +1,16 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
-import { nextTick, ref } from 'vue'
-import { CdpPage } from '../index'
-import type { PageAdapters, PageConfig, WidgetConfig } from '../index'
+import { defineComponent, h, nextTick, ref } from 'vue'
+import { createMemoryHistory, createRouter, isNavigationFailure, NavigationFailureType, RouterView } from 'vue-router'
+import { assertPageConfig, CdpPage } from '../index'
+import type { FormData, FormWriteResult, PageAdapters, PageConfig, WidgetConfig } from '../index'
 import { createFormFixture } from '../form/fixtures'
 import { widgetRegistry } from '../widget/registry'
 
 function adapters(): PageAdapters {
     return {
-        navigation: { navigate: vi.fn(), back: vi.fn() },
-        browser: { copy: vi.fn(async () => undefined), open: vi.fn(), canShare: () => false },
+        navigation: { navigate: vi.fn<PageAdapters['navigation']['navigate']>(), back: vi.fn<PageAdapters['navigation']['back']>() },
+        browser: { copy: vi.fn<PageAdapters['browser']['copy']>(async () => undefined), open: vi.fn<PageAdapters['browser']['open']>(), canShare: () => false },
         translate: (key) => key.replace('cdp.', ''),
     }
 }
@@ -30,9 +31,9 @@ function show(config: PageConfig, dependencies = adapters()) {
     return node
 }
 
-function confirm() {
-    const button = [...document.body.querySelectorAll<HTMLButtonElement>('.t-dialog button')].find((item) => item.textContent?.trim() === 'confirm')
-    if (!button) throw new Error('Missing native Dialog confirm button')
+function clickDialogButton(label: string) {
+    const button = [...document.body.querySelectorAll<HTMLButtonElement>('.t-dialog button')].find((item) => item.textContent?.trim() === label)
+    if (!button) throw new Error('Missing native Dialog button: ' + label)
     button.click()
 }
 
@@ -56,7 +57,7 @@ describe('CDP real native components', () => {
     })
 
     it('goes back with the native Navbar and runs one accessible right action', async () => {
-        const execute = vi.fn(() => ({ ok: true as const }))
+        const execute = vi.fn<() => { ok: true }>(() => ({ ok: true }))
         const dependencies = adapters()
         const config: PageConfig = {
             ...page([]),
@@ -72,9 +73,40 @@ describe('CDP real native components', () => {
         expect(wrapper.get('.t-navbar__right button').attributes('aria-label')).toBe('Edit example')
     })
 
+    it('blocks a second Navbar invocation during a write, shows rejection, and rechecks availability', async () => {
+        const available = ref(true)
+        let fail: (result: { ok: false; error: string }) => void = () => undefined
+        const execute = vi.fn<() => Promise<{ ok: false; error: string }>>(
+            () =>
+                new Promise((resolve) => {
+                    fail = resolve
+                }),
+        )
+        const wrapper = show({
+            ...page([]),
+            navbar: { title: 'Edit', right: { kind: 'text', label: 'Save', actionId: 'save' } },
+            actions: { save: { available: () => available.value, execute } },
+        })
+        const button = wrapper.get<HTMLButtonElement>('.t-navbar__right button')
+        await button.trigger('click')
+        expect(button.attributes('aria-busy')).toBe('true')
+        expect(button.element.disabled).toBe(true)
+        await button.trigger('click')
+        expect(execute).toHaveBeenCalledTimes(1)
+        fail({ ok: false, error: 'Save rejected' })
+        await flushPromises()
+        expect(wrapper.get('[role=alert]').text()).toBe('Save rejected')
+        expect(button.element.disabled).toBe(false)
+        available.value = false
+        await nextTick()
+        expect(button.element.disabled).toBe(true)
+        await button.trigger('click')
+        expect(execute).toHaveBeenCalledTimes(1)
+    })
+
     it('uses native Input and Dialog, preserves failed drafts, and only commits on confirm', async () => {
         const value = ref('Original')
-        const write = vi.fn((next: string) => {
+        const write = vi.fn<(next: string) => { ok: true } | { ok: false; error: string }>((next) => {
             if (next === 'Rejected') return { ok: false as const, error: 'Rejected by server' }
             value.value = next
             return { ok: true as const }
@@ -88,7 +120,7 @@ describe('CDP real native components', () => {
         input.value = 'Rejected'
         input.dispatchEvent(new InputEvent('input', { bubbles: true }))
         expect(write).not.toHaveBeenCalled()
-        confirm()
+        clickDialogButton('confirm')
         await flushPromises()
         expect(write).toHaveBeenCalledTimes(1)
         expect(value.value).toBe('Original')
@@ -96,7 +128,7 @@ describe('CDP real native components', () => {
         expect(input.value).toBe('Rejected')
         input.value = 'Saved'
         input.dispatchEvent(new InputEvent('input', { bubbles: true }))
-        confirm()
+        clickDialogButton('confirm')
         await flushPromises()
         expect(write).toHaveBeenCalledTimes(2)
         expect(value.value).toBe('Saved')
@@ -104,7 +136,7 @@ describe('CDP real native components', () => {
     })
 
     it('mounts all fields as native FormItems and submits via Navbar once', async () => {
-        const submit = vi.fn(() => ({ ok: true as const }))
+        const submit = vi.fn<() => { ok: true }>(() => ({ ok: true }))
         const dependencies = adapters()
         const config: PageConfig = {
             ...page([]),
@@ -155,11 +187,11 @@ describe('native editor compositions', () => {
         const node = show(page([widgetRegistry[kind].fixture('open')]))
         await node.get('.t-cell').trigger('click')
         await flushPromises()
-        expect(document.body.querySelector(selector), kind).not.toBeNull()
+        expect(document.body.querySelector(selector)).not.toBeNull()
     })
 
     it('cancels an edited draft from the native Dialog without writing it', async () => {
-        const write = vi.fn(() => ({ ok: true as const }))
+        const write = vi.fn<() => { ok: true }>(() => ({ ok: true }))
         const wrapper = show(page([{ kind: 'text', id: 'draft', label: 'Draft', binding: { read: () => 'Initial', write } }]))
         await wrapper.get('.t-cell').trigger('click')
         await flushPromises()
@@ -186,6 +218,268 @@ describe('native editor compositions', () => {
         expect(control.attributes('aria-checked')).toBe('false')
         expect(wrapper.get('[role="alert"]').text()).toBe('Blocked by service')
     })
+})
+
+it('keeps the dirty native Form on a canceled route change and discards it on approval', async () => {
+    const dependencies = adapters()
+    const config: PageConfig = {
+        ...page([]),
+        blocks: [{ id: 'draft', kind: 'form', form: createFormFixture('router-editor') }],
+    }
+    const editor = defineComponent(() => () => h(CdpPage, { config, adapters: dependencies }))
+    const destination = defineComponent(() => () => h('main', 'Destination'))
+    const router = createRouter({
+        history: createMemoryHistory(),
+        routes: [
+            { path: '/edit/:id', component: editor },
+            { path: '/destination', component: destination },
+        ],
+    })
+    await router.push('/edit/1')
+    const wrapper = mount(RouterView, { attachTo: document.body, global: { plugins: [router] } })
+    wraps.add(wrapper)
+    const input = wrapper.get<HTMLInputElement>('input[name=text]')
+    await input.setValue('Unsaved draft')
+    const update = router.push('/edit/2')
+    await flushPromises()
+    expect(document.querySelector('.t-dialog')?.textContent).toContain('discardDescription')
+    clickDialogButton('keepEditing')
+    expect(isNavigationFailure(await update, NavigationFailureType.aborted)).toBe(true)
+    expect(router.currentRoute.value.path).toBe('/edit/1')
+    expect(input.element.value).toBe('Unsaved draft')
+    const leave = router.push('/destination')
+    await flushPromises()
+    clickDialogButton('discard')
+    expect(await leave).toBeUndefined()
+    expect(wrapper.get('main').text()).toBe('Destination')
+})
+
+it('collects native text, number, group, picker, and upload values in a single Form draft', async () => {
+    const submit = vi.fn<(data: FormData) => { ok: true }>(() => ({ ok: true }))
+    const fixtures = createFormFixture('interactive-form')
+    const config: PageConfig = {
+        ...page([]),
+        navbar: { title: 'Edit', right: { kind: 'text', label: 'Save', actionId: 'fixture-submit' } },
+        blocks: [{ id: 'form', kind: 'form', form: fixtures }],
+        actions: { 'fixture-submit': { kind: 'form', execute: submit } },
+    }
+    const wrapper = show(config)
+    await wrapper.get('input[name=text]').setValue('Saved draft')
+    await wrapper.get('textarea[name=textarea]').setValue('Extra notes')
+    await wrapper.get('input[name=password]').setValue('local-demo-password')
+    await wrapper.get('input[name=number]').setValue('')
+    await wrapper.get('.t-stepper__plus').trigger('click')
+    await wrapper.get('[aria-label=Enabled]').trigger('keydown', { key: ' ' })
+    await wrapper.get('[aria-label="Opt in"]').trigger('keydown', { key: 'Enter' })
+    const manual = wrapper.findAll('.t-radio-group .t-radio').find((node) => node.text() === 'Manual')
+    const automatic = wrapper.findAll('.t-checkbox-group .t-checkbox').find((node) => node.text() === 'Automatic')
+    if (!manual || !automatic) throw new Error('Missing native group choices')
+    await manual.trigger('click')
+    await automatic.trigger('click')
+    await wrapper.get('button[aria-label^="Picker "]').trigger('click')
+    await flushPromises()
+    const picker = document.querySelector<HTMLElement>('.t-picker__confirm')
+    if (!picker) throw new Error('Missing form picker confirm')
+    picker.click()
+    await flushPromises()
+    const local = new File(['local'], 'draft.txt', { type: 'text/plain' })
+    const fileInput = wrapper.get('input[type=file]').element
+    Object.defineProperty(fileInput, 'files', { value: [local] })
+    await wrapper.get('input[type=file]').trigger('change')
+    await flushPromises()
+    expect(submit).not.toHaveBeenCalled()
+    await wrapper.get('.t-navbar__right button').trigger('click')
+    await flushPromises()
+    expect(submit).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({
+            text: 'Saved draft',
+            textarea: 'Extra notes',
+            password: 'local-demo-password',
+            number: null,
+            stepper: 3,
+            switch: false,
+            checkbox: true,
+            'radio-group': 'manual',
+            'checkbox-group': ['manual', 'automatic'],
+            picker: ['automatic'],
+            upload: [local],
+            readonly: 'Visible but not editable',
+        }),
+        expect.objectContaining({ signal: expect.any(AbortSignal) }),
+    )
+})
+
+it('restores and records scroll by CDP page ID and offers an empty List state', async () => {
+    const read = vi.fn<(id: string) => number>(() => 120)
+    const write = vi.fn<(id: string, offset: number) => void>()
+    const wrapper = show(page([]), { ...adapters(), scroll: { read, write } })
+    const scroll = wrapper.get<HTMLElement>('.cdp-content')
+    expect(read).toHaveBeenCalledExactlyOnceWith('test')
+    expect(scroll.element.scrollTop).toBe(120)
+    scroll.element.scrollTop = 180
+    await scroll.trigger('scroll')
+    expect(write).toHaveBeenCalledExactlyOnceWith('test', 180)
+    await wrapper.setProps({ config: { ...page([]), blocks: [] } })
+    expect(wrapper.get('.t-empty').text()).toBe('empty')
+})
+
+it('validates a native Form and shows service field errors before letting the user retry', async () => {
+    const submit = vi.fn<(data: FormData) => FormWriteResult>((data) => (data.text === 'Reserved name' ? { ok: false, error: 'Rename failed', fields: { text: 'Already in use' } } : { ok: true }))
+    const config: PageConfig = {
+        ...page([]),
+        navbar: { title: 'Form', right: { kind: 'text', label: 'Save', actionId: 'fixture-submit' } },
+        blocks: [
+            {
+                id: 'form',
+                kind: 'form',
+                form: {
+                    id: 'validated',
+                    title: 'Validated editor',
+                    fields: [{ kind: 'text', name: 'text', label: 'Name' }],
+                    initial: { text: '' },
+                    rules: { text: [{ required: true, message: 'Name is required' }] },
+                    submitActionId: 'fixture-submit',
+                },
+            },
+        ],
+        actions: { 'fixture-submit': { kind: 'form', execute: submit } },
+    }
+    const wrapper = show(config)
+    const input = wrapper.get<HTMLInputElement>('input[name=text]')
+    const save = wrapper.get('.t-navbar__right button')
+    const scrollToError = vi.fn<(options: ScrollIntoViewOptions) => void>()
+    Object.defineProperty(wrapper.get('.t-form__item').element, 'scrollIntoView', { value: scrollToError })
+    await save.trigger('click')
+    await flushPromises()
+    expect(wrapper.text()).toContain('Name is required')
+    expect(scrollToError).toHaveBeenCalled()
+    expect(submit).not.toHaveBeenCalled()
+    await input.setValue('Reserved name')
+    await save.trigger('click')
+    await flushPromises()
+    expect(wrapper.text()).toContain('Already in use')
+    expect(wrapper.get('[role=alert]').text()).toBe('Rename failed')
+    expect(input.element.value).toBe('Reserved name')
+    await input.setValue('Available name')
+    await save.trigger('click')
+    await flushPromises()
+    expect(submit.mock.calls.map(([value]) => value.text)).toEqual(['Reserved name', 'Available name'])
+    expect(wrapper.text()).not.toContain('Already in use')
+})
+
+it('submits a compact dialog Form locally and closes only after confirmed success', async () => {
+    const submit = vi.fn<(data: FormData) => { ok: true }>(() => ({ ok: true }))
+    const widget = widgetRegistry['form-dialog'].fixture('compact')
+    const dependencies = adapters()
+    const config: PageConfig = { ...page([widget]), actions: { 'fixture-submit': { kind: 'form', execute: submit } } }
+    const wrapper = show(config, dependencies)
+    const cell = wrapper.get('.t-cell')
+    await cell.trigger('click')
+    await flushPromises()
+    expect(document.querySelectorAll('.t-dialog .t-form__item')).toHaveLength(3)
+    clickDialogButton('cancel')
+    await flushPromises()
+    expect(submit).not.toHaveBeenCalled()
+    await cell.trigger('click')
+    await flushPromises()
+    clickDialogButton('confirm')
+    await flushPromises()
+    expect(submit).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ text: 'Example', number: 5, switch: true }), expect.anything())
+    expect(document.querySelector('.t-dialog')).toBeNull()
+    expect(dependencies.navigation.back).not.toHaveBeenCalled()
+})
+
+it('copies a read-only value and hides a revealed secret when its entry becomes invisible', async () => {
+    const visible = ref(true)
+    const dependencies = adapters()
+    const wrapper = show(page([widgetRegistry['copy-text'].fixture('copy'), { ...widgetRegistry.secret.fixture('secret'), visible: () => visible.value }]), dependencies)
+    const copy = wrapper.get('[data-testid=copy] .t-cell')
+    await copy.trigger('keydown', { key: 'Tab' })
+    expect(dependencies.browser.copy).not.toHaveBeenCalled()
+    await copy.trigger('keydown', { key: 'Enter' })
+    await flushPromises()
+    expect(dependencies.browser.copy).toHaveBeenCalledExactlyOnceWith('Example text')
+    expect(wrapper.get('[data-testid=copy] [role=status]').text()).toBe('copied')
+    const secret = () => wrapper.get('[data-testid=secret] .t-cell')
+    expect(secret().text()).not.toContain('demo-only')
+    await secret().trigger('click')
+    expect(secret().text()).toContain('demo-only')
+    visible.value = false
+    await nextTick()
+    expect(wrapper.find('[data-testid=secret]').exists()).toBe(false)
+    visible.value = true
+    await nextTick()
+    expect(secret().text()).not.toContain('demo-only')
+})
+
+it('cancels a read-only change when a setting is disabled during a pending write', async () => {
+    const disabled = ref(false)
+    const initial = widgetRegistry.text.fixture('pending-text')
+    let active: AbortSignal | undefined
+    const write = vi.fn<NonNullable<typeof initial.binding.write>>((_value, signal) => {
+        active = signal
+        return new Promise((resolve) => signal.addEventListener('abort', () => resolve({ ok: false, error: 'Canceled' }), { once: true }))
+    })
+    const wrapper = show(page([{ ...initial, disabled: () => disabled.value, binding: { ...initial.binding, write } }]))
+    await wrapper.get('.t-cell').trigger('click')
+    await flushPromises()
+    clickDialogButton('confirm')
+    await flushPromises()
+    expect(write).toHaveBeenCalledTimes(1)
+    expect(active?.aborted).toBe(false)
+    disabled.value = true
+    await flushPromises()
+    expect(active?.aborted).toBe(true)
+    expect(document.querySelector('.t-dialog')).toBeNull()
+    expect(wrapper.get('.t-cell').attributes('aria-disabled')).toBe('true')
+})
+
+it('switches native swipe panels, blocks tap-through and offers the same action from the keyboard', async () => {
+    const dependencies = adapters()
+    const execute = vi.fn<() => { ok: true }>(() => ({ ok: true }))
+    const config = page([widgetRegistry['swipe-navigation'].fixture('left'), widgetRegistry['swipe-action'].fixture('right')])
+    const wrapper = show({ ...config, actions: { ...config.actions, 'fixture-action': { execute } } }, dependencies)
+    const left = wrapper.get('[data-testid=left]')
+    const right = wrapper.get('[data-testid=right]')
+    for (const row of [left, right]) {
+        Object.defineProperty(row.get('.t-swipe-cell__right').element, 'clientWidth', { value: 100 })
+    }
+    async function drag(cell: Element, end: 'touchend' | 'touchcancel') {
+        function gesture(type: string, clientX: number) {
+            const event = new Event(type, { bubbles: true, cancelable: true })
+            const points = [{ clientX, clientY: 15 }]
+            Object.defineProperties(event, { touches: { value: points }, changedTouches: { value: points } })
+            cell.dispatchEvent(event)
+        }
+        gesture('touchstart', 200)
+        gesture('touchmove', 60)
+        gesture(end, 60)
+        await flushPromises()
+    }
+    const leftCell = left.get('.t-cell')
+    const rightCell = right.get('.t-cell')
+    const leftPanel = left.get('.cdp-swipe-actions')
+    const rightPanel = right.get('.cdp-swipe-actions')
+    await flushPromises()
+    await drag(leftCell.element, 'touchend')
+    expect(leftPanel.attributes('aria-hidden')).toBeUndefined()
+    await drag(rightCell.element, 'touchend')
+    expect(leftPanel.attributes('aria-hidden')).toBe('true')
+    expect(rightPanel.attributes('aria-hidden')).toBeUndefined()
+    await rightCell.trigger('click')
+    expect(execute).not.toHaveBeenCalled()
+    expect(rightPanel.attributes('aria-hidden')).toBe('true')
+    await drag(rightCell.element, 'touchcancel')
+    expect(rightPanel.attributes('aria-hidden')).toBe('true')
+    await drag(rightCell.element, 'touchend')
+    await rightPanel.get('button').trigger('click')
+    await flushPromises()
+    expect(execute).toHaveBeenCalledTimes(1)
+    await drag(leftCell.element, 'touchend')
+    await left.get('[role=group]').trigger('keydown', { key: 'Escape' })
+    expect(leftPanel.attributes('aria-hidden')).toBe('true')
+    await left.get('[role=group]').trigger('keydown', { key: 'ContextMenu' })
+    expect(dependencies.navigation.navigate).toHaveBeenCalledExactlyOnceWith({ name: 'widget-gallery' })
 })
 
 it('keeps grouped Skeletons local to each native List and retries initial and later failures', async () => {
@@ -240,9 +534,44 @@ it('keeps grouped Skeletons local to each native List and retries initial and la
     expect(loading.attributes('role')).toBeUndefined()
 })
 
+it('renders all registered native Skeleton layouts, including multiline and action placeholders', () => {
+    const examples = [
+        ['readonly', { template: 'S1' }],
+        ['textarea', { template: 'S2', description: true }],
+        ['avatar', { template: 'S3' }],
+        ['switch', { template: 'S4' }],
+        ['readonly-multiline', { template: 'S5', lines: 4 }],
+        ['navigation', { template: 'S6' }],
+    ] as const
+    const blocks = examples.map(([rowKind, layout]) => ({
+        kind: 'remote',
+        id: layout.template,
+        rowKind,
+        pagination: 'none',
+        skeleton: { count: 1, layout },
+        source: { load: () => new Promise<never>(() => undefined) },
+    }))
+    const config = { ...page([]), blocks }
+    assertPageConfig(config)
+    const wrapper = show(config)
+    for (const [id, elements] of [
+        ['S1', 2],
+        ['S2', 3],
+        ['S3', 4],
+        ['S4', 2],
+        ['S5', 5],
+        ['S6', 2],
+    ] as const) {
+        const skeleton = wrapper.get('[data-cdp-block=' + id + '] .cdp-skeleton')
+        expect(skeleton.attributes('aria-busy')).toBe('true')
+        expect(skeleton.findAll('.t-skeleton__row')).toHaveLength(elements)
+        expect(skeleton.findAll('[tabindex]')).toHaveLength(0)
+    }
+})
+
 it('runs active native action rows and routes via the browser and navigation adapters', async () => {
     const dependencies = adapters()
-    const action = vi.fn(() => ({ ok: true as const }))
+    const action = vi.fn<() => { ok: true }>(() => ({ ok: true }))
     const config = page(
         ['copy-text', 'navigation', 'external-link', 'action', 'danger-action', 'secret', 'download', 'share'].flatMap((kind) => {
             const entry = Object.entries(widgetRegistry).find(([id]) => id === kind)?.[1]
@@ -265,7 +594,7 @@ it('runs active native action rows and routes via the browser and navigation ada
     expect(action).toHaveBeenCalledTimes(1)
     await clickRow('danger-action')
     expect(action).toHaveBeenCalledTimes(1)
-    confirm()
+    clickDialogButton('confirm')
     await flushPromises()
     expect(action).toHaveBeenCalledTimes(2)
     await clickRow('download')
@@ -280,7 +609,7 @@ it('runs active native action rows and routes via the browser and navigation ada
 
 it('uses native Slider keyboard edits once per event and opens a structured readonly Collapse', async () => {
     const value = ref(40)
-    const write = vi.fn((next: number) => {
+    const write = vi.fn<(next: number, signal: AbortSignal) => { ok: true }>((next) => {
         value.value = next
         return { ok: true as const }
     })

@@ -41,7 +41,6 @@ declare module 'vue' {
     SettingsGroup: typeof import('./src/components/SettingsGroup.vue')['default']
     SettingsRow: typeof import('./src/components/SettingsRow.vue')['default']
     SettingsSection: typeof import('./src/components/SettingsSection.vue')['default']
-    SettingsSelection: typeof import('./src/components/SettingsSelection.vue')['default']
     SettingsTextEditor: typeof import('./src/components/SettingsTextEditor.vue')['default']
     TActionSheet: typeof import('tdesign-mobile-vue')['ActionSheet']
     TAvatar: typeof import('tdesign-mobile-vue')['Avatar']

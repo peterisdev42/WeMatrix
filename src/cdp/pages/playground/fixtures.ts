@@ -1,6 +1,6 @@
 import { ref, type Ref } from 'vue'
 import { createFormFixture, isWidgetKind, sampleOptions, widgetRegistry } from '@/cdp'
-import type { FormConfig, ListBlock, LocalText, NavigationTarget, PageAction, PageConfig, RemoteBlock, Scalar, SkeletonLayout, WidgetConfig, WidgetKind } from '@/cdp'
+import type { FormConfig, ListBlock, LocalText, NavigationTarget, PageAction, PageConfig, RemoteBlock, Scalar, SkeletonLayout, WidgetBinding, WidgetConfig, WidgetKind } from '@/cdp'
 
 export const playgroundLocation = (section?: string, scenario?: string): NavigationTarget => ({
     name: 'widget-gallery',
@@ -13,18 +13,18 @@ function navigation(id: string, label: LocalText, section?: string, scenario?: s
 const group = (id: string, title: LocalText, widgets: readonly WidgetConfig[]): ListBlock => ({ id, kind: 'group', title, widgets })
 const info = (id: string, label: LocalText, read: () => string): WidgetConfig<'readonly'> => ({ id, kind: 'readonly', label, binding: { read } })
 
-async function delay(ms: number, signal: AbortSignal) {
+export async function delay(ms: number, signal?: AbortSignal) {
     await new Promise<void>((resolve, reject) => {
-        signal.throwIfAborted()
+        signal?.throwIfAborted()
         const timer = window.setTimeout(() => {
-            signal.removeEventListener('abort', abort)
+            signal?.removeEventListener('abort', abort)
             resolve()
         }, ms)
         function abort() {
             window.clearTimeout(timer)
-            reject(signal.reason)
+            reject(signal?.reason)
         }
-        signal.addEventListener('abort', abort, { once: true })
+        signal?.addEventListener('abort', abort, { once: true })
     })
 }
 
@@ -93,7 +93,7 @@ function formCase(scenario: string): FormConfig {
     return config
 }
 
-export function playgroundPage(section: string, scenario: string, reset: () => void, activity: Ref<string>, refresh: Ref<number>, language: Ref<'en' | 'zh'>): PageConfig {
+export function playgroundPage(section: string, scenario: string, reset: () => void, activity: Ref<string>, refresh: Ref<number>, language: Ref<'en' | 'zh'>, theme: WidgetBinding<Scalar>): PageConfig {
     const result = { ok: true } as const
     const actions: Record<string, PageAction> = {
         reset: {
@@ -133,6 +133,15 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
                 return result
             },
         },
+        'fixture-form-error': { kind: 'form', execute: () => ({ ok: false, error: 'Example server rejected the form', fields: { text: 'This example name is unavailable' } }) },
+        'fixture-form-pending': {
+            kind: 'form',
+            async execute(_draft, { signal }) {
+                await delay(1200, signal)
+                activity.value = 'Form saved'
+                return result
+            },
+        },
         language: {
             execute: () => {
                 language.value = language.value === 'en' ? 'zh' : 'en'
@@ -151,6 +160,16 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
         actions,
     }
     const blocks: ListBlock[] = []
+    const themePreview: WidgetConfig<'action-sheet'> = {
+        kind: 'action-sheet',
+        id: 'preview-theme',
+        label: 'Preview theme',
+        binding: theme,
+        options: [
+            { id: 'light', label: 'Light', value: 'light' },
+            { id: 'dark', label: 'Dark', value: 'dark' },
+        ],
+    }
     switch (section) {
         case 'navbar':
             config.navbar.title = scenario === 'overflow-title' ? 'Configuration-driven pages with a long English title and 中文长标题示例' : 'Navbar'
@@ -199,34 +218,55 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
         case 'widget': {
             if (!isWidgetKind(scenario)) break
             const entry = widgetRegistry[scenario]
-            const fixtures: WidgetConfig[] = entry.states.map((state) => {
-                const id = state === 'default' ? entry.testId : `${entry.testId}-${state}`
-                const widget = entry.fixture(id, {
-                    disabled: state === 'disabled',
-                    readonly: state === 'readonly',
-                    empty: state === 'empty',
-                    write: async (signal) => {
-                        if (state === 'saving') await delay(900, signal)
-                        if (state === 'error') return { ok: false, error: 'Example write failed' }
-                        return result
-                    },
+            const fixtures: WidgetConfig[] = entry.states
+                .filter((state) => state !== 'light' && state !== 'dark' && state !== 'skeleton')
+                .map((state) => {
+                    const id = state === 'default' ? entry.testId : `${entry.testId}-${state}`
+                    const fixture = entry.fixture(id, {
+                        disabled: state === 'disabled',
+                        readonly: state === 'readonly',
+                        empty: state === 'empty',
+                        write: async (signal) => {
+                            if (state === 'saving') await delay(900, signal)
+                            if (state === 'error') return { ok: false, error: 'Example write failed' }
+                            return result
+                        },
+                    })
+                    const widget = state === 'default' || state === 'description' || state === 'long-text' ? fixture : { ...fixture, labelKey: undefined, label: `${typeof fixture.label === 'string' ? fixture.label : scenario} · ${state}` }
+                    if (state === 'icon') return { ...widget, icon: 'edit' }
+                    if (state === 'description') return { ...widget, description: 'Description for this row' }
+                    if (state === 'long-text') return { ...widget, labelKey: undefined, label: 'A long Widget title for testing wrapping 适用于测试换行的长中文控件标题' }
+                    if (state === 'disabled') return { ...widget, disabled: true, disabledReason: 'Example disabled setting' }
+                    if (widget.kind === 'readonly-collapse' && state === 'expanded') return { ...widget, defaultExpanded: true, binding: { read: () => ({ items: [{ label: 'Item', value: 'Detail' }] }) } }
+                    if (state === 'invalid') {
+                        if (widget.kind === 'text' || widget.kind === 'textarea' || widget.kind === 'password') return { ...widget, editor: { validate: (value: string) => (value.length < 2 ? 'Enter at least two characters' : undefined) } }
+                        if (widget.kind === 'number') return { ...widget, min: 0, max: 10 }
+                        if (widget.kind === 'file-upload' || widget.kind === 'image-upload' || widget.kind === 'avatar-upload') return { ...widget, maxSizeBytes: 32 }
+                    }
+                    if (widget.kind === 'form-dialog' && (state === 'error' || state === 'saving' || state === 'pending')) {
+                        return { ...widget, form: { ...widget.form, submitActionId: state === 'error' ? 'fixture-form-error' : 'fixture-form-pending' } }
+                    }
+                    if (widget.kind === 'copy-text' && (state === 'error' || state === 'pending')) return { ...widget, binding: { read: () => (state === 'error' ? 'Copy failure example' : 'Slow copy example') } }
+                    if (widget.kind === 'external-link' && (state === 'error' || state === 'pending')) return { ...widget, url: 'https://example.com/' + state }
+                    if (widget.kind === 'navigation' && !widget.accountAvatar && (state === 'error' || state === 'pending')) return { ...widget, target: playgroundLocation('navigation-' + state) }
+                    if ('equivalent' in widget) {
+                        const actions = widget.actions.map((action) => ({
+                            ...action,
+                            ...(state === 'error' || state === 'pending' ? { actionId: state === 'error' ? 'fixture-error' : 'fixture-pending' } : {}),
+                            ...(state === 'cancel' ? { confirmation: { title: 'Remove example entry?', message: 'This removes only the local example entry.' } } : {}),
+                        }))
+                        if (widget.kind === 'swipe-form-page') return { ...widget, actions, equivalent: playgroundLocation('actions'), target: playgroundLocation('form', state === 'error' ? 'server-error' : state === 'saving' || state === 'pending' ? 'submit-pending' : state === 'invalid' ? 'validation' : 'page') }
+                        return { ...widget, actions, equivalent: playgroundLocation('actions') }
+                    }
+                    if ((state === 'error' || state === 'pending') && 'actionId' in widget) {
+                        return { ...widget, actionId: state === 'error' ? 'fixture-error' : 'fixture-pending' }
+                    }
+                    if ((state === 'error' || state === 'pending') && 'actions' in widget) {
+                        return { ...widget, actions: widget.actions.map((action) => ({ ...action, actionId: state === 'error' ? 'fixture-error' : 'fixture-pending' })) }
+                    }
+                    if (widget.kind === 'form-page') return { ...widget, target: playgroundLocation('form', state === 'error' ? 'server-error' : state === 'saving' || state === 'pending' ? 'submit-pending' : state === 'invalid' ? 'validation' : 'page') }
+                    return widget
                 })
-                if (state === 'icon') return { ...widget, icon: 'edit' }
-                if (state === 'description') return { ...widget, description: 'Description for this row' }
-                if (state === 'long-text') return { ...widget, labelKey: undefined, label: 'A long Widget title for testing wrapping 适用于测试换行的长中文控件标题' }
-                if (state === 'disabled') return { ...widget, disabled: true, disabledReason: 'Example disabled setting' }
-                if (widget.kind === 'readonly-collapse' && state === 'expanded') return { ...widget, defaultExpanded: true, binding: { read: () => ({ items: [{ label: 'Item', value: 'Detail' }] }) } }
-                if (widget.kind === 'text' && state === 'invalid') return { ...widget, editor: { validate: (value: string) => (value.length < 2 ? 'Enter at least two characters' : undefined) } }
-                if ((state === 'error' || state === 'pending') && 'actionId' in widget) {
-                    return { ...widget, actionId: state === 'error' ? 'fixture-error' : 'fixture-pending' }
-                }
-                if ((state === 'error' || state === 'pending') && 'actions' in widget) {
-                    return { ...widget, actions: widget.actions.map((action) => ({ ...action, actionId: state === 'error' ? 'fixture-error' : 'fixture-pending' })) }
-                }
-                if (widget.kind === 'form-page' || widget.kind === 'swipe-form-page') return { ...widget, target: playgroundLocation('form', 'page') }
-                if ('equivalent' in widget) return { ...widget, equivalent: playgroundLocation('actions') }
-                return widget
-            })
             if (scenario === 'text')
                 fixtures.push({
                     ...widgetRegistry.text.fixture('cdp-text-with-editor-description'),
@@ -250,7 +290,7 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
                     },
                 })
             }
-            blocks.push(group('fixtures', scenario, fixtures))
+            blocks.push(group('fixtures', scenario, [themePreview, ...fixtures]))
             blocks.push(remote('skeleton-' + scenario, scenario, 'skeleton', false, () => refresh.value))
             break
         }
@@ -294,11 +334,14 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
                 blocks.push(group('swipe-runtime', 'Swipe examples', [...widgets, navigation('actions', 'Actions without swiping', 'actions')]))
             } else {
                 const text = widgetRegistry.text.fixture('runtime-text', { disabled: scenario === 'disabled', readonly: scenario === 'readonly', write: async () => (scenario === 'error' ? { ok: false, error: 'Example write failed' } : result) })
-                blocks.push(group('runtime-binds', 'Binding example', [scenario === 'long-text' ? { ...text, labelKey: undefined, label: 'Long English title and 中文标题用于验证小屏幕上的换行行为' } : text]))
+                blocks.push(group('runtime-binds', 'Binding example', scenario === 'long-text' ? [themePreview, { ...text, labelKey: undefined, label: 'Long English title and 中文标题用于验证小屏幕上的换行行为' }] : [text]))
             }
             break
         case 'actions':
             blocks.push(group('actions', 'Actions', [widgetRegistry['action-menu'].fixture('equivalent-actions')]))
+            break
+        case 'navigation-pending':
+            blocks.push(group('navigation-result', 'Navigation', [info('navigation-complete', 'Result', () => 'Navigation completed')]))
             break
         default:
             blocks.push(group('categories', 'Examples', [navigation('navbar', 'Navbar', 'navbar'), navigation('list', 'List', 'list'), navigation('widgets', 'Widget Catalog', 'widgets'), navigation('form', 'Form', 'form'), navigation('runtime', 'Runtime', 'runtime')]))

@@ -38,9 +38,13 @@ Pass a getter for a reactive value such as a translated Navbar title. Use `label
 
 Remote blocks have a fixed row kind, a Skeleton layout, and a `DataSource` accepting a cursor, query, and AbortSignal. One native List footer per cursor-paginated block exposes load more. A data source returns its next cursor or null to mark completion.
 
+Business bindings own the committed state. CDP owns editor drafts, prevents duplicate writes while a request is pending, and presents errors at the row or field. A failed write keeps the committed value and allows the user to correct the draft. If a request can outlive a row, its binding should respect the supplied AbortSignal. An unsuccessful page form action can return field errors by name in addition to the form error message.
+
 ## Verification
 
 - `npm run cdp:check` checks type contracts and module dependencies.
 - `npm run cdp:test -- -t 'CDP fail-closed'` runs a focused CDP unit group.
 - `npm run cdp:docs` regenerates the catalog. `npm run cdp:docs:check` verifies the generated content.
-- `npm run test:e2e -- --project=chromium --grep '<feature>'` runs a focused Playwright group in headless Chromium.
+- `npm run cdp:e2e -- cdp-playground.spec.ts --project=chromium --grep '<feature>'` runs a focused Playground group in headless Chromium. Use `cdp-settings.spec.ts` for the ordinary settings group.
+- `npm run test:e2e -- --project=chromium --grep '<feature>'` runs a focused application regression group in headless Chromium.
+- `npm run cdp:accept` runs the full acceptance sequence and writes the JSON report and command logs under `artifacts/cdp/acceptance/`.

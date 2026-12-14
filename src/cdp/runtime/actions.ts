@@ -37,6 +37,6 @@ export interface NavigationAdapter {
 
 export interface BrowserAdapter {
     copy: (value: string) => Promise<void>
-    open: (url: URL) => void
+    open: (url: URL) => void | Promise<void>
     canShare: () => boolean
 }

@@ -52,11 +52,11 @@ async function run(id, args, gates, { timeoutMs = 240_000, env = {}, command = '
     return outcome
 }
 
-async function browser(id, script, gates) {
+async function browser(id, script, gates, files = []) {
     const listed = join(directory, id + '-list.json')
     const executed = join(directory, id + '-run.json')
-    await run(id + '-discovery', ['run', script, '--', '--list', '--project=chromium', '--reporter=json'], gates, { env: { PLAYWRIGHT_JSON_OUTPUT_FILE: listed } })
-    const outcome = await run(id, ['run', script, '--', '--project=chromium', '--retries=0', '--workers=4', '--reporter=json'], gates, {
+    await run(id + '-discovery', ['run', script, '--', ...files, '--list', '--project=chromium', '--reporter=json'], gates, { env: { PLAYWRIGHT_JSON_OUTPUT_FILE: listed } })
+    const outcome = await run(id, ['run', script, '--', ...files, '--project=chromium', '--retries=0', '--workers=4', '--reporter=json'], gates, {
         env: { PLAYWRIGHT_JSON_OUTPUT_FILE: executed }, timeoutMs: 480_000,
     })
     const measured = checkBrowser(json(executed), ['chromium'], { listed: playwrightCases(json(listed)) })
@@ -75,14 +75,16 @@ if (process.platform !== 'darwin') {
     await run('catalog', ['run', 'cdp:docs:check'], ['G1', 'G5'])
     await run('type-check', ['run', 'type-check'], ['G5'])
     await run('build', ['run', 'build'], ['G2', 'G5'])
+    await run('cdp-unit', ['run', 'cdp:test'], ['G1', 'G2', 'G5'])
     await run('cdp-unit-coverage', [
         'run', 'cdp:test', '--', '--coverage',
         '--coverage.include=src/cdp/**/*.{ts,vue}', '--coverage.exclude=src/cdp/pages/**', '--coverage.exclude=src/cdp/__tests__/**',
         '--coverage.thresholds.statements=90', '--coverage.thresholds.lines=90', '--coverage.thresholds.functions=90', '--coverage.thresholds.branches=85',
         '--coverage.reporter=text', '--coverage.reporter=json-summary', '--coverage.reportsDirectory=' + join(directory, 'coverage'),
-    ], ['G1', 'G2', 'G5'])
+    ], ['G5'])
     evidence.coverage = json(join(directory, 'coverage', 'coverage-summary.json'))?.total ?? null
-    await browser('cdp-e2e', 'cdp:e2e', ['G3', 'G4', 'G5'])
+    await browser('cdp-playground-e2e', 'cdp:e2e', ['G3', 'G5'], ['cdp-playground.spec.ts'])
+    await browser('cdp-settings-e2e', 'cdp:e2e', ['G4', 'G5'], ['cdp-settings.spec.ts'])
     await run('application-unit', ['run', 'test:unit', '--', '--run'], ['G5'])
     await browser('application-e2e', 'test:e2e', ['G5'])
     await run('mcr-unit', ['run', 'mcr:test'], ['G5'])

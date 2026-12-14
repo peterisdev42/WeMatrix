@@ -42,6 +42,7 @@ const loading = computed(() => {
     if (state.value === 'error' && rows.value.length) {
         return () => h('div', { role: 'alert' }, [h('span', error.value), h(Button, { size: 'small', variant: 'text', onClick: retry }, () => t('cdp.retry'))])
     }
+    return undefined
 })
 
 function key(event: KeyboardEvent) {

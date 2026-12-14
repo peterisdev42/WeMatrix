@@ -49,6 +49,8 @@ const direct = computed(() => {
         case 'rate':
         case 'segmented':
             return props.widget
+        default:
+            return undefined
     }
 })
 const slider = computed(() => direct.value?.kind === 'slider' || direct.value?.kind === 'range-slider')
@@ -57,10 +59,12 @@ const avatar = computed<AvatarValue | undefined>(() => {
     if (widget.kind === 'avatar') return widget.binding.read()
     if (widget.kind === 'swipe-avatar' || widget.kind === 'avatar-upload') return resolveValue(widget.avatar)
     if (widget.kind === 'navigation' && widget.accountAvatar) return resolveValue(widget.accountAvatar)
+    return undefined
 })
 const status = computed(() => {
     const widget = props.widget
     if (widget.kind === 'status' || widget.kind === 'swipe-status') return widget.binding.read()
+    return undefined
 })
 const tag = computed(() => (props.widget.kind === 'tag' ? props.widget.binding.read() : undefined))
 const noteIcon = computed(() => {
@@ -75,6 +79,8 @@ const noteIcon = computed(() => {
             return 'download'
         case 'share':
             return 'share'
+        default:
+            return undefined
     }
 })
 const arrow = computed(() => {
@@ -88,10 +94,11 @@ const href = computed(() => {
             const url = new URL(resolveValue(widget.url))
             if (url.protocol === 'https:' || url.protocol === 'http:') return url.href
         } catch {
-            return
+            return undefined
         }
     }
     if ('target' in widget) return runtime.adapters.value.navigation.href?.(widget.target)
+    return undefined
 })
 const unavailable = computed(() => {
     if (!props.disabled) return ''

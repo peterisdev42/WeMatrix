@@ -14,7 +14,7 @@ function editorValue(value: unknown): EditorValue {
 const editableKinds = Object.entries(widgetRegistry).filter(([, entry]) => entry.renderer === 'control' || entry.renderer === 'editor')
 describe('each editable Widget binding', () => {
     it.each(editableKinds)('routes %s to the registered value writer and rejects a value from the wrong kind', async (_kind, entry) => {
-        const write = vi.fn(async () => ({ ok: true as const }))
+        const write = vi.fn<(signal: AbortSignal) => Promise<{ ok: true }>>(async () => ({ ok: true }))
         const fixture = entry.fixture(entry.testId, { write })
         const scope = effectScope()
         const model = scope.run(() =>
@@ -43,7 +43,7 @@ describe('each editable Widget binding', () => {
         const finished = new Promise<void>((resolve) => {
             settle = resolve
         })
-        const invoke = vi.fn(async (value: string, signal: AbortSignal) => {
+        const invoke = vi.fn<(value: string, signal: AbortSignal) => Promise<{ ok: false; error: string } | { ok: true; value: string }>>(async (value, signal) => {
             await finished
             return signal.aborted ? { ok: false as const, error: 'Canceled' } : { ok: true as const, value }
         })
