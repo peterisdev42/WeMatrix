@@ -55,12 +55,13 @@ async function run(id, args, gates, { timeoutMs = 240_000, env = {}, command = '
 async function browser(id, script, gates, files = []) {
     const listed = join(directory, id + '-list.json')
     const executed = join(directory, id + '-run.json')
+    const output = join(directory, id + '-attachments')
     await run(id + '-discovery', ['run', script, '--', ...files, '--list', '--project=chromium', '--reporter=json'], gates, { env: { PLAYWRIGHT_JSON_OUTPUT_FILE: listed } })
-    const outcome = await run(id, ['run', script, '--', ...files, '--project=chromium', '--retries=0', '--workers=4', '--reporter=json'], gates, {
+    const outcome = await run(id, ['run', script, '--', ...files, '--project=chromium', '--retries=0', '--workers=4', '--reporter=json', '--output=' + output], gates, {
         env: { PLAYWRIGHT_JSON_OUTPUT_FILE: executed }, timeoutMs: 480_000,
     })
     const measured = checkBrowser(json(executed), ['chromium'], { listed: playwrightCases(json(listed)) })
-    evidence[id] = { discovered: playwrightCases(json(listed)).length, executed: measured.cases.length, errors: measured.errors }
+    evidence[id] = { discovered: playwrightCases(json(listed)).length, executed: measured.cases.length, errors: measured.errors, attachments: relative(directory, output) }
     if (outcome.exitCode === 0 && measured.errors.length) tests[id].status = 'FAIL'
     write()
 }
