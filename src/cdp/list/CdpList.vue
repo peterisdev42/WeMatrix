@@ -59,4 +59,12 @@ function saved() {
 .cdp-list > :deep(.cdp-remote) {
     margin-bottom: 12px;
 }
+.cdp-list :deep(.cdp-cell--segmented .t-cell__title) {
+    flex: 1 1 0;
+    min-width: 0;
+}
+.cdp-list :deep(.cdp-cell--segmented .t-cell__note) {
+    flex: 2 1 0;
+    min-width: 0;
+}
 </style>

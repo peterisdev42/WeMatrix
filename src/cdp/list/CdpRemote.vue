@@ -8,10 +8,10 @@
             </Empty>
         </template>
         <CdpGroup v-else-if="block.group && (state === 'initial' || rows.length)" v-bind="block.group">
-            <CdpSkeleton v-if="state === 'initial'" v-bind="block.skeleton" />
+            <CdpSkeleton v-if="state === 'initial'" v-bind="block.skeleton" :row-kind="block.rowKind" />
             <WidgetRenderer v-for="row in rows" v-else :key="row.id" :widget="row" />
         </CdpGroup>
-        <CdpSkeleton v-else-if="state === 'initial'" v-bind="block.skeleton" />
+        <CdpSkeleton v-else-if="state === 'initial'" v-bind="block.skeleton" :row-kind="block.rowKind" />
         <WidgetRenderer v-for="row in rows" v-else-if="rows.length" :key="row.id" :widget="row" />
         <Empty v-else :description="t('cdp.empty')" />
     </List>

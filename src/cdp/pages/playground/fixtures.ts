@@ -53,7 +53,8 @@ function remote<K extends WidgetKind>(id: string, kind: K, scenario: RemoteScena
                         ? []
                         : ['a', 'b'].map((letter) => {
                               const fixture = widgetRegistry[kind].fixture(`${id}-${cursor ?? 'first'}-${letter}`)
-                              return { ...fixture, labelKey: undefined, label: `${id} ${cursor ?? 'first'} ${letter}`, description: layout.description ? 'Example description' : undefined }
+                              const label = kind === 'segmented' ? `Mode ${letter}` : `${id} ${cursor ?? 'first'} ${letter}`
+                              return { ...fixture, labelKey: undefined, label, description: layout.description ? 'Example description' : undefined }
                           })
                 return { items, nextCursor: paginate && !cursor ? 'second' : null }
             },

@@ -55,7 +55,7 @@ function change(next: Array<string | number>) {
     display: block;
     margin-top: 4px;
     color: var(--td-text-color-secondary);
-    font-size: 12px;
+    font: var(--td-cell-description-font, var(--td-font-body-medium));
 }
 .cdp-collapse :deep(.t-collapse-panel__header:focus-visible) {
     outline: 2px solid var(--td-brand-color);

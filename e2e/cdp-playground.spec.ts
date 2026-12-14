@@ -321,6 +321,23 @@ test('matches six native Skeleton layouts to the loaded Cells without replacing 
     expect(await measure(page.locator('.cdp-remote .cdp-widget .t-cell'))).toEqual(placeholders)
 })
 
+test('keeps the registered control and Collapse Skeleton heights equal to their loaded rows', async ({ page }) => {
+    test.setTimeout(60_000)
+    await page.setViewportSize({ width: 390, height: 844 })
+    const measure = (row: Element) => {
+        const { width, height } = row.getBoundingClientRect()
+        return { width, height }
+    }
+    for (const kind of ['stepper', 'switch', 'checkbox', 'segmented', 'slider', 'range-slider', 'rate', 'readonly-collapse']) {
+        await open(page, 'widget', kind)
+        const waiting = page.locator('.cdp-remote .cdp-skeleton .t-cell').first()
+        const loaded = page.locator('.cdp-remote .cdp-widget .t-cell').first()
+        const before = await waiting.evaluate(measure)
+        const after = await loaded.evaluate(measure)
+        expect(after, kind).toEqual(before)
+    }
+})
+
 test('operates each native selector from its FormItem before saving the standalone draft', async ({ page }) => {
     await open(page, 'form', 'all-formfields')
     const form = page.locator('.t-form')
