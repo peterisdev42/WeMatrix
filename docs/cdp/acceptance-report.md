@@ -1,10 +1,10 @@
 # WeMatrix CDP 验收报告
 
-**验收结果 `CDP_ACCEPTANCE_FAIL`**
+**验收结果 `CDP_ACCEPTANCE_PASS`**
 
 执行环境为 macOS 27.0 (26A428) arm64、Node v26.15.0、npm 11.21.3、锁定 TDesign Mobile Vue 1.17.2、Playwright 1.65.1。自动化使用无头 Chromium。开发期间按受影响功能执行测试，完整验收保留原 MCR 独立场景、单次执行、变异、业务和像素门禁。
 
-起始基线为 `1dc59b0bd8412f0c2cb9b54fc8205e549bdec2c3`。本报告测得的候选代码为 `250bb0d256eadd07d8cc35292a487eec32f287fd`，同步时的远端 main 为 `31c2aa9b0563d60ad7b464d45d54eb7c684189d4`。命令、输入指纹、日志、浏览器发现和实际执行、各阶段状态见 [report.json](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/report.json)。
+起始基线为 `1dc59b0bd8412f0c2cb9b54fc8205e549bdec2c3`。本报告测得的候选代码为 `a3cd8978be76ce73b49fc87302d6092692fa30e9`，验收前同步的远端 main 为 `3d3f82d4a872bc4548918095d1804e3fc00970f8`。验收前后的输入指纹一致。命令、输入指纹、日志、浏览器发现和实际执行、各阶段状态见 [report.json](../../artifacts/cdp/acceptance/2026-12-14T06-28-26.044Z-3BRJ7Z/report.json)。
 
 ## 阶段结果
 
@@ -13,11 +13,11 @@
 | G0 | PASS |
 | G1 | PASS |
 | G2 | PASS |
-| G3 | FAIL |
+| G3 | PASS |
 | G4 | PASS |
-| G5 | FAIL |
+| G5 | PASS |
 
-G0 在 SPEC 1.0 时记录了真实 API 和业务契约冲突，维护者已批准并复验 1.1。G1 契约、G2 核心、G3 Playground、G4 设置迁移和 G5 验收分阶段提交。最初的全量候选 `db12fd1` 发现覆盖率、静态检查及浏览器回归失败。候选 `250bb0d` 已达到严格核心覆盖率、通过通用 115 项及独立 MCR UI 98 项。该候选仍暴露 Picker 取消按钮定位器歧义，保留其原始失败日志。
+G0 在 SPEC 1.0 时记录了真实 API 和业务契约冲突，维护者已批准并复验 1.1。G1 契约、G2 核心、G3 Playground、G4 设置迁移和 G5 验收分阶段提交。最初的全量候选 `db12fd1` 发现覆盖率、静态检查及浏览器回归失败。候选 `250bb0d` 达到严格核心覆盖率并通过应用和 MCR 回归，Playground 一项因 Picker 取消按钮定位器歧义失败。候选 `2ea5b37` 修正定位器后通过全量。随后对各 S4 直接控件逐一实测，修复占位与加载完成后的高度和位置差异。当前候选包含这项修复。
 
 ## A01–A24
 
@@ -27,54 +27,56 @@ G0 在 SPEC 1.0 时记录了真实 API 和业务契约冲突，维护者已批�
 | A02 | PASS | 依赖和循环检查。对同步后的远端 main 计算差异，MCR 业务源码无改动。 |
 | A03 | PASS | 锁定原生导出和行为探针，局部 TimePicker 声明复验，真实控件组合。见 [API 核查](tdesign-api-audit.md)。 |
 | A04 | PASS | 独立 oracle 验证 51/51 Widget、组合、提交及未知 kind 拒绝。 |
-| A05 | FAIL | 24/24 FormField、原生 FormItem、原生输入和选择器操作。 |
+| A05 | PASS | 24/24 FormField、原生 FormItem、原生输入和选择器操作。 |
 | A06 | PASS | 独立负例拒绝非法组合、注入式配置键、重复 ID、缺 binding 和不合法 action。 |
-| A07 | FAIL | 原生 Navbar 返回、文案、按钮、禁用、重复提交保护、可访问名称与安全区。 |
-| A08 | FAIL | 原生混合 List，两个独立数据源，load-more 和滚动事件。 |
-| A09 | FAIL | 初次和后续错误、重试、空态、结束、刷新、重复请求和游标、取消和乱序响应。 |
-| A10 | FAIL | 原生六种 Skeleton、局部占位、静态内容保留、分页保留数据。六种代表布局的真实宽高与分隔线比较。 |
-| A11 | FAIL | 五类原生 SwipeCell、键盘等价操作、取消与危险确认。375/390/768px 深浅主题的闭合几何和样式。 |
-| A12 | FAIL | 原生输入示例 DOM 与样式对照，确认、取消、失败保留草稿、数字验证和遮蔽密码。 |
-| A13 | FAIL | 原生选择器、确认和取消、动态选项、单/多列、时间模式、颜色与滑块一次释放写入。 |
-| A14 | FAIL | 只读 Cell、单 Cell Collapse 展开/收起、纯文本和结构化内容、secret 显示和卸载清除。 |
-| A15 | FAIL | 全部字段、三类表单入口和表单 block，原生必填和跨字段验证、字段服务错误、dirty 返回、Navbar 提交。 |
-| A16 | FAIL | 立即写入、草稿、错误保留、权限撤回和过期请求。核心覆盖率 语句 93.72%、分支 85.04%、函数 95.49%、行 96.84%。 |
-| A17 | FAIL | 51/51 Widget 可达，校验全部声明状态的实例、浅深主题、Skeleton 和操作用例。24/24 FormField 可达。 |
+| A07 | PASS | 原生 Navbar 返回、文案、按钮、禁用、重复提交保护、可访问名称与安全区。 |
+| A08 | PASS | 原生混合 List，两个独立数据源，load-more 和滚动事件。 |
+| A09 | PASS | 初次和后续错误、重试、空态、结束、刷新、重复请求和游标、取消和乱序响应。 |
+| A10 | PASS | 原生六种 Skeleton、局部占位、静态内容保留、分页保留数据。六种代表布局与 S4 各直接控件及 Collapse 的真实宽高比较，并校验原生分隔线。 |
+| A11 | PASS | 五类原生 SwipeCell、键盘等价操作、取消与危险确认。375/390/768px 深浅主题的闭合几何和样式。 |
+| A12 | PASS | 原生输入示例 DOM 与样式对照，确认、取消、失败保留草稿、数字验证和遮蔽密码。 |
+| A13 | PASS | 原生选择器、确认和取消、动态选项、单/多列、时间模式、颜色与滑块一次释放写入。 |
+| A14 | PASS | 只读 Cell、单 Cell Collapse 展开/收起、纯文本和结构化内容、secret 显示和卸载清除。 |
+| A15 | PASS | 全部字段、三类表单入口和表单 block，原生必填和跨字段验证、字段服务错误、dirty 返回、Navbar 提交。 |
+| A16 | PASS | 立即写入、草稿、错误保留、权限撤回和过期请求。核心覆盖率为语句 93.52%、分支 85.56%、函数 95.26%、行 96.54%。 |
+| A17 | PASS | 51/51 Widget 可达，校验全部声明状态的实例、浅深主题、Skeleton 和操作用例。24/24 FormField 可达。 |
 | A18 | PASS | 普通设置逐路由逐行、诊断、预览许可、兼容入口和原业务回归。见 [迁移清单](settings-migration-inventory.md)。 |
 | A19 | PASS | 单元、独立浏览器及三层原有聚合门禁。各层 JSON 从 CDP 机器报告定位。 |
 | A20 | PASS | 应用、登录、聊天、Timeline 和历史回退回归，房间和空间继续 VirtualList。 |
-| A21 | FAIL | 真实键盘、触摸、焦点、ARIA、禁用状态和取消关闭。 |
-| A22 | FAIL | 375/390/768px 深浅主题截图、长中文英文、边界和单一导航。截图由 Playwright 作为附件保留。 |
+| A21 | PASS | 真实键盘、触摸、焦点、ARIA、禁用状态和取消关闭。 |
+| A22 | PASS | 375/390/768px 深浅主题截图、长中文英文、边界和单一导航。截图由 Playwright 作为附件保留。 |
 | A23 | PASS | SPEC、两级 AGENTS、README、自动生成 Catalog、复核报告和迁移清单。 |
 | A24 | PASS | CDP 差异无 CLA、法律文件、锁文件及 MCR 业务改动。合入的 CLA 提交来自远端 main。Legacy Widget V2 用独立回归夹具。 |
 
 ## 命令与实跑
 
+`npm run cdp:accept` 完整执行，退出码为 0。以下记录包括原有 MCR 聚合的实际子命令。
+
 | 检查 | 状态 | 退出码 | 命令 | 证据 |
 |---|---|---|---|---|
-| native-api | PASS | 0 | `node docs/cdp/evidence/probe-native.mjs` | [native-api.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/native-api.log)  |
-| tdesign-mode-type | PASS | 0 | `npm exec -- tsc --ignoreConfig --strict --noEmit --skipLibCheck --module esnext --moduleResolution bundler docs/cdp/evidence/probe-approved-time-mode.ts` | [tdesign-mode-type.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/tdesign-mode-type.log)  |
-| architecture-contract | PASS | 0 | `npm run cdp:check` | [architecture-contract.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/architecture-contract.log)  |
-| catalog | PASS | 0 | `npm run cdp:docs:check` | [catalog.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/catalog.log)  |
-| type-check | PASS | 0 | `npm run type-check` | [type-check.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/type-check.log)  |
-| build | PASS | 0 | `npm run build` | [build.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/build.log)  |
-| cdp-unit | PASS | 0 | `npm run cdp:test` | [cdp-unit.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/cdp-unit.log) 7 passed，179 passed |
-| cdp-unit-coverage | PASS | 0 | `npm --coverage.reportsDirectory=〈该次验收目录〉 run cdp:test -- --coverage --coverage.include=src/cdp/**/*.{ts,vue} --coverage.exclude=src/cdp/pages/** --coverage.exclude=src/cdp/__tests__/** --coverage.thresholds.statements=90 --coverage.thresholds.lines=90 --coverage.thresholds.functions=90 --coverage.thresholds.branches=85 --coverage.reporter=text --coverage.reporter=json-summary` | [cdp-unit-coverage.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/cdp-unit-coverage.log) 7 passed，179 passed |
-| cdp-playground-e2e-discovery | PASS | 0 | `npm run cdp:e2e -- cdp-playground.spec.ts --list --project=chromium --reporter=json` | [cdp-playground-e2e-discovery.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/cdp-playground-e2e-discovery.log)  |
-| cdp-playground-e2e | FAIL | 1 | `npm --output=〈该次验收目录〉 run cdp:e2e -- cdp-playground.spec.ts --project=chromium --retries=0 --workers=4 --reporter=json` | [cdp-playground-e2e.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/cdp-playground-e2e.log) 1 failed，16 passed |
-| cdp-settings-e2e-discovery | PASS | 0 | `npm run cdp:e2e -- cdp-settings.spec.ts --list --project=chromium --reporter=json` | [cdp-settings-e2e-discovery.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/cdp-settings-e2e-discovery.log)  |
-| cdp-settings-e2e | PASS | 0 | `npm --output=〈该次验收目录〉 run cdp:e2e -- cdp-settings.spec.ts --project=chromium --retries=0 --workers=4 --reporter=json` | [cdp-settings-e2e.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/cdp-settings-e2e.log) 3 passed |
-| application-unit | PASS | 0 | `npm run test:unit -- --run` | [application-unit.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/application-unit.log) 18 passed，482 passed |
-| application-e2e-discovery | PASS | 0 | `npm run test:e2e -- --list --project=chromium --reporter=json` | [application-e2e-discovery.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/application-e2e-discovery.log)  |
-| application-e2e | PASS | 0 | `npm --output=〈该次验收目录〉 run test:e2e -- --project=chromium --retries=0 --workers=4 --reporter=json` | [application-e2e.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/application-e2e.log) 115 passed |
-| mcr-unit | PASS | 0 | `npm run mcr:test` | [mcr-unit.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/mcr-unit.log) 5 passed，73 passed |
-| mcr-ui-unit | PASS | 0 | `npm run mcr-ui:test` | [mcr-ui-unit.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/mcr-ui-unit.log) 6 passed，154 passed |
-| mcr-ui-e2e | PASS | 0 | `npm run mcr-ui:e2e -- --project=chromium` | [mcr-ui-e2e.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/mcr-ui-e2e.log) 98 passed |
-| mcr-ia-accept | PASS | 0 | `npm run mcr-ia:accept` | [mcr-ia-accept.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/mcr-ia-accept.log)  |
-| mcr-widget-accept | PASS | — | `npm` | 从聚合 JSON 定位  |
-| mcr-ui-accept | PASS | — | `npm` | 从聚合 JSON 定位  |
+| native-api | PASS | 0 | `node docs/cdp/evidence/probe-native.mjs` | [native-api.log](../../artifacts/cdp/acceptance/2026-12-14T06-28-26.044Z-3BRJ7Z/native-api.log) |
+| tdesign-mode-type | PASS | 0 | `npm exec -- tsc --ignoreConfig --strict --noEmit --skipLibCheck --module esnext --moduleResolution bundler docs/cdp/evidence/probe-approved-time-mode.ts` | [tdesign-mode-type.log](../../artifacts/cdp/acceptance/2026-12-14T06-28-26.044Z-3BRJ7Z/tdesign-mode-type.log) |
+| architecture-contract | PASS | 0 | `npm run cdp:check` | [architecture-contract.log](../../artifacts/cdp/acceptance/2026-12-14T06-28-26.044Z-3BRJ7Z/architecture-contract.log) |
+| catalog | PASS | 0 | `npm run cdp:docs:check` | [catalog.log](../../artifacts/cdp/acceptance/2026-12-14T06-28-26.044Z-3BRJ7Z/catalog.log) |
+| type-check | PASS | 0 | `npm run type-check` | [type-check.log](../../artifacts/cdp/acceptance/2026-12-14T06-28-26.044Z-3BRJ7Z/type-check.log) |
+| build | PASS | 0 | `npm run build` | [build.log](../../artifacts/cdp/acceptance/2026-12-14T06-28-26.044Z-3BRJ7Z/build.log) |
+| cdp-unit | PASS | 0 | `npm run cdp:test` | [cdp-unit.log](../../artifacts/cdp/acceptance/2026-12-14T06-28-26.044Z-3BRJ7Z/cdp-unit.log) 8 个文件，232 项通过 |
+| cdp-unit-coverage | PASS | 0 | `npm run cdp:test -- --coverage --coverage.include='src/cdp/**/*.{ts,vue}' --coverage.exclude='src/cdp/pages/**' --coverage.exclude='src/cdp/__tests__/**' --coverage.thresholds.statements=90 --coverage.thresholds.lines=90 --coverage.thresholds.functions=90 --coverage.thresholds.branches=85 --coverage.reporter=text --coverage.reporter=json-summary --coverage.reportsDirectory=〈该次验收目录〉` | [cdp-unit-coverage.log](../../artifacts/cdp/acceptance/2026-12-14T06-28-26.044Z-3BRJ7Z/cdp-unit-coverage.log) 8 个文件，232 项通过 |
+| cdp-playground-e2e-discovery | PASS | 0 | `npm run cdp:e2e -- cdp-playground.spec.ts --list --project=chromium --reporter=json` | [cdp-playground-e2e-discovery.log](../../artifacts/cdp/acceptance/2026-12-14T06-28-26.044Z-3BRJ7Z/cdp-playground-e2e-discovery.log) |
+| cdp-playground-e2e | PASS | 0 | `npm run cdp:e2e -- cdp-playground.spec.ts --project=chromium --retries=0 --workers=4 --reporter=json --output=〈该次验收目录〉` | [cdp-playground-e2e.log](../../artifacts/cdp/acceptance/2026-12-14T06-28-26.044Z-3BRJ7Z/cdp-playground-e2e.log) 25 passed |
+| cdp-settings-e2e-discovery | PASS | 0 | `npm run cdp:e2e -- cdp-settings.spec.ts --list --project=chromium --reporter=json` | [cdp-settings-e2e-discovery.log](../../artifacts/cdp/acceptance/2026-12-14T06-28-26.044Z-3BRJ7Z/cdp-settings-e2e-discovery.log) |
+| cdp-settings-e2e | PASS | 0 | `npm run cdp:e2e -- cdp-settings.spec.ts --project=chromium --retries=0 --workers=4 --reporter=json --output=〈该次验收目录〉` | [cdp-settings-e2e.log](../../artifacts/cdp/acceptance/2026-12-14T06-28-26.044Z-3BRJ7Z/cdp-settings-e2e.log) 6 passed |
+| application-unit | PASS | 0 | `npm run test:unit -- --run` | [application-unit.log](../../artifacts/cdp/acceptance/2026-12-14T06-28-26.044Z-3BRJ7Z/application-unit.log) 19 个文件，535 项通过 |
+| application-e2e-discovery | PASS | 0 | `npm run test:e2e -- --list --project=chromium --reporter=json` | [application-e2e-discovery.log](../../artifacts/cdp/acceptance/2026-12-14T06-28-26.044Z-3BRJ7Z/application-e2e-discovery.log) |
+| application-e2e | PASS | 0 | `npm run test:e2e -- --project=chromium --retries=0 --workers=4 --reporter=json --output=〈该次验收目录〉` | [application-e2e.log](../../artifacts/cdp/acceptance/2026-12-14T06-28-26.044Z-3BRJ7Z/application-e2e.log) 115 passed |
+| mcr-unit | PASS | 0 | `npm run mcr:test` | [mcr-unit.log](../../artifacts/cdp/acceptance/2026-12-14T06-28-26.044Z-3BRJ7Z/mcr-unit.log) 5 个文件，73 项通过 |
+| mcr-ui-unit | PASS | 0 | `npm run mcr-ui:test` | [mcr-ui-unit.log](../../artifacts/cdp/acceptance/2026-12-14T06-28-26.044Z-3BRJ7Z/mcr-ui-unit.log) 6 个文件，154 项通过 |
+| mcr-ui-e2e | PASS | 0 | `npm run mcr-ui:e2e -- --project=chromium` | [mcr-ui-e2e.log](../../artifacts/cdp/acceptance/2026-12-14T06-28-26.044Z-3BRJ7Z/mcr-ui-e2e.log) 98 passed |
+| mcr-ia-accept | PASS | 0 | `npm run mcr-ia:accept` | [mcr-ia-accept.log](../../artifacts/cdp/acceptance/2026-12-14T06-28-26.044Z-3BRJ7Z/mcr-ia-accept.log) |
+| mcr-widget-accept | PASS | 0 | `npm run mcr-widget:accept` | [result.json](../../artifacts/mcr-widget/2026-12-14T06:37:29.940Z-3K3y4c/result.json) |
+| mcr-ui-accept | PASS | 0 | `npm run mcr-ui:accept` | [acceptance.json](../../artifacts/mcr-ui/2026-12-14T06:39:20.506Z-SHeKkr/acceptance.json) |
 
-核心覆盖率为 语句 93.72%、分支 85.04%、函数 95.49%、行 96.84%。要求语句、函数、行分别至少 90%，分支至少 85%。Widget 和 FormField 的完整定稿清单见 [生成 Catalog](widget-catalog.md)。各浏览器 JSON 下的附件包含实际截图，失败场景保留追踪。
+核心覆盖率为语句 93.52%、分支 85.56%、函数 95.26%、行 96.54%。要求语句、函数、行分别至少 90%，分支至少 85%。Widget 和 FormField 的完整定稿清单见 [生成 Catalog](widget-catalog.md)。各浏览器 JSON 下的附件包含实际截图，失败场景保留追踪。Playground 在主题面板和遮罩退出后补录 375×844、390×844、768×844 的深浅主题。补录检查单一 Navbar、标题与右侧值的边界和横向溢出。[375-dark](../../artifacts/cdp/acceptance/2026-12-14T06-28-26.044Z-3BRJ7Z/settled-visual/375-dark.png)、[375-light](../../artifacts/cdp/acceptance/2026-12-14T06-28-26.044Z-3BRJ7Z/settled-visual/375-light.png)、[390-dark](../../artifacts/cdp/acceptance/2026-12-14T06-28-26.044Z-3BRJ7Z/settled-visual/390-dark.png)、[390-light](../../artifacts/cdp/acceptance/2026-12-14T06-28-26.044Z-3BRJ7Z/settled-visual/390-light.png)、[768-dark](../../artifacts/cdp/acceptance/2026-12-14T06-28-26.044Z-3BRJ7Z/settled-visual/768-dark.png)、[768-light](../../artifacts/cdp/acceptance/2026-12-14T06-28-26.044Z-3BRJ7Z/settled-visual/768-light.png)。[settled-visual/measurements.json](../../artifacts/cdp/acceptance/2026-12-14T06-28-26.044Z-3BRJ7Z/settled-visual/measurements.json)
 
 ## 迁移、遗留代码和工作区
 
@@ -82,10 +84,15 @@ Home 的账户入口、默认及各普通设置分类、公告详情、调试及
 
 移除旧普通设置选择器 `SettingsSelection.vue` 与生产 Gallery `WidgetGalleryPage.vue`。保留 legacy Settings 入口、SettingsRow/Group/Section/Choice/Dialog/TextEditor 和 Widget V2，因为 MCR 与现有详情仍引用。旧 Gallery 视觉回归通过独立 Vite 配置加载基线夹具及真实 Widget V2 组件。MCR 业务、路由与调用保持旧入口，Timeline、房间和空间仍使用 VirtualList。
 
-- cdp-playground-e2e 的已执行用例失败。`Browser case did not pass ["chromium","cdp-playground.spec.ts","uses native single and multicolumn pickers and three time modes"]`。
+本次浏览器验收无失败、重试或跳过。
 
-`git diff --name-only origin/main..HEAD` 给出同步后的变更文件。下列提交按新到旧列出，远端同步合并与 CDP 阶段提交分别保留。
+生产构建仍报告主 chunk 大小提示。应用回归日志含 ResizeObserver 通知，既有 MCR E2E 文件有 91 条 ESLint 警告、0 个错误。构建和回归的退出码均为 0，原始提示留在日志中。
 
+`git diff --name-only 3d3f82d a3cd897` 给出验收候选对同步基线的变更文件。下列提交按新到旧列出。验收报告单独提交，发布的应用与测试文件与验收候选一致。
+
+- a3cd897 fix(cdp): align native control skeletons with loaded cells
+- 751ab9d Merge remote-tracking branch 'origin/main'
+- 2ea5b37 fix(cdp): complete native interaction and layout acceptance coverage
 - 250bb0d Merge remote-tracking branch 'origin/main'
 - dbe5dd7 test(cdp): retain each browser group's acceptance artifacts
 - a3b7566 fix(cdp): resolve acceptance regressions and verify native interactions
