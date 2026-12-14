@@ -72,10 +72,16 @@ node_modules/.bin/tsc --ignoreConfig --strict --noEmit --skipLibCheck --module e
 ## 实现后的核验
 
 - 原生组件声明与实际执行分别由 `cdp:check`、`probe-native.mjs`、`probe-approved-time-mode.ts` 及 CDP 组件、Playground 浏览器用例核验。保持安装包 1.17.2 与 lockfile 不变。
-- Dialog 的 `dialog.mjs` 仅接收固定原生标题及按钮配置，默认内容区按已审核示例放 Input、Textarea 与可选段落。无描述和带描述的参考 DOM 与 CDP 执行结果见浏览器 `matches the native input Dialog example with and without a description`。
+- Dialog 的 `dialog.mjs` 仅接收固定原生标题及按钮配置，默认内容区按已审核示例放 Input 与可选段落。无描述和带描述的参考 DOM 与 CDP 执行结果见浏览器 `matches the native input Dialog example with and without a description`。
 - ActionSheet 原生 `ActionSheetItem.suffixIcon` 显示已选择值，业务选择仍只提交标量。Popover 撤销和 Picker 取消保留原 binding。ColorPicker 返回颜色字符串，原生 swatch 实测返回 RGB，编辑器无需重新编码。
 - Upload 使用 `autoUpload=false`、`UploadFile.raw`、`onValidate` 与 `sizeLimit`。原生选择和本地预览不会触发上传服务，ImageViewer 关闭及取消会释放不再使用的对象 URL。Avatar 上传拒绝非图片。测试使用本地文件。
 - SwipeCell 的触摸取消通过标准 DOM 事件与原生 opened 状态关闭右栏。已关闭的操作使用 inert 隔离，ContextMenu 或 Shift+F10 进入同一 action ID 的菜单。静态与浏览器证据见 [验收报告](acceptance-report.md)。
 - 原生 Calendar 和 Cascader 的 title TNode 由内部渲染器创建，用于定位实际弹层和提供键盘、焦点、可访问名称增强。业务仍仅提供文字和闭合的配置。原生 Radio/Checkbox 仍负责实际选择。
 - `es/form/type.d.ts:134–138` 声明了自定义 validator 的可选表单上下文，`es/form/form-model.mjs:1108–1110` 实际只传字段值。CDP 在原生规则函数中补入当前草稿及字段名，仍由原生 Form 执行校验和显示错误。组件用例和无头 Chromium 均实测关联字段验证失败、修正及成功提交。
 - `es/slider/slider.mjs` 在原生拖动结束和轨道 click 上分别派发事件，鼠标释放可同时产生两者。CDP 仅拦截已处理拖动的后继 click，保留正常轨道点击。Slider 和 RangeSlider 的实测绑定计数在拖动中为 0，释放后为 1。
+
+## 1.2 展示调整复验
+
+- `es/cell/type.d.ts` 声明 CellGroup 的 `theme: 'default' | 'card'` 和字符串 `title`，以及 Cell 的 `image`、`title` 和 `note` 内容接口。Playground 浏览器用例实测设置和 SwipeCell 的原生卡片、原生标题，以及右侧 Avatar 和标题后的 Tag。
+- `es/popup/type.d.ts` 声明 `placement: 'bottom'`、`visible`、`onClose` 和打开完成事件。Textarea 使用原生 Popup 与 Textarea，视口内高度由 Sheet 控制。无头 Chromium 实测默认高度、拖至全高及确认保存。
+- `es/toast/type.d.ts` 声明 `message`、`theme` 和 `duration`。CDP 通过应用现有 Toast 接口提交简短成功消息。List 错误恢复和成功反馈通过实际 DOM 验证。

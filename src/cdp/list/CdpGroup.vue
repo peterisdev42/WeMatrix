@@ -1,30 +1,35 @@
 <template>
-    <section class="cdp-group">
-        <CellGroup theme="card">
-            <template #title>
-                <h2 class="cdp-group__title">{{ resolveValue(title) }}</h2>
-                <p v-if="description" class="cdp-group__description">{{ resolveValue(description) }}</p>
-            </template>
+    <section ref="group" class="cdp-group">
+        <CellGroup theme="card" :title="title ? resolveValue(title) : undefined">
+            <p v-if="description" class="cdp-group__description">{{ resolveValue(description) }}</p>
             <slot />
         </CellGroup>
     </section>
 </template>
 
 <script setup lang="ts">
+import { onMounted, onUpdated, useTemplateRef } from 'vue'
 import { CellGroup } from 'tdesign-mobile-vue'
 import { resolveValue } from '../core/values'
 import type { LocalText } from '../core/values'
 
-defineProps<{ title: LocalText; description?: LocalText }>()
+defineProps<{ title?: LocalText; description?: LocalText }>()
+
+const group = useTemplateRef('group')
+function labelHeading() {
+    const heading = group.value?.querySelector('.t-cell-group__title')
+    heading?.setAttribute('role', 'heading')
+    heading?.setAttribute('aria-level', '2')
+}
+onMounted(labelHeading)
+onUpdated(labelHeading)
 </script>
 
 <style scoped>
-.cdp-group__title {
-    margin: 0;
-    font-size: inherit;
-    font-weight: 600;
-}
 .cdp-group__description {
-    margin: 4px 0 0;
+    margin: 0;
+    padding: var(--td-spacer, 8px) var(--td-cell-horizontal-padding, 16px) 0;
+    color: var(--td-text-color-secondary);
+    font: var(--td-font-body-medium);
 }
 </style>

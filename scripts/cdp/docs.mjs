@@ -16,6 +16,7 @@ try {
         'Generated from the Widget Registry and FormField catalog. Run `npm run cdp:docs` to regenerate.',
         '',
         'Rows use the common Cell renderer or its SwipeCell wrapper. CollapsePanel provides the one native header Cell for `readonly-collapse`. Home account navigation alone can retain its Avatar.',
+        'All Cell and SwipeCell rows use native card CellGroups and the group title prop. `avatarPosition` defaults to `left` and `tagPosition` defaults to `right`.',
         '',
         'Each Widget requires `id`, `kind`, and one of `label` or `labelKey`. Common optional fields are `description`, `icon`, `visible`, `disabled`, and `disabledReason`. Open `/setting/debug/widgets?section=widget&scenario=<kind>` for a native example. The default row uses the listed fixture ID. The Preview theme row switches the entire example between light and dark, and the final block demonstrates its Skeleton.',
         '',

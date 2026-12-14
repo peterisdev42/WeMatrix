@@ -2,15 +2,15 @@
 
 | 属性 | 内容 |
 |---|---|
-| 规范版本 | 1.1 |
-| 日期 | 2026-12-11 |
+| 规范版本 | 1.2 |
+| 日期 | 2026-12-14 |
 | 目标仓库 | `peterisdev42/WeMatrix` |
 | 调研基线 | `main` @ `1dc59b0bd8412f0c2cb9b54fc8205e549bdec2c3` |
 | 技术基线 | Vue 3 / TypeScript / Pinia / Vue Router / TDesign Mobile Vue 1.17.2（package-lock.json） |
 | 实施分支 | `main`（同步远端，在全部门禁通过后正常推送） |
 | 任务范围 | 全新 CDP、Widget Catalog、设置与调试页面迁移、AGENTS.md、独立验收 |
 | 明确不在范围 | MCR 接入、房间/空间创建及管理迁移、成员管理迁移、Timeline/房间/空间列表重构 |
-| 状态 | 实施规范；尚未实现或验收 |
+| 状态 | 实施与验收规范；执行结果见 [验收报告](acceptance-report.md) |
 
 ## 0. Codex 执行契约（最高优先级）
 
@@ -98,9 +98,9 @@ src/cdp/
 
 | block kind | 内容 | 唯一实现 |
 |---|---|---|
-| `static` | 固定 Widget[] | TDesign List 内容区 + WidgetRenderer |
-| `group` | 有标题/可选描述的 Widget[] | TDesign CellGroup + WidgetRenderer |
-| `remote` | 独立数据源、固定 row kind、可选分组 | TDesign List 的动态内容区 + 同一 WidgetRenderer；有分组时使用 CellGroup |
+| `static` | 固定 Widget[] | TDesign List 内容区 + 卡片 CellGroup + WidgetRenderer |
+| `group` | 有标题/可选描述的 Widget[] | 卡片 CellGroup + WidgetRenderer |
+| `remote` | 独立数据源、固定 row kind、可选分组标题及描述 | TDesign List 的动态内容区 + 卡片 CellGroup + 同一 WidgetRenderer |
 | `form` | 独立编辑页的 FormConfig | TDesign Form + FormItem（§6）；不套任意 Cell |
 
 remote 支持一次加载和 cursor 分页（显式 `pagination: 'none' | 'cursor'`）；一个页面允许多组静态和多个独立远程源混合。禁止业务任意 HTML/组件区块。分组标题不是 Widget；不在分组内嵌套滚动容器。多个 remote block 共享一个主滚动容器：每个 remote block 固定使用内层 TDesign List（即使不分页），外层 TDesign List 仅组织有序区块且不设置 `asyncLoading`；内层 List 不创建独立滚动容器，分页区块使用原生 `asyncLoading`/`load-more`，非分页区块不提供 load-more。所有 remote block 独立状态和游标，实际验证事件路由与滚动行为，不复制 List 控件。不能实现时依 §0 阻塞。不得假定 `onScroll` 自动请求数据：默认唯一分页触发为原生 `load-more` 点击，禁止自制 IntersectionObserver 或触底逻辑。
@@ -117,16 +117,18 @@ remote 支持一次加载和 cursor 分页（显式 `pagination: 'none' | 'curso
 | 部分区块等待 | 该区块 Skeleton |
 | 已有内容继续分页 | 保留内容 + TDesign List 原生 loading/footer |
 | 已有内容刷新 | 保留内容 + 原生加载状态，不重置全部为 Skeleton |
-| 初次失败 | TDesign Empty/Result + 标准 Button 重试（作为状态组件，不是业务 Widget） |
-| 分页失败 | 保留已有内容 + List 原生自定义加载提示/重试 |
+| 初次失败 | TDesign Empty 居中显示本地化的加载失败文案和描边「重试」按钮，文案与按钮垂直分隔 |
+| 分页失败 | 保留已有内容，List 原生加载尾部居中显示本地化的分页失败文案和描边「重试」按钮，两者对齐并保留间距，窄屏可换行 |
 | 成功空数据 | TDesign Empty，不显示 Skeleton |
 | 完成 | 结束加载状态，不再提供 load-more |
 
-模板编号：S1 标题+右值；S2 标题+描述+右值；S3 头像+标题+描述+右值；S4 标题+控件轮廓；S5 标题+多行；S6 标题+导航区域。SwipeCell 使用其对应 Cell 的同一模板；Collapse 使用收起状态的模板。Skeleton 使用配置明确的 description/avatar 等布局信息；不得猜测网络返回值或在加载时渲染可操作控件。
+模板编号：S1 标题+右值；S2 标题+描述+右值；S3 头像+标题+描述+右值；S4 标题+控件轮廓；S5 标题+多行；S6 标题+导航区域。SwipeCell 使用其对应 Cell 的同一模板；Collapse 使用收起状态的模板。Skeleton 使用配置明确的 description/avatar 等布局信息；远程行使用右侧头像时，S3 通过 `layout.avatarPosition: 'right'` 在右侧显示头像占位。不得猜测网络返回值或在加载时渲染可操作控件。
 
 ## 4. Widget 基础容器及配置规则
 
 ### 4.1 Cell / SwipeCell
+
+所有 Cell 和 SwipeCell 行均位于原生 `CellGroup theme="card"`，包括设置、Playground、静态与远程列表。组标题通过原生 `title` 入参传入，使用默认标题字体和间距，禁止使用组标题 slot。
 
 常规行以使用 TDesign Cell 的 `CdpCell` 为唯一内容渲染器。`readonly-collapse` 使用 §5.1 的原生标题 Cell 特例。`CdpSwipeCell` 是 TDesign SwipeCell 包装同一个 CdpCell，不得复制其 markup 或独立 CSS。闭合时相同内容的高度、padding、字体、图标、Avatar、note、border、背景、圆角、对齐、交互反馈完全一致。支持单行/描述/多行自然高度；禁止固定所有行高度。分隔线和圆角由 CellGroup/Cell 原生能力及共同 token 决定。滑动按钮采用 TDesign Button；滑动能力仅在明确登记的 swipe kind 中启用；没有合法 action 时保持普通视觉且不可滑动。
 
@@ -137,6 +139,8 @@ remote 支持一次加载和 cursor 分页（显式 `pagination: 'none' | 'curso
 `WidgetConfig` 为 §5 全部 kind 的 discriminated union。公共字段：`id`, `kind`, `label` 或 `labelKey`（二选一），`description?`, `icon?`（真实 TDesign icon 名），`visible?`, `disabled?`, `disabledReason?`，仅值类允许 `binding`，仅导航/动作类允许 `actionId` 或 `target`；具体字段由对应 kind 定义。运行状态与配置分离：`idle/loading/saving/error/disabled/readonly`（适用集合见 §5.4）。`kind` 固定决定 container、控制器、交互、值类型；**不允许**公共 `container`、`presentation`、`component`、`slots`、`render`、`html`、`props:any`、可任意注入 VNode 的字段。Navbar TNode 仅由内部 adapter 构造；业务不得提供自由 TNode。
 
 Cell 标题、说明、图标、右侧值统一使用原生 Cell 对应 API。只读项无箭头除 Collapse 自身折叠箭头；导航/编辑入口使用原生 arrow；直接控件不加导航箭头。Cell 与内部控件单击只执行一次操作；键盘焦点及 screen reader label 明确。禁止将原始密码/密钥作为 note、日志、持久化调试 fixture。
+
+`avatar`、`avatar-upload` 和 `swipe-avatar` 可填写 `avatarPosition: 'left' | 'right'`，默认在左侧 image，右侧模式使用 note。Avatar 不进入 description。`tag` 可填写 `tagPosition: 'right' | 'label'`，默认在右侧 note，`label` 模式紧接 Cell 标题文字显示。
 
 `WidgetBinding<T>`：读取响应式值、可选异步写入、可用性/错误；写入返回明确成功或失败，不能吞掉异常。UI 不直接调用 SDK。动作使用同一个 PageAction registry；不在 Widget renderer 内 hardcode 业务 ID。输入编辑草稿不直接覆盖当前值，只有确认并成功才提交；取消丢弃；失败保留草稿及错误；防重复提交。具体业务写入策略见 §7。
 
@@ -164,7 +168,7 @@ CollapsePanel 内置 Cell 为唯一标题 Cell。只通过已核实的 `header`�
 | kind | 容器 | 唯一组合 | 触发 / 提交 | 值类型 | Skeleton |
 |---|---|---|---|---|---|---|
 | `text` | Cell | Cell → Dialog + Input | 确认提交 | string | S1 |
-| `textarea` | Cell | Cell → Dialog + Textarea | 确认提交 | string | S2 |
+| `textarea` | Cell | Cell → 可调整高度的底部 Popup + Textarea + 原生取消/确认 Button | 确认提交 | string | S2 |
 | `password` | Cell | Cell → Dialog + Input(type=password) | 确认提交；note 遮蔽 | string | S1 |
 | `number` | Cell | Cell → Dialog + Input（原生数字输入模式，类型以实际 API 为准） | 确认后严格解析校验 | number 或 null | S1 |
 | `stepper` | Cell | Cell + Stepper | change 提交 | number | S4 |
@@ -189,7 +193,9 @@ CollapsePanel 内置 Cell 为唯一标题 Cell。只通过已核实的 `header`�
 
 `scalar = string | number | boolean`，实际原生控件支持的类型必须由各 kind 精确限制；若原生仅支持 string/number，通过无损、可逆编码适配，不直接强制类型断言。选项稳定 ID、label、value、disabled；禁止使用索引作为业务值。ActionSheet 的值选择与 action-menu 的动作执行不可混用。所有选择器取消/遮罩关闭不写入；确认后保留正确 label，选项动态变化时不得擅自重置为第一个值。未知值应显示明确未识别状态并由业务决定处理，不静默覆盖。
 
-**Text Dialog 强制**：完全参照 https://tdesign.tencent.com/mobile-vue/components/dialog 的“输入类-无描述”“输入类-带描述”。Cell description 与 `editor.description` 独立。Dialog 标题、可选描述（置于 Input 上方）、单一输入控件、原生取消/确认按钮。Input 使用官方示例 8px 上间距、带描述 16px、12px vertical padding、6px radius、`--td-bg-color-page` 对应主题 token；如锁定版本示例不同以审计报告核实并报差异。禁止自行增加编辑页替代 `text`，禁止任意多字段装入 text dialog。textarea/password/number 沿用同样布局。仅 editor 可配置 title、description、placeholder、maxLength、具体 kind 允许的校验。数字不得把空字符串当 0。不得泄漏密码。
+**Text Dialog 强制**：完全参照 https://tdesign.tencent.com/mobile-vue/components/dialog 的“输入类-无描述”“输入类-带描述”。Cell description 与 `editor.description` 独立。Dialog 标题、可选描述（置于 Input 上方）、单一输入控件、原生取消/确认按钮。Input 使用官方示例 8px 上间距、带描述 16px、12px vertical padding、6px radius、`--td-bg-color-page` 对应主题 token；如锁定版本示例不同以审计报告核实并报差异。禁止自行增加编辑页替代 `text`，禁止任意多字段装入 text dialog。password/number 沿用同样布局。仅 editor 可配置 title、description、placeholder、maxLength、具体 kind 允许的校验。数字不得把空字符串当 0。不得泄漏密码。
+
+**Textarea Sheet 强制**：`textarea` Widget 打开底部全宽 Popup，默认占可用视口高度的 75%，拖动顶部手柄可扩展至全高或收回。标题和取消/确认按钮位于顶栏，原生 Textarea 填充编辑区域。确认只提交一次，取消丢弃草稿，校验或写入失败保留草稿。独立 FormField 的 `textarea` 仍使用 §6 的原生 FormItem + Textarea。
 
 ### 5.3 文件、导航、操作、滑动、表单（20 种）
 
@@ -294,7 +300,7 @@ FormField kind 是独立枚举，不得直接传 WidgetConfig，不能嵌套 Cel
 | 只读 | 不绑定可写 handler；无隐式默认值写入 |
 | 独立动作 | PageAction 处理导航、菜单、下载、分享等；危险动作必须确认 |
 
-每个 operation 维护独立 pending/error；失效响应不得覆盖更新后的值；权限/可用性在真正提交前重检查。异步错误不吞掉，不重复发 Toast；字段错误就地展示，页面级错误用 TDesign Message/Toast（可访问）或 List 状态。对外导航保留 router 名称、路径、参数、查询参数、回退语义；路由直达、刷新、系统返回键、前进、未知参数及未登录守卫必须测试。页面间状态按路由实例隔离，不能使用全局可变草稿；不保留密码草稿跨页面。
+每个 operation 维护独立 pending/error；失效响应不得覆盖更新后的值；权限/可用性在真正提交前重检查。「已复制」等短暂操作成功提示使用轻量 TDesign Toast，Cell 布局不随提示改变。异步错误不吞掉，不重复发 Toast；字段错误就地展示，页面级错误用 TDesign Message/Toast（可访问）或 List 状态。对外导航保留 router 名称、路径、参数、查询参数、回退语义；路由直达、刷新、系统返回键、前进、未知参数及未登录守卫必须测试。页面间状态按路由实例隔离，不能使用全局可变草稿；不保留密码草稿跨页面。
 
 ## 8. 迁移范围和逐项映射（强制）
 
@@ -343,6 +349,8 @@ FormField kind 是独立枚举，不得直接传 WidgetConfig，不能嵌套 Cel
 
 保留 `/setting/debug/widgets` 和 `widget-gallery` 兼容入口，页面可命名 CDP Playground。入口、分类子页、测试实例均由 CdpPage + Navbar + List + Registry 渲染；禁止单独写一个演示渲染器、直接拼 t-cell 演示、使用 VirtualList 或在生产业务状态上演示危险操作。示例使用可控 Mock service，不联网，不访问真实账户，不上传真实文件，不执行真实退出、删除、分享、下载；对于涉及浏览器 API 的例子使用受控测试 adapter。所有示例都有可复现的初值与重置方式。
 
+Navbar 等展示效果优先更新当前调试页面。确实需要在 Playground 内切换路由时使用 `replace`。所有控件（包括调试控件、选项、原生弹层和状态提示）跟随应用语言设置，支持简体中文和英语。
+
 固定导航结构（分类入口都是 `navigation`）：
 
 ```text
@@ -383,7 +391,7 @@ Scope: all files under src/cdp and all CDP consumers, including adapters outside
 - All standard pages use CdpPage, native Navbar API, TDesign List and registered widgets. Navbar: back / title / single right action; no custom slots or embedded controls.
 - Never use VirtualList, TanStack Virtual, custom infinite-scroll or a second widget renderer in CDP.
 - All widget entries use Cell or SwipeCell + the same Cell renderer. Only the catalog defines combinations. Do not use arbitrary components, VNodes, HTML, props or presentation overrides.
-- Use native Dialog input examples, native selectors, native Collapse, native Skeleton and native Form/FormItem. FormItem is not wrapped in Cell.
+- Use native card CellGroups with the title prop, native Dialog input examples, the textarea Widget's bottom Popup sheet, native selectors, native Collapse, native Skeleton and native Form/FormItem. FormItem is used directly within Form.
 - Do not import MCR, SDK or concrete business stores into CDP core; use business bindings/adapters. MCR migration is out of scope until separately approved.
 - If no existing kind fits, do not implement a workaround: cite the SPEC restriction, propose the smallest explicit catalog amendment, and wait for maintainer approval before changing the contract.
 - For an approved extension update the registry, strict types, renderer, skeleton, generated docs, Playground, independent contract tests and E2E evidence together.
@@ -421,15 +429,15 @@ Scope: all files under src/cdp and all CDP consumers, including adapters outside
 | A06 | 禁止组合 | 所有 §5.4 禁止项有负例；未知配置、重复 ID、缺 binding、任意 component/slot/props 被拒绝 |
 | A07 | Navbar | 默认返回、标题、文字/图标操作、禁用/加载、长标题、安全区、键盘操作通过；无自定义 slot |
 | A08 | List | static/group/remote/form、mixed、多个 remote 分页游标互不影响、原生加载事件可用；无 VirtualList |
-| A09 | 网络竞争 | 初始/后续失败、重试、空态、结束、刷新、重复请求、重复游标、取消/离页、乱序响应均通过 |
+| A09 | 网络竞争 | 初始/后续失败、重试、空态、结束、刷新、重复请求、重复游标、取消/离页、乱序响应均通过；错误文案和重试按钮的间距与对齐有浏览器测量 |
 | A10 | Skeleton | 6 模板、remote 初始局部占位、非交互、静态内容保留；分页不清空已有列表；SwipeCell 闭合占位一致 |
-| A11 | Cell/SwipeCell | 同一数据、主题、viewport 下闭合内容 bounding box 一致（像素差不超过1 CSS px），字体/padding/border/token 一致，所有 swipe kind 手势与键盘替代操作通过 |
-| A12 | Dialog | Text 无/带描述与官方原生示例 DOM 对比；输入确认/取消/遮罩/验证/失败/重复提交；密码不泄漏 |
+| A11 | Cell/SwipeCell | 所有行使用原生卡片和标题入参，验证 Avatar/Tag 摆位；同一数据、主题、viewport 下闭合内容 bounding box 一致（像素差不超过1 CSS px），字体/padding/border/token 一致，所有 swipe kind 手势与键盘替代操作通过 |
+| A12 | 文本编辑器 | Text 无/带描述与官方原生示例 DOM 对比；Textarea 默认 75% 高度且可拖至全高；输入确认/取消/遮罩/验证/失败/重复提交；密码不泄漏 |
 | A13 | Selector | §5.2 全部选择类真实操作、确认/取消、disabled、空值、动态选项；Picker 单多列、Radio/Checkbox Group、时间模式、颜色、Slider 提交次数 |
 | A14 | Readonly | 所有只读 kind 正常；Collapse 展开/收起、长文本、label/value、无重复箭头 |
 | A15 | Form | 24 field kind 全量交互；dialog/page/swipe-page/form block；原生 required/格式/关联字段/异步错误；Navbar submit；dirty cancel；提交一次 |
-| A16 | Runtime | 立即写入成功/失败回滚、编辑草稿确认/取消、页面草稿、权限失效、并发与错误反馈通过 |
-| A17 | Playground | 51/51 Widget、24/24 FormField、所有适用状态有 fixture 和真实可达示例；无未登记展示 |
+| A16 | Runtime | 立即写入成功/失败回滚、编辑草稿确认/取消、页面草稿、权限失效、并发与错误反馈通过；简短成功提示不改变 Cell 布局 |
+| A17 | Playground | 51/51 Widget、24/24 FormField、所有适用状态有 fixture 和真实可达示例；无未登记展示；跟随应用中英文设置，Navbar 示例原地更新，其他内部跳转使用 replace |
 | A18 | Settings | G0 可达项及路由迁移覆盖率 100%；每项有 binding/测试；现有业务语义/语言/主题/许可/调试保持 |
 | A19 | MCR regression | 原有 MCR 单元、E2E、验收脚本保持通过；房间/空间/成员旧路由与行为不变；不新增 MCR→CDP 集成 |
 | A20 | Non-CDP regression | Timeline/房间/空间列表 VirtualList 保留；登录、聊天、导航回退相关现有测试通过 |

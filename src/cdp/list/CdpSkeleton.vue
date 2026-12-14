@@ -1,12 +1,12 @@
 <template>
     <div class="cdp-skeleton" aria-busy="true" role="status" :aria-label="runtime.adapters.value.translate('cdp.loading')">
         <Cell v-for="index in count" :key="index" :class="{ 'cdp-cell--segmented': rowKind === 'segmented' }" :bordered="true" aria-hidden="true">
-            <template v-if="layout.avatar || layout.template === 'S3'" #image>
+            <template v-if="hasAvatar && !rightAvatar" #image>
                 <Skeleton animation="gradient" :row-col="avatar" />
             </template>
             <template #title><Skeleton animation="gradient" :row-col="[bar('86px', 'var(--td-line-height-body-large, 24px)')]" /></template>
             <template v-if="desc.length" #description><Skeleton animation="gradient" :row-col="desc" /></template>
-            <template v-if="note.length" #note><Skeleton animation="gradient" :row-col="note" /></template>
+            <template v-if="rightAvatar || note.length" #note><Skeleton animation="gradient" :row-col="rightAvatar ? avatar : note" /></template>
         </Cell>
     </div>
 </template>
@@ -22,6 +22,8 @@ import { useRuntime } from '../runtime/context'
 const props = defineProps<{ count: number; layout: SkeletonLayout; rowKind: WidgetKind }>()
 const runtime = useRuntime()
 const bar = (width: string, height: string) => ({ width, height, type: 'rect' as const })
+const hasAvatar = computed(() => props.layout.avatar || props.layout.template === 'S3')
+const rightAvatar = computed(() => hasAvatar.value && props.layout.avatarPosition === 'right')
 const track = computed(() => props.rowKind === 'slider' || props.rowKind === 'range-slider')
 const controlHeight: Partial<Record<WidgetKind, string>> = {
     stepper: '24px',

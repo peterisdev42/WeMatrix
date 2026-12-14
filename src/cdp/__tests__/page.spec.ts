@@ -56,6 +56,21 @@ describe('CDP real native components', () => {
         expect(wrapper.find('[data-cdp-widget="cdp-secret"]').text()).not.toContain('demo-only')
     })
 
+    it('projects configured Avatars into the native trailing note and Tags after the native title', () => {
+        const wrapper = show(
+            page([
+                { ...widgetRegistry.avatar.fixture('right-avatar'), avatarPosition: 'right', description: 'Profile preview' },
+                { ...widgetRegistry.tag.fixture('label-tag'), tagPosition: 'label' },
+            ]),
+        )
+        const avatar = wrapper.get('[data-testid="right-avatar"]')
+        expect(avatar.get('.t-cell__note .t-avatar').text()).toBe('A')
+        expect(avatar.get('.t-cell__description').text()).toBe('Profile preview')
+        const heading = wrapper.get('[data-testid="label-tag"] .cdp-cell__heading')
+        expect(heading.element.firstElementChild?.textContent).toBe('Tag')
+        expect(heading.get('.t-tag').text()).toBe('Example')
+    })
+
     it('goes back with the native Navbar and runs one accessible right action', async () => {
         const execute = vi.fn<() => { ok: true }>(() => ({ ok: true }))
         const dependencies = adapters()
@@ -153,12 +168,57 @@ describe('CDP real native components', () => {
         expect(submit).toHaveBeenCalledTimes(1)
         expect(dependencies.navigation.back).toHaveBeenCalledTimes(1)
     })
+
+    it('keeps the Textarea sheet draft through resize and validation, and discards it on Escape', async () => {
+        const write = vi.fn<() => { ok: true }>(() => ({ ok: true }))
+        const wrapper = show(
+            page([
+                {
+                    kind: 'textarea',
+                    id: 'notes',
+                    label: 'Notes',
+                    binding: { read: () => 'Original', write },
+                    editor: { title: 'Edit notes', description: 'Describe your changes', maxLength: 40, validate: () => 'Please revise' },
+                },
+            ]),
+        )
+        await wrapper.get('.t-cell').trigger('click')
+        await flushPromises()
+        const sheet = document.querySelector<HTMLElement>('.cdp-textarea-sheet')
+        const handle = sheet?.querySelector<HTMLButtonElement>('.cdp-textarea-sheet__handle')
+        const input = sheet?.querySelector<HTMLTextAreaElement>('textarea')
+        const confirm = [...(sheet?.querySelectorAll('button') ?? [])].find((button) => button.textContent?.trim() === 'confirm')
+        if (!sheet || !handle || !input || !confirm) throw new Error('Missing native Textarea controls')
+        expect(sheet.getAttribute('aria-label')).toBe('Edit notes')
+        expect(sheet.textContent).toContain('Describe your changes')
+        expect(sheet.querySelector('.t-textarea__indicator')?.textContent).toContain('/40')
+        expect(sheet.style.getPropertyValue('--cdp-sheet-height')).toBe('0.75')
+        handle.click()
+        await nextTick()
+        expect(sheet.style.getPropertyValue('--cdp-sheet-height')).toBe('1')
+        expect(handle.getAttribute('aria-label')).toBe('collapseEditor')
+        handle.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }))
+        await nextTick()
+        expect(sheet.style.getPropertyValue('--cdp-sheet-height')).toBe('0.75')
+        input.value = 'Revised'
+        input.dispatchEvent(new InputEvent('input', { bubbles: true }))
+        confirm.click()
+        await flushPromises()
+        expect(sheet.querySelector('[role=alert]')?.textContent).toBe('Please revise')
+        expect(input.value).toBe('Revised')
+        expect(document.activeElement).toBe(input)
+        input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+        await flushPromises()
+        expect(document.querySelector('.cdp-textarea-sheet')).toBeNull()
+        expect(wrapper.text()).toContain('Original')
+        expect(write).not.toHaveBeenCalled()
+    })
 })
 
 describe('native editor compositions', () => {
     const editors = [
         ['text', '.t-dialog .t-input'],
-        ['textarea', '.t-dialog .t-textarea'],
+        ['textarea', '.cdp-textarea-sheet .t-textarea'],
         ['password', '.t-dialog input[type=password]'],
         ['number', '.t-dialog input[type=number]'],
         ['radio-group', '.t-popup .t-radio-group .t-radio'],
@@ -452,7 +512,8 @@ it('copies a read-only value and hides a revealed secret when its entry becomes 
     await copy.trigger('keydown', { key: 'Enter' })
     await flushPromises()
     expect(dependencies.browser.copy).toHaveBeenCalledExactlyOnceWith('Example text')
-    expect(wrapper.get('[data-testid=copy] [role=status]').text()).toBe('copied')
+    expect(wrapper.find('[data-testid=copy] [role=status]').exists()).toBe(false)
+    expect(document.querySelector('.t-toast [role=status]')?.textContent).toBe('copied')
     const secret = () => wrapper.get('[data-testid=secret] .t-cell')
     expect(secret().text()).not.toContain('demo-only')
     await secret().trigger('click')
@@ -592,7 +653,7 @@ it('keeps grouped Skeletons local to each native List and retries initial and la
     expect(wrapper.get('[data-testid="static-row"]').text()).toContain('Static content')
     expect(wrapper.find('.cdp-skeleton').exists()).toBe(true)
     await flushPromises()
-    expect(wrapper.text()).toContain('Initial error')
+    expect(wrapper.text()).toContain('loadFailed')
     await wrapper.get('[data-cdp-block="remote"] button').trigger('click')
     await flushPromises()
     expect(wrapper.text()).toContain('Row first')
@@ -600,7 +661,7 @@ it('keeps grouped Skeletons local to each native List and retries initial and la
     expect(loading.attributes('role')).toBe('button')
     await loading.trigger('keydown', { key: ' ' })
     await flushPromises()
-    expect(wrapper.text()).toContain('Paging error')
+    expect(wrapper.text()).toContain('loadMoreFailed')
     expect(wrapper.text()).toContain('Row first')
     await wrapper.get('[data-cdp-block="remote"] button').trigger('click')
     await flushPromises()
@@ -613,13 +674,14 @@ it('renders all registered native Skeleton layouts, including multiline and acti
         ['readonly', { template: 'S1' }],
         ['textarea', { template: 'S2', description: true }],
         ['avatar', { template: 'S3' }],
+        ['avatar', { template: 'S3', avatarPosition: 'right' }],
         ['switch', { template: 'S4' }],
         ['readonly-multiline', { template: 'S5', lines: 4 }],
         ['navigation', { template: 'S6' }],
     ] as const
     const blocks = examples.map(([rowKind, layout]) => ({
         kind: 'remote',
-        id: layout.template,
+        id: 'avatarPosition' in layout ? 'S3-right' : layout.template,
         rowKind,
         pagination: 'none',
         skeleton: { count: 1, layout },
@@ -632,6 +694,7 @@ it('renders all registered native Skeleton layouts, including multiline and acti
         ['S1', 2],
         ['S2', 3],
         ['S3', 4],
+        ['S3-right', 3],
         ['S4', 2],
         ['S5', 5],
         ['S6', 2],
@@ -641,6 +704,9 @@ it('renders all registered native Skeleton layouts, including multiline and acti
         expect(skeleton.findAll('.t-skeleton__row')).toHaveLength(elements)
         expect(skeleton.findAll('[tabindex]')).toHaveLength(0)
     }
+    const rightAvatar = wrapper.get('[data-cdp-block=S3-right] .cdp-skeleton')
+    expect(rightAvatar.find('.t-cell__left-image').exists()).toBe(false)
+    expect(rightAvatar.find('.t-cell__note .t-skeleton').exists()).toBe(true)
 })
 
 it('runs active native action rows and routes via the browser and navigation adapters', async () => {

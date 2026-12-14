@@ -39,6 +39,10 @@ const rowCases = [
     ],
     [{ ...widgetRegistry.cascader.fixture('tree'), options: [{ id: 'tree', label: 'Parent', value: 'tree', children: [4] }] }, 'expected an object'],
     [{ ...widgetRegistry.tag.fixture('tag'), icon: 'fake-icon' }, 'invalid value'],
+    [{ ...widgetRegistry.tag.fixture('tag'), tagPosition: 'description' }, 'invalid value'],
+    [{ ...widgetRegistry.avatar.fixture('avatar'), avatarPosition: 'description' }, 'invalid value'],
+    [{ ...widgetRegistry.readonly.fixture('text'), tagPosition: 'label' }, 'tagPosition'],
+    [{ ...widgetRegistry.avatar.fixture('avatar'), tagPosition: 'right' }, 'tagPosition'],
     [{ ...widgetRegistry.duration.fixture('duration'), units: [] }, 'at least one unit'],
     [
         {

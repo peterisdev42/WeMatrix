@@ -6,10 +6,10 @@ readonly-collapse|cell|none|S2|Collapse + CollapsePanel + native header Cell
 copy-text|cell|action|S1|Cell + note + copy Icon
 secret|cell|toggle-view|S1|Cell + masked note + visibility Icon
 status|cell|none|S1|Cell + Badge + status text
-tag|cell|none|S1|Cell + Tag
-avatar|cell|none|S3|Cell + Avatar
+tag|cell|none|S1|Cell + Tag (note or label)
+avatar|cell|none|S3|Cell + Avatar (left or right)
 text|cell|confirm|S1|Cell → Dialog + Input
-textarea|cell|confirm|S2|Cell → Dialog + Textarea
+textarea|cell|confirm|S2|Cell → resizable bottom Popup + Textarea
 password|cell|confirm|S1|Cell → Dialog + Input(type=password)
 number|cell|confirm|S1|Cell → Dialog + Input(type=number)
 stepper|cell|change|S4|Cell + Stepper

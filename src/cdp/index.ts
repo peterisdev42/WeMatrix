@@ -10,4 +10,4 @@ export type { AvatarValue, CollapseValue, StatusValue, TagValue, WidgetConfig, W
 export { assertPageConfig } from './core/validate'
 export { widgetRegistry, isWidgetKind } from './widget/registry'
 export type { WidgetEntry } from './widget/registry'
-export { createFormFixture, sampleOptions } from './form/fixtures'
+export { createFormFixture, fixtureOptions, sampleOptions } from './form/fixtures'

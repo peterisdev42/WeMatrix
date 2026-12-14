@@ -145,6 +145,8 @@ const valueChecks = {
     disabled: toggle,
     disabledReason: text,
     defaultExpanded: boolean,
+    avatarPosition: (value: unknown) => value === 'left' || value === 'right',
+    tagPosition: (value: unknown) => value === 'right' || value === 'label',
     min: number,
     max: number,
     step: positive,
@@ -376,9 +378,9 @@ function remote(input: unknown, path: string) {
     if (config.group !== undefined) fields(shape(config.group, `${path}.group`, ['title'], ['description']), path, { title: label, description: text })
     const skeleton = shape(config.skeleton, `${path}.skeleton`, ['count', 'layout'])
     fields(skeleton, path, { count: positiveInt })
-    const layout = shape(skeleton.layout, `${path}.skeleton.layout`, ['template'], ['description', 'avatar', 'lines'])
+    const layout = shape(skeleton.layout, `${path}.skeleton.layout`, ['template'], ['description', 'avatar', 'avatarPosition', 'lines'])
     if (layout.template !== widgetRegistry[kind].skeleton) issue(path, 'skeleton template differs from the registered row template')
-    fields(layout, path, { description: boolean, avatar: boolean, lines: positiveInt })
+    fields(layout, path, { description: boolean, avatar: boolean, avatarPosition: valueChecks.avatarPosition, lines: positiveInt })
 }
 
 export function assertPageConfig(input: unknown): asserts input is PageConfig {

@@ -22,6 +22,7 @@ type Options<T> = TextOptions<T> & { options: ValueSource<readonly Option[]> }
 type Tree = TextOptions<Scalar[]> & { options: ValueSource<readonly TreeOption[]> }
 type Time = TextOptions<string> & { start?: string | number; end?: string | number }
 type Swipe = { actions: readonly ActionOption[]; equivalent: NavigationTarget }
+type AvatarPosition = { avatarPosition?: 'left' | 'right' }
 type Navigate = { target: NavigationTarget }
 type Action = { actionId: string }
 type Form = { form: FormConfig }
@@ -33,8 +34,8 @@ interface WidgetOptions {
     'copy-text': ReadonlyValue<string>
     secret: ReadonlyValue<string>
     status: ReadonlyValue<StatusValue>
-    tag: ReadonlyValue<TagValue>
-    avatar: ReadonlyValue<AvatarValue>
+    tag: ReadonlyValue<TagValue> & { tagPosition?: 'right' | 'label' }
+    avatar: ReadonlyValue<AvatarValue> & AvatarPosition
     text: Edit<string>
     textarea: Edit<string>
     password: Edit<string>
@@ -65,7 +66,7 @@ interface WidgetOptions {
     'file-picker': Value<File | null> & Pick<FileLimits, 'accept'>
     'file-upload': TextOptions<File[]> & Omit<FileLimits, 'maxFiles'>
     'image-upload': TextOptions<File[]> & FileLimits
-    'avatar-upload': TextOptions<File | null> & Omit<FileLimits, 'maxFiles'> & { avatar: ValueSource<AvatarValue> }
+    'avatar-upload': TextOptions<File | null> & Omit<FileLimits, 'maxFiles'> & { avatar: ValueSource<AvatarValue> } & AvatarPosition
     navigation: (Navigate & { accountAvatar?: never }) | { target: { name: 'setting'; params: { category: 'account' } }; accountAvatar: ValueSource<AvatarValue> }
     'external-link': { url: ValueSource<string> }
     action: Action & { actionLabel?: LocalText }
@@ -75,7 +76,7 @@ interface WidgetOptions {
     download: Action
     share: Action & { unavailableReason: LocalText }
     'swipe-navigation': Navigate & Swipe
-    'swipe-avatar': Navigate & Swipe & { avatar: ValueSource<AvatarValue> }
+    'swipe-avatar': Navigate & Swipe & { avatar: ValueSource<AvatarValue> } & AvatarPosition
     'swipe-status': ReadonlyValue<StatusValue> & Swipe
     'swipe-action': Action & Swipe & { actionLabel?: LocalText }
     'form-dialog': Form

@@ -2,9 +2,9 @@
     <main ref="scroll" class="cdp-content" @scroll.passive="remember" :aria-label="runtime.adapters.value.translate('cdp.contents')">
         <List class="cdp-list">
             <template v-for="block in blocks" :key="block.id">
-                <div v-if="block.kind === 'static'" class="cdp-static" :data-cdp-block="block.id">
+                <CdpGroup v-if="block.kind === 'static'" :data-cdp-block="block.id">
                     <WidgetRenderer v-for="widget in block.widgets" :key="widget.id" :widget />
-                </div>
+                </CdpGroup>
                 <CdpGroup v-else-if="block.kind === 'group'" :data-cdp-block="block.id" :title="block.title" :description="block.description">
                     <WidgetRenderer v-for="widget in block.widgets" :key="widget.id" :widget />
                 </CdpGroup>
@@ -55,7 +55,6 @@ function saved() {
     padding: 12px 0;
 }
 .cdp-list > :deep(.cdp-group),
-.cdp-list > :deep(.cdp-static),
 .cdp-list > :deep(.cdp-remote) {
     margin-bottom: 12px;
 }

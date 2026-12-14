@@ -1,3 +1,4 @@
+import type { LocalText } from '../core/values'
 import type { FormConfig, FormData, FormFieldConfig, FormFieldKind, FormFieldValues } from './types'
 
 export const sampleOptions = [
@@ -10,6 +11,19 @@ export const sampleTree = [
     { id: 'team', label: 'Team', value: 'team', children: [{ id: 'design', label: 'Design', value: 'design' }] },
     { id: 'operations', label: 'Operations', value: 'operations' },
 ] as const
+
+export type FixtureTranslate = (text: string) => string
+
+export function fixtureOptions(translate: FixtureTranslate) {
+    return sampleOptions.map((option) => ({ ...option, label: () => translate(option.label) }))
+}
+export function fixtureTree(translate: FixtureTranslate) {
+    return sampleTree.map((option) => ({
+        ...option,
+        label: () => translate(option.label),
+        children: 'children' in option ? option.children.map((child) => ({ ...child, label: () => translate(child.label) })) : undefined,
+    }))
+}
 
 const date = '2026-12-11'
 const name = <K extends string>(kind: K, label: string) => ({ name: kind, kind, label })
@@ -41,7 +55,7 @@ const allFields = {
     readonly: name('readonly', 'Read-only detail'),
 } satisfies { [K in FormFieldKind]: FormFieldConfig<K> }
 
-export function createFormFixture(id: string, compact = false): FormConfig {
+export function createFormFixture(id: string, compact = false, translate?: FixtureTranslate): FormConfig {
     const values: FormFieldValues = {
         text: 'Example',
         textarea: 'Visible notes',
@@ -69,14 +83,40 @@ export function createFormFixture(id: string, compact = false): FormConfig {
         readonly: 'Visible but not editable',
     }
     const fields: readonly FormFieldConfig[] = compact ? [allFields.text, allFields.number, allFields.switch] : Object.values(allFields)
-    const initial: FormData = {}
-    for (const field of fields) initial[field.name] = values[field.kind]
+    const localizedText = (text: LocalText): LocalText => (translate && typeof text === 'string' ? () => translate(text) : text)
+    const getInitial = () => {
+        const initial: FormData = {}
+        for (const field of fields) {
+            const value = values[field.kind]
+            initial[field.name] = translate && typeof value === 'string' && ['text', 'textarea', 'readonly'].includes(field.kind) ? translate(value) : value
+        }
+        return initial
+    }
     return {
         id,
-        fields,
-        initial,
+        fields: translate
+            ? fields.map((field): FormFieldConfig => {
+                  const caption = { label: localizedText(field.label ?? field.name), labelKey: undefined }
+                  switch (field.kind) {
+                      case 'radio-group':
+                      case 'checkbox-group':
+                      case 'segmented':
+                          return { ...field, ...caption, options: fixtureOptions(translate) }
+                      case 'picker':
+                          return { ...field, ...caption, columns: [fixtureOptions(translate)] }
+                      case 'cascader':
+                      case 'tree-select':
+                          return { ...field, ...caption, options: fixtureTree(translate) }
+                      default:
+                          return { ...field, ...caption }
+                  }
+              })
+            : fields,
+        ...(translate ? { read: getInitial } : { initial: getInitial() }),
         submitActionId: 'fixture-submit',
-        title: 'Edit example',
-        rules: { text: [{ required: true, message: 'Enter a name' }] },
+        title: localizedText('Edit example'),
+        get rules() {
+            return { text: [{ required: true, message: translate?.('Enter a name') ?? 'Enter a name' }] }
+        },
     }
 }

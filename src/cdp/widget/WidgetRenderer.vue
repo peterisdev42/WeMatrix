@@ -18,11 +18,11 @@
             ><p v-if="error" role="alert">{{ error }}</p></Dialog
         >
         <p v-if="error && !open && !confirmation" role="alert" class="cdp-widget__error">{{ error }}</p>
-        <div v-if="feedback" role="status" class="cdp-widget__feedback">{{ feedback }}</div>
     </div>
 </template>
 
 <script setup lang="ts">
+import { showToast } from '@/feedback'
 import { computed, nextTick, ref, shallowRef, useTemplateRef, watch } from 'vue'
 import { ActionSheet, Dialog } from 'tdesign-mobile-vue'
 import { resolveValue } from '../core/values'
@@ -56,7 +56,6 @@ const model = useWidgetModel(
 const operation = useOperation()
 const value = model.value
 const pending = computed(() => model.pending.value || operation.pending.value)
-const feedback = ref('')
 const revealed = ref(false)
 const open = ref(false)
 let opener: HTMLElement | undefined
@@ -107,13 +106,12 @@ function close() {
 function prepare() {
     const active = document.activeElement
     opener = active instanceof HTMLElement && root.value?.contains(active) ? active : (root.value?.querySelector<HTMLElement>('.cdp-cell') ?? undefined)
-    feedback.value = ''
 }
 
 async function action(id: string) {
     const result = await operation.run((signal) => runtime.action(id, signal))
     if (result?.ok) {
-        feedback.value = t('cdp.actionDone')
+        showToast(t('cdp.actionDone'), 'success', 1400)
         close()
     }
 }
@@ -136,9 +134,9 @@ function activate() {
             revealed.value = !revealed.value
             return
         case 'copy-text':
-            void operation.run(async () => {
+            void operation.run(async (signal) => {
                 await runtime.copy(widget.binding.read())
-                feedback.value = t('cdp.copied')
+                if (!signal.aborted) showToast(t('cdp.copied'), 'success', 1400)
                 return { ok: true }
             })
             return
@@ -249,12 +247,9 @@ function cancel() {
 .cdp-widget:not(:last-child) :deep(.cdp-cell::after) {
     display: block;
 }
-.cdp-widget__error,
-.cdp-widget__feedback {
+.cdp-widget__error {
     margin: 0;
     padding: 4px 16px;
-}
-.cdp-widget__error {
     color: var(--td-error-color);
 }
 </style>

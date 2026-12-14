@@ -14,6 +14,7 @@ export interface SkeletonLayout {
     template: SkeletonTemplate
     description?: boolean
     avatar?: boolean
+    avatarPosition?: 'left' | 'right'
     lines?: number
 }
 

@@ -1,5 +1,5 @@
 <template>
-    <CdpCell :class="{ 'cdp-cell--segmented': widget.kind === 'segmented' }" :title="title" :href="href" :external="widget.kind === 'external-link'" :description="[description, unavailable].filter(Boolean).join('\n')" :icon="widget.icon" :avatar="avatar" :avatar-size="widget.kind === 'navigation' && widget.accountAvatar ? '52px' : undefined" :note="note" :right-icon="noteIcon" :arrow="arrow" :interactive="interactive" :disabled="disabled || (readonly && 'binding' in widget && !['copy-text', 'secret'].includes(widget.kind))" :busy="pending" :danger="widget.kind === 'danger-action'" @activate="emit('activate')">
+    <CdpCell :class="{ 'cdp-cell--segmented': widget.kind === 'segmented' }" :title="title" :href="href" :external="widget.kind === 'external-link'" :description="[description, unavailable].filter(Boolean).join('\n')" :icon="widget.icon" :avatar="avatar" :avatar-position="'avatarPosition' in widget ? widget.avatarPosition : undefined" :title-tag="tag && widget.kind === 'tag' && widget.tagPosition === 'label' ? tag : undefined" :avatar-size="widget.kind === 'navigation' && widget.accountAvatar ? '52px' : undefined" :note="note" :right-icon="noteIcon" :arrow="arrow" :interactive="interactive" :disabled="disabled || (readonly && 'binding' in widget && !['copy-text', 'secret'].includes(widget.kind))" :busy="pending" :danger="widget.kind === 'danger-action'" @activate="emit('activate')">
         <template v-if="direct && !slider" #note>
             <CdpDirectControl :config="direct" :value="value" :label="title" :disabled="disabled || readonly || pending" @commit="emit('commit', $event)" />
         </template>
@@ -7,7 +7,7 @@
             <Badge dot :color="statusColor[status.tone]" />
             {{ status.label }}
         </template>
-        <template v-else-if="tag" #note
+        <template v-else-if="tag && widget.kind === 'tag' && widget.tagPosition !== 'label'" #note
             ><Tag :theme="tag.theme">{{ tag.label }}</Tag></template
         >
         <template v-if="direct && slider" #description>
