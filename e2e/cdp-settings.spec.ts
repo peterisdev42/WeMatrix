@@ -74,3 +74,55 @@ test('keeps privacy toggles, About licensing links, unknown category and debug e
     await page.getByRole('link', { name: '控件展示' }).click()
     await expect(page.locator('[data-cdp-page="cdp-playground"]')).toBeVisible()
 })
+
+test('reaches the complete ordinary settings inventory through the named routes', async ({ page }) => {
+    const widgets = (host = page.locator('[data-cdp-page]')) => host.locator('[data-cdp-widget]')
+    await page.goto('/me')
+    await expect(widgets()).toHaveCount(6)
+    const sections = [
+        ['account', ['nickname', 'matrix-id', 'homeserver', 'logout']],
+        ['general', ['language', 'theme']],
+        ['notifications', ['message-notifications', 'notification-sound', 'notification-content', 'notification-permission', 'web-push-subscription']],
+        ['privacy', ['read-receipts', 'presence']],
+        ['about', ['app-name', 'version', 'protocol', 'licensing-summary', 'licensing-source', 'licensing-open-source', 'licensing-notices', 'licensing-commercial']],
+        ['debug', ['notice-account', 'notice-direct', 'notice-open-direct', 'notice-group', 'notice-open-group', 'widget-gallery']],
+    ] as const
+    for (const [section, ids] of sections) {
+        await page.getByTestId(section).getByRole('button').click()
+        const settings = page.locator('[data-cdp-page="settings-' + section + '"]')
+        await expect(settings).toBeVisible()
+        await expect(widgets(settings)).toHaveCount(ids.length)
+        for (const id of ids) await expect(settings.getByTestId(id)).toBeVisible()
+        await settings.getByRole('button', { name: '返回', exact: true }).click()
+        await expect(page).toHaveURL(/\/me$/)
+    }
+})
+
+test('changes the notification sound binding independently of notification delivery', async ({ page }) => {
+    await page.goto('/me')
+    await page.getByTestId('notifications').getByRole('button').click()
+    const delivery = page.getByTestId('message-notifications').getByRole('switch')
+    const sound = page.getByTestId('notification-sound').getByRole('switch')
+    const before = await sound.getAttribute('aria-checked')
+    const deliveryBefore = await delivery.getAttribute('aria-checked')
+    await sound.press('Space')
+    expect(before).toMatch(/^(true|false)$/)
+    const changed = String(before === 'false')
+    await expect(sound).toHaveAttribute('aria-checked', changed)
+    await expect(delivery).toHaveAttribute('aria-checked', deliveryBefore ?? '')
+    await page.getByRole('button', { name: '返回', exact: true }).click()
+    await page.getByTestId('notifications').getByRole('button').click()
+    await expect(sound).toHaveAttribute('aria-checked', changed)
+})
+
+test('blocks direct access to settings and Playground after sign-out', async ({ page }) => {
+    await page.goto('/setting/account')
+    await page.getByTestId('logout').getByRole('button').click()
+    await page.locator('.t-dialog:visible').getByRole('button', { name: '退出', exact: true }).click()
+    await expect(page).toHaveURL(/\/login$/)
+    for (const path of ['/setting', '/setting/notifications', '/setting/announcement', '/setting/debug/widgets']) {
+        await page.goto(path)
+        await expect(page).toHaveURL(/\/login$/)
+        await expect(page.locator('[data-cdp-page]')).toHaveCount(0)
+    }
+})

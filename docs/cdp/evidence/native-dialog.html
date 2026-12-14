@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+    <meta charset="utf-8" />
+    <title>Native TDesign input Dialog reference</title>
+    <style>
+        .reference-description {
+            margin: 0;
+        }
+        .reference-input {
+            margin-top: 8px;
+            --td-input-vertical-padding: 12px;
+            --td-bg-color-container: var(--td-bg-color-page);
+            border-radius: 6px;
+        }
+        .reference-description + .reference-input {
+            margin-top: 16px;
+        }
+    </style>
+    <div id="app"></div>
+    <script type="module">
+        import { createApp, h } from 'vue'
+        import { Dialog, Input } from 'tdesign-mobile-vue'
+        import 'tdesign-mobile-vue/es/style/index.css'
+
+        // The audited TDesign input Dialog demo uses native Input inside Dialog.
+        const withDescription = new URLSearchParams(location.search).has('description')
+        createApp({
+            render: () =>
+                h(
+                    Dialog,
+                    {
+                        visible: true,
+                        title: 'Text',
+                        cancelBtn: { content: 'Cancel', variant: 'text', size: 'large' },
+                        confirmBtn: { content: 'Confirm', variant: 'text', size: 'large' },
+                    },
+                    {
+                        default: () => [withDescription ? h('p', { class: 'reference-description' }, 'Editor description') : null, h(Input, { class: 'reference-input', value: 'Example' })],
+                    },
+                ),
+        }).mount('#app')
+    </script>
+</html>

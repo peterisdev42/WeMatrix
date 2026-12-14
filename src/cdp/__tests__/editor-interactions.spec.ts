@@ -146,14 +146,14 @@ describe('selector lifecycle and value round trips', () => {
         const widget = widgetRegistry.cascader.fixture('cascader')
         await open(widget)
         await click('.t-cascader__step', 'Team')
-        await click('.t-cascader .t-radio', 'Operations')
+        await key('.t-cascader .t-radio__original[aria-label=Operations]', 'Enter')
         expect(widget.binding.read()).toEqual(['operations'])
     })
 
     it('selects a Calendar day and confirms it in the configured date format', async () => {
         const widget = { ...widgetRegistry.calendar.fixture('calendar'), minDate: new Date(2026, 11, 1), maxDate: new Date(2026, 11, 31) }
         await open(widget)
-        await click('.t-calendar__dates-item', '12')
+        await key('.t-calendar__dates-item', 'Enter', '12')
         expect(widget.binding.read()).toBe('2026-12-11')
         await click('.t-calendar button', 'confirm')
         expect(widget.binding.read()).toBe('2026-12-12')
@@ -162,8 +162,8 @@ describe('selector lifecycle and value round trips', () => {
     it('confirms both Calendar range endpoints only after selecting the second day', async () => {
         const widget = { ...widgetRegistry['date-range'].fixture('calendar'), minDate: new Date(2026, 11, 1), maxDate: new Date(2026, 11, 31) }
         await open(widget)
-        await click('.t-calendar__dates-item', '12')
-        await click('.t-calendar__dates-item', '14')
+        await key('.t-calendar__dates-item', 'Enter', '12')
+        await key('.t-calendar__dates-item', 'Enter', '14')
         expect(widget.binding.read()).toEqual({ start: '2026-12-11', end: '2026-12-16' })
         await click('.t-calendar button', 'confirm')
         expect(widget.binding.read()).toEqual({ start: '2026-12-12', end: '2026-12-14' })
@@ -233,7 +233,7 @@ describe('selector lifecycle and value round trips', () => {
         const write = vi.fn<() => Promise<{ ok: true }>>(async () => ({ ok: true }))
         const widget = widgetRegistry['checkbox-group'].fixture('editor', { write })
         const { wrapper } = await open(widget)
-        await click('.t-checkbox', 'Automatic')
+        await key('.t-checkbox[aria-label=Automatic]', ' ', 'Automatic')
         await key('.cdp-selector', 'Escape')
         expect(write).not.toHaveBeenCalled()
         expect(wrapper.get('.t-cell').text()).toContain('Manual')

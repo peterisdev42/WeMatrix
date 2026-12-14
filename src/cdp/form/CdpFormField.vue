@@ -1,5 +1,5 @@
 <template>
-    <FormItem :for="id" :label="title" :name="field.name" :help="resolveValue(field.help ?? '')" :rules="field.rules ? [...field.rules] : undefined" :arrow="Boolean(selector)">
+    <FormItem ref="wrapper" @keydown="nativeButtonKey" :for="id" :label="title" :name="field.name" :help="resolveValue(field.help ?? '')" :rules="field.rules ? [...field.rules] : undefined" :arrow="Boolean(selector)">
         <span v-if="field.kind === 'readonly'">{{ note }}</span>
         <Textarea v-else-if="field.kind === 'textarea'" :id="id" :aria-label="title" :name="field.name" :value="typeof value === 'string' ? value : ''" :maxlength="field.maxLength" :placeholder="resolveValue(field.placeholder ?? '')" :disabled="disabled" @change="edit" />
         <Input v-else-if="field.kind === 'number' || field.kind === 'password' || field.kind === 'text'" :id="id" :aria-label="title" :name="field.name" :type="field.kind" :inputmode="field.kind === 'number' ? 'decimal' : undefined" :value="typeof value === 'string' || isNumber(value) ? value : ''" :maxlength="field.maxLength" :placeholder="resolveValue(field.placeholder ?? '')" :disabled="disabled" @change="edit" />
@@ -8,7 +8,7 @@
             <Radio v-for="option in entries" :key="option.id" :label="resolveValue(option.label)" :disabled="resolveValue(option.disabled ?? false)" :value="encode(option.value)" />
         </RadioGroup>
         <CheckboxGroup v-else-if="field.kind === 'checkbox-group'" :value="checkboxValue" :disabled="disabled" @change="select">
-            <Checkbox v-for="option in entries" :key="option.id" :label="resolveValue(option.label)" :disabled="resolveValue(option.disabled ?? false)" :value="encode(option.value)" />
+            <Checkbox v-for="option in entries" :key="option.id" :label="resolveValue(option.label)" :disabled="resolveValue(option.disabled ?? false)" :value="encode(option.value)" role="checkbox" :aria-label="resolveValue(option.label)" :aria-checked="Boolean(checkboxValue?.includes(encode(option.value)))" :aria-disabled="disabled || resolveValue(option.disabled ?? false)" :tabindex="disabled || resolveValue(option.disabled ?? false) ? -1 : 0" />
         </CheckboxGroup>
         <CdpUpload v-else-if="field.kind === 'upload'" :value="isFiles(value) ? value : []" :label="title" :accept="field.accept" :max-files="field.maxFiles" :max-size-bytes="field.maxSizeBytes" :disabled="disabled" @change="set" />
         <template v-else-if="selector">
@@ -21,7 +21,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, useId } from 'vue'
+import { computed, onMounted, onUpdated, ref, useId, useTemplateRef } from 'vue'
 import { Checkbox, CheckboxGroup, FormItem, Input, Radio, RadioGroup, Textarea } from 'tdesign-mobile-vue'
 import { resolveValue } from '../core/values'
 import type { FormFieldConfig, FormValue } from './types'
@@ -32,12 +32,21 @@ import type { EditorValue } from '../widget/models'
 import CdpDirectControl from '../widget/CdpDirectControl.vue'
 import CdpSelector from '../widget/CdpSelector.vue'
 import CdpUpload from '../widget/CdpUpload.vue'
+import { labelNativeRadios, nativeButtonKey } from '../widget/native-events'
 
 const props = defineProps<{ field: FormFieldConfig; value: FormValue | undefined; locked: boolean }>()
 const emit = defineEmits<{ change: [value: FormValue] }>()
 const runtime = useRuntime()
 const id = useId()
 const open = ref(false)
+const wrapper = useTemplateRef('wrapper')
+function labelChoices() {
+    if (props.field.kind !== 'radio-group') return
+    const root: unknown = wrapper.value?.$el
+    if (root instanceof HTMLElement) labelNativeRadios(root)
+}
+onMounted(labelChoices)
+onUpdated(labelChoices)
 const title = computed(() => runtime.title(props.field))
 const disabled = computed(() => props.locked || resolveValue(props.field.disabled ?? false) || resolveValue(props.field.readonly ?? false))
 const direct = computed(() => {

@@ -4,6 +4,7 @@ import type { DateRange, Range, Scalar, WidgetBinding } from '../core/values'
 import type { AvatarValue, CollapseValue, StatusValue, TagValue, WidgetConfig, WidgetKind } from './types'
 
 const date = '2026-12-11'
+const december = { minDate: new Date(2026, 11, 1), maxDate: new Date(2026, 11, 31) }
 const target = { name: 'widget-gallery' }
 const confirmation = { title: 'Confirm example action', message: 'This changes only the example.' }
 const menu = [{ actionId: 'fixture-action', label: 'Run example action' }]
@@ -66,8 +67,8 @@ export function widgetFixtures(behavior: FixtureBehavior = {}) {
         'range-slider': (id) => ({ ...config(id, 'range-slider', 'Range slider'), binding: editable<Range>([20, 60]) }),
         rate: (id) => ({ ...config(id, 'rate', 'Rating'), binding: editable(3) }),
         'color-picker': (id) => ({ ...config(id, 'color-picker', 'Color'), binding: editable('#0052d9') }),
-        calendar: (id) => ({ ...config(id, 'calendar', 'Calendar'), binding: editable(date) }),
-        'date-range': (id) => ({ ...config(id, 'date-range', 'Date range'), binding: editable<DateRange>({ start: date, end: '2026-12-16' }) }),
+        calendar: (id) => ({ ...config(id, 'calendar', 'Calendar'), ...december, binding: editable(date) }),
+        'date-range': (id) => ({ ...config(id, 'date-range', 'Date range'), ...december, binding: editable<DateRange>({ start: date, end: '2026-12-16' }) }),
         'date-picker': (id) => ({ ...config(id, 'date-picker', 'Date picker'), binding: editable(date) }),
         'time-picker': (id) => ({ ...config(id, 'time-picker', 'Time picker'), binding: editable('10:30') }),
         'datetime-picker': (id) => ({ ...config(id, 'datetime-picker', 'Date and time'), binding: editable(date + ' 10:30') }),

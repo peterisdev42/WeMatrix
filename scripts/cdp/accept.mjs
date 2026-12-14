@@ -14,7 +14,20 @@ const commit = git('rev-parse', 'HEAD')
 const before = worktreeFingerprint(process.cwd(), commit)
 const tests = {}
 const evidence = {}
-const plannedGates = ['G0', 'G1', 'G2', 'G3', 'G4', 'G5']
+const required = {
+    G0: ['native-api', 'tdesign-mode-type'],
+    G1: ['architecture-contract', 'catalog', 'cdp-unit'],
+    G2: ['architecture-contract', 'build', 'cdp-unit'],
+    G3: ['cdp-playground-e2e-discovery', 'cdp-playground-e2e'],
+    G4: ['cdp-settings-e2e-discovery', 'cdp-settings-e2e'],
+    G5: [
+        'architecture-contract', 'catalog', 'type-check', 'build', 'cdp-unit', 'cdp-unit-coverage',
+        'cdp-playground-e2e-discovery', 'cdp-playground-e2e', 'cdp-settings-e2e-discovery', 'cdp-settings-e2e',
+        'application-unit', 'application-e2e-discovery', 'application-e2e', 'mcr-unit', 'mcr-ui-unit', 'mcr-ui-e2e',
+        'mcr-ia-accept', 'mcr-widget-accept', 'mcr-ui-accept',
+    ],
+}
+const plannedGates = Object.keys(required)
 const reportFile = join(directory, 'report.json')
 let result = 'CDP_ACCEPTANCE_NOT_RUN'
 let finished = false
@@ -27,10 +40,10 @@ function write() {
     const failed = Object.values(tests).some((test) => test.status === 'FAIL')
     const blocked = Object.values(tests).some((test) => test.status === 'BLOCKED')
     const gates = Object.fromEntries(plannedGates.map((gate) => {
-        const items = Object.values(tests).filter((test) => test.gates.includes(gate))
-        const status = items.some((test) => test.status === 'BLOCKED') ? 'BLOCKED' :
-            items.some((test) => test.status === 'FAIL') ? 'FAIL' :
-            !items.length || items.some((test) => test.status !== 'PASS') ? 'NOT_RUN' : 'PASS'
+        const items = ['environment', ...required[gate]].map((id) => tests[id]?.status ?? 'NOT_RUN')
+        const status = items.includes('BLOCKED') ? 'BLOCKED' :
+            items.includes('FAIL') ? 'FAIL' :
+            items.some((status) => status !== 'PASS') ? 'NOT_RUN' : 'PASS'
         return [gate, status]
     }))
     if (after !== before || git('rev-parse', 'HEAD') !== commit) gates.G5 = 'FAIL'

@@ -4,7 +4,7 @@
             <template v-if="layout.avatar || layout.template === 'S3'" #image>
                 <Skeleton animation="gradient" :row-col="avatar" />
             </template>
-            <template #title><Skeleton animation="gradient" :row-col="[bar('86px', '16px')]" /></template>
+            <template #title><Skeleton animation="gradient" :row-col="[bar('86px', 'var(--td-line-height-body-large, 24px)')]" /></template>
             <template v-if="desc.length" #description><Skeleton animation="gradient" :row-col="desc" /></template>
             <template v-if="note.length" #note><Skeleton animation="gradient" :row-col="note" /></template>
         </Cell>
@@ -23,14 +23,14 @@ const runtime = useRuntime()
 const bar = (width: string, height: string) => ({ width, height, type: 'rect' as const })
 const desc = computed<SkeletonRowCol>(() => {
     const { template, description, lines } = props.layout
-    if (template === 'S5') return Array.from({ length: lines ?? 3 }, () => bar('100%', '14px'))
-    if (template === 'S2' || template === 'S3' || description) return [bar('80%', '14px')]
+    if (template === 'S5') return Array.from({ length: lines ?? 2 }, () => bar('100%', 'var(--td-line-height-body-medium, 22px)'))
+    if (description ?? (template === 'S2' || template === 'S3')) return [bar('80%', 'var(--td-line-height-body-medium, 22px)')]
     return []
 })
 const note = computed<SkeletonRowCol>(() => {
     if (props.layout.template === 'S5') return []
     if (props.layout.template === 'S6') return [bar('16px', '16px')]
-    return [props.layout.template === 'S4' ? bar('44px', '24px') : bar('48px', '14px')]
+    return [props.layout.template === 'S4' ? bar('44px', 'var(--td-switch-height, 28px)') : bar('48px', '14px')]
 })
 const avatar = [{ type: 'circle' as const, size: '40px' }]
 </script>

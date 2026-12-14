@@ -1,7 +1,7 @@
 <template>
     <ActionSheet v-if="config.kind === 'action-sheet'" :visible="visible" :description="error || title" :items="sheetItems" :cancel-text="t('cdp.cancel')" @selected="(_item, index) => options[index] && !resolveValue(options[index].disabled ?? false) && commit(options[index].value)" @cancel="cancel" @close="cancel" />
-    <Cascader v-else-if="config.kind === 'cascader'" :visible="visible" :title="title" :value="selection.at(-1)" :options="treeNative" @change="(_value, path) => cascadeChange(path)" @close="(trigger) => trigger !== 'finish' && cancel()" />
-    <Calendar v-else-if="config.kind === 'calendar' || config.kind === 'date-range'" :visible="visible" :title="title" :min-date="config.minDate" :max-date="config.maxDate" :type="config.kind === 'calendar' ? 'single' : 'range'" :value="date" :confirm-btn="{ content: t('cdp.confirm'), loading: pending, disabled: pending }" @confirm="calendarConfirm" @close="(trigger) => trigger !== 'confirm-btn' && trigger !== 'auto-close' && cancel()" />
+    <Cascader v-else-if="config.kind === 'cascader'" :visible="visible" :title="nativeTitle" :value="selection.at(-1)" :options="treeNative" @change="(_value, path) => cascadeChange(path)" @close="(trigger) => trigger !== 'finish' && cancel()" />
+    <Calendar v-else-if="config.kind === 'calendar' || config.kind === 'date-range'" :visible="visible" :title="nativeTitle" :min-date="config.minDate" :max-date="config.maxDate" :type="config.kind === 'calendar' ? 'single' : 'range'" :value="date" :confirm-btn="{ content: t('cdp.confirm'), loading: pending, disabled: pending }" @confirm="calendarConfirm" @close="(trigger) => trigger !== 'confirm-btn' && trigger !== 'auto-close' && cancel()" />
     <Popup v-else :visible="visible" placement="bottom" :close-on-overlay-click="!pending" @opened="focusPanel" @update:visible="(visible) => !visible && cancel()">
         <section ref="content" class="cdp-selector" role="dialog" aria-modal="true" :aria-label="title" tabindex="-1" @keydown="keyboard" @pointerup="pointerUp" @pointerdown="colorPointer" @pointermove="colorPointer" @pointercancel="colorPointer">
             <h2 v-if="withButtons">{{ title }}</h2>
@@ -19,7 +19,7 @@
                 <Radio v-for="option in options" :key="option.id" :label="resolveValue(option.label)" :disabled="resolveValue(option.disabled ?? false)" :value="encode(option.value)" />
             </RadioGroup>
             <CheckboxGroup v-else-if="config.kind === 'checkbox-group'" :value="selection" :disabled="pending" @change="selectionChange">
-                <Checkbox v-for="option in options" :key="option.id" :label="resolveValue(option.label)" :disabled="resolveValue(option.disabled ?? false)" :value="encode(option.value)" />
+                <Checkbox v-for="option in options" :key="option.id" :label="resolveValue(option.label)" :disabled="resolveValue(option.disabled ?? false)" :value="encode(option.value)" role="checkbox" :aria-label="resolveValue(option.label)" :aria-checked="selection.includes(encode(option.value))" :aria-disabled="pending || resolveValue(option.disabled ?? false)" :tabindex="pending || resolveValue(option.disabled ?? false) ? -1 : 0" />
             </CheckboxGroup>
             <TreeSelect v-else-if="config.kind === 'tree-select'" :options="treeNative" :value="selection" @change="treeChange" />
             <ColorPicker
@@ -43,7 +43,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, h, onUpdated, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { computed, h, nextTick, onUpdated, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { ActionSheet, Button, Calendar, Cascader, Checkbox, CheckboxGroup, ColorPicker, Picker, Popup, Radio, RadioGroup, TreeSelect } from 'tdesign-mobile-vue'
 import { CheckIcon } from 'tdesign-icons-vue-next'
 import type { CalendarValue } from 'tdesign-mobile-vue/es/calendar/type'
@@ -70,6 +70,34 @@ const t = (key: string) => runtime.adapters.value.translate(key)
 const draft = shallowRef<unknown>(props.value)
 const title = computed(() => ('title' in props.config && props.config.title ? resolveValue(props.config.title) : props.label))
 const content = useTemplateRef<HTMLElement>('content')
+const nativePanel = shallowRef<HTMLElement | null>(null)
+const panel = computed(() => content.value ?? nativePanel.value)
+function findNativePanel(node: unknown) {
+    nativePanel.value = node instanceof HTMLElement ? node.closest('.t-calendar, .t-cascader') : null
+}
+function nativeTitle() {
+    return h('span', { ref: findNativePanel }, title.value)
+}
+watch(
+    [nativePanel, () => props.visible, title],
+    ([element, visible, name], _old, onCleanup) => {
+        if (!element || !visible) return
+        element.setAttribute('role', 'dialog')
+        element.setAttribute('aria-modal', 'true')
+        element.setAttribute('aria-label', name)
+        element.tabIndex = -1
+        enhanceNativeButtons(element)
+        element.addEventListener('keydown', keyboard)
+        element.addEventListener('click', refreshAccessibility)
+        const focusFrame = requestAnimationFrame(focusPanel)
+        onCleanup(() => {
+            cancelAnimationFrame(focusFrame)
+            element.removeEventListener('keydown', keyboard)
+            element.removeEventListener('click', refreshAccessibility)
+        })
+    },
+    { flush: 'post' },
+)
 watch(
     () => props.visible,
     (visible) => {
@@ -224,8 +252,8 @@ function keyboard(event: KeyboardEvent) {
         event.preventDefault()
         cancel()
     }
-    if (event.key !== 'Tab' || !content.value) return
-    const focusable = [...content.value.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled), [tabindex="0"]')]
+    if (event.key !== 'Tab' || !panel.value) return
+    const focusable = [...panel.value.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled), [tabindex="0"]')]
     const first = focusable[0]
     const last = focusable.at(-1)
     if (event.shiftKey && document.activeElement === first) {
@@ -238,11 +266,14 @@ function keyboard(event: KeyboardEvent) {
 }
 
 function enhance() {
-    if (content.value) enhanceNativeButtons(content.value)
+    if (panel.value) enhanceNativeButtons(panel.value)
+}
+function refreshAccessibility() {
+    void nextTick(enhance)
 }
 function focusPanel() {
-    const panel = content.value
-    if (props.visible && panel && !panel.contains(document.activeElement)) panel.focus()
+    const element = panel.value
+    if (props.visible && element && !element.contains(document.activeElement)) element.focus()
 }
 onMounted(enhance)
 onUpdated(enhance)

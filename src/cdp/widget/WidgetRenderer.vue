@@ -245,6 +245,10 @@ function cancel() {
 </script>
 
 <style scoped>
+/* TDesign hides its divider on the last Cell. Match that rule at the Widget boundary. */
+.cdp-widget:not(:last-child) :deep(.cdp-cell::after) {
+    display: block;
+}
 .cdp-widget__error,
 .cdp-widget__feedback {
     margin: 0;

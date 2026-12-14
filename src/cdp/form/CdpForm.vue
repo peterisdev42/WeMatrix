@@ -2,7 +2,7 @@
     <div class="cdp-form" :data-cdp-form="config.id">
         <p v-if="config.description">{{ resolveValue(config.description) }}</p>
         <Form ref="form" :id="config.id" :data="draft" :rules="rules" :disabled="pending" :show-error-message="true" scroll-to-first-error="smooth" @submit="handleSubmit">
-            <CdpFormField v-for="field in config.fields" :key="field.name" :field="field" :value="draft[field.name]" :locked="pending || !runtime.actionAvailable(actionId)" @change="(value) => set(field.name, value)" />
+            <CdpFormField v-for="field in fields" :key="field.name" :field="field" :value="draft[field.name]" :locked="pending || !runtime.actionAvailable(actionId)" @change="(value) => set(field.name, value)" />
         </Form>
         <p v-if="operation.error.value" role="alert">{{ operation.error.value }}</p>
     </div>
@@ -11,7 +11,7 @@
 <script setup lang="ts">
 import { computed, onUnmounted, reactive, shallowRef, useTemplateRef } from 'vue'
 import { Form } from 'tdesign-mobile-vue'
-import type { FormInstanceFunctions, FormRules, FormValidateMessage, SubmitContext } from 'tdesign-mobile-vue/es/form/type'
+import type { FormInstanceFunctions, FormRule, FormRules, FormValidateMessage, SubmitContext } from 'tdesign-mobile-vue/es/form/type'
 import type { FormConfig, FormData, FormValue } from './types'
 import { resolveValue } from '../core/values'
 import { useRuntime } from '../runtime/context'
@@ -26,7 +26,16 @@ const form = useTemplateRef<FormInstanceFunctions<FormData>>('form')
 const baseline = shallowRef({ ...(props.config.initial ?? props.config.read()) })
 const draft = reactive<FormData>({ ...baseline.value })
 const actionId = props.config.submitActionId
-const rules = computed<FormRules<FormData>>(() => Object.fromEntries(Object.entries(props.config.rules ?? {}).flatMap(([name, rules]) => (rules ? [[name, [...rules]]] : []))))
+const fields = computed(() => props.config.fields.map((field) => (field.rules ? { ...field, rules: bindRules(field.name, field.rules) } : field)))
+const rules = computed<FormRules<FormData>>(() => Object.fromEntries(Object.entries(props.config.rules ?? {}).flatMap(([name, rules]) => (rules ? [[name, bindRules(name, rules)]] : []))))
+
+function bindRules(name: string, rules: readonly FormRule[]): FormRule[] {
+    return rules.map((rule) => {
+        const { validator } = rule
+        // TDesign 1.17.2 invokes custom rules with only their field value.
+        return validator ? { ...rule, validator: (value: unknown) => validator(value, { formData: { ...draft }, name }) } : rule
+    })
+}
 const dirty = computed(() => Object.keys(draft).some((key) => draft[key] !== baseline.value[key]))
 const pending = operation.pending
 

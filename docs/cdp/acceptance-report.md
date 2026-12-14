@@ -1,113 +1,99 @@
 # WeMatrix CDP 验收报告
 
-**最终状态 `BLOCKED_SPEC_CHANGE_REQUIRED`**
+**验收结果 `CDP_ACCEPTANCE_FAIL`**
 
-2026 年 12 月 11 日在 macOS 27.0（26A428，arm64）、Node 26.15.0、npm 11.21.3 执行。锁定依赖为 Vue 3.5.46、Pinia 4.1.0、Vue Router 5.5.1、TypeScript 6.0.3、TDesign Mobile Vue 1.17.2、TDesign Icons 0.4.12、Playwright 1.65.1、Vitest 4.1.12。
+执行环境为 macOS 27.0 (26A428) arm64、Node v26.15.0、npm 11.21.3、锁定 TDesign Mobile Vue 1.17.2、Playwright 1.65.1。自动化使用无头 Chromium。开发期间按受影响功能执行测试，完整验收保留原 MCR 独立场景、单次执行、变异、业务和像素门禁。
 
-基线 `main` 为 `1dc59b0bd8412f0c2cb9b54fc8205e549bdec2c3`，开始时工作区干净。已执行 `git fetch origin main` 和 `git merge --ff-only origin/main`，无需快进。随后以 GitHub 的 `refs/heads/main` 实查确认同一 SHA。
+起始基线为 `1dc59b0bd8412f0c2cb9b54fc8205e549bdec2c3`。本报告测得的候选代码为 `250bb0d256eadd07d8cc35292a487eec32f287fd`，同步时的远端 main 为 `31c2aa9b0563d60ad7b464d45d54eb7c684189d4`。命令、输入指纹、日志、浏览器发现和实际执行、各阶段状态见 [report.json](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/report.json)。
 
-## 阶段门禁
+## 阶段结果
 
-| 阶段 | 状态 | 结果 |
-|---|---|---|
-| G0 调查与 API 核验 | BLOCKED | 保留基线、路由/设置清单、锁定 API、浏览器复现和最小修订项。原生组合与旧业务呈现存在明确冲突，完整 API 交互证据仍待补齐。 |
-| G1 封闭契约 | NOT_RUN | 依赖 G0，Registry、类型、组合 oracle 与校验器未实现。 |
-| G2 核心 | NOT_RUN | 依赖 G1。仅有原生组件和旧设置探针。 |
-| G3 Playground | NOT_RUN | 依赖 G2。旧 Gallery 继续服务现有路由。 |
-| G4 设置迁移 | NOT_RUN | 依赖 G3。旧设置仍同时承载普通设置和 MCR。 |
-| G5 验收 | NOT_RUN | 依赖 G0–G4。已先交付原始 SPEC、两级 AGENTS、API 审计、迁移清单和本报告。CDP README 和生成的 Catalog 待真实 API 与 Registry 完成后交付。 |
+| 阶段 | 机器结果 |
+|---|---|
+| G0 | PASS |
+| G1 | PASS |
+| G2 | PASS |
+| G3 | FAIL |
+| G4 | PASS |
+| G5 | FAIL |
 
-阻塞条款、源代码位置、实际复现和最小修订见 [TDesign API 审核](tdesign-api-audit.md)。规范逐字复制到 [CDP SPEC](CDP-Unification-SPEC.md)。
+G0 在 SPEC 1.0 时记录了真实 API 和业务契约冲突，维护者已批准并复验 1.1。G1 契约、G2 核心、G3 Playground、G4 设置迁移和 G5 验收分阶段提交。最初的全量候选 `db12fd1` 发现覆盖率、静态检查及浏览器回归失败。候选 `250bb0d` 已达到严格核心覆盖率、通过通用 115 项及独立 MCR UI 98 项。该候选仍暴露 Picker 取消按钮定位器歧义，保留其原始失败日志。
 
 ## A01–A24
 
-| ID | CDP 状态 | 实际证据 |
+| 项目 | 状态 | 实际证据 |
 |---|---|---|
-| A01 | NOT_RUN | 基线 type-check/build 均成功。CDP 构建待验。 |
-| A02 | NOT_RUN | 核心尚无实现，依赖图检查待验。 |
-| A03 | BLOCKED | 锁定 API 主入口、声明及部分行为已核对。Collapse 层级、time-picker 声明及 CheckTag 分类需批准，其他组合交互证据待补齐。 |
-| A04 | NOT_RUN | 51 个要求的 Widget 已在审核表逐项对应。实现和 oracle 为 0。 |
-| A05 | BLOCKED | time-picker 类型冲突同样适用于 FormField。24 项要求见审核表，已实现 0。 |
-| A06 | NOT_RUN | 非法配置和组合负例待实施。 |
-| A07 | NOT_RUN | 原生 Navbar 右侧 TNode 的 Enter/Space 通过探针，返回区、禁用、加载和安全区尚待 CDP 验证。 |
-| A08 | NOT_RUN | 原生嵌套 List 滚动和两组 load-more 实测，CDP 内容块和游标未运行。 |
-| A09 | NOT_RUN | 网络生命周期组件尚未实现。 |
-| A10 | NOT_RUN | 六种 Skeleton/Cell 布局待运行。 |
-| A11 | NOT_RUN | 原生取消手势和零动作已测，CDP 取消关闭、键盘和像素一致性待证。 |
-| A12 | NOT_RUN | 已核对官方输入示例，CDP Dialog 交互和布局未运行。 |
-| A13 | BLOCKED | time-picker 指定值与严格类型不符。三种模式的原生列数及 time-only 原生确认已验证。 |
-| A14 | BLOCKED | 原生 CollapsePanel 会在提供的共用 Cell 外再渲染一个 Cell。 |
-| A15 | BLOCKED | time-picker FormField 同 A05。Form 实例提交一次、展示服务错误已验证，24 项 CDP 字段组合和表单入口均待验。 |
-| A16 | NOT_RUN | 绑定、提交/回滚和离页生命周期待实施。 |
-| A17 | NOT_RUN | 新 Playground 0/51 Widget、0/24 FormField、0 个 CDP 状态 fixture。 |
-| A18 | BLOCKED | 语言选择器、预览许可文案和 Home 头像入口映射待批准。普通设置、调试、公告迁移为 0。 |
-| A19 | BLOCKED | MCR 源码和路由未动，基线测试见下。三项原验收脚本硬编码多浏览器，两项还检查专用分支。 |
-| A20 | NOT_RUN | 原有 VirtualList 仍在，基线回归见下。CDP 实施后的回归未运行。 |
-| A21 | NOT_RUN | 原生 Navbar 和 Swipe 局部证据已收集，完整可访问性待验证。 |
-| A22 | NOT_RUN | 没有新的 CDP 界面可供验收，视觉阈值和截图验收待运行。 |
-| A23 | NOT_RUN | 已交付基线证据和两级 Agent 指令，完整文档契约和 docs 检查依赖实现。 |
-| A24 | NOT_RUN | G0 变更仅在文档、Agent 指令和证据探针。最终实现的范围门禁待验。 |
+| A01 | PASS | 严格 TypeScript 和生产构建 |
+| A02 | PASS | 依赖和循环检查。对同步后的远端 main 计算差异，MCR 业务源码无改动。 |
+| A03 | PASS | 锁定原生导出和行为探针，局部 TimePicker 声明复验，真实控件组合。见 [API 核查](tdesign-api-audit.md)。 |
+| A04 | PASS | 独立 oracle 验证 51/51 Widget、组合、提交及未知 kind 拒绝。 |
+| A05 | FAIL | 24/24 FormField、原生 FormItem、原生输入和选择器操作。 |
+| A06 | PASS | 独立负例拒绝非法组合、注入式配置键、重复 ID、缺 binding 和不合法 action。 |
+| A07 | FAIL | 原生 Navbar 返回、文案、按钮、禁用、重复提交保护、可访问名称与安全区。 |
+| A08 | FAIL | 原生混合 List，两个独立数据源，load-more 和滚动事件。 |
+| A09 | FAIL | 初次和后续错误、重试、空态、结束、刷新、重复请求和游标、取消和乱序响应。 |
+| A10 | FAIL | 原生六种 Skeleton、局部占位、静态内容保留、分页保留数据。六种代表布局的真实宽高与分隔线比较。 |
+| A11 | FAIL | 五类原生 SwipeCell、键盘等价操作、取消与危险确认。375/390/768px 深浅主题的闭合几何和样式。 |
+| A12 | FAIL | 原生输入示例 DOM 与样式对照，确认、取消、失败保留草稿、数字验证和遮蔽密码。 |
+| A13 | FAIL | 原生选择器、确认和取消、动态选项、单/多列、时间模式、颜色与滑块一次释放写入。 |
+| A14 | FAIL | 只读 Cell、单 Cell Collapse 展开/收起、纯文本和结构化内容、secret 显示和卸载清除。 |
+| A15 | FAIL | 全部字段、三类表单入口和表单 block，原生必填和跨字段验证、字段服务错误、dirty 返回、Navbar 提交。 |
+| A16 | FAIL | 立即写入、草稿、错误保留、权限撤回和过期请求。核心覆盖率 语句 93.72%、分支 85.04%、函数 95.49%、行 96.84%。 |
+| A17 | FAIL | 51/51 Widget 可达，校验全部声明状态的实例、浅深主题、Skeleton 和操作用例。24/24 FormField 可达。 |
+| A18 | PASS | 普通设置逐路由逐行、诊断、预览许可、兼容入口和原业务回归。见 [迁移清单](settings-migration-inventory.md)。 |
+| A19 | PASS | 单元、独立浏览器及三层原有聚合门禁。各层 JSON 从 CDP 机器报告定位。 |
+| A20 | PASS | 应用、登录、聊天、Timeline 和历史回退回归，房间和空间继续 VirtualList。 |
+| A21 | FAIL | 真实键盘、触摸、焦点、ARIA、禁用状态和取消关闭。 |
+| A22 | FAIL | 375/390/768px 深浅主题截图、长中文英文、边界和单一导航。截图由 Playwright 作为附件保留。 |
+| A23 | PASS | SPEC、两级 AGENTS、README、自动生成 Catalog、复核报告和迁移清单。 |
+| A24 | PASS | CDP 差异无 CLA、法律文件、锁文件及 MCR 业务改动。合入的 CLA 提交来自远端 main。Legacy Widget V2 用独立回归夹具。 |
 
-## 自动化运行结果
+## 命令与实跑
 
-原始日志保存于本地 `artifacts/cdp/g0/`，该路径沿用仓库的忽略规则。按功能分组的命令带有明确项目或用例过滤。后续浏览器运行使用无头 Chromium。未更改仓库既有 Playwright 配置。
+| 检查 | 状态 | 退出码 | 命令 | 证据 |
+|---|---|---|---|---|
+| native-api | PASS | 0 | `node docs/cdp/evidence/probe-native.mjs` | [native-api.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/native-api.log)  |
+| tdesign-mode-type | PASS | 0 | `npm exec -- tsc --ignoreConfig --strict --noEmit --skipLibCheck --module esnext --moduleResolution bundler docs/cdp/evidence/probe-approved-time-mode.ts` | [tdesign-mode-type.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/tdesign-mode-type.log)  |
+| architecture-contract | PASS | 0 | `npm run cdp:check` | [architecture-contract.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/architecture-contract.log)  |
+| catalog | PASS | 0 | `npm run cdp:docs:check` | [catalog.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/catalog.log)  |
+| type-check | PASS | 0 | `npm run type-check` | [type-check.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/type-check.log)  |
+| build | PASS | 0 | `npm run build` | [build.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/build.log)  |
+| cdp-unit | PASS | 0 | `npm run cdp:test` | [cdp-unit.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/cdp-unit.log) 7 passed，179 passed |
+| cdp-unit-coverage | PASS | 0 | `npm --coverage.reportsDirectory=〈该次验收目录〉 run cdp:test -- --coverage --coverage.include=src/cdp/**/*.{ts,vue} --coverage.exclude=src/cdp/pages/** --coverage.exclude=src/cdp/__tests__/** --coverage.thresholds.statements=90 --coverage.thresholds.lines=90 --coverage.thresholds.functions=90 --coverage.thresholds.branches=85 --coverage.reporter=text --coverage.reporter=json-summary` | [cdp-unit-coverage.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/cdp-unit-coverage.log) 7 passed，179 passed |
+| cdp-playground-e2e-discovery | PASS | 0 | `npm run cdp:e2e -- cdp-playground.spec.ts --list --project=chromium --reporter=json` | [cdp-playground-e2e-discovery.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/cdp-playground-e2e-discovery.log)  |
+| cdp-playground-e2e | FAIL | 1 | `npm --output=〈该次验收目录〉 run cdp:e2e -- cdp-playground.spec.ts --project=chromium --retries=0 --workers=4 --reporter=json` | [cdp-playground-e2e.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/cdp-playground-e2e.log) 1 failed，16 passed |
+| cdp-settings-e2e-discovery | PASS | 0 | `npm run cdp:e2e -- cdp-settings.spec.ts --list --project=chromium --reporter=json` | [cdp-settings-e2e-discovery.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/cdp-settings-e2e-discovery.log)  |
+| cdp-settings-e2e | PASS | 0 | `npm --output=〈该次验收目录〉 run cdp:e2e -- cdp-settings.spec.ts --project=chromium --retries=0 --workers=4 --reporter=json` | [cdp-settings-e2e.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/cdp-settings-e2e.log) 3 passed |
+| application-unit | PASS | 0 | `npm run test:unit -- --run` | [application-unit.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/application-unit.log) 18 passed，482 passed |
+| application-e2e-discovery | PASS | 0 | `npm run test:e2e -- --list --project=chromium --reporter=json` | [application-e2e-discovery.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/application-e2e-discovery.log)  |
+| application-e2e | PASS | 0 | `npm --output=〈该次验收目录〉 run test:e2e -- --project=chromium --retries=0 --workers=4 --reporter=json` | [application-e2e.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/application-e2e.log) 115 passed |
+| mcr-unit | PASS | 0 | `npm run mcr:test` | [mcr-unit.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/mcr-unit.log) 5 passed，73 passed |
+| mcr-ui-unit | PASS | 0 | `npm run mcr-ui:test` | [mcr-ui-unit.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/mcr-ui-unit.log) 6 passed，154 passed |
+| mcr-ui-e2e | PASS | 0 | `npm run mcr-ui:e2e -- --project=chromium` | [mcr-ui-e2e.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/mcr-ui-e2e.log) 98 passed |
+| mcr-ia-accept | PASS | 0 | `npm run mcr-ia:accept` | [mcr-ia-accept.log](../../artifacts/cdp/acceptance/2026-12-14T01-20-23.828Z-bwsjvg/mcr-ia-accept.log)  |
+| mcr-widget-accept | PASS | — | `npm` | 从聚合 JSON 定位  |
+| mcr-ui-accept | PASS | — | `npm` | 从聚合 JSON 定位  |
 
-| 实际命令／检查 | 退出码或状态 | 结果与日志 |
-|---|---|---|
-| `npm run type-check` | 0 | 基线类型检查通过，`type-check.log` |
-| `npm run build` | 0 | 基线生产构建成功，`build.log` |
-| `npm run test:unit -- --run` | 0 | 303 通过，`test-unit.log` |
-| `npm run mcr:test` | 0 | 73 通过，`mcr-test.log` |
-| `npm run mcr-ui:test` | 0 | 154 通过，`mcr-ui-test.log` |
-| `npm run mcr:accept` | 0 | 核心 MCR 验收全部通过，`mcr-accept.log` 和 `mcr-core-acceptance.json` |
-| `npm run test:e2e` | 130 | 初次用仓库默认多浏览器配置，Firefox 触发 profile 弹窗。收到浏览器限制后中止，`test-e2e.log` |
-| `npm run test:e2e -- --project=chromium --retries=0 --workers=4` | 0 | 115 通过，`test-e2e-chromium.log`。该组在无头偏好提出前启动。 |
-| `npm run mcr-ui:e2e -- --project=chromium --retries=0 --workers=4` | 0 | 98 通过，无头 Chromium，`mcr-ui-e2e-chromium.log`、`mcr-ui-e2e-chromium.json` |
-| `MCR_UI_BROWSER_MODE=ia npm run mcr-ui:e2e -- --project=chromium --retries=0 --workers=3` | 0 | 8 通过，无头 Chromium，`ia-chromium.log`、`ia-chromium.json` |
-| `MCR_UI_BROWSER_MODE=pwa npm run mcr-ui:e2e -- --project=chromium --retries=0 --workers=3` | 0 | 1 通过，无头 Chromium，`pwa-chromium.log`、`pwa-chromium.json` |
-| `npm run mcr-ui:accept`、`npm run mcr-widget:accept`、`npm run mcr-ia:accept` | BLOCKED／未启动 | 原脚本不可配置为只启动 Chromium，符合最新指令的分组 E2E 已单独运行，未覆盖原验收脚本。 |
-| `node docs/cdp/evidence/probe-native.mjs` | 0 | 43 个 TDesign 导出，原生 DOM、事件和已知冲突实测，`probe-native.log`。第一次的 Picker 列 DOM 定位器写错，退出 1 的日志保留为 `probe-native-initial.log`。修正定位器后仍复现规范冲突。 |
-| `node docs/cdp/evidence/probe-settings.mjs` | 0 | 真实应用演示路径验证账户头像导航、语言、主题和许可，`probe-settings.log` |
-| `node_modules/.bin/tsc --ignoreConfig --strict --noEmit --skipLibCheck --module esnext --moduleResolution bundler docs/cdp/evidence/probe-time-mode.ts` | 2 | 严格类型检查产生 TS2322，`probe-time-mode.log` |
-| `cdp:check`、`cdp:test`、`cdp:e2e`、`cdp:docs:check`、`cdp:accept` | NOT_RUN | 依赖尚未实施的 G1–G5。 |
+核心覆盖率为 语句 93.72%、分支 85.04%、函数 95.49%、行 96.84%。要求语句、函数、行分别至少 90%，分支至少 85%。Widget 和 FormField 的完整定稿清单见 [生成 Catalog](widget-catalog.md)。各浏览器 JSON 下的附件包含实际截图，失败场景保留追踪。
 
-MCR 三项已发布脚本的浏览器及分支要求来自 `scripts/mcr-ui/accept.mjs:70–85,113–123`、`scripts/mcr-widget/accept.mjs:131–138,169–181`、`scripts/mcr-widget/browser-inventory.mjs:9–11`、`scripts/mcr-ia/accept.mjs:164–172,185–190`。A19 需要维护者决定如何在 `main` 且 Chromium-only 的条件下执行这些固定门禁。
+## 迁移、遗留代码和工作区
 
-## 覆盖、遗留代码与变更范围
+Home 的账户入口、默认及各普通设置分类、公告详情、调试及 Playground 已由 CDP 配置渲染。[迁移清单](settings-migration-inventory.md) 对应各项真实 ID、条件、路径和业务绑定。语言用 Picker 确认写入，主题保持 ActionSheet，账户头像和预览许可说明保留。
 
-- [API 审核表](tdesign-api-audit.md) 包含 SPEC 中的 51 个 Widget、24 个 FormField 及其依赖接口。现阶段没有新 Registry、FormField、运行状态 fixture、实现覆盖率或 CDP 视觉证据。
-- [迁移清单](settings-migration-inventory.md) 保存了基线路由、条件、数据服务、拟用测试 ID 和旧 Settings/Widget V2 的消费者关系。普通设置、子页、调试、公告、旧 Gallery 的产品代码均未迁移或清理。
-- MCR 与 CDP 尚无集成，既有 MCR 路由、房间/空间/成员旧组件和 Timeline、房间、空间 VirtualList 保留。lockfile、法律文件、CI 配置未改。
-- 变更包括两级 `AGENTS.md`、`docs/cdp/` 下的 SPEC、API 审核、迁移清单、验收报告及三个复现探针。本报告随 G0 证据提交 `docs(cdp): record G0 audit and specification blockers` 交付。该提交的父提交为起始基线。远端保持基线 SHA。
+移除旧普通设置选择器 `SettingsSelection.vue` 与生产 Gallery `WidgetGalleryPage.vue`。保留 legacy Settings 入口、SettingsRow/Group/Section/Choice/Dialog/TextEditor 和 Widget V2，因为 MCR 与现有详情仍引用。旧 Gallery 视觉回归通过独立 Vite 配置加载基线夹具及真实 Widget V2 组件。MCR 业务、路由与调用保持旧入口，Timeline、房间和空间仍使用 VirtualList。
 
-## 分组与无头执行
+- cdp-playground-e2e 的已执行用例失败。`Browser case did not pass ["chromium","cdp-playground.spec.ts","uses native single and multicolumn pickers and three time modes"]`。
 
-小改动按功能运行现有 Vitest 文件或命名用例，例如 `npm run test:unit -- --run src/__tests__/App.spec.ts -t notification`。浏览器测试按文件或 `--grep` 过滤。通用套件可用 `CI=1 npm run test:e2e -- --project=chromium --retries=0 e2e/licensing.spec.ts`，该仓库在 CI 模式下使用预览服务器，需已有构建。MCR Playwright 配置本身使用无头浏览器。完成阶段门禁和正式验收时运行该阶段规定的完整套件，已阻塞的原验收脚本保留实际状态。
+`git diff --name-only origin/main..HEAD` 给出同步后的变更文件。下列提交按新到旧列出，远端同步合并与 CDP 阶段提交分别保留。
 
-## SPEC 1.1 复验记录
-
-本节更新上面的 1.0 阶段快照。G0 的规范变更已获批准，原阻塞项按 1.1 处理。远端新提交 `7d9c7e2` 已通过普通合并同步，工作区实现基线为合并提交 `3201e04`，依赖锁定版本未变。G0 复验通过，核心和迁移的正式覆盖仍以 G1–G5 的实跑证据为准。
-
-- 修订后的原生探针复验通过，包含单 Cell Collapse 和三种日期时间模式。局部类型修正的严格 TypeScript 探针通过，未改动安装包声明。
-- `npm run type-check` 和改动的验收配置/脚本 ESLint 通过。
-- `node --test scripts/mcr-widget/accept.test.mjs` 通过 6 项，`npm run mcr-ui:test -- scripts/mcr-ui/gates.test.mjs --coverage.enabled=false` 通过 4 项，该命令用于开发分组检查。正式覆盖率门禁仍由原 MCR UI 聚合脚本运行。
-- 无头 Chromium 分组回归通过 3 项，涵盖媒体设备、编辑器和语言。Chromium 的发现结果为通用 115、MCR UI 98、MCR 通用回归 87、IA 8、PWA 1。实跑日志见 `artifacts/cdp/g0-revalidation/`。
-- MCR 聚合执行范围已更新为 main 与无头 Chromium。G5 仍需真正执行三条完整聚合脚本。
-
-## G1 契约门禁
-
-51 个 Widget 和 24 个 FormField 的封闭类型、Registry、默认配置工厂、运行时校验和生成 Catalog 已交付。独立清单核对每个 kind、控件组合、容器、提交方式和 Skeleton，实际构建并校验全部默认配置。非法组合、未知字段、缺少 binding、重复 ID、失效操作引用、非法链接与 Navbar 控件均有负例。G1 通过 40 项 CDP 契约测试、专项类型检查、依赖检查、生成文档比对及改动文件 ESLint。此处仅表示配置契约通过，渲染与交互证据属于 G2–G5。
-
-## G2 核心门禁
-
-已加入 CdpPage、原生 Navbar、混合 List 与远程分页、六种 Skeleton 模板、统一 Cell/SwipeCell、编辑器、运行时操作以及原生 Form/FormItem。独立 Vitest DOM 用例通过 75 项，其中包含 51 个 Widget 同页挂载、24 个真实 FormItem、25 个按组合打开的编辑器以及提交、重试、刷新、离页和乱序用例。严格类型、架构检查和应用构建通过。构建报告保留现有主 chunk 体积提示。实际触摸、键盘、视觉、迁移和浏览器全量验收将在后续门禁继续执行。
-
-## G3 Playground 门禁
-
-`/setting/debug/widgets` 已接入由 CdpPage、Registry 和受控示例服务生成的 Playground。无头 Chromium 覆盖三组目录和全部 51 个默认实例的可达性、24 个真实表单项、文本提交和取消、三种日期时间、独立游标和错误重试、六种 Skeleton、五类 SwipeCell 手势与键盘等价操作、文件草稿及取消返回。375/390/768px 与深浅主题的截图附在浏览器测试产物。
-
-门禁首次全跑 12 项通过，3 项因目录按钮和实例共享测试 ID 出现过渡期歧义。分离目录 ID 后聚焦复验三组均通过。早期 Empty 缺少原生 action 插入点和 SwipeCell 的 ARIA 隐藏问题已修复。初始失败记录、聚焦复验和截图位于 `artifacts/cdp/g3/` 与 `artifacts/cdp/e2e/`。G5 将重新完整运行浏览器套件。
-
-## G4 设置迁移门禁
-
-普通设置、Home 账户入口、公告、调试和现有 Gallery 路由已迁移。账户和语言/主题专项通过，许可、隐私、调试入口及既有滚动回退复验通过。旧设置和生产 Gallery 渲染入口已清理，MCR 仍使用原组件和业务协议。完整映射与旧组件消费者见迁移清单。原 Widget V2 浏览器测试继续用独立测试配置及固定 Gallery 源码运行，CDP 专项测试走实际生产路由。首次失败的链接、分组标题与测试预览路由问题已复核，日志保存在 `artifacts/cdp/g4/`。
+- 250bb0d Merge remote-tracking branch 'origin/main'
+- dbe5dd7 test(cdp): retain each browser group's acceptance artifacts
+- a3b7566 fix(cdp): resolve acceptance regressions and verify native interactions
+- db12fd1 test(cdp): add strict aggregate acceptance and binding coverage
+- 3aa4b00 feat(cdp): migrate ordinary settings and isolate legacy MCR routes
+- c276fcf feat(cdp): add the registry-driven playground and browser checks
+- cbf4d0e feat(cdp): implement native page, widget and form rendering
+- a304eb4 feat(cdp): define the closed configuration contract and catalog
+- 5592371 docs(cdp): adopt approved spec and headless acceptance scope
+- 3201e04 Merge remote-tracking branch 'origin/main'
+- ffc66ff docs(cdp): record G0 audit and specification blockers

@@ -1,7 +1,27 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 
 const url = '/setting/debug/widgets'
 const open = (page: Page, section: string, scenario?: string) => page.goto(`${url}?section=${section}${scenario ? '&scenario=' + scenario : ''}`)
+
+async function swipeLeft(cell: Locator, ending: 'touchend' | 'touchcancel') {
+    await cell.evaluate((target, end) => {
+        const { x, y, width, height } = target.getBoundingClientRect()
+        const touches = (type: string, clientX: number) => {
+            const touch = new Touch({ identifier: 1, target, clientX, clientY: y + height / 2 })
+            target.dispatchEvent(
+                new TouchEvent(type, {
+                    bubbles: true,
+                    cancelable: true,
+                    touches: type === 'touchstart' || type === 'touchmove' ? [touch] : [],
+                    changedTouches: [touch],
+                }),
+            )
+        }
+        touches('touchstart', x + width - 10)
+        touches('touchmove', x + 10)
+        touches(end, x + 10)
+    }, ending)
+}
 
 test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('wematrix.locale', 'en-US'))
@@ -82,8 +102,48 @@ test('uses a native Input Dialog and only saves a confirmed draft', async ({ pag
     await expect(dialog.getByText('Editor description')).toBeVisible()
 })
 
+function nativeDialogStructure(dialog: Element) {
+    const input = dialog.querySelector('.t-input')
+    const field = input?.querySelector('input')
+    if (!input || !field) throw new Error('Missing native input')
+    const styles = getComputedStyle(input)
+    return {
+        inputs: dialog.querySelectorAll('.t-input input').length,
+        type: field.type,
+        description: input.previousElementSibling?.textContent?.trim() ?? '',
+        buttons: [...dialog.querySelectorAll('button')].map((button) => button.textContent?.trim()),
+        top: styles.marginTop,
+        rounding: styles.borderRadius,
+        verticalPadding: styles.getPropertyValue('--td-input-vertical-padding').trim(),
+    }
+}
+
+test('matches the native input Dialog example with and without a description', async ({ page, context }) => {
+    const reference = await context.newPage()
+    try {
+        await open(page, 'widget', 'text')
+        for (const [row, query] of [
+            ['cdp-text', ''],
+            ['cdp-text-with-editor-description', '?description'],
+        ]) {
+            await page.getByTestId(row).getByRole('button').click()
+            await reference.goto('/docs/cdp/evidence/native-dialog.html' + query)
+            const app = page.locator('.t-dialog:visible')
+            const example = reference.locator('.t-dialog:visible')
+            await expect(example.locator('.t-input')).toBeVisible()
+            await expect(app.locator('.t-input')).toBeVisible()
+            expect(await app.evaluate(nativeDialogStructure)).toEqual(await example.evaluate(nativeDialogStructure))
+            await app.getByRole('button', { name: 'Cancel', exact: true }).click()
+            await expect(app).toHaveCount(0)
+        }
+    } finally {
+        await reference.close()
+    }
+})
+
 test('navigates accessible Navbar actions and validates a full native form', async ({ page }) => {
     await open(page, 'navbar', 'icon-action')
+    await expect(page.locator('.cdp-navbar .t-safe-area-top')).toHaveCount(1)
     const icon = page.getByRole('button', { name: 'Example icon action' })
     await icon.press('Enter')
     await expect(page.getByTestId('activity-row')).toContainText('Action ran')
@@ -97,12 +157,13 @@ test('navigates accessible Navbar actions and validates a full native form', asy
 
 test('uses native single and multicolumn pickers and three time modes', async ({ page }) => {
     await open(page, 'widget', 'picker')
+    const picker = page.locator('.t-picker:visible')
     await page.getByTestId('cdp-picker').getByRole('button').click()
-    await expect(page.locator('.t-picker:visible .t-picker-item__group')).toHaveCount(1)
-    await page.getByRole('button', { name: 'Cancel' }).click()
+    await expect(picker.locator('.t-picker-item__group')).toHaveCount(1)
+    await picker.getByRole('button', { name: 'Cancel', exact: true }).click()
     await page.getByTestId('cdp-picker-multicolumn').getByRole('button').click()
-    await expect(page.locator('.t-picker:visible .t-picker-item__group')).toHaveCount(2)
-    await page.getByRole('button', { name: 'Cancel' }).click()
+    await expect(picker.locator('.t-picker-item__group')).toHaveCount(2)
+    await picker.getByRole('button', { name: 'Cancel', exact: true }).click()
     for (const [kind, count] of [
         ['date-picker', 3],
         ['time-picker', 2],
@@ -113,25 +174,102 @@ test('uses native single and multicolumn pickers and three time modes', async ({
             .getByTestId('cdp-' + kind)
             .getByRole('button')
             .click()
-        await expect(page.locator('.t-picker:visible .t-picker-item__group')).toHaveCount(count)
-        await page.getByRole('button', { name: 'Confirm' }).click()
+        await expect(picker.locator('.t-picker-item__group')).toHaveCount(count)
+        await picker.getByRole('button', { name: 'Confirm', exact: true }).click()
         await expect(page.locator('.t-picker:visible')).toHaveCount(0)
     }
 })
+
+test('uses native Calendar and group options with the keyboard and restores row focus on dismiss', async ({ page }) => {
+    await open(page, 'widget', 'calendar')
+    const calendarRow = page.getByTestId('cdp-calendar').getByRole('button')
+    await calendarRow.press('Enter')
+    const calendar = page.getByRole('dialog', { name: 'Calendar', exact: true })
+    await expect(calendar).toBeVisible()
+    await expect(calendar).toBeFocused()
+    const day = calendar.getByRole('button', { name: '15', exact: true }).first()
+    await day.press('Enter')
+    await calendar.getByRole('button', { name: 'Confirm', exact: true }).press('Enter')
+    await expect(calendar).toHaveCount(0)
+    await expect(calendarRow).toBeFocused()
+    await expect(calendarRow).toContainText('2026-12-15')
+
+    await open(page, 'widget', 'checkbox-group')
+    const row = page.getByTestId('cdp-checkbox-group').getByRole('button')
+    await row.press('Enter')
+    const group = page.getByRole('dialog', { name: 'Checkbox group' })
+    const choice = group.getByRole('checkbox', { name: 'Automatic', exact: true })
+    await expect(choice).toHaveAttribute('aria-checked', 'false')
+    await choice.press('Space')
+    await expect(choice).toHaveAttribute('aria-checked', 'true')
+    await choice.press('Escape')
+    await expect(group).toHaveCount(0)
+    await expect(row).toBeFocused()
+    await expect(row).toContainText('Manual')
+    await expect(row).not.toContainText('Automatic')
+})
+
+test('commits each native Slider and RangeSlider only once after releasing a drag', async ({ page }) => {
+    for (const kind of ['slider', 'range-slider']) {
+        await open(page, 'widget', kind)
+        const widget = page.getByTestId('cdp-' + kind)
+        const handle = widget.getByRole('slider').first()
+        const count = page.getByTestId('slider-write-count')
+        await handle.scrollIntoViewIfNeeded()
+        const { x, y } = await handle.evaluate((element) => {
+            const bounds = element.getBoundingClientRect()
+            return { x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2 }
+        })
+        await page.mouse.move(x, y)
+        await page.mouse.down()
+        await page.mouse.move(x + 65, y, { steps: 6 })
+        await expect(count.locator('.t-cell__note')).toHaveText('0')
+        await page.mouse.up()
+        await expect(count.locator('.t-cell__note')).toHaveText('1')
+    }
+})
+
+function nativeCellGeometry(element: Element) {
+    const { x, width, height } = element.getBoundingClientRect()
+    const row = getComputedStyle(element)
+    const title = element.querySelector('.t-cell__title-text')
+    if (!title) throw new Error('Missing native Cell title')
+    const caption = getComputedStyle(title)
+    return {
+        x,
+        width,
+        height,
+        styles: {
+            horizontal: row.paddingInline,
+            vertical: row.paddingBlock,
+            background: row.backgroundColor,
+            border: row.borderBottom,
+            divider: getComputedStyle(element, '::after').borderTop,
+            rounding: row.borderRadius,
+            fontFamily: caption.fontFamily,
+            fontSize: caption.fontSize,
+            lineHeight: caption.lineHeight,
+            color: caption.color,
+        },
+    }
+}
 
 test('keeps the SwipeCell closed geometry and supports a keyboard action menu', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await open(page, 'runtime', 'swipe-gesture')
     const normal = page.getByTestId('cell-alignment').locator('.t-cell')
     const swipe = page.getByTestId('cdp-swipe-navigation').locator('.t-cell')
-    const rect = (element: Element) => {
-        const { x, width, height } = element.getBoundingClientRect()
-        return { x, width, height }
+    for (const width of [375, 390, 768]) {
+        await page.setViewportSize({ width, height: 844 })
+        for (const theme of ['light', 'dark']) {
+            await page.evaluate((mode) => document.documentElement.setAttribute('theme-mode', mode), theme)
+            const [a, b] = await Promise.all([normal.evaluate(nativeCellGeometry), swipe.evaluate(nativeCellGeometry)])
+            expect(Math.abs(a.width - b.width)).toBeLessThanOrEqual(1)
+            expect(Math.abs(a.height - b.height)).toBeLessThanOrEqual(1)
+            expect(Math.abs(a.x - b.x)).toBeLessThanOrEqual(1)
+            expect(a.styles).toEqual(b.styles)
+        }
     }
-    const [a, b] = await Promise.all([normal.evaluate(rect), swipe.evaluate(rect)])
-    expect(Math.abs(a.width - b.width)).toBeLessThanOrEqual(1)
-    expect(Math.abs(a.height - b.height)).toBeLessThanOrEqual(1)
-    expect(Math.abs(a.x - b.x)).toBeLessThanOrEqual(1)
 
     const target = page.getByTestId('cdp-swipe-navigation')
     await target.getByRole('group', { name: 'Row actions' }).press('Shift+F10')
@@ -162,12 +300,81 @@ test('shows localized long content without horizontal overflow on mobile or tabl
     }
 })
 
-test('uses six native Skeleton layouts without replacing the Navbar', async ({ page }) => {
+test('matches six native Skeleton layouts to the loaded Cells without replacing the Navbar', async ({ page }) => {
     await open(page, 'runtime', 'skeleton-layout')
     await expect(page.getByRole('button', { name: 'Back' })).toBeVisible()
     await expect(page.locator('.cdp-skeleton')).toHaveCount(6)
     await expect(page.locator('.cdp-skeleton [tabindex]')).toHaveCount(0)
+
+    const measure = (cells: Locator) =>
+        cells.evaluateAll((elements) =>
+            elements.map((cell) => {
+                const { width, height } = cell.getBoundingClientRect()
+                const styles = getComputedStyle(cell)
+                return { width, height, padding: styles.padding, divider: getComputedStyle(cell, '::after').borderBottom }
+            }),
+        )
+    const placeholders = await measure(page.locator('.cdp-remote .cdp-skeleton .t-cell'))
+    expect(placeholders).toHaveLength(12)
     await expect(page.locator('.cdp-skeleton')).toHaveCount(0)
+    await expect(page.locator('.cdp-remote .cdp-widget .t-cell')).toHaveCount(12)
+    expect(await measure(page.locator('.cdp-remote .cdp-widget .t-cell'))).toEqual(placeholders)
+})
+
+test('operates each native selector from its FormItem before saving the standalone draft', async ({ page }) => {
+    await open(page, 'form', 'all-formfields')
+    const form = page.locator('.t-form')
+    await expect(form.locator('.t-form__item')).toHaveCount(24)
+    const slider = form.getByRole('slider', { name: 'Slider', exact: true })
+    await slider.press('End')
+    await expect(slider).toHaveAttribute('aria-valuenow', '100')
+    const range = form.getByRole('slider', { name: 'Range slider 2', exact: true })
+    await range.press('End')
+    await expect(range).toHaveAttribute('aria-valuenow', '100')
+    const rating = form.getByRole('slider', { name: 'Rating', exact: true })
+    await rating.press('ArrowUp')
+    await expect(rating).toHaveAttribute('aria-valuenow', '4')
+
+    const cases = [
+        ['Picker', '.t-picker:visible', 'Confirm'],
+        ['Tree select', '.cdp-selector:visible', 'Confirm'],
+        ['Calendar', '.t-calendar:visible', 'Confirm'],
+        ['Date range', '.t-calendar:visible', 'Confirm'],
+        ['Date picker', '.t-picker:visible', 'Confirm'],
+        ['Time picker', '.t-picker:visible', 'Confirm'],
+        ['Date and time', '.t-picker:visible', 'Confirm'],
+        ['Color', '.cdp-selector:visible', 'Confirm'],
+    ] as const
+    for (const [field, selector, confirm] of cases) {
+        const opener = form.getByRole('button', { name: new RegExp('^' + field + ' ') })
+        await opener.press('Enter')
+        const overlay = page.locator(selector)
+        await expect(overlay).toBeVisible()
+        await overlay.getByRole('button', { name: confirm, exact: true }).click()
+        await expect(overlay).toHaveCount(0)
+    }
+    const cascader = form.getByRole('button', { name: /^Cascader / })
+    await cascader.press('Enter')
+    const overlay = page.locator('.t-cascader:visible')
+    await overlay.locator('.t-cascader__step').getByText('Team', { exact: true }).click()
+    await overlay.getByText('Operations', { exact: true }).first().click()
+    await expect(cascader).toContainText('operations')
+    await expect(overlay).toHaveCount(0)
+    await page.getByRole('button', { name: 'Save', exact: true }).click()
+    await expect(page).toHaveURL(new RegExp(url + '$'))
+})
+
+test('validates a cross-field rule in native Form before leaving the page', async ({ page }) => {
+    await open(page, 'form', 'cross-field')
+    await page.locator('input[name=text]').fill('Example display name')
+    await page.locator('input[name=number]').fill('1')
+    const save = page.getByRole('button', { name: 'Save', exact: true })
+    await save.click()
+    await expect(page.getByText('Budget must be at least the length of the name')).toBeVisible()
+    await expect(page).toHaveURL(/scenario=cross-field$/)
+    await page.locator('input[name=number]').fill('30')
+    await save.click()
+    await expect(page).toHaveURL(new RegExp(url + '$'))
 })
 
 test('prompts before leaving dirty Form data and retains drafts on cancel', async ({ page }) => {
@@ -254,33 +461,42 @@ test('opens registered SwipeCell actions with touch and closes a canceled gestur
         const cell = row.locator('.t-cell')
         await cell.scrollIntoViewIfNeeded()
         await expect(row.getByRole('button', { name: 'Run example action' })).toHaveCount(0)
-        const swipe = async (ending: 'touchend' | 'touchcancel') => {
-            await cell.evaluate((target, end) => {
-                const { x, y, width, height } = target.getBoundingClientRect()
-                const touches = (type: string, clientX: number) => {
-                    const touch = new Touch({ identifier: 1, target, clientX, clientY: y + height / 2 })
-                    target.dispatchEvent(
-                        new TouchEvent(type, {
-                            bubbles: true,
-                            cancelable: true,
-                            touches: type === 'touchstart' || type === 'touchmove' ? [touch] : [],
-                            changedTouches: [touch],
-                        }),
-                    )
-                }
-                touches('touchstart', x + width - 10)
-                touches('touchmove', x + 10)
-                touches(end, x + 10)
-            }, ending)
-        }
-        await swipe('touchcancel')
+        await swipeLeft(cell, 'touchcancel')
         await expect(row.getByRole('button', { name: 'Run example action' })).toHaveCount(0)
-        await swipe('touchend')
+        await swipeLeft(cell, 'touchend')
         await expect(row.getByRole('button', { name: 'Run example action' })).toBeVisible()
         await row.getByRole('button', { name: 'Run example action' }).click()
         await expect(row.getByRole('button', { name: 'Run example action' })).toHaveCount(0)
         await expect(page).toHaveURL(/section=runtime/)
     }
+})
+
+test('requires confirmation for a dangerous swipe operation', async ({ page }) => {
+    await open(page, 'widget', 'swipe-navigation')
+    const row = page.getByTestId('cdp-swipe-navigation-cancel')
+    const cell = row.locator('.t-cell')
+    await cell.scrollIntoViewIfNeeded()
+    await swipeLeft(cell, 'touchend')
+    await row.getByRole('button', { name: 'Run example action', exact: true }).click()
+    const dialog = page.locator('.t-dialog:visible')
+    await expect(dialog).toContainText('This marks only this Playground operation as done.')
+    await dialog.getByRole('button', { name: 'Cancel', exact: true }).click()
+    await expect(row.getByRole('status')).toHaveCount(0)
+    await swipeLeft(cell, 'touchend')
+    await row.getByRole('button', { name: 'Run example action', exact: true }).click()
+    await dialog.getByRole('button', { name: 'Confirm', exact: true }).click()
+    await expect(row.getByRole('status')).toHaveText('Done')
+})
+
+test('hides a revealed demo secret after remounting its fixture', async ({ page }) => {
+    await open(page, 'widget', 'secret')
+    const row = page.getByTestId('cdp-secret-unmounted')
+    await expect(row).not.toContainText('demo-only')
+    await row.getByRole('button').click()
+    await expect(row).toContainText('demo-only')
+    await page.getByRole('button', { name: 'Reset', exact: true }).click()
+    await expect(row).toBeVisible()
+    await expect(row).not.toContainText('demo-only')
 })
 
 for (const section of ['information', 'input-selection', 'file-action-form']) {

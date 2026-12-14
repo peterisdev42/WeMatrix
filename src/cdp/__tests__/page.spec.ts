@@ -274,8 +274,10 @@ it('collects native text, number, group, picker, and upload values in a single F
     const manual = wrapper.findAll('.t-radio-group .t-radio').find((node) => node.text() === 'Manual')
     const automatic = wrapper.findAll('.t-checkbox-group .t-checkbox').find((node) => node.text() === 'Automatic')
     if (!manual || !automatic) throw new Error('Missing native group choices')
-    await manual.trigger('click')
-    await automatic.trigger('click')
+    const radio = manual.get('input[aria-label=Manual]')
+    await radio.trigger('keydown', { key: 'Enter' })
+    expect(automatic.attributes('aria-label')).toBe('Automatic')
+    await automatic.trigger('keydown', { key: ' ' })
     await wrapper.get('button[aria-label^="Picker "]').trigger('click')
     await flushPromises()
     const picker = document.querySelector<HTMLElement>('.t-picker__confirm')
@@ -365,6 +367,57 @@ it('validates a native Form and shows service field errors before letting the us
     await flushPromises()
     expect(submit.mock.calls.map(([value]) => value.text)).toEqual(['Reserved name', 'Available name'])
     expect(wrapper.text()).not.toContain('Already in use')
+})
+
+it('passes the current Form draft to field-level native validators', async () => {
+    const submit = vi.fn<(data: FormData) => { ok: true }>(() => ({ ok: true }))
+    const config: PageConfig = {
+        ...page([]),
+        navbar: { title: 'Form', right: { kind: 'text', label: 'Save', actionId: 'fixture-submit' } },
+        blocks: [
+            {
+                id: 'form',
+                kind: 'form',
+                form: {
+                    id: 'cross-field',
+                    title: 'Cross-field',
+                    initial: { text: 'Original', budget: 1 },
+                    fields: [
+                        { kind: 'text', name: 'text', label: 'Name' },
+                        {
+                            kind: 'number',
+                            name: 'budget',
+                            label: 'Budget',
+                            rules: [
+                                {
+                                    validator: (value: unknown, context) => {
+                                        const name: unknown = context?.formData.text
+                                        return context?.name === 'budget' && typeof value === 'number' && typeof name === 'string' && value >= name.length
+                                    },
+                                    message: 'Increase the budget',
+                                },
+                            ],
+                        },
+                    ],
+                    submitActionId: 'fixture-submit',
+                },
+            },
+        ],
+        actions: { 'fixture-submit': { kind: 'form', execute: submit } },
+    }
+    const wrapper = show(config)
+    const save = wrapper.get('.t-navbar__right button')
+    const budget = wrapper.get('input[name=budget]')
+    Object.defineProperty(wrapper.get('.t-form__item:last-child').element, 'scrollIntoView', { value: () => undefined })
+    await wrapper.get('input[name=text]').setValue('Short')
+    await save.trigger('click')
+    await flushPromises()
+    expect(wrapper.text()).toContain('Increase the budget')
+    expect(submit).not.toHaveBeenCalled()
+    await budget.setValue('5')
+    await save.trigger('click')
+    await flushPromises()
+    expect(submit).toHaveBeenCalledExactlyOnceWith({ text: 'Short', budget: 5 }, expect.anything())
 })
 
 it('submits a compact dialog Form locally and closes only after confirmed success', async () => {
@@ -479,6 +532,27 @@ it('switches native swipe panels, blocks tap-through and offers the same action 
     await left.get('[role=group]').trigger('keydown', { key: 'Escape' })
     expect(leftPanel.attributes('aria-hidden')).toBe('true')
     await left.get('[role=group]').trigger('keydown', { key: 'ContextMenu' })
+    expect(dependencies.navigation.navigate).toHaveBeenCalledExactlyOnceWith({ name: 'widget-gallery' })
+})
+
+it('keeps the registered native SwipeCell when every action becomes unavailable', async () => {
+    const available = ref(true)
+    const fixture = widgetRegistry['swipe-navigation'].fixture('swipe-permission')
+    const dependencies = adapters()
+    const config: PageConfig = {
+        ...page([fixture]),
+        actions: { 'fixture-action': { available: () => available.value, execute: () => ({ ok: true }) } },
+    }
+    const wrapper = show(config, dependencies)
+    expect(wrapper.find('.t-swipe-cell .t-cell').exists()).toBe(true)
+    expect(wrapper.find('[role=group]').exists()).toBe(true)
+    available.value = false
+    await flushPromises()
+    expect(wrapper.find('.t-swipe-cell .t-cell').exists()).toBe(true)
+    expect(wrapper.find('[role=group]').exists()).toBe(false)
+    expect(wrapper.find('.cdp-swipe-actions button').exists()).toBe(false)
+    await wrapper.get('.t-cell').trigger('click')
+    await flushPromises()
     expect(dependencies.navigation.navigate).toHaveBeenCalledExactlyOnceWith({ name: 'widget-gallery' })
 })
 

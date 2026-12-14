@@ -4,7 +4,7 @@
     <Checkbox v-else-if="config.kind === 'checkbox'" :checked="props.value === true" :disabled :aria-label="label" role="checkbox" :tabindex="disabled ? -1 : 0" :aria-disabled="disabled" :aria-checked="props.value === true" @keydown="toggle" @change="change" />
     <Segmented v-else-if="config.kind === 'segmented'" :options="optionsNative" :value="encoded" :disabled :aria-label="label" :tabindex="disabled ? -1 : 0" @keydown="segmentKey" @change="choice($event.value)" />
     <Rate v-else-if="config.kind === 'rate'" :value="value" :count="config.count" :allow-half="config.allowHalf" :disabled :aria-label="label" role="slider" :aria-valuenow="value" :aria-valuemin="0" :aria-valuemax="config.count ?? 5" :tabindex="disabled ? -1 : 0" @keydown="rateKey" @change="change" />
-    <Slider v-else ref="slider" @keydown="sliderKey" v-bind="numeric" :range="config.kind === 'range-slider'" :value="sliderValue" :disabled :aria-label="label" @change="sliderChange" @pointerdown="pointer" @pointermove="pointer" @pointerup="pointer" @pointercancel="pointer" @dragstart="dragging = true" @dragend="(value, { e }) => dragEnd(value, e)" />
+    <Slider v-else ref="slider" @keydown="sliderKey" v-bind="numeric" :range="config.kind === 'range-slider'" :value="sliderValue" :disabled :aria-label="label" @change="sliderChange" @click.capture="preventDragClick" @pointerdown.capture="startPointer" @pointerdown="pointer" @pointermove="pointer" @pointerup="pointer" @pointercancel="pointer" @dragstart="dragging = true" @dragend="(value, { e }) => dragEnd(value, e)" />
 </template>
 
 <script setup lang="ts">
@@ -39,6 +39,19 @@ const numeric = computed(() => {
 })
 const sliderValue = shallowRef<number | number[]>()
 let dragging = false
+let ignoreDragClick = false
+
+function startPointer() {
+    ignoreDragClick = false
+}
+
+function preventDragClick(event: MouseEvent) {
+    // A pointer drag can also generate a track click after TDesign emits dragend.
+    if (!ignoreDragClick || event.detail === 0) return
+    ignoreDragClick = false
+    event.preventDefault()
+    event.stopPropagation()
+}
 
 watch(
     () => props.value,
@@ -155,6 +168,7 @@ function sliderChange(next: number | number[]) {
 function dragEnd(next: number | number[], event: TouchEvent) {
     const dirty = dragging
     dragging = false
+    if (dirty) ignoreDragClick = true
     if (props.disabled || !dirty || (!isRange(next) && !isNumber(next))) return
     if (event.type === 'touchcancel') {
         sliderValue.value = isNumber(props.value) || isRange(props.value) ? props.value : undefined

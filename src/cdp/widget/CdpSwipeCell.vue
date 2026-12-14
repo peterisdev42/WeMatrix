@@ -1,19 +1,18 @@
 <template>
-    <div v-if="available.length" tabindex="0" role="group" :aria-label="runtime.adapters.value.translate('cdp.swipeActions')" @click.capture="tap" @touchcancel.capture="cancel" @keydown="keyboard">
-        <SwipeCell :opened="open" :disabled="disabled" @change="change" @dragstart="canceled = false" @dragend="gestureEnd">
+    <div :tabindex="swipeEnabled ? 0 : undefined" :role="swipeEnabled ? 'group' : undefined" :aria-label="swipeEnabled ? runtime.adapters.value.translate('cdp.swipeActions') : undefined" @click.capture="tap" @touchcancel.capture="cancel" @keydown="keyboard">
+        <SwipeCell :opened="open" :disabled="!swipeEnabled" @change="change" @dragstart="canceled = false" @dragend="gestureEnd">
             <slot />
-            <template #right>
+            <template v-if="available.length" #right>
                 <div class="cdp-swipe-actions" :inert="!open" :aria-hidden="!open ? true : undefined">
                     <Button v-for="option in available" :key="option.actionId" :theme="option.confirmation ? 'danger' : 'primary'" shape="square" @click.stop="action(option)">{{ resolveValue(option.label) }}</Button>
                 </div>
             </template>
         </SwipeCell>
     </div>
-    <slot v-else />
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onUnmounted } from 'vue'
+import { computed, nextTick, onUnmounted, watch } from 'vue'
 import { Button, SwipeCell } from 'tdesign-mobile-vue'
 import { resolveValue } from '../core/values'
 import { useRuntime } from '../runtime/context'
@@ -26,6 +25,10 @@ const runtime = useRuntime()
 const active = useSwipeGroup()
 const open = computed(() => active.value === props.id)
 const available = computed(() => props.actions.filter((action) => !resolveValue(action.disabled ?? false) && runtime.actionAvailable(action.actionId)))
+const swipeEnabled = computed(() => !props.disabled && available.value.length > 0)
+watch(swipeEnabled, (enabled) => {
+    if (!enabled) close()
+})
 let suppressUntil = 0
 let canceled = false
 
@@ -61,7 +64,7 @@ function keyboard(event: KeyboardEvent) {
         event.preventDefault()
         close()
     }
-    if ((event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')) && available.value.length && !props.disabled) {
+    if ((event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')) && swipeEnabled.value) {
         event.preventDefault()
         void runtime.adapters.value.navigation.navigate(props.equivalent)
     }

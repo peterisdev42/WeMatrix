@@ -1,6 +1,16 @@
 const pickerOption = '.t-picker-item__item:not(.t-picker-item__item--disabled)'
 const nativeButtons = [pickerOption, '.t-picker__confirm', '.t-picker__cancel', '.t-cascader__step', '.t-calendar__dates-item:not(.t-calendar__dates-item--disabled)', '.t-tree-select__item:not(.t-tree-select__item--disabled)', '.t-tree-select .t-side-bar-item:not(.t-side-bar-item--disabled)', '.t-color-picker__swatches-item', '.t-upload__item--add', '.t-upload__delete-btn'].join(', ')
 
+const choiceInput = '.t-radio__original'
+const groupCheckbox = '.t-checkbox-group .t-checkbox'
+
+export function labelNativeRadios(panel: Element) {
+    for (const input of panel.querySelectorAll<HTMLInputElement>(choiceInput)) {
+        const caption = input.closest('.t-radio')?.querySelector('.t-radio__title')?.textContent?.trim()
+        if (caption) input.setAttribute('aria-label', caption)
+    }
+}
+
 type Point = Pick<PointerEvent, 'clientX' | 'clientY' | 'pageX' | 'pageY'>
 
 function touch(target: Element, type: string, point: Point) {
@@ -30,6 +40,7 @@ export function nativePickerPointer(event: PointerEvent) {
 }
 
 export function enhanceNativeButtons(panel: Element) {
+    labelNativeRadios(panel)
     for (const element of panel.querySelectorAll<HTMLElement>(nativeButtons)) {
         const text = element.textContent?.trim() || element.querySelector<HTMLElement>('.t-color-picker__swatches-inner')?.style.backgroundColor
         if (!text) continue
@@ -42,6 +53,11 @@ export function enhanceNativeButtons(panel: Element) {
 export function nativeButtonKey(event: KeyboardEvent) {
     if (event.key !== 'Enter' && event.key !== ' ') return
     const target = event.target
+    if (target instanceof HTMLElement && ((target instanceof HTMLInputElement && target.matches(choiceInput) && !target.disabled) || (target.matches(groupCheckbox) && target.tabIndex === 0))) {
+        event.preventDefault()
+        target.click()
+        return
+    }
     if (!(target instanceof HTMLElement) || !target.matches(nativeButtons) || target.tabIndex !== 0) return
     event.preventDefault()
     if (target.matches(pickerOption)) pick(target)

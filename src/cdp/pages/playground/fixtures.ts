@@ -32,7 +32,7 @@ type RemoteScenario = 'ready' | 'empty' | 'initial-error' | 'pagination-error' |
 function remote<K extends WidgetKind>(id: string, kind: K, scenario: RemoteScenario, paginate: boolean, refreshVersion: () => number): RemoteBlock<K> {
     let failed = false
     const template = widgetRegistry[kind].skeleton
-    const layout: SkeletonLayout = { template, avatar: template === 'S3', description: template === 'S2' || template === 'S3' }
+    const layout: SkeletonLayout = { template, avatar: template === 'S3', description: template === 'S2' || template === 'S3', lines: template === 'S5' ? 2 : undefined }
     const block = {
         id,
         kind: 'remote' as const,
@@ -53,7 +53,7 @@ function remote<K extends WidgetKind>(id: string, kind: K, scenario: RemoteScena
                         ? []
                         : ['a', 'b'].map((letter) => {
                               const fixture = widgetRegistry[kind].fixture(`${id}-${cursor ?? 'first'}-${letter}`)
-                              return { ...fixture, labelKey: undefined, label: `${id} ${cursor ?? 'first'} ${letter}` }
+                              return { ...fixture, labelKey: undefined, label: `${id} ${cursor ?? 'first'} ${letter}`, description: layout.description ? 'Example description' : undefined }
                           })
                 return { items, nextCursor: paginate && !cursor ? 'second' : null }
             },
@@ -218,6 +218,8 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
         case 'widget': {
             if (!isWidgetKind(scenario)) break
             const entry = widgetRegistry[scenario]
+            const isSlider = scenario === 'slider' || scenario === 'range-slider'
+            const dragWrites = ref(0)
             const fixtures: WidgetConfig[] = entry.states
                 .filter((state) => state !== 'light' && state !== 'dark' && state !== 'skeleton')
                 .map((state) => {
@@ -229,6 +231,7 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
                         write: async (signal) => {
                             if (state === 'saving') await delay(900, signal)
                             if (state === 'error') return { ok: false, error: 'Example write failed' }
+                            if (state === 'default' && isSlider) dragWrites.value++
                             return result
                         },
                     })
@@ -253,7 +256,7 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
                         const actions = widget.actions.map((action) => ({
                             ...action,
                             ...(state === 'error' || state === 'pending' ? { actionId: state === 'error' ? 'fixture-error' : 'fixture-pending' } : {}),
-                            ...(state === 'cancel' ? { confirmation: { title: 'Remove example entry?', message: 'This removes only the local example entry.' } } : {}),
+                            ...(state === 'cancel' ? { confirmation: { title: 'Confirm this example operation?', message: 'This marks only this Playground operation as done.' } } : {}),
                         }))
                         if (widget.kind === 'swipe-form-page') return { ...widget, actions, equivalent: playgroundLocation('actions'), target: playgroundLocation('form', state === 'error' ? 'server-error' : state === 'saving' || state === 'pending' ? 'submit-pending' : state === 'invalid' ? 'validation' : 'page') }
                         return { ...widget, actions, equivalent: playgroundLocation('actions') }
@@ -290,6 +293,7 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
                     },
                 })
             }
+            if (isSlider) fixtures.push(info('slider-write-count', 'Committed writes', () => String(dragWrites.value)))
             blocks.push(group('fixtures', scenario, [themePreview, ...fixtures]))
             blocks.push(remote('skeleton-' + scenario, scenario, 'skeleton', false, () => refresh.value))
             break
