@@ -9,7 +9,7 @@ export function present(option: Option) {
     return { value: encode(option.value), label: resolveValue(option.label), disabled: resolveValue(option.disabled ?? false) }
 }
 
-export function findOption(options: readonly Option[], key: unknown) {
+export function findOption<T extends Option>(options: readonly T[], key: unknown) {
     return options.find(({ value, disabled }) => encode(value) === key && !resolveValue(disabled ?? false))
 }
 
@@ -27,6 +27,27 @@ export function treePath(options: readonly TreeOption[], keys: readonly unknown[
         level = option.children ?? []
     }
     return out
+}
+
+export function pickerSummary(columns: readonly (readonly Option[])[], values: readonly Scalar[], unknown: string): string {
+    return values
+        .map((value, index) => {
+            const option = columns[index]?.find((candidate) => candidate.value === value)
+            return option ? resolveValue(option.label) : unknown
+        })
+        .join(' / ')
+}
+
+export function treeSummary(options: readonly TreeOption[], values: readonly Scalar[], unknown: string): string {
+    let level = options
+    const labels: string[] = []
+    for (const value of values) {
+        const option = findOption(level, encode(value))
+        if (!option) return unknown
+        labels.push(resolveValue(option.label))
+        level = option.children ?? []
+    }
+    return labels.join(' / ')
 }
 
 export function numericDraft(value: string): number | null | undefined {

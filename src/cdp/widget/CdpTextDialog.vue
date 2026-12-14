@@ -1,6 +1,6 @@
 <template>
     <Popup v-if="config.kind === 'textarea'" class="cdp-textarea-popup" :visible="true" placement="bottom" :close-on-overlay-click="!busy" @opened="focus" @close="cancel">
-        <section ref="root" class="cdp-textarea-sheet" :style="{ '--cdp-sheet-height': height / 100 }" role="dialog" aria-modal="true" :aria-label="title" @keydown.esc.stop.prevent="cancel">
+        <section ref="root" class="cdp-textarea-sheet" :style="{ '--cdp-sheet-height': height / 100 }" role="dialog" aria-modal="true" :aria-label="title" @keydown.esc.stop.prevent="cancel" @keydown.tab="cycleFocus">
             <button type="button" class="cdp-textarea-sheet__handle" :aria-label="t(expanded ? 'cdp.collapseEditor' : 'cdp.expandEditor')" :aria-expanded="expanded" @pointerdown="startDrag" @pointermove="moveDrag" @pointerup="endDrag" @pointercancel="cancelDrag" @click="toggleHeight" @keydown.up.prevent="expanded = true" @keydown.down.prevent="expanded = false" />
             <header class="cdp-textarea-sheet__header">
                 <Button variant="text" :disabled="busy" @click="cancel">{{ t('cdp.cancel') }}</Button>
@@ -29,6 +29,7 @@ import { Button, Dialog, Input, Popup, Textarea } from 'tdesign-mobile-vue'
 import { resolveValue } from '../core/values'
 import { useRuntime } from '../runtime/context'
 import { numericDraft } from './choices'
+import { wrapOverlayFocus } from './native-events'
 import type { WidgetConfig } from './types'
 
 export type TextWidget = WidgetConfig<'text' | 'textarea' | 'password' | 'number'>
@@ -74,6 +75,10 @@ function endDrag(event: PointerEvent) {
 function toggleHeight(event: MouseEvent) {
     if (!moved || event.detail === 0) expanded.value = !expanded.value
     moved = false
+}
+
+function cycleFocus(event: KeyboardEvent) {
+    if (root.value) wrapOverlayFocus(event, root.value)
 }
 
 function focus() {

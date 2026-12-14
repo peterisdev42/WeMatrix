@@ -26,7 +26,7 @@ import { Checkbox, CheckboxGroup, FormItem, Input, Radio, RadioGroup, Textarea }
 import { resolveValue } from '../core/values'
 import type { FormFieldConfig, FormValue } from './types'
 import { useRuntime } from '../runtime/context'
-import { encode, findOption, numericDraft } from '../widget/choices'
+import { encode, findOption, numericDraft, pickerSummary, treeSummary } from '../widget/choices'
 import { isFiles, isNumber, isScalar, isSelection } from '../widget/models'
 import type { EditorValue } from '../widget/models'
 import CdpDirectControl from '../widget/CdpDirectControl.vue'
@@ -83,7 +83,13 @@ const entries = computed(() => (props.field.kind === 'radio-group' || props.fiel
 const radioValue = computed(() => (isScalar(props.value) ? encode(props.value) : undefined))
 const checkboxValue = computed(() => (isSelection(props.value) ? props.value.map(encode) : undefined))
 const note = computed(() => {
-    if (isSelection(props.value)) return props.value.join(' / ')
+    const { field, value } = props
+    if (field.kind === 'picker' && isSelection(value)) {
+        return pickerSummary(resolveValue(field.columns), value, runtime.adapters.value.translate('cdp.unknownValue'))
+    }
+    if ((field.kind === 'cascader' || field.kind === 'tree-select') && isSelection(value)) {
+        return treeSummary(resolveValue(field.options), value, runtime.adapters.value.translate('cdp.unknownValue'))
+    }
     if (isScalar(props.value)) return String(props.value)
     if (props.value && 'start' in props.value) return props.value.start + ' – ' + props.value.end
     return ''

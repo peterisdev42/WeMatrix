@@ -10,6 +10,7 @@
         "collapseEditor": "Collapse editor",
         "loadFailed": "Could not load content",
         "loadMoreFailed": "Could not load more",
+        "milliseconds": "ms",
         "empty": "Nothing to show",
         "confirm": "Confirm",
         "cancel": "Cancel",

@@ -64,6 +64,15 @@ export function nativeButtonKey(event: KeyboardEvent) {
     else target.click()
 }
 
+export function wrapOverlayFocus(event: KeyboardEvent, panel: HTMLElement) {
+    const controls = [...panel.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled), textarea:not(:disabled), [tabindex="0"]')]
+    const boundary = event.shiftKey ? controls[0] : controls.at(-1)
+    if (document.activeElement !== boundary) return
+    event.preventDefault()
+    const next = event.shiftKey ? controls.at(-1) : controls[0]
+    next?.focus()
+}
+
 const touchEvent = {
     pointerdown: 'touchstart',
     pointermove: 'touchmove',

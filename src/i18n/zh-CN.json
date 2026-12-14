@@ -235,6 +235,7 @@
         "collapseEditor": "收起编辑器",
         "loadFailed": "内容加载失败",
         "loadMoreFailed": "加载更多失败",
+        "milliseconds": "毫秒",
         "empty": "暂无内容",
         "confirm": "确认",
         "cancel": "取消",

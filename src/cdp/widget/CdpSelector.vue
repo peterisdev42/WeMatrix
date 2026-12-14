@@ -58,7 +58,7 @@ import { isDateRange, isNumber, isScalar, isSelection } from './models'
 import type { EditorValue } from './models'
 import type { WidgetConfig } from './types'
 import CdpDateTime from './CdpDateTime'
-import { enhanceNativeButtons, forwardNativePointer, nativeButtonKey, nativePickerPointer } from './native-events'
+import { enhanceNativeButtons, forwardNativePointer, nativeButtonKey, nativePickerPointer, wrapOverlayFocus } from './native-events'
 
 type Shared = 'radio-group' | 'checkbox-group' | 'picker' | 'tree-select' | 'cascader' | 'calendar' | 'date-range' | 'color-picker' | 'date-picker' | 'time-picker' | 'datetime-picker'
 export type SelectorWidget = WidgetConfig<Shared | 'action-sheet' | 'duration'>
@@ -252,17 +252,7 @@ function keyboard(event: KeyboardEvent) {
         event.preventDefault()
         cancel()
     }
-    if (event.key !== 'Tab' || !panel.value) return
-    const focusable = [...panel.value.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled), [tabindex="0"]')]
-    const first = focusable[0]
-    const last = focusable.at(-1)
-    if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault()
-        last?.focus()
-    } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault()
-        first?.focus()
-    }
+    if (event.key === 'Tab' && panel.value) wrapOverlayFocus(event, panel.value)
 }
 
 function enhance() {

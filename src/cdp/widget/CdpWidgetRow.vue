@@ -26,7 +26,7 @@ import { Badge, Tag } from 'tdesign-mobile-vue'
 import { resolveValue } from '../core/values'
 import { useRuntime } from '../runtime/context'
 import type { AvatarValue, WidgetConfig } from './types'
-import { encode, treePath } from './choices'
+import { pickerSummary, treeSummary } from './choices'
 import { isDateRange, isScalar, isSelection } from './models'
 
 import CdpCell from './CdpCell.vue'
@@ -112,26 +112,10 @@ const note = computed(() => {
     if (widget.kind === 'readonly-multiline' || avatar.value || tag.value || status.value || direct.value) return ''
     if (widget.kind === 'action' || widget.kind === 'swipe-action') return resolveValue(widget.actionLabel ?? '')
     if (widget.kind === 'picker' && isSelection(value)) {
-        const columns = resolveValue(widget.columns)
-        return value
-            .map((item, index) => {
-                const match = columns[index]?.find((option) => option.value === item)
-                return match ? resolveValue(match.label) : t('cdp.unknownValue')
-            })
-            .join(' / ')
+        return pickerSummary(resolveValue(widget.columns), value, t('cdp.unknownValue'))
     }
     if ((widget.kind === 'cascader' || widget.kind === 'tree-select') && isSelection(value)) {
-        const options = resolveValue(widget.options)
-        if (!treePath(options, value.map(encode))) return value.length ? t('cdp.unknownValue') : ''
-        let level = options
-        const labels = []
-        for (const item of value) {
-            const option = level.find((candidate) => candidate.value === item)
-            if (!option) break
-            labels.push(resolveValue(option.label))
-            level = option.children ?? []
-        }
-        return labels.join(' / ')
+        return treeSummary(resolveValue(widget.options), value, t('cdp.unknownValue'))
     }
     if (widget.kind === 'action-sheet' || widget.kind === 'radio-group' || widget.kind === 'checkbox-group') {
         const options = resolveValue(widget.options)
@@ -146,7 +130,7 @@ const note = computed(() => {
     if (value instanceof File) return value.name
     if (Array.isArray(value) && value.every((item) => item instanceof File)) return value.map((item) => item.name).join(', ')
     if (isDateRange(value)) return value.start + ' – ' + value.end
-    if (widget.kind === 'duration' && typeof value === 'number') return value + ' ms'
+    if (widget.kind === 'duration' && typeof value === 'number') return value + ' ' + t('cdp.milliseconds')
     return isScalar(value) ? String(value) : ''
 })
 const statusColor = { neutral: 'var(--td-text-color-secondary)', success: 'var(--td-success-color)', warning: 'var(--td-warning-color)', error: 'var(--td-error-color)' }
