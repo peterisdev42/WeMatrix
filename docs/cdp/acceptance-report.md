@@ -1,5 +1,26 @@
 # WeMatrix CDP 验收报告
 
+## SPEC 1.2 展示与交互复验
+
+**验收结果 `CDP_ACCEPTANCE_PASS`**
+
+2026-12-14 在 `main` 上执行 `npm run cdp:accept`。测试候选为 `d66012b05d80b6ab9067e6c4e08497dcdcc38782`，基于同步后的远端 `4cf3582`。G0–G5 全部通过，执行前后输入指纹一致。各命令、退出码、浏览器发现与执行数量、截图和独立验收证据见 [本轮机器报告](../../artifacts/cdp/acceptance/2026-12-14T07-54-08.899Z-EWZmDX/report.json)。
+
+| 阶段 | 实际结果 |
+|---|---|
+| G0 原生 API | 锁定版 TDesign 原生探针及严格 TimePicker 类型复验通过 |
+| G1 封闭契约 | 51/51 Widget、24/24 FormField、运行时拒绝非法摆位、Catalog 一致性均通过 |
+| G2 核心 | 240 项单测通过。语句 92.83%、分支 85.44%、函数 94.96%、行 95.80%。架构检查、严格类型检查及生产构建通过 |
+| G3 Playground | 无头 Chromium 30/30 通过，覆盖导航、语言、错误提示对齐、Avatar 和 Tag 摆位、Textarea Sheet 高度及拖动保存 |
+| G4 Settings | 无头 Chromium 6/6 通过，覆盖全部普通设置入口及原有账户、外观、语言、通知、许可和调试流程 |
+| G5 回归 | 应用单测 543 项、无头 Chromium 115 项通过。MCR 核心单测 73 项、UI 单测 154 项、UI 浏览器 98 项通过。MCR IA、Widget V2、UI 独立验收均通过 |
+
+设置及 Playground 的 Cell 和 SwipeCell 使用原生卡片，组标题通过原生属性传入。浏览器测量覆盖列表错误提示间距、常规行与闭合滑动行对齐，以及 375、390、768 CSS px 宽度的深浅主题。原设置迁移清单仍适用，MCR 和既有详情页面继续使用保留的历史组件。本轮未改动 MCR、依赖锁或 Timeline、房间、空间列表。生产构建仍有 chunk 大小提示，应用浏览器日志有 ResizeObserver 通知，独立 MCR UI 的 ESLint 输出有 91 条既有警告，相关命令退出码均为 0。
+
+实现提交为 `434e036` 和 `d66012b`。验收报告单独提交。
+
+## SPEC 1.1 初次验收记录
+
 **验收结果 `CDP_ACCEPTANCE_PASS`**
 
 执行环境为 macOS 27.0 (26A428) arm64、Node v26.15.0、npm 11.21.3、锁定 TDesign Mobile Vue 1.17.2、Playwright 1.65.1。自动化使用无头 Chromium。开发期间按受影响功能执行测试，完整验收保留原 MCR 独立场景、单次执行、变异、业务和像素门禁。
