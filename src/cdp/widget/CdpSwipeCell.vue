@@ -1,10 +1,10 @@
 <template>
     <div :tabindex="swipeEnabled ? 0 : undefined" :role="swipeEnabled ? 'group' : undefined" :aria-label="swipeEnabled ? runtime.adapters.value.translate('cdp.swipeActions') : undefined" @click.capture="tap" @touchcancel.capture="cancel" @keydown="keyboard">
-        <SwipeCell :opened="open" :disabled="!swipeEnabled" @change="change" @dragstart="canceled = false" @dragend="gestureEnd">
+        <SwipeCell class="cdp-swipe-cell" :opened="open" :disabled="!swipeEnabled" @change="change" @dragstart="canceled = false" @dragend="gestureEnd">
             <slot />
             <template v-if="available.length" #right>
                 <div class="cdp-swipe-actions" :inert="!open" :aria-hidden="!open ? true : undefined">
-                    <Button v-for="option in available" :key="option.actionId" :theme="option.confirmation ? 'danger' : 'primary'" shape="square" @click.stop="action(option)">{{ resolveValue(option.label) }}</Button>
+                    <Button v-for="option in available" :key="option.actionId" :theme="option.confirmation ? 'danger' : 'primary'" :content="resolveValue(option.label)" @click.stop="action(option)" />
                 </div>
             </template>
         </SwipeCell>
@@ -77,11 +77,17 @@ onUnmounted(close)
 </script>
 
 <style scoped>
+.cdp-swipe-cell :deep(.t-swipe-cell__right) {
+    /* SwipeCell measures clientWidth on each gesture but also sets an inline width from the previous measurement. */
+    min-width: max-content;
+    max-width: max-content;
+}
 .cdp-swipe-actions {
     height: 100%;
     display: flex;
 }
 .cdp-swipe-actions :deep(.t-button) {
+    flex: none;
     height: 100%;
     border-radius: 0;
 }

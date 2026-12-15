@@ -1,33 +1,15 @@
 <template>
-    <CdpCell :class="{ 'cdp-cell--segmented': widget.kind === 'segmented' }" :title="title" :href="href" :external="widget.kind === 'external-link'" :description="[description, unavailable].filter(Boolean).join('\n')" :icon="widget.icon" :avatar="avatar" :avatar-position="'avatarPosition' in widget ? widget.avatarPosition : undefined" :title-tag="tag && widget.kind === 'tag' && widget.tagPosition === 'label' ? tag : undefined" :avatar-size="widget.kind === 'navigation' && widget.accountAvatar ? '52px' : undefined" :note="note" :right-icon="noteIcon" :arrow="arrow" :interactive="interactive" :disabled="disabled || (readonly && 'binding' in widget && !['copy-text', 'secret'].includes(widget.kind))" :busy="pending" :danger="widget.kind === 'danger-action'" @activate="emit('activate')">
-        <template v-if="direct && !slider" #note>
-            <CdpDirectControl :config="direct" :value="value" :label="title" :disabled="disabled || readonly || pending" @commit="emit('commit', $event)" />
-        </template>
-        <template v-else-if="status" #note>
-            <Badge dot :color="statusColor[status.tone]" />
-            {{ status.label }}
-        </template>
-        <template v-else-if="tag && widget.kind === 'tag' && widget.tagPosition !== 'label'" #note
-            ><Tag :theme="tag.theme">{{ tag.label }}</Tag></template
-        >
-        <template v-if="direct && slider" #description>
-            <span v-if="description">{{ description }}</span>
-            <CdpDirectControl :config="direct" :value="value" :label="title" :disabled="disabled || readonly || pending" @commit="emit('commit', $event)" />
-        </template>
-        <template v-else-if="widget.kind === 'readonly-multiline'" #description>
-            <span v-if="description">{{ description }}<br /></span>{{ value }}
-        </template>
-    </CdpCell>
+    <CdpCell :class="{ 'cdp-cell--center-checkbox': widget.kind === 'checkbox' && !rowDescription, 'cdp-cell--single-line-note': widget.kind === 'textarea' }" :title="title" :href="href" :external="widget.kind === 'external-link'" :description="body" :has-description="Boolean(rowDescription)" :icon="widget.icon" :avatar="avatar" :avatar-position="'avatarPosition' in widget ? widget.avatarPosition : undefined" :tags="tags" :tag-position="widget.kind === 'tag' ? widget.tagPosition : undefined" :avatar-size="widget.kind === 'navigation' && widget.accountAvatar ? '52px' : undefined" :note="noteContent" :right-icon="noteIcon" :arrow="arrow" :interactive="interactive" :disabled="disabled || (readonly && 'binding' in widget && !['copy-text', 'secret'].includes(widget.kind))" :busy="pending" :danger="widget.kind === 'danger-action'" @activate="emit('activate')" />
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
-import { Badge, Tag } from 'tdesign-mobile-vue'
+import { computed, h, shallowRef, watch } from 'vue'
+import { Badge } from 'tdesign-mobile-vue'
 import { resolveValue } from '../core/values'
 import { useRuntime } from '../runtime/context'
 import type { AvatarValue, WidgetConfig } from './types'
-import { pickerSummary, treeSummary } from './choices'
-import { isDateRange, isScalar, isSelection } from './models'
+import { dateDisplay, pickerSummary, treeSummary } from './choices'
+import { isDateRange, isNumber, isRange, isScalar, isSelection } from './models'
 
 import CdpCell from './CdpCell.vue'
 import CdpDirectControl from './CdpDirectControl.vue'
@@ -54,6 +36,14 @@ const direct = computed(() => {
     }
 })
 const slider = computed(() => direct.value?.kind === 'slider' || direct.value?.kind === 'range-slider')
+const sliderPreview = shallowRef<number | number[]>()
+watch(
+    () => props.value,
+    () => {
+        sliderPreview.value = undefined
+    },
+)
+const belowTitle = computed(() => slider.value || direct.value?.kind === 'segmented')
 const avatar = computed<AvatarValue | undefined>(() => {
     const widget = props.widget
     if (widget.kind === 'avatar') return widget.binding.read()
@@ -66,13 +56,17 @@ const status = computed(() => {
     if (widget.kind === 'status' || widget.kind === 'swipe-status') return widget.binding.read()
     return undefined
 })
-const tag = computed(() => (props.widget.kind === 'tag' ? props.widget.binding.read() : undefined))
+const tags = computed(() => {
+    if (props.widget.kind !== 'tag') return undefined
+    const value = props.widget.binding.read()
+    return 'label' in value ? [value] : value
+})
 const noteIcon = computed(() => {
     switch (props.widget.kind) {
         case 'copy-text':
-            return 'file-copy'
+            return props.disabled ? undefined : 'file-copy'
         case 'secret':
-            return props.revealed ? 'browse-off' : 'browse'
+            return props.disabled ? undefined : props.revealed ? 'browse-off' : 'browse'
         case 'external-link':
             return 'link'
         case 'download':
@@ -108,8 +102,8 @@ const unavailable = computed(() => {
 })
 const note = computed(() => {
     const { widget, value } = props
-    if (widget.kind === 'password' || (widget.kind === 'secret' && !props.revealed)) return value ? '••••••' : ''
-    if (widget.kind === 'readonly-multiline' || avatar.value || tag.value || status.value || direct.value) return ''
+    if (widget.kind === 'password' || (widget.kind === 'secret' && (!props.revealed || props.disabled))) return value ? '••••••' : ''
+    if (widget.kind === 'readonly-multiline' || avatar.value || tags.value || status.value || direct.value) return ''
     if (widget.kind === 'action' || widget.kind === 'swipe-action') return resolveValue(widget.actionLabel ?? '')
     if (widget.kind === 'picker' && isSelection(value)) {
         return pickerSummary(resolveValue(widget.columns), value, t('cdp.unknownValue'))
@@ -129,9 +123,45 @@ const note = computed(() => {
     }
     if (value instanceof File) return value.name
     if (Array.isArray(value) && value.every((item) => item instanceof File)) return value.map((item) => item.name).join(', ')
-    if (isDateRange(value)) return value.start + ' – ' + value.end
+    if (isDateRange(value)) return dateDisplay(value.start) + ' – ' + dateDisplay(value.end)
+    if (typeof value === 'string' && ['calendar', 'date-picker', 'datetime-picker'].includes(widget.kind)) return dateDisplay(value)
+    if (widget.kind === 'textarea' && typeof value === 'string') return value.split(/\r\n|\r|\n/u, 1)[0] ?? ''
     if (widget.kind === 'duration' && typeof value === 'number') return value + ' ' + t('cdp.milliseconds')
     return isScalar(value) ? String(value) : ''
+})
+const rowDescription = computed(() => [description.value, unavailable.value].filter(Boolean).join('\n'))
+function renderControl() {
+    return (
+        direct.value &&
+        h(CdpDirectControl, {
+            config: direct.value,
+            value: props.value,
+            label: title.value,
+            disabled: props.disabled || props.readonly || props.pending,
+            onCommit: (value: EditorValue) => emit('commit', value),
+            onPreview: (value?: number | number[]) => {
+                sliderPreview.value = value
+            },
+        })
+    )
+}
+const body = computed(() => {
+    if (belowTitle.value) return () => [rowDescription.value && h('span', rowDescription.value), renderControl()]
+    if (props.widget.kind === 'readonly-multiline') return [rowDescription.value, props.value].filter(Boolean).join('\n')
+    return rowDescription.value
+})
+const noteContent = computed(() => {
+    if (direct.value && !belowTitle.value) return renderControl
+    if (slider.value) {
+        const value = sliderPreview.value ?? props.value
+        return isRange(value) ? value.join(' – ') : isNumber(value) ? String(value) : ''
+    }
+    const badge = status.value
+    if (badge) return () => [h(Badge, { dot: true, color: statusColor[badge.tone] }), badge.label]
+    if (props.widget.kind === 'color-picker' && note.value) {
+        return () => [h('span', note.value), h('span', { class: 'cdp-cell__swatch', style: { backgroundColor: note.value }, 'aria-hidden': 'true' })]
+    }
+    return note.value
 })
 const statusColor = { neutral: 'var(--td-text-color-secondary)', success: 'var(--td-success-color)', warning: 'var(--td-warning-color)', error: 'var(--td-error-color)' }
 </script>

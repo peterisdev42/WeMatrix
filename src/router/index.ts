@@ -82,7 +82,8 @@ export function createAppRouter(pinia: Pinia, history: RouterHistory = createWeb
                 cursor = 0
             }
         } else {
-            entries[cursor] = newEntry()
+            const previous = entries[cursor]
+            entries[cursor] = previous?.id === id ? { ...previous, path: to.fullPath } : newEntry()
         }
         to.meta.transition = name
         to.meta.historyEntryId = id

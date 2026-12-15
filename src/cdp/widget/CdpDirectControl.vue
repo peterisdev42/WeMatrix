@@ -1,10 +1,13 @@
 <template>
     <Stepper v-if="config.kind === 'stepper'" v-bind="numeric" :value="value" :disabled :aria-label="label" @change="step" />
     <Switch v-else-if="config.kind === 'switch'" :value="props.value === true" :disabled :aria-label="label" role="switch" :tabindex="disabled ? -1 : 0" :aria-disabled="disabled" :aria-checked="props.value === true" @keydown="toggle" @change="change" />
-    <Checkbox v-else-if="config.kind === 'checkbox'" :checked="props.value === true" :disabled :aria-label="label" role="checkbox" :tabindex="disabled ? -1 : 0" :aria-disabled="disabled" :aria-checked="props.value === true" @keydown="toggle" @change="change" />
+    <Checkbox v-else-if="config.kind === 'checkbox'" icon="rectangle" :checked="props.value === true" :disabled :aria-label="label" role="checkbox" :tabindex="disabled ? -1 : 0" :aria-disabled="disabled" :aria-checked="props.value === true" @keydown="toggle" @change="change" />
     <Segmented v-else-if="config.kind === 'segmented'" block :options="optionsNative" :value="encoded" :disabled :aria-label="label" :tabindex="disabled ? -1 : 0" @keydown="segmentKey" @change="choice($event.value)" />
-    <Rate v-else-if="config.kind === 'rate'" :value="value" :count="config.count" :allow-half="config.allowHalf" :disabled :aria-label="label" role="slider" :aria-valuenow="value" :aria-valuemin="0" :aria-valuemax="config.count ?? 5" :tabindex="disabled ? -1 : 0" @keydown="rateKey" @change="change" />
-    <Slider v-else ref="slider" @keydown="sliderKey" v-bind="numeric" :range="config.kind === 'range-slider'" :value="sliderValue" :disabled :aria-label="label" @change="sliderChange" @click.capture="preventDragClick" @pointerdown.capture="startPointer" @pointerdown="pointer" @pointermove="pointer" @pointerup="pointer" @pointercancel="pointer" @dragstart="dragging = true" @dragend="(value, { e }) => dragEnd(value, e)" />
+    <Rate v-else-if="config.kind === 'rate'" placement="" :value="value" :count="config.count" :allow-half="config.allowHalf" :disabled :aria-label="label" role="slider" :aria-valuenow="value" :aria-valuemin="0" :aria-valuemax="config.count ?? 5" :tabindex="disabled ? -1 : 0" @keydown="rateKey" @change="change" />
+    <div v-else :class="{ 'cdp-form-slider': 'name' in config }">
+        <Slider ref="slider" @keydown="sliderKey" v-bind="numeric" :range="config.kind === 'range-slider'" :value="sliderValue" :disabled :aria-label="label" @change="sliderChange" @click.capture="preventDragClick" @pointerdown.capture="startPointer" @pointerdown="pointer" @pointermove="pointer" @pointerup="pointer" @pointercancel="pointer" @dragstart="dragging = true" @dragend="(value, { e }) => dragEnd(value, e)" />
+        <output v-if="'name' in config">{{ Array.isArray(sliderValue) ? sliderValue.join(' – ') : sliderValue }}</output>
+    </div>
 </template>
 
 <script setup lang="ts">
@@ -26,7 +29,7 @@ const props = defineProps<{
     label: string
     disabled: boolean
 }>()
-const emit = defineEmits<{ commit: [value: EditorValue] }>()
+const emit = defineEmits<{ commit: [value: EditorValue]; preview: [value?: number | number[]] }>()
 
 const options = computed(() => (props.config.kind === 'segmented' ? resolveValue(props.config.options) : []))
 const optionsNative = computed(() => options.value.map(present))
@@ -162,12 +165,14 @@ function pointer(event: PointerEvent) {
 function sliderChange(next: number | number[]) {
     if (props.disabled || (!isRange(next) && !isNumber(next))) return
     sliderValue.value = next
+    if (dragging) emit('preview', next)
     if (!dragging) emit('commit', next)
 }
 
 function dragEnd(next: number | number[], event: TouchEvent) {
     const dirty = dragging
     dragging = false
+    emit('preview')
     if (dirty) ignoreDragClick = true
     if (props.disabled || !dirty || (!isRange(next) && !isNumber(next))) return
     if (event.type === 'touchcancel') {
@@ -177,3 +182,12 @@ function dragEnd(next: number | number[], event: TouchEvent) {
     emit('commit', next)
 }
 </script>
+
+<style scoped>
+.cdp-form-slider {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+}
+</style>

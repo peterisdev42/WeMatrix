@@ -1,16 +1,19 @@
 <template>
-    <div class="cdp-form" :data-cdp-form="config.id">
-        <p v-if="config.description">{{ resolveValue(config.description) }}</p>
-        <Form ref="form" :id="config.id" :data="draft" :rules="rules" :disabled="pending" :show-error-message="true" scroll-to-first-error="smooth" @submit="handleSubmit">
-            <CdpFormField v-for="field in fields" :key="field.name" :field="field" :value="draft[field.name]" :locked="pending || !runtime.actionAvailable(actionId)" @change="(value) => set(field.name, value)" />
-        </Form>
-        <p v-if="operation.error.value" role="alert">{{ operation.error.value }}</p>
+    <div class="cdp-form" :class="{ 'cdp-form--dialog': dialog }" :data-cdp-form="config.id">
+        <p v-if="dialog && operation.error.value" class="cdp-text-dialog__description cdp-text-dialog__error" role="alert">{{ operation.error.value }}</p>
+        <p v-else-if="config.description" :class="{ 'cdp-text-dialog__description': dialog }">{{ resolveValue(config.description) }}</p>
+        <CellGroup class="cdp-form__card" theme="card" :bordered="false">
+            <Form ref="form" :id="config.id" :data="draft" :rules="rules" :disabled="pending" :show-error-message="true" scroll-to-first-error="smooth" @submit="handleSubmit">
+                <CdpFormField v-for="field in fields" :key="field.name" :field="field" :value="draft[field.name]" :locked="pending || !runtime.actionAvailable(actionId)" @change="(value) => set(field.name, value)" />
+            </Form>
+        </CellGroup>
+        <p v-if="!dialog && operation.error.value" role="alert">{{ operation.error.value }}</p>
     </div>
 </template>
 
 <script setup lang="ts">
 import { computed, onUnmounted, reactive, shallowRef, useTemplateRef } from 'vue'
-import { Form } from 'tdesign-mobile-vue'
+import { CellGroup, Form } from 'tdesign-mobile-vue'
 import type { FormInstanceFunctions, FormRule, FormRules, FormValidateMessage, SubmitContext } from 'tdesign-mobile-vue/es/form/type'
 import type { FormConfig, FormData, FormValue } from './types'
 import { resolveValue } from '../core/values'
@@ -73,5 +76,9 @@ defineExpose({ submit, dirty, pending })
 <style scoped>
 .cdp-form > p {
     padding: 0 16px;
+}
+.cdp-form--dialog > .cdp-form__card {
+    margin-inline: 0;
+    border: 1px solid var(--td-component-stroke);
 }
 </style>

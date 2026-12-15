@@ -13,6 +13,7 @@ export type SkeletonTemplate = 'S1' | 'S2' | 'S3' | 'S4' | 'S5' | 'S6'
 export interface SkeletonLayout {
     template: SkeletonTemplate
     description?: boolean
+    icon?: boolean
     avatar?: boolean
     avatarPosition?: 'left' | 'right'
     lines?: number
@@ -24,12 +25,11 @@ export type RemoteBlock<K extends WidgetKind = WidgetKind> = {
         id: string
         rowKind: Kind
         source: DataSource<WidgetConfig<Kind>>
-        pagination: 'none' | 'cursor'
         query?: ValueSource<string>
         refreshVersion?: ValueSource<number>
         group?: { title: LocalText; description?: LocalText }
         skeleton: { count: number; layout: SkeletonLayout }
-    }
+    } & ({ pagination: 'none'; paginationTrigger?: never } | { pagination: 'cursor'; paginationTrigger?: 'scroll' | 'manual' })
 }[K]
 
 export type ListBlock = { kind: 'static'; id: string; widgets: readonly WidgetConfig[] } | { kind: 'group'; id: string; title: LocalText; description?: LocalText; widgets: readonly WidgetConfig[] } | RemoteBlock | { kind: 'form'; id: string; form: FormConfig }

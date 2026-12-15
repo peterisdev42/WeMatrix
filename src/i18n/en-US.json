@@ -1,5 +1,7 @@
 {
     "cdp": {
+        "draftDiscarded": "Draft discarded",
+        "saved": "Saved",
         "swipeActions": "Row actions",
         "back": "Back",
         "contents": "Contents",
@@ -9,7 +11,10 @@
         "expandEditor": "Expand editor",
         "collapseEditor": "Collapse editor",
         "loadFailed": "Could not load content",
-        "loadMoreFailed": "Could not load more",
+        "retryLoadMore": "Could not load more. Try again",
+        "pullRefresh": "Pull down to refresh",
+        "releaseRefresh": "Release to refresh",
+        "refreshing": "Refreshing",
         "milliseconds": "ms",
         "empty": "Nothing to show",
         "confirm": "Confirm",
@@ -26,6 +31,7 @@
         "invalidLink": "Invalid link",
         "actionDone": "Done",
         "copied": "Copied",
+        "copyFailed": "Could not copy",
         "discardTitle": "Discard changes?",
         "discardDescription": "Your unsaved edits will be lost.",
         "keepEditing": "Keep editing",

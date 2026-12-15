@@ -51,7 +51,7 @@ interface FormFieldOptions {
     'date-picker': DateTimeLimits
     'time-picker': DateTimeLimits
     'datetime-picker': DateTimeLimits
-    'color-picker': object
+    'color-picker': { swatchColors?: readonly string[] | null }
     slider: NumericLimits
     'range-slider': NumericLimits
     rate: { count?: number; allowHalf?: boolean }

@@ -10,6 +10,6 @@ interface NavbarAction {
 export interface NavbarConfig {
     title: LocalText
     titleMaxLength?: number
-    back?: { fallback?: NavigationTarget }
+    back?: false | { fallback?: NavigationTarget }
     right?: NavbarAction & ({ kind: 'text'; label: LocalText } | { kind: 'icon'; icon: CdpIconName; ariaLabel: LocalText })
 }

@@ -53,7 +53,7 @@ export function widgetFixtures(behavior: FixtureBehavior = {}) {
         'readonly-multiline': (id) => ({ ...config(id, 'readonly-multiline', label('Multiline')), binding: { read: () => translate('First line') + '\n' + translate('Second line') } }),
         'readonly-collapse': (id) => ({ ...config(id, 'readonly-collapse', label('Expand detail')), binding: { read: (): CollapseValue => ({ text: translate('A read-only detail') }) } }),
         'copy-text': (id) => ({ ...config(id, 'copy-text', label('Copy example')), binding: { read: () => translate('Example text') } }),
-        secret: (id) => ({ ...config(id, 'secret', label('Example secret')), binding: readonly('demo-only') }),
+        secret: (id) => ({ ...config(id, 'secret', label('Example secret')), binding: readonly(behavior.empty ? '' : 'demo-only') }),
         status: (id) => ({ ...config(id, 'status', label('Status')), binding: { read: (): StatusValue => ({ label: translate('Available'), tone: 'success' }) } }),
         tag: (id) => ({ ...config(id, 'tag', label('Tag')), binding: { read: (): TagValue => ({ label: translate('Example'), theme: 'primary' }) } }),
         avatar: (id) => ({ ...config(id, 'avatar', label('Avatar')), binding: readonly<AvatarValue>({ fallback: 'A' }) }),

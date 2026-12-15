@@ -1,7 +1,7 @@
 <template>
     <div ref="root" class="cdp-collapse">
         <Collapse :value="expanded" @change="change">
-            <CollapsePanel :value="widget.id" :header="() => h('span', [h('span', title), desc ? h('span', { class: 'cdp-collapse__description' }, desc) : null])" :header-left-icon="widget.icon ? () => widget.icon && h(icons[widget.icon], { 'aria-hidden': 'true' }) : undefined" :disabled="resolveValue(widget.disabled ?? false)">
+            <CollapsePanel :value="widget.id" :header="() => h('span', [h('span', title), desc ? h('span', { class: 'cdp-collapse__description' }, desc) : null])" :header-left-icon="widget.icon ? () => widget.icon && h(icons[widget.icon], { 'aria-hidden': 'true' }) : undefined" :disabled="disabled" :expand-icon="!disabled">
                 <p v-if="'text' in value">{{ value.text }}</p>
                 <dl v-else>
                     <template v-for="(item, index) in value.items" :key="index">
@@ -15,7 +15,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, h, onMounted, onUnmounted, shallowRef, useTemplateRef } from 'vue'
+import { computed, h, onMounted, onUnmounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { Collapse, CollapsePanel } from 'tdesign-mobile-vue'
 import { icons } from '@/icons'
 import { resolveValue } from '../core/values'
@@ -28,10 +28,11 @@ const root = useTemplateRef<HTMLElement>('root')
 const value = computed(() => props.widget.binding.read())
 const title = computed(() => runtime.title(props.widget))
 const desc = computed(() => resolveValue(props.widget.description ?? ''))
+const disabled = computed(() => resolveValue(props.widget.disabled ?? false) || !resolveValue(props.widget.binding.available ?? true) || resolveValue(props.widget.binding.readonly ?? false))
 const expanded = shallowRef<Array<string | number>>(props.widget.defaultExpanded ? [props.widget.id] : [])
 let header: HTMLElement | null = null
 function key(event: KeyboardEvent) {
-    if (event.key === 'Enter' || event.key === ' ') {
+    if (!disabled.value && (event.key === 'Enter' || event.key === ' ')) {
         event.preventDefault()
         header?.click()
     }
@@ -39,11 +40,16 @@ function key(event: KeyboardEvent) {
 onMounted(() => {
     header = root.value?.querySelector('.t-collapse-panel__header') ?? null
     header?.setAttribute('role', 'button')
-    header?.setAttribute('tabindex', '0')
+    updateAvailability()
     header?.setAttribute('aria-expanded', String(expanded.value.includes(props.widget.id)))
     header?.addEventListener('keydown', key)
 })
 onUnmounted(() => header?.removeEventListener('keydown', key))
+function updateAvailability() {
+    header?.setAttribute('tabindex', disabled.value ? '-1' : '0')
+    header?.setAttribute('aria-disabled', String(disabled.value))
+}
+watch(disabled, updateAvailability)
 function change(next: Array<string | number>) {
     expanded.value = next
     header?.setAttribute('aria-expanded', String(next.includes(props.widget.id)))

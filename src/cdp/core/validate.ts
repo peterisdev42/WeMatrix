@@ -166,6 +166,7 @@ const valueChecks = {
     readonly: toggle,
     placeholder: text,
     maxLength: positiveInt,
+    swatchColors: (value: unknown) => value === null || (Array.isArray(value) && value.every((color) => typeof color === 'string' && color.trim().length > 0)),
 }
 
 function constraints(config: RecordValue, path: string) {
@@ -275,7 +276,7 @@ function form(input: unknown, path: string, reference: Reference, dialog = false
         names.set(name, kind)
         const fieldPath = `${path}.fields.${name}`
         caption(field, fieldPath)
-        fields(field, fieldPath, valueChecks)
+        fields(field, fieldPath, kind === 'textarea' ? { ...valueChecks, maxLength: (value) => positiveInt(value) || value === 0 } : valueChecks)
         collection(field, fieldPath, kind)
         if (field.rules !== undefined) nativeRules(field.rules, `${fieldPath}.rules`)
     }
@@ -310,7 +311,7 @@ function widget(input: unknown, path: string, reference: Reference, knownKind?: 
     if (config.binding !== undefined) binding(config.binding, `${path}.binding`, entry.renderer === 'control' || entry.renderer === 'editor')
     if (config.editor !== undefined) {
         const editor = shape(config.editor, `${path}.editor`, [], ['title', 'description', 'placeholder', 'maxLength', 'validate'])
-        fields(editor, path, { title: label, description: text, placeholder: text, maxLength: positiveInt, validate: callable })
+        fields(editor, path, { title: label, description: text, placeholder: text, maxLength: (value) => positiveInt(value) || (kind === 'textarea' && value === 0), validate: callable })
     }
     if (config.actionId !== undefined) actionId(config.actionId, `${path}.actionId`, reference, false)
     if (config.actions !== undefined) actionOptions(config.actions, `${path}.actions`, reference)
@@ -356,7 +357,7 @@ function actions(value: unknown, path: string): Reference {
 function navbar(input: unknown, path: string, reference: Reference) {
     const config = shape(input, path, ['title'], ['titleMaxLength', 'back', 'right'])
     fields(config, path, { title: label, titleMaxLength: positiveInt })
-    if (config.back !== undefined) {
+    if (config.back !== undefined && config.back !== false) {
         const back = shape(config.back, `${path}.back`, [], ['fallback'])
         if (back.fallback !== undefined) route(back.fallback, `${path}.back.fallback`)
     }
@@ -370,21 +371,25 @@ function navbar(input: unknown, path: string, reference: Reference) {
 }
 
 function remote(input: unknown, path: string) {
-    const config = shape(input, path, ['kind', 'id', 'rowKind', 'source', 'pagination', 'skeleton'], ['query', 'refreshVersion', 'group'])
+    const config = shape(input, path, ['kind', 'id', 'rowKind', 'source', 'pagination', 'skeleton'], ['query', 'refreshVersion', 'group', 'paginationTrigger'])
     const kind = config.rowKind
     if (!isWidgetKind(kind)) return issue(path, 'unknown remote row kind')
     fields(config, path, { pagination: (value) => value === 'cursor' || value === 'none', query: text, refreshVersion: source(number) })
+    if (config.paginationTrigger !== undefined) {
+        fields(config, path, { paginationTrigger: (value) => config.pagination === 'cursor' && (value === 'scroll' || value === 'manual') })
+    }
     fields(shape(config.source, `${path}.source`, ['load']), path, { load: callable })
     if (config.group !== undefined) fields(shape(config.group, `${path}.group`, ['title'], ['description']), path, { title: label, description: text })
     const skeleton = shape(config.skeleton, `${path}.skeleton`, ['count', 'layout'])
     fields(skeleton, path, { count: positiveInt })
-    const layout = shape(skeleton.layout, `${path}.skeleton.layout`, ['template'], ['description', 'avatar', 'avatarPosition', 'lines'])
+    const layout = shape(skeleton.layout, `${path}.skeleton.layout`, ['template'], ['description', 'icon', 'avatar', 'avatarPosition', 'lines'])
     if (layout.template !== widgetRegistry[kind].skeleton) issue(path, 'skeleton template differs from the registered row template')
-    fields(layout, path, { description: boolean, avatar: boolean, avatarPosition: valueChecks.avatarPosition, lines: positiveInt })
+    fields(layout, path, { description: boolean, icon: boolean, avatar: boolean, avatarPosition: valueChecks.avatarPosition, lines: positiveInt })
 }
 
 export function assertPageConfig(input: unknown): asserts input is PageConfig {
-    const config = shape(input, 'page', ['id', 'navbar', 'blocks'], ['actions'])
+    const config = shape(input, 'page', ['id', 'navbar', 'blocks'], ['actions', 'pullToRefresh'])
+    fields(config, 'page', { pullToRefresh: boolean })
     const pageId = identity(config.id, 'page.id')
     const reference = actions(config.actions, 'page.actions')
     navbar(config.navbar, 'page.navbar', reference)

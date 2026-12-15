@@ -1,9 +1,9 @@
 <template>
-    <ActionSheet v-if="config.kind === 'action-sheet'" :visible="visible" :description="error || title" :items="sheetItems" :cancel-text="t('cdp.cancel')" @selected="(_item, index) => options[index] && !resolveValue(options[index].disabled ?? false) && commit(options[index].value)" @cancel="cancel" @close="cancel" />
+    <ActionSheet v-if="config.kind === 'action-sheet'" :visible="visible" :description="title" :items="sheetItems" :show-cancel="!pending" :cancel-text="t('cdp.cancel')" @selected="(_item, index) => selectSheet(index)" @cancel="cancel" @close="closeSheet" />
     <Cascader v-else-if="config.kind === 'cascader'" :visible="visible" :title="nativeTitle" :value="selection.at(-1)" :options="treeNative" @change="(_value, path) => cascadeChange(path)" @close="(trigger) => trigger !== 'finish' && cancel()" />
     <Calendar v-else-if="config.kind === 'calendar' || config.kind === 'date-range'" :visible="visible" :title="nativeTitle" :min-date="config.minDate" :max-date="config.maxDate" :type="config.kind === 'calendar' ? 'single' : 'range'" :value="date" :confirm-btn="{ content: t('cdp.confirm'), loading: pending, disabled: pending }" @confirm="calendarConfirm" @close="(trigger) => trigger !== 'confirm-btn' && trigger !== 'auto-close' && cancel()" />
     <Popup v-else :visible="visible" placement="bottom" :close-on-overlay-click="!pending" @opened="focusPanel" @update:visible="(visible) => !visible && cancel()">
-        <section ref="content" class="cdp-selector" role="dialog" aria-modal="true" :aria-label="title" tabindex="-1" @keydown="keyboard" @pointerup="pointerUp" @pointerdown="colorPointer" @pointermove="colorPointer" @pointercancel="colorPointer">
+        <section ref="content" class="cdp-selector" :class="{ 'cdp-selector--pending': pending }" role="dialog" aria-modal="true" :aria-label="title" :aria-busy="pending || undefined" tabindex="-1" @keydown="keyboard" @pointerup="pointerUp" @pointerdown="colorPointer" @pointermove="colorPointer" @pointercancel="colorPointer">
             <h2 v-if="withButtons">{{ title }}</h2>
             <Picker v-if="config.kind === 'picker' || config.kind === 'duration'" :title="title" :columns="columns.map((column) => column.map(present))" :value="selection" :cancel-btn="t('cdp.cancel')" :confirm-btn="t('cdp.confirm')" @confirm="pickerConfirm" @cancel="cancel" />
             <RadioGroup
@@ -19,12 +19,13 @@
                 <Radio v-for="option in options" :key="option.id" :label="resolveValue(option.label)" :disabled="resolveValue(option.disabled ?? false)" :value="encode(option.value)" />
             </RadioGroup>
             <CheckboxGroup v-else-if="config.kind === 'checkbox-group'" :value="selection" :disabled="pending" @change="selectionChange">
-                <Checkbox v-for="option in options" :key="option.id" :label="resolveValue(option.label)" :disabled="resolveValue(option.disabled ?? false)" :value="encode(option.value)" role="checkbox" :aria-label="resolveValue(option.label)" :aria-checked="selection.includes(encode(option.value))" :aria-disabled="pending || resolveValue(option.disabled ?? false)" :tabindex="pending || resolveValue(option.disabled ?? false) ? -1 : 0" />
+                <Checkbox v-for="option in options" :key="option.id" icon="rectangle" :label="resolveValue(option.label)" :disabled="pending || resolveValue(option.disabled ?? false)" :value="encode(option.value)" role="checkbox" :aria-label="resolveValue(option.label)" :aria-checked="selection.includes(encode(option.value))" :aria-disabled="pending || resolveValue(option.disabled ?? false)" :tabindex="pending || resolveValue(option.disabled ?? false) ? -1 : 0" />
             </CheckboxGroup>
             <TreeSelect v-else-if="config.kind === 'tree-select'" :options="treeNative" :value="selection" @change="treeChange" />
             <ColorPicker
                 v-else-if="config.kind === 'color-picker'"
                 :value="typeof draft === 'string' ? draft : undefined"
+                :swatch-colors="config.swatchColors === null ? [] : config.swatchColors?.slice()"
                 @change="
                     (value) => {
                         draft = value
@@ -32,20 +33,18 @@
                 "
             />
             <CdpDateTime v-else :kind="config.kind" :value="typeof draft === 'string' ? draft : undefined" :title="title" :start="config.start" :end="config.end" :confirm-label="t('cdp.confirm')" :cancel-label="t('cdp.cancel')" @confirm="commit" @cancel="cancel" />
-            <p v-if="error" role="alert">{{ error }}</p>
             <div v-if="withButtons" class="cdp-selector__buttons">
-                <Button variant="outline" :disabled="pending" @click="cancel">{{ t('cdp.cancel') }}</Button>
-                <Button theme="primary" :disabled="pending" :loading="pending" @click="confirmSelection">{{ t('cdp.confirm') }}</Button>
+                <Button size="large" variant="text" :disabled="pending" :content="t('cdp.cancel')" @click="cancel" />
+                <Button size="large" theme="primary" variant="text" :disabled="pending" :loading="pending" :content="t('cdp.confirm')" @click="confirmSelection" />
             </div>
         </section>
     </Popup>
-    <p v-if="error && (config.kind === 'calendar' || config.kind === 'date-range' || config.kind === 'cascader')" role="alert">{{ error }}</p>
 </template>
 
 <script setup lang="ts">
 import { computed, h, nextTick, onUpdated, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { ActionSheet, Button, Calendar, Cascader, Checkbox, CheckboxGroup, ColorPicker, Picker, Popup, Radio, RadioGroup, TreeSelect } from 'tdesign-mobile-vue'
-import { CheckIcon } from 'tdesign-icons-vue-next'
+import { CheckIcon, LoadingIcon } from 'tdesign-icons-vue-next'
 import type { CalendarValue } from 'tdesign-mobile-vue/es/calendar/type'
 import type { TreeOptionData } from 'tdesign-mobile-vue/es/common'
 import type { TreeSelectValue } from 'tdesign-mobile-vue/es/tree-select/type'
@@ -58,16 +57,17 @@ import { isDateRange, isNumber, isScalar, isSelection } from './models'
 import type { EditorValue } from './models'
 import type { WidgetConfig } from './types'
 import CdpDateTime from './CdpDateTime'
-import { enhanceNativeButtons, forwardNativePointer, nativeButtonKey, nativePickerPointer, wrapOverlayFocus } from './native-events'
+import { enhanceNativeButtons, forwardNativePointer, isActionSheetSelection, nativeButtonKey, nativePickerPointer, wrapOverlayFocus } from './native-events'
 
 type Shared = 'radio-group' | 'checkbox-group' | 'picker' | 'tree-select' | 'cascader' | 'calendar' | 'date-range' | 'color-picker' | 'date-picker' | 'time-picker' | 'datetime-picker'
 export type SelectorWidget = WidgetConfig<Shared | 'action-sheet' | 'duration'>
 export type SelectorField = FormFieldConfig<Shared>
-const props = withDefaults(defineProps<{ config: SelectorWidget | SelectorField; label: string; value: unknown; pending?: boolean; error?: string; visible?: boolean }>(), { visible: true })
+const props = withDefaults(defineProps<{ config: SelectorWidget | SelectorField; label: string; value: unknown; pending?: boolean; visible?: boolean }>(), { visible: true })
 const emit = defineEmits<{ commit: [value: EditorValue]; cancel: [] }>()
 const runtime = useRuntime()
 const t = (key: string) => runtime.adapters.value.translate(key)
 const draft = shallowRef<unknown>(props.value)
+const sheetDraft = shallowRef<Scalar>()
 const title = computed(() => ('title' in props.config && props.config.title ? resolveValue(props.config.title) : props.label))
 const content = useTemplateRef<HTMLElement>('content')
 const nativePanel = shallowRef<HTMLElement | null>(null)
@@ -101,7 +101,10 @@ watch(
 watch(
     () => props.visible,
     (visible) => {
-        if (visible) draft.value = props.value
+        if (visible) {
+            draft.value = props.value
+            sheetDraft.value = undefined
+        }
     },
 )
 
@@ -113,9 +116,20 @@ const sheetItems = computed(() =>
     options.value.map((option) => ({
         label: resolveValue(option.label),
         disabled: props.pending || resolveValue(option.disabled ?? false),
-        suffixIcon: option.value === props.value ? () => h(CheckIcon, { 'aria-hidden': 'true' }) : undefined,
+        suffixIcon: props.pending ? (option.value === sheetDraft.value ? () => h(LoadingIcon, { class: 'cdp-loading-icon', 'aria-hidden': 'true' }) : undefined) : option.value === props.value ? () => h(CheckIcon, { 'aria-hidden': 'true' }) : undefined,
     })),
 )
+
+function selectSheet(index: number) {
+    const option = options.value[index]
+    if (!option || props.pending || resolveValue(option.disabled ?? false)) return
+    sheetDraft.value = option.value
+    commit(option.value)
+}
+
+function closeSheet(event: unknown) {
+    if (!isActionSheetSelection(event)) cancel()
+}
 const tree = computed(() => {
     const config = props.config
     return config.kind === 'cascader' || config.kind === 'tree-select' ? resolveValue(config.options) : []
@@ -131,10 +145,11 @@ const columns = computed(() => {
 const dateString = (value: Date) => [value.getFullYear(), String(value.getMonth() + 1).padStart(2, '0'), String(value.getDate()).padStart(2, '0')].join('-')
 
 function parseDate(text: string) {
-    const [year, month, day] = text.split('-').map(Number)
+    const normalized = text.replaceAll('/', '-')
+    const [year, month, day] = normalized.split('-').map(Number)
     if (!year || !month || !day) return
     const value = new Date(year, month - 1, day)
-    return dateString(value) === text ? value : undefined
+    return dateString(value) === normalized ? value : undefined
 }
 
 const date = computed(() => {
@@ -273,14 +288,32 @@ onUpdated(enhance)
 .cdp-selector {
     padding-bottom: var(--safe-bottom, env(safe-area-inset-bottom));
 }
-.cdp-selector h2,
-.cdp-selector p {
+.cdp-selector h2 {
     margin: 12px 16px;
 }
 .cdp-selector__buttons {
     display: flex;
-    justify-content: end;
-    gap: 8px;
+    justify-content: center;
     padding: 12px 16px;
+}
+.cdp-selector__buttons > * {
+    flex: 1 1 0;
+    max-width: 180px;
+}
+.cdp-selector--pending :deep(.t-picker__confirm) {
+    position: relative;
+    color: transparent;
+    pointer-events: none;
+}
+.cdp-selector--pending :deep(.t-picker__confirm)::after {
+    position: absolute;
+    inset: 0;
+    width: 20px;
+    height: 20px;
+    margin: auto;
+    background: var(--td-brand-color);
+    mask: var(--wematrix-loading-icon) center / contain no-repeat;
+    animation: t-spin 1s linear infinite;
+    content: '';
 }
 </style>

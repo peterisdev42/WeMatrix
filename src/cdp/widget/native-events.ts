@@ -73,6 +73,10 @@ export function wrapOverlayFocus(event: KeyboardEvent, panel: HTMLElement) {
     next?.focus()
 }
 
+export function isActionSheetSelection(event: unknown) {
+    return event === 'select' || (typeof event === 'object' && event !== null && 'trigger' in event && event.trigger === 'selected')
+}
+
 const touchEvent = {
     pointerdown: 'touchstart',
     pointermove: 'touchmove',

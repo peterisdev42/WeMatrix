@@ -45,7 +45,7 @@ export function homeSettings(matrix: Store): PageConfig {
     })
     return {
         id: 'settings-home',
-        navbar: { title: tr('navigation.me'), back: { fallback: { name: 'message' } } },
+        navbar: { title: tr('navigation.me'), back: false },
         blocks: [
             {
                 kind: 'static',

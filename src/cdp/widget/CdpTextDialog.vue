@@ -1,32 +1,26 @@
 <template>
     <Popup v-if="config.kind === 'textarea'" class="cdp-textarea-popup" :visible="true" placement="bottom" :close-on-overlay-click="!busy" @opened="focus" @close="cancel">
-        <section ref="root" class="cdp-textarea-sheet" :style="{ '--cdp-sheet-height': height / 100 }" role="dialog" aria-modal="true" :aria-label="title" @keydown.esc.stop.prevent="cancel" @keydown.tab="cycleFocus">
+        <section ref="sheetRoot" class="cdp-textarea-sheet" :style="{ '--cdp-sheet-height': height / 100 }" role="dialog" aria-modal="true" :aria-label="title" @keydown.esc.stop.prevent="cancel" @keydown.tab="cycleFocus">
             <button type="button" class="cdp-textarea-sheet__handle" :aria-label="t(expanded ? 'cdp.collapseEditor' : 'cdp.expandEditor')" :aria-expanded="expanded" @pointerdown="startDrag" @pointermove="moveDrag" @pointerup="endDrag" @pointercancel="cancelDrag" @click="toggleHeight" @keydown.up.prevent="expanded = true" @keydown.down.prevent="expanded = false" />
             <header class="cdp-textarea-sheet__header">
-                <Button variant="text" :disabled="busy" @click="cancel">{{ t('cdp.cancel') }}</Button>
+                <Button variant="text" :disabled="busy" :content="t('cdp.cancel')" @click="cancel" />
                 <h2>{{ title }}</h2>
-                <Button theme="primary" variant="text" :loading="busy" :disabled="busy" @click="commit">{{ t('cdp.confirm') }}</Button>
+                <Button theme="primary" variant="text" :loading="busy" :disabled="busy" :content="t('cdp.confirm')" @click="commit" />
             </header>
             <div class="cdp-textarea-sheet__body">
-                <p v-if="config.editor?.description" class="cdp-text-dialog__description">{{ resolveValue(config.editor.description) }}</p>
-                <Textarea class="cdp-textarea-sheet__input" :aria-label="label" :value="draft" :maxlength="config.editor?.maxLength" :indicator="config.editor?.maxLength !== undefined" :placeholder="resolveValue(config.editor?.placeholder ?? '')" :disabled="busy" @change="edit" />
-                <p v-if="validationError || props.error" role="alert" class="cdp-text-dialog__error">{{ validationError || props.error }}</p>
+                <p v-if="description" class="cdp-text-dialog__description">{{ description }}</p>
+                <Textarea class="cdp-textarea-sheet__input" :aria-label="label" :value="draft" :maxlength="limit" :indicator="Boolean(limit)" :placeholder="resolveValue(config.editor?.placeholder ?? '')" :disabled="busy" @change="edit" />
             </div>
         </section>
     </Popup>
-    <Dialog v-else :visible="true" :title="title" :close-on-overlay-click="!busy" :cancel-btn="{ content: t('cdp.cancel'), variant: 'text', size: 'large', disabled: busy }" :confirm-btn="{ content: t('cdp.confirm'), variant: 'text', size: 'large', loading: busy, disabled: busy }" @close="cancel" @confirm="commit">
-        <div ref="root" class="cdp-text-dialog" @keydown.esc.stop.prevent="cancel">
-            <p v-if="config.editor?.description" class="cdp-text-dialog__description">{{ resolveValue(config.editor.description) }}</p>
-            <Input class="cdp-text-dialog__input" :aria-label="label" :type="config.kind === 'password' ? 'password' : config.kind === 'number' ? 'number' : 'text'" :inputmode="config.kind === 'number' ? 'decimal' : undefined" :value="draft" :maxlength="config.editor?.maxLength" :placeholder="resolveValue(config.editor?.placeholder ?? '')" :disabled="busy" autofocus @change="edit" @keydown.enter.prevent="commit" />
-            <p v-if="validationError || props.error" role="alert" class="cdp-text-dialog__error">{{ validationError || props.error }}</p>
-        </div>
-    </Dialog>
+    <Dialog v-else :visible="true" :title="title" :content="dialogContent" :close-on-overlay-click="!busy" :cancel-btn="{ content: t('cdp.cancel'), variant: 'text', size: 'large', disabled: busy }" :confirm-btn="{ content: t('cdp.confirm'), variant: 'text', size: 'large', loading: busy, disabled: busy }" @close="cancel" @confirm="commit" />
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref, useTemplateRef } from 'vue'
+import { computed, h, nextTick, onMounted, ref, shallowRef, useTemplateRef } from 'vue'
 import { Button, Dialog, Input, Popup, Textarea } from 'tdesign-mobile-vue'
 import { resolveValue } from '../core/values'
+import { showToast } from '@/feedback'
 import { useRuntime } from '../runtime/context'
 import { numericDraft } from './choices'
 import { wrapOverlayFocus } from './native-events'
@@ -34,15 +28,61 @@ import type { WidgetConfig } from './types'
 
 export type TextWidget = WidgetConfig<'text' | 'textarea' | 'password' | 'number'>
 const props = defineProps<{ config: TextWidget; label: string; value: unknown; pending: boolean; error?: string }>()
-const emit = defineEmits<{ commit: [value: string | number | null]; cancel: [] }>()
+const emit = defineEmits<{ commit: [value: string | number | null]; cancel: []; edit: [] }>()
 const runtime = useRuntime()
 const t = (key: string) => runtime.adapters.value.translate(key)
 const title = computed(() => resolveValue(props.config.editor?.title ?? props.label))
-const draft = ref(props.value === null || props.value === undefined ? '' : String(props.value))
+const description = computed(() => resolveValue(props.config.editor?.description ?? ''))
+const initial = String(props.value ?? '')
+const draft = ref(initial)
 const validationError = ref<string>()
 const checking = ref(false)
 const busy = computed(() => checking.value || props.pending)
-const root = useTemplateRef<HTMLElement>('root')
+const limit = computed(() => props.config.editor?.maxLength || undefined)
+const sheetRoot = useTemplateRef<HTMLElement>('sheetRoot')
+const dialogRoot = shallowRef<HTMLElement>()
+const root = computed(() => sheetRoot.value ?? dialogRoot.value)
+
+function dialogContent() {
+    const error = validationError.value || props.error
+    const kind = props.config.kind
+    const message = error || description.value
+    return h(
+        'div',
+        {
+            class: 'cdp-text-dialog',
+            ref: (element) => {
+                dialogRoot.value = element instanceof HTMLElement ? element : undefined
+            },
+            onKeydown(event: KeyboardEvent) {
+                if (event.key !== 'Escape') return
+                event.stopPropagation()
+                event.preventDefault()
+                cancel()
+            },
+        },
+        [
+            message && h('p', { class: ['cdp-text-dialog__description', { 'cdp-text-dialog__error': error }], role: error ? 'alert' : undefined }, message),
+            h(Input, {
+                class: 'cdp-text-dialog__input',
+                'aria-label': props.label,
+                type: kind === 'password' || kind === 'number' ? kind : 'text',
+                inputmode: kind === 'number' ? 'decimal' : undefined,
+                value: draft.value,
+                maxlength: limit.value,
+                placeholder: resolveValue(props.config.editor?.placeholder ?? ''),
+                disabled: busy.value,
+                autofocus: true,
+                onChange: edit,
+                onKeydown(event: KeyboardEvent) {
+                    if (event.key !== 'Enter') return
+                    event.preventDefault()
+                    void commit()
+                },
+            }),
+        ],
+    )
+}
 
 const expanded = ref(false)
 const dragHeight = ref<number>()
@@ -97,11 +137,14 @@ onMounted(() => {
     dialog?.setAttribute('aria-label', title.value)
 })
 function cancel() {
-    if (!busy.value) emit('cancel')
+    if (busy.value) return
+    if (props.config.kind === 'textarea' && draft.value !== initial) showToast(t('cdp.draftDiscarded'), 'warning', 1400)
+    emit('cancel')
 }
 function edit(value: number | string) {
     draft.value = String(value)
     validationError.value = undefined
+    emit('edit')
 }
 async function commit() {
     if (busy.value) return
@@ -120,7 +163,10 @@ async function commit() {
         validationError.value = cause instanceof Error ? cause.message : String(cause)
     } finally {
         checking.value = false
-        if (validationError.value) focus()
+        if (validationError.value) {
+            if (config.kind === 'textarea') showToast(validationError.value, 'error', 1800)
+            focus()
+        }
     }
 }
 </script>
@@ -186,19 +232,19 @@ async function commit() {
     min-height: 0;
 }
 
-.cdp-text-dialog__description {
+:global(.cdp-text-dialog__description) {
     margin: 0;
 }
-.cdp-text-dialog__input {
+:global(.cdp-text-dialog__input) {
     margin-top: 8px;
     --td-input-vertical-padding: 12px;
     --td-bg-color-container: var(--td-bg-color-page);
     border-radius: 6px;
 }
-.cdp-text-dialog__description + .cdp-text-dialog__input {
+:global(.cdp-text-dialog__description + .cdp-text-dialog__input) {
     margin-top: 16px;
 }
-.cdp-text-dialog__error {
+:global(.cdp-text-dialog__error) {
     color: var(--td-error-color);
 }
 </style>

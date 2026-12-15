@@ -85,3 +85,19 @@ node_modules/.bin/tsc --ignoreConfig --strict --noEmit --skipLibCheck --module e
 - `es/cell/type.d.ts` 声明 CellGroup 的 `theme: 'default' | 'card'` 和字符串 `title`，以及 Cell 的 `image`、`title` 和 `note` 内容接口。Playground 浏览器用例实测设置和 SwipeCell 的原生卡片、原生标题，以及右侧 Avatar 和标题后的 Tag。
 - `es/popup/type.d.ts` 声明 `placement: 'bottom'`、`visible`、`onClose` 和打开完成事件。Textarea 使用原生 Popup 与 Textarea，视口内高度由 Sheet 控制。无头 Chromium 实测默认高度、拖至全高及确认保存。
 - `es/toast/type.d.ts` 声明 `message`、`theme` 和 `duration`。CDP 通过应用现有 Toast 接口提交简短成功消息。List 错误恢复和成功反馈通过实际 DOM 验证。
+
+## 1.3 列表与 Cell 展示复验
+
+- `es/list/type.d.ts` 的 `onScroll(bottomDistance, scrollTop)` 提供主滚动容器的偏移，`es/list/list.mjs` 的 `onLoadMore` 仅响应原生手动加载控件。CDP 使用前者加上各区块的尾部位置做自动分页，手动示例继续使用后者。
+- `es/empty/type.d.ts` 与 `es/empty/empty.mjs` 确认 `icon`、`description` 和 `action` 的原生 Empty 结构。首次、分页和重试失败均使用同一 Empty 结构。成功空态只显示图标和文案。
+- `es/cell/type.d.ts` 确认 `align="middle"`、`leftIcon`、`image`、`title` 和 `note`。Cell 的 flex 容器在无说明的右侧头像行对齐标题与头像。两种多标签模式均使用原生 Tag，外层布局负责换行。
+- `es/pull-down-refresh/type.d.ts` 提供受控 `value`、`onRefresh` 和高度参数。锁定版在滚动容器顶部处理触摸拖动和回弹。无头 Chromium 实测释放阈值、顶部加载提示和两个独立区块从第一页重新读取。
+- `es/navbar/navbar.mjs` 的 `leftArrow` 控制左箭头，禁用后原生仍保留空的左侧容器。Home 的 CDP Navbar 同时省略该容器的返回按钮语义。右侧原生 TNode 按钮以 TDesign Loading 显示待完成状态。
+- 初始错误通过 `Empty.description`、`Empty.icon` 和 `Empty.action` 保留原生间距。分页错误通过 List 的 `asyncLoading` TNode 呈现原生文字 Button。
+
+### 控件展示与等待反馈
+
+- `es/loading/icon/gradient.mjs` 的原生环形指示由 SVG `foreignObject` 绘制。应用保留 native Loading 及按钮状态，用 TDesign `LoadingIcon` 图形为默认环形指示提供一致的颜色和动画。Navbar 和 ActionSheet 的内部 TNode 直接使用图标组件。
+- 锁定版 Picker 的 `confirmBtn` 接受布尔值或字符串。保存时保留原生确认区和可访问名称，在原位置显示加载图标并屏蔽重复操作。ActionSheet 的 `suffixIcon` 支持 TNode，可以在刚选中的项目上显示加载图标。
+- `es/dialog/type.d.ts` 的 `content` 支持 TNode。文本编辑器用该属性传入原生 Input 和说明区。写入失败和校验失败沿用说明区的布局，仅改变提示色。
+- `Checkbox.icon="rectangle"`、`Rate.placement=""`、`Textarea.maxlength/indicator`、`ColorPicker.swatchColors` 和 `DateTimePicker.format` 均在 1.17.2 声明和实现中核对。

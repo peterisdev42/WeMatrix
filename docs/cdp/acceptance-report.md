@@ -1,5 +1,19 @@
 # WeMatrix CDP 验收报告
 
+## SPEC 1.3 控件交互与视觉复验
+
+- CDP 244 项单测通过。按既有核心覆盖率参数运行，语句 91.39%、分支 85.08%、函数 93.61%、行 94.45%，均达到门禁。
+- 无头 Chromium 的 CDP 套件首轮通过 46 项。色板用例定位器误用了组件根类名，修正后色板、字数限制、Textarea Sheet 和双语 4 项分组复跑均通过。全套用例覆盖了长标题与返回、加载动画、分页与刷新、Dialog 错误位置、控件布局以及滚动恢复。
+- 应用浏览器回归 9 项通过，覆盖 Tab、子页返回、设置前进／后退滚动恢复、原生图标、主题与语言。
+- 生产构建、类型与架构、Catalog 一致性、格式与静态检查通过。本轮为专项复验。下文完整门禁对应各自记录的候选提交。
+
+## SPEC 1.3 列表与 Cell 展示专项复验
+
+- `npm run cdp:test` 本轮通过 244 项。按完整验收的核心覆盖率参数执行，语句 92.47%、分支 85.47%、函数 94.70%、行 95.26%。禁用箭头覆盖全部 51 种 Widget，另验证可写控件切换为只读时的箭头。
+- `npm run cdp:e2e -- --project=chromium --workers=4 --retries=0` 无头 Chromium 43 项全部通过，其中 Playground 36 项、设置页 7 项。实测 Navbar 原地切换、按钮 Loading 与 Toast、Home Tab 历史、原生 Empty、列表尾部重试、下拉回弹与全列表刷新、文本交互及不同 Cell 骨架屏的槽位和尺寸。
+- `npm run test:e2e -- e2e/vue.spec.ts --project=chromium --reporter=line --grep 'replaces tabs|outline|restores the choice through logout'` 实际通过 3 项，覆盖 Home Tab 历史、子页返回、原生图标和外观设置。
+- `npm run build`、`npm run cdp:check`、`npm run cdp:docs:check`、Oxlint、CDP 专项 ESLint 及格式检查均通过。构建仍有 chunk 大小提示。下文 G0–G5 结果对应各自记录的版本和候选提交。
+
 ## SPEC 1.2 展示与交互复验
 
 **验收结果 `CDP_ACCEPTANCE_PASS`**

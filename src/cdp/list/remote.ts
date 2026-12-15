@@ -65,5 +65,6 @@ export function useRemote(block: Readonly<Ref<RemoteBlock>>, page: Readonly<Ref<
     )
     onScopeDispose(() => active?.abort())
 
-    return { rows, state, error, canLoadMore, next: () => canLoadMore.value && load('next'), retry: () => load(retrying) }
+    const paginationFailed = computed(() => state.value === 'error' && retrying === 'next' && rows.value.length > 0)
+    return { rows, state, error, canLoadMore, paginationFailed, next: () => canLoadMore.value && load('next'), retry: () => load(retrying), refresh: () => load('first') }
 }

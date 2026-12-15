@@ -24,7 +24,7 @@ const source = {
     'date-picker': ['Arrow → Popup(bottom) + DateTimePicker(date)', 'YYYY-MM-DD', [], time],
     'time-picker': ['Arrow → Popup(bottom) + DateTimePicker(time)', 'HH:mm', [], time],
     'datetime-picker': ['Arrow → Popup(bottom) + DateTimePicker(datetime)', 'YYYY-MM-DD HH:mm', [], time],
-    'color-picker': ['Arrow → Popup + ColorPicker + Buttons', 'color string'],
+    'color-picker': ['Arrow → Popup + ColorPicker + Buttons', 'color string', [], ['swatchColors']],
     slider: ['Slider', 'number', [], numeric],
     'range-slider': ['Slider(range)', '[number, number]', [], numeric],
     rate: ['Rate', 'number', [], ['count', 'allowHalf']],

@@ -3,9 +3,9 @@
 Generated from the Widget Registry and FormField catalog. Run `npm run cdp:docs` to regenerate.
 
 Rows use the common Cell renderer or its SwipeCell wrapper. CollapsePanel provides the one native header Cell for `readonly-collapse`. Home account navigation alone can retain its Avatar.
-All Cell and SwipeCell rows use native card CellGroups and the group title prop. `avatarPosition` defaults to `left` and `tagPosition` defaults to `right`.
+All Cell and SwipeCell rows use native card CellGroups and the group title prop. An Avatar goes on the right when a Cell has an icon. `avatarPosition` otherwise defaults to `left`. `tagPosition` defaults to `right`, and both Tag placements support wrapping multiple values.
 
-Each Widget requires `id`, `kind`, and one of `label` or `labelKey`. Common optional fields are `description`, `icon`, `visible`, `disabled`, and `disabledReason`. Open `/setting/debug/widgets?section=widget&scenario=<kind>` for a native example. The default row uses the listed fixture ID. The Preview theme row switches the entire example between light and dark, and the final block demonstrates its Skeleton.
+Each Widget requires `id`, `kind`, and one of `label` or `labelKey`. Common optional fields are `description`, `icon`, `visible`, `disabled`, and `disabledReason`. Open `/setting/debug/widgets?section=widget&scenario=<kind>` for a native example. The default row uses the listed fixture ID. The Preview theme row switches the example between light and dark. The block below the default row demonstrates its Skeleton for at least five seconds.
 
 ## Widgets
 
@@ -15,9 +15,9 @@ Each Widget requires `id`, `kind`, and one of `label` or `labelKey`. Common opti
 | readonly-multiline | Cell + description | string | none | S5 | binding |  | default, icon, description, long-text, light, dark, skeleton, value | cdp-readonly-multiline |
 | readonly-collapse | Collapse + CollapsePanel + native header Cell | CollapseValue | none | S2 | binding | defaultExpanded | default, icon, description, long-text, light, dark, skeleton, value, collapsed, expanded | cdp-readonly-collapse |
 | copy-text | Cell + note + copy Icon | string | action | S1 | binding |  | default, icon, description, long-text, light, dark, skeleton, value, disabled, pending, error, success | cdp-copy-text |
-| secret | Cell + masked note + visibility Icon | string | toggle-view | S1 | binding |  | default, icon, description, long-text, light, dark, skeleton, value, hidden, shown, unmounted | cdp-secret |
+| secret | Cell + masked note + visibility Icon | string | toggle-view | S1 | binding |  | default, icon, description, long-text, light, dark, skeleton, value, disabled, empty, hidden, shown, unmounted | cdp-secret |
 | status | Cell + Badge + status text | StatusValue | none | S1 | binding |  | default, icon, description, long-text, light, dark, skeleton, value | cdp-status |
-| tag | Cell + Tag (note or label) | TagValue | none | S1 | binding | tagPosition | default, icon, description, long-text, light, dark, skeleton, value | cdp-tag |
+| tag | Cell + Tag (note or label) | TagValue \| readonly TagValue[] | none | S1 | binding | tagPosition | default, icon, description, long-text, light, dark, skeleton, value | cdp-tag |
 | avatar | Cell + Avatar (left or right) | AvatarValue | none | S3 | binding | avatarPosition | default, icon, description, long-text, light, dark, skeleton, value | cdp-avatar |
 | text | Cell → Dialog + Input | string | confirm | S1 | binding | editor | default, icon, description, long-text, light, dark, skeleton, value, disabled, readonly, saving, error, cancel, invalid, empty | cdp-text |
 | textarea | Cell → resizable bottom Popup + Textarea | string | confirm | S2 | binding | editor | default, icon, description, long-text, light, dark, skeleton, value, disabled, readonly, saving, error, cancel, invalid, empty | cdp-textarea |
@@ -32,11 +32,11 @@ Each Widget requires `id`, `kind`, and one of `label` or `labelKey`. Common opti
 | picker | Cell → Popup(bottom) + Picker | scalar[] | confirm | S1 | binding, columns | title | default, icon, description, long-text, light, dark, skeleton, value, disabled, readonly, saving, error, cancel, empty | cdp-picker |
 | cascader | Cell → Cascader | scalar[] | confirm | S1 | binding, options | title | default, icon, description, long-text, light, dark, skeleton, value, disabled, readonly, saving, error, cancel, empty | cdp-cascader |
 | tree-select | Cell → Popup + TreeSelect + Buttons | scalar[] | confirm | S1 | binding, options | title | default, icon, description, long-text, light, dark, skeleton, value, disabled, readonly, saving, error, cancel, empty | cdp-tree-select |
-| segmented | Cell + Segmented | scalar | change | S4 | binding, options |  | default, icon, description, long-text, light, dark, skeleton, value, disabled, readonly, saving, error | cdp-segmented |
+| segmented | Cell + Segmented below content | scalar | change | S4 | binding, options |  | default, icon, description, long-text, light, dark, skeleton, value, disabled, readonly, saving, error | cdp-segmented |
 | slider | Cell + Slider below content | number | drag-end | S4 | binding | min, max, step | default, icon, description, long-text, light, dark, skeleton, value, disabled, readonly, saving, error | cdp-slider |
 | range-slider | Cell + Slider(range) below content | [number, number] | drag-end | S4 | binding | min, max, step | default, icon, description, long-text, light, dark, skeleton, value, disabled, readonly, saving, error | cdp-range-slider |
 | rate | Cell + Rate | number | change | S4 | binding | count, allowHalf | default, icon, description, long-text, light, dark, skeleton, value, disabled, readonly, saving, error | cdp-rate |
-| color-picker | Cell → Popup + ColorPicker + Buttons | color string | confirm | S1 | binding | title | default, icon, description, long-text, light, dark, skeleton, value, disabled, readonly, saving, error, cancel | cdp-color-picker |
+| color-picker | Cell → Popup + ColorPicker + Buttons | color string | confirm | S1 | binding | title, swatchColors | default, icon, description, long-text, light, dark, skeleton, value, disabled, readonly, saving, error, cancel | cdp-color-picker |
 | calendar | Cell → Calendar(single) | YYYY-MM-DD | confirm | S1 | binding | minDate, maxDate, title | default, icon, description, long-text, light, dark, skeleton, value, disabled, readonly, saving, error, cancel | cdp-calendar |
 | date-range | Cell → Calendar(range) | DateRange | confirm | S1 | binding | minDate, maxDate, title | default, icon, description, long-text, light, dark, skeleton, value, disabled, readonly, saving, error, cancel | cdp-date-range |
 | date-picker | Cell → Popup(bottom) + DateTimePicker(date) | YYYY-MM-DD | confirm | S1 | binding | start, end, title | default, icon, description, long-text, light, dark, skeleton, value, disabled, readonly, saving, error, cancel | cdp-date-picker |
@@ -86,7 +86,7 @@ Each field uses native FormItem and requires `name`, `kind`, and one of `label` 
 | date-picker | FormItem + Arrow → Popup(bottom) + DateTimePicker(date) | YYYY-MM-DD |  | start, end |
 | time-picker | FormItem + Arrow → Popup(bottom) + DateTimePicker(time) | HH:mm |  | start, end |
 | datetime-picker | FormItem + Arrow → Popup(bottom) + DateTimePicker(datetime) | YYYY-MM-DD HH:mm |  | start, end |
-| color-picker | FormItem + Arrow → Popup + ColorPicker + Buttons | color string |  |  |
+| color-picker | FormItem + Arrow → Popup + ColorPicker + Buttons | color string |  | swatchColors |
 | slider | FormItem + Slider | number |  | min, max, step |
 | range-slider | FormItem + Slider(range) | [number, number] |  | min, max, step |
 | rate | FormItem + Rate | number |  | count, allowHalf |
@@ -99,5 +99,5 @@ Each field uses native FormItem and requires `name`, `kind`, and one of `label` 
 - Extra props and unregistered kinds are invalid. Widget configurations expose no slots, arbitrary components, renderer overrides, or native prop bags.
 - Disabled, pending, and cancel apply only to interactive operations. Empty fixtures are omitted for contracts that do not accept an empty value. Swipe states and keyboard equivalents apply to SwipeCell only.
 - Read-only kinds omit write and edit states. Validation states apply to configured text, numeric, upload, and Form validation. Group selectors demonstrate disabled options without replacing their native controls.
-- Confirmed editors commit one value. Form fields commit to a local draft, then Form submits the full draft. Scroll events never trigger page requests.
+- Confirmed editors commit one value. Form fields commit to a local draft, then Form submits the full draft. Cursor pagination defaults to scroll, with an explicit manual mode.
 - Picker scalar values use stable options. External links use HTTP(S). Raw passwords stay out of notes and logs. A secret becomes visible only after explicit reveal and clears when its row leaves the page.

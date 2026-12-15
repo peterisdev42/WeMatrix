@@ -31,6 +31,21 @@ test('keeps Home avatar, account fields, nickname writes and confirmed sign-out'
     await expect(page).toHaveURL(/\/login$/)
 })
 
+test('replaces the history entry between Home tabs and keeps their headers free of back arrows', async ({ page }) => {
+    const length = await page.evaluate(() => history.length)
+    for (const [label, path] of [
+        ['空间', 'space'],
+        ['发现', 'discover'],
+        ['我的', 'me'],
+        ['消息', 'message'],
+    ]) {
+        await page.locator('.app-tabs').getByText(label, { exact: true }).click()
+        await expect(page).toHaveURL(new RegExp('/' + path + '$'))
+        await expect(page.locator('.t-navbar__left-arrow')).toHaveCount(0)
+        expect(await page.evaluate(() => history.length)).toBe(length)
+    }
+})
+
 test('only saves language after Picker confirmation and preserves a theme from ActionSheet', async ({ page }) => {
     await page.goto('/setting')
     const row = page.getByTestId('language')

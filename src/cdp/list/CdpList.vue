@@ -1,24 +1,26 @@
 <template>
-    <main ref="scroll" class="cdp-content" @scroll.passive="remember" :aria-label="runtime.adapters.value.translate('cdp.contents')">
-        <List class="cdp-list">
-            <template v-for="block in blocks" :key="block.id">
-                <CdpGroup v-if="block.kind === 'static'" :data-cdp-block="block.id">
-                    <WidgetRenderer v-for="widget in block.widgets" :key="widget.id" :widget />
-                </CdpGroup>
-                <CdpGroup v-else-if="block.kind === 'group'" :data-cdp-block="block.id" :title="block.title" :description="block.description">
-                    <WidgetRenderer v-for="widget in block.widgets" :key="widget.id" :widget />
-                </CdpGroup>
-                <CdpRemote v-else-if="block.kind === 'remote'" :block />
-                <CdpForm v-else-if="block.kind === 'form'" :data-cdp-block="block.id" :config="block.form" @saved="saved" />
-            </template>
-            <Empty v-if="!blocks.length" :description="runtime.adapters.value.translate('cdp.empty')" />
-        </List>
+    <main ref="scroll" class="cdp-content" @scroll.passive="remember" @wheel.passive="stopRestoring" @touchstart.passive="stopRestoring" @pointerdown="stopRestoring" @keydown="stopRestoring" :aria-label="runtime.adapters.value.translate('cdp.contents')">
+        <component :is="pullToRefresh ? PullDownRefresh : 'div'" class="cdp-list-container" v-bind="refreshOptions">
+            <List class="cdp-list">
+                <template v-for="block in blocks" :key="block.id">
+                    <CdpGroup v-if="block.kind === 'static'" :data-cdp-block="block.id">
+                        <WidgetRenderer v-for="widget in block.widgets" :key="widget.id" :widget />
+                    </CdpGroup>
+                    <CdpGroup v-else-if="block.kind === 'group'" :data-cdp-block="block.id" :title="block.title" :description="block.description">
+                        <WidgetRenderer v-for="widget in block.widgets" :key="widget.id" :widget />
+                    </CdpGroup>
+                    <CdpRemote v-else-if="block.kind === 'remote'" ref="remotes" :block />
+                    <CdpForm v-else-if="block.kind === 'form'" :data-cdp-block="block.id" :config="block.form" @saved="saved" />
+                </template>
+                <Empty v-if="!blocks.length" :description="runtime.adapters.value.translate('cdp.empty')" />
+            </List>
+        </component>
     </main>
 </template>
 
 <script setup lang="ts">
-import { onMounted, useTemplateRef } from 'vue'
-import { Empty, List } from 'tdesign-mobile-vue'
+import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
+import { Empty, List, PullDownRefresh } from 'tdesign-mobile-vue'
 import type { ListBlock } from './types'
 import { useRuntime } from '../runtime/context'
 import { provideSwipeGroup } from '../widget/swipe-context'
@@ -27,18 +29,68 @@ import CdpForm from '../form/CdpForm.vue'
 import CdpGroup from './CdpGroup.vue'
 import CdpRemote from './CdpRemote.vue'
 
-defineProps<{ blocks: readonly ListBlock[] }>()
+const props = defineProps<{ blocks: readonly ListBlock[]; pullToRefresh?: boolean }>()
 const runtime = useRuntime()
+const t = (key: string) => runtime.adapters.value.translate(key)
 provideSwipeGroup()
 const scroll = useTemplateRef<HTMLElement>('scroll')
+const remotes = useTemplateRef<InstanceType<typeof CdpRemote>[]>('remotes')
+const refreshing = ref(false)
+const pageId = runtime.config.value.id
+const scrollStore = runtime.adapters.value.scroll
+let restoring: number | undefined
+let resize: ResizeObserver | undefined
+const refreshOptions = computed(() =>
+    props.pullToRefresh
+        ? {
+              value: refreshing.value,
+              loadingBarHeight: 40,
+              maxBarHeight: 96,
+              successDuration: 0,
+              loadingTexts: [t('cdp.pullRefresh'), t('cdp.releaseRefresh'), t('cdp.refreshing'), '', ''],
+              onRefresh: refresh,
+          }
+        : {},
+)
+
+async function refresh() {
+    if (refreshing.value || !remotes.value?.length) return
+    refreshing.value = true
+    try {
+        await Promise.all(remotes.value.map((remote) => remote.refresh()))
+    } finally {
+        refreshing.value = false
+    }
+}
+function restore() {
+    const element = scroll.value
+    if (!element || restoring === undefined) return
+    element.scrollTop = restoring
+    if (Math.abs(element.scrollTop - restoring) <= 1) stopRestoring()
+}
+function stopRestoring() {
+    restoring = undefined
+    resize?.disconnect()
+}
 onMounted(() => {
-    if (scroll.value) scroll.value.scrollTop = runtime.adapters.value.scroll?.read(runtime.config.value.id) ?? 0
+    restoring = scrollStore?.read(pageId) ?? 0
+    restore()
+    const list = scroll.value?.querySelector('.cdp-list')
+    if (restoring !== undefined && list && typeof ResizeObserver !== 'undefined') {
+        resize = new ResizeObserver(restore)
+        resize.observe(list)
+    }
+})
+onBeforeUnmount(() => {
+    if (scroll.value && restoring === undefined) scrollStore?.write(pageId, scroll.value.scrollTop)
+    stopRestoring()
 })
 function remember(event: Event) {
-    if (event.currentTarget instanceof HTMLElement) runtime.adapters.value.scroll?.write(runtime.config.value.id, event.currentTarget.scrollTop)
+    if (restoring === undefined && event.currentTarget instanceof HTMLElement) scrollStore?.write(pageId, event.currentTarget.scrollTop)
 }
 function saved() {
-    void runtime.adapters.value.navigation.back(runtime.config.value.navbar.back?.fallback)
+    const back = runtime.config.value.navbar.back
+    if (back !== false) void runtime.adapters.value.navigation.back(back?.fallback)
 }
 </script>
 
@@ -50,6 +102,10 @@ function saved() {
     overscroll-behavior-y: contain;
     padding-bottom: var(--safe-bottom, env(safe-area-inset-bottom));
 }
+.cdp-list-container {
+    height: auto;
+    min-height: 100%;
+}
 .cdp-list {
     min-height: 100%;
     padding: 12px 0;
@@ -57,13 +113,5 @@ function saved() {
 .cdp-list > :deep(.cdp-group),
 .cdp-list > :deep(.cdp-remote) {
     margin-bottom: 12px;
-}
-.cdp-list :deep(.cdp-cell--segmented .t-cell__title) {
-    flex: 1 1 0;
-    min-width: 0;
-}
-.cdp-list :deep(.cdp-cell--segmented .t-cell__note) {
-    flex: 2 1 0;
-    min-width: 0;
 }
 </style>

@@ -6,6 +6,7 @@ export interface PageConfig {
     id: string
     navbar: NavbarConfig
     blocks: readonly ListBlock[]
+    pullToRefresh?: boolean
     actions?: Readonly<Record<string, PageAction>>
 }
 

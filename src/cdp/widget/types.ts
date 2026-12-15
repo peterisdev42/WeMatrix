@@ -34,7 +34,7 @@ interface WidgetOptions {
     'copy-text': ReadonlyValue<string>
     secret: ReadonlyValue<string>
     status: ReadonlyValue<StatusValue>
-    tag: ReadonlyValue<TagValue> & { tagPosition?: 'right' | 'label' }
+    tag: ReadonlyValue<TagValue | readonly TagValue[]> & { tagPosition?: 'right' | 'label' }
     avatar: ReadonlyValue<AvatarValue> & AvatarPosition
     text: Edit<string>
     textarea: Edit<string>
@@ -53,7 +53,7 @@ interface WidgetOptions {
     slider: Value<number> & NumericLimits
     'range-slider': Value<Range> & NumericLimits
     rate: Value<number> & { count?: number; allowHalf?: boolean }
-    'color-picker': TextOptions<string>
+    'color-picker': TextOptions<string> & { swatchColors?: readonly string[] | null }
     calendar: TextOptions<string> & CalendarLimits
     'date-range': TextOptions<DateRange> & CalendarLimits
     'date-picker': Time

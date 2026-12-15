@@ -21,7 +21,7 @@ action-sheet|cell|select|S1|Cell → ActionSheet
 picker|cell|confirm|S1|Cell → Popup(bottom) + Picker
 cascader|cell|confirm|S1|Cell → Cascader
 tree-select|cell|confirm|S1|Cell → Popup + TreeSelect + Buttons
-segmented|cell|change|S4|Cell + Segmented
+segmented|cell|change|S4|Cell + Segmented below content
 slider|cell|drag-end|S4|Cell + Slider below content
 range-slider|cell|drag-end|S4|Cell + Slider(range) below content
 rate|cell|change|S4|Cell + Rate

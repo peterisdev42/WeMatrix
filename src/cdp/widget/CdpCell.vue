@@ -1,27 +1,11 @@
 <template>
-    <Cell class="cdp-cell" :class="{ 'cdp-cell--danger': danger }" :title="href || titleTag ? undefined : title" :description="description" :note="note" :hover="interactive && !disabled && !busy" :arrow="arrow" :bordered="true" :role="interactive && !href ? 'button' : undefined" :tabindex="interactive && !disabled && !busy && !href ? 0 : undefined" :aria-disabled="disabled || busy ? true : undefined" :aria-busy="busy || undefined" @click="activate" @keydown="key">
-        <template v-if="href || titleTag" #title>
-            <span class="cdp-cell__heading">
-                <a v-if="href" class="cdp-cell__link" :href="!disabled && !busy ? href : undefined" :target="external ? '_blank' : undefined" :rel="external ? 'noopener noreferrer' : undefined" @click.prevent>{{ title }}</a>
-                <span v-else>{{ title }}</span>
-                <Tag v-if="titleTag" :theme="titleTag.theme">{{ titleTag.label }}</Tag>
-            </span>
-        </template>
-        <template v-if="icon" #left-icon><component :is="icons[icon]" aria-hidden="true" /></template>
-        <template v-if="avatar && avatarPosition !== 'right'" #image
-            ><Avatar :image="avatar.src" :size="avatarSize ?? '40px'">{{ avatar.fallback }}</Avatar></template
-        >
-        <template v-if="rightIcon" #right-icon><component :is="icons[rightIcon]" aria-hidden="true" /></template>
-        <template v-if="avatar && avatarPosition === 'right'" #note>
-            <Avatar :image="avatar.src" :size="avatarSize ?? '40px'">{{ avatar.fallback }}</Avatar>
-        </template>
-        <template v-else-if="$slots.note" #note><slot name="note" /></template>
-        <template v-if="$slots.description" #description><slot name="description" /></template>
-    </Cell>
+    <Cell class="cdp-cell" :class="{ 'cdp-cell--danger': danger, 'cdp-cell--center-avatar': centerAvatar, 'cdp-cell--trailing-tags': hasTags && tagPosition !== 'label' }" :title="href || labelTags ? renderTitle : title" :description="description" :note="(avatar && trailingAvatar) || (hasTags && tagPosition !== 'label') ? renderNote : note" :image="avatar && !trailingAvatar ? renderAvatar : undefined" :left-icon="icon ? renderLeftIcon : undefined" :right-icon="rightIcon ? renderRightIcon : undefined" :align="centerAvatar ? 'middle' : undefined" :hover="interactive && !disabled && !busy" :arrow="arrow && interactive && !disabled" :bordered="true" :role="interactive && !href ? 'button' : undefined" :tabindex="interactive && !disabled && !busy && !href ? 0 : undefined" :aria-disabled="disabled || busy ? true : undefined" :aria-busy="busy || undefined" @click="activate" @keydown="key" />
 </template>
 
 <script setup lang="ts">
 import { Avatar, Cell, Tag } from 'tdesign-mobile-vue'
+import { computed, h } from 'vue'
+import type { TNode } from 'tdesign-mobile-vue/es/common'
 import { icons } from '@/icons'
 import type { CdpIconName } from '../core/values'
 import type { AvatarValue, TagValue } from './types'
@@ -30,13 +14,15 @@ const props = defineProps<{
     title: string
     href?: string
     external?: boolean
-    description?: string
-    note?: string
+    description?: string | TNode
+    hasDescription?: boolean
+    note?: string | TNode
     icon?: CdpIconName
     avatar?: AvatarValue
     avatarSize?: string
     avatarPosition?: 'left' | 'right'
-    titleTag?: TagValue
+    tags?: readonly TagValue[]
+    tagPosition?: 'right' | 'label'
     rightIcon?: CdpIconName
     arrow?: boolean
     interactive?: boolean
@@ -44,6 +30,50 @@ const props = defineProps<{
     busy?: boolean
     danger?: boolean
 }>()
+const trailingAvatar = computed(() => Boolean(props.avatar && (props.icon || props.avatarPosition === 'right')))
+const centerAvatar = computed(() => Boolean(props.avatar && !props.hasDescription))
+const hasTags = computed(() => Boolean(props.tags?.length))
+const labelTags = computed(() => (hasTags.value && props.tagPosition === 'label' ? props.tags : undefined))
+
+function renderTitle() {
+    return h('span', { class: 'cdp-cell__heading' }, [
+        props.href
+            ? h(
+                  'a',
+                  {
+                      class: 'cdp-cell__link',
+                      href: !props.disabled && !props.busy ? props.href : undefined,
+                      target: props.external ? '_blank' : undefined,
+                      rel: props.external ? 'noopener noreferrer' : undefined,
+                      onClick: (event: MouseEvent) => event.preventDefault(),
+                  },
+                  props.title,
+              )
+            : h('span', props.title),
+        ...(labelTags.value?.map((tag) => h(Tag, { theme: tag.theme, content: tag.label })) ?? []),
+    ])
+}
+
+function renderAvatar() {
+    return props.avatar && h(Avatar, { image: props.avatar.src, size: props.avatarSize ?? '40px' }, () => props.avatar?.fallback)
+}
+
+function renderNote() {
+    if (trailingAvatar.value) return renderAvatar()
+    return h(
+        'span',
+        { class: 'cdp-cell__tags' },
+        props.tags?.map((tag) => h(Tag, { theme: tag.theme, content: tag.label })),
+    )
+}
+
+function renderLeftIcon() {
+    return props.icon && h(icons[props.icon], { 'aria-hidden': 'true' })
+}
+
+function renderRightIcon() {
+    return props.rightIcon && h(icons[props.rightIcon], { 'aria-hidden': 'true' })
+}
 
 const emit = defineEmits<{ activate: [] }>()
 
@@ -67,18 +97,68 @@ function key(event: KeyboardEvent) {
 .cdp-cell--danger :deep(.t-cell__title-text) {
     color: var(--td-error-color);
 }
-.cdp-cell__heading {
+.cdp-cell--center-avatar :deep(.t-cell__left) {
+    align-self: center;
+}
+.cdp-cell--center-checkbox {
+    --td-checkbox-vertical-padding: 0px;
+}
+.cdp-cell--center-checkbox :deep(.t-cell__title),
+.cdp-cell--single-line-note :deep(.t-cell__note) {
+    min-width: 0;
+}
+.cdp-cell--center-checkbox :deep(.t-cell__title-text),
+.cdp-cell--single-line-note :deep(.t-cell__note) {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.cdp-cell--single-line-note :deep(.t-cell__note) {
+    flex: 0 1 60%;
+    text-align: end;
+}
+.cdp-cell--center-avatar,
+.cdp-cell--center-checkbox {
+    align-items: center;
+}
+.cdp-cell--trailing-tags :deep(.t-cell__note) {
+    flex: 0 1 60%;
+    min-width: 0;
+}
+.cdp-cell :deep(.cdp-cell__heading),
+.cdp-cell :deep(.cdp-cell__tags) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 4px 8px;
+    min-width: 0;
 }
-.cdp-cell__link {
+.cdp-cell :deep(.cdp-cell__tags) {
+    justify-content: flex-end;
+}
+.cdp-cell :deep(.cdp-cell__heading .t-tag),
+.cdp-cell :deep(.cdp-cell__tags .t-tag) {
+    max-width: 100%;
+    height: auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.cdp-cell :deep(.cdp-cell__link) {
     color: inherit;
     text-decoration: inherit;
 }
+.cdp-cell :deep(.cdp-cell__swatch) {
+    display: inline-block;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin-inline-start: 8px;
+    border: 1px solid var(--td-component-border);
+    border-radius: var(--td-radius-small, 3px);
+}
 .cdp-cell:focus-visible,
-.cdp-cell__link:focus-visible {
+.cdp-cell :deep(.cdp-cell__link:focus-visible) {
     outline: 2px solid var(--td-brand-color);
     outline-offset: -2px;
 }

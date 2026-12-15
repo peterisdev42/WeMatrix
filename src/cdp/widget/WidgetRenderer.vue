@@ -7,24 +7,22 @@
         <CdpWidgetRow v-else :widget="widget" :value="value" :interactive="!passive" :readonly="model.readonly.value" :disabled="disabled" :pending="pending" :revealed="revealed" @activate="activate" @commit="commit" />
 
         <input v-if="widget.kind === 'file-picker'" ref="file" type="file" hidden :accept="widget.accept" @change="chooseFile" />
-        <CdpTextDialog v-if="open && textEditor" :config="textEditor" :label="title" :value="value" :pending="pending" :error="error" @commit="commit" @cancel="cancel" />
-        <CdpSelector v-if="selector" :visible="open" :config="selector" :label="title" :value="value" :pending="pending" :error="error" @commit="commit" @cancel="cancel" />
-        <CdpUploadDialog v-if="open && upload" :config="upload" :label="title" :value="value" :pending="pending" :error="error" @commit="commit" @cancel="cancel" />
+        <CdpTextDialog v-if="open && textEditor" :config="textEditor" :label="title" :value="value" :pending="pending" :error="error" @edit="model.reset" @commit="commit" @cancel="cancel" />
+        <CdpSelector v-if="selector" :visible="open" :config="selector" :label="title" :value="value" :pending="pending" @commit="commit" @cancel="cancel" />
+        <CdpUploadDialog v-if="open && upload" :config="upload" :label="title" :value="value" :pending="pending" @commit="commit" @cancel="cancel" />
         <Dialog v-if="open && formDialog" :visible="true" :title="resolveValue(formDialog.title)" :cancel-btn="{ content: t('cdp.cancel'), variant: 'text', disabled: formPending }" :confirm-btn="{ content: t('cdp.confirm'), variant: 'text', loading: formPending }" :close-on-overlay-click="!formPending" @confirm="form?.submit()" @close="cancel">
             <CdpForm ref="form" :config="formDialog" dialog @saved="close" />
         </Dialog>
-        <ActionSheet v-if="open && widget.kind === 'action-menu'" :visible="true" :description="error || title" :items="choices.map((item) => ({ label: resolveValue(item.label), disabled: pending || resolveValue(item.disabled ?? false) || !runtime.actionAvailable(item.actionId) }))" :cancel-text="t('cdp.cancel')" @selected="(_item, index) => actionOption(choices[index])" @cancel="cancel" @close="cancel" />
-        <Dialog v-if="confirmation" :visible="true" :title="resolveValue(confirmation.config.title)" :content="resolveValue(confirmation.config.message)" :close-on-overlay-click="!pending" :cancel-btn="{ content: t('cdp.cancel'), variant: 'text', disabled: pending }" :confirm-btn="{ content: resolveValue(confirmation.config.confirmLabel ?? t('cdp.confirm')), theme: confirmation.danger ? 'danger' : 'primary', variant: 'text', loading: pending, disabled: pending }" @confirm="() => confirmation && action(confirmation.actionId)" @close="cancel"
-            ><p v-if="error" role="alert">{{ error }}</p></Dialog
-        >
-        <p v-if="error && !open && !confirmation" role="alert" class="cdp-widget__error">{{ error }}</p>
+        <ActionSheet v-if="open && widget.kind === 'action-menu'" :visible="true" :description="title" :items="menuItems" :show-cancel="!pending" :cancel-text="t('cdp.cancel')" @selected="(_item, index) => actionOption(choices[index])" @cancel="cancel" @close="(event) => !isActionSheetSelection(event) && cancel()" />
+        <Dialog v-if="confirmation" :visible="true" :title="resolveValue(confirmation.config.title)" :content="error ? dialogError : resolveValue(confirmation.config.message)" :close-on-overlay-click="!pending" :cancel-btn="{ content: t('cdp.cancel'), variant: 'text', disabled: pending }" :confirm-btn="{ content: resolveValue(confirmation.config.confirmLabel ?? t('cdp.confirm')), theme: confirmation.danger ? 'danger' : 'primary', variant: 'text', loading: pending, disabled: pending }" @confirm="() => confirmation && action(confirmation.actionId)" @close="cancel" />
     </div>
 </template>
 
 <script setup lang="ts">
 import { showToast } from '@/feedback'
-import { computed, nextTick, ref, shallowRef, useTemplateRef, watch } from 'vue'
+import { computed, h, nextTick, ref, shallowRef, useTemplateRef, watch } from 'vue'
 import { ActionSheet, Dialog } from 'tdesign-mobile-vue'
+import { LoadingIcon } from 'tdesign-icons-vue-next'
 import { resolveValue } from '../core/values'
 import { useRuntime } from '../runtime/context'
 import { useOperation } from '../runtime/operation'
@@ -40,6 +38,7 @@ import CdpSwipeCell from './CdpSwipeCell.vue'
 import CdpTextDialog from './CdpTextDialog.vue'
 import CdpUploadDialog from './CdpUploadDialog.vue'
 import CdpWidgetRow from './CdpWidgetRow.vue'
+import { isActionSheetSelection } from './native-events'
 
 const props = defineProps<{ widget: WidgetConfig }>()
 const runtime = useRuntime()
@@ -62,13 +61,23 @@ let opener: HTMLElement | undefined
 const confirmation = shallowRef<{ actionId: string; config: Confirmation; danger: boolean }>()
 
 const passive = computed(() => spec.value.renderer === 'control' || ['readonly', 'readonly-multiline', 'readonly-collapse', 'status', 'swipe-status', 'tag', 'avatar'].includes(props.widget.kind))
+const availableText = computed(() => typeof value.value === 'string' && value.value.length > 0)
 const disabled = computed(() => {
     const widget = props.widget
-    return model.disabled.value || (widget.kind === 'share' && !runtime.adapters.value.browser.canShare()) || ('actionId' in widget && !runtime.actionAvailable(widget.actionId))
+    return model.disabled.value || ((widget.kind === 'copy-text' || widget.kind === 'secret') && !availableText.value) || (widget.kind === 'share' && !runtime.adapters.value.browser.canShare()) || ('actionId' in widget && !runtime.actionAvailable(widget.actionId))
 })
 const swipe = computed(() => ('equivalent' in props.widget ? props.widget : undefined))
 const choices = computed(() => (props.widget.kind === 'action-menu' ? props.widget.actions : []))
+const activeChoice = shallowRef<string>()
+const menuItems = computed(() =>
+    choices.value.map((item) => ({
+        label: resolveValue(item.label),
+        disabled: pending.value || resolveValue(item.disabled ?? false) || !runtime.actionAvailable(item.actionId),
+        suffixIcon: pending.value && item.actionId === activeChoice.value ? () => h(LoadingIcon, { class: 'cdp-loading-icon', 'aria-hidden': 'true' }) : undefined,
+    })),
+)
 const error = computed(() => model.error.value || operation.error.value)
+const dialogError = () => h('span', { role: 'alert', class: 'cdp-text-dialog__error' }, error.value)
 
 watch(
     () => resolveValue(props.widget.visible ?? true),
@@ -83,6 +92,7 @@ watch(
 
 watch(disabled, (disabled) => {
     if (!disabled) return
+    revealed.value = false
     operation.cancel()
     close()
 })
@@ -113,7 +123,11 @@ async function action(id: string) {
     if (result?.ok) {
         showToast(t('cdp.actionDone'), 'success', 1400)
         close()
-    }
+    } else if (!confirmation.value) toastOperationError()
+}
+
+function toastOperationError() {
+    if (operation.error.value) showToast(operation.error.value, 'error', 1800)
 }
 
 function actionOption(option: ActionOption | undefined) {
@@ -122,7 +136,10 @@ function actionOption(option: ActionOption | undefined) {
     if (option.confirmation) {
         open.value = false
         confirmation.value = { actionId: option.actionId, config: option.confirmation, danger: true }
-    } else void action(option.actionId)
+    } else {
+        activeChoice.value = option.actionId
+        void action(option.actionId)
+    }
 }
 
 function activate() {
@@ -135,8 +152,12 @@ function activate() {
             return
         case 'copy-text':
             void operation.run(async (signal) => {
-                await runtime.copy(widget.binding.read())
-                if (!signal.aborted) showToast(t('cdp.copied'), 'success', 1400)
+                try {
+                    await runtime.copy(widget.binding.read())
+                    if (!signal.aborted) showToast(t('cdp.copied'), 'success', 1400)
+                } catch {
+                    if (!signal.aborted) showToast(t('cdp.copyFailed'), 'error', 1400)
+                }
                 return { ok: true }
             })
             return
@@ -145,18 +166,22 @@ function activate() {
         case 'swipe-avatar':
         case 'form-page':
         case 'swipe-form-page':
-            void operation.run(async () => {
-                await runtime.adapters.value.navigation.navigate(widget.target)
-                return { ok: true }
-            })
+            void operation
+                .run(async () => {
+                    await runtime.adapters.value.navigation.navigate(widget.target)
+                    return { ok: true }
+                })
+                .then(toastOperationError)
             return
         case 'external-link':
-            void operation.run(async () => {
-                const url = new URL(resolveValue(widget.url))
-                if (url.protocol !== 'https:' && url.protocol !== 'http:') return { ok: false, error: t('cdp.invalidLink') }
-                await runtime.adapters.value.browser.open(url)
-                return { ok: true }
-            })
+            void operation
+                .run(async () => {
+                    const url = new URL(resolveValue(widget.url))
+                    if (url.protocol !== 'https:' && url.protocol !== 'http:') return { ok: false, error: t('cdp.invalidLink') }
+                    await runtime.adapters.value.browser.open(url)
+                    return { ok: true }
+                })
+                .then(toastOperationError)
             return
         case 'action':
         case 'swipe-action':
@@ -185,7 +210,12 @@ function activate() {
 
 async function commit(value: EditorValue) {
     const result = await model.commit(value)
-    if (result?.ok) close()
+    if (result?.ok) {
+        if (props.widget.kind === 'textarea') showToast(t('cdp.saved'), 'success', 1400)
+        close()
+    } else if (model.error.value && (!textEditor.value || props.widget.kind === 'textarea')) {
+        showToast(model.error.value, 'error', 1800)
+    }
 }
 
 function chooseFile(event: Event) {
@@ -246,10 +276,5 @@ function cancel() {
 /* TDesign hides its divider on the last Cell. Match that rule at the Widget boundary. */
 .cdp-widget:not(:last-child) :deep(.cdp-cell::after) {
     display: block;
-}
-.cdp-widget__error {
-    margin: 0;
-    padding: 4px 16px;
-    color: var(--td-error-color);
 }
 </style>

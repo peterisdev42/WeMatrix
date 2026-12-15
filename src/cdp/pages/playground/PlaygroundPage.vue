@@ -1,5 +1,5 @@
 <template>
-    <CdpPage :key="current.fullPath + ':' + generation" :config="config" :adapters="adapters" />
+    <CdpPage :key="example.key" :config="config" :adapters="adapters" />
 </template>
 
 <script setup lang="ts">
@@ -12,6 +12,8 @@ import { delay, playgroundLocation, playgroundPage } from './fixtures'
 
 const current = useRoute()
 const navigation = useNavigation()
+const entry = navigation.getEntryState()
+const scrollKey = 'cdp:' + current.fullPath
 const generation = ref(0)
 const refresh = ref(0)
 const language = computed<'en' | 'zh'>({
@@ -28,7 +30,6 @@ function translatePlayground(text: string) {
     if (locale.value === 'en-US') return text
     return t(key, text)
 }
-const activity = ref('No action yet')
 const root = document.documentElement
 const originalTheme = root.getAttribute('theme-mode')
 const originalColorScheme = root.style.colorScheme
@@ -46,15 +47,17 @@ onUnmounted(() => {
     else root.removeAttribute('theme-mode')
     root.style.colorScheme = originalColorScheme
 })
-const section = computed(() => (typeof current.query.section === 'string' ? current.query.section : ''))
+const routeSection = computed(() => (typeof current.query.section === 'string' ? current.query.section : ''))
+const navbarPreview = ref(false)
+const section = computed(() => (navbarPreview.value ? 'navbar' : routeSection.value))
 const navbarScenario = ref<string>()
 const scenario = computed(() => navbarScenario.value ?? (typeof current.query.scenario === 'string' ? current.query.scenario : ''))
+const example = computed(() => ({ key: current.fullPath + ':' + generation.value, section: section.value, scenario: scenario.value }))
 const config = computed(() =>
     playgroundPage(
-        section.value,
-        scenario.value,
+        example.value.section,
+        example.value.scenario,
         reset,
-        activity,
         refresh,
         language,
         {
@@ -71,7 +74,6 @@ const config = computed(() =>
 function reset() {
     generation.value++
     refresh.value = 0
-    activity.value = 'No action yet'
 }
 const adapters: PageAdapters = {
     navigation: {
@@ -79,20 +81,30 @@ const adapters: PageAdapters = {
             if (typeof target !== 'string' && target.name === 'widget-gallery') {
                 if (target.query?.section === 'navigation-error') throw new Error(translatePlayground('Example navigation failed'))
                 if (target.query?.section === 'navigation-pending') await delay(900)
-                if (section.value === 'navbar' && target.query?.section === 'navbar' && typeof target.query.scenario === 'string') {
-                    navbarScenario.value = target.query.scenario
+                if (target.query?.section === 'navbar') {
+                    navbarPreview.value = routeSection.value !== 'navbar'
+                    navbarScenario.value = typeof target.query.scenario === 'string' ? target.query.scenario : ''
+                    return
+                }
+                if (target.query?.section === 'list') {
+                    await navigation.router.push(target)
                     return
                 }
             }
             await navigation.router.replace(target)
         },
         back: async (fallback) => {
-            if (navbarScenario.value) {
+            if (section.value === 'navbar' && scenario.value) {
+                navbarScenario.value = ''
+                return
+            }
+            if (navbarPreview.value) {
+                navbarPreview.value = false
                 navbarScenario.value = undefined
                 return
             }
-            if (section.value === 'navbar' && scenario.value) {
-                await navigation.router.replace(playgroundLocation('navbar'))
+            if (section.value === 'list') {
+                navigation.backToParent(scenario.value ? playgroundLocation('list') : playgroundLocation())
             } else if (section.value === 'widget' && isWidgetKind(scenario.value)) {
                 await navigation.router.replace(playgroundLocation(widgetRegistry[scenario.value].group))
             } else if (['information', 'input-selection', 'file-action-form'].includes(section.value)) {
@@ -105,16 +117,20 @@ const adapters: PageAdapters = {
         },
     },
     translate: (key) => t(key),
+    scroll: {
+        read: () => Number(entry?.get(scrollKey)) || 0,
+        write: (_id, offset) => {
+            entry?.set(scrollKey, offset)
+        },
+    },
     browser: {
         copy: async (text) => {
             if (text === translatePlayground('Copy failure example')) throw new Error(translatePlayground('Example copy failed'))
             if (text === translatePlayground('Slow copy example')) await delay(900)
-            activity.value = 'Text copied'
         },
         open: async (url) => {
             if (url.pathname === '/error') throw new Error(translatePlayground('Example link failed'))
             if (url.pathname === '/pending') await delay(900)
-            activity.value = 'External link selected'
         },
         canShare: () => true,
     },

@@ -16,7 +16,7 @@ function widgets(blocks: readonly ListBlock[]) {
 it.each(specWidgets)('routes $kind and all its declared states through closed Playground configurations', ({ kind, skeleton }) => {
     if (!isWidgetKind(kind)) throw new Error('Unregistered SPEC kind: ' + kind)
     const entry = widgetRegistry[kind]
-    const config = playgroundPage('widget', kind, () => undefined, ref(''), ref(0), ref('en'), theme)
+    const config = playgroundPage('widget', kind, () => undefined, ref(0), ref('en'), theme)
     assertPageConfig(config)
     const fixtures = widgets(config.blocks)
     expect(fixtures.find((widget) => widget.id === entry.testId)?.kind).toBe(kind)

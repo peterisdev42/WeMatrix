@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 import { defineComponent, h, nextTick, ref } from 'vue'
 import { createMemoryHistory, createRouter, isNavigationFailure, NavigationFailureType, RouterView } from 'vue-router'
+import { PullDownRefresh } from 'tdesign-mobile-vue'
 import { assertPageConfig, CdpPage } from '../index'
 import type { FormData, FormWriteResult, PageAdapters, PageConfig, WidgetConfig } from '../index'
 import { createFormFixture } from '../form/fixtures'
@@ -56,6 +57,30 @@ describe('CDP real native components', () => {
         expect(wrapper.find('[data-cdp-widget="cdp-secret"]').text()).not.toContain('demo-only')
     })
 
+    it('removes the native arrow and Collapse chevron for every disabled Widget and for read-only editors', async () => {
+        const disabledRows = Object.values(widgetRegistry).map((entry) => ({ ...entry.fixture('disabled-' + entry.testId), disabled: true }))
+        const readonlyRows = Object.values(widgetRegistry).map((entry) => entry.fixture('readonly-' + entry.testId, { readonly: true }))
+        const wrapper = show(page([...disabledRows, ...readonlyRows]))
+        await flushPromises()
+        expect(wrapper.findAll('[data-cdp-widget^="disabled-"] .t-cell__right .t-icon-chevron-right')).toHaveLength(0)
+        expect(wrapper.findAll('[data-cdp-widget^="disabled-"] .t-collapse-panel__header-icon .t-icon')).toHaveLength(0)
+        const readOnlyEditors = readonlyRows.filter((widget) => 'binding' in widget && widget.binding.readonly)
+        expect(readOnlyEditors.length).toBeGreaterThan(10)
+        expect(
+            readOnlyEditors.filter((widget) =>
+                wrapper
+                    .get('[data-testid="' + widget.id + '"]')
+                    .find('.t-cell__right .t-icon-chevron-right')
+                    .exists(),
+            ),
+        ).toEqual([])
+        const collapse = wrapper.get('[data-testid="disabled-cdp-readonly-collapse"] .t-cell')
+        expect(collapse.attributes('tabindex')).toBe('-1')
+        await collapse.trigger('keydown', { key: 'Enter' })
+        expect(collapse.attributes('aria-expanded')).toBe('false')
+        expect(wrapper.get('[data-testid="readonly-cdp-navigation"] .t-cell').find('.t-cell__right .t-icon-chevron-right').exists()).toBe(true)
+    })
+
     it('projects configured Avatars into the native trailing note and Tags after the native title', () => {
         const wrapper = show(
             page([
@@ -69,6 +94,38 @@ describe('CDP real native components', () => {
         const heading = wrapper.get('[data-testid="label-tag"] .cdp-cell__heading')
         expect(heading.element.firstElementChild?.textContent).toBe('Tag')
         expect(heading.get('.t-tag').text()).toBe('Example')
+    })
+
+    it('shows wrapped Tag collections and places an Avatar after the label when a leading icon is present', () => {
+        const wrapper = show(
+            page([
+                { ...widgetRegistry.avatar.fixture('icon-avatar'), icon: 'user' },
+                {
+                    kind: 'tag',
+                    id: 'tags',
+                    label: 'Tags',
+                    binding: {
+                        read: () => [
+                            { label: 'Available', theme: 'success' },
+                            { label: 'Example', theme: 'primary' },
+                        ],
+                    },
+                },
+                { kind: 'tag', id: 'no-tags', label: 'No tags', tagPosition: 'label', binding: { read: () => [] } },
+            ]),
+        )
+        const avatar = wrapper.get('[data-testid="icon-avatar"]')
+        expect(avatar.find('.t-cell__left-icon').exists()).toBe(true)
+        expect(avatar.find('.t-cell__left-image').exists()).toBe(false)
+        expect(avatar.get('.t-cell__note .t-avatar').text()).toBe('A')
+        expect(avatar.get('.t-cell').classes()).toContain('cdp-cell--center-avatar')
+        expect(
+            wrapper
+                .get('[data-testid="tags"]')
+                .findAll('.t-cell__note .t-tag')
+                .map((tag) => tag.text()),
+        ).toEqual(['Available', 'Example'])
+        expect(wrapper.get('[data-testid="no-tags"]').text()).toBe('No tags')
     })
 
     it('goes back with the native Navbar and runs one accessible right action', async () => {
@@ -106,11 +163,12 @@ describe('CDP real native components', () => {
         await button.trigger('click')
         expect(button.attributes('aria-busy')).toBe('true')
         expect(button.element.disabled).toBe(true)
+        expect(button.find('.t-icon-loading').exists()).toBe(true)
         await button.trigger('click')
         expect(execute).toHaveBeenCalledTimes(1)
         fail({ ok: false, error: 'Save rejected' })
         await flushPromises()
-        expect(wrapper.get('[role=alert]').text()).toBe('Save rejected')
+        expect(document.querySelector('.t-toast [role=alert]')?.textContent).toBe('Save rejected')
         expect(button.element.disabled).toBe(false)
         available.value = false
         await nextTick()
@@ -139,7 +197,7 @@ describe('CDP real native components', () => {
         await flushPromises()
         expect(write).toHaveBeenCalledTimes(1)
         expect(value.value).toBe('Original')
-        expect(document.body.textContent).toContain('Rejected by server')
+        expect(document.querySelector('.t-dialog [role=alert]')?.textContent).toBe('Rejected by server')
         expect(input.value).toBe('Rejected')
         input.value = 'Saved'
         input.dispatchEvent(new InputEvent('input', { bubbles: true }))
@@ -209,7 +267,8 @@ describe('CDP real native components', () => {
         input.dispatchEvent(new InputEvent('input', { bubbles: true }))
         confirm.click()
         await flushPromises()
-        expect(sheet.querySelector('[role=alert]')?.textContent).toBe('Please revise')
+        expect(sheet.querySelector('[role=alert]')).toBeNull()
+        expect(document.querySelector('.t-toast [role=alert]')?.textContent).toBe('Please revise')
         expect(input.value).toBe('Revised')
         expect(document.activeElement).toBe(input)
         input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
@@ -281,7 +340,8 @@ describe('native editor compositions', () => {
         expect(write).toHaveBeenCalledTimes(1)
         expect(write.mock.lastCall?.[0]).toBe(true)
         expect(control.attributes('aria-checked')).toBe('false')
-        expect(wrapper.get('[role="alert"]').text()).toBe('Blocked by service')
+        expect(wrapper.find('[role=alert]').exists()).toBe(false)
+        expect(document.querySelector('.t-toast [role=alert]')?.textContent).toBe('Blocked by service')
     })
 })
 
@@ -531,6 +591,36 @@ it('copies a read-only value and hides a revealed secret when its entry becomes 
     expect(secret().text()).not.toContain('demo-only')
 })
 
+it('uses a Toast for copy failures and hides icons for unavailable actions', async () => {
+    const dependencies = adapters()
+    dependencies.browser.copy = vi.fn<PageAdapters['browser']['copy']>(async () => {
+        throw new Error('Clipboard denied')
+    })
+    const enabled = ref(true)
+    const wrapper = show(page([widgetRegistry['copy-text'].fixture('failing-copy'), { ...widgetRegistry['copy-text'].fixture('disabled-copy'), disabled: true }, { kind: 'copy-text', id: 'empty-copy', label: 'Empty copy', binding: { read: () => '' } }, { ...widgetRegistry.secret.fixture('secret'), disabled: () => !enabled.value }, widgetRegistry.secret.fixture('empty-secret', { empty: true })]), dependencies)
+    const failedCopy = wrapper.get('[data-testid="failing-copy"]')
+    await failedCopy.get('.t-cell').trigger('click')
+    await flushPromises()
+    expect(document.body.querySelector('.t-toast [role=alert]')?.textContent).toBe('copyFailed')
+    expect(failedCopy.find('[role=alert]').exists()).toBe(false)
+    for (const id of ['disabled-copy', 'empty-copy', 'empty-secret']) {
+        const row = wrapper.get(`[data-testid="${id}"]`)
+        expect(row.find('.t-cell__right-icon').exists()).toBe(false)
+        await row.get('.t-cell').trigger('click')
+    }
+    expect(dependencies.browser.copy).toHaveBeenCalledTimes(1)
+    const secret = wrapper.get('[data-testid="secret"]')
+    await secret.get('.t-cell').trigger('click')
+    expect(secret.text()).toContain('demo-only')
+    enabled.value = false
+    await nextTick()
+    expect(secret.text()).not.toContain('demo-only')
+    expect(secret.find('.t-cell__right-icon').exists()).toBe(false)
+    enabled.value = true
+    await nextTick()
+    expect(secret.text()).not.toContain('demo-only')
+})
+
 it('cancels a read-only change when a setting is disabled during a pending write', async () => {
     const disabled = ref(false)
     const initial = widgetRegistry.text.fixture('pending-text')
@@ -634,6 +724,7 @@ it('keeps grouped Skeletons local to each native List and retries initial and la
                 id: 'remote',
                 rowKind: 'readonly',
                 pagination: 'cursor',
+                paginationTrigger: 'manual',
                 group: { title: 'Remote content', description: 'Remote description' },
                 skeleton: { count: 2, layout: { template: 'S1', description: true } },
                 source: {
@@ -666,7 +757,8 @@ it('keeps grouped Skeletons local to each native List and retries initial and la
     expect(loading.attributes('role')).toBe('button')
     await loading.trigger('keydown', { key: ' ' })
     await flushPromises()
-    expect(wrapper.text()).toContain('loadMoreFailed')
+    expect(loading.get('button').text()).toBe('retryLoadMore')
+    expect(wrapper.find('.t-empty').exists()).toBe(false)
     expect(wrapper.text()).toContain('Row first')
     await wrapper.get('[data-cdp-block="remote"] button').trigger('click')
     await flushPromises()
@@ -697,8 +789,8 @@ it('renders all registered native Skeleton layouts, including multiline and acti
     const wrapper = show(config)
     for (const [id, elements] of [
         ['S1', 2],
-        ['S2', 3],
-        ['S3', 4],
+        ['S2', 4],
+        ['S3', 3],
         ['S3-right', 3],
         ['S4', 2],
         ['S5', 5],
@@ -712,6 +804,41 @@ it('renders all registered native Skeleton layouts, including multiline and acti
     const rightAvatar = wrapper.get('[data-cdp-block=S3-right] .cdp-skeleton')
     expect(rightAvatar.find('.t-cell__left-image').exists()).toBe(false)
     expect(rightAvatar.find('.t-cell__note .t-skeleton').exists()).toBe(true)
+})
+
+it('restarts every remote source at its first cursor for one pull-down refresh', async () => {
+    const requests: Array<[string, string | null]> = []
+    const block = (id: string) =>
+        ({
+            id,
+            kind: 'remote',
+            rowKind: 'readonly',
+            pagination: 'cursor',
+            skeleton: { count: 1, layout: { template: 'S1' } },
+            source: {
+                async load({ cursor }: { cursor: string | null }) {
+                    requests.push([id, cursor])
+                    return { items: [widgetRegistry.readonly.fixture(id + '-row')], nextCursor: 'next' }
+                },
+            },
+        }) as const
+    const config: PageConfig = { ...page([]), pullToRefresh: true, blocks: [block('one'), block('two')] }
+    const wrapper = show(config)
+    await flushPromises()
+    const pull = wrapper.getComponent(PullDownRefresh)
+    const refresh = pull.props('onRefresh')
+    refresh?.()
+    refresh?.()
+    await nextTick()
+    expect(pull.props('value')).toBe(true)
+    await flushPromises()
+    expect(pull.props('value')).toBe(false)
+    expect(requests).toEqual([
+        ['one', null],
+        ['two', null],
+        ['one', null],
+        ['two', null],
+    ])
 })
 
 it('runs active native action rows and routes via the browser and navigation adapters', async () => {

@@ -28,35 +28,39 @@ export async function delay(ms: number, signal?: AbortSignal) {
     })
 }
 
-type RemoteScenario = 'ready' | 'empty' | 'initial-error' | 'pagination-error' | 'skeleton' | 'refresh'
-function remote<K extends WidgetKind>(id: string, kind: K, scenario: RemoteScenario, paginate: boolean, refreshVersion: () => number, translate: (text: string) => string): RemoteBlock<K> {
-    let failed = false
+type RemoteScenario = 'ready' | 'empty' | 'initial-error' | 'pagination-error' | 'retry' | 'skeleton' | 'refresh'
+function remote<K extends WidgetKind>(id: string, kind: K, scenario: RemoteScenario, pagination: 'none' | 'scroll' | 'manual', refreshVersion: () => number, translate: (text: string) => string, rowCount = 2, icon = false): RemoteBlock<K> {
+    let failures = scenario === 'retry' ? 2 : 1
+    let firstPages = 0
     const template = widgetRegistry[kind].skeleton
-    const layout: SkeletonLayout = { template, avatar: template === 'S3', description: template === 'S2' || template === 'S3', lines: template === 'S5' ? 2 : undefined }
+    const layout: SkeletonLayout = { template, icon, avatar: template === 'S3', description: template === 'S2' || template === 'S3', lines: template === 'S5' ? 2 : undefined }
     const block = {
         id,
         kind: 'remote' as const,
         rowKind: kind,
-        pagination: paginate ? ('cursor' as const) : ('none' as const),
+        ...(pagination === 'none' ? { pagination: 'none' as const } : { pagination: 'cursor' as const, paginationTrigger: pagination }),
         group: { title: () => (id.startsWith('skeleton-') ? translate('Skeleton') : /^[A-Z][1-6]$/u.test(id) ? id : translate(id)) },
         refreshVersion,
-        skeleton: { count: 2, layout },
+        skeleton: { count: rowCount, layout },
         source: {
             async load({ cursor, signal }: { cursor: string | null; signal: AbortSignal }) {
-                await delay(scenario === 'skeleton' ? 2000 : 400, signal)
-                if (!failed && ((scenario === 'initial-error' && !cursor) || (scenario === 'pagination-error' && cursor))) {
-                    failed = true
+                if (!cursor) firstPages++
+                const updated = scenario === 'refresh' && firstPages > 1
+                await delay(scenario === 'skeleton' ? 5000 : updated && !cursor ? 900 : 400, signal)
+                if (failures && (((scenario === 'initial-error' || scenario === 'retry') && !cursor) || (scenario === 'pagination-error' && cursor))) {
+                    failures--
                     throw new Error(translate('Example request failed'))
                 }
                 const items =
                     scenario === 'empty'
                         ? []
-                        : ['a', 'b'].map((letter) => {
+                        : Array.from({ length: rowCount }, (_, index) => {
+                              const letter = String.fromCharCode(97 + index)
                               const fixture = widgetRegistry[kind].fixture(`${id}-${cursor ?? 'first'}-${letter}`, { translate })
-                              const label = () => (kind === 'segmented' ? `${translate('Mode')} ${letter}` : `${/^[A-Z][1-6]$/u.test(id) ? id : translate(id.startsWith('skeleton-') ? 'Loaded row' : id)} ${translate(cursor ?? 'first')} ${letter}`)
-                              return { ...fixture, labelKey: undefined, label, description: layout.description ? () => translate('Example description') : undefined }
+                              const label = () => (kind === 'segmented' ? `${translate('Mode')} ${letter}` : `${/^[A-Z][1-6]$/u.test(id) ? id : translate(id.startsWith('skeleton-') ? 'Loaded row' : id)} ${translate(cursor ?? (updated ? 'refreshed' : 'first'))} ${letter}`)
+                              return { ...fixture, labelKey: undefined, label, icon: layout.icon ? ('user' as const) : undefined, description: layout.description ? () => translate('Example description') : undefined }
                           })
-                return { items, nextCursor: paginate && !cursor ? 'second' : null }
+                return { items, nextCursor: pagination !== 'none' && !cursor ? 'second' : null }
             },
         },
     }
@@ -64,8 +68,8 @@ function remote<K extends WidgetKind>(id: string, kind: K, scenario: RemoteScena
     return block as RemoteBlock<K>
 }
 
-const navbarModes = ['Default', 'Text action', 'Icon action', 'Disabled', 'Pending', 'Overflow title'] as const
-const listModes = ['Static', 'Grouped', 'Remote', 'Paginated', 'Mixed', 'Multiple data sources', 'Skeleton', 'Loading', 'Empty', 'Initial error', 'Pagination error', 'Retry', 'Refresh'] as const
+const navbarModes = ['Default', 'Text action', 'Icon action', 'Disabled', 'Pending', 'Pending failure', 'Overflow title'] as const
+const listModes = ['Static', 'Grouped', 'Remote', 'Paginated', 'Manual pagination', 'Mixed', 'Multiple data sources', 'Skeleton', 'Empty', 'Initial error', 'Pagination error', 'Retry', 'Refresh'] as const
 const formModes = ['Dialog', 'Page', 'Swipe page', 'Standalone form block', 'All FormFields', 'Validation', 'Cross-field', 'Server error', 'Dirty back', 'Submit pending'] as const
 const runtimeModes = ['Binding', 'Commit', 'Cancel', 'Error', 'Disabled', 'Readonly', 'Locale', 'Long text', 'Swipe gesture', 'Keyboard', 'Skeleton layout'] as const
 const widgetGroups = [
@@ -93,17 +97,11 @@ function formCase(scenario: string, translate: (text: string) => string): FormCo
     return config
 }
 
-export function playgroundPage(section: string, scenario: string, reset: () => void, activity: Ref<string>, refresh: Ref<number>, language: Ref<'en' | 'zh'>, theme: WidgetBinding<Scalar>, translate: (text: string) => string = (text) => text): PageConfig {
+export function playgroundPage(section: string, scenario: string, reset: () => void, refresh: Ref<number>, language: Ref<'en' | 'zh'>, theme: WidgetBinding<Scalar>, translate: (text: string) => string = (text) => text): PageConfig {
     const message = (text: string) => () => translate(text)
     const sampleOptions = fixtureOptions(translate)
     const result = { ok: true } as const
     const actions: Record<string, PageAction> = {
-        reset: {
-            execute: () => {
-                reset()
-                return result
-            },
-        },
         refresh: {
             execute: () => {
                 refresh.value++
@@ -111,10 +109,12 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
             },
         },
         'fixture-action': {
-            execute: async ({ signal }) => {
-                if (scenario === 'pending') await delay(800, signal)
-                if (scenario === 'error') return { ok: false, error: translate('Example action failed') }
-                activity.value = 'Action ran'
+            execute: () => result,
+        },
+        'navbar-example': {
+            async execute({ signal }) {
+                if (scenario === 'pending' || scenario === 'pending-failure') await delay(900, signal)
+                if (scenario === 'pending-failure') return { ok: false, error: translate('Example action failed') }
                 return result
             },
         },
@@ -122,7 +122,6 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
         'fixture-pending': {
             execute: async ({ signal }) => {
                 await delay(1200, signal)
-                activity.value = 'Action completed'
                 return result
             },
         },
@@ -131,7 +130,6 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
             execute: async (_draft, { signal }) => {
                 if (scenario === 'submit-pending') await delay(1200, signal)
                 if (scenario === 'server-error') return { ok: false, error: translate('Example server rejected the form'), fields: { text: translate('This example name is unavailable') } }
-                activity.value = 'Form saved'
                 return result
             },
         },
@@ -140,7 +138,6 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
             kind: 'form',
             async execute(_draft, { signal }) {
                 await delay(1200, signal)
-                activity.value = 'Form saved'
                 return result
             },
         },
@@ -156,7 +153,6 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
         navbar: {
             title: message('CDP Playground'),
             back: { fallback: section ? playgroundLocation() : { name: 'setting', params: { category: 'debug' } } },
-            right: { kind: 'text', label: message('Reset'), actionId: 'reset' },
         },
         blocks: [],
         actions,
@@ -177,21 +173,39 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
             config.navbar.title = message(scenario === 'overflow-title' ? 'Configuration-driven pages with a long English title and 中文长标题示例' : 'Navbar')
             config.navbar.titleMaxLength = scenario === 'overflow-title' ? 24 : undefined
             if (scenario === 'default') config.navbar.right = undefined
-            else if (scenario === 'icon-action') config.navbar.right = { kind: 'icon', icon: 'edit', ariaLabel: message('Example icon action'), actionId: 'fixture-action' }
-            else if (scenario) config.navbar.right = { kind: 'text', label: message('Run'), actionId: 'fixture-action', disabled: scenario === 'disabled', pending: scenario === 'pending' }
+            else if (scenario === 'icon-action') config.navbar.right = { kind: 'icon', icon: 'edit', ariaLabel: message('Example icon action'), actionId: 'navbar-example' }
+            else if (scenario) config.navbar.right = { kind: 'text', label: message('Run'), actionId: 'navbar-example', disabled: scenario === 'disabled' }
             blocks.push(group('navbar-cases', message('Navbar examples'), cases('navbar', navbarModes, translate)))
             break
         case 'list': {
-            const sourceScenario = (['empty', 'initial-error', 'pagination-error', 'skeleton', 'refresh'].includes(scenario) ? scenario : scenario === 'retry' ? 'initial-error' : 'ready') as RemoteScenario
+            const sourceScenario = (['empty', 'initial-error', 'pagination-error', 'skeleton', 'refresh', 'retry'].includes(scenario) ? scenario : scenario === 'loading' ? 'skeleton' : 'ready') as RemoteScenario
+            const rows = (id: string, caption: string, note: string, count: number) => Array.from({ length: count }, (_, index) => info(`${id}-${index + 1}`, () => `${translate(caption)} ${index + 1}`, message(note)))
             if (!scenario) blocks.push(group('list-cases', message('List examples'), cases('list', listModes, translate)))
-            if (scenario === 'static' || scenario === 'mixed') blocks.push({ id: 'static', kind: 'static', widgets: [info('static-row', message('Static row'), message('Available while loading'))] })
-            if (scenario === 'grouped' || scenario === 'mixed') blocks.push(group('grouped', message('Grouped rows'), [info('grouped-row', message('Grouped row'), message('Available'))]))
+            if (scenario === 'static' || scenario === 'mixed') blocks.push({ id: 'static', kind: 'static', widgets: rows('static-row', 'Static row', 'Available while loading', scenario === 'static' ? 24 : 4) })
+            if (scenario === 'grouped' || scenario === 'mixed') {
+                for (const index of [1, 2, 3]) {
+                    blocks.push(group(`grouped-${index}`, () => `${translate('Grouped rows')} ${index}`, rows(`group-${index}-row`, 'Grouped row', 'Available', scenario === 'grouped' ? 8 : 4)))
+                }
+            }
+            if (sourceScenario === 'skeleton') {
+                blocks.push(
+                    remote('Text rows', 'readonly', 'skeleton', 'none', () => refresh.value, translate, 2),
+                    remote('Rows with icons', 'readonly', 'skeleton', 'none', () => refresh.value, translate, 2, true),
+                    remote('Rows with avatars', 'avatar', 'skeleton', 'none', () => refresh.value, translate, 2),
+                    remote('Rows with icons and avatars', 'avatar', 'skeleton', 'none', () => refresh.value, translate, 2, true),
+                )
+                break
+            }
             if (scenario && scenario !== 'static' && scenario !== 'grouped') {
                 const mixed = scenario === 'mixed' || scenario === 'multiple-data-sources'
-                const paginated = mixed || ['paginated', 'pagination-error', 'loading', 'refresh'].includes(scenario)
-                blocks.push(remote('Remote A', 'readonly', sourceScenario, paginated, () => refresh.value, translate))
-                if (mixed) blocks.push(remote('Remote B', 'avatar', 'ready', true, () => refresh.value, translate))
-                config.navbar.right = { kind: 'text', label: message('Refresh'), actionId: 'refresh' }
+                const paginated = mixed || ['paginated', 'pagination-error', 'refresh'].includes(scenario)
+                const pagination = paginated ? 'scroll' : scenario === 'manual-pagination' ? 'manual' : 'none'
+                blocks.push(remote('Remote A', 'readonly', sourceScenario, pagination, () => refresh.value, translate, 20))
+                if (mixed) blocks.push(remote('Remote B', 'avatar', 'ready', 'scroll', () => refresh.value, translate, 20))
+                if (scenario === 'refresh') {
+                    config.pullToRefresh = true
+                    blocks.push(remote('Remote B', 'avatar', 'refresh', 'none', () => refresh.value, translate, 12))
+                }
             }
             break
         }
@@ -219,6 +233,13 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
             break
         case 'widget': {
             if (!isWidgetKind(scenario)) break
+            actions.reset = {
+                execute: () => {
+                    reset()
+                    return result
+                },
+            }
+            config.navbar.right = { kind: 'text', label: message('Reset example'), actionId: 'reset' }
             const entry = widgetRegistry[scenario]
             const isSlider = scenario === 'slider' || scenario === 'range-slider'
             const dragWrites = ref(0)
@@ -230,7 +251,7 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
                         translate,
                         disabled: state === 'disabled',
                         readonly: state === 'readonly',
-                        empty: state === 'empty',
+                        empty: state === 'empty' || (state === 'invalid' && (scenario === 'text' || scenario === 'textarea')),
                         write: async (signal) => {
                             if (state === 'saving') await delay(900, signal)
                             if (state === 'error') return { ok: false, error: translate('Example write failed') }
@@ -243,10 +264,17 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
                     if (state === 'description') return { ...widget, description: message('Description for this row') }
                     if (state === 'long-text') return { ...widget, labelKey: undefined, label: message('A long Widget title for testing wrapping 适用于测试换行的长中文控件标题') }
                     if (state === 'disabled') return { ...widget, disabled: true, disabledReason: message('Example disabled setting') }
+                    if (widget.kind === 'text' || widget.kind === 'textarea' || widget.kind === 'password') {
+                        if (state === 'cancel') return { ...widget, editor: { description: message('Change the text, then cancel to keep the original value.') } }
+                        if (state === 'invalid') {
+                            const minimum = message('Enter at least two characters')
+                            return { ...widget, editor: { description: minimum, validate: (value: string) => (value.trim().length < 2 ? minimum() : undefined) } }
+                        }
+                        if (state === 'error') return { ...widget, editor: { description: message('Confirm to simulate a write failure. The draft stays open.') } }
+                    }
                     if (widget.kind === 'readonly-collapse' && state === 'expanded') return { ...widget, defaultExpanded: true, binding: { read: () => ({ items: [{ label: translate('Item'), value: translate('Detail') }] }) } }
                     if (state === 'invalid') {
-                        if (widget.kind === 'text' || widget.kind === 'textarea' || widget.kind === 'password') return { ...widget, editor: { validate: (value: string) => (value.length < 2 ? translate('Enter at least two characters') : undefined) } }
-                        if (widget.kind === 'number') return { ...widget, min: 0, max: 10 }
+                        if (widget.kind === 'number') return { ...widget, min: 6, max: 10, editor: { description: message('Enter a number from 6 to 10.') } }
                         if (widget.kind === 'file-upload' || widget.kind === 'image-upload' || widget.kind === 'avatar-upload') return { ...widget, maxSizeBytes: 32 }
                     }
                     if (widget.kind === 'form-dialog' && (state === 'error' || state === 'saving' || state === 'pending')) {
@@ -280,6 +308,22 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
                     label: message('Text with description'),
                     editor: { description: message('Editor description') },
                 })
+            if (scenario === 'textarea') {
+                fixtures.push({
+                    ...widgetRegistry.textarea.fixture('cdp-textarea-limited', { translate }),
+                    label: message('Textarea with character limit'),
+                    labelKey: undefined,
+                    editor: { maxLength: 150 },
+                })
+            }
+            if (scenario === 'color-picker') {
+                fixtures.push({
+                    ...widgetRegistry['color-picker'].fixture('cdp-color-picker-swatches', { translate }),
+                    label: message('Color picker with swatches'),
+                    labelKey: undefined,
+                    swatchColors: ['#0052d9', '#2ba471', '#ed7b2f', '#d54941'],
+                })
+            }
             if (scenario === 'picker') {
                 const selected = ref<Scalar[]>(['automatic', 'manual'])
                 fixtures.push({
@@ -298,13 +342,28 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
             }
             if (scenario === 'avatar') fixtures.push({ ...widgetRegistry.avatar.fixture('cdp-avatar-right', { translate }), label: message('Avatar on the right'), labelKey: undefined, avatarPosition: 'right' })
             if (scenario === 'tag') fixtures.push({ ...widgetRegistry.tag.fixture('cdp-tag-label', { translate }), label: message('Tag beside the label'), labelKey: undefined, tagPosition: 'label' })
+            if (scenario === 'tag') {
+                const binding: WidgetConfig<'tag'>['binding'] = {
+                    read: () =>
+                        (
+                            [
+                                ['Available', 'success'],
+                                ['Example description', 'primary'],
+                                ['Require confirmation before sharing', 'warning'],
+                                ['Visible but not editable', 'default'],
+                            ] as const
+                        ).map(([label, theme]) => ({ label: translate(label), theme })),
+                }
+                fixtures.push({ id: 'cdp-tags-right', kind: 'tag', label: message('Multiple tags on the right'), binding }, { id: 'cdp-tags-label', kind: 'tag', label: message('Multiple tags beside the label'), tagPosition: 'label', binding })
+            }
             if (scenario === 'swipe-avatar' || scenario === 'avatar-upload') {
                 const avatar = scenario === 'swipe-avatar' ? widgetRegistry['swipe-avatar'].fixture('cdp-swipe-avatar-right', { translate }) : widgetRegistry['avatar-upload'].fixture('cdp-avatar-upload-right', { translate })
                 fixtures.push({ ...avatar, labelKey: undefined, label: message('Avatar on the right'), avatarPosition: 'right', ...(avatar.kind === 'swipe-avatar' ? { equivalent: playgroundLocation('actions') } : {}) })
             }
             if (isSlider) fixtures.push(info('slider-write-count', message('Committed writes'), () => String(dragWrites.value)))
-            blocks.push(group('fixtures', message(scenario), [themePreview, ...fixtures]))
-            blocks.push(remote('skeleton-' + scenario, scenario, 'skeleton', false, () => refresh.value, translate))
+            blocks.push(group('preview', message(scenario), [themePreview, ...fixtures.slice(0, 1)]))
+            blocks.push(remote('skeleton-' + scenario, scenario, 'skeleton', 'none', () => refresh.value, translate))
+            blocks.push({ id: 'fixtures', kind: 'static', widgets: fixtures.slice(1) })
             break
         }
         case 'form':
@@ -322,12 +381,12 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
             if (!scenario) blocks.push(group('runtime-cases', message('Runtime examples'), cases('runtime', runtimeModes, translate)))
             else if (scenario === 'skeleton-layout') {
                 blocks.push(
-                    remote('S1', 'readonly', 'skeleton', false, () => refresh.value, translate),
-                    remote('S2', 'textarea', 'skeleton', false, () => refresh.value, translate),
-                    remote('S3', 'avatar', 'skeleton', false, () => refresh.value, translate),
-                    remote('S4', 'switch', 'skeleton', false, () => refresh.value, translate),
-                    remote('S5', 'readonly-multiline', 'skeleton', false, () => refresh.value, translate),
-                    remote('S6', 'navigation', 'skeleton', false, () => refresh.value, translate),
+                    remote('S1', 'readonly', 'skeleton', 'none', () => refresh.value, translate),
+                    remote('S2', 'textarea', 'skeleton', 'none', () => refresh.value, translate),
+                    remote('S3', 'avatar', 'skeleton', 'none', () => refresh.value, translate),
+                    remote('S4', 'switch', 'skeleton', 'none', () => refresh.value, translate),
+                    remote('S5', 'readonly-multiline', 'skeleton', 'none', () => refresh.value, translate),
+                    remote('S6', 'navigation', 'skeleton', 'none', () => refresh.value, translate),
                 )
                 config.navbar.right = { kind: 'text', label: message('Refresh'), actionId: 'refresh' }
             } else if (scenario === 'locale') {
@@ -351,6 +410,5 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
         default:
             blocks.push(group('categories', message('Examples'), [navigation('navbar', message('Navbar'), 'navbar'), navigation('list', message('List'), 'list'), navigation('widgets', message('Widget Catalog'), 'widgets'), navigation('form', message('Form'), 'form'), navigation('runtime', message('Runtime'), 'runtime')]))
     }
-    if (section === 'navbar' || section === 'actions') blocks.push({ id: 'activity', kind: 'static', widgets: [info('activity-row', message('Last action'), () => translate(activity.value))] })
     return { ...config, blocks }
 }

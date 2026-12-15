@@ -31,6 +31,24 @@ body {
 svg.t-icon [stroke-width] {
     stroke-width: 1.5;
 }
+/* TDesign LoadingIcon silhouette, also used for indicators created inside native components. */
+:root {
+    --wematrix-loading-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.25C6.61556 2.25 2.25 6.61556 2.25 12C2.25 17.3844 6.61556 21.75 12 21.75V19.3125C7.96142 19.3125 4.6875 16.0386 4.6875 12C4.6875 7.96142 7.96142 4.6875 12 4.6875C16.0386 4.6875 19.3125 7.96142 19.3125 12H21.75C21.75 6.61556 17.3844 2.25 12 2.25Z'/%3E%3C/svg%3E");
+}
+.t-loading .t-loading__gradient {
+    flex: none;
+    background: currentColor;
+    mask: var(--wematrix-loading-icon) center / contain no-repeat;
+}
+.t-loading__gradient foreignObject {
+    visibility: hidden;
+}
+.cdp-loading-icon {
+    display: inline-block;
+    color: var(--td-brand-color);
+    vertical-align: middle;
+    animation: t-spin 1s linear infinite;
+}
 button {
     font: inherit;
 }

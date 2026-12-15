@@ -1,14 +1,14 @@
 <template>
     <FormItem ref="wrapper" @keydown="nativeButtonKey" :for="id" :label="title" :name="field.name" :help="resolveValue(field.help ?? '')" :rules="field.rules ? [...field.rules] : undefined" :arrow="Boolean(selector)">
         <span v-if="field.kind === 'readonly'">{{ note }}</span>
-        <Textarea v-else-if="field.kind === 'textarea'" :id="id" :aria-label="title" :name="field.name" :value="typeof value === 'string' ? value : ''" :maxlength="field.maxLength" :placeholder="resolveValue(field.placeholder ?? '')" :disabled="disabled" @change="edit" />
+        <Textarea v-else-if="field.kind === 'textarea'" :id="id" :aria-label="title" :name="field.name" :value="typeof value === 'string' ? value : ''" :maxlength="field.maxLength || undefined" :indicator="Boolean(field.maxLength)" :placeholder="resolveValue(field.placeholder ?? '')" :disabled="disabled" @change="edit" />
         <Input v-else-if="field.kind === 'number' || field.kind === 'password' || field.kind === 'text'" :id="id" :aria-label="title" :name="field.name" :type="field.kind" :inputmode="field.kind === 'number' ? 'decimal' : undefined" :value="typeof value === 'string' || isNumber(value) ? value : ''" :maxlength="field.maxLength" :placeholder="resolveValue(field.placeholder ?? '')" :disabled="disabled" @change="edit" />
         <CdpDirectControl v-else-if="direct" :config="direct" :value="value" :label="title" :disabled="disabled" @commit="fromControl" />
         <RadioGroup v-else-if="field.kind === 'radio-group'" :value="radioValue" :disabled="disabled" @change="select">
             <Radio v-for="option in entries" :key="option.id" :label="resolveValue(option.label)" :disabled="resolveValue(option.disabled ?? false)" :value="encode(option.value)" />
         </RadioGroup>
         <CheckboxGroup v-else-if="field.kind === 'checkbox-group'" :value="checkboxValue" :disabled="disabled" @change="select">
-            <Checkbox v-for="option in entries" :key="option.id" :label="resolveValue(option.label)" :disabled="resolveValue(option.disabled ?? false)" :value="encode(option.value)" role="checkbox" :aria-label="resolveValue(option.label)" :aria-checked="Boolean(checkboxValue?.includes(encode(option.value)))" :aria-disabled="disabled || resolveValue(option.disabled ?? false)" :tabindex="disabled || resolveValue(option.disabled ?? false) ? -1 : 0" />
+            <Checkbox icon="rectangle" v-for="option in entries" :key="option.id" :label="resolveValue(option.label)" :disabled="resolveValue(option.disabled ?? false)" :value="encode(option.value)" role="checkbox" :aria-label="resolveValue(option.label)" :aria-checked="Boolean(checkboxValue?.includes(encode(option.value)))" :aria-disabled="disabled || resolveValue(option.disabled ?? false)" :tabindex="disabled || resolveValue(option.disabled ?? false) ? -1 : 0" />
         </CheckboxGroup>
         <CdpUpload v-else-if="field.kind === 'upload'" :value="isFiles(value) ? value : []" :label="title" :accept="field.accept" :max-files="field.maxFiles" :max-size-bytes="field.maxSizeBytes" :disabled="disabled" @change="set" />
         <template v-else-if="selector">
@@ -26,7 +26,7 @@ import { Checkbox, CheckboxGroup, FormItem, Input, Radio, RadioGroup, Textarea }
 import { resolveValue } from '../core/values'
 import type { FormFieldConfig, FormValue } from './types'
 import { useRuntime } from '../runtime/context'
-import { encode, findOption, numericDraft, pickerSummary, treeSummary } from '../widget/choices'
+import { dateDisplay, encode, findOption, numericDraft, pickerSummary, treeSummary } from '../widget/choices'
 import { isFiles, isNumber, isScalar, isSelection } from '../widget/models'
 import type { EditorValue } from '../widget/models'
 import CdpDirectControl from '../widget/CdpDirectControl.vue'
@@ -90,8 +90,8 @@ const note = computed(() => {
     if ((field.kind === 'cascader' || field.kind === 'tree-select') && isSelection(value)) {
         return treeSummary(resolveValue(field.options), value, runtime.adapters.value.translate('cdp.unknownValue'))
     }
-    if (isScalar(props.value)) return String(props.value)
-    if (props.value && 'start' in props.value) return props.value.start + ' – ' + props.value.end
+    if (isScalar(props.value)) return ['calendar', 'date-picker', 'datetime-picker'].includes(field.kind) ? dateDisplay(String(props.value)) : String(props.value)
+    if (props.value && 'start' in props.value) return dateDisplay(props.value.start) + ' – ' + dateDisplay(props.value.end)
     return ''
 })
 

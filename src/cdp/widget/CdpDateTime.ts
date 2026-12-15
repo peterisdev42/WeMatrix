@@ -6,9 +6,9 @@ import type { TdDateTimePickerProps } from 'tdesign-mobile-vue/es/date-time-pick
 type VerifiedProps = Omit<TdDateTimePickerProps, 'mode'> & { mode: NonNullable<TdDateTimePickerProps['mode']> | [null, 'minute'] }
 
 const modes = {
-    'date-picker': { mode: ['date'], format: 'YYYY-MM-DD' },
+    'date-picker': { mode: ['date'], format: 'YYYY/MM/DD' },
     'time-picker': { mode: [null, 'minute'], format: 'HH:mm' },
-    'datetime-picker': { mode: 'minute', format: 'YYYY-MM-DD HH:mm' },
+    'datetime-picker': { mode: 'minute', format: 'YYYY/MM/DD HH:mm' },
 } satisfies Record<string, Pick<VerifiedProps, 'mode' | 'format'>>
 
 export default defineComponent({
@@ -31,13 +31,13 @@ export default defineComponent({
             const nativeProps: VerifiedProps = {
                 ...modes[props.kind],
                 title: props.title,
-                value: props.value,
+                value: props.value?.replaceAll('-', '/'),
                 start: props.start,
                 end: props.end,
                 confirmBtn: props.confirmLabel,
                 cancelBtn: props.cancelLabel,
                 onConfirm(value) {
-                    if (typeof value === 'string') emit('confirm', value)
+                    if (typeof value === 'string') emit('confirm', value.replaceAll('/', '-'))
                 },
                 onCancel() {
                     emit('cancel')

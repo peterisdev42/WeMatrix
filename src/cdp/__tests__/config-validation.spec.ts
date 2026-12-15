@@ -124,6 +124,9 @@ describe('configuration diagnostics name the invalid native contract', () => {
         expect(() => assertPageConfig(config([{ ...validRemote, source: { load: 'not callable' } }]))).toThrow('invalid value')
         expect(() => assertPageConfig(config([{ ...validRemote, group: { description: 'No title' } }]))).toThrow('missing title')
         expect(() => assertPageConfig(config([{ ...validRemote, pagination: 'offset' }]))).toThrow('invalid value')
+        expect(() => assertPageConfig(config([{ ...validRemote, paginationTrigger: 'manual' }]))).toThrow('paginationTrigger')
+        expect(() => assertPageConfig(config([{ ...validRemote, pagination: 'cursor', paginationTrigger: 'invalid' }]))).toThrow('paginationTrigger')
+        expect(() => assertPageConfig(config([{ ...validRemote, pagination: 'cursor', paginationTrigger: 'scroll' }]))).not.toThrow()
     })
 
     it('accepts configured Home account avatars only for the account route', () => {

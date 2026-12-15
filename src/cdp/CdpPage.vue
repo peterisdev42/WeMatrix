@@ -3,7 +3,7 @@
         <Empty v-if="validation" role="alert" :description="validation" />
         <template v-else>
             <CdpNavbar :config="config.navbar" />
-            <CdpList :blocks="config.blocks" />
+            <CdpList :blocks="config.blocks" :pull-to-refresh="config.pullToRefresh" />
         </template>
         <Dialog v-if="request" :visible="true" :title="t('cdp.discardTitle')" :content="t('cdp.discardDescription')" :cancel-btn="t('cdp.keepEditing')" :confirm-btn="{ content: t('cdp.discard'), theme: 'danger' }" close-on-overlay-click @confirm="done(true)" @close="done(false)" />
     </div>
