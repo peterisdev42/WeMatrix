@@ -101,3 +101,9 @@ node_modules/.bin/tsc --ignoreConfig --strict --noEmit --skipLibCheck --module e
 - 锁定版 Picker 的 `confirmBtn` 接受布尔值或字符串。保存时保留原生确认区和可访问名称，在原位置显示加载图标并屏蔽重复操作。ActionSheet 的 `suffixIcon` 支持 TNode，可以在刚选中的项目上显示加载图标。
 - `es/dialog/type.d.ts` 的 `content` 支持 TNode。文本编辑器用该属性传入原生 Input 和说明区。写入失败和校验失败沿用说明区的布局，仅改变提示色。
 - `Checkbox.icon="rectangle"`、`Rate.placement=""`、`Textarea.maxlength/indicator`、`ColorPicker.swatchColors` 和 `DateTimePicker.format` 均在 1.17.2 声明和实现中核对。
+
+## 纯时间模式边界复验
+
+Playground 重构基线为 `fb319d1afef199bc4d4c34e49413a7253ef37587`，锁定 TDesign Mobile Vue 1.17.2。Chromium 在同一天设置 09:15 和 11:45 为边界。日期时间模式只生成 9、10、11 三个小时选项。纯时间模式仍生成 0 至 23 的全部小时，初始 08:00 可以实际确认。
+
+安装包 `es/date-time-picker/date-time-picker.mjs` 在纯时间模式跳过 `rationalize` 的上下限比较，并采用完整的小时和分钟范围。`CdpDateTime.ts` 将 `start/end` 传给原生组件。维护者于 2026-12-16 确认专项 §4.3 验收纯时间的自然边界 00:00–23:59，日期和日期时间继续验收配置边界。Widget、FormField、适配器和依赖均保持原契约。

@@ -1,5 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { createServer } from 'vite'
+import { renderCoverage } from './playground-coverage.mjs'
 
 const server = await createServer({ configFile: false, optimizeDeps: { noDiscovery: true }, server: { middlewareMode: true, watch: null, ws: false } })
 
@@ -18,7 +19,7 @@ try {
         'Rows use the common Cell renderer or its SwipeCell wrapper. CollapsePanel provides the one native header Cell for `readonly-collapse`. Home account navigation alone can retain its Avatar.',
         'All Cell and SwipeCell rows use native card CellGroups and the group title prop. An Avatar goes on the right when a Cell has an icon. `avatarPosition` otherwise defaults to `left`. `tagPosition` defaults to `right`, and both Tag placements support wrapping multiple values.',
         '',
-        'Each Widget requires `id`, `kind`, and one of `label` or `labelKey`. Common optional fields are `description`, `icon`, `visible`, `disabled`, and `disabledReason`. Open `/setting/debug/widgets?section=widget&scenario=<kind>` for a native example. The default row uses the listed fixture ID. The Preview theme row switches the example between light and dark. The block below the default row demonstrates its Skeleton for at least five seconds.',
+        'Each Widget requires `id`, `kind`, and one of `label` or `labelKey`. Common optional fields are `description`, `icon`, `visible`, `disabled`, and `disabledReason`. Registry groups describe production metadata. The [Playground refinement SPEC](CDP-Playground-Refinement-SPEC.md) defines demo families, shared theme and Skeleton examples, and independent state coverage. The listed fixture IDs identify reusable Registry fixtures.',
         '',
         '## Widgets',
         '',
@@ -48,13 +49,27 @@ try {
         '- Picker scalar values use stable options. External links use HTTP(S). Raw passwords stay out of notes and logs. A secret becomes visible only after explicit reveal and clears when its row leaves the page.',
         '',
     ].join('\n')
-    const path = 'docs/cdp/widget-catalog.md'
-    if (process.argv.includes('--check')) {
-        if (await readFile(path, 'utf8') !== out) throw new Error('Catalog differs from the Registry')
-        console.log('CDP catalog matches the Registry')
-    } else {
-        await writeFile(path, out)
-        console.log('Generated ' + path)
+    const { specPlaygroundFamilies, specPlaygroundFieldGroups, specPlaygroundSharedPages } = await server.ssrLoadModule('/src/cdp/__tests__/playground-oracle.ts')
+    const { widgetStateCases } = await server.ssrLoadModule('/src/cdp/__tests__/state-oracle.ts')
+    const { specFields } = await server.ssrLoadModule('/src/cdp/__tests__/spec-oracle.ts')
+    const outputs = {
+        'docs/cdp/widget-catalog.md': out,
+        'docs/cdp/playground-coverage.md': renderCoverage({
+            families: specPlaygroundFamilies,
+            fieldGroups: specPlaygroundFieldGroups,
+            sharedPages: specPlaygroundSharedPages,
+            widgetStates: widgetStateCases,
+            fields: specFields,
+        }),
+    }
+    for (const [path, contents] of Object.entries(outputs)) {
+        if (process.argv.includes('--check')) {
+            if (await readFile(path, 'utf8') !== contents) throw new Error('Generated documentation differs: ' + path)
+            console.log('Verified ' + path)
+        } else {
+            await writeFile(path, contents)
+            console.log('Generated ' + path)
+        }
     }
 } finally {
     await server.close()

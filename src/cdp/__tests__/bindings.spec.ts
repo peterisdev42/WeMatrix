@@ -1,17 +1,21 @@
 import { describe, expect, it, vi } from 'vitest'
 import { computed, effectScope, shallowRef } from 'vue'
-import { widgetRegistry } from '../widget/registry'
+import { isWidgetKind, widgetRegistry } from '../widget/registry'
 import type { WidgetConfig } from '../index'
 import { isDateRange, isFiles, isScalar, isSelection, useWidgetModel } from '../widget/models'
 import type { EditorValue } from '../widget/models'
 import { encode, findOption, numericDraft, present, treeOptions, treePath } from '../widget/choices'
+import { widgetStateCases } from './state-oracle'
 
 function editorValue(value: unknown): EditorValue {
     if (isScalar(value) || isSelection(value) || isDateRange(value) || isFiles(value) || value === null || value instanceof File) return value
     throw new Error('Fixture did not expose a supported editor value')
 }
 
-const editableKinds = Object.entries(widgetRegistry).filter(([, entry]) => entry.renderer === 'control' || entry.renderer === 'editor')
+const editableKinds = widgetStateCases.flatMap(({ kind, states }) => {
+    if (!states.includes('readonly') || !isWidgetKind(kind)) return []
+    return [[kind, widgetRegistry[kind]] as const]
+})
 describe('each editable Widget binding', () => {
     it.each(editableKinds)('routes %s to the registered value writer and rejects a value from the wrong kind', async (_kind, entry) => {
         const write = vi.fn<(signal: AbortSignal) => Promise<{ ok: true }>>(async () => ({ ok: true }))
@@ -32,6 +36,60 @@ describe('each editable Widget binding', () => {
             expect(await model.commit(value)).toEqual({ ok: true })
             expect(write).toHaveBeenCalledTimes(1)
             expect(model.error.value).toBeUndefined()
+        } finally {
+            scope.stop()
+        }
+    })
+
+    it.each(editableKinds)('covers %s read-only, disabled, pending retry, failure rollback and late abort', async (_kind, entry) => {
+        const config = shallowRef(entry.fixture(entry.testId))
+        const scope = effectScope()
+        const model = scope.run(() =>
+            useWidgetModel(
+                computed(() => config.value),
+                (key) => key,
+            ),
+        )
+        if (!model) throw new Error('Missing binding scope')
+        type Outcome = { ok: true } | { ok: false; error: string }
+        let reply: ((outcome: Outcome) => void) | undefined
+        const execute = vi.fn(
+            (_signal: AbortSignal) =>
+                new Promise<Outcome>((resolve) => {
+                    reply = resolve
+                }),
+        )
+        try {
+            for (const behavior of [{ disabled: true }, { readonly: true }]) {
+                config.value = entry.fixture(entry.testId, { ...behavior, write: execute })
+                expect(await model.commit(editorValue(model.value.value))).toEqual({ ok: false, error: 'cdp.unavailable' })
+            }
+            expect(execute).not.toHaveBeenCalled()
+            config.value = entry.fixture(entry.testId, { write: execute })
+            const initial = editorValue(model.value.value)
+            const next = typeof initial === 'boolean' ? !initial : typeof initial === 'number' ? initial + 1 : typeof initial === 'string' ? 'matrix-value' : initial === null ? new File(['example'], 'example.txt') : initial instanceof File ? new File(['updated'], 'updated.txt') : Array.isArray(initial) ? (initial.slice(0, 1) as typeof initial) : { ...initial, end: '2026-12-20' }
+            // A range slider retains both endpoints, and upload values contain only Files.
+            const update = config.value.kind === 'range-slider' && Array.isArray(initial) ? ([21, 61] as [number, number]) : config.value.kind === 'image-upload' || config.value.kind === 'file-upload' ? [new File(['updated'], 'updated.txt')] : next
+            const failed = model.commit(update)
+            expect(model.pending.value).toBe(true)
+            expect(model.value.value).toEqual(initial)
+            expect(await model.commit(update)).toBeUndefined()
+            expect(execute).toHaveBeenCalledTimes(1)
+            reply?.({ ok: false, error: 'rejected' })
+            expect(await failed).toEqual({ ok: false, error: 'rejected' })
+            expect(model.error.value).toBe('rejected')
+            expect(model.value.value).toEqual(initial)
+            const saved = model.commit(update)
+            reply?.({ ok: true })
+            expect(await saved).toEqual({ ok: true })
+            expect(model.value.value).toEqual(update)
+            const late = model.commit(initial)
+            const signal = execute.mock.lastCall?.[0]
+            scope.stop()
+            expect(signal?.aborted).toBe(true)
+            reply?.({ ok: true })
+            expect(await late).toBeUndefined()
+            expect(model.value.value).toEqual(update)
         } finally {
             scope.stop()
         }
@@ -78,6 +136,15 @@ describe('each editable Widget binding', () => {
             scope.stop()
         }
     })
+})
+
+const emptyCases = widgetStateCases.filter(({ states }) => states.includes('empty'))
+it.each(emptyCases)('uses the registered empty value shape for $kind', ({ kind }) => {
+    if (!isWidgetKind(kind)) throw new Error('Invalid empty fixture kind: ' + kind)
+    const fixture = widgetRegistry[kind].fixture('empty-fixture', { empty: true })
+    if (!('binding' in fixture)) throw new Error('Missing binding for empty fixture: ' + kind)
+    const value = fixture.binding.read()
+    expect(['', null, 'array']).toContain(Array.isArray(value) && value.length === 0 ? 'array' : value)
 })
 
 describe('native value conversion', () => {

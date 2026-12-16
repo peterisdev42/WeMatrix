@@ -3,12 +3,14 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onUnmounted, ref } from 'vue'
+import { computed, onUnmounted, ref, shallowRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { CdpPage, isWidgetKind, widgetRegistry, type PageAdapters } from '@/cdp'
+import { CdpPage, type PageAdapters } from '@/cdp'
 import { locale, setLocale, t } from '@/i18n'
 import { useNavigation } from '@/router/navigation'
-import { delay, playgroundLocation, playgroundPage } from './fixtures'
+import { playgroundLocation, playgroundPage } from './fixtures'
+import { canonicalPlaygroundRoute, parentPlaygroundRoute } from './catalog'
+import { readPreviewTheme, setPreviewTheme } from './theme-preview'
 
 const current = useRoute()
 const navigation = useNavigation()
@@ -30,28 +32,39 @@ function translatePlayground(text: string) {
     if (locale.value === 'en-US') return text
     return t(key, text)
 }
-const root = document.documentElement
-const originalTheme = root.getAttribute('theme-mode')
-const originalColorScheme = root.style.colorScheme
-const previewTheme = ref<'light' | 'dark'>(originalTheme === 'dark' ? 'dark' : 'light')
-let themeChanged = false
-function setPreviewTheme(theme: 'light' | 'dark') {
-    previewTheme.value = theme
-    themeChanged = true
-    root.setAttribute('theme-mode', theme)
-    root.style.colorScheme = theme
+const previewTheme = ref(readPreviewTheme())
+const lifetime = shallowRef(new AbortController())
+const shareSupported = ref(true)
+const capturedLink = ref('')
+onUnmounted(() => lifetime.value.abort())
+
+function clearMockState() {
+    lifetime.value.abort()
+    lifetime.value = new AbortController()
+    capturedLink.value = ''
+    shareSupported.value = true
 }
-onUnmounted(() => {
-    if (!themeChanged || root.getAttribute('theme-mode') !== previewTheme.value) return
-    if (originalTheme) root.setAttribute('theme-mode', originalTheme)
-    else root.removeAttribute('theme-mode')
-    root.style.colorScheme = originalColorScheme
-})
-const routeSection = computed(() => (typeof current.query.section === 'string' ? current.query.section : ''))
+
+function queryValue(value: unknown) {
+    return typeof value === 'string' ? value : ''
+}
+const routeSection = computed(() => queryValue(current.query.section))
+const routeScenario = computed(() => queryValue(current.query.scenario))
+const canonical = computed(() => canonicalPlaygroundRoute(routeSection.value, routeScenario.value))
+watch(
+    canonical,
+    ({ section, scenario }, previous) => {
+        if (previous && (previous.section !== section || previous.scenario !== scenario)) clearMockState()
+        if (current.name === 'widget-gallery' && (section !== routeSection.value || scenario !== routeScenario.value)) {
+            void navigation.router.replace(playgroundLocation(section, scenario))
+        }
+    },
+    { immediate: true },
+)
 const navbarPreview = ref(false)
-const section = computed(() => (navbarPreview.value ? 'navbar' : routeSection.value))
+const section = computed(() => (navbarPreview.value ? 'navbar' : canonical.value.section))
 const navbarScenario = ref<string>()
-const scenario = computed(() => navbarScenario.value ?? (typeof current.query.scenario === 'string' ? current.query.scenario : ''))
+const scenario = computed(() => navbarScenario.value ?? canonical.value.scenario)
 const example = computed(() => ({ key: current.fullPath + ':' + generation.value, section: section.value, scenario: scenario.value }))
 const config = computed(() =>
     playgroundPage(
@@ -64,14 +77,30 @@ const config = computed(() =>
             read: () => previewTheme.value,
             write: (theme) => {
                 if (theme !== 'light' && theme !== 'dark') return { ok: false, error: translatePlayground('Unknown preview theme') }
-                setPreviewTheme(theme)
+                setPreviewTheme(navigation.router, theme)
+                previewTheme.value = theme
                 return { ok: true }
             },
         },
         translatePlayground,
+        {
+            lifetime: lifetime.value.signal,
+            shareCapability: {
+                read: () => shareSupported.value,
+                write: (value) => {
+                    shareSupported.value = value
+                    return { ok: true }
+                },
+            },
+            externalLink: {
+                href: (failure) => new URL('/setting/debug/widgets?section=family&scenario=external-link' + (failure ? '#mock-rejected' : '#mock-captured'), window.location.origin).href,
+                read: () => capturedLink.value,
+            },
+        },
     ),
 )
 function reset() {
+    clearMockState()
     generation.value++
     refresh.value = 0
 }
@@ -79,8 +108,6 @@ const adapters: PageAdapters = {
     navigation: {
         navigate: async (target) => {
             if (typeof target !== 'string' && target.name === 'widget-gallery') {
-                if (target.query?.section === 'navigation-error') throw new Error(translatePlayground('Example navigation failed'))
-                if (target.query?.section === 'navigation-pending') await delay(900)
                 if (target.query?.section === 'navbar') {
                     navbarPreview.value = routeSection.value !== 'navbar'
                     navbarScenario.value = typeof target.query.scenario === 'string' ? target.query.scenario : ''
@@ -105,12 +132,9 @@ const adapters: PageAdapters = {
             }
             if (section.value === 'list') {
                 navigation.backToParent(scenario.value ? playgroundLocation('list') : playgroundLocation())
-            } else if (section.value === 'widget' && isWidgetKind(scenario.value)) {
-                await navigation.router.replace(playgroundLocation(widgetRegistry[scenario.value].group))
-            } else if (['information', 'input-selection', 'file-action-form'].includes(section.value)) {
-                await navigation.router.replace(playgroundLocation('widgets'))
             } else if (section.value) {
-                await navigation.router.replace(playgroundLocation())
+                const parent = parentPlaygroundRoute(section.value, scenario.value)
+                await navigation.router.replace(playgroundLocation(parent.section, parent.scenario))
             } else {
                 navigation.backTo(fallback ?? { name: 'setting', params: { category: 'debug' } })
             }
@@ -124,15 +148,12 @@ const adapters: PageAdapters = {
         },
     },
     browser: {
-        copy: async (text) => {
-            if (text === translatePlayground('Copy failure example')) throw new Error(translatePlayground('Example copy failed'))
-            if (text === translatePlayground('Slow copy example')) await delay(900)
-        },
+        copy: async () => undefined,
         open: async (url) => {
-            if (url.pathname === '/error') throw new Error(translatePlayground('Example link failed'))
-            if (url.pathname === '/pending') await delay(900)
+            if (url.hash === '#mock-rejected') throw new Error(translatePlayground('Example link failed'))
+            capturedLink.value = url.hash ? translatePlayground('Example link captured') : url.href
         },
-        canShare: () => true,
+        canShare: () => shareSupported.value,
     },
 }
 </script>

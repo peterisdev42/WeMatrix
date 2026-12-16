@@ -5,7 +5,7 @@ Generated from the Widget Registry and FormField catalog. Run `npm run cdp:docs`
 Rows use the common Cell renderer or its SwipeCell wrapper. CollapsePanel provides the one native header Cell for `readonly-collapse`. Home account navigation alone can retain its Avatar.
 All Cell and SwipeCell rows use native card CellGroups and the group title prop. An Avatar goes on the right when a Cell has an icon. `avatarPosition` otherwise defaults to `left`. `tagPosition` defaults to `right`, and both Tag placements support wrapping multiple values.
 
-Each Widget requires `id`, `kind`, and one of `label` or `labelKey`. Common optional fields are `description`, `icon`, `visible`, `disabled`, and `disabledReason`. Open `/setting/debug/widgets?section=widget&scenario=<kind>` for a native example. The default row uses the listed fixture ID. The Preview theme row switches the example between light and dark. The block below the default row demonstrates its Skeleton for at least five seconds.
+Each Widget requires `id`, `kind`, and one of `label` or `labelKey`. Common optional fields are `description`, `icon`, `visible`, `disabled`, and `disabledReason`. Registry groups describe production metadata. The [Playground refinement SPEC](CDP-Playground-Refinement-SPEC.md) defines demo families, shared theme and Skeleton examples, and independent state coverage. The listed fixture IDs identify reusable Registry fixtures.
 
 ## Widgets
 

@@ -2,7 +2,7 @@
 
 | 属性 | 内容 |
 |---|---|
-| 规范版本 | 1.3 |
+| 规范版本 | 1.4 |
 | 日期 | 2026-12-15 |
 | 目标仓库 | `peterisdev42/WeMatrix` |
 | 调研基线 | `main` @ `1dc59b0bd8412f0c2cb9b54fc8205e549bdec2c3` |
@@ -228,7 +228,7 @@ CollapsePanel 内置 Cell 为唯一标题 Cell。只通过已核实的 `header`�
 
 ### 5.4 状态矩阵及组合封锁
 
-每个 kind 生成默认、有图标、有描述、长文本、浅/深色、适用 Skeleton fixture；值型 Widget 还必须覆盖有效值、空值（允许时）、禁用、只读、保存中、写入失败、取消（有编辑器时）、验证失败（有规则时）。操作型覆盖 disabled、pending、失败、成功；危险动作额外覆盖取消；Swipe 覆盖关闭、打开、切换、拖动取消、非触屏等价操作。只读类无写操作；`secret` 覆盖隐藏/显示/卸载清理；Collapse 覆盖收起/展开。Registry 明确为每一 kind 声明适用状态，不能全部套用同一个状态集合。对于未适用状态记录 N/A 原因。
+每个 kind 生成默认、有图标、有描述、长文本、浅/深色、适用 Skeleton fixture；值型 Widget 还必须覆盖有效值、空值（允许时）、禁用、只读、保存中、写入失败、取消（有编辑器时）、验证失败（有规则时）。操作型覆盖 disabled、pending、失败、成功；危险动作额外覆盖取消；Swipe 覆盖关闭、打开、切换、拖动取消、非触屏等价操作。只读类无写操作；`secret` 覆盖隐藏/显示/卸载清理；Collapse 覆盖收起/展开。Registry 明确为每一 kind 声明适用状态，不能全部套用同一个状态集合。对于未适用状态记录 N/A 原因。适用状态由独立测试矩阵验证。Playground 的控件特有变体、真实状态转换与共享演示按[专项 SPEC](CDP-Playground-Refinement-SPEC.md)编排。
 
 禁止矩阵（非穷尽示例，白名单以 §5.1–5.3 为准）：
 
@@ -247,7 +247,7 @@ CollapsePanel 内置 Cell 为唯一标题 Cell。只通过已核实的 `header`�
 
 ### 5.6 Registry 为唯一事实来源
 
-`widget/registry.ts` 导出冻结的 51 条规范定义，分别包含 kind、container、composition ID、配置 schema/type、value contract、event/commit、renderer、适用状态、Skeleton 模板、fixture factory、test IDs。配置不能覆盖 composition；内部映射不得有 default renderer。类型从封闭映射推导或使用穷尽性静态检查；Registry key 与 discriminated union 双向一致。运行时校验未知 kind、非法字段、错误类型、缺少绑定、重复 ID、不合法 action、无可访问名称。开发/测试 fail-fast，生产显示明确不可用且不执行操作；禁止静默回退。生成 `docs/cdp/widget-catalog.md`；Gallery 直接读取 Registry；测试以独立 SPEC oracle 验证完整组合，而不是只证明 Registry 与自身相等。
+`widget/registry.ts` 导出冻结的 51 条规范定义，分别包含 kind、container、composition ID、配置 schema/type、value contract、event/commit、renderer、适用状态、Skeleton 模板、fixture factory、test IDs。配置不能覆盖 composition；内部映射不得有 default renderer。类型从封闭映射推导或使用穷尽性静态检查；Registry key 与 discriminated union 双向一致。运行时校验未知 kind、非法字段、错误类型、缺少绑定、重复 ID、不合法 action、无可访问名称。开发/测试 fail-fast，生产显示明确不可用且不执行操作；禁止静默回退。由 Registry 生成 `docs/cdp/widget-catalog.md`。Playground 通过独立的显式 DemoCatalog 映射 Registry，可复用 Registry fixture。生产 group 和 states 分别保留其生产分组和状态适用性职责。测试以独立 SPEC oracle 验证完整组合。
 
 ## 6. Form — 固定编辑组合，不强行 Cell 化
 
@@ -347,34 +347,13 @@ FormField kind 是独立枚举，不得直接传 WidgetConfig，不能嵌套 Cel
 
 建立 `docs/cdp/settings-migration-inventory.md`（基线清单、迁移后清单、逐项测试）。所有普通设置可达路径、新旧业务绑定、条件显示、许可链接、调试页和子页必须 100% 对应。保留现有默认值、可达路由及 locale zh-CN/en-US 等现有语言；不要新增无需求的设置项。保留 AppHeader/VirtualList 在其他业务中的必要用途；删除已无消费者的旧普通设置组件和旧 Gallery 代码，保留 MCR 依赖清单。现有 MCR 测试必须通过；不能改测试预期以掩盖回归。
 
-## 9. CDP Playground（完整、由 CDP 自身生成）
+## 9. CDP Playground
 
-保留 `/setting/debug/widgets` 和 `widget-gallery` 兼容入口，页面可命名 CDP Playground。入口、分类子页、测试实例均由 CdpPage + Navbar + List + Registry 渲染；禁止单独写一个演示渲染器、直接拼 t-cell 演示、使用 VirtualList 或在生产业务状态上演示危险操作。示例使用可控 Mock service，不联网，不访问真实账户，不上传真实文件，不执行真实退出、删除、分享、下载；对于涉及浏览器 API 的例子使用受控测试 adapter。所有示例都有可复现的初值与重置方式。
+[Playground 专项 SPEC §3–§8](CDP-Playground-Refinement-SPEC.md#3-信息架构固定)规定目录、家族归属、语义示例、共享演示、表单、兼容路由和独立测试矩阵。保留 `/setting/debug/widgets` 与 `widget-gallery` 入口。所有页面由 CdpPage、原生 Navbar、TDesign List、原生 card CellGroup、注册 Widget 与允许的 Form block 组合。禁止自制渲染器、直接拼 t-cell 演示和 VirtualList。
 
-Navbar 目录及示例在当前页面原地更新，选中示例时 URL 和路由历史不变，点击反馈使用 Toast。入口和分类菜单无重置操作，Widget 详情可重置示例值与草稿。列表目录及示例保留可返回的历史，从示例返回列表目录。其他 Playground 内部跳转沿用 `replace`。列表示例提供足以滚动的内容，分别展示自动分页与手动加载更多，刷新示例以 `pullToRefresh: true` 启用原生 PullDownRefresh，顶部下拉超过阈值后重新加载全部远程区块并重置分页。专门的 Skeleton 示例至少展示五秒，各 Widget 详情的等待区位于默认示例下方，使用实际控件形状和布局。所有控件（包括调试控件、选项、原生弹层和状态提示）跟随应用语言设置，支持简体中文和英语。
+所有示例通过可控 Mock 与受控浏览器 adapter 使用安全本地数据。禁止访问真实账户或服务，以及真实上传、退出、删除、分享、下载或打开外部站点。可重置的详情通过 Navbar 唯一文字动作恢复初值、草稿和状态。一级和分类页面无重置动作。目录、选项、原生弹层和反馈跟随应用简体中文与英语设置。
 
-固定导航结构（分类入口都是 `navigation`）：
-
-```text
-CDP Playground
-  Navbar
-    Default / Text Action / Icon Action / Disabled / Pending / Pending Failure / Overflow Title
-  List
-    Static / Grouped / Remote / Paginated / Manual Pagination / Mixed / Multiple Data Sources
-    Skeleton / Empty / Initial Error / Pagination Error / Retry / Refresh
-  Widget Catalog
-    Information (8)
-    Input & Selection (23)
-    File, Navigation, Action, Swipe & Form (20)
-  Form
-    Dialog / Page / Swipe Page / Standalone Form Block / All FormFields (24)
-    Validation / Cross-field / Server Error / Dirty Back / Submit Pending
-  Runtime
-    Binding / Commit / Cancel / Error / Disabled / Readonly / Locale / Long Text
-    Swipe Gesture / Keyboard / Skeleton Layout
-```
-
-Registry 中每个 kind 的 fixture 均必须可在 Gallery 找到；展示每个适用状态、唯一组合与实际交互，不只展示静态截图。Text 至少无描述与带描述两个真实交互例；只读 collapse 至少纯文本和 label/value；Picker 单列与多列；Radio/Checkbox 单/多选；Calendar 日期/范围；DateTime 三种；Swipe 每种、闭合对齐、操作展开、危险确认；Form 三种入口与独立 block，所有 24 个 field kind；每个 Skeleton 模板和所有 remote 状态；混合页至少两个 remote block + static + group，验证独立 cursor。测试页面应有稳定 data-testid，不使用测试选择器作为业务规则。新增 Widget 没有示例或状态覆盖则验收失败。
+Navbar 目录和示例原地更新，保留 URL 和历史，点击反馈使用 Toast。List 示例有可返回的历史，其他内部跳转使用 `replace`，目录回退遵循专项规范。List 仍包含独立自动分页和手动加载示例、足够滚动的内容，以及至少两个独立 remote block 和静态、分组区块的混合示例。刷新页通过 `pullToRefresh: true` 启用原生下拉刷新并从首个游标重新加载各远程区块。S1–S6 真实占位集中展示至少五秒。稳定测试 ID 用于定位真实控件和行为。
 
 ## 10. Agent 指令与文档（强制交付）
 
@@ -409,7 +388,7 @@ Scope: all files under src/cdp and all CDP consumers, including adapters outside
 | G0 Inventory & API Audit | 基线 SHA、全部路由和 item、锁定 API 全量核验、独立测试基线；列出任何阻塞 | 不实现 Widget，不迁移 MCR |
 | G1 Contract | 封闭 51 Widget / 24 FormField 白名单、固定组合 oracle、强类型、Registry、非法配置校验、目录及依赖边界 | 不迁移普通设置 |
 | G2 Core | Navbar/List/Cell/SwipeCell/Form/runtime/Skeleton、所有 51 kind、所有 24 field、单元/组件测试 | 不迁移设置以掩盖核心缺陷 |
-| G3 Playground | 完整 Registry-driven Playground，所有 kind/state/网络/表单示例及 E2E | 不跳过不存在的组件或状态 |
+| G3 Playground | 按控件家族展示的 Playground，51/51 Widget、24/24 FormField、原有 Navbar/List 可达，独立 Test Matrix 和 E2E 完整 | 不跳过不存在的组件或状态 |
 | G4 Settings | 普通设置及对应子页/调试全迁移，旧路径清理，MCR 路由隔离，inventory 对应 | 不调整 MCR 业务契约 |
 | G5 Acceptance | 全部 §12 测试、文档、AGENTS、回归、最终报告，工作树状态及提交证据 | 不合并 main 或宣布未验证功能通过 |
 
@@ -439,7 +418,7 @@ Scope: all files under src/cdp and all CDP consumers, including adapters outside
 | A14 | Readonly | 所有只读 kind 正常；Collapse 展开/收起、长文本、label/value、无重复箭头 |
 | A15 | Form | 24 field kind 全量交互；dialog/page/swipe-page/form block；原生 required/格式/关联字段/异步错误；Navbar submit；dirty cancel；提交一次 |
 | A16 | Runtime | 立即写入成功/失败回滚、编辑草稿确认/取消、页面草稿、权限失效、并发与错误反馈通过；简短成功提示不改变 Cell 布局 |
-| A17 | Playground | 51/51 Widget、24/24 FormField、所有适用状态有 fixture 和真实可达示例；无未登记展示；跟随应用中英文设置，Navbar 示例原地更新，列表示例可返回列表目录 |
+| A17R | Playground | 按[专项 SPEC §9.1](CDP-Playground-Refinement-SPEC.md)执行 P01–P12。51/51 Widget 与 24/24 FormField 真控件可达，独立验证 100% 适用状态及真实状态转换 |
 | A18 | Settings | G0 可达项及路由迁移覆盖率 100%；每项有 binding/测试；现有业务语义/语言/主题/许可/调试保持 |
 | A19 | MCR regression | 原有 MCR 单元、E2E、验收脚本保持通过；房间/空间/成员旧路由与行为不变；不新增 MCR→CDP 集成 |
 | A20 | Non-CDP regression | Timeline/房间/空间列表 VirtualList 保留；登录、聊天、导航回退相关现有测试通过 |
@@ -449,7 +428,7 @@ Scope: all files under src/cdp and all CDP consumers, including adapters outside
 | A24 | Scope | git diff 不涉及 CLA、许可变更、非必要依赖更新、MCR 业务修改或 Linux CI；遗留文件保留理由明确 |
 
 
-覆盖率：Registry key、FormField key、组合、可达普通设置项、适用状态 fixture 必须 100% 覆盖。CDP 核心 statements/lines/functions ≥ 90%，branches ≥ 85%；不准通过删分支、扩大 ignore、跳过失败测试达到阈值。视觉验收记录真实截图与测量；至少 375px 和 390px 移动 viewport、768px、深浅主题。不要凭文字宣布像素一致。
+覆盖率：Registry key、FormField key、组合、可达普通设置项、适用状态的测试或演示操作路径必须 100% 覆盖，允许复用 fixture 并验证动态转换。CDP 核心 statements/lines/functions ≥ 90%，branches ≥ 85%；不准通过删分支、扩大 ignore、跳过失败测试达到阈值。视觉验收记录真实截图与测量；至少 375px 和 390px 移动 viewport、768px、深浅主题。不要凭文字宣布像素一致。
 
 浏览器验收使用无头 Chromium。MCR 验收支持在 main 运行，调整浏览器和分支条件时保留所有非浏览器门禁、既有独立场景、单次运行、变异、模块图、业务与像素证据要求。按浏览器重复的同一断言只在 Chromium 执行。开发期间按受影响功能分组测试，最终验收执行全量规定脚本。
 
@@ -457,7 +436,7 @@ Scope: all files under src/cdp and all CDP consumers, including adapters outside
 
 ### 12.2 最终状态与报告
 
-`docs/cdp/acceptance-report.md` 包含基线/最终 SHA、变更文件、实际测试命令/退出码/日志路径、A01–A24 每项结果及证据、51/51 和 24/24 清单、迁移覆盖、遗留代码依赖图、未解决问题、执行环境、提交记录。`cdp:accept` 输出 JSON（每 gate/test `PASS|FAIL|BLOCKED|NOT_RUN`）及清晰汇总。失败、阻塞或未运行任一强制门禁即非 PASS。最终唯一成功标志 `CDP_ACCEPTANCE_PASS`；其他合法最终状态 `CDP_ACCEPTANCE_FAIL`、`BLOCKED_SPEC_CHANGE_REQUIRED`、`CDP_ACCEPTANCE_NOT_RUN`。不自动合并 main。
+`docs/cdp/acceptance-report.md` 包含基线/最终 SHA、变更文件、实际测试命令/退出码/日志路径、A01–A24 每项结果及证据（A17 由 A17R 替代）、51/51 和 24/24 清单、迁移覆盖、遗留代码依赖图、未解决问题、执行环境、提交记录。`cdp:accept` 输出 JSON（每 gate/test `PASS|FAIL|BLOCKED|NOT_RUN`）及清晰汇总。失败、阻塞或未运行任一强制门禁即非 PASS。最终唯一成功标志 `CDP_ACCEPTANCE_PASS`；其他合法最终状态 `CDP_ACCEPTANCE_FAIL`、`BLOCKED_SPEC_CHANGE_REQUIRED`、`CDP_ACCEPTANCE_NOT_RUN`。不自动合并 main。
 
 ## 13. 后续 MCR 任务（仅说明边界）
 

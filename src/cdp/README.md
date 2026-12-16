@@ -4,6 +4,10 @@ CDP definitions describe one Navbar, one List, and registered Widgets. Applicati
 
 Read the approved [SPEC](../../docs/cdp/CDP-Unification-SPEC.md), [generated catalog](../../docs/cdp/widget-catalog.md), and [agent rules](AGENTS.md) before changing the contract.
 
+## Playground
+
+The [Playground refinement SPEC](../../docs/cdp/CDP-Playground-Refinement-SPEC.md) defines 32 demo families across seven categories, shared runtime examples, and a separate branch of native FormItem examples. The production Registry supplies Widget contracts and reusable fixtures. The independent test matrix verifies applicable states through tests and observable interactions. Open the Playground from Settings → Debug → Widget Gallery.
+
 ## Public configuration
 
 Import CDP types and configuration validation from `@/cdp`. Page definitions use `PageConfig`, `NavbarConfig`, and an ordered list of `ListBlock` entries. Each `WidgetConfig` is a discriminated union. Form field kinds form a distinct union.

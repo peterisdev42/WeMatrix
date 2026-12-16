@@ -393,3 +393,32 @@ describe('local files and editor confirmation', () => {
         expect(submit).not.toHaveBeenCalled()
     })
 })
+
+const discardEditors = [
+    ['text', '.t-dialog', '.t-dialog button'],
+    ['password', '.t-dialog', '.t-dialog button'],
+    ['number', '.t-dialog', '.t-dialog button'],
+    ['textarea', '.cdp-textarea-sheet', '.cdp-textarea-sheet button'],
+    ['radio-group', '.cdp-selector', '.cdp-selector button'],
+    ['checkbox-group', '.cdp-selector', '.cdp-selector button'],
+    ['picker', '.t-picker', '.t-picker__cancel'],
+    ['tree-select', '.cdp-selector', '.cdp-selector button'],
+    ['color-picker', '.cdp-selector', '.cdp-selector button'],
+    ['date-picker', '.t-picker', '.t-picker__cancel'],
+    ['time-picker', '.t-picker', '.t-picker__cancel'],
+    ['datetime-picker', '.t-picker', '.t-picker__cancel'],
+    ['duration', '.t-picker', '.t-picker__cancel'],
+    ['file-upload', '.cdp-upload-editor', '.cdp-upload-editor button'],
+    ['image-upload', '.cdp-upload-editor', '.cdp-upload-editor button'],
+    ['avatar-upload', '.cdp-upload-editor', '.cdp-upload-editor button'],
+] as const
+it.each(discardEditors)('cancels %s from the native editor before calling its writer', async (kind, panel, button) => {
+    const write = vi.fn(async () => ({ ok: true as const }))
+    const fixture = widgetRegistry[kind].fixture('discard-fixture', { write })
+    const initial = fixture.binding.read()
+    await open(fixture)
+    expect(document.body.querySelector(panel)).toBeTruthy()
+    await click(button, 'cancel')
+    expect(write).not.toHaveBeenCalled()
+    expect(fixture.binding.read()).toEqual(initial)
+})

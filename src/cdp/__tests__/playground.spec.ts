@@ -1,10 +1,13 @@
 import { ref } from 'vue'
 import { expect, it } from 'vitest'
-import { assertPageConfig, isWidgetKind, widgetRegistry } from '../index'
+import { assertPageConfig, widgetRegistry } from '../index'
 import type { ListBlock, WidgetBinding, Scalar } from '../index'
 import { playgroundPage } from '../pages/playground/fixtures'
 import { resolveValue } from '../core/values'
-import { specWidgets } from './spec-oracle'
+import { specFields } from './spec-oracle'
+import { specPlaygroundFamilies, specPlaygroundFieldGroups, specPlaygroundSharedPages } from './playground-oracle'
+import { canonicalPlaygroundRoute, demoCatalog, parentPlaygroundRoute, sharedPages } from '../pages/playground/catalog'
+import { formFieldGroups } from '../pages/playground/forms'
 import { createFormFixture } from '../form/fixtures'
 
 const theme: WidgetBinding<Scalar> = { read: () => 'light', write: () => ({ ok: true }) }
@@ -13,31 +16,93 @@ function widgets(blocks: readonly ListBlock[]) {
     return blocks.flatMap((block) => (block.kind === 'static' || block.kind === 'group' ? [...block.widgets] : []))
 }
 
-it.each(specWidgets)('routes $kind and all its declared states through closed Playground configurations', ({ kind, skeleton }) => {
-    if (!isWidgetKind(kind)) throw new Error('Unregistered SPEC kind: ' + kind)
-    const entry = widgetRegistry[kind]
-    const config = playgroundPage('widget', kind, () => undefined, ref(0), ref('en'), theme)
+const page = (section: string, scenario = '') => playgroundPage(section, scenario, () => undefined, ref(0), ref('en'), theme)
+
+it('uses the approved order and unique primary home for every Widget kind', () => {
+    const topology = Object.fromEntries(demoCatalog.map(({ id, families }) => [id, Object.fromEntries(families.map((family) => [family.id, family.kinds]))]))
+    expect(Object.keys(topology)).toEqual(Object.keys(specPlaygroundFamilies))
+    expect(topology).toEqual(specPlaygroundFamilies)
+    for (const [category, families] of Object.entries(specPlaygroundFamilies)) {
+        expect(Object.keys(topology[category] ?? {})).toEqual(Object.keys(families))
+        const menu = page('category', category)
+        assertPageConfig(menu)
+        expect(menu.navbar.right).toBeUndefined()
+        expect(widgets(menu.blocks).map(({ id }) => id)).toEqual(Object.keys(families))
+    }
+})
+
+const families = Object.entries(specPlaygroundFamilies).flatMap(([category, families]) => Object.entries(families).map(([id, kinds]) => ({ category, id, kinds })))
+
+it.each(families)('renders valid native configurations and available primary kinds in $id', ({ category, id, kinds }) => {
+    const config = page('family', id)
     assertPageConfig(config)
-    const fixtures = widgets(config.blocks)
-    expect(fixtures.find((widget) => widget.id === entry.testId)?.kind).toBe(kind)
-    const directStates = entry.states.filter((state) => state !== 'light' && state !== 'dark' && state !== 'skeleton')
-    expect(fixtures.map(({ id }) => id)).toEqual(expect.arrayContaining(directStates.map((state) => (state === 'default' ? entry.testId : entry.testId + '-' + state))))
-    const themeRow = fixtures.find(({ id }) => id === 'preview-theme')
-    expect(themeRow).toMatchObject({
-        kind: 'action-sheet',
-        options: [
-            { id: 'light', value: 'light' },
-            { id: 'dark', value: 'dark' },
-        ],
-    })
-    expect(config.blocks.find((block) => block.kind === 'remote')).toMatchObject({
-        kind: 'remote',
-        rowKind: kind,
-        skeleton: { count: 2, layout: { template: skeleton } },
-    })
-    expect(fixtures.find(({ id }) => id === entry.testId + '-icon')).toHaveProperty('icon', 'edit')
-    expect(resolveValue(fixtures.find(({ id }) => id === entry.testId + '-description')?.description)).toBe('Description for this row')
-    expect(resolveValue(fixtures.find(({ id }) => id === entry.testId + '-long-text')?.label)).toContain('长中文')
+    const rows = widgets(config.blocks)
+    expect(rows.map(({ kind }) => kind)).toEqual(expect.arrayContaining([...kinds]))
+    expect(new Set(rows.map((row) => row.id)).size).toBe(rows.length)
+    expect(rows.map((row) => row.id)).not.toContain('preview-theme')
+    expect(rows.filter((row) => /-(icon|description|long-text|light|dark|skeleton|saving|success)$/u.test(row.id) && row.id !== 'cdp-text-with-editor-description')).toEqual([])
+    expect(config.blocks.every((block) => block.kind === 'group')).toBe(true)
+    for (const kind of kinds) {
+        expect(canonicalPlaygroundRoute('widget', kind)).toEqual({ section: 'family', scenario: id })
+    }
+    expect(parentPlaygroundRoute('family', id)).toEqual({ section: 'category', scenario: category })
+})
+
+it('validates shared pages and reaches all 24 real FormField kinds within the approved groups', () => {
+    expect(sharedPages.map(({ id }) => id)).toEqual(specPlaygroundSharedPages)
+    expect(formFieldGroups.map(({ kinds }) => kinds)).toEqual(specPlaygroundFieldGroups)
+    const actual = new Set<string>()
+    for (const { id } of formFieldGroups) {
+        const config = page('form', id)
+        assertPageConfig(config)
+        for (const block of config.blocks) {
+            if (block.kind === 'form') for (const field of block.form.fields) actual.add(field.kind)
+        }
+    }
+    expect([...actual].sort()).toEqual(specFields.map(({ kind }) => kind).sort())
+    for (const id of specPlaygroundSharedPages) assertPageConfig(page('shared', id))
+    for (const id of ['', 'composition', 'validation-submit', 'edit', 'swipe-edit', 'validation', 'cross-field', 'server-error', 'dirty-back', 'submit-pending']) assertPageConfig(page('form', id))
+    for (const id of ['', 'widgets', 'actions', 'navigation-result', 'list', 'navbar']) assertPageConfig(page(id))
+})
+
+it('replaces earlier category, runtime and field URLs and rejects unknown keys', () => {
+    expect(canonicalPlaygroundRoute('information', '')).toEqual({ section: 'category', scenario: 'information' })
+    for (const alias of ['input-selection', 'file-action-form']) {
+        expect(canonicalPlaygroundRoute(alias, '')).toEqual({ section: 'widgets', scenario: '' })
+    }
+    expect(canonicalPlaygroundRoute('runtime', 'keyboard')).toEqual({ section: 'family', scenario: 'swipe-cell' })
+    expect(canonicalPlaygroundRoute('runtime', 'locale')).toEqual({ section: 'shared', scenario: 'theme-locale' })
+    expect(canonicalPlaygroundRoute('form', 'all-formfields')).toEqual({ section: 'form', scenario: 'field-catalog' })
+    expect(canonicalPlaygroundRoute('widget', 'missing')).toEqual({ section: 'widgets', scenario: '' })
+    expect(canonicalPlaygroundRoute('family', 'missing')).toEqual({ section: 'widgets', scenario: '' })
+    expect(canonicalPlaygroundRoute('category', 'toString')).toEqual({ section: 'widgets', scenario: '' })
+})
+
+it('keeps slider modes, bounds, step and independent write counts in one family', async () => {
+    const rows = widgets(page('family', 'slider').blocks)
+    const single = rows.find((row) => row.id === 'cdp-slider')
+    const range = rows.find((row) => row.id === 'cdp-range-slider')
+    expect(single).toMatchObject({ kind: 'slider', min: 0, max: 100, step: 1 })
+    expect(range).toMatchObject({ kind: 'range-slider', min: 0, max: 100, step: 1 })
+    expect(rows.find((row) => row.id === 'cdp-slider-step')).toMatchObject({ step: 10 })
+    expect(rows.find((row) => row.id === 'cdp-slider-disabled')).toMatchObject({ disabled: true })
+    if (single?.kind !== 'slider' || range?.kind !== 'range-slider') throw new Error('Missing slider variants')
+    const signal = new AbortController().signal
+    expect(single.binding.read()).toBe(40)
+    expect(range.binding.read()).toEqual([20, 60])
+    await single.binding.write?.(75, signal)
+    expect(single.binding.read()).toBe(75)
+    expect(range.binding.read()).toEqual([20, 60])
+})
+
+it('shows the four actual status tones and distinct calendar and native time contracts', () => {
+    const status = widgets(page('family', 'status').blocks).flatMap((widget) => (widget.kind === 'status' ? [widget.binding.read().tone] : []))
+    expect(status).toEqual(['neutral', 'success', 'warning', 'error'])
+    const dateTime = widgets(page('family', 'datetime-picker').blocks)
+    expect(dateTime.map(({ kind }) => kind)).toEqual(['date-picker', 'time-picker', 'datetime-picker'])
+    expect(dateTime[0]).toMatchObject({ start: '2026/12/08', end: '2026/12/20' })
+    expect(dateTime[1]).not.toHaveProperty('start')
+    expect(dateTime[2]).toMatchObject({ start: '2026/12/08 09:15', end: '2026/12/20 11:45' })
 })
 
 it('localizes editable sample values until an edit commits and preserves option identities', async () => {

@@ -1,0 +1,109 @@
+import { createApp, h, ref } from 'vue'
+import { CdpPage, isWidgetKind, widgetRegistry } from '../index'
+import type { PageAdapters, PageConfig, RemoteBlock, WidgetConfig } from '../index'
+import { t } from '@/i18n'
+
+export function mountBrowserFixture(name: string, kind?: string) {
+    const root = document.createElement('div')
+    document.getElementById('app')?.setAttribute('hidden', '')
+    document.body.append(root)
+    let finish: (() => void) | undefined
+    let reject: (() => void) | undefined
+    let config: PageConfig
+    const base = { id: 'matrix-probe', navbar: { title: 'Native CDP test' } }
+    const actions = {
+        'fixture-action': { execute: () => ({ ok: true as const }) },
+        'fixture-submit': { kind: 'form' as const, execute: () => ({ ok: true as const }) },
+    }
+    const wait = (signal: AbortSignal) =>
+        new Promise<{ ok: true } | { ok: false; error: string }>((resolve) => {
+            const settle = (result: { ok: true } | { ok: false; error: string }) => {
+                signal.removeEventListener('abort', abort)
+                finish = undefined
+                reject = undefined
+                resolve(result)
+            }
+            const abort = () => settle({ ok: false, error: 'Canceled' })
+            signal.addEventListener('abort', abort, { once: true })
+            finish = () => settle({ ok: true })
+            reject = () => settle({ ok: false, error: 'Example write failed' })
+        })
+    const started = ref(0)
+    const calls = ref(0)
+    const adapters: PageAdapters = {
+        navigation: {
+            navigate: () => {
+                calls.value++
+            },
+            back: () => undefined,
+        },
+        browser: {
+            copy: async (value) => {
+                calls.value++
+                if (value === 'fail') throw new Error('Copy failed')
+            },
+            open: async () => {
+                calls.value++
+            },
+            canShare: () => true,
+        },
+        translate: t,
+    }
+    if (name === 'skeleton' && isWidgetKind(kind)) {
+        const entry = widgetRegistry[kind]
+        const description = entry.skeleton === 'S2' || entry.skeleton === 'S3' ? 'Example description' : undefined
+        const block = {
+            id: 'matrix-skeleton',
+            kind: 'remote',
+            rowKind: kind,
+            pagination: 'none',
+            skeleton: { count: 1, layout: { template: entry.skeleton, description: Boolean(description), avatar: entry.skeleton === 'S3' } },
+            source: {
+                async load({ signal }: { signal: AbortSignal }) {
+                    await wait(signal)
+                    return { items: [{ ...entry.fixture(entry.testId), description }], nextCursor: null }
+                },
+            },
+        } as RemoteBlock
+        config = { ...base, actions, blocks: [block] }
+    } else {
+        let rows: WidgetConfig[]
+        switch (name) {
+            case 'selector-write':
+                if (kind !== 'picker' && kind !== 'action-sheet') throw new Error('Invalid selector probe')
+                rows = [
+                    widgetRegistry[kind].fixture(widgetRegistry[kind].testId + '-saving', {
+                        async write(signal) {
+                            started.value++
+                            return wait(signal)
+                        },
+                    }),
+                ]
+                break
+            case 'information-layout': {
+                const wrap = 'A long tag wraps at narrow viewports'
+                const tags = [wrap, wrap + ' 2', wrap + ' 3', wrap + ' 4'].map((label) => ({ label, theme: 'primary' as const }))
+                rows = [
+                    { id: 'cdp-avatar-icon', kind: 'avatar', label: 'Leading icon', icon: 'edit', binding: { read: () => ({ fallback: 'A' }) } },
+                    { id: 'cdp-tags-right', kind: 'tag', label: 'Right tags', binding: { read: () => tags } },
+                    { id: 'cdp-tags-label', kind: 'tag', label: 'Title tags', tagPosition: 'label', binding: { read: () => tags } },
+                ]
+                break
+            }
+            case 'copy':
+                rows = [
+                    { ...widgetRegistry['copy-text'].fixture('cdp-copy-text-disabled'), disabled: true },
+                    { id: 'cdp-copy-text-error', kind: 'copy-text', label: 'Copy rejected', binding: { read: () => 'fail' } },
+                ]
+                break
+            case 'secret':
+                rows = [{ ...widgetRegistry.secret.fixture('cdp-secret-disabled'), disabled: true }]
+                break
+            default:
+                throw new Error('Unknown CDP browser fixture ' + name)
+        }
+        config = { ...base, actions, blocks: [{ kind: 'group', id: 'matrix-group', title: 'Native CDP fixtures', widgets: rows }] }
+    }
+    createApp({ render: () => h(CdpPage, { config, adapters }) }).mount(root)
+    return { finish: () => finish?.(), reject: () => reject?.(), count: () => calls.value, started: () => started.value }
+}

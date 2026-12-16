@@ -7,6 +7,8 @@ import { formFieldCatalog, isFormFieldKind } from '../form/catalog'
 import { createFormFixture } from '../form/fixtures'
 import { isWidgetKind, widgetRegistry } from '../widget/registry'
 import { specFields, specWidgets } from './spec-oracle'
+import { widgetStateCases } from './state-oracle'
+import { specPlaygroundFamilies, specPlaygroundFieldGroups } from './playground-oracle'
 
 const fixtureActions = {
     'fixture-action': { execute: () => ({ ok: true }) },
@@ -44,6 +46,24 @@ describe('CDP SPEC 1.1 registry', () => {
         expect(widgetRegistry.secret.states).toEqual(expect.arrayContaining(['hidden', 'shown', 'unmounted']))
         expect(widgetRegistry['readonly-collapse'].states).toEqual(expect.arrayContaining(['collapsed', 'expanded']))
         expect(widgetRegistry.readonly.states).not.toContain('saving')
+    })
+
+    it.each(widgetStateCases)('preserves the independent applicability inventory for $kind', ({ kind, states }) => {
+        if (!isWidgetKind(kind)) throw new Error('Invalid Widget in the state oracle: ' + kind)
+        expect([...widgetRegistry[kind].states].sort()).toEqual([...states].sort())
+    })
+
+    it('matches the refinement SPEC partition to the independent production contracts', () => {
+        const categories = Object.values(specPlaygroundFamilies)
+        const families = categories.flatMap((category) => Object.entries(category))
+        const widgetKinds = families.flatMap(([, kinds]) => [...kinds])
+        const fieldKinds = specPlaygroundFieldGroups.flatMap((group) => [...group])
+        expect(categories).toHaveLength(7)
+        expect(new Set(families.map(([id]) => id)).size).toBe(32)
+        expect(families).toHaveLength(32)
+        expect(widgetKinds.sort()).toEqual(specWidgets.map(({ kind }) => kind).sort())
+        expect(specPlaygroundFieldGroups).toHaveLength(4)
+        expect(fieldKinds.sort()).toEqual(specFields.map(({ kind }) => kind).sort())
     })
 
     it('registers 24 FormField combinations and builds a complete valid example', () => {
