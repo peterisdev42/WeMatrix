@@ -1,5 +1,6 @@
+import { widgetFixture, widgetFixtureId } from './widget-fixtures'
 import { ref, shallowRef } from 'vue'
-import { createFormFixture, fixtureOptions, widgetRegistry } from '@/cdp'
+import { createFormFixture, fixtureOptions } from '@/cdp'
 import type { DateRange, LocalText, NavigationTarget, Option, PageAction, Range, Scalar, StatusValue, TagValue, TreeOption, WidgetBinding, WidgetConfig, WidgetKind } from '@/cdp'
 import type { FamilyId } from './catalog'
 
@@ -93,8 +94,7 @@ const datetimeBounds = { start: '2026/12/08 09:15', end: '2026/12/20 11:45' }
 export function getFamilyDemos(id: FamilyId, context: DemoContext): DemoScenario[] {
     const { message, translate, actions, lifetime } = context
     const fixture = <K extends WidgetKind>(kind: K, suffix = '', behavior = {}) => {
-        const entry = widgetRegistry[kind]
-        const widget = entry.fixture(entry.testId + suffix, { translate, ...behavior })
+        const widget = widgetFixture(kind, widgetFixtureId(kind) + suffix, { translate, ...behavior })
         return { ...widget, label: widget.label ?? message(kind), labelKey: undefined }
     }
     const bind = <T>(value: T): WidgetBinding<T> => editable(() => value, translate)

@@ -166,6 +166,7 @@ export function canonicalPlaygroundRoute(section: string, scenario: string): Pla
                 case 'page':
                     return route(section, 'edit')
                 case 'composition':
+                case 'password-permission':
                 case 'field-catalog':
                 case 'fields-input':
                 case 'fields-direct':
@@ -206,7 +207,7 @@ export function parentPlaygroundRoute(section: string, scenario: string): Playgr
         case 'category':
             return route('widgets')
         case 'form':
-            if (['fields-input', 'fields-direct', 'fields-selectors', 'fields-file'].includes(scenario)) return route('form', 'field-catalog')
+            if (['fields-input', 'fields-direct', 'fields-selectors', 'fields-file', 'password-permission'].includes(scenario)) return route('form', 'field-catalog')
             if (scenario === 'edit') return route('family', 'form-entry')
             if (scenario === 'swipe-edit') return route('family', 'swipe-cell')
             if (['validation', 'cross-field', 'server-error', 'dirty-back', 'submit-pending'].includes(scenario)) return route('form', 'validation-submit')

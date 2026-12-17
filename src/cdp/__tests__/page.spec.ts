@@ -1,3 +1,4 @@
+import { widgetFixture, widgetFixtureId } from '../pages/playground/widget-fixtures'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 import { defineComponent, h, nextTick, ref } from 'vue'
@@ -6,7 +7,7 @@ import { PullDownRefresh } from 'tdesign-mobile-vue'
 import { assertPageConfig, CdpPage } from '../index'
 import type { FormData, FormWriteResult, PageAdapters, PageConfig, WidgetConfig } from '../index'
 import { createFormFixture } from '../form/fixtures'
-import { widgetRegistry } from '../widget/registry'
+import { isWidgetKind, widgetRegistry } from '../widget/registry'
 
 function adapters(): PageAdapters {
     return {
@@ -45,21 +46,31 @@ afterEach(() => {
 })
 
 describe('CDP real native components', () => {
-    it('mounts all 51 widgets through one List and a single Cell per entry', async () => {
-        const wrapper = show(page(Object.values(widgetRegistry).map((entry) => entry.fixture(entry.testId))))
+    it('mounts every registered Widget through one List and a single Cell per entry', async () => {
+        const wrapper = show(
+            page(
+                Object.keys(widgetRegistry)
+                    .filter(isWidgetKind)
+                    .map((kind) => widgetFixture(kind)),
+            ),
+        )
         await flushPromises()
         expect(wrapper.findAll('.t-navbar')).toHaveLength(1)
         expect(wrapper.findAll('.t-list')).toHaveLength(1)
-        expect(wrapper.findAll('[data-cdp-widget]')).toHaveLength(51)
-        expect(wrapper.findAll('.t-cell')).toHaveLength(51)
+        expect(wrapper.findAll('[data-cdp-widget]')).toHaveLength(Object.keys(widgetRegistry).length)
+        expect(wrapper.findAll('.t-cell')).toHaveLength(Object.keys(widgetRegistry).length)
         expect(wrapper.findAll('.t-swipe-cell')).toHaveLength(5)
         expect(wrapper.findAll('.t-collapse-panel')).toHaveLength(1)
         expect(wrapper.find('[data-cdp-widget="cdp-secret"]').text()).not.toContain('demo-only')
     })
 
     it('removes the native arrow and Collapse chevron for every disabled Widget and for read-only editors', async () => {
-        const disabledRows = Object.values(widgetRegistry).map((entry) => ({ ...entry.fixture('disabled-' + entry.testId), disabled: true }))
-        const readonlyRows = Object.values(widgetRegistry).map((entry) => entry.fixture('readonly-' + entry.testId, { readonly: true }))
+        const disabledRows = Object.keys(widgetRegistry)
+            .filter(isWidgetKind)
+            .map((kind) => ({ ...widgetFixture(kind, 'disabled-' + widgetFixtureId(kind)), disabled: true }))
+        const readonlyRows = Object.keys(widgetRegistry)
+            .filter(isWidgetKind)
+            .map((kind) => widgetFixture(kind, 'readonly-' + widgetFixtureId(kind), { readonly: true }))
         const wrapper = show(page([...disabledRows, ...readonlyRows]))
         await flushPromises()
         expect(wrapper.findAll('[data-cdp-widget^="disabled-"] .t-cell__right .t-icon-chevron-right')).toHaveLength(0)
@@ -84,8 +95,8 @@ describe('CDP real native components', () => {
     it('projects configured Avatars into the native trailing note and Tags after the native title', () => {
         const wrapper = show(
             page([
-                { ...widgetRegistry.avatar.fixture('right-avatar'), avatarPosition: 'right', description: 'Profile preview' },
-                { ...widgetRegistry.tag.fixture('label-tag'), tagPosition: 'label' },
+                { ...widgetFixture('avatar', 'right-avatar'), avatarPosition: 'right', description: 'Profile preview' },
+                { ...widgetFixture('tag', 'label-tag'), tagPosition: 'label' },
             ]),
         )
         const avatar = wrapper.get('[data-testid="right-avatar"]')
@@ -99,7 +110,7 @@ describe('CDP real native components', () => {
     it('shows wrapped Tag collections and places an Avatar after the label when a leading icon is present', () => {
         const wrapper = show(
             page([
-                { ...widgetRegistry.avatar.fixture('icon-avatar'), icon: 'user' },
+                { ...widgetFixture('avatar', 'icon-avatar'), icon: 'user' },
                 {
                     kind: 'tag',
                     id: 'tags',
@@ -309,7 +320,7 @@ describe('native editor compositions', () => {
     ] as const
 
     it.each(editors)('%s opens its registered TDesign control', async (kind, selector) => {
-        const node = show(page([widgetRegistry[kind].fixture('open')]))
+        const node = show(page([widgetFixture(kind, 'open')]))
         await node.get('.t-cell').trigger('click')
         await flushPromises()
         expect(document.body.querySelector(selector)).not.toBeNull()
@@ -559,7 +570,7 @@ it('passes the current Form draft to field-level native validators', async () =>
 
 it('submits a compact dialog Form locally and closes only after confirmed success', async () => {
     const submit = vi.fn<(data: FormData) => { ok: true }>(() => ({ ok: true }))
-    const widget = widgetRegistry['form-dialog'].fixture('compact')
+    const widget = widgetFixture('form-dialog', 'compact')
     const dependencies = adapters()
     const config: PageConfig = { ...page([widget]), actions: { 'fixture-submit': { kind: 'form', execute: submit } } }
     const wrapper = show(config, dependencies)
@@ -582,7 +593,7 @@ it('submits a compact dialog Form locally and closes only after confirmed succes
 it('copies a read-only value and hides a revealed secret when its entry becomes invisible', async () => {
     const visible = ref(true)
     const dependencies = adapters()
-    const wrapper = show(page([widgetRegistry['copy-text'].fixture('copy'), { ...widgetRegistry.secret.fixture('secret'), visible: () => visible.value }]), dependencies)
+    const wrapper = show(page([widgetFixture('copy-text', 'copy'), { ...widgetFixture('secret', 'secret'), visible: () => visible.value }]), dependencies)
     const copy = wrapper.get('[data-testid=copy] .t-cell')
     await copy.trigger('keydown', { key: 'Tab' })
     expect(dependencies.browser.copy).not.toHaveBeenCalled()
@@ -609,7 +620,7 @@ it('uses a Toast for copy failures and hides icons for unavailable actions', asy
         throw new Error('Clipboard denied')
     })
     const enabled = ref(true)
-    const wrapper = show(page([widgetRegistry['copy-text'].fixture('failing-copy'), { ...widgetRegistry['copy-text'].fixture('disabled-copy'), disabled: true }, { kind: 'copy-text', id: 'empty-copy', label: 'Empty copy', binding: { read: () => '' } }, { ...widgetRegistry.secret.fixture('secret'), disabled: () => !enabled.value }, widgetRegistry.secret.fixture('empty-secret', { empty: true })]), dependencies)
+    const wrapper = show(page([widgetFixture('copy-text', 'failing-copy'), { ...widgetFixture('copy-text', 'disabled-copy'), disabled: true }, { kind: 'copy-text', id: 'empty-copy', label: 'Empty copy', binding: { read: () => '' } }, { ...widgetFixture('secret', 'secret'), disabled: () => !enabled.value }, widgetFixture('secret', 'empty-secret', { empty: true })]), dependencies)
     const failedCopy = wrapper.get('[data-testid="failing-copy"]')
     await failedCopy.get('.t-cell').trigger('click')
     await flushPromises()
@@ -635,7 +646,7 @@ it('uses a Toast for copy failures and hides icons for unavailable actions', asy
 
 it('cancels a read-only change when a setting is disabled during a pending write', async () => {
     const disabled = ref(false)
-    const initial = widgetRegistry.text.fixture('pending-text')
+    const initial = widgetFixture('text', 'pending-text')
     let active: AbortSignal | undefined
     const write = vi.fn<NonNullable<typeof initial.binding.write>>((_value, signal) => {
         active = signal
@@ -658,7 +669,7 @@ it('cancels a read-only change when a setting is disabled during a pending write
 it('switches native swipe panels, blocks tap-through and offers the same action from the keyboard', async () => {
     const dependencies = adapters()
     const execute = vi.fn<() => { ok: true }>(() => ({ ok: true }))
-    const config = page([widgetRegistry['swipe-navigation'].fixture('left'), widgetRegistry['swipe-action'].fixture('right')])
+    const config = page([widgetFixture('swipe-navigation', 'left'), widgetFixture('swipe-action', 'right')])
     const wrapper = show({ ...config, actions: { ...config.actions, 'fixture-action': { execute } } }, dependencies)
     const left = wrapper.get('[data-testid=left]')
     const right = wrapper.get('[data-testid=right]')
@@ -705,7 +716,7 @@ it('switches native swipe panels, blocks tap-through and offers the same action 
 
 it('keeps the registered native SwipeCell when every action becomes unavailable', async () => {
     const available = ref(true)
-    const fixture = widgetRegistry['swipe-navigation'].fixture('swipe-permission')
+    const fixture = widgetFixture('swipe-navigation', 'swipe-permission')
     const dependencies = adapters()
     const config: PageConfig = {
         ...page([fixture]),
@@ -830,7 +841,7 @@ it('restarts every remote source at its first cursor for one pull-down refresh',
             source: {
                 async load({ cursor }: { cursor: string | null }) {
                     requests.push([id, cursor])
-                    return { items: [widgetRegistry.readonly.fixture(id + '-row')], nextCursor: 'next' }
+                    return { items: [widgetFixture('readonly', id + '-row')], nextCursor: 'next' }
                 },
             },
         }) as const
@@ -859,7 +870,7 @@ it('runs active native action rows and routes via the browser and navigation ada
     const config = page(
         ['copy-text', 'navigation', 'external-link', 'action', 'danger-action', 'secret', 'download', 'share'].flatMap((kind) => {
             const entry = Object.entries(widgetRegistry).find(([id]) => id === kind)?.[1]
-            return entry ? [entry.fixture(entry.testId)] : []
+            return entry && isWidgetKind(kind) ? [widgetFixture(kind)] : []
         }),
     )
     config.actions = { ...config.actions, 'fixture-action': { execute: action } }
@@ -919,7 +930,7 @@ it('keeps copy disabled when the browser adapter has no capability', async () =>
     const available = ref(false)
     const dependencies = adapters()
     dependencies.browser.canCopy = () => available.value
-    const wrapper = show(page([widgetRegistry['copy-text'].fixture('clipboard')]), dependencies)
+    const wrapper = show(page([widgetFixture('copy-text', 'clipboard')]), dependencies)
     const row = wrapper.get('[data-testid=clipboard] .t-cell')
     expect(row.attributes('aria-disabled')).toBe('true')
     expect(row.find('.t-cell__right-icon').exists()).toBe(false)
@@ -935,11 +946,11 @@ it('keeps copy disabled when the browser adapter has no capability', async () =>
 it('renders explicit Badge placement and native count overflow without making a display Cell actionable', () => {
     const wrapper = show(
         page([
-            { ...widgetRegistry.status.fixture('inline-badge'), badgePlacement: 'inline' },
-            { ...widgetRegistry.status.fixture('right-badge'), badgePlacement: 'trailing' },
-            { ...widgetRegistry.avatar.fixture('avatar-badge'), badge: { placement: 'avatar', count: 125, maxCount: 99 } },
-            { ...widgetRegistry.avatar.fixture('hidden-zero-badge'), badge: { placement: 'avatar', count: 0 } },
-            { ...widgetRegistry.avatar.fixture('shown-zero-badge'), badge: { placement: 'avatar', count: 0, showZero: true } },
+            { ...widgetFixture('status', 'inline-badge'), badgePlacement: 'inline' },
+            { ...widgetFixture('status', 'right-badge'), badgePlacement: 'trailing' },
+            { ...widgetFixture('avatar', 'avatar-badge'), badge: { placement: 'avatar', count: 125, maxCount: 99 } },
+            { ...widgetFixture('avatar', 'hidden-zero-badge'), badge: { placement: 'avatar', count: 0 } },
+            { ...widgetFixture('avatar', 'shown-zero-badge'), badge: { placement: 'avatar', count: 0, showZero: true } },
         ]),
     )
     expect(wrapper.find('[data-testid=inline-badge] .t-cell__title .t-badge').exists()).toBe(true)

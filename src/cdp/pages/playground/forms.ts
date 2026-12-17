@@ -104,17 +104,28 @@ export function formBlocks(scenario: string, config: PageConfig, context: DemoCo
                     }),
                 ),
             ]
+        case 'password-permission':
+            return [
+                fieldControls,
+                submit(
+                    withFieldState({
+                        id: 'password-permission',
+                        title: message('Password'),
+                        submitActionId: 'fixture-submit',
+                        initial: { allowed: 'sample-only', concealed: 'sample-only' },
+                        fields: [
+                            { kind: 'password', name: 'allowed', label: message('Password'), allowReveal: true },
+                            { kind: 'password', name: 'concealed', label: message('Password without reveal') },
+                        ],
+                    }),
+                    'Password',
+                ),
+            ]
         case 'composition':
             return [group('form-compositions', 'Composition', [link('form-entry', 'Dialog and page', 'family', 'form-entry'), link('swipe-page', 'Swipe page', 'family', 'swipe-cell')]), submit({ ...createFormFixture('playground-standalone', true, translate), description: message('Standalone form block') }, 'Composition')]
         case 'field-catalog':
             config.navbar.title = message('Field Catalog')
-            return [
-                group(
-                    'form-fields',
-                    'Field Catalog',
-                    formFieldGroups.map(({ id, title }) => link(id, title, 'form', id)),
-                ),
-            ]
+            return [group('form-fields', 'Field Catalog', [...formFieldGroups.map(({ id, title }) => link(id, title, 'form', id)), link('password-permission', 'Password reveal', 'form', 'password-permission')])]
         case 'validation-submit':
             config.navbar.title = message('Validation & Submit')
             return [

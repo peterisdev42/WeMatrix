@@ -1,7 +1,8 @@
+import { widgetFixture } from '../pages/playground/widget-fixtures'
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ref } from 'vue'
-import { CdpPage, widgetRegistry } from '../index'
+import { CdpPage } from '../index'
 import type { Option, PageAdapters, PageConfig, WidgetConfig } from '../index'
 
 const active = new Set<{ unmount: () => void }>()
@@ -55,8 +56,8 @@ afterEach(() => {
 
 describe('direct native controls', () => {
     it('writes native Stepper and Checkbox changes as numbers and booleans', async () => {
-        const stepper = widgetRegistry.stepper.fixture('steps')
-        const checkbox = widgetRegistry.checkbox.fixture('check')
+        const stepper = widgetFixture('stepper', 'steps')
+        const checkbox = widgetFixture('checkbox', 'check')
         const config: PageConfig = {
             id: 'direct-controls',
             navbar: { title: 'Controls' },
@@ -71,7 +72,7 @@ describe('direct native controls', () => {
     })
 
     it('skips disabled Segmented choices and only saves available choices from keyboard or click', async () => {
-        const fixture = widgetRegistry.segmented.fixture('segment')
+        const fixture = widgetFixture('segmented', 'segment')
         const widget: WidgetConfig<'segmented'> = {
             ...fixture,
             options: [
@@ -94,8 +95,8 @@ describe('direct native controls', () => {
     })
 
     it('clamps both RangeSlider thumbs and respects Rate half steps', async () => {
-        const range = widgetRegistry['range-slider'].fixture('range')
-        const rate = { ...widgetRegistry.rate.fixture('rating'), allowHalf: true }
+        const range = widgetFixture('range-slider', 'range')
+        const rate = { ...widgetFixture('rate', 'rating'), allowHalf: true }
         const wrapper = show(range, {
             blocks: [{ kind: 'static', id: 'main', widgets: [range, rate] }],
         })
@@ -123,7 +124,7 @@ describe('direct native controls', () => {
 describe('selector lifecycle and value round trips', () => {
     it('retains an unknown value after dynamic options change until the user picks a replacement', async () => {
         const options = ref<readonly Option[]>([{ id: 'automatic', label: 'Automatic', value: 'automatic' }])
-        const fixture = widgetRegistry['action-sheet'].fixture('dynamic')
+        const fixture = widgetFixture('action-sheet', 'dynamic')
         const widget: WidgetConfig<'action-sheet'> = { ...fixture, options: () => options.value }
         const wrapper = show(widget)
         expect(wrapper.get('.t-cell').text()).toContain('Automatic')
@@ -143,7 +144,7 @@ describe('selector lifecycle and value round trips', () => {
     })
 
     it('commits the selected Cascader leaf as its full path', async () => {
-        const widget = widgetRegistry.cascader.fixture('cascader')
+        const widget = widgetFixture('cascader', 'cascader')
         await open(widget)
         await click('.t-cascader__step', 'Team')
         await key('.t-cascader .t-radio__original[aria-label=Operations]', 'Enter')
@@ -151,7 +152,7 @@ describe('selector lifecycle and value round trips', () => {
     })
 
     it('selects a Calendar day and confirms it in the configured date format', async () => {
-        const widget = { ...widgetRegistry.calendar.fixture('calendar'), minDate: new Date(2026, 11, 1), maxDate: new Date(2026, 11, 31) }
+        const widget = { ...widgetFixture('calendar', 'calendar'), minDate: new Date(2026, 11, 1), maxDate: new Date(2026, 11, 31) }
         await open(widget)
         await key('.t-calendar__dates-item', 'Enter', '12')
         expect(widget.binding.read()).toBe('2026-12-11')
@@ -160,7 +161,7 @@ describe('selector lifecycle and value round trips', () => {
     })
 
     it('confirms both Calendar range endpoints only after selecting the second day', async () => {
-        const widget = { ...widgetRegistry['date-range'].fixture('calendar'), minDate: new Date(2026, 11, 1), maxDate: new Date(2026, 11, 31) }
+        const widget = { ...widgetFixture('date-range', 'calendar'), minDate: new Date(2026, 11, 1), maxDate: new Date(2026, 11, 31) }
         await open(widget)
         await key('.t-calendar__dates-item', 'Enter', '12')
         await key('.t-calendar__dates-item', 'Enter', '14')
@@ -170,7 +171,7 @@ describe('selector lifecycle and value round trips', () => {
     })
 
     it('writes a native ActionSheet selection immediately', async () => {
-        const { wrapper, widget } = await open(widgetRegistry['action-sheet'].fixture('editor'))
+        const { wrapper, widget } = await open(widgetFixture('action-sheet', 'editor'))
         expect(widget.binding.read()).toBe('automatic')
         await click('.t-action-sheet button, .t-action-sheet__item', 'Manual')
         expect(widget.binding.read()).toBe('manual')
@@ -182,7 +183,7 @@ describe('selector lifecycle and value round trips', () => {
         ['duration', 'Seconds'],
     ] as const)('confirms the displayed %s value from the native picker', async (kind, displayed) => {
         const write = vi.fn<(signal: AbortSignal) => Promise<{ ok: true }>>(async () => ({ ok: true }))
-        const fixture = widgetRegistry[kind].fixture('editor', { write })
+        const fixture = widgetFixture(kind, 'editor', { write })
         const initial = fixture.binding.read()
         await open(fixture)
         expect(element('.t-picker').textContent).toContain(displayed)
@@ -197,7 +198,7 @@ describe('selector lifecycle and value round trips', () => {
         ['datetime-picker', '2026-12-11 10:30'],
     ] as const)('round-trips a %s input through its native confirm event', async (kind, initial) => {
         const write = vi.fn<() => Promise<{ ok: true }>>(async () => ({ ok: true }))
-        const widget = widgetRegistry[kind].fixture('editor', { write })
+        const widget = widgetFixture(kind, 'editor', { write })
         await open(widget)
         expect(widget.binding.read()).toBe(initial)
         await key('.t-picker__confirm', 'Enter')
@@ -207,7 +208,7 @@ describe('selector lifecycle and value round trips', () => {
 
     it('saves a palette swatch only after confirming the Popup', async () => {
         const write = vi.fn<() => Promise<{ ok: true }>>(async () => ({ ok: true }))
-        const widget = widgetRegistry['color-picker'].fixture('editor', { write })
+        const widget = widgetFixture('color-picker', 'editor', { write })
         await open(widget)
         const swatch = element('.t-color-picker__swatches-inner')
         const color = swatch.style.backgroundColor
@@ -221,7 +222,7 @@ describe('selector lifecycle and value round trips', () => {
 
     it('discards a native time-picker cancellation and keeps the original time', async () => {
         const write = vi.fn<(signal: AbortSignal) => Promise<{ ok: true }>>(async () => ({ ok: true }))
-        const widget = widgetRegistry['time-picker'].fixture('time', { write })
+        const widget = widgetFixture('time-picker', 'time', { write })
         const { wrapper } = await open(widget)
         await key('.t-picker__cancel', 'Enter')
         expect(write).not.toHaveBeenCalled()
@@ -231,7 +232,7 @@ describe('selector lifecycle and value round trips', () => {
 
     it('discards an inline Checkbox draft with Escape before touching its binding', async () => {
         const write = vi.fn<() => Promise<{ ok: true }>>(async () => ({ ok: true }))
-        const widget = widgetRegistry['checkbox-group'].fixture('editor', { write })
+        const widget = widgetFixture('checkbox-group', 'editor', { write })
         const { wrapper } = await open(widget)
         await key('.t-checkbox[aria-label=Automatic]', ' ', 'Automatic')
         await key('.t-checkbox[aria-label=Automatic]', 'Escape')
@@ -241,7 +242,7 @@ describe('selector lifecycle and value round trips', () => {
     })
 
     it('cycles focus inside a native selection Popup and restores the opening Cell', async () => {
-        const widget = widgetRegistry['tree-select'].fixture('focus-radio')
+        const widget = widgetFixture('tree-select', 'focus-radio')
         const wrapper = show(widget)
         const opener = wrapper.get<HTMLElement>('.t-cell')
         opener.element.focus()
@@ -265,7 +266,7 @@ describe('selector lifecycle and value round trips', () => {
 
     it('confirms an intermediate TreeSelect path without changing it on cancel', async () => {
         const write = vi.fn<() => Promise<{ ok: true }>>(async () => ({ ok: true }))
-        const widget = widgetRegistry['tree-select'].fixture('editor', { write })
+        const widget = widgetFixture('tree-select', 'editor', { write })
         const { wrapper } = await open(widget)
         expect(element('.t-side-bar-item', 'Operations').getAttribute('role')).toBe('button')
         await key('.t-side-bar-item', 'Enter', 'Operations')
@@ -283,7 +284,7 @@ describe('selector lifecycle and value round trips', () => {
     it('preserves a simple text draft across validation errors until explicit cancel', async () => {
         const write = vi.fn<() => Promise<{ ok: true }>>(async () => ({ ok: true }))
         await open({
-            ...widgetRegistry.text.fixture('editor', { write }),
+            ...widgetFixture('text', 'editor', { write }),
             editor: { validate: (value: string) => (value.length < 2 ? 'Too short' : undefined) },
         })
         const input = element('.t-dialog input') as HTMLInputElement
@@ -307,7 +308,7 @@ describe('local files and editor confirmation', () => {
     }
 
     it('commits a single native file selection without opening an editor', async () => {
-        const widget = widgetRegistry['file-picker'].fixture('file-picker')
+        const widget = widgetFixture('file-picker', 'file-picker')
         const { wrapper } = await open(widget)
         const local = new File(['content'], 'report.txt', { type: 'text/plain' })
         expect(widget.binding.read()).toBeNull()
@@ -318,7 +319,7 @@ describe('local files and editor confirmation', () => {
 
     it('keeps a file staged until the Upload Popup confirms and discards replacement on cancel', async () => {
         const write = vi.fn<(signal: AbortSignal) => Promise<{ ok: true }>>(async () => ({ ok: true }))
-        const widget = { ...widgetRegistry['file-upload'].fixture('upload', { write }), maxSizeBytes: 32 }
+        const widget = { ...widgetFixture('file-upload', 'upload', { write }), maxSizeBytes: 32 }
         const { wrapper } = await open(widget)
         const local = new File(['first'], 'report.txt', { type: 'text/plain' })
         await choose('.t-upload input[type=file]', new File(['x'.repeat(33)], 'oversized.txt', { type: 'text/plain' }))
@@ -339,7 +340,7 @@ describe('local files and editor confirmation', () => {
 
     it('rejects an out-of-bounds Number before writing and accepts clearing the draft', async () => {
         const write = vi.fn<(signal: AbortSignal) => Promise<{ ok: true }>>(async () => ({ ok: true }))
-        const widget = { ...widgetRegistry.number.fixture('bounded', { write }), min: 0, max: 10 }
+        const widget = { ...widgetFixture('number', 'bounded', { write }), min: 0, max: 10 }
         await open(widget)
         const input = element('.t-dialog input') as HTMLInputElement
         input.value = '-1'
@@ -356,7 +357,7 @@ describe('local files and editor confirmation', () => {
 
     it('rejects a non-image file from the Avatar Upload without writing its binding', async () => {
         const write = vi.fn<(signal: AbortSignal) => Promise<{ ok: true }>>(async () => ({ ok: true }))
-        const widget = widgetRegistry['avatar-upload'].fixture('avatar', { write })
+        const widget = widgetFixture('avatar-upload', 'avatar', { write })
         await open(widget)
         await choose('.t-upload input[type=file]', new File(['plain text'], 'not-a-photo.txt', { type: 'text/plain' }))
         expect(element('.cdp-upload-editor [role=alert]').textContent).toBe('imageRequired')
@@ -386,7 +387,7 @@ describe('local files and editor confirmation', () => {
             ],
             actions: { save: { kind: 'form', execute: submit } },
         }
-        const wrapper = show(widgetRegistry.readonly.fixture('initial'), config)
+        const wrapper = show(widgetFixture('readonly', 'initial'), config)
         const files = ['a', 'b', 'c'].map((name) => new File([name], name + '.txt', { type: 'text/plain' }))
         await choose('.t-upload input[type=file]', ...files)
         expect(wrapper.get('[role=alert]').text()).toBe('tooManyFiles')
@@ -412,7 +413,7 @@ const discardEditors = [
 ] as const
 it.each(discardEditors)('cancels %s from the native editor before calling its writer', async (kind, panel, button) => {
     const write = vi.fn<() => Promise<{ ok: true }>>(async () => ({ ok: true }))
-    const fixture = widgetRegistry[kind].fixture('discard-fixture', { write })
+    const fixture = widgetFixture(kind, 'discard-fixture', { write })
     const initial = fixture.binding.read()
     await open(fixture)
     expect(document.body.querySelector(panel)).toBeTruthy()
@@ -426,7 +427,7 @@ it.each([
     ['checkbox-group', '.t-checkbox[aria-label=Automatic]', ['manual', 'automatic']],
 ] as const)('keeps %s inline and only calls its binding on confirmation', async (kind, choice, committed) => {
     const write = vi.fn<() => Promise<{ ok: true }>>(async () => ({ ok: true }))
-    const widget = widgetRegistry[kind].fixture('inline-choices', { write })
+    const widget = widgetFixture(kind, 'inline-choices', { write })
     const wrapper = show(widget)
     const group = wrapper.get('.t-cell__description .cdp-choice-group')
     expect(wrapper.find('.t-cell[role=button]').exists()).toBe(false)

@@ -1,7 +1,6 @@
 import { shallowRef } from 'vue'
-import { createFormFixture, fixtureOptions, fixtureTree, type FixtureTranslate } from '../form/fixtures'
-import type { DateRange, Range, Scalar, WidgetBinding } from '../core/values'
-import type { AvatarValue, CollapseValue, StatusValue, TagValue, WidgetConfig, WidgetKind } from './types'
+import { createFormFixture, fixtureOptions, fixtureTree } from '@/cdp'
+import type { AvatarValue, CollapseValue, DateRange, FixtureTranslate, Range, Scalar, StatusValue, TagValue, WidgetBinding, WidgetConfig, WidgetKind } from '@/cdp'
 
 const date = '2026-12-11'
 const december = { minDate: new Date(2026, 11, 1), maxDate: new Date(2026, 11, 31) }
@@ -109,4 +108,11 @@ export function widgetFixtures(behavior: FixtureBehavior = {}) {
         'form-page': (id) => ({ ...config(id, 'form-page', label('Form page')), target, form: createFormFixture(id + '-form', false, behavior.translate) }),
         'swipe-form-page': (id) => ({ ...config(id, 'swipe-form-page', label('Swipe form page')), target, form: createFormFixture(id + '-form', false, behavior.translate), ...swipe }),
     } satisfies { [K in WidgetKind]: (id: string) => WidgetConfig<K> }
+}
+
+export const widgetFixtureId = (kind: WidgetKind) => 'cdp-' + kind
+
+export function widgetFixture<K extends WidgetKind>(kind: K, id = widgetFixtureId(kind), behavior?: FixtureBehavior): WidgetConfig<K> {
+    const fixtures: { [Key in WidgetKind]: (id: string) => WidgetConfig<Key> } = widgetFixtures(behavior)
+    return fixtures[kind](id)
 }

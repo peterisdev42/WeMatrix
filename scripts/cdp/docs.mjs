@@ -4,7 +4,7 @@ import vue from '@vitejs/plugin-vue'
 import { verifyScenarioEvidence } from './scenario-evidence.mjs'
 import { renderInventory } from './inventory.mjs'
 import { createServer } from 'vite'
-import { renderCoverage, renderInteractiveCoverage } from './playground-coverage.mjs'
+import { renderCoverage, renderStateCoverage } from './playground-coverage.mjs'
 
 const server = await createServer({ configFile: false, plugins: [vue()], resolve: { alias: { '@': resolve('src') } }, optimizeDeps: { noDiscovery: true }, server: { middlewareMode: true, watch: null, ws: false } })
 
@@ -19,8 +19,11 @@ try {
     const { formFieldGroups } = await server.ssrLoadModule('/src/cdp/pages/playground/forms.ts')
     const { getFamilyDemos } = await server.ssrLoadModule('/src/cdp/pages/playground/family-demos.ts')
     const { playgroundPage } = await server.ssrLoadModule('/src/cdp/pages/playground/fixtures.ts')
-    const evidence = await verifyScenarioEvidence()
-    const inventory = renderInventory({ evidence, widgetRegistry, formFieldCatalog, formFieldPattern, demoCatalog, formFieldGroups, getFamilyDemos, playgroundPage })
+    const metadata = await server.ssrLoadModule('/src/cdp/pages/playground/scenario-evidence.ts')
+    const { widgetFixtureId } = await server.ssrLoadModule('/src/cdp/pages/playground/widget-fixtures.ts')
+    const { widgetStates, fieldStates, stateDecisions } = await server.ssrLoadModule('/src/cdp/pages/playground/state-catalog.ts')
+    const evidence = await verifyScenarioEvidence(metadata)
+    const inventory = renderInventory({ evidence, widgetRegistry, formFieldCatalog, formFieldPattern, demoCatalog, formFieldGroups, getFamilyDemos, playgroundPage, demoFixtureId: widgetFixtureId })
     const out = [
         '# CDP Widget Catalog',
         '',
@@ -29,15 +32,15 @@ try {
         'Rows use the common Cell renderer or its SwipeCell wrapper. CollapsePanel provides the one native header Cell for `readonly-collapse`. Home account navigation alone can retain its Avatar.',
         'All Cell and SwipeCell rows use native card CellGroups and the group title prop. An Avatar goes on the right when a Cell has an icon. `avatarPosition` otherwise defaults to `left`. Tags default to trailing placement and support inline placement. The original `tagPosition` spelling remains supported. Status Badge uses trailing or inline placement, and Avatar supports an attached native Badge.',
         '',
-        'Each Widget requires `id`, `kind`, and one of `label` or `labelKey`. Common optional fields are `description`, `icon`, `visible`, `disabled`, and `disabledReason`. Registry groups describe production metadata. The [unified SPEC](CDP-UI-Composition-and-Playground-Demo-SPEC.md) defines demo families, shared theme and Skeleton examples, and independent state coverage. The listed fixture IDs identify reusable Registry fixtures.',
+        'Each Widget requires `id`, `kind`, and one of `label` or `labelKey`. Common optional fields are `description`, `icon`, `visible`, `disabled`, and `disabledReason`. Registry groups describe production metadata. The [unified SPEC](CDP-UI-Composition-and-Playground-Demo-SPEC.md) defines demo families, shared theme and Skeleton examples,. [Playground coverage](playground-coverage.md) records state decisions outside the production Registry.',
         '',
         '## Widgets',
         '',
-        '| Kind | Pattern | Native composition | Value | Commit | Skeleton | Required | Optional | States | Fixture ID |',
-        '|---|---|---|---|---|---|---|---|---|---|',
+        '| Kind | Pattern | Native composition | Value | Commit | Skeleton | Required | Optional |',
+        '|---|---|---|---|---|---|---|---|',
         ...Object.entries(widgetRegistry).map(([kind, entry]) => '| ' + [
             kind, entry.pattern, entry.composition, entry.value, entry.commit, entry.skeleton,
-            entry.required.join(', '), entry.optional.join(', '), entry.states.join(', '), entry.testId,
+            entry.required.join(', '), entry.optional.join(', '),
         ].map(cell).join(' | ') + ' |'),
         '',
         '## Form fields',
@@ -63,28 +66,65 @@ try {
         '- Picker scalar values use stable options. External links use HTTP(S). Raw passwords stay out of notes and logs. A secret becomes visible only after explicit reveal and clears when its row leaves the page.',
         '',
     ].join('\n')
-    const { specPlaygroundFamilies, specPlaygroundFieldGroups, specPlaygroundSharedPages } = await server.ssrLoadModule('/src/cdp/__tests__/playground-oracle.ts')
-    const { widgetStateCases } = await server.ssrLoadModule('/src/cdp/__tests__/state-oracle.ts')
-    const { specFields } = await server.ssrLoadModule('/src/cdp/__tests__/spec-oracle.ts')
-    const { interactiveWidgetOracle, interactiveFieldOracle } = await server.ssrLoadModule('/src/cdp/__tests__/interactive-state-oracle.ts')
-    const { familyStateDemos } = await server.ssrLoadModule('/src/cdp/pages/playground/state-catalog.ts')
-    const interactive = renderInteractiveCoverage({
-        families: specPlaygroundFamilies,
-        fieldGroups: specPlaygroundFieldGroups,
-        widgetStates: interactiveWidgetOracle,
-        fieldStates: interactiveFieldOracle,
-        registry: widgetRegistry,
-        demoDefinitions: familyStateDemos,
+    const pages = new Map()
+    function page(section, scenario) {
+        const key = section + '/' + scenario
+        if (!pages.has(key)) pages.set(key, playgroundPage(section, scenario, () => {}, { value: 0 }, { value: 'en' }, { read: () => 'light' }))
+        return pages.get(key)
+    }
+    const sources = new Map()
+    const findWidgetScenario = (id, kind) => {
+        const staticScenario = inventory.scenarioDetails.get(id)
+        if (staticScenario?.kinds.has(kind)) return staticScenario
+        if (id === 'input/password-permission' && kind === 'password') return {
+            id, fixture: 'cdp-password, cdp-password-empty', interaction: 'Reveal with Space and select disabled/readonly from Preview availability', reset: 'Cancel and Reset example',
+        }
+        const [family, block] = id.split('/')
+        const rendered = page('family', family).blocks.find(({ id: candidate }) => candidate === block)
+        const availability = block === 'state-availability'
+        if (!rendered?.widgets || (!availability && block !== 'state-operations')) return
+        const primary = page('family', family).blocks.some(({ widgets }) => widgets?.some((widget) => widget.id === widgetFixtureId(kind) && widget.kind === kind))
+        if (!primary) return
+        return {
+            id,
+            fixture: widgetFixtureId(kind) + ' · ' + rendered.widgets.map(({ id }) => id).join(', '),
+            interaction: availability ? 'Choose the availability in the native ActionSheet, then attempt activation' : 'Hold the local operation, attempt the original control, then release or reject the active operation',
+            reset: 'Reset example',
+        }
+    }
+    const findFieldScenario = (id, kind) => {
+        const [section, name] = id.split('/')
+        if (section !== 'form' || !name) return
+        const fields = page(section, name).blocks.flatMap((block) => block.kind === 'form' ? block.form.fields : []).filter((field) => field.kind === kind)
+        if (!fields.length) return
+        return {
+            id, fixture: fields.map(({ name }) => name).join(', '),
+            interaction: name === 'password-permission' ? 'Reveal via keyboard, change the draft, switch availability, then discard' : 'Operate the named native FormItem and use Save or cancel to exercise the draft',
+            reset: 'Return to Field Catalog and reopen the group',
+        }
+    }
+    const widgets = await renderStateCoverage({
+        scope: 'Widget', profiles: widgetStates, entries: widgetRegistry, groups: demoCatalog.flatMap(({ families }) => families),
+        composition: (kind) => widgetRegistry[kind].composition, assertions: metadata.widgetProofs, stateDecisions, sources,
+        findScenario: findWidgetScenario, extraProofs: metadata.widgetAdditionalProofs,
     })
+    const fields = await renderStateCoverage({
+        scope: 'FormField', profiles: fieldStates, entries: formFieldCatalog, groups: formFieldGroups,
+        composition: (kind) => 'FormItem + ' + formFieldCatalog[kind][0], assertions: metadata.fieldProofs, stateDecisions, sources,
+        findScenario: findFieldScenario, extraProofs: metadata.fieldAdditionalProofs,
+    })
+    const interactive = renderCoverage([...widgets, ...fields])
+    const foundations = [
+        '## Shared foundation examples', '',
+        'Theme, localized layout and Skeleton checks are shared examples. Their assertions do not count as per-kind state evidence.', '',
+        ...Object.entries(metadata.sharedFoundationProofs).map(([scenario, title]) => `- \`${scenario}\` · [${title}](../../e2e/cdp-playground.spec.ts)`), '',
+    ].join('\n')
     const outputs = {
         'docs/cdp/widget-catalog.md': out,
-        'docs/cdp/playground-coverage.md': renderCoverage({
-            families: specPlaygroundFamilies,
-            fieldGroups: specPlaygroundFieldGroups,
-            sharedPages: specPlaygroundSharedPages,
-            widgetStates: widgetStateCases,
-            fields: specFields,
-        }) + '\n' + inventory + '\n' + interactive.markdown,
+        'docs/cdp/playground-coverage.md': '# CDP Playground coverage\n\n' + inventory.markdown + '\n' + foundations + '\n' + interactive.markdown,
+    }
+    if (process.env.CDP_STATE_PLAN_PATH) {
+        await writeFile(process.env.CDP_STATE_PLAN_PATH, JSON.stringify({ linked: interactive.linked, blocked: interactive.blocked }, null, 2) + '\n')
     }
     for (const [path, contents] of Object.entries(outputs)) {
         if (process.argv.includes('--check')) {
@@ -95,8 +135,8 @@ try {
             console.log('Generated ' + path)
         }
     }
-    if (process.argv.includes('--require-interactive') && (interactive.missingDemoReferences || interactive.missingAssertionReferences)) {
-        throw new Error(`CDP_INTERACTIVE_STATE_ACCEPTANCE_INCOMPLETE (${interactive.missingDemoReferences} missing demo references, ${interactive.missingAssertionReferences} missing assertion references)`)
+    if (process.argv.includes('--require-interactive') && interactive.blocked.length) {
+        throw new Error(`CDP_INTERACTIVE_STATE_ACCEPTANCE_INCOMPLETE (${interactive.blocked.length} applicable states lack verified scenario evidence)`)
     }
 } finally {
     await server.close()

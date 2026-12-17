@@ -1,6 +1,7 @@
+import { widgetFixture } from '../pages/playground/widget-fixtures'
 import { ref } from 'vue'
 import { expect, it } from 'vitest'
-import { assertPageConfig, widgetRegistry } from '../index'
+import { assertPageConfig } from '../index'
 import type { ListBlock, WidgetBinding, Scalar } from '../index'
 import { playgroundPage } from '../pages/playground/fixtures'
 import { resolveValue } from '../core/values'
@@ -108,9 +109,9 @@ it('shows the four actual status tones and distinct calendar and native time con
 it('localizes editable sample values until an edit commits and preserves option identities', async () => {
     const language = ref('zh')
     const translate = (text: string) => language.value + ' ' + text
-    const draft = widgetRegistry.text.fixture('localized-text', { translate })
-    const empty = widgetRegistry.text.fixture('localized-empty', { translate, empty: true })
-    const picker = widgetRegistry.picker.fixture('localized-picker', { translate })
+    const draft = widgetFixture('text', 'localized-text', { translate })
+    const empty = widgetFixture('text', 'localized-empty', { translate, empty: true })
+    const picker = widgetFixture('picker', 'localized-picker', { translate })
     expect(resolveValue(draft.label)).toBe('zh Text')
     expect(draft.binding.read()).toBe('zh Example')
     expect(empty.binding.read()).toBe('')

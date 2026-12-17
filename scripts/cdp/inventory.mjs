@@ -12,12 +12,13 @@ function ownership(groups, production, scope) {
     return owners
 }
 
-export function renderInventory({ widgetRegistry, formFieldCatalog, formFieldPattern, demoCatalog, formFieldGroups, getFamilyDemos, playgroundPage, evidence }) {
+export function renderInventory({ widgetRegistry, formFieldCatalog, formFieldPattern, demoCatalog, formFieldGroups, getFamilyDemos, playgroundPage, evidence, demoFixtureId }) {
     const categories = demoCatalog.flatMap(({ families }) => families)
     const widgetOwners = ownership(categories, widgetRegistry, 'Widget')
     const fieldOwners = ownership(formFieldGroups, formFieldCatalog, 'FormField')
     const kindsByDemo = new Map()
     const scenariosByFamily = new Map()
+    const scenarioDetails = new Map()
     const context = {
         message: (text) => () => text,
         translate: (text) => text,
@@ -46,6 +47,12 @@ export function renderInventory({ widgetRegistry, formFieldCatalog, formFieldPat
             }
             if (!kinds.size) throw new Error(`Demo has no primary Widget: ${demoId}`)
             kindsByDemo.set(demoId, kinds)
+            scenarioDetails.set(demoId, {
+                id: demoId, kinds,
+                fixture: scenario.widgets.map(({ id }) => id).join(', '),
+                interaction: scenario.expected(),
+                reset: 'Reset example',
+            })
         }
     }
 
@@ -66,7 +73,7 @@ export function renderInventory({ widgetRegistry, formFieldCatalog, formFieldPat
         const demos = [...kindsByDemo].filter(([, kinds]) => kinds.has(kind)).map(([id]) => id)
         if (!entry.renderer || !entry.pattern || !entry.composition || !demos.length) throw new Error(`Missing Widget composition, renderer or demo: ${kind}`)
         patterns.add(entry.pattern)
-        return `| Widget | ${kind} | ${family} | ${entry.pattern} | ${entry.renderer} | ${demos.join(', ')} | ${entry.testId} |`
+        return `| Widget | ${kind} | ${family} | ${entry.pattern} | ${entry.renderer} | ${demos.join(', ')} | ${demoFixtureId(kind)} |`
     })
     const fields = Object.keys(formFieldCatalog).map((kind) => {
         const pattern = formFieldPattern(kind)
@@ -75,7 +82,7 @@ export function renderInventory({ widgetRegistry, formFieldCatalog, formFieldPat
         return `| FormField | ${kind} | ${fieldOwners.get(kind)} | ${pattern} | FormItem | ${formDemos.get(kind)} | ${kind} |`
     })
 
-    return [
+    const markdown = [
         '## Production inventory and visible scenarios',
         '',
         `${widgets.length} Widgets, ${fields.length} FormFields, ${categories.length} Widget families, ${formFieldGroups.length} FormField groups and ${patterns.size} composition patterns.`,
@@ -103,4 +110,5 @@ export function renderInventory({ widgetRegistry, formFieldCatalog, formFieldPat
         'Planned items without their own kind include generic Badge, standalone Radio, Sheet, upload list, media preview and retry action. Native Badge, Radio, Sheet, previews and retry are used within the compositions that require them.',
         '',
     ].join('\n')
+    return { markdown, scenarioDetails }
 }

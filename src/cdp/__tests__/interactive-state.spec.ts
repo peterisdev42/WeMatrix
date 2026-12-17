@@ -1,15 +1,15 @@
+import { widgetFixture } from '../pages/playground/widget-fixtures'
 import { flushPromises, mount } from '@vue/test-utils'
 import { computed, effectScope, ref, shallowRef } from 'vue'
 import { expect, it, vi } from 'vitest'
-import { assertPageConfig, CdpPage, widgetRegistry } from '../index'
+import { assertPageConfig, CdpPage } from '../index'
 import type { PageConfig, PageAdapters, WidgetConfig, WriteResult } from '../index'
 import { isDateRange, isFiles, isScalar, isSelection, useWidgetModel, type EditorValue } from '../widget/models'
 import { playgroundPage } from '../pages/playground/fixtures'
 import { createStateSession } from '../pages/playground/state-session'
 import { demoCatalog } from '../pages/playground/catalog'
-import { familyStateDemos } from '../pages/playground/state-catalog'
+import { familyStateDemos, widgetStates, fieldStates, demoStates, stateDecisions } from '../pages/playground/state-catalog'
 import { specFields, specWidgets } from './spec-oracle'
-import { interactiveFieldOracle, interactiveWidgetOracle } from './interactive-state-oracle'
 import CdpForm from '../form/CdpForm.vue'
 import CdpFormField from '../form/CdpFormField.vue'
 
@@ -26,7 +26,7 @@ const page = (widgets: WidgetConfig[], actions?: PageConfig['actions']): PageCon
     blocks: [{ id: 'widgets', kind: 'static', widgets }],
 })
 
-const unavailableKinds = (Object.keys(interactiveWidgetOracle) as (keyof typeof interactiveWidgetOracle)[]).filter((kind) => (interactiveWidgetOracle[kind] as readonly string[]).includes('unavailable')).map((kind) => ({ kind }))
+const unavailableKinds = (Object.keys(widgetStates) as (keyof typeof widgetStates)[]).filter((kind) => (widgetStates[kind].applicable as readonly string[]).includes('unavailable')).map((kind) => ({ kind }))
 it.each(unavailableKinds)('marks $kind unavailable and prevents pointer and keyboard activation on its live demo', async ({ kind }) => {
     const family = demoCatalog.flatMap((category) => [...category.families]).find((entry) => (entry.kinds as readonly string[]).includes(kind))
     if (!family) throw new Error('Missing family for ' + kind)
@@ -68,12 +68,12 @@ it.each(unavailableKinds)('marks $kind unavailable and prevents pointer and keyb
     }
 })
 
-it('includes each published kind in the independent applicability oracle and keeps demo references in their primary family', () => {
-    expect(Object.keys(interactiveWidgetOracle).sort()).toEqual(specWidgets.map(({ kind }) => kind).sort())
-    expect(Object.keys(interactiveFieldOracle).sort()).toEqual(specFields.map(({ kind }) => kind).sort())
+it('includes each published kind in the canonical applicability catalog and keeps demo references in their primary family', () => {
+    expect(Object.keys(widgetStates).sort()).toEqual(specWidgets.map(({ kind }) => kind).sort())
+    expect(Object.keys(fieldStates).sort()).toEqual(specFields.map(({ kind }) => kind).sort())
     for (const category of demoCatalog) {
         for (const family of category.families) {
-            for (const examples of Object.values(familyStateDemos[family.id])) {
+            for (const examples of Object.values(familyStateDemos(family.id))) {
                 for (const kind of examples) expect(family.kinds).toContain(kind)
             }
         }
@@ -88,7 +88,7 @@ it('shows a native loading indicator for the unresolved operation, suppresses du
                 complete = resolve
             }),
     )
-    const widget = widgetRegistry.action.fixture('pending')
+    const widget = widgetFixture('action', 'pending')
     const wrapper = mount(CdpPage, {
         attachTo: document.body,
         props: {
@@ -122,7 +122,7 @@ it('shows a native loading indicator for the unresolved operation, suppresses du
 
 it('cancels the old writer when a row rebinds under the same ID', async () => {
     let settle: (outcome: WriteResult) => void = () => undefined
-    const first = widgetRegistry.text.fixture('persistent-id', {
+    const first = widgetFixture('text', 'persistent-id', {
         write: () =>
             new Promise<WriteResult>((resolve) => {
                 settle = resolve
@@ -164,10 +164,10 @@ it('cancels the old writer when a row rebinds under the same ID', async () => {
 
 it('distinguishes disabled, unavailable and read-only values while rejecting all three activation attempts', async () => {
     const rows = [
-        { ...widgetRegistry.text.fixture('disabled'), disabled: true, disabledReason: 'Disabled locally' },
-        widgetRegistry.text.fixture('readonly', { readonly: true }),
+        { ...widgetFixture('text', 'disabled'), disabled: true, disabledReason: 'Disabled locally' },
+        widgetFixture('text', 'readonly', { readonly: true }),
         {
-            ...widgetRegistry.text.fixture('unavailable'),
+            ...widgetFixture('text', 'unavailable'),
             binding: { read: () => 'Existing value', available: false, write: () => ({ ok: true as const }) },
         },
     ]
@@ -191,8 +191,8 @@ it('distinguishes disabled, unavailable and read-only values while rejecting all
 
 it('renders an unselected single and range Calendar with an actionable placeholder and no selected value', () => {
     const rows = [
-        { ...widgetRegistry.calendar.fixture('blank-calendar'), binding: { read: () => '', write: () => ({ ok: true as const }) } },
-        { ...widgetRegistry['date-range'].fixture('blank-range'), binding: { read: () => ({ start: '', end: '' }), write: () => ({ ok: true as const }) } },
+        { ...widgetFixture('calendar', 'blank-calendar'), binding: { read: () => '', write: () => ({ ok: true as const }) } },
+        { ...widgetFixture('date-range', 'blank-range'), binding: { read: () => ({ start: '', end: '' }), write: () => ({ ok: true as const }) } },
     ]
     const config = page(rows)
     assertPageConfig(config)
@@ -273,7 +273,7 @@ function editorValue(input: unknown): EditorValue {
     throw new Error('Invalid fixture write value')
 }
 
-it.each(demoCatalog.flatMap((category) => [...category.families]).filter((family) => 'availability' in familyStateDemos[family.id]))('applies the $id availability selection to the live family configuration', async (family) => {
+it.each(demoCatalog.flatMap((category) => [...category.families]).filter((family) => familyStateDemos(family.id).availability.length > 0))('applies the $id availability selection to the live family configuration', async (family) => {
     const config = playgroundPage('family', family.id, () => undefined, ref(0), ref('en'), { read: () => 'light' })
     assertPageConfig(config)
     const rows = config.blocks.flatMap((block) => (block.kind === 'group' ? [...block.widgets] : []))
@@ -282,7 +282,7 @@ it.each(demoCatalog.flatMap((category) => [...category.families]).filter((family
     const signal = new AbortController().signal
     const selected = await control.binding.write?.('disabled', signal)
     expect(selected).toEqual({ ok: true })
-    const demos = familyStateDemos[family.id]
+    const demos = familyStateDemos(family.id)
     if (!('availability' in demos)) throw new Error('Missing availability kinds')
     for (const kind of demos.availability) {
         const row = rows.find(({ id }) => id === 'cdp-' + kind)
@@ -407,4 +407,62 @@ it.each([
         if (mounted) wrapper.unmount()
         lifetime.abort()
     }
+})
+
+it('keeps display content outside editing and async state controls', async () => {
+    const config = playgroundPage('family', 'read-only', () => undefined, ref(0), ref('en'), { read: () => 'light' })
+    const wrapper = mount(CdpPage, { props: { config, adapters } })
+    try {
+        const cell = wrapper.get('[data-cdp-widget="cdp-readonly"] .t-cell')
+        const before = cell.text()
+        expect(cell.attributes('role')).toBeUndefined()
+        await cell.trigger('click')
+        await cell.trigger('keydown', { key: 'Enter' })
+        expect(cell.text()).toBe(before)
+        expect(wrapper.find('[data-cdp-block="state-operations"]').exists()).toBe(false)
+        expect(wrapper.find('[aria-busy=true], input, textarea').exists()).toBe(false)
+    } finally {
+        wrapper.unmount()
+    }
+})
+
+it('updates a local Slider without creating a pending operation', async () => {
+    const config = playgroundPage('family', 'slider', () => undefined, ref(0), ref('en'), { read: () => 'light' })
+    const wrapper = mount(CdpPage, { props: { config, adapters } })
+    try {
+        await flushPromises()
+        const row = wrapper.get('[data-cdp-widget="cdp-slider"]')
+        await row.get('[role=slider]').trigger('keydown', { key: 'End' })
+        await flushPromises()
+        expect(row.get('.t-cell__note').text()).toBe('100')
+        expect(row.get('[role=slider]').attributes('aria-valuenow')).toBe('100')
+        expect(wrapper.find('[data-cdp-block="state-operations"], [aria-busy=true], [role=alert]').exists()).toBe(false)
+    } finally {
+        wrapper.unmount()
+    }
+})
+
+it('enumerates exact unique decisions for each kind and confines shared contexts to the foundation', () => {
+    const scopes = [
+        { profiles: widgetStates, kinds: specWidgets },
+        { profiles: fieldStates, kinds: specFields },
+    ] as const
+    for (const [index, { profiles, kinds }] of scopes.entries()) {
+        expect(Object.keys(profiles).sort()).toEqual(kinds.map(({ kind }) => kind).sort())
+        for (const [kind, profile] of Object.entries(profiles)) {
+            const decisions = stateDecisions(profile, kind, index === 0 ? 'widget' : 'field')
+            expect(decisions.map(({ state }) => state)).toEqual([...new Set(demoStates)])
+            expect(
+                decisions
+                    .filter(({ applicable }) => applicable)
+                    .map(({ state }) => state)
+                    .sort(),
+            ).toEqual([...profile.applicable].sort())
+            expect(decisions.filter((item) => !item.applicable).every(({ reason }) => reason.startsWith(kind) && reason.length > kind.length)).toBe(true)
+            expect(decisions.filter(({ applicable, state }) => applicable && ['light', 'dark', 'skeleton'].includes(state))).toEqual([])
+        }
+    }
+    expect(widgetStates.readonly.applicable).not.toContain('pending')
+    expect(widgetStates.slider.applicable).not.toContain('error')
+    expect(fieldStates.switch.applicable).not.toContain('retry')
 })

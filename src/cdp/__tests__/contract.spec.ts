@@ -1,3 +1,4 @@
+import { widgetFixture, widgetFixtureId } from '../pages/playground/widget-fixtures'
 import { h } from 'vue'
 import { describe, expect, it } from 'vitest'
 import { assertPageConfig } from '../index'
@@ -7,7 +8,6 @@ import { formFieldCatalog, isFormFieldKind } from '../form/catalog'
 import { createFormFixture } from '../form/fixtures'
 import { isWidgetKind, widgetRegistry } from '../widget/registry'
 import { specFields, specWidgets } from './spec-oracle'
-import { widgetStateCases } from './state-oracle'
 import { specPlaygroundFamilies, specPlaygroundFieldGroups } from './playground-oracle'
 
 const fixtureActions = {
@@ -33,23 +33,11 @@ describe('CDP SPEC 1.1 registry', () => {
             if (!isWidgetKind(kind)) throw new Error(kind)
             const entry = widgetRegistry[kind]
             expect(entry).toMatchObject(expected)
-            const example = entry.fixture(entry.testId)
-            expect(example).toMatchObject({ kind, id: entry.testId })
+            const example = widgetFixture(kind)
+            expect(example).toMatchObject({ kind, id: widgetFixtureId(kind) })
             expect(() => assertPageConfig(page([example]))).not.toThrow()
-            expect(entry.states).toEqual(expect.arrayContaining(['default', 'icon', 'description', 'long-text', 'light', 'dark', 'skeleton']))
-            expect(new Set(entry.states).size).toBe(entry.states.length)
-            const swipeStates = entry.container === 'swipe' ? ['swipe-open', 'swipe-switch', 'swipe-cancel', 'keyboard'] : []
-            const editStates = ['change', 'confirm', 'drag-end'].includes(entry.commit) && entry.renderer !== 'action' ? ['saving', 'error'] : []
-            expect(entry.states).toEqual(expect.arrayContaining([...swipeStates, ...editStates]))
+            expect(Object.keys(entry).sort()).toEqual(['commit', 'composition', 'container', 'group', 'optional', 'pattern', 'renderer', 'required', 'skeleton', 'value'])
         }
-        expect(widgetRegistry.secret.states).toEqual(expect.arrayContaining(['hidden', 'shown', 'unmounted']))
-        expect(widgetRegistry['readonly-collapse'].states).toEqual(expect.arrayContaining(['collapsed', 'expanded']))
-        expect(widgetRegistry.readonly.states).not.toContain('saving')
-    })
-
-    it.each(widgetStateCases)('preserves the independent applicability inventory for $kind', ({ kind, states }) => {
-        if (!isWidgetKind(kind)) throw new Error('Invalid Widget in the state oracle: ' + kind)
-        expect([...widgetRegistry[kind].states].sort()).toEqual([...states].sort())
     })
 
     it('matches the refinement SPEC partition to the independent production contracts', () => {
@@ -78,7 +66,7 @@ describe('CDP SPEC 1.1 registry', () => {
 })
 
 describe('CDP fail-closed configuration', () => {
-    const readonly = () => widgetRegistry.readonly.fixture('label')
+    const readonly = () => widgetFixture('readonly', 'label')
 
     it.each(['choice', 'editor', 'custom', 'radio', 'multi', 'cascade', 'tree', 'datetime', 'toString', 'swipe-form-dialog'])('rejects unregistered Widget kind %s', (kind) => {
         expect(() => assertPageConfig(page([{ ...readonly(), kind }]))).toThrow(/unknown Widget kind/)
@@ -89,7 +77,7 @@ describe('CDP fail-closed configuration', () => {
     })
 
     it.each(['switch', 'checkbox', 'slider', 'range-slider', 'segmented', 'picker', 'text', 'swipe-navigation'] as const)('rejects wrapping %s in an arbitrary SwipeCell', (kind) => {
-        const row = widgetRegistry[kind].fixture('row')
+        const row = widgetFixture(kind, 'row')
         expect(() => assertPageConfig(page([{ ...row, container: 'swipe' }]))).toThrow(/unknown property container/)
     })
 
@@ -122,7 +110,7 @@ describe('CDP fail-closed configuration', () => {
         expect(() => assertPageConfig(root({ ...initial, fields: [{ kind: 'text', name: 'text', label: 'Text', component: 'Cell' }] }))).toThrow(/unknown property component/)
         expect(() => assertPageConfig(root({ ...initial, initial: { ...initial.initial, text: 10 } }))).toThrow(/value does not match/)
         expect(() => assertPageConfig(root({ ...initial, submitActionId: 'fixture-action' }))).toThrow(/invalid action/)
-        expect(() => assertPageConfig(page([{ ...widgetRegistry['form-dialog'].fixture('dialog'), form: createFormFixture('complex') }]))).toThrow(/field count/)
+        expect(() => assertPageConfig(page([{ ...widgetFixture('form-dialog', 'dialog'), form: createFormFixture('complex') }]))).toThrow(/field count/)
         expect(() => assertPageConfig(root({ ...initial, rules: { text: [{ bypass: true }] } }))).toThrow(/unknown property bypass/)
     })
 
@@ -133,7 +121,7 @@ describe('CDP fail-closed configuration', () => {
         expect(() => assertPageConfig(page([], [{ ...config, skeleton: { count: 2, layout: { template: 'S5' } } }]))).toThrow(/differs/)
         const valid = page([], [{ ...config, skeleton: { count: 2, layout: { template: 'S1' } } }])
         assertPageConfig(valid)
-        expect(() => assertRemoteWidget(widgetRegistry.text.fixture('mixed'), 'readonly', valid)).toThrow(/expected readonly/)
+        expect(() => assertRemoteWidget(widgetFixture('text', 'mixed'), 'readonly', valid)).toThrow(/expected readonly/)
     })
 })
 

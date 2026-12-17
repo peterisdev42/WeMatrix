@@ -1,5 +1,5 @@
 import { ref } from 'vue'
-import type { ListBlock, PageAction, WidgetBinding, WidgetConfig, WidgetKind } from '@/cdp'
+import type { ListBlock, PageAction, WidgetBinding, WidgetConfig } from '@/cdp'
 import type { FamilyId } from './catalog'
 import { familyStateDemos } from './state-catalog'
 import { mockAvatar, readonlyRow, success, type DemoContext } from './family-demos'
@@ -19,7 +19,7 @@ function canMakeUnavailable(widget: WidgetConfig) {
 }
 
 export function familyStateController(id: FamilyId, rows: readonly WidgetConfig[], context: DemoContext, session: StateSession) {
-    const entry: { availability?: readonly WidgetKind[]; persistence?: readonly WidgetKind[]; adapter?: readonly WidgetKind[] } = familyStateDemos[id]
+    const entry = familyStateDemos(id)
     const availability = ref<Availability>('enabled')
     const variantControls: WidgetConfig[] = []
     const variant = ref('')
@@ -69,7 +69,7 @@ export function familyStateController(id: FamilyId, rows: readonly WidgetConfig[
             ['long', 'Long text'],
         ])
     const target = (widget: WidgetConfig) => widget.id === 'cdp-' + widget.kind
-    const affected = rows.filter((widget) => target(widget) && entry.availability?.includes(widget.kind))
+    const affected = rows.filter((widget) => target(widget) && entry.availability.includes(widget.kind))
     const choices: Availability[] = ['enabled', 'disabled']
     if (affected.some((widget) => 'binding' in widget && typeof widget.binding.write === 'function')) choices.push('readonly')
     if (affected.some((widget) => widget.kind === 'form-dialog')) choices.push('readonly', 'disabled-fields')
@@ -81,7 +81,7 @@ export function familyStateController(id: FamilyId, rows: readonly WidgetConfig[
         if ('form' in widget) actionIds.set(widget.form.submitActionId, widget.kind === 'form-dialog')
     }
 
-    const needsAsync = Boolean(entry.persistence?.length || entry.adapter?.length)
+    const needsAsync = Boolean(entry.persistence.length || entry.adapter.length)
     for (const [actionId, modal] of actionIds) {
         const base = context.actions[actionId]
         if (!base) continue
@@ -176,7 +176,7 @@ export function familyStateController(id: FamilyId, rows: readonly WidgetConfig[
         }
         if (!affected.includes(widget)) return widget
         const disabled = () => availability.value === 'disabled' || valueOf(widget.disabled, false)
-        const mock = Boolean(entry.persistence?.includes(widget.kind))
+        const mock = Boolean(entry.persistence.includes(widget.kind))
         const modal = !['switch', 'stepper', 'checkbox', 'radio-group', 'checkbox-group', 'file-picker'].includes(widget.kind)
         const props = { disabled }
         switch (widget.kind) {

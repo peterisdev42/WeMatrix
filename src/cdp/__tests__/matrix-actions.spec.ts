@@ -1,7 +1,8 @@
+import { widgetFixture } from '../pages/playground/widget-fixtures'
 import { flushPromises, mount } from '@vue/test-utils'
 import { expect, it, vi } from 'vitest'
 import * as feedback from '@/feedback'
-import { CdpPage, widgetRegistry } from '../index'
+import { CdpPage } from '../index'
 import type { PageAdapters, PageConfig, WriteResult } from '../index'
 
 const cases = [
@@ -41,7 +42,7 @@ it.each(cases)('blocks repeats for %s while pending, then reports failure and re
     const config: PageConfig = {
         id: 'action-matrix',
         navbar: { title: 'Matrix probe' },
-        blocks: [{ kind: 'group', id: 'actions', title: 'Operation', widgets: [widgetRegistry[kind].fixture('probe')] }],
+        blocks: [{ kind: 'group', id: 'actions', title: 'Operation', widgets: [widgetFixture(kind, 'probe')] }],
         actions: {
             'fixture-action': { execute },
             'fixture-submit': { kind: 'form', execute: () => ({ ok: true }) },

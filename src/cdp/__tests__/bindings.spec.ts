@@ -1,3 +1,4 @@
+import { widgetFixture, widgetFixtureId } from '../pages/playground/widget-fixtures'
 import { describe, expect, it, vi } from 'vitest'
 import { computed, effectScope, shallowRef } from 'vue'
 import { isWidgetKind, widgetRegistry } from '../widget/registry'
@@ -5,21 +6,22 @@ import type { WidgetConfig } from '../index'
 import { isDateRange, isFiles, isScalar, isSelection, useWidgetModel } from '../widget/models'
 import type { EditorValue } from '../widget/models'
 import { encode, findOption, numericDraft, present, treeOptions, treePath } from '../widget/choices'
-import { widgetStateCases } from './state-oracle'
 
 function editorValue(value: unknown): EditorValue {
     if (isScalar(value) || isSelection(value) || isDateRange(value) || isFiles(value) || value === null || value instanceof File) return value
     throw new Error('Fixture did not expose a supported editor value')
 }
 
-const editableKinds = widgetStateCases.flatMap(({ kind, states }) => {
-    if (!states.includes('readonly') || !isWidgetKind(kind)) return []
-    return [[kind, widgetRegistry[kind]] as const]
-})
+const editableKinds = Object.keys(widgetRegistry)
+    .filter(isWidgetKind)
+    .filter((kind) => {
+        const fixture = widgetFixture(kind)
+        return 'binding' in fixture && typeof fixture.binding.write === 'function'
+    })
 describe('each editable Widget binding', () => {
-    it.each(editableKinds)('routes %s to the registered value writer and rejects a value from the wrong kind', async (_kind, entry) => {
+    it.each(editableKinds)('routes %s to the registered value writer and rejects a value from the wrong kind', async (kind) => {
         const write = vi.fn<(signal: AbortSignal) => Promise<{ ok: true }>>(async () => ({ ok: true }))
-        const fixture = entry.fixture(entry.testId, { write })
+        const fixture = widgetFixture(kind, widgetFixtureId(kind), { write })
         const scope = effectScope()
         const model = scope.run(() =>
             useWidgetModel(
@@ -41,8 +43,8 @@ describe('each editable Widget binding', () => {
         }
     })
 
-    it.each(editableKinds)('covers %s read-only, disabled, pending retry, failure rollback and late abort', async (_kind, entry) => {
-        const config = shallowRef(entry.fixture(entry.testId))
+    it.each(editableKinds)('covers %s read-only, disabled, pending retry, failure rollback and late abort', async (kind) => {
+        const config = shallowRef(widgetFixture(kind))
         const scope = effectScope()
         const model = scope.run(() =>
             useWidgetModel(
@@ -61,11 +63,11 @@ describe('each editable Widget binding', () => {
         )
         try {
             for (const behavior of [{ disabled: true }, { readonly: true }]) {
-                config.value = entry.fixture(entry.testId, { ...behavior, write: execute })
+                config.value = widgetFixture(kind, widgetFixtureId(kind), { ...behavior, write: execute })
                 expect(await model.commit(editorValue(model.value.value))).toEqual({ ok: false, error: 'cdp.unavailable' })
             }
             expect(execute).not.toHaveBeenCalled()
-            config.value = entry.fixture(entry.testId, { write: execute })
+            config.value = widgetFixture(kind, widgetFixtureId(kind), { write: execute })
             const initial = editorValue(model.value.value)
             const next = typeof initial === 'boolean' ? !initial : typeof initial === 'number' ? initial + 1 : typeof initial === 'string' ? 'matrix-value' : initial === null ? new File(['example'], 'example.txt') : initial instanceof File ? new File(['updated'], 'updated.txt') : Array.isArray(initial) ? (initial.slice(0, 1) as typeof initial) : { ...initial, end: '2026-12-20' }
             // A range slider retains both endpoints, and upload values contain only Files.
@@ -138,10 +140,11 @@ describe('each editable Widget binding', () => {
     })
 })
 
-const emptyCases = widgetStateCases.filter(({ states }) => states.includes('empty'))
+// These fixture inputs exercise the runtime's alternate serialized value shapes.
+const emptyCases = ['text', 'textarea', 'password', 'number', 'checkbox-group', 'picker', 'cascader', 'tree-select', 'duration', 'file-picker', 'file-upload', 'image-upload', 'avatar-upload'].map((kind) => ({ kind }))
 it.each(emptyCases)('uses the registered empty value shape for $kind', ({ kind }) => {
     if (!isWidgetKind(kind)) throw new Error('Invalid empty fixture kind: ' + kind)
-    const fixture = widgetRegistry[kind].fixture('empty-fixture', { empty: true })
+    const fixture = widgetFixture(kind, 'empty-fixture', { empty: true })
     if (!('binding' in fixture)) throw new Error('Missing binding for empty fixture: ' + kind)
     const value = fixture.binding.read()
     expect(['', null, 'array']).toContain(Array.isArray(value) && value.length === 0 ? 'array' : value)

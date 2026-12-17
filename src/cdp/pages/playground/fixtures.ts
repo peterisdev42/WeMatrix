@@ -1,3 +1,4 @@
+import { widgetFixture } from './widget-fixtures'
 import { familyStateController, operationController } from './state-controller'
 import { createStateSession, type StateSession } from './state-session'
 import { ref, shallowRef, type Ref } from 'vue'
@@ -61,7 +62,7 @@ function remote<K extends WidgetKind>(id: string, kind: K, scenario: RemoteScena
                         ? []
                         : Array.from({ length: rowCount }, (_, index) => {
                               const letter = String.fromCharCode(97 + index)
-                              const fixture = widgetRegistry[kind].fixture(`${id}-${cursor ?? 'first'}-${letter}`, { translate })
+                              const fixture = widgetFixture(kind, `${id}-${cursor ?? 'first'}-${letter}`, { translate })
                               const label = () => (kind === 'segmented' ? `${translate('Mode')} ${letter}` : `${/^[A-Z][1-6]$/u.test(id) ? id : translate(id.startsWith('skeleton-') ? 'Loaded row' : id)} ${translate(cursor ?? (updated ? 'refreshed' : 'first'))} ${letter}`)
                               return { ...fixture, labelKey: undefined, label, icon: layout.icon ? ('user' as const) : undefined, description: layout.description ? () => translate('Example description') : undefined }
                           })
@@ -291,7 +292,7 @@ export function playgroundPage(
                 break
             }
             const fixture = <K extends WidgetKind>(kind: K, id: string) => {
-                const widget = widgetRegistry[kind].fixture(id, { translate })
+                const widget = widgetFixture(kind, id, { translate })
                 return { ...widget, label: widget.label ?? message(kind), labelKey: undefined }
             }
             switch (shared.id) {
@@ -339,7 +340,7 @@ export function playgroundPage(
                     const writes = ref(0)
                     const fail = ref(false)
                     const label = message('Reject next write')
-                    const text = widgetRegistry.text.fixture('runtime-text', {
+                    const text = widgetFixture('text', 'runtime-text', {
                         translate,
                         async write() {
                             if (fail.value) {
@@ -361,7 +362,7 @@ export function playgroundPage(
                                 ),
                             },
                             text,
-                            { ...fixture('text', 'runtime-readonly'), label: message('Read-only text'), binding: { ...widgetRegistry.text.fixture('readonly-binding', { translate }).binding, readonly: true } },
+                            { ...fixture('text', 'runtime-readonly'), label: message('Read-only text'), binding: { ...widgetFixture('text', 'readonly-binding', { translate }).binding, readonly: true } },
                             { ...fixture('text', 'runtime-disabled'), label: message('Disabled input'), disabled: true, disabledReason: message('Example disabled setting') },
                             {
                                 id: 'reject-next-write',
@@ -435,7 +436,7 @@ export function playgroundPage(
                             { ...fixture('action', 'feedback-fail-update'), label: message('Reject next write'), actionId: 'feedback-next-failure' },
                             {
                                 ...fixture('text', 'feedback-text'),
-                                binding: widgetRegistry.text.fixture('feedback-text', {
+                                binding: widgetFixture('text', 'feedback-text', {
                                     translate,
                                     async write(signal) {
                                         await delay(900, signal)
@@ -457,7 +458,7 @@ export function playgroundPage(
             blocks.push(
                 group('actions', message('Actions'), [
                     {
-                        ...widgetRegistry['action-menu'].fixture('equivalent-actions', { translate }),
+                        ...widgetFixture('action-menu', 'equivalent-actions', { translate }),
                         actions: [
                             { actionId: 'fixture-action', label: message('Run example action') },
                             {

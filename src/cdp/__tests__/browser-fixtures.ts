@@ -1,3 +1,4 @@
+import { widgetFixture, widgetFixtureId } from '../pages/playground/widget-fixtures'
 import { createApp, h, ref } from 'vue'
 import { CdpPage, isWidgetKind, widgetRegistry } from '../index'
 import type { PageAdapters, PageConfig, RemoteBlock, WidgetConfig } from '../index'
@@ -61,7 +62,7 @@ export function mountBrowserFixture(name: string, kind?: string) {
             source: {
                 async load({ signal }: { signal: AbortSignal }) {
                     await wait(signal)
-                    return { items: [{ ...entry.fixture(entry.testId), description }], nextCursor: null }
+                    return { items: [{ ...widgetFixture(kind), description }], nextCursor: null }
                 },
             },
         } as RemoteBlock
@@ -72,7 +73,7 @@ export function mountBrowserFixture(name: string, kind?: string) {
             case 'selector-write':
                 if (kind !== 'picker' && kind !== 'action-sheet') throw new Error('Invalid selector probe')
                 rows = [
-                    widgetRegistry[kind].fixture(widgetRegistry[kind].testId + '-saving', {
+                    widgetFixture(kind, widgetFixtureId(kind) + '-saving', {
                         async write(signal) {
                             started.value++
                             return wait(signal)
@@ -92,12 +93,12 @@ export function mountBrowserFixture(name: string, kind?: string) {
             }
             case 'copy':
                 rows = [
-                    { ...widgetRegistry['copy-text'].fixture('cdp-copy-text-disabled'), disabled: true },
+                    { ...widgetFixture('copy-text', 'cdp-copy-text-disabled'), disabled: true },
                     { id: 'cdp-copy-text-error', kind: 'copy-text', label: 'Copy rejected', binding: { read: () => 'fail' } },
                 ]
                 break
             case 'secret':
-                rows = [{ ...widgetRegistry.secret.fixture('cdp-secret-disabled'), disabled: true }]
+                rows = [{ ...widgetFixture('secret', 'cdp-secret-disabled'), disabled: true }]
                 break
             default:
                 throw new Error('Unknown CDP browser fixture ' + name)

@@ -6,7 +6,7 @@ Read the approved [SPEC](../../docs/cdp/CDP-UI-Composition-and-Playground-Demo-S
 
 ## Playground
 
-Playground navigation is defined by the family catalog and FormField groups. The production Registry supplies Widget contracts and reusable fixtures. The [generated coverage report](../../docs/cdp/playground-coverage.md) links the registered kinds to their scenarios and independently maintained evidence. Open Playground from Settings → Debug → Widget Gallery.
+Playground navigation is defined by the family catalog and FormField groups. The production Registry supplies Widget contracts and composition metadata. Playground owns its fixtures, per-kind applicability and assertion references. The [generated coverage report](../../docs/cdp/playground-coverage.md) links the registered kinds to their scenarios and independently maintained evidence. Open Playground from Settings → Debug → Widget Gallery.
 
 ## Public configuration
 
@@ -58,3 +58,5 @@ All forms use a native card CellGroup with native FormItem rows. Text and select
 - `npm run cdp:e2e -- cdp-playground.spec.ts --project=chromium --grep '<feature>'` runs a focused Playground group in headless Chromium. Use `cdp-settings.spec.ts` for the ordinary settings group.
 - `npm run test:e2e -- --project=chromium --grep '<feature>'` runs a focused application regression group in headless Chromium.
 - `npm run cdp:accept` runs the full acceptance sequence and writes the JSON report and command logs under `artifacts/cdp/acceptance/`.
+
+The macOS CDP workflow publishes a scoped evidence bundle and verifies its download. The original Widget geometry comparison requires a retained, verified Widget baseline. Missing baseline input is reported by the original gate.

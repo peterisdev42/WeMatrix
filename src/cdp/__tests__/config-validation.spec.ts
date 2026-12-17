@@ -1,5 +1,6 @@
+import { widgetFixture } from '../pages/playground/widget-fixtures'
 import { describe, expect, it } from 'vitest'
-import { assertPageConfig, widgetRegistry } from '../index'
+import { assertPageConfig } from '../index'
 import { createFormFixture } from '../form/fixtures'
 
 function config(blocks: readonly unknown[], navbar: unknown = { title: 'Title' }) {
@@ -13,13 +14,13 @@ function config(blocks: readonly unknown[], navbar: unknown = { title: 'Title' }
 
 const row = (widget: unknown) => config([{ id: 'rows', kind: 'static', widgets: [widget] }])
 const rowCases = [
-    [{ ...widgetRegistry.slider.fixture('slider'), min: 7, max: 3 }, 'min must not exceed max'],
-    [{ ...widgetRegistry.calendar.fixture('calendar'), minDate: new Date(2026, 11, 5), maxDate: new Date(2026, 11, 1) }, 'minDate must not exceed maxDate'],
-    [{ ...widgetRegistry.picker.fixture('picker'), columns: [] }, 'at least one column'],
-    [{ ...widgetRegistry.picker.fixture('picker'), columns: [null] }, 'expected an array'],
+    [{ ...widgetFixture('slider', 'slider'), min: 7, max: 3 }, 'min must not exceed max'],
+    [{ ...widgetFixture('calendar', 'calendar'), minDate: new Date(2026, 11, 5), maxDate: new Date(2026, 11, 1) }, 'minDate must not exceed maxDate'],
+    [{ ...widgetFixture('picker', 'picker'), columns: [] }, 'at least one column'],
+    [{ ...widgetFixture('picker', 'picker'), columns: [null] }, 'expected an array'],
     [
         {
-            ...widgetRegistry['action-sheet'].fixture('duplicate'),
+            ...widgetFixture('action-sheet', 'duplicate'),
             options: [
                 { id: 'first', value: 1, label: 'First' },
                 { id: 'second', value: 1, label: 'Second' },
@@ -29,7 +30,7 @@ const rowCases = [
     ],
     [
         {
-            ...widgetRegistry['action-sheet'].fixture('duplicate'),
+            ...widgetFixture('action-sheet', 'duplicate'),
             options: [
                 { id: 'same', value: 1, label: 'First' },
                 { id: 'same', value: 2, label: 'Second' },
@@ -37,16 +38,16 @@ const rowCases = [
         },
         'duplicate ID',
     ],
-    [{ ...widgetRegistry.cascader.fixture('tree'), options: [{ id: 'tree', label: 'Parent', value: 'tree', children: [4] }] }, 'expected an object'],
-    [{ ...widgetRegistry.tag.fixture('tag'), icon: 'fake-icon' }, 'invalid value'],
-    [{ ...widgetRegistry.tag.fixture('tag'), tagPosition: 'description' }, 'invalid value'],
-    [{ ...widgetRegistry.avatar.fixture('avatar'), avatarPosition: 'description' }, 'invalid value'],
-    [{ ...widgetRegistry.readonly.fixture('text'), tagPosition: 'label' }, 'tagPosition'],
-    [{ ...widgetRegistry.avatar.fixture('avatar'), tagPosition: 'right' }, 'tagPosition'],
-    [{ ...widgetRegistry.duration.fixture('duration'), units: [] }, 'at least one unit'],
+    [{ ...widgetFixture('cascader', 'tree'), options: [{ id: 'tree', label: 'Parent', value: 'tree', children: [4] }] }, 'expected an object'],
+    [{ ...widgetFixture('tag', 'tag'), icon: 'fake-icon' }, 'invalid value'],
+    [{ ...widgetFixture('tag', 'tag'), tagPosition: 'description' }, 'invalid value'],
+    [{ ...widgetFixture('avatar', 'avatar'), avatarPosition: 'description' }, 'invalid value'],
+    [{ ...widgetFixture('readonly', 'text'), tagPosition: 'label' }, 'tagPosition'],
+    [{ ...widgetFixture('avatar', 'avatar'), tagPosition: 'right' }, 'tagPosition'],
+    [{ ...widgetFixture('duration', 'duration'), units: [] }, 'at least one unit'],
     [
         {
-            ...widgetRegistry.duration.fixture('duration'),
+            ...widgetFixture('duration', 'duration'),
             units: [
                 { id: 'a', label: 'Second', milliseconds: 1000 },
                 { id: 'b', label: 'Thousand', milliseconds: 1000 },
@@ -54,11 +55,11 @@ const rowCases = [
         },
         'duplicate duration multiplier',
     ],
-    [{ ...widgetRegistry.duration.fixture('duration'), amounts: [-1, 0, 0] }, 'nonnegative amounts'],
-    [{ ...widgetRegistry.duration.fixture('duration'), units: [{ id: 'u', label: 'Unit', milliseconds: 0 }] }, 'invalid value'],
+    [{ ...widgetFixture('duration', 'duration'), amounts: [-1, 0, 0] }, 'nonnegative amounts'],
+    [{ ...widgetFixture('duration', 'duration'), units: [{ id: 'u', label: 'Unit', milliseconds: 0 }] }, 'invalid value'],
     [
         {
-            ...widgetRegistry['action-menu'].fixture('menu'),
+            ...widgetFixture('action-menu', 'menu'),
             actions: [
                 { actionId: 'fixture-action', label: 'Run' },
                 { actionId: 'fixture-action', label: 'Again' },
@@ -66,13 +67,13 @@ const rowCases = [
         },
         'duplicate ID',
     ],
-    [{ ...widgetRegistry['action-menu'].fixture('menu'), actions: [{ actionId: 'fixture-action', label: 'Run', confirmation: { title: 'Sure' } }] }, 'missing message'],
-    [{ ...widgetRegistry['avatar-upload'].fixture('avatar'), avatar: { src: '/preview.svg' } }, 'missing fallback'],
-    [{ ...widgetRegistry.navigation.fixture('route'), target: '//invalid.example/' }, 'internal route'],
-    [{ ...widgetRegistry.navigation.fixture('route'), target: { name: 'setting', params: { category: false } } }, 'invalid route parameter'],
-    [{ ...widgetRegistry.navigation.fixture('route'), accountAvatar: { fallback: 'A' } }, 'reserved for the Home account entry'],
-    [{ ...widgetRegistry['external-link'].fixture('invalid'), url: 'broken-address' }, 'HTTP(S)'],
-    [{ ...widgetRegistry['external-link'].fixture('invalid'), url: 'file:///test' }, 'HTTP(S)'],
+    [{ ...widgetFixture('action-menu', 'menu'), actions: [{ actionId: 'fixture-action', label: 'Run', confirmation: { title: 'Sure' } }] }, 'missing message'],
+    [{ ...widgetFixture('avatar-upload', 'avatar'), avatar: { src: '/preview.svg' } }, 'missing fallback'],
+    [{ ...widgetFixture('navigation', 'route'), target: '//invalid.example/' }, 'internal route'],
+    [{ ...widgetFixture('navigation', 'route'), target: { name: 'setting', params: { category: false } } }, 'invalid route parameter'],
+    [{ ...widgetFixture('navigation', 'route'), accountAvatar: { fallback: 'A' } }, 'reserved for the Home account entry'],
+    [{ ...widgetFixture('external-link', 'invalid'), url: 'broken-address' }, 'HTTP(S)'],
+    [{ ...widgetFixture('external-link', 'invalid'), url: 'file:///test' }, 'HTTP(S)'],
 ] as const
 
 describe('configuration diagnostics name the invalid native contract', () => {
@@ -131,7 +132,7 @@ describe('configuration diagnostics name the invalid native contract', () => {
 
     it('accepts configured Home account avatars only for the account route', () => {
         const avatar = () => ({ fallback: 'A', src: '/avatar.png' })
-        const base = { ...widgetRegistry.navigation.fixture('account'), accountAvatar: avatar }
+        const base = { ...widgetFixture('navigation', 'account'), accountAvatar: avatar }
         const home = (target: unknown) => ({ ...row({ ...base, target }), id: 'settings-home' })
         expect(() => assertPageConfig(home({ name: 'setting', params: { category: 'account' } }))).not.toThrow()
         expect(() => assertPageConfig(home('/setting/account'))).toThrow('reserved for the Home account entry')
@@ -154,7 +155,7 @@ describe('configuration diagnostics name the invalid native contract', () => {
         expect(() => assertPageConfig(config([block({ ...fixture, fields: [null] })]))).toThrow('unknown FormField kind')
         expect(() => assertPageConfig(config([block({ ...fixture, rules: { missing: [] } })]))).toThrow('rules reference unknown field')
         expect(() => assertPageConfig(config([block(readable), block(readable, 'alternate')]))).toThrow('one form submission domain')
-        const dialog = widgetRegistry['form-dialog'].fixture('dialog')
+        const dialog = widgetFixture('form-dialog', 'dialog')
         expect(() => assertPageConfig(row({ ...dialog, form: { ...readable, fields: [{ kind: 'textarea', name: 'email', label: 'Email' }] } }))).toThrow('requires an independent form page')
     })
 
@@ -163,8 +164,8 @@ describe('configuration diagnostics name the invalid native contract', () => {
         expect(() => assertPageConfig(config([{ id: 'block', kind: 'arbitrary' }]))).toThrow('unknown block kind')
         expect(() => assertPageConfig({ ...config([]), actions: [] })).toThrow('expected an action registry')
         expect(() => assertPageConfig(config([], { title: 'Title', back: {} }))).not.toThrow()
-        expect(() => assertPageConfig(row({ ...widgetRegistry.navigation.fixture('backslash'), target: '/\\example.com' }))).toThrow('internal route')
-        const external = widgetRegistry['external-link'].fixture('external')
+        expect(() => assertPageConfig(row({ ...widgetFixture('navigation', 'backslash'), target: '/\\example.com' }))).toThrow('internal route')
+        const external = widgetFixture('external-link', 'external')
         expect(() => assertPageConfig(row({ ...external, url: () => 'https://example.org/' }))).not.toThrow()
         expect(() => assertPageConfig(row({ ...external, url: 123 }))).toThrow('HTTP(S)')
     })
