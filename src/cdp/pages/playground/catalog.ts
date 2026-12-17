@@ -83,7 +83,7 @@ export const sharedPages = [
 ] as const
 
 export const navbarModes = ['Default', 'Text action', 'Icon action', 'Disabled', 'Pending', 'Pending failure', 'Overflow title'] as const
-export const listModes = ['Static', 'Grouped', 'Remote', 'Paginated', 'Manual pagination', 'Mixed', 'Multiple data sources', 'Skeleton', 'Empty', 'Initial error', 'Pagination error', 'Retry', 'Refresh'] as const
+export const listModes = ['Search', 'Static', 'Grouped', 'Remote', 'Paginated', 'Manual pagination', 'Mixed', 'Multiple data sources', 'Skeleton', 'Empty', 'Initial error', 'Pagination error', 'Retry', 'Refresh'] as const
 
 export const scenarioId = (title: string) => title.toLowerCase().replaceAll(' ', '-')
 

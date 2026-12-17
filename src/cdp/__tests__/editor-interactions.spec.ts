@@ -229,19 +229,19 @@ describe('selector lifecycle and value round trips', () => {
         expect(wrapper.get('.t-cell').text()).toContain('10:30')
     })
 
-    it('discards a Popup draft with Escape before touching its binding', async () => {
+    it('discards an inline Checkbox draft with Escape before touching its binding', async () => {
         const write = vi.fn<() => Promise<{ ok: true }>>(async () => ({ ok: true }))
         const widget = widgetRegistry['checkbox-group'].fixture('editor', { write })
         const { wrapper } = await open(widget)
         await key('.t-checkbox[aria-label=Automatic]', ' ', 'Automatic')
-        await key('.cdp-selector', 'Escape')
+        await key('.t-checkbox[aria-label=Automatic]', 'Escape')
         expect(write).not.toHaveBeenCalled()
         expect(wrapper.get('.t-cell').text()).toContain('Manual')
         expect(widget.binding.read()).toEqual(['manual'])
     })
 
     it('cycles focus inside a native selection Popup and restores the opening Cell', async () => {
-        const widget = widgetRegistry['radio-group'].fixture('focus-radio')
+        const widget = widgetRegistry['tree-select'].fixture('focus-radio')
         const wrapper = show(widget)
         const opener = wrapper.get<HTMLElement>('.t-cell')
         opener.element.focus()
@@ -257,9 +257,9 @@ describe('selector lifecycle and value round trips', () => {
         expect(document.activeElement).toBe(last)
         last.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true }))
         expect(document.activeElement).toBe(first)
-        await click('.t-radio', 'Manual')
+        await click('.t-side-bar-item', 'Operations')
         await click('.cdp-selector button', 'confirm')
-        expect(widget.binding.read()).toBe('manual')
+        expect(widget.binding.read()).toEqual(['operations'])
         expect(document.activeElement).toBe(opener.element)
     })
 
@@ -399,8 +399,6 @@ const discardEditors = [
     ['password', '.t-dialog', '.t-dialog button'],
     ['number', '.t-dialog', '.t-dialog button'],
     ['textarea', '.cdp-textarea-sheet', '.cdp-textarea-sheet button'],
-    ['radio-group', '.cdp-selector', '.cdp-selector button'],
-    ['checkbox-group', '.cdp-selector', '.cdp-selector button'],
     ['picker', '.t-picker', '.t-picker__cancel'],
     ['tree-select', '.cdp-selector', '.cdp-selector button'],
     ['color-picker', '.cdp-selector', '.cdp-selector button'],
@@ -421,4 +419,24 @@ it.each(discardEditors)('cancels %s from the native editor before calling its wr
     await click(button, 'cancel')
     expect(write).not.toHaveBeenCalled()
     expect(fixture.binding.read()).toEqual(initial)
+})
+
+it.each([
+    ['radio-group', 'input[aria-label=Manual]', 'manual'],
+    ['checkbox-group', '.t-checkbox[aria-label=Automatic]', ['manual', 'automatic']],
+] as const)('keeps %s inline and only calls its binding on confirmation', async (kind, choice, committed) => {
+    const write = vi.fn<() => Promise<{ ok: true }>>(async () => ({ ok: true }))
+    const widget = widgetRegistry[kind].fixture('inline-choices', { write })
+    const wrapper = show(widget)
+    const group = wrapper.get('.t-cell__description .cdp-choice-group')
+    expect(wrapper.find('.t-cell[role=button]').exists()).toBe(false)
+    expect(document.querySelector('.t-popup .cdp-choice-group')).toBeNull()
+    await group.get(choice).trigger('keydown', { key: ' ' })
+    expect(write).not.toHaveBeenCalled()
+    await click('.cdp-choice-group button', 'cancel')
+    expect(write).not.toHaveBeenCalled()
+    await group.get(choice).trigger('keydown', { key: ' ' })
+    await click('.cdp-choice-group button', 'confirm')
+    expect(write).toHaveBeenCalledTimes(1)
+    expect(widget.binding.read()).toEqual(committed)
 })

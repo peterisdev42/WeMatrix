@@ -1,5 +1,8 @@
 # WeMatrix CDP 验收报告
 
+> Historical reference. The [unified CDP UI Composition and Playground Demo SPEC](CDP-UI-Composition-and-Playground-Demo-SPEC.md) governs current composition and Playground acceptance. The original material is retained below.
+
+
 ## SPEC 1.3 控件交互与视觉复验
 
 - CDP 244 项单测通过。按既有核心覆盖率参数运行，语句 91.39%、分支 85.08%、函数 93.61%、行 94.45%，均达到门禁。

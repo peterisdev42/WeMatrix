@@ -1,5 +1,8 @@
 # CDP Playground 重构验收报告
 
+> Historical reference. The [unified CDP UI Composition and Playground Demo SPEC](CDP-UI-Composition-and-Playground-Demo-SPEC.md) governs current composition and Playground acceptance. The original material is retained below.
+
+
 **执行状态 `BLOCKED_SPEC_CHANGE_REQUIRED`**
 
 本地和 GitHub `main` 的开工基线为 `fb319d1afef199bc4d4c34e49413a7253ef37587`，开工时工作树干净。重构位于本地 `main` 工作树，尚未提交或推送。运行环境为 macOS 27.0 (26A428) arm64、Node 26.15.0、npm 11.21.3、TDesign Mobile Vue 1.17.2、Playwright 1.65.1，浏览器验收使用无头 Chromium。

@@ -166,6 +166,37 @@ export function playgroundPage(
             const sourceScenario = (['empty', 'initial-error', 'pagination-error', 'skeleton', 'refresh', 'retry'].includes(scenario) ? scenario : scenario === 'loading' ? 'skeleton' : 'ready') as RemoteScenario
             const rows = (id: string, caption: string, note: string, count: number) => Array.from({ length: count }, (_, index) => info(`${id}-${index + 1}`, () => `${translate(caption)} ${index + 1}`, message(note)))
             if (!scenario) blocks.push(group('list-cases', message('List examples'), cases('list', listModes, translate)))
+            if (scenario === 'search') {
+                config.navbar.title = message('Search')
+                config.search = { label: message('Search results') }
+                actions.reset = {
+                    execute: () => {
+                        reset()
+                        return result
+                    },
+                }
+                config.navbar.right = { kind: 'text', label: message('Reset example'), actionId: 'reset' }
+                blocks.push(operationController(context, session), {
+                    kind: 'remote',
+                    id: 'search-results',
+                    rowKind: 'readonly',
+                    pagination: 'cursor',
+                    paginationTrigger: 'manual',
+                    skeleton: { count: 3, layout: { template: 'S1' } },
+                    source: {
+                        async load({ query, cursor, signal }) {
+                            const outcome = await session.wait(signal)
+                            signal.throwIfAborted()
+                            if (!outcome.ok) throw new Error(outcome.error)
+                            const terms = ['Design', 'Research', 'Support', 'Planning'].filter((item) => translate(item).toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()))
+                            const start = cursor ? Number(cursor) : 0
+                            const items = terms.slice(start, start + 2).map((item) => info('search-' + item.toLowerCase(), message(item), message('Available')))
+                            return { items, nextCursor: terms.length > start + 2 ? String(start + 2) : null }
+                        },
+                    },
+                })
+                break
+            }
             if (scenario === 'static' || scenario === 'mixed') blocks.push({ id: 'static', kind: 'static', widgets: rows('static-row', 'Static row', 'Available while loading', scenario === 'static' ? 24 : 4) })
             if (scenario === 'grouped' || scenario === 'mixed') {
                 for (const index of [1, 2, 3]) {
@@ -237,7 +268,7 @@ export function playgroundPage(
                 session,
             )
             const scenarios = (phase?: (typeof demos)[number]['phase']) => demos.filter((demo) => demo.phase === phase).map((demo) => group(demo.id, demo.purpose, demo.widgets.map(states.apply)))
-            blocks.push(...scenarios(), ...states.blocks.filter(({ id }) => id === 'state-content' || id === 'state-availability'), ...scenarios('availability'), ...states.blocks.filter(({ id }) => id === 'state-operations'), ...scenarios('boundaries'))
+            blocks.push(...scenarios(), ...states.blocks.filter(({ id }) => id === 'state-content'), ...scenarios('boundaries'), ...scenarios('availability'), ...states.blocks.filter(({ id }) => id === 'state-availability' || id === 'state-operations'))
             break
         }
         case 'form':

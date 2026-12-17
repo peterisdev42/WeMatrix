@@ -15,6 +15,7 @@ export function useCdpAdapters(links = true): PageAdapters {
         },
         translate: (key) => t(key),
         browser: {
+            canCopy: () => typeof navigator.clipboard?.writeText === 'function',
             copy: (value) => navigator.clipboard.writeText(value),
             open: (url) => {
                 window.open(url.href, '_blank', 'noopener,noreferrer')

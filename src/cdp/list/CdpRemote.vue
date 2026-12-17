@@ -1,5 +1,5 @@
 <template>
-    <List ref="root" class="cdp-remote" :data-cdp-block="block.id" :async-loading="loading" @load-more="next" @scroll="onScroll">
+    <List ref="root" class="cdp-remote" :data-cdp-block="block.id" :async-loading="loading" :aria-busy="state === 'initial' || state === 'refresh' || state === 'paging' || undefined" @load-more="next" @scroll="onScroll">
         <CdpGroup v-if="state === 'initial' || rows.length" v-bind="block.group">
             <CdpSkeleton v-if="state === 'initial'" v-bind="block.skeleton" :row-kind="block.rowKind" />
             <WidgetRenderer v-for="row in rows" v-else :key="row.id" :widget="row" />
@@ -23,7 +23,7 @@ import type { RemoteBlock } from './types'
 const props = defineProps<{ block: RemoteBlock }>()
 const runtime = useRuntime()
 const t = (key: string) => runtime.adapters.value.translate(key)
-const { rows, state, canLoadMore, paginationFailed, next, retry, refresh } = useRemote(toRef(props, 'block'), runtime.config)
+const { rows, state, canLoadMore, paginationFailed, next, retry, refresh } = useRemote(toRef(props, 'block'), runtime.config, () => (runtime.config.value.search ? runtime.searchQuery.value : ''))
 defineExpose({ refresh })
 const emptyIcon = () => h(FileIcon, { 'aria-hidden': 'true' })
 const errorIcon = () => h(ErrorCircleIcon, { 'aria-hidden': 'true' })

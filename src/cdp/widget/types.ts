@@ -5,6 +5,7 @@ import type { ActionOption, Confirmation, NavigationTarget } from '../runtime/ac
 export type StatusValue = { label: string; tone: 'neutral' | 'success' | 'warning' | 'error' }
 export type TagValue = { label: string; theme: 'default' | 'primary' | 'warning' | 'danger' | 'success' }
 export type AvatarValue = { src?: string; fallback: string }
+export type AvatarBadge = { count: number; maxCount?: number; showZero?: boolean }
 export type CollapseValue = { text: string } | { items: readonly { label: string; value: string }[] }
 
 type Value<T> = { binding: WidgetBinding<T> }
@@ -33,12 +34,12 @@ interface WidgetOptions {
     'readonly-collapse': ReadonlyValue<CollapseValue> & { defaultExpanded?: boolean }
     'copy-text': ReadonlyValue<string>
     secret: ReadonlyValue<string>
-    status: ReadonlyValue<StatusValue>
-    tag: ReadonlyValue<TagValue | readonly TagValue[]> & { tagPosition?: 'right' | 'label' }
-    avatar: ReadonlyValue<AvatarValue> & AvatarPosition
+    status: ReadonlyValue<StatusValue> & { badgePlacement?: 'trailing' | 'inline' }
+    tag: ReadonlyValue<TagValue | readonly TagValue[]> & { tagPosition?: 'right' | 'label'; placement?: 'trailing' | 'inline' }
+    avatar: ReadonlyValue<AvatarValue> & AvatarPosition & { badge?: AvatarBadge & { placement: 'avatar' } }
     text: Edit<string>
     textarea: Edit<string>
-    password: Edit<string>
+    password: Value<string> & { editor?: Editor<string> & { allowReveal?: boolean } }
     number: Edit<number | null> & NumericLimits
     stepper: Value<number> & NumericLimits
     switch: Value<boolean>

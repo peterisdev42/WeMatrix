@@ -6,7 +6,7 @@ import type { PageConfig } from '../core/page'
 import type { WidgetConfig } from '../widget/types'
 import type { RemoteBlock } from './types'
 
-export function useRemote(block: Readonly<Ref<RemoteBlock>>, page: Readonly<Ref<PageConfig>>) {
+export function useRemote(block: Readonly<Ref<RemoteBlock>>, page: Readonly<Ref<PageConfig>>, searchQuery: () => string = () => '') {
     const rows = shallowRef<readonly WidgetConfig[]>([])
     const state = shallowRef<'initial' | 'refresh' | 'paging' | 'ready' | 'error'>('initial')
     const error = shallowRef<string>()
@@ -14,7 +14,7 @@ export function useRemote(block: Readonly<Ref<RemoteBlock>>, page: Readonly<Ref<
     let active: AbortController | undefined
     let requested = new Set<string>()
     let retrying: 'first' | 'next' = 'first'
-    const query = computed(() => resolveValue(block.value.query ?? ''))
+    const query = computed(() => resolveValue(block.value.query ?? searchQuery))
     const canLoadMore = computed(() => state.value === 'ready' && block.value.pagination === 'cursor' && cursor.value !== null)
 
     async function load(kind: 'first' | 'next') {
@@ -58,7 +58,8 @@ export function useRemote(block: Readonly<Ref<RemoteBlock>>, page: Readonly<Ref<
 
     watch(
         [query, () => resolveValue(block.value.refreshVersion ?? 0), () => block.value.source],
-        () => {
+        ([current], previous) => {
+            if (page.value.search && block.value.query === undefined && previous?.length && current !== previous[0]) rows.value = []
             void load('first')
         },
         { immediate: true },

@@ -1,5 +1,8 @@
 # WeMatrix Configuration-Driven Page System (CDP) — Unification SPEC
 
+> Historical reference. The [unified CDP UI Composition and Playground Demo SPEC](CDP-UI-Composition-and-Playground-Demo-SPEC.md) governs current composition and Playground acceptance. The original material is retained below.
+
+
 | 属性 | 内容 |
 |---|---|
 | 规范版本 | 1.4 |

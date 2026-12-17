@@ -2,11 +2,11 @@
 
 CDP definitions describe one Navbar, one List, and registered Widgets. Application adapters own navigation, locale, browser capabilities, and business operations. Core uses those interfaces without depending on Matrix services, stores, or MCR.
 
-Read the approved [SPEC](../../docs/cdp/CDP-Unification-SPEC.md), [generated catalog](../../docs/cdp/widget-catalog.md), and [agent rules](AGENTS.md) before changing the contract.
+Read the approved [SPEC](../../docs/cdp/CDP-UI-Composition-and-Playground-Demo-SPEC.md), [generated catalog](../../docs/cdp/widget-catalog.md), and [agent rules](AGENTS.md) before changing the contract.
 
 ## Playground
 
-The [Playground refinement SPEC](../../docs/cdp/CDP-Playground-Refinement-SPEC.md) defines 32 demo families across seven categories, shared runtime examples, and a separate branch of native FormItem examples. The production Registry supplies Widget contracts and reusable fixtures. The [interactive state coverage SPEC](../../docs/cdp/CDP-Interactive-State-Coverage-SPEC.md) defines applicable family states, deterministic mock operations, and the independent automated matrix. Open the Playground from Settings → Debug → Widget Gallery.
+Playground navigation is defined by the family catalog and FormField groups. The production Registry supplies Widget contracts and reusable fixtures. The [generated coverage report](../../docs/cdp/playground-coverage.md) links the registered kinds to their scenarios and independently maintained evidence. Open Playground from Settings → Debug → Widget Gallery.
 
 ## Public configuration
 
@@ -44,11 +44,11 @@ Remote blocks have a fixed row kind, a Skeleton layout, and a `DataSource` accep
 
 Set `pullToRefresh: true` on a page to enable native PullDownRefresh. Releasing past the pull threshold reloads every remote block from its first cursor. Set `navbar.back: false` for a Home Tab without a back button.
 
-Static, grouped, and remote rows use native cards. A group title is passed to the native CellGroup title prop. Use `avatarPosition: 'right'` on an Avatar Widget to move it from the leading image to the trailing note. A leading icon also moves the Avatar to the trailing note. In a row without a description, the Avatar and label share the same vertical center in either placement. Use `tagPosition: 'label'` on a Tag Widget to place it after the label. Its binding can return a single Tag or an array, and both placements wrap. The textarea Widget opens a bottom sheet at 75% of the usable viewport. Its handle can expand it to full height.
+Static, grouped, and remote rows use native cards. A group title is passed to the native CellGroup title prop. Use `avatarPosition: 'right'` on an Avatar Widget to move it from the leading image to the trailing note. A leading icon also moves the Avatar to the trailing note. In a row without a description, the Avatar and label share the same vertical center in either placement. Use `placement: 'inline'` on a Tag Widget to place it after the label. Its binding can return a single Tag or an array, and both placements wrap. The textarea Widget opens a bottom sheet at 75% of the usable viewport. Its handle can expand it to full height.
 
 Business bindings own the committed state. CDP owns editor drafts and prevents duplicate writes while a request is pending. Text Dialogs present validation and write errors in the editor description position. Textarea sheets and Cell operations use Toast for feedback. A failed write preserves the draft. Set a positive `editor.maxLength` on a textarea Widget to enable the character count. A value of 0 leaves it unrestricted. The Cell shows the first line. ColorPicker accepts a `swatchColors` array and displays a square color preview by the committed value. Date displays use slashes and write the existing canonical date format.
 
-All forms use a native card CellGroup with native FormItem rows. For a form page, keep its `FormConfig` alongside the CDP route definition and use it in the destination's `form` block. Associate the Navbar action with its `submitActionId`. Native custom validators receive the current draft as `context.formData` and the field name as `context.name`.
+All forms use a native card CellGroup with native FormItem rows. Text and selector fields use Cell inside FormItem. Multiline fields open a Sheet and apply the text to the Form draft on confirmation. Set `allowReveal: true` on a password FormField or Widget editor to allow password visibility. Use `search: { label }` on the page to render native Search above List. Remote blocks receive the page query by default and can provide their own query. For a form page, keep its `FormConfig` alongside the CDP route definition and use it in the destination's `form` block. Associate the Navbar action with its `submitActionId`. Native custom validators receive the current draft as `context.formData` and the field name as `context.name`.
 
 ## Verification
 

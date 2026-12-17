@@ -1,5 +1,22 @@
 # TDesign Mobile Vue 1.17.2 核验
 
+## Unified composition audit · TDesign Mobile Vue 1.17.2
+
+The locked package and application tests establish the following API behavior. [TDesign Mobile Vue overview](https://tdesign.tencent.com/mobile-vue/overview)
+
+| API | Locked package evidence and CDP use |
+|---|---|
+| Cell | `es/cell/cell.mjs` renders description content only for a nonempty result. CDP provides text through the prop and structured controls through the supported description slot. |
+| Input | `es/input/type.d.ts` defines `borderless`, `type="number"`, and `inputmode`. `es/input/input.mjs` renders the password icon unconditionally for `type="password"` and handles it through click. CDP uses a native password input and a keyboard-operable button gated by `allowReveal`. |
+| Sheet | Popup supports bottom placement and opened/close events. CDP owns resizable height, safe area, Escape, focus containment and restoration. The Form field owns the multiline draft. |
+| Search | `es/search/search.mjs` renders an internal search input and a pointer-only clear affordance. CDP attaches an accessible input name and keyboard activation to the native affordance. Remote queries use the existing List AbortSignal, pagination and retry. |
+| Slider | `es/slider/type.d.ts` defines `label` and `showExtremeValue`. CDP sets both to false and renders live value text in the Cell note. |
+| Radio and Checkbox | `es/radio/type.d.ts` accepts `icon="circle"`; `es/checkbox/type.d.ts` accepts `icon="rectangle"`. CDP uses native components inline. Standalone Widget groups retain confirm/cancel semantics. |
+| Badge and Avatar | `es/badge/type.d.ts` exposes `count`, `maxCount`, `showZero`, and dots. `es/avatar/type.d.ts` exposes `badgeProps`. CDP applies these to typed placements. |
+
+Earlier reviews below document historical composition decisions. The unified SPEC governs current behavior.
+
+
 ## 1.0 基线发现
 
 未修订的 1.0 G0 为 `BLOCKED_SPEC_CHANGE_REQUIRED`。基线和安装包均为 `tdesign-mobile-vue@1.17.2`，以 lockfile、安装包的 `es/index.d.ts`、`es/index.mjs`、组件声明和运行时代码为依据。探针使用 Chromium 加载安装包。基线设置探针走正常路由、演示登录和真实 DOM。探针成功表示复现结果与断言一致。

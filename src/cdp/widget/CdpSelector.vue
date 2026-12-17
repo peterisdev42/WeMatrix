@@ -8,21 +8,6 @@
         <section ref="content" class="cdp-selector" :class="{ 'cdp-selector--pending': pending }" role="dialog" aria-modal="true" :aria-label="title" :aria-busy="pending || undefined" tabindex="-1" @keydown="keyboard" @pointerup="pointerUp" @pointerdown="colorPointer" @pointermove="colorPointer" @pointercancel="colorPointer">
             <h2 v-if="withButtons">{{ title }}</h2>
             <Picker v-if="config.kind === 'picker' || config.kind === 'duration'" :title="title" :columns="columns.map((column) => column.map(present))" :value="selection" :cancel-btn="t('cdp.cancel')" :confirm-btn="t('cdp.confirm')" @confirm="pickerConfirm" @cancel="cancel" />
-            <RadioGroup
-                v-else-if="config.kind === 'radio-group'"
-                :value="selectedKey"
-                :disabled="pending"
-                @change="
-                    (key) => {
-                        draft = findOption(options, key)?.value
-                    }
-                "
-            >
-                <Radio v-for="option in options" :key="option.id" :label="resolveValue(option.label)" :disabled="resolveValue(option.disabled ?? false)" :value="encode(option.value)" />
-            </RadioGroup>
-            <CheckboxGroup v-else-if="config.kind === 'checkbox-group'" :value="selection" :disabled="pending" @change="selectionChange">
-                <Checkbox v-for="option in options" :key="option.id" icon="rectangle" :label="resolveValue(option.label)" :disabled="pending || resolveValue(option.disabled ?? false)" :value="encode(option.value)" role="checkbox" :aria-label="resolveValue(option.label)" :aria-checked="selection.includes(encode(option.value))" :aria-disabled="pending || resolveValue(option.disabled ?? false)" :tabindex="pending || resolveValue(option.disabled ?? false) ? -1 : 0" />
-            </CheckboxGroup>
             <TreeSelect v-else-if="config.kind === 'tree-select'" :options="treeNative" :value="selection" @change="treeChange" />
             <ColorPicker
                 v-else-if="config.kind === 'color-picker'"
@@ -45,7 +30,7 @@
 
 <script setup lang="ts">
 import { computed, h, nextTick, onUpdated, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { ActionSheet, Button, Calendar, Cascader, Checkbox, CheckboxGroup, ColorPicker, Picker, Popup, Radio, RadioGroup, TreeSelect } from 'tdesign-mobile-vue'
+import { ActionSheet, Button, Calendar, Cascader, ColorPicker, Picker, Popup, TreeSelect } from 'tdesign-mobile-vue'
 import { CheckIcon, LoadingIcon } from 'tdesign-icons-vue-next'
 import type { CalendarValue, TDate } from 'tdesign-mobile-vue/es/calendar/type'
 import type { TreeOptionData } from 'tdesign-mobile-vue/es/common'
@@ -55,13 +40,13 @@ import { resolveValue } from '../core/values'
 import type { FormFieldConfig } from '../form/types'
 import { useRuntime } from '../runtime/context'
 import { encode, findOption, present, treeOptions, treePath } from './choices'
-import { isDateRange, isNumber, isScalar, isSelection } from './models'
+import { isDateRange, isNumber, isSelection } from './models'
 import type { EditorValue } from './models'
 import type { WidgetConfig } from './types'
 import CdpDateTime from './CdpDateTime'
 import { enhanceNativeButtons, forwardNativePointer, isActionSheetSelection, nativeButtonKey, nativePickerPointer, wrapOverlayFocus } from './native-events'
 
-type Shared = 'radio-group' | 'checkbox-group' | 'picker' | 'tree-select' | 'cascader' | 'calendar' | 'date-range' | 'color-picker' | 'date-picker' | 'time-picker' | 'datetime-picker'
+type Shared = 'picker' | 'tree-select' | 'cascader' | 'calendar' | 'date-range' | 'color-picker' | 'date-picker' | 'time-picker' | 'datetime-picker'
 export type SelectorWidget = WidgetConfig<Shared | 'action-sheet' | 'duration'>
 export type SelectorField = FormFieldConfig<Shared>
 const props = withDefaults(defineProps<{ config: SelectorWidget | SelectorField; label: string; value: unknown; pending?: boolean; visible?: boolean }>(), { visible: true })
@@ -124,7 +109,7 @@ watch(
 
 const options = computed(() => {
     const config = props.config
-    return config.kind === 'action-sheet' || config.kind === 'radio-group' || config.kind === 'checkbox-group' ? resolveValue(config.options) : []
+    return config.kind === 'action-sheet' ? resolveValue(config.options) : []
 })
 const sheetItems = computed(() =>
     options.value.map((option) => ({
@@ -194,17 +179,6 @@ function commit(value: EditorValue) {
     if (!props.pending) emit('commit', value)
 }
 
-function selectionChange(keys: unknown) {
-    if (!Array.isArray(keys)) return
-    const values: Scalar[] = []
-    for (const key of keys) {
-        const value = findOption(options.value, key)?.value
-        if (value === undefined) return
-        values.push(value)
-    }
-    draft.value = values
-}
-
 function treeChange(selected: TreeSelectValue) {
     if (!Array.isArray(selected)) return
     const path = treePath(tree.value, selected)
@@ -222,10 +196,6 @@ function cascadeChange(selected: TreeOptionData[]) {
 function confirmSelection() {
     const value = draft.value
     switch (props.config.kind) {
-        case 'radio-group':
-            if (isScalar(value) && findOption(options.value, encode(value))) commit(value)
-            break
-        case 'checkbox-group':
         case 'tree-select':
             if (isSelection(value)) commit(value)
             break
@@ -289,8 +259,7 @@ function calendarConfirm(value: CalendarValue | undefined) {
     }
 }
 
-const selectedKey = computed(() => (isScalar(draft.value) ? encode(draft.value) : undefined))
-const withButtons = computed(() => ['radio-group', 'checkbox-group', 'tree-select', 'color-picker'].includes(props.config.kind))
+const withButtons = computed(() => ['tree-select', 'color-picker'].includes(props.config.kind))
 
 function colorPointer(event: PointerEvent) {
     if (props.config.kind === 'color-picker' && !props.pending) {

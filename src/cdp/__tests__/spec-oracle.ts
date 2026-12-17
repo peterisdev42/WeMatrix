@@ -8,22 +8,22 @@ secret|cell|toggle-view|S1|Cell + masked note + visibility Icon
 status|cell|none|S1|Cell + Badge + status text
 tag|cell|none|S1|Cell + Tag (note or label)
 avatar|cell|none|S3|Cell + Avatar (left or right)
-text|cell|confirm|S1|Cell → Dialog + Input
-textarea|cell|confirm|S2|Cell → resizable bottom Popup + Textarea
-password|cell|confirm|S1|Cell → Dialog + Input(type=password)
-number|cell|confirm|S1|Cell → Dialog + Input(type=number)
+text|cell|confirm|S1|Cell → Dialog + Form + FormItem + Cell + Input
+textarea|cell|confirm|S2|Cell → Sheet + Form + FormItem + Textarea
+password|cell|confirm|S1|Cell → Dialog + Form + FormItem + Cell + password input
+number|cell|confirm|S1|Cell → Dialog + Form + FormItem + Cell + Input(type=number)
 stepper|cell|change|S4|Cell + Stepper
 switch|cell|change|S4|Cell + Switch
 checkbox|cell|change|S4|Cell + Checkbox
-radio-group|cell|confirm|S1|Cell → Popup + RadioGroup + Radio + Buttons
-checkbox-group|cell|confirm|S1|Cell → Popup + CheckboxGroup + Checkbox + Buttons
+radio-group|cell|confirm|S1|Cell description + circular RadioGroup + draft actions
+checkbox-group|cell|confirm|S1|Cell description + square CheckboxGroup + draft actions
 action-sheet|cell|select|S1|Cell → ActionSheet
 picker|cell|confirm|S1|Cell → Popup(bottom) + Picker
 cascader|cell|confirm|S1|Cell → Cascader
 tree-select|cell|confirm|S1|Cell → Popup + TreeSelect + Buttons
 segmented|cell|change|S4|Cell + Segmented below content
-slider|cell|drag-end|S4|Cell + Slider below content
-range-slider|cell|drag-end|S4|Cell + Slider(range) below content
+slider|cell|drag-end|S4|Cell description + Slider; live note
+range-slider|cell|drag-end|S4|Cell description + Slider(range); live note
 rate|cell|change|S4|Cell + Rate
 color-picker|cell|confirm|S1|Cell → Popup + ColorPicker + Buttons
 calendar|cell|confirm|S1|Cell → Calendar(single)
@@ -54,30 +54,30 @@ swipe-form-page|swipe|form-submit|S6|SwipeCell + form-page Cell + right Buttons
 `
 
 const fieldRows = `
-text|Input
-textarea|Textarea
-password|Input(type=password)
-number|Input(type=number)
-stepper|Stepper
-switch|Switch
-checkbox|Checkbox
-radio-group|RadioGroup + Radio
-checkbox-group|CheckboxGroup + Checkbox
-picker|Arrow → Popup(bottom) + Picker
-cascader|Arrow → Cascader
-tree-select|Arrow → Popup + TreeSelect + Buttons
-calendar|Arrow → Calendar(single)
-date-range|Arrow → Calendar(range)
-date-picker|Arrow → Popup(bottom) + DateTimePicker(date)
-time-picker|Arrow → Popup(bottom) + DateTimePicker(time)
-datetime-picker|Arrow → Popup(bottom) + DateTimePicker(datetime)
-color-picker|Arrow → Popup + ColorPicker + Buttons
-slider|Slider
-range-slider|Slider(range)
-rate|Rate
-segmented|Segmented
-upload|Upload(autoUpload=false)
-readonly|Plain text
+text|Cell + Input
+textarea|Cell → Sheet + Textarea
+password|Cell + password input
+number|Cell + Input(type=number)
+stepper|Cell + Stepper
+switch|Cell + Switch
+checkbox|Cell + square Checkbox
+radio-group|Cell + RadioGroup + circular Radio
+checkbox-group|Cell + CheckboxGroup + square Checkbox
+picker|Cell(arrow) → Popup(bottom) + Picker
+cascader|Cell(arrow) → Cascader
+tree-select|Cell(arrow) → Popup + TreeSelect + Buttons
+calendar|Cell(arrow) → Calendar(single)
+date-range|Cell(arrow) → Calendar(range)
+date-picker|Cell(arrow) → Popup(bottom) + DateTimePicker(date)
+time-picker|Cell(arrow) → Popup(bottom) + DateTimePicker(time)
+datetime-picker|Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)
+color-picker|Cell(arrow) → Popup + ColorPicker + Buttons
+slider|Cell description + Slider; live note
+range-slider|Cell description + Slider(range); live note
+rate|Cell + Rate
+segmented|Cell description + Segmented
+upload|Cell + Upload(autoUpload=false)
+readonly|Cell + note
 `
 
 export const specWidgets = widgetRows

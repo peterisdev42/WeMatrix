@@ -219,8 +219,9 @@ describe('CDP real native components', () => {
         }
         const wrapper = show(config, dependencies)
         await nextTick()
-        expect(wrapper.findAll('.t-form__item')).toHaveLength(24)
-        expect(wrapper.findAll('.t-cell')).toHaveLength(0)
+        expect(wrapper.findAll('.t-form__item')).toHaveLength(config.blocks[0]?.kind === 'form' ? config.blocks[0].form.fields.length : 0)
+        expect(wrapper.get('input[name=text]').element.closest('.t-cell')).not.toBeNull()
+        expect(wrapper.get('.t-slider').element.closest('.t-cell__description')).not.toBeNull()
         await wrapper.get('.t-navbar__right button').trigger('click')
         await flushPromises()
         expect(submit).toHaveBeenCalledTimes(1)
@@ -287,8 +288,6 @@ describe('native editor compositions', () => {
         ['textarea', '.cdp-textarea-sheet .t-textarea'],
         ['password', '.t-dialog input[type=password]'],
         ['number', '.t-dialog input[type=number]'],
-        ['radio-group', '.t-popup .t-radio-group .t-radio'],
-        ['checkbox-group', '.t-popup .t-checkbox-group .t-checkbox'],
         ['action-sheet', '.t-action-sheet'],
         ['picker', '.t-popup .t-picker'],
         ['cascader', '.t-cascader'],
@@ -392,7 +391,18 @@ it('collects native text, number, group, picker, and upload values in a single F
     }
     const wrapper = show(config)
     await wrapper.get('input[name=text]').setValue('Saved draft')
-    await wrapper.get('textarea[name=textarea]').setValue('Extra notes')
+    const notesEntry = wrapper.findAll('[role=button]').find((row) => row.attributes('aria-label')?.startsWith('Notes '))
+    expect(notesEntry).toBeDefined()
+    await notesEntry?.trigger('click')
+    const notes = document.querySelector<HTMLTextAreaElement>('.cdp-textarea-sheet textarea')
+    if (!notes) throw new Error('Missing native Sheet textarea')
+    notes.value = 'Extra notes'
+    notes.dispatchEvent(new Event('input', { bubbles: true }))
+    await nextTick()
+    document.querySelectorAll<HTMLButtonElement>('.cdp-textarea-sheet button').forEach((button) => {
+        if (button.textContent === 'confirm') button.click()
+    })
+    await nextTick()
     await wrapper.get('input[name=password]').setValue('local-demo-password')
     await wrapper.get('input[name=number]').setValue('')
     await wrapper.get('.t-stepper__plus').trigger('click')
@@ -405,7 +415,7 @@ it('collects native text, number, group, picker, and upload values in a single F
     await radio.trigger('keydown', { key: 'Enter' })
     expect(automatic.attributes('aria-label')).toBe('Automatic')
     await automatic.trigger('keydown', { key: ' ' })
-    await wrapper.get('button[aria-label^="Picker "]').trigger('click')
+    await wrapper.get('[role=button][aria-label^="Picker "]').trigger('click')
     await flushPromises()
     const picker = document.querySelector<HTMLElement>('.t-picker__confirm')
     if (!picker) throw new Error('Missing form picker confirm')
@@ -903,4 +913,39 @@ it('uses native Slider keyboard edits once per event and opens a structured read
     const title = wrapper.get('.t-collapse-panel__header')
     expect(title.attributes('aria-expanded')).toBe('true')
     expect(wrapper.get('dd').text()).toBe('Detail')
+})
+
+it('keeps copy disabled when the browser adapter has no capability', async () => {
+    const available = ref(false)
+    const dependencies = adapters()
+    dependencies.browser.canCopy = () => available.value
+    const wrapper = show(page([widgetRegistry['copy-text'].fixture('clipboard')]), dependencies)
+    const row = wrapper.get('[data-testid=clipboard] .t-cell')
+    expect(row.attributes('aria-disabled')).toBe('true')
+    expect(row.find('.t-cell__right-icon').exists()).toBe(false)
+    await row.trigger('click')
+    expect(dependencies.browser.copy).not.toHaveBeenCalled()
+    available.value = true
+    await nextTick()
+    expect(row.find('.t-cell__right-icon').exists()).toBe(true)
+    await row.trigger('keydown', { key: 'Enter' })
+    expect(dependencies.browser.copy).toHaveBeenCalledExactlyOnceWith('Example text')
+})
+
+it('renders explicit Badge placement and native count overflow without making a display Cell actionable', () => {
+    const wrapper = show(
+        page([
+            { ...widgetRegistry.status.fixture('inline-badge'), badgePlacement: 'inline' },
+            { ...widgetRegistry.status.fixture('right-badge'), badgePlacement: 'trailing' },
+            { ...widgetRegistry.avatar.fixture('avatar-badge'), badge: { placement: 'avatar', count: 125, maxCount: 99 } },
+            { ...widgetRegistry.avatar.fixture('hidden-zero-badge'), badge: { placement: 'avatar', count: 0 } },
+            { ...widgetRegistry.avatar.fixture('shown-zero-badge'), badge: { placement: 'avatar', count: 0, showZero: true } },
+        ]),
+    )
+    expect(wrapper.find('[data-testid=inline-badge] .t-cell__title .t-badge').exists()).toBe(true)
+    expect(wrapper.find('[data-testid=right-badge] .t-cell__note .t-badge').exists()).toBe(true)
+    expect(wrapper.get('[data-testid=avatar-badge] .t-avatar__badge .t-badge__count').text()).toContain('99+')
+    expect(wrapper.find('[data-testid=hidden-zero-badge] .t-avatar__badge .t-badge__count').exists()).toBe(false)
+    expect(wrapper.get('[data-testid=shown-zero-badge] .t-avatar__badge .t-badge__count').text()).toContain('0')
+    expect(wrapper.findAll('.t-cell[role=button], .t-cell .t-icon-chevron-right')).toHaveLength(0)
 })

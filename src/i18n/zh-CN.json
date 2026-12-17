@@ -1,5 +1,7 @@
 {
     "playground": {
+        "search": "搜索",
+        "search-results": "搜索结果",
         "a-modal-releases-its-planned-response-after-two-seconds": "弹层内操作会在两秒后返回预设响应。",
         "activate-the-example-then-resolve-or-reject-its-pending-operation-here": "启动示例后，可在此处理等待中的操作。",
         "availability": "可用性",
@@ -417,6 +419,8 @@
         "empty": "暂无内容",
         "confirm": "确认",
         "cancel": "取消",
+        "showPassword": "显示密码",
+        "clearSearch": "清除搜索",
         "choose": "请选择",
         "unavailable": "不可用",
         "unknownValue": "未识别的值",

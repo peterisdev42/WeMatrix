@@ -86,7 +86,7 @@ if (process.platform !== 'darwin') {
     await run('native-api', ['docs/cdp/evidence/probe-native.mjs'], ['G0'], { command: process.execPath })
     await run('tdesign-mode-type', ['exec', '--', 'tsc', '--ignoreConfig', '--strict', '--noEmit', '--skipLibCheck', '--module', 'esnext', '--moduleResolution', 'bundler', 'docs/cdp/evidence/probe-approved-time-mode.ts'], ['G0'])
     await run('architecture-contract', ['run', 'cdp:check'], ['G1', 'G2', 'G5'])
-    await run('catalog', ['run', 'cdp:docs:check'], ['G1', 'G5'])
+    await run('catalog', ['run', 'cdp:docs:check', '--', '--require-interactive'], ['G1', 'G5'])
     await run('type-check', ['run', 'type-check'], ['G5'])
     await run('build', ['run', 'build'], ['G2', 'G5'])
     await run('cdp-unit', ['run', 'cdp:test'], ['G1', 'G2', 'G5'])

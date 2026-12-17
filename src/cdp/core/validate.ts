@@ -146,6 +146,9 @@ const valueChecks = {
     disabledReason: text,
     defaultExpanded: boolean,
     avatarPosition: (value: unknown) => value === 'left' || value === 'right',
+    allowReveal: boolean,
+    placement: (value: unknown) => value === 'trailing' || value === 'inline',
+    badgePlacement: (value: unknown) => value === 'trailing' || value === 'inline',
     tagPosition: (value: unknown) => value === 'right' || value === 'label',
     min: number,
     max: number,
@@ -308,10 +311,14 @@ function widget(input: unknown, path: string, reference: Reference, knownKind?: 
     caption(config, path)
     fields(config, path, valueChecks)
     collection(config, path, kind)
+    if (config.badge !== undefined) {
+        const badge = shape(config.badge, `${path}.badge`, ['placement', 'count'], ['maxCount', 'showZero'])
+        fields(badge, `${path}.badge`, { placement: (value) => value === 'avatar', count: (value) => value === 0 || positiveInt(value), maxCount: positiveInt, showZero: boolean })
+    }
     if (config.binding !== undefined) binding(config.binding, `${path}.binding`, entry.renderer === 'control' || entry.renderer === 'editor')
     if (config.editor !== undefined) {
-        const editor = shape(config.editor, `${path}.editor`, [], ['title', 'description', 'placeholder', 'maxLength', 'validate'])
-        fields(editor, path, { title: label, description: text, placeholder: text, maxLength: (value) => positiveInt(value) || (kind === 'textarea' && value === 0), validate: callable })
+        const editor = shape(config.editor, `${path}.editor`, [], ['title', 'description', 'placeholder', 'maxLength', 'validate', ...(kind === 'password' ? ['allowReveal'] : [])])
+        fields(editor, path, { title: label, description: text, placeholder: text, maxLength: (value) => positiveInt(value) || (kind === 'textarea' && value === 0), validate: callable, allowReveal: boolean })
     }
     if (config.actionId !== undefined) actionId(config.actionId, `${path}.actionId`, reference, false)
     if (config.actions !== undefined) actionOptions(config.actions, `${path}.actions`, reference)
@@ -388,8 +395,11 @@ function remote(input: unknown, path: string) {
 }
 
 export function assertPageConfig(input: unknown): asserts input is PageConfig {
-    const config = shape(input, 'page', ['id', 'navbar', 'blocks'], ['actions', 'pullToRefresh'])
+    const config = shape(input, 'page', ['id', 'navbar', 'blocks'], ['actions', 'pullToRefresh', 'search'])
     fields(config, 'page', { pullToRefresh: boolean })
+    if (config.search !== undefined) {
+        fields(shape(config.search, 'page.search', ['label'], ['placeholder']), 'page.search', { label, placeholder: text })
+    }
     const pageId = identity(config.id, 'page.id')
     const reference = actions(config.actions, 'page.actions')
     navbar(config.navbar, 'page.navbar', reference)

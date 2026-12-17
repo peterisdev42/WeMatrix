@@ -36,7 +36,7 @@ type DateTimeLimits = { start?: string | number; end?: string | number }
 interface FormFieldOptions {
     text: TextLimits
     textarea: TextLimits
-    password: TextLimits
+    password: TextLimits & { allowReveal?: boolean }
     number: TextLimits & NumericLimits
     stepper: NumericLimits
     switch: object

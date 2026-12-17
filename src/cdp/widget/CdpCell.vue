@@ -1,14 +1,17 @@
 <template>
-    <Cell class="cdp-cell" :class="{ 'cdp-cell--danger': danger, 'cdp-cell--center-avatar': centerAvatar, 'cdp-cell--trailing-tags': hasTags && tagPosition !== 'label' }" :title="href || labelTags ? renderTitle : title" :description="description" :note="(avatar && trailingAvatar) || (hasTags && tagPosition !== 'label') ? renderNote : note" :image="avatar && !trailingAvatar ? renderAvatar : undefined" :left-icon="icon ? renderLeftIcon : undefined" :right-icon="busy || rightIcon ? renderRightIcon : undefined" :align="centerAvatar ? 'middle' : undefined" :hover="interactive && !disabled && !busy" :arrow="arrow && interactive && !disabled" :bordered="true" :role="interactive && !href ? 'button' : undefined" :tabindex="interactive && !disabled && !busy && !href ? 0 : undefined" :aria-disabled="disabled || busy ? true : undefined" :aria-busy="busy || undefined" @click="activate" @keydown="key" />
+    <Cell class="cdp-cell" :class="{ 'cdp-cell--danger': danger, 'cdp-cell--center-avatar': centerAvatar, 'cdp-cell--trailing-tags': hasTags && tagPosition !== 'label' }" :title="href || labelTags || statusInline ? renderTitle : title" v-bind="descriptionProps" :note="(avatar && trailingAvatar) || (hasTags && tagPosition !== 'label') || (status && !statusInline) ? renderNote : note" :image="avatar && !trailingAvatar ? renderAvatar : undefined" :left-icon="icon ? renderLeftIcon : undefined" :right-icon="busy || rightIcon ? renderRightIcon : undefined" :align="centerAvatar ? 'middle' : undefined" :hover="interactive && !disabled && !busy" :arrow="arrow && interactive && !disabled && !busy" :bordered="bordered ?? true" :role="interactive && !href ? 'button' : undefined" :tabindex="interactive && !disabled && !busy && !href ? 0 : undefined" :aria-disabled="disabled || busy ? true : undefined" :aria-busy="busy || undefined" @click="activate" @keydown="key">
+        <template v-if="slots.description" #description><slot name="description" /></template>
+        <template v-if="slots.note" #note><slot name="note" /></template>
+    </Cell>
 </template>
 
 <script setup lang="ts">
-import { Avatar, Cell, Loading, Tag } from 'tdesign-mobile-vue'
+import { Avatar, Badge, Cell, Loading, Tag } from 'tdesign-mobile-vue'
 import { computed, h, ref, watch } from 'vue'
 import type { TNode } from 'tdesign-mobile-vue/es/common'
 import { icons } from '@/icons'
 import type { CdpIconName } from '../core/values'
-import type { AvatarValue, TagValue } from './types'
+import type { AvatarBadge, AvatarValue, StatusValue, TagValue } from './types'
 
 const props = defineProps<{
     title: string
@@ -19,6 +22,9 @@ const props = defineProps<{
     note?: string | TNode
     icon?: CdpIconName
     avatar?: AvatarValue
+    avatarBadge?: AvatarBadge
+    status?: StatusValue
+    statusInline?: boolean
     avatarSize?: string
     avatarPosition?: 'left' | 'right'
     tags?: readonly TagValue[]
@@ -29,7 +35,10 @@ const props = defineProps<{
     disabled?: boolean
     busy?: boolean
     danger?: boolean
+    bordered?: boolean
 }>()
+const slots = defineSlots<{ description?: () => unknown; note?: () => unknown }>()
+const descriptionProps = computed(() => (typeof props.description === 'function' || props.description?.trim() ? { description: props.description } : {}))
 const trailingAvatar = computed(() => Boolean(props.avatar && (props.icon || props.avatarPosition === 'right')))
 const centerAvatar = computed(() => Boolean(props.avatar && !props.hasDescription))
 const hasTags = computed(() => Boolean(props.tags?.length))
@@ -50,6 +59,7 @@ function renderTitle() {
                   props.title,
               )
             : h('span', props.title),
+        props.statusInline && renderStatus(),
         ...(labelTags.value?.map((tag) => h(Tag, { theme: tag.theme, content: tag.label })) ?? []),
     ])
 }
@@ -70,6 +80,7 @@ function renderAvatar() {
         Avatar,
         {
             key: src,
+            badgeProps: props.avatarBadge,
             image: failedAvatar.value === src ? undefined : src,
             size: props.avatarSize ?? '40px',
             onError: () => {
@@ -80,7 +91,14 @@ function renderAvatar() {
     )
 }
 
+const statusColors = { neutral: 'var(--td-text-color-secondary)', success: 'var(--td-success-color)', warning: 'var(--td-warning-color)', error: 'var(--td-error-color)' }
+function renderStatus() {
+    const status = props.status
+    if (status) return h('span', { class: 'cdp-cell__status' }, [h(Badge, { dot: true, color: statusColors[status.tone] }), status.label])
+}
+
 function renderNote() {
+    if (props.status) return renderStatus()
     if (trailingAvatar.value) return renderAvatar()
     return h(
         'span',
@@ -116,6 +134,14 @@ function key(event: KeyboardEvent) {
 .cdp-cell :deep(.t-cell__title-text) {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+}
+.cdp-cell--field :deep(.t-cell__title) {
+    flex: 0 1 40%;
+    min-width: 0;
+}
+.cdp-cell--field :deep(.t-cell__note) {
+    flex: 1;
+    min-width: 0;
 }
 .cdp-cell--danger :deep(.t-cell__title-text) {
     color: var(--td-error-color);
@@ -170,6 +196,11 @@ function key(event: KeyboardEvent) {
     height: auto;
     white-space: normal;
     overflow-wrap: anywhere;
+}
+.cdp-cell :deep(.cdp-cell__status) {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
 }
 .cdp-cell :deep(.cdp-cell__link) {
     color: inherit;

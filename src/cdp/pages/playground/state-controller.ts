@@ -177,7 +177,7 @@ export function familyStateController(id: FamilyId, rows: readonly WidgetConfig[
         if (!affected.includes(widget)) return widget
         const disabled = () => availability.value === 'disabled' || valueOf(widget.disabled, false)
         const mock = Boolean(entry.persistence?.includes(widget.kind))
-        const modal = !['switch', 'stepper', 'checkbox', 'file-picker'].includes(widget.kind)
+        const modal = !['switch', 'stepper', 'checkbox', 'radio-group', 'checkbox-group', 'file-picker'].includes(widget.kind)
         const props = { disabled }
         switch (widget.kind) {
             case 'copy-text':
@@ -283,8 +283,8 @@ export function familyStateController(id: FamilyId, rows: readonly WidgetConfig[
         })
     }
     if (needsAsync) {
-        const modal = id === 'swipe-cell' || affected.some((widget) => ['text', 'password', 'number', 'textarea', 'checkbox-group', 'radio-group', 'picker', 'duration', 'action-menu', 'file-upload', 'image-upload', 'avatar-upload', 'confirm-action', 'danger-action', 'form-dialog'].includes(widget.kind))
-        const inline = !modal || id === 'checkbox' || id === 'swipe-cell'
+        const modal = id === 'swipe-cell' || affected.some((widget) => ['text', 'password', 'number', 'textarea', 'picker', 'duration', 'action-menu', 'file-upload', 'image-upload', 'avatar-upload', 'confirm-action', 'danger-action', 'form-dialog'].includes(widget.kind))
+        const inline = !modal || id === 'swipe-cell'
         blocks.push(operationController(context, session, { modal, inline }))
     }
     return { apply, blocks }

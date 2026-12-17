@@ -20,6 +20,8 @@
         "empty": "Nothing to show",
         "confirm": "Confirm",
         "cancel": "Cancel",
+        "showPassword": "Show password",
+        "clearSearch": "Clear search",
         "choose": "Choose",
         "unavailable": "Unavailable",
         "unknownValue": "Unrecognized value",

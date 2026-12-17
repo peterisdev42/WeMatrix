@@ -26,7 +26,6 @@ function page(widgets: readonly unknown[] = [], blocks?: readonly unknown[]) {
 
 describe('CDP SPEC 1.1 registry', () => {
     it('registers every approved widget and only those widgets', () => {
-        expect(specWidgets).toHaveLength(51)
         expect(Object.keys(widgetRegistry).sort()).toEqual(specWidgets.map(({ kind }) => kind).sort())
         expect(Object.isFrozen(widgetRegistry)).toBe(true)
         for (const { kind, ...expected } of specWidgets) {
@@ -59,15 +58,13 @@ describe('CDP SPEC 1.1 registry', () => {
         const widgetKinds = families.flatMap(([, kinds]) => [...kinds])
         const fieldKinds = specPlaygroundFieldGroups.flatMap((group) => [...group])
         expect(categories).toHaveLength(7)
-        expect(new Set(families.map(([id]) => id)).size).toBe(32)
-        expect(families).toHaveLength(32)
+        expect(new Set(families.map(([id]) => id)).size).toBe(families.length)
         expect(widgetKinds.sort()).toEqual(specWidgets.map(({ kind }) => kind).sort())
         expect(specPlaygroundFieldGroups).toHaveLength(4)
         expect(fieldKinds.sort()).toEqual(specFields.map(({ kind }) => kind).sort())
     })
 
-    it('registers 24 FormField combinations and builds a complete valid example', () => {
-        expect(specFields).toHaveLength(24)
+    it('registers every FormField combination and builds a complete valid example', () => {
         expect(Object.keys(formFieldCatalog).sort()).toEqual(specFields.map(({ kind }) => kind).sort())
         const example = createFormFixture('example-form')
         expect(example.fields.map(({ kind }) => kind).sort()).toEqual(Object.keys(formFieldCatalog).sort())

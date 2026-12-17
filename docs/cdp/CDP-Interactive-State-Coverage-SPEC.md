@@ -1,5 +1,8 @@
 # WeMatrix CDP Interactive State Coverage SPEC
 
+> Historical reference. The [unified CDP UI Composition and Playground Demo SPEC](CDP-UI-Composition-and-Playground-Demo-SPEC.md) governs current composition and Playground acceptance. The original material is retained below.
+
+
 -   **ID:** WM-CDP-ISC-SPEC
 -   **Version:** 1.0.1
 -   **Status:** Approved implementation contract

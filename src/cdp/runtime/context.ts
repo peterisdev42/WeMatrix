@@ -1,4 +1,4 @@
-import { computed, inject, provide, shallowReactive } from 'vue'
+import { computed, inject, provide, ref, shallowReactive } from 'vue'
 import type { InjectionKey, Ref } from 'vue'
 import type { PageAdapters, PageConfig } from '../core/page'
 import type { Caption } from '../core/values'
@@ -19,6 +19,7 @@ export function provideRuntime(config: Readonly<Ref<PageConfig>>, adapters: Read
     const runtime = {
         config,
         adapters,
+        searchQuery: ref(''),
         title(caption: Caption) {
             if (caption.label !== undefined) return resolveValue(caption.label)
             return adapters.value.translate(caption.labelKey)

@@ -1,7 +1,7 @@
 const widgetLinks = 'src/cdp/__tests__/'
 
 const display = {
-    default: ['Family / automated', 'Open the primary family and mount the registered Cell', 'playground.spec.ts / page.spec.ts: mounts all 51 widgets'],
+    default: ['Family / automated', 'Open the primary family and mount the registered Cell', 'playground.spec.ts / page.spec.ts: mounts registered Widgets'],
     icon: ['Shared / automated', 'Native Cell left icon', 'matrix-display.spec.ts: renders each production Widget'],
     description: ['Shared / automated', 'Description text in the native Cell', 'matrix-display.spec.ts: renders each production Widget'],
     'long-text': ['Shared / automated', 'Long caption in a native card', 'matrix-display.spec.ts / e2e: localized long content'],
@@ -72,7 +72,7 @@ export function renderCoverage({ families, fieldGroups, sharedPages, widgetState
     return [
         '# CDP Playground coverage inventory',
         '',
-        'Generated from the independent Playground, Widget state and FormField SPEC oracles. Command results and evidence are recorded in the [acceptance report](playground-refinement-acceptance-report.md). An assertion reference describes the verification path. See the report for the actual run outcome and any open gaps.',
+        'Generated from the independent Playground, Widget state and FormField SPEC oracles. Current run results are recorded in the [unified acceptance report](ui-composition-acceptance-report.md). An assertion reference describes the verification path. See the report for the actual run outcome and any open gaps.',
         '',
         '## Primary Widget families',
         '',
@@ -139,7 +139,7 @@ const emptyBindingKinds = new Set(['text', 'textarea', 'password', 'number', 'ch
 const readOnlyContent = ['readonly', 'readonly-multiline', 'readonly-collapse']
 const nativeDateTimeKinds = ['date-picker', 'time-picker', 'datetime-picker']
 const observedNativeSelectors = new Set(['picker', 'cascader', 'tree-select', 'calendar', 'date-range', 'date-picker', 'time-picker', 'datetime-picker', 'color-picker'])
-const nativeEditorCancellation = new Set(['text', 'password', 'number', 'textarea', 'radio-group', 'checkbox-group', 'picker', 'tree-select', 'color-picker', 'date-picker', 'time-picker', 'datetime-picker', 'duration', 'file-upload', 'image-upload', 'avatar-upload'])
+const nativeEditorCancellation = new Set(['text', 'password', 'number', 'textarea', 'picker', 'tree-select', 'color-picker', 'date-picker', 'time-picker', 'datetime-picker', 'duration', 'file-upload', 'image-upload', 'avatar-upload'])
 const editedNativeFields = new Set(['text', 'password', 'number', 'textarea', 'stepper', 'slider', 'range-slider', 'rate', 'upload', 'switch', 'checkbox', 'radio-group', 'checkbox-group', 'segmented', ...observedNativeSelectors])
 const asyncAssertions = {
     switch: 'Chromium: Switch pending, rollback and retry on its own family',
@@ -233,13 +233,13 @@ const concreteStateAssertions = {
         unchecked: 'Chromium: shows and toggles an unchecked native Checkbox',
     },
     'checkbox-group': {
-        empty: 'Chromium: opens an empty native CheckboxGroup and cancels without writing',
+        empty: 'Chromium: operates an empty inline CheckboxGroup and cancels without writing',
         populated: 'Chromium: commits and reads back multiple native Checkbox choices',
         partial: 'Chromium: commits one selected choice in the native CheckboxGroup',
         'disabled-option': 'Chromium: disabled native checkbox remains unselected after click dispatch',
     },
     'radio-group': {
-        empty: 'Chromium: opens the native RadioGroup without a selected option',
+        empty: 'Chromium: starts the inline native RadioGroup without a selected option',
         populated: 'Chromium: selects an option with Enter and reads back the committed scalar',
         'disabled-option': 'Chromium: clicking the disabled radio label leaves the group unselected',
     },
@@ -440,6 +440,7 @@ function assertion(kind, state, definition) {
     if (nativeSwipeKinds.has(kind) && state === 'disabled-option') return 'Chromium: attempts the disabled secondary action on each registered SwipeCell and verifies the strip remains open'
     if (nativeSwipeKinds.has(kind) && state === 'keyboard') return 'Chromium: Shift+F10 reaches equivalent actions from each registered SwipeCell'
     if (kind === 'swipe-status' && swipeToneStates.has(state)) return 'Chromium: checks each live SwipeCell status label and its distinct native Badge color'
+    if (['opened', 'canceled'].includes(state) && ['radio-group', 'checkbox-group'].includes(kind)) return 'editor-interactions.spec.ts: operates the visible inline group and cancels or confirms its draft'
     if (['opened', 'canceled'].includes(state) && nativeEditorCancellation.has(kind)) return 'editor-interactions.spec.ts: opens this registered native editor and cancels without writing'
     if (nativeSwipeKinds.has(kind) && nativeSwipeAssertions.has(state)) return 'Chromium: tests the registered row’s closed, canceled and open SwipeCell gestures'
     if (interactiveLifecycle.has(state)) {

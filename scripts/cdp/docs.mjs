@@ -1,8 +1,12 @@
 import { readFile, writeFile } from 'node:fs/promises'
+import { resolve } from 'node:path'
+import vue from '@vitejs/plugin-vue'
+import { verifyScenarioEvidence } from './scenario-evidence.mjs'
+import { renderInventory } from './inventory.mjs'
 import { createServer } from 'vite'
 import { renderCoverage, renderInteractiveCoverage } from './playground-coverage.mjs'
 
-const server = await createServer({ configFile: false, optimizeDeps: { noDiscovery: true }, server: { middlewareMode: true, watch: null, ws: false } })
+const server = await createServer({ configFile: false, plugins: [vue()], resolve: { alias: { '@': resolve('src') } }, optimizeDeps: { noDiscovery: true }, server: { middlewareMode: true, watch: null, ws: false } })
 
 function cell(value) {
     return String(value).replaceAll('|', '\\|')
@@ -10,34 +14,40 @@ function cell(value) {
 
 try {
     const { widgetRegistry } = await server.ssrLoadModule('/src/cdp/widget/registry.ts')
-    const { formFieldCatalog } = await server.ssrLoadModule('/src/cdp/form/catalog.ts')
+    const { formFieldCatalog, formFieldPattern } = await server.ssrLoadModule('/src/cdp/form/catalog.ts')
+    const { demoCatalog } = await server.ssrLoadModule('/src/cdp/pages/playground/catalog.ts')
+    const { formFieldGroups } = await server.ssrLoadModule('/src/cdp/pages/playground/forms.ts')
+    const { getFamilyDemos } = await server.ssrLoadModule('/src/cdp/pages/playground/family-demos.ts')
+    const { playgroundPage } = await server.ssrLoadModule('/src/cdp/pages/playground/fixtures.ts')
+    const evidence = await verifyScenarioEvidence()
+    const inventory = renderInventory({ evidence, widgetRegistry, formFieldCatalog, formFieldPattern, demoCatalog, formFieldGroups, getFamilyDemos, playgroundPage })
     const out = [
         '# CDP Widget Catalog',
         '',
         'Generated from the Widget Registry and FormField catalog. Run `npm run cdp:docs` to regenerate.',
         '',
         'Rows use the common Cell renderer or its SwipeCell wrapper. CollapsePanel provides the one native header Cell for `readonly-collapse`. Home account navigation alone can retain its Avatar.',
-        'All Cell and SwipeCell rows use native card CellGroups and the group title prop. An Avatar goes on the right when a Cell has an icon. `avatarPosition` otherwise defaults to `left`. `tagPosition` defaults to `right`, and both Tag placements support wrapping multiple values.',
+        'All Cell and SwipeCell rows use native card CellGroups and the group title prop. An Avatar goes on the right when a Cell has an icon. `avatarPosition` otherwise defaults to `left`. Tags default to trailing placement and support inline placement. The original `tagPosition` spelling remains supported. Status Badge uses trailing or inline placement, and Avatar supports an attached native Badge.',
         '',
-        'Each Widget requires `id`, `kind`, and one of `label` or `labelKey`. Common optional fields are `description`, `icon`, `visible`, `disabled`, and `disabledReason`. Registry groups describe production metadata. The [Playground refinement SPEC](CDP-Playground-Refinement-SPEC.md) defines demo families, shared theme and Skeleton examples, and independent state coverage. The listed fixture IDs identify reusable Registry fixtures.',
+        'Each Widget requires `id`, `kind`, and one of `label` or `labelKey`. Common optional fields are `description`, `icon`, `visible`, `disabled`, and `disabledReason`. Registry groups describe production metadata. The [unified SPEC](CDP-UI-Composition-and-Playground-Demo-SPEC.md) defines demo families, shared theme and Skeleton examples, and independent state coverage. The listed fixture IDs identify reusable Registry fixtures.',
         '',
         '## Widgets',
         '',
-        '| Kind | Native composition | Value | Commit | Skeleton | Required | Optional | States | Fixture ID |',
-        '|---|---|---|---|---|---|---|---|---|',
+        '| Kind | Pattern | Native composition | Value | Commit | Skeleton | Required | Optional | States | Fixture ID |',
+        '|---|---|---|---|---|---|---|---|---|---|',
         ...Object.entries(widgetRegistry).map(([kind, entry]) => '| ' + [
-            kind, entry.composition, entry.value, entry.commit, entry.skeleton,
+            kind, entry.pattern, entry.composition, entry.value, entry.commit, entry.skeleton,
             entry.required.join(', '), entry.optional.join(', '), entry.states.join(', '), entry.testId,
         ].map(cell).join(' | ') + ' |'),
         '',
         '## Form fields',
         '',
-        'Each field uses native FormItem and requires `name`, `kind`, and one of `label` or `labelKey`. Common optional fields are `help`, `rules`, `disabled`, and `readonly`. Selectors only update the form draft.',
+        'Each field uses native FormItem and requires `name`, `kind`, and one of `label` or `labelKey`. Common optional fields are `help`, `rules`, `disabled`, and `readonly`. Fields render in Cell and update the form draft. A Form submits the draft through its action.',
         '',
-        '| Kind | FormItem composition | Value | Required | Optional |',
-        '|---|---|---|---|---|',
+        '| Kind | Pattern | FormItem composition | Value | Required | Optional |',
+        '|---|---|---|---|---|---|',
         ...Object.entries(formFieldCatalog).map(([kind, [control, value, required = [], optional = []]]) => '| ' + [
-            kind, 'FormItem + ' + control, value, required.join(', '), optional.join(', '),
+            kind, formFieldPattern(kind), 'FormItem + ' + control, value, required.join(', '), optional.join(', '),
         ].map(cell).join(' | ') + ' |'),
         '',
         '## Calendar initial values',
@@ -74,7 +84,7 @@ try {
             sharedPages: specPlaygroundSharedPages,
             widgetStates: widgetStateCases,
             fields: specFields,
-        }) + '\n' + interactive.markdown,
+        }) + '\n' + inventory + '\n' + interactive.markdown,
     }
     for (const [path, contents] of Object.entries(outputs)) {
         if (process.argv.includes('--check')) {

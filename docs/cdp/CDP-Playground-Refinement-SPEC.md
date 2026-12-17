@@ -1,5 +1,8 @@
 # WeMatrix — CDP Playground 分类与示例重构 SPEC
 
+> Historical reference. The [unified CDP UI Composition and Playground Demo SPEC](CDP-UI-Composition-and-Playground-Demo-SPEC.md) governs current composition and Playground acceptance. The original material is retained below.
+
+
 - 版本：v1.0.1
 - 日期：2026-12-16
 - 仓库：`peterisdev42/WeMatrix`

@@ -1,5 +1,8 @@
 # CDP 交互状态覆盖验收报告
 
+> Historical reference. The [unified CDP UI Composition and Playground Demo SPEC](CDP-UI-Composition-and-Playground-Demo-SPEC.md) governs current composition and Playground acceptance. The original material is retained below.
+
+
 专项验收结果为 `CDP_INTERACTIVE_STATE_ACCEPTANCE_PASS`。
 
 实施基线为 `054d141b96256b848dde244bfa9e722be16cef27`。开发直接在 `main` 进行。首次检查时远端 `main` 与基线一致，工作树干净。验收运行前后输入指纹一致，为 `c6ce0e28e4b09171370bfe176e0831086d880b129dfddd35d8116fb121e98050`。 [基线调查](interactive-state-baseline.md) · [发布 SHA 与远端核对回执](../../artifacts/cdp/interactive-state/publish-receipt.json)

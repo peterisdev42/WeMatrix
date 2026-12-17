@@ -189,7 +189,7 @@ it('distinguishes disabled, unavailable and read-only values while rejecting all
     }
 })
 
-it('renders an unselected single and range Calendar with normal registered configuration and blank Cell values', () => {
+it('renders an unselected single and range Calendar with an actionable placeholder and no selected value', () => {
     const rows = [
         { ...widgetRegistry.calendar.fixture('blank-calendar'), binding: { read: () => '', write: () => ({ ok: true as const }) } },
         { ...widgetRegistry['date-range'].fixture('blank-range'), binding: { read: () => ({ start: '', end: '' }), write: () => ({ ok: true as const }) } },
@@ -199,7 +199,7 @@ it('renders an unselected single and range Calendar with normal registered confi
     const wrapper = mount(CdpPage, { props: { config, adapters } })
     try {
         expect(wrapper.findAll('.t-cell')).toHaveLength(2)
-        for (const cell of wrapper.findAll('.t-cell')) expect(cell.element.querySelector('.t-cell__note')?.textContent ?? '').toBe('')
+        for (const cell of wrapper.findAll('.t-cell')) expect(cell.element.querySelector('.t-cell__note')?.textContent).toBe('choose')
     } finally {
         wrapper.unmount()
     }

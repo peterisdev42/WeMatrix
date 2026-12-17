@@ -4,9 +4,8 @@
     <Checkbox v-else-if="config.kind === 'checkbox'" icon="rectangle" :checked="props.value === true" :disabled :aria-label="label" role="checkbox" :tabindex="disabled ? -1 : 0" :aria-disabled="disabled" :aria-checked="props.value === true" @keydown="toggle" @change="change" />
     <Segmented v-else-if="config.kind === 'segmented'" block :options="optionsNative" :value="encoded" :disabled :aria-label="label" :tabindex="disabled ? -1 : 0" @keydown="segmentKey" @change="choice($event.value)" />
     <Rate v-else-if="config.kind === 'rate'" placement="" :value="value" :count="config.count" :allow-half="config.allowHalf" :disabled :aria-label="label" role="slider" :aria-valuenow="value" :aria-valuemin="0" :aria-valuemax="config.count ?? 5" :tabindex="disabled ? -1 : 0" @keydown="rateKey" @change="change" />
-    <div v-else :class="{ 'cdp-form-slider': 'name' in config }">
-        <Slider ref="slider" @keydown="sliderKey" v-bind="numeric" :range="config.kind === 'range-slider'" :value="sliderValue" :disabled :aria-label="label" @change="sliderChange" @click.capture="preventDragClick" @pointerdown.capture="startPointer" @pointerdown="pointer" @pointermove="pointer" @pointerup="pointer" @pointercancel="pointer" @dragstart="dragging = true" @dragend="(value, { e }) => dragEnd(value, e)" />
-        <output v-if="'name' in config">{{ Array.isArray(sliderValue) ? sliderValue.join(' – ') : sliderValue }}</output>
+    <div v-else>
+        <Slider ref="slider" :label="false" :show-extreme-value="false" @keydown="sliderKey" v-bind="numeric" :range="config.kind === 'range-slider'" :value="sliderValue" :disabled :aria-label="label" @change="sliderChange" @click.capture="preventDragClick" @pointerdown.capture="startPointer" @pointerdown="pointer" @pointermove="pointer" @pointerup="pointer" @pointercancel="pointer" @dragstart="dragging = true" @dragend="(value, { e }) => dragEnd(value, e)" />
     </div>
 </template>
 
@@ -68,6 +67,7 @@ watch(
     () => props.disabled,
     (disabled) => {
         if (!disabled) return
+        emit('preview')
         dragging = false
         const value = props.value
         sliderValue.value = isNumber(value) || isRange(value) ? value : undefined
@@ -182,14 +182,3 @@ function dragEnd(next: number | number[], event: TouchEvent) {
     emit('commit', next)
 }
 </script>
-
-<style scoped>
-.cdp-form-slider {
-    display: grid;
-    width: 100%;
-    min-width: 0;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 12px;
-}
-</style>

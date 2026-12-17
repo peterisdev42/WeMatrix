@@ -1,6 +1,6 @@
 # CDP Playground coverage inventory
 
-Generated from the independent Playground, Widget state and FormField SPEC oracles. Command results and evidence are recorded in the [acceptance report](playground-refinement-acceptance-report.md). An assertion reference describes the verification path. See the report for the actual run outcome and any open gaps.
+Generated from the independent Playground, Widget state and FormField SPEC oracles. Current run results are recorded in the [unified acceptance report](ui-composition-acceptance-report.md). An assertion reference describes the verification path. See the report for the actual run outcome and any open gaps.
 
 ## Primary Widget families
 
@@ -45,7 +45,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 
 | Widget | State | Applies | Owner | Fixture or interaction | Assertion or evidence |
 |---|---|---|---|---|---|
-| `readonly` | `default` | Applicable | Family / automated | `read-only` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `readonly` | `default` | Applicable | Family / automated | `read-only` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `readonly` | `icon` | Applicable | Shared / automated | `read-only` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `readonly` | `description` | Applicable | Shared / automated | `read-only` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `readonly` | `long-text` | Applicable | Shared / automated | `read-only` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -53,7 +53,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `readonly` | `dark` | Applicable | Shared / automated | `read-only` · Dark theme context with mounted native Cell | matrix-display.spec.ts / e2e: localized long content |
 | `readonly` | `skeleton` | Applicable | Shared / automated | `read-only` · Busy native placeholders with no focus stops | matrix-display.spec.ts / e2e: six native Skeleton layouts |
 | `readonly` | `value` | Applicable | Family / automated | `read-only` · Observe native committed value or verify configured empty value | page.spec.ts / editor-interactions.spec.ts / e2e family tests |
-| `readonly-multiline` | `default` | Applicable | Family / automated | `read-only` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `readonly-multiline` | `default` | Applicable | Family / automated | `read-only` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `readonly-multiline` | `icon` | Applicable | Shared / automated | `read-only` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `readonly-multiline` | `description` | Applicable | Shared / automated | `read-only` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `readonly-multiline` | `long-text` | Applicable | Shared / automated | `read-only` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -61,7 +61,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `readonly-multiline` | `dark` | Applicable | Shared / automated | `read-only` · Dark theme context with mounted native Cell | matrix-display.spec.ts / e2e: localized long content |
 | `readonly-multiline` | `skeleton` | Applicable | Shared / automated | `read-only` · Busy native placeholders with no focus stops | matrix-display.spec.ts / e2e: six native Skeleton layouts |
 | `readonly-multiline` | `value` | Applicable | Family / automated | `read-only` · Observe native committed value or verify configured empty value | page.spec.ts / editor-interactions.spec.ts / e2e family tests |
-| `readonly-collapse` | `default` | Applicable | Family / automated | `read-only` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `readonly-collapse` | `default` | Applicable | Family / automated | `read-only` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `readonly-collapse` | `icon` | Applicable | Shared / automated | `read-only` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `readonly-collapse` | `description` | Applicable | Shared / automated | `read-only` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `readonly-collapse` | `long-text` | Applicable | Shared / automated | `read-only` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -71,7 +71,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `readonly-collapse` | `value` | Applicable | Family / automated | `read-only` · Observe native committed value or verify configured empty value | page.spec.ts / editor-interactions.spec.ts / e2e family tests |
 | `readonly-collapse` | `collapsed` | Applicable | Family / automated | `read-only` · Toggle the single native Collapse header Cell | page.spec.ts: opens a structured readonly Collapse |
 | `readonly-collapse` | `expanded` | Applicable | Family / automated | `read-only` · Toggle the single native Collapse header Cell | page.spec.ts: opens a structured readonly Collapse |
-| `copy-text` | `default` | Applicable | Family / automated | `copy-text` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `copy-text` | `default` | Applicable | Family / automated | `copy-text` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `copy-text` | `icon` | Applicable | Shared / automated | `copy-text` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `copy-text` | `description` | Applicable | Shared / automated | `copy-text` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `copy-text` | `long-text` | Applicable | Shared / automated | `copy-text` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -83,7 +83,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `copy-text` | `pending` | Applicable | Shared / automated | `copy-text` · Activate native Cell, ActionSheet, Dialog or Swipe play path; verify adapter counts, busy, rejection and recovery | matrix-actions.spec.ts: blocks repeats while pending |
 | `copy-text` | `error` | Applicable | Shared / automated | `copy-text` · Activate native Cell, ActionSheet, Dialog or Swipe play path; verify adapter counts, busy, rejection and recovery | matrix-actions.spec.ts: blocks repeats while pending |
 | `copy-text` | `success` | Applicable | Shared / automated | `copy-text` · Activate native Cell, ActionSheet, Dialog or Swipe play path; verify adapter counts, busy, rejection and recovery | matrix-actions.spec.ts: blocks repeats while pending |
-| `secret` | `default` | Applicable | Family / automated | `secret` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `secret` | `default` | Applicable | Family / automated | `secret` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `secret` | `icon` | Applicable | Shared / automated | `secret` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `secret` | `description` | Applicable | Shared / automated | `secret` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `secret` | `long-text` | Applicable | Shared / automated | `secret` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -96,7 +96,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `secret` | `hidden` | Applicable | Family / automated | `secret` · Reveal, hide and remount the native Cell | page.spec.ts: copies a read-only value and hides a revealed secret / e2e secret action |
 | `secret` | `shown` | Applicable | Family / automated | `secret` · Reveal, hide and remount the native Cell | page.spec.ts: copies a read-only value and hides a revealed secret / e2e secret action |
 | `secret` | `unmounted` | Applicable | Family / automated | `secret` · Reveal, hide and remount the native Cell | page.spec.ts: copies a read-only value and hides a revealed secret / e2e secret action |
-| `status` | `default` | Applicable | Family / automated | `status` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `status` | `default` | Applicable | Family / automated | `status` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `status` | `icon` | Applicable | Shared / automated | `status` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `status` | `description` | Applicable | Shared / automated | `status` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `status` | `long-text` | Applicable | Shared / automated | `status` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -104,7 +104,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `status` | `dark` | Applicable | Shared / automated | `status` · Dark theme context with mounted native Cell | matrix-display.spec.ts / e2e: localized long content |
 | `status` | `skeleton` | Applicable | Shared / automated | `status` · Busy native placeholders with no focus stops | matrix-display.spec.ts / e2e: six native Skeleton layouts |
 | `status` | `value` | Applicable | Family / automated | `status` · Observe native committed value or verify configured empty value | page.spec.ts / editor-interactions.spec.ts / e2e family tests |
-| `tag` | `default` | Applicable | Family / automated | `tag` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `tag` | `default` | Applicable | Family / automated | `tag` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `tag` | `icon` | Applicable | Shared / automated | `tag` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `tag` | `description` | Applicable | Shared / automated | `tag` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `tag` | `long-text` | Applicable | Shared / automated | `tag` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -112,7 +112,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `tag` | `dark` | Applicable | Shared / automated | `tag` · Dark theme context with mounted native Cell | matrix-display.spec.ts / e2e: localized long content |
 | `tag` | `skeleton` | Applicable | Shared / automated | `tag` · Busy native placeholders with no focus stops | matrix-display.spec.ts / e2e: six native Skeleton layouts |
 | `tag` | `value` | Applicable | Family / automated | `tag` · Observe native committed value or verify configured empty value | page.spec.ts / editor-interactions.spec.ts / e2e family tests |
-| `avatar` | `default` | Applicable | Family / automated | `avatar` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `avatar` | `default` | Applicable | Family / automated | `avatar` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `avatar` | `icon` | Applicable | Shared / automated | `avatar` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `avatar` | `description` | Applicable | Shared / automated | `avatar` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `avatar` | `long-text` | Applicable | Shared / automated | `avatar` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -120,7 +120,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `avatar` | `dark` | Applicable | Shared / automated | `avatar` · Dark theme context with mounted native Cell | matrix-display.spec.ts / e2e: localized long content |
 | `avatar` | `skeleton` | Applicable | Shared / automated | `avatar` · Busy native placeholders with no focus stops | matrix-display.spec.ts / e2e: six native Skeleton layouts |
 | `avatar` | `value` | Applicable | Family / automated | `avatar` · Observe native committed value or verify configured empty value | page.spec.ts / editor-interactions.spec.ts / e2e family tests |
-| `text` | `default` | Applicable | Family / automated | `input` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `text` | `default` | Applicable | Family / automated | `input` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `text` | `icon` | Applicable | Shared / automated | `input` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `text` | `description` | Applicable | Shared / automated | `input` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `text` | `long-text` | Applicable | Shared / automated | `input` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -135,7 +135,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `text` | `cancel` | Applicable | Family / automated | `input` · Open and cancel the actual control before writing | editor-interactions.spec.ts: cancels native editor / e2e Calendar and group options |
 | `text` | `empty` | Applicable | Family / automated | `input` · Observe native committed value or verify configured empty value | page.spec.ts / editor-interactions.spec.ts / e2e family tests |
 | `text` | `invalid` | Applicable | Family / automated | `input` · Enter invalid value and verify original value and error feedback | editor-interactions.spec.ts: validation / e2e Input cancel |
-| `textarea` | `default` | Applicable | Family / automated | `textarea` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `textarea` | `default` | Applicable | Family / automated | `textarea` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `textarea` | `icon` | Applicable | Shared / automated | `textarea` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `textarea` | `description` | Applicable | Shared / automated | `textarea` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `textarea` | `long-text` | Applicable | Shared / automated | `textarea` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -150,7 +150,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `textarea` | `cancel` | Applicable | Family / automated | `textarea` · Open and cancel the actual control before writing | editor-interactions.spec.ts: cancels native editor / e2e Calendar and group options |
 | `textarea` | `empty` | Applicable | Family / automated | `textarea` · Observe native committed value or verify configured empty value | page.spec.ts / editor-interactions.spec.ts / e2e family tests |
 | `textarea` | `invalid` | Applicable | Family / automated | `textarea` · Enter invalid value and verify original value and error feedback | editor-interactions.spec.ts: validation / e2e Input cancel |
-| `password` | `default` | Applicable | Family / automated | `input` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `password` | `default` | Applicable | Family / automated | `input` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `password` | `icon` | Applicable | Shared / automated | `input` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `password` | `description` | Applicable | Shared / automated | `input` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `password` | `long-text` | Applicable | Shared / automated | `input` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -165,7 +165,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `password` | `cancel` | Applicable | Family / automated | `input` · Open and cancel the actual control before writing | editor-interactions.spec.ts: cancels native editor / e2e Calendar and group options |
 | `password` | `empty` | Applicable | Family / automated | `input` · Observe native committed value or verify configured empty value | page.spec.ts / editor-interactions.spec.ts / e2e family tests |
 | `password` | `invalid` | Applicable | Family / automated | `input` · Enter invalid value and verify original value and error feedback | editor-interactions.spec.ts: validation / e2e Input cancel |
-| `number` | `default` | Applicable | Family / automated | `input` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `number` | `default` | Applicable | Family / automated | `input` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `number` | `icon` | Applicable | Shared / automated | `input` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `number` | `description` | Applicable | Shared / automated | `input` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `number` | `long-text` | Applicable | Shared / automated | `input` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -180,7 +180,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `number` | `cancel` | Applicable | Family / automated | `input` · Open and cancel the actual control before writing | editor-interactions.spec.ts: cancels native editor / e2e Calendar and group options |
 | `number` | `empty` | Applicable | Family / automated | `input` · Observe native committed value or verify configured empty value | page.spec.ts / editor-interactions.spec.ts / e2e family tests |
 | `number` | `invalid` | Applicable | Family / automated | `input` · Enter invalid value and verify original value and error feedback | editor-interactions.spec.ts: validation / e2e Input cancel |
-| `stepper` | `default` | Applicable | Family / automated | `stepper` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `stepper` | `default` | Applicable | Family / automated | `stepper` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `stepper` | `icon` | Applicable | Shared / automated | `stepper` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `stepper` | `description` | Applicable | Shared / automated | `stepper` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `stepper` | `long-text` | Applicable | Shared / automated | `stepper` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -192,7 +192,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `stepper` | `readonly` | Applicable | Shared / automated | `stepper` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `stepper` | `saving` | Applicable | Shared / automated | `stepper` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `stepper` | `error` | Applicable | Shared / automated | `stepper` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
-| `switch` | `default` | Applicable | Family / automated | `switch` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `switch` | `default` | Applicable | Family / automated | `switch` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `switch` | `icon` | Applicable | Shared / automated | `switch` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `switch` | `description` | Applicable | Shared / automated | `switch` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `switch` | `long-text` | Applicable | Shared / automated | `switch` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -204,7 +204,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `switch` | `readonly` | Applicable | Shared / automated | `switch` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `switch` | `saving` | Applicable | Shared / automated | `switch` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `switch` | `error` | Applicable | Shared / automated | `switch` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
-| `checkbox` | `default` | Applicable | Family / automated | `checkbox` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `checkbox` | `default` | Applicable | Family / automated | `checkbox` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `checkbox` | `icon` | Applicable | Shared / automated | `checkbox` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `checkbox` | `description` | Applicable | Shared / automated | `checkbox` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `checkbox` | `long-text` | Applicable | Shared / automated | `checkbox` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -216,7 +216,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `checkbox` | `readonly` | Applicable | Shared / automated | `checkbox` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `checkbox` | `saving` | Applicable | Shared / automated | `checkbox` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `checkbox` | `error` | Applicable | Shared / automated | `checkbox` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
-| `radio-group` | `default` | Applicable | Family / automated | `radio` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `radio-group` | `default` | Applicable | Family / automated | `radio` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `radio-group` | `icon` | Applicable | Shared / automated | `radio` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `radio-group` | `description` | Applicable | Shared / automated | `radio` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `radio-group` | `long-text` | Applicable | Shared / automated | `radio` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -229,7 +229,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `radio-group` | `saving` | Applicable | Shared / automated | `radio` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `radio-group` | `error` | Applicable | Shared / automated | `radio` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `radio-group` | `cancel` | Applicable | Family / automated | `radio` · Open and cancel the actual control before writing | editor-interactions.spec.ts: cancels native editor / e2e Calendar and group options |
-| `checkbox-group` | `default` | Applicable | Family / automated | `checkbox` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `checkbox-group` | `default` | Applicable | Family / automated | `checkbox` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `checkbox-group` | `icon` | Applicable | Shared / automated | `checkbox` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `checkbox-group` | `description` | Applicable | Shared / automated | `checkbox` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `checkbox-group` | `long-text` | Applicable | Shared / automated | `checkbox` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -243,7 +243,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `checkbox-group` | `error` | Applicable | Shared / automated | `checkbox` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `checkbox-group` | `cancel` | Applicable | Family / automated | `checkbox` · Open and cancel the actual control before writing | editor-interactions.spec.ts: cancels native editor / e2e Calendar and group options |
 | `checkbox-group` | `empty` | Applicable | Family / automated | `checkbox` · Observe native committed value or verify configured empty value | page.spec.ts / editor-interactions.spec.ts / e2e family tests |
-| `action-sheet` | `default` | Applicable | Family / automated | `action-sheet` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `action-sheet` | `default` | Applicable | Family / automated | `action-sheet` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `action-sheet` | `icon` | Applicable | Shared / automated | `action-sheet` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `action-sheet` | `description` | Applicable | Shared / automated | `action-sheet` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `action-sheet` | `long-text` | Applicable | Shared / automated | `action-sheet` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -256,7 +256,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `action-sheet` | `saving` | Applicable | Shared / automated | `action-sheet` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `action-sheet` | `error` | Applicable | Shared / automated | `action-sheet` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `action-sheet` | `cancel` | Applicable | Family / automated | `action-sheet` · Open and cancel the actual control before writing | editor-interactions.spec.ts: cancels native editor / e2e Calendar and group options |
-| `picker` | `default` | Applicable | Family / automated | `picker` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `picker` | `default` | Applicable | Family / automated | `picker` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `picker` | `icon` | Applicable | Shared / automated | `picker` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `picker` | `description` | Applicable | Shared / automated | `picker` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `picker` | `long-text` | Applicable | Shared / automated | `picker` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -270,7 +270,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `picker` | `error` | Applicable | Shared / automated | `picker` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `picker` | `cancel` | Applicable | Family / automated | `picker` · Open and cancel the actual control before writing | editor-interactions.spec.ts: cancels native editor / e2e Calendar and group options |
 | `picker` | `empty` | Applicable | Family / automated | `picker` · Observe native committed value or verify configured empty value | page.spec.ts / editor-interactions.spec.ts / e2e family tests |
-| `cascader` | `default` | Applicable | Family / automated | `cascader` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `cascader` | `default` | Applicable | Family / automated | `cascader` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `cascader` | `icon` | Applicable | Shared / automated | `cascader` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `cascader` | `description` | Applicable | Shared / automated | `cascader` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `cascader` | `long-text` | Applicable | Shared / automated | `cascader` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -284,7 +284,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `cascader` | `error` | Applicable | Shared / automated | `cascader` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `cascader` | `cancel` | Applicable | Family / automated | `cascader` · Open and cancel the actual control before writing | editor-interactions.spec.ts: cancels native editor / e2e Calendar and group options |
 | `cascader` | `empty` | Applicable | Family / automated | `cascader` · Observe native committed value or verify configured empty value | page.spec.ts / editor-interactions.spec.ts / e2e family tests |
-| `tree-select` | `default` | Applicable | Family / automated | `tree-select` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `tree-select` | `default` | Applicable | Family / automated | `tree-select` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `tree-select` | `icon` | Applicable | Shared / automated | `tree-select` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `tree-select` | `description` | Applicable | Shared / automated | `tree-select` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `tree-select` | `long-text` | Applicable | Shared / automated | `tree-select` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -298,7 +298,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `tree-select` | `error` | Applicable | Shared / automated | `tree-select` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `tree-select` | `cancel` | Applicable | Family / automated | `tree-select` · Open and cancel the actual control before writing | editor-interactions.spec.ts: cancels native editor / e2e Calendar and group options |
 | `tree-select` | `empty` | Applicable | Family / automated | `tree-select` · Observe native committed value or verify configured empty value | page.spec.ts / editor-interactions.spec.ts / e2e family tests |
-| `segmented` | `default` | Applicable | Family / automated | `segmented` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `segmented` | `default` | Applicable | Family / automated | `segmented` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `segmented` | `icon` | Applicable | Shared / automated | `segmented` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `segmented` | `description` | Applicable | Shared / automated | `segmented` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `segmented` | `long-text` | Applicable | Shared / automated | `segmented` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -310,7 +310,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `segmented` | `readonly` | Applicable | Shared / automated | `segmented` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `segmented` | `saving` | Applicable | Shared / automated | `segmented` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `segmented` | `error` | Applicable | Shared / automated | `segmented` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
-| `slider` | `default` | Applicable | Family / automated | `slider` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `slider` | `default` | Applicable | Family / automated | `slider` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `slider` | `icon` | Applicable | Shared / automated | `slider` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `slider` | `description` | Applicable | Shared / automated | `slider` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `slider` | `long-text` | Applicable | Shared / automated | `slider` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -322,7 +322,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `slider` | `readonly` | Applicable | Shared / automated | `slider` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `slider` | `saving` | Applicable | Shared / automated | `slider` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `slider` | `error` | Applicable | Shared / automated | `slider` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
-| `range-slider` | `default` | Applicable | Family / automated | `slider` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `range-slider` | `default` | Applicable | Family / automated | `slider` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `range-slider` | `icon` | Applicable | Shared / automated | `slider` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `range-slider` | `description` | Applicable | Shared / automated | `slider` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `range-slider` | `long-text` | Applicable | Shared / automated | `slider` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -334,7 +334,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `range-slider` | `readonly` | Applicable | Shared / automated | `slider` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `range-slider` | `saving` | Applicable | Shared / automated | `slider` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `range-slider` | `error` | Applicable | Shared / automated | `slider` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
-| `rate` | `default` | Applicable | Family / automated | `rate` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `rate` | `default` | Applicable | Family / automated | `rate` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `rate` | `icon` | Applicable | Shared / automated | `rate` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `rate` | `description` | Applicable | Shared / automated | `rate` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `rate` | `long-text` | Applicable | Shared / automated | `rate` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -346,7 +346,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `rate` | `readonly` | Applicable | Shared / automated | `rate` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `rate` | `saving` | Applicable | Shared / automated | `rate` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `rate` | `error` | Applicable | Shared / automated | `rate` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
-| `color-picker` | `default` | Applicable | Family / automated | `color-picker` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `color-picker` | `default` | Applicable | Family / automated | `color-picker` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `color-picker` | `icon` | Applicable | Shared / automated | `color-picker` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `color-picker` | `description` | Applicable | Shared / automated | `color-picker` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `color-picker` | `long-text` | Applicable | Shared / automated | `color-picker` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -359,7 +359,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `color-picker` | `saving` | Applicable | Shared / automated | `color-picker` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `color-picker` | `error` | Applicable | Shared / automated | `color-picker` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `color-picker` | `cancel` | Applicable | Family / automated | `color-picker` · Open and cancel the actual control before writing | editor-interactions.spec.ts: cancels native editor / e2e Calendar and group options |
-| `calendar` | `default` | Applicable | Family / automated | `calendar` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `calendar` | `default` | Applicable | Family / automated | `calendar` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `calendar` | `icon` | Applicable | Shared / automated | `calendar` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `calendar` | `description` | Applicable | Shared / automated | `calendar` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `calendar` | `long-text` | Applicable | Shared / automated | `calendar` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -372,7 +372,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `calendar` | `saving` | Applicable | Shared / automated | `calendar` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `calendar` | `error` | Applicable | Shared / automated | `calendar` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `calendar` | `cancel` | Applicable | Family / automated | `calendar` · Open and cancel the actual control before writing | editor-interactions.spec.ts: cancels native editor / e2e Calendar and group options |
-| `date-range` | `default` | Applicable | Family / automated | `calendar` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `date-range` | `default` | Applicable | Family / automated | `calendar` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `date-range` | `icon` | Applicable | Shared / automated | `calendar` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `date-range` | `description` | Applicable | Shared / automated | `calendar` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `date-range` | `long-text` | Applicable | Shared / automated | `calendar` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -385,7 +385,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `date-range` | `saving` | Applicable | Shared / automated | `calendar` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `date-range` | `error` | Applicable | Shared / automated | `calendar` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `date-range` | `cancel` | Applicable | Family / automated | `calendar` · Open and cancel the actual control before writing | editor-interactions.spec.ts: cancels native editor / e2e Calendar and group options |
-| `date-picker` | `default` | Applicable | Family / automated | `datetime-picker` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `date-picker` | `default` | Applicable | Family / automated | `datetime-picker` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `date-picker` | `icon` | Applicable | Shared / automated | `datetime-picker` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `date-picker` | `description` | Applicable | Shared / automated | `datetime-picker` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `date-picker` | `long-text` | Applicable | Shared / automated | `datetime-picker` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -398,7 +398,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `date-picker` | `saving` | Applicable | Shared / automated | `datetime-picker` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `date-picker` | `error` | Applicable | Shared / automated | `datetime-picker` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `date-picker` | `cancel` | Applicable | Family / automated | `datetime-picker` · Open and cancel the actual control before writing | editor-interactions.spec.ts: cancels native editor / e2e Calendar and group options |
-| `time-picker` | `default` | Applicable | Family / automated | `datetime-picker` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `time-picker` | `default` | Applicable | Family / automated | `datetime-picker` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `time-picker` | `icon` | Applicable | Shared / automated | `datetime-picker` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `time-picker` | `description` | Applicable | Shared / automated | `datetime-picker` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `time-picker` | `long-text` | Applicable | Shared / automated | `datetime-picker` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -411,7 +411,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `time-picker` | `saving` | Applicable | Shared / automated | `datetime-picker` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `time-picker` | `error` | Applicable | Shared / automated | `datetime-picker` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `time-picker` | `cancel` | Applicable | Family / automated | `datetime-picker` · Open and cancel the actual control before writing | editor-interactions.spec.ts: cancels native editor / e2e Calendar and group options |
-| `datetime-picker` | `default` | Applicable | Family / automated | `datetime-picker` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `datetime-picker` | `default` | Applicable | Family / automated | `datetime-picker` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `datetime-picker` | `icon` | Applicable | Shared / automated | `datetime-picker` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `datetime-picker` | `description` | Applicable | Shared / automated | `datetime-picker` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `datetime-picker` | `long-text` | Applicable | Shared / automated | `datetime-picker` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -424,7 +424,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `datetime-picker` | `saving` | Applicable | Shared / automated | `datetime-picker` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `datetime-picker` | `error` | Applicable | Shared / automated | `datetime-picker` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `datetime-picker` | `cancel` | Applicable | Family / automated | `datetime-picker` · Open and cancel the actual control before writing | editor-interactions.spec.ts: cancels native editor / e2e Calendar and group options |
-| `duration` | `default` | Applicable | Family / automated | `picker` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `duration` | `default` | Applicable | Family / automated | `picker` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `duration` | `icon` | Applicable | Shared / automated | `picker` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `duration` | `description` | Applicable | Shared / automated | `picker` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `duration` | `long-text` | Applicable | Shared / automated | `picker` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -438,7 +438,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `duration` | `error` | Applicable | Shared / automated | `picker` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `duration` | `cancel` | Applicable | Family / automated | `picker` · Open and cancel the actual control before writing | editor-interactions.spec.ts: cancels native editor / e2e Calendar and group options |
 | `duration` | `empty` | Applicable | Family / automated | `picker` · Observe native committed value or verify configured empty value | page.spec.ts / editor-interactions.spec.ts / e2e family tests |
-| `file-picker` | `default` | Applicable | Family / automated | `file-picker` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `file-picker` | `default` | Applicable | Family / automated | `file-picker` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `file-picker` | `icon` | Applicable | Shared / automated | `file-picker` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `file-picker` | `description` | Applicable | Shared / automated | `file-picker` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `file-picker` | `long-text` | Applicable | Shared / automated | `file-picker` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -452,7 +452,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `file-picker` | `error` | Applicable | Shared / automated | `file-picker` · Exercise the real binding operation with a deferred result and assert permissions, pending rejection, rollback and retry | bindings.spec.ts: read-only, disabled, pending retry, failure rollback and late abort |
 | `file-picker` | `cancel` | Applicable | Family / automated | `file-picker` · Open and cancel the actual control before writing | editor-interactions.spec.ts: cancels native editor / e2e Calendar and group options |
 | `file-picker` | `empty` | Applicable | Family / automated | `file-picker` · Observe native committed value or verify configured empty value | page.spec.ts / editor-interactions.spec.ts / e2e family tests |
-| `file-upload` | `default` | Applicable | Family / automated | `upload` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `file-upload` | `default` | Applicable | Family / automated | `upload` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `file-upload` | `icon` | Applicable | Shared / automated | `upload` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `file-upload` | `description` | Applicable | Shared / automated | `upload` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `file-upload` | `long-text` | Applicable | Shared / automated | `upload` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -467,7 +467,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `file-upload` | `cancel` | Applicable | Family / automated | `upload` · Open and cancel the actual control before writing | editor-interactions.spec.ts: cancels native editor / e2e Calendar and group options |
 | `file-upload` | `empty` | Applicable | Family / automated | `upload` · Observe native committed value or verify configured empty value | page.spec.ts / editor-interactions.spec.ts / e2e family tests |
 | `file-upload` | `invalid` | Applicable | Family / automated | `upload` · Enter invalid value and verify original value and error feedback | editor-interactions.spec.ts: validation / e2e Input cancel |
-| `image-upload` | `default` | Applicable | Family / automated | `upload` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `image-upload` | `default` | Applicable | Family / automated | `upload` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `image-upload` | `icon` | Applicable | Shared / automated | `upload` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `image-upload` | `description` | Applicable | Shared / automated | `upload` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `image-upload` | `long-text` | Applicable | Shared / automated | `upload` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -482,7 +482,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `image-upload` | `cancel` | Applicable | Family / automated | `upload` · Open and cancel the actual control before writing | editor-interactions.spec.ts: cancels native editor / e2e Calendar and group options |
 | `image-upload` | `empty` | Applicable | Family / automated | `upload` · Observe native committed value or verify configured empty value | page.spec.ts / editor-interactions.spec.ts / e2e family tests |
 | `image-upload` | `invalid` | Applicable | Family / automated | `upload` · Enter invalid value and verify original value and error feedback | editor-interactions.spec.ts: validation / e2e Input cancel |
-| `avatar-upload` | `default` | Applicable | Family / automated | `upload` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `avatar-upload` | `default` | Applicable | Family / automated | `upload` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `avatar-upload` | `icon` | Applicable | Shared / automated | `upload` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `avatar-upload` | `description` | Applicable | Shared / automated | `upload` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `avatar-upload` | `long-text` | Applicable | Shared / automated | `upload` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -497,7 +497,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `avatar-upload` | `cancel` | Applicable | Family / automated | `upload` · Open and cancel the actual control before writing | editor-interactions.spec.ts: cancels native editor / e2e Calendar and group options |
 | `avatar-upload` | `empty` | Applicable | Family / automated | `upload` · Observe native committed value or verify configured empty value | page.spec.ts / editor-interactions.spec.ts / e2e family tests |
 | `avatar-upload` | `invalid` | Applicable | Family / automated | `upload` · Enter invalid value and verify original value and error feedback | editor-interactions.spec.ts: validation / e2e Input cancel |
-| `navigation` | `default` | Applicable | Family / automated | `navigation` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `navigation` | `default` | Applicable | Family / automated | `navigation` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `navigation` | `icon` | Applicable | Shared / automated | `navigation` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `navigation` | `description` | Applicable | Shared / automated | `navigation` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `navigation` | `long-text` | Applicable | Shared / automated | `navigation` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -508,7 +508,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `navigation` | `pending` | Applicable | Shared / automated | `navigation` · Activate native Cell, ActionSheet, Dialog or Swipe play path; verify adapter counts, busy, rejection and recovery | matrix-actions.spec.ts: blocks repeats while pending |
 | `navigation` | `error` | Applicable | Shared / automated | `navigation` · Activate native Cell, ActionSheet, Dialog or Swipe play path; verify adapter counts, busy, rejection and recovery | matrix-actions.spec.ts: blocks repeats while pending |
 | `navigation` | `success` | Applicable | Shared / automated | `navigation` · Activate native Cell, ActionSheet, Dialog or Swipe play path; verify adapter counts, busy, rejection and recovery | matrix-actions.spec.ts: blocks repeats while pending |
-| `external-link` | `default` | Applicable | Family / automated | `external-link` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `external-link` | `default` | Applicable | Family / automated | `external-link` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `external-link` | `icon` | Applicable | Shared / automated | `external-link` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `external-link` | `description` | Applicable | Shared / automated | `external-link` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `external-link` | `long-text` | Applicable | Shared / automated | `external-link` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -519,7 +519,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `external-link` | `pending` | Applicable | Shared / automated | `external-link` · Activate native Cell, ActionSheet, Dialog or Swipe play path; verify adapter counts, busy, rejection and recovery | matrix-actions.spec.ts: blocks repeats while pending |
 | `external-link` | `error` | Applicable | Shared / automated | `external-link` · Activate native Cell, ActionSheet, Dialog or Swipe play path; verify adapter counts, busy, rejection and recovery | matrix-actions.spec.ts: blocks repeats while pending |
 | `external-link` | `success` | Applicable | Shared / automated | `external-link` · Activate native Cell, ActionSheet, Dialog or Swipe play path; verify adapter counts, busy, rejection and recovery | matrix-actions.spec.ts: blocks repeats while pending |
-| `action` | `default` | Applicable | Family / automated | `action` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `action` | `default` | Applicable | Family / automated | `action` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `action` | `icon` | Applicable | Shared / automated | `action` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `action` | `description` | Applicable | Shared / automated | `action` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `action` | `long-text` | Applicable | Shared / automated | `action` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -530,7 +530,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `action` | `pending` | Applicable | Shared / automated | `action` · Activate native Cell, ActionSheet, Dialog or Swipe play path; verify adapter counts, busy, rejection and recovery | matrix-actions.spec.ts: blocks repeats while pending |
 | `action` | `error` | Applicable | Shared / automated | `action` · Activate native Cell, ActionSheet, Dialog or Swipe play path; verify adapter counts, busy, rejection and recovery | matrix-actions.spec.ts: blocks repeats while pending |
 | `action` | `success` | Applicable | Shared / automated | `action` · Activate native Cell, ActionSheet, Dialog or Swipe play path; verify adapter counts, busy, rejection and recovery | matrix-actions.spec.ts: blocks repeats while pending |
-| `action-menu` | `default` | Applicable | Family / automated | `action-sheet` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `action-menu` | `default` | Applicable | Family / automated | `action-sheet` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `action-menu` | `icon` | Applicable | Shared / automated | `action-sheet` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `action-menu` | `description` | Applicable | Shared / automated | `action-sheet` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `action-menu` | `long-text` | Applicable | Shared / automated | `action-sheet` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -542,7 +542,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `action-menu` | `error` | Applicable | Shared / automated | `action-sheet` · Activate native Cell, ActionSheet, Dialog or Swipe play path; verify adapter counts, busy, rejection and recovery | matrix-actions.spec.ts: blocks repeats while pending |
 | `action-menu` | `success` | Applicable | Shared / automated | `action-sheet` · Activate native Cell, ActionSheet, Dialog or Swipe play path; verify adapter counts, busy, rejection and recovery | matrix-actions.spec.ts: blocks repeats while pending |
 | `action-menu` | `cancel` | Applicable | Shared / automated | `action-sheet` · Activate native Cell, ActionSheet, Dialog or Swipe play path; verify adapter counts, busy, rejection and recovery | matrix-actions.spec.ts: blocks repeats while pending |
-| `confirm-action` | `default` | Applicable | Family / automated | `confirm-action` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `confirm-action` | `default` | Applicable | Family / automated | `confirm-action` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `confirm-action` | `icon` | Applicable | Shared / automated | `confirm-action` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `confirm-action` | `description` | Applicable | Shared / automated | `confirm-action` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `confirm-action` | `long-text` | Applicable | Shared / automated | `confirm-action` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -554,7 +554,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `confirm-action` | `error` | Applicable | Shared / automated | `confirm-action` · Activate native Cell, ActionSheet, Dialog or Swipe play path; verify adapter counts, busy, rejection and recovery | matrix-actions.spec.ts: blocks repeats while pending |
 | `confirm-action` | `success` | Applicable | Shared / automated | `confirm-action` · Activate native Cell, ActionSheet, Dialog or Swipe play path; verify adapter counts, busy, rejection and recovery | matrix-actions.spec.ts: blocks repeats while pending |
 | `confirm-action` | `cancel` | Applicable | Shared / automated | `confirm-action` · Activate native Cell, ActionSheet, Dialog or Swipe play path; verify adapter counts, busy, rejection and recovery | matrix-actions.spec.ts: blocks repeats while pending |
-| `danger-action` | `default` | Applicable | Family / automated | `confirm-action` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `danger-action` | `default` | Applicable | Family / automated | `confirm-action` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `danger-action` | `icon` | Applicable | Shared / automated | `confirm-action` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `danger-action` | `description` | Applicable | Shared / automated | `confirm-action` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `danger-action` | `long-text` | Applicable | Shared / automated | `confirm-action` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -566,7 +566,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `danger-action` | `error` | Applicable | Shared / automated | `confirm-action` · Activate native Cell, ActionSheet, Dialog or Swipe play path; verify adapter counts, busy, rejection and recovery | matrix-actions.spec.ts: blocks repeats while pending |
 | `danger-action` | `success` | Applicable | Shared / automated | `confirm-action` · Activate native Cell, ActionSheet, Dialog or Swipe play path; verify adapter counts, busy, rejection and recovery | matrix-actions.spec.ts: blocks repeats while pending |
 | `danger-action` | `cancel` | Applicable | Shared / automated | `confirm-action` · Activate native Cell, ActionSheet, Dialog or Swipe play path; verify adapter counts, busy, rejection and recovery | matrix-actions.spec.ts: blocks repeats while pending |
-| `download` | `default` | Applicable | Family / automated | `download` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `download` | `default` | Applicable | Family / automated | `download` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `download` | `icon` | Applicable | Shared / automated | `download` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `download` | `description` | Applicable | Shared / automated | `download` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `download` | `long-text` | Applicable | Shared / automated | `download` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -577,7 +577,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `download` | `pending` | Applicable | Shared / automated | `download` · Activate native Cell, ActionSheet, Dialog or Swipe play path; verify adapter counts, busy, rejection and recovery | matrix-actions.spec.ts: blocks repeats while pending |
 | `download` | `error` | Applicable | Shared / automated | `download` · Activate native Cell, ActionSheet, Dialog or Swipe play path; verify adapter counts, busy, rejection and recovery | matrix-actions.spec.ts: blocks repeats while pending |
 | `download` | `success` | Applicable | Shared / automated | `download` · Activate native Cell, ActionSheet, Dialog or Swipe play path; verify adapter counts, busy, rejection and recovery | matrix-actions.spec.ts: blocks repeats while pending |
-| `share` | `default` | Applicable | Family / automated | `share` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `share` | `default` | Applicable | Family / automated | `share` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `share` | `icon` | Applicable | Shared / automated | `share` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `share` | `description` | Applicable | Shared / automated | `share` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `share` | `long-text` | Applicable | Shared / automated | `share` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -588,7 +588,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `share` | `pending` | Applicable | Shared / automated | `share` · Activate native Cell, ActionSheet, Dialog or Swipe play path; verify adapter counts, busy, rejection and recovery | matrix-actions.spec.ts: blocks repeats while pending |
 | `share` | `error` | Applicable | Shared / automated | `share` · Activate native Cell, ActionSheet, Dialog or Swipe play path; verify adapter counts, busy, rejection and recovery | matrix-actions.spec.ts: blocks repeats while pending |
 | `share` | `success` | Applicable | Shared / automated | `share` · Activate native Cell, ActionSheet, Dialog or Swipe play path; verify adapter counts, busy, rejection and recovery | matrix-actions.spec.ts: blocks repeats while pending |
-| `swipe-navigation` | `default` | Applicable | Family / automated | `swipe-cell` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `swipe-navigation` | `default` | Applicable | Family / automated | `swipe-cell` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `swipe-navigation` | `icon` | Applicable | Shared / automated | `swipe-cell` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `swipe-navigation` | `description` | Applicable | Shared / automated | `swipe-cell` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `swipe-navigation` | `long-text` | Applicable | Shared / automated | `swipe-cell` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -605,7 +605,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `swipe-navigation` | `swipe-switch` | Applicable | Family / automated | `swipe-cell` · Operate native swipe gestures or keyboard path and observe panel visibility and actions | page.spec.ts: switches native swipe panels / e2e: registered SwipeCell actions |
 | `swipe-navigation` | `swipe-cancel` | Applicable | Family / automated | `swipe-cell` · Operate native swipe gestures or keyboard path and observe panel visibility and actions | page.spec.ts: switches native swipe panels / e2e: registered SwipeCell actions |
 | `swipe-navigation` | `keyboard` | Applicable | Family / automated | `swipe-cell` · Operate native swipe gestures or keyboard path and observe panel visibility and actions | page.spec.ts: switches native swipe panels / e2e: registered SwipeCell actions |
-| `swipe-avatar` | `default` | Applicable | Family / automated | `swipe-cell` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `swipe-avatar` | `default` | Applicable | Family / automated | `swipe-cell` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `swipe-avatar` | `icon` | Applicable | Shared / automated | `swipe-cell` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `swipe-avatar` | `description` | Applicable | Shared / automated | `swipe-cell` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `swipe-avatar` | `long-text` | Applicable | Shared / automated | `swipe-cell` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -622,7 +622,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `swipe-avatar` | `swipe-switch` | Applicable | Family / automated | `swipe-cell` · Operate native swipe gestures or keyboard path and observe panel visibility and actions | page.spec.ts: switches native swipe panels / e2e: registered SwipeCell actions |
 | `swipe-avatar` | `swipe-cancel` | Applicable | Family / automated | `swipe-cell` · Operate native swipe gestures or keyboard path and observe panel visibility and actions | page.spec.ts: switches native swipe panels / e2e: registered SwipeCell actions |
 | `swipe-avatar` | `keyboard` | Applicable | Family / automated | `swipe-cell` · Operate native swipe gestures or keyboard path and observe panel visibility and actions | page.spec.ts: switches native swipe panels / e2e: registered SwipeCell actions |
-| `swipe-status` | `default` | Applicable | Family / automated | `swipe-cell` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `swipe-status` | `default` | Applicable | Family / automated | `swipe-cell` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `swipe-status` | `icon` | Applicable | Shared / automated | `swipe-cell` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `swipe-status` | `description` | Applicable | Shared / automated | `swipe-cell` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `swipe-status` | `long-text` | Applicable | Shared / automated | `swipe-cell` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -640,7 +640,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `swipe-status` | `swipe-switch` | Applicable | Family / automated | `swipe-cell` · Operate native swipe gestures or keyboard path and observe panel visibility and actions | page.spec.ts: switches native swipe panels / e2e: registered SwipeCell actions |
 | `swipe-status` | `swipe-cancel` | Applicable | Family / automated | `swipe-cell` · Operate native swipe gestures or keyboard path and observe panel visibility and actions | page.spec.ts: switches native swipe panels / e2e: registered SwipeCell actions |
 | `swipe-status` | `keyboard` | Applicable | Family / automated | `swipe-cell` · Operate native swipe gestures or keyboard path and observe panel visibility and actions | page.spec.ts: switches native swipe panels / e2e: registered SwipeCell actions |
-| `swipe-action` | `default` | Applicable | Family / automated | `swipe-cell` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `swipe-action` | `default` | Applicable | Family / automated | `swipe-cell` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `swipe-action` | `icon` | Applicable | Shared / automated | `swipe-cell` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `swipe-action` | `description` | Applicable | Shared / automated | `swipe-cell` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `swipe-action` | `long-text` | Applicable | Shared / automated | `swipe-cell` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -657,7 +657,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `swipe-action` | `swipe-switch` | Applicable | Family / automated | `swipe-cell` · Operate native swipe gestures or keyboard path and observe panel visibility and actions | page.spec.ts: switches native swipe panels / e2e: registered SwipeCell actions |
 | `swipe-action` | `swipe-cancel` | Applicable | Family / automated | `swipe-cell` · Operate native swipe gestures or keyboard path and observe panel visibility and actions | page.spec.ts: switches native swipe panels / e2e: registered SwipeCell actions |
 | `swipe-action` | `keyboard` | Applicable | Family / automated | `swipe-cell` · Operate native swipe gestures or keyboard path and observe panel visibility and actions | page.spec.ts: switches native swipe panels / e2e: registered SwipeCell actions |
-| `form-dialog` | `default` | Applicable | Family / automated | `form-entry` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `form-dialog` | `default` | Applicable | Family / automated | `form-entry` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `form-dialog` | `icon` | Applicable | Shared / automated | `form-entry` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `form-dialog` | `description` | Applicable | Shared / automated | `form-entry` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `form-dialog` | `long-text` | Applicable | Shared / automated | `form-entry` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -671,7 +671,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `form-dialog` | `cancel` | Applicable | Form / automated | `form-entry` · Submit or leave via native Form/FormItem and verify state, errors, draft and route | page.spec.ts: validates a native Form / e2e: compact validation and native Form cards |
 | `form-dialog` | `invalid` | Applicable | Form / automated | `form-entry` · Submit or leave via native Form/FormItem and verify state, errors, draft and route | page.spec.ts: validates a native Form / e2e: compact validation and native Form cards |
 | `form-dialog` | `saving` | Applicable | Form / automated | `form-entry` · Submit or leave via native Form/FormItem and verify state, errors, draft and route | page.spec.ts: validates a native Form / e2e: compact validation and native Form cards |
-| `form-page` | `default` | Applicable | Family / automated | `form-entry` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `form-page` | `default` | Applicable | Family / automated | `form-entry` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `form-page` | `icon` | Applicable | Shared / automated | `form-entry` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `form-page` | `description` | Applicable | Shared / automated | `form-entry` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `form-page` | `long-text` | Applicable | Shared / automated | `form-entry` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -685,7 +685,7 @@ Generated from the independent Playground, Widget state and FormField SPEC oracl
 | `form-page` | `cancel` | Applicable | Form / automated | `form-entry` · Submit or leave via native Form/FormItem and verify state, errors, draft and route | page.spec.ts: validates a native Form / e2e: compact validation and native Form cards |
 | `form-page` | `invalid` | Applicable | Form / automated | `form-entry` · Submit or leave via native Form/FormItem and verify state, errors, draft and route | page.spec.ts: validates a native Form / e2e: compact validation and native Form cards |
 | `form-page` | `saving` | Applicable | Form / automated | `form-entry` · Submit or leave via native Form/FormItem and verify state, errors, draft and route | page.spec.ts: validates a native Form / e2e: compact validation and native Form cards |
-| `swipe-form-page` | `default` | Applicable | Family / automated | `swipe-cell` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts all 51 widgets |
+| `swipe-form-page` | `default` | Applicable | Family / automated | `swipe-cell` · Open the primary family and mount the registered Cell | playground.spec.ts / page.spec.ts: mounts registered Widgets |
 | `swipe-form-page` | `icon` | Applicable | Shared / automated | `swipe-cell` · Native Cell left icon | matrix-display.spec.ts: renders each production Widget |
 | `swipe-form-page` | `description` | Applicable | Shared / automated | `swipe-cell` · Description text in the native Cell | matrix-display.spec.ts: renders each production Widget |
 | `swipe-form-page` | `long-text` | Applicable | Shared / automated | `swipe-cell` · Long caption in a native card | matrix-display.spec.ts / e2e: localized long content |
@@ -1434,30 +1434,30 @@ Rows omitted from a kind’s declared baseline states have the following disposi
 
 | Group | Field | Native control | Applies | Fixture and assertion |
 |---|---|---|---|---|
-| Input | `text` | Input | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
-| Input | `password` | Input(type=password) | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
-| Input | `number` | Input(type=number) | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
-| Input | `textarea` | Textarea | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
-| Input | `stepper` | Stepper | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
-| Direct controls | `switch` | Switch | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
-| Direct controls | `checkbox` | Checkbox | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
-| Direct controls | `radio-group` | RadioGroup + Radio | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
-| Direct controls | `checkbox-group` | CheckboxGroup + Checkbox | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
-| Direct controls | `segmented` | Segmented | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
-| Direct controls | `slider` | Slider | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
-| Direct controls | `range-slider` | Slider(range) | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
-| Direct controls | `rate` | Rate | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
-| Selectors | `picker` | Arrow → Popup(bottom) + Picker | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
-| Selectors | `cascader` | Arrow → Cascader | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
-| Selectors | `tree-select` | Arrow → Popup + TreeSelect + Buttons | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
-| Selectors | `calendar` | Arrow → Calendar(single) | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
-| Selectors | `date-range` | Arrow → Calendar(range) | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
-| Selectors | `date-picker` | Arrow → Popup(bottom) + DateTimePicker(date) | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
-| Selectors | `time-picker` | Arrow → Popup(bottom) + DateTimePicker(time) | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
-| Selectors | `datetime-picker` | Arrow → Popup(bottom) + DateTimePicker(datetime) | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
-| Selectors | `color-picker` | Arrow → Popup + ColorPicker + Buttons | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
-| File and read-only | `upload` | Upload(autoUpload=false) | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
-| File and read-only | `readonly` | Plain text | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
+| Input | `text` | Cell + Input | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
+| Input | `password` | Cell + password input | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
+| Input | `number` | Cell + Input(type=number) | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
+| Input | `textarea` | Cell → Sheet + Textarea | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
+| Input | `stepper` | Cell + Stepper | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
+| Direct controls | `switch` | Cell + Switch | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
+| Direct controls | `checkbox` | Cell + square Checkbox | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
+| Direct controls | `radio-group` | Cell + RadioGroup + circular Radio | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
+| Direct controls | `checkbox-group` | Cell + CheckboxGroup + square Checkbox | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
+| Direct controls | `segmented` | Cell description + Segmented | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
+| Direct controls | `slider` | Cell description + Slider; live note | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
+| Direct controls | `range-slider` | Cell description + Slider(range); live note | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
+| Direct controls | `rate` | Cell + Rate | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
+| Selectors | `picker` | Cell(arrow) → Popup(bottom) + Picker | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
+| Selectors | `cascader` | Cell(arrow) → Cascader | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
+| Selectors | `tree-select` | Cell(arrow) → Popup + TreeSelect + Buttons | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
+| Selectors | `calendar` | Cell(arrow) → Calendar(single) | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
+| Selectors | `date-range` | Cell(arrow) → Calendar(range) | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
+| Selectors | `date-picker` | Cell(arrow) → Popup(bottom) + DateTimePicker(date) | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
+| Selectors | `time-picker` | Cell(arrow) → Popup(bottom) + DateTimePicker(time) | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
+| Selectors | `datetime-picker` | Cell(arrow) → Popup(bottom) + DateTimePicker(datetime) | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
+| Selectors | `color-picker` | Cell(arrow) → Popup + ColorPicker + Buttons | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
+| File and read-only | `upload` | Cell + Upload(autoUpload=false) | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
+| File and read-only | `readonly` | Cell + note | Applicable | Field Catalog. playground.spec.ts validates grouped FormConfig. page.spec.ts mounts all native FormItems. Chromium exercises real grouped editors. |
 
 Every field participates in the local draft and standalone Form composition. Read-only fields have no editing operation. Direct controls have no separate cancel flow. Selector cancellation applies to Popup or native Calendar/Cascader interactions. File limits apply only to Upload. Validation, retry, pending and dirty-back use compact native Forms.
 
@@ -1476,6 +1476,146 @@ Every field participates in the local draft and standalone Form composition. Rea
 - Cancel applies to native editors, confirmation, file chooser cancellation and the eligible Swipe or Form flows. An immediate write has no separate draft to cancel.
 - Validation applies to configured text, number, upload and Form rules. Selectors only offer configured valid choices.
 - Reveal and leave-page masking are secret states. Collapse expansion and Swipe gestures apply only to their native combinations.
+
+## Production inventory and visible scenarios
+
+51 Widgets, 24 FormFields, 32 Widget families, 4 FormField groups and 8 composition patterns.
+
+Rendered example IDs come from the Playground catalog. The evidence matrix below tracks observable assertions independently. A fixture or field ID identifies the production render target.
+
+| Scope | Kind | Family | Pattern | Production renderer | Visible examples | Fixture or field ID |
+|---|---|---|---|---|---|---|
+| Widget | readonly | read-only | display | information | read-only/text-layout | cdp-readonly |
+| Widget | readonly-multiline | read-only | display | information | read-only/text-layout | cdp-readonly-multiline |
+| Widget | readonly-collapse | read-only | display | information | read-only/collapse-content | cdp-readonly-collapse |
+| Widget | copy-text | copy-text | display | information | copy-text/copy-value | cdp-copy-text |
+| Widget | secret | secret | display | information | secret/secret-visibility | cdp-secret |
+| Widget | status | status | display | information | status/status-tones | cdp-status |
+| Widget | tag | tag | display | information | tag/tag-placement | cdp-tag |
+| Widget | avatar | avatar | display | information | avatar/avatar-placement | cdp-avatar |
+| Widget | text | input | form-input | editor | input/text-input | cdp-text |
+| Widget | textarea | textarea | form-input | editor | textarea/textarea-sheet | cdp-textarea |
+| Widget | password | input | form-input | editor | input/text-input | cdp-password |
+| Widget | number | input | form-input | editor | input/number-input | cdp-number |
+| Widget | stepper | stepper | inline-control | control | stepper/stepper-bounds | cdp-stepper |
+| Widget | switch | switch | inline-control | control | switch/switch-values | cdp-switch |
+| Widget | checkbox | checkbox | inline-control | control | checkbox/single-checkbox | cdp-checkbox |
+| Widget | radio-group | radio | inline-control | editor | radio/radio-options | cdp-radio-group |
+| Widget | checkbox-group | checkbox | inline-control | editor | checkbox/checkbox-group | cdp-checkbox-group |
+| Widget | action-sheet | action-sheet | popup-input | editor | action-sheet/sheet-selection | cdp-action-sheet |
+| Widget | picker | picker | popup-input | editor | picker/picker-columns | cdp-picker |
+| Widget | cascader | cascader | popup-input | editor | cascader/cascader-path | cdp-cascader |
+| Widget | tree-select | tree-select | popup-input | editor | tree-select/tree-path | cdp-tree-select |
+| Widget | segmented | segmented | inline-control | control | segmented/segments | cdp-segmented |
+| Widget | slider | slider | inline-control | control | slider/single-slider, slider/step-slider, slider/disabled-slider | cdp-slider |
+| Widget | range-slider | slider | inline-control | control | slider/range-slider | cdp-range-slider |
+| Widget | rate | rate | inline-control | control | rate/rating-modes | cdp-rate |
+| Widget | color-picker | color-picker | popup-input | editor | color-picker/color-modes | cdp-color-picker |
+| Widget | calendar | calendar | popup-input | editor | calendar/calendar-modes | cdp-calendar |
+| Widget | date-range | calendar | popup-input | editor | calendar/calendar-modes | cdp-date-range |
+| Widget | date-picker | datetime-picker | popup-input | editor | datetime-picker/datetime-modes | cdp-date-picker |
+| Widget | time-picker | datetime-picker | popup-input | editor | datetime-picker/datetime-modes | cdp-time-picker |
+| Widget | datetime-picker | datetime-picker | popup-input | editor | datetime-picker/datetime-modes | cdp-datetime-picker |
+| Widget | duration | picker | popup-input | editor | picker/duration-units | cdp-duration |
+| Widget | file-picker | file-picker | file-media | editor | file-picker/local-file | cdp-file-picker |
+| Widget | file-upload | upload | file-media | editor | upload/file-upload | cdp-file-upload |
+| Widget | image-upload | upload | file-media | editor | upload/image-upload | cdp-image-upload |
+| Widget | avatar-upload | upload | file-media | editor | upload/avatar-upload | cdp-avatar-upload |
+| Widget | navigation | navigation | navigation-action | action | navigation/local-navigation | cdp-navigation |
+| Widget | external-link | external-link | navigation-action | action | external-link/mock-link | cdp-external-link |
+| Widget | action | action | navigation-action | action | action/run-action | cdp-action |
+| Widget | action-menu | action-sheet | popup-input | action | action-sheet/sheet-command | cdp-action-menu |
+| Widget | confirm-action | confirm-action | navigation-action | action | confirm-action/confirm-operations | cdp-confirm-action |
+| Widget | danger-action | confirm-action | navigation-action | action | confirm-action/confirm-operations | cdp-danger-action |
+| Widget | download | download | navigation-action | action | download/mock-download | cdp-download |
+| Widget | share | share | navigation-action | action | share/share-mode | cdp-share |
+| Widget | swipe-navigation | swipe-cell | swipe-cell | action | swipe-cell/swipe-combinations, swipe-cell/swipe-option-availability | cdp-swipe-navigation |
+| Widget | swipe-avatar | swipe-cell | swipe-cell | action | swipe-cell/swipe-combinations, swipe-cell/swipe-option-availability | cdp-swipe-avatar |
+| Widget | swipe-status | swipe-cell | swipe-cell | information | swipe-cell/swipe-combinations | cdp-swipe-status |
+| Widget | swipe-action | swipe-cell | swipe-cell | action | swipe-cell/swipe-combinations, swipe-cell/swipe-option-availability | cdp-swipe-action |
+| Widget | form-dialog | form-entry | form-entry | form | form-entry/form-entries | cdp-form-dialog |
+| Widget | form-page | form-entry | form-entry | form | form-entry/form-entries | cdp-form-page |
+| Widget | swipe-form-page | swipe-cell | swipe-cell | form | swipe-cell/swipe-combinations, swipe-cell/swipe-option-availability | cdp-swipe-form-page |
+| FormField | text | fields-input | form-input | FormItem | form/fields-input | text |
+| FormField | textarea | fields-input | form-input | FormItem | form/fields-input | textarea |
+| FormField | password | fields-input | form-input | FormItem | form/fields-input | password |
+| FormField | number | fields-input | form-input | FormItem | form/fields-input | number |
+| FormField | stepper | fields-input | inline-control | FormItem | form/fields-input | stepper |
+| FormField | switch | fields-direct | inline-control | FormItem | form/fields-direct | switch |
+| FormField | checkbox | fields-direct | inline-control | FormItem | form/fields-direct | checkbox |
+| FormField | radio-group | fields-direct | inline-control | FormItem | form/fields-direct | radio-group |
+| FormField | checkbox-group | fields-direct | inline-control | FormItem | form/fields-direct | checkbox-group |
+| FormField | picker | fields-selectors | popup-input | FormItem | form/fields-selectors | picker |
+| FormField | cascader | fields-selectors | popup-input | FormItem | form/fields-selectors | cascader |
+| FormField | tree-select | fields-selectors | popup-input | FormItem | form/fields-selectors | tree-select |
+| FormField | calendar | fields-selectors | popup-input | FormItem | form/fields-selectors | calendar |
+| FormField | date-range | fields-selectors | popup-input | FormItem | form/fields-selectors | date-range |
+| FormField | date-picker | fields-selectors | popup-input | FormItem | form/fields-selectors | date-picker |
+| FormField | time-picker | fields-selectors | popup-input | FormItem | form/fields-selectors | time-picker |
+| FormField | datetime-picker | fields-selectors | popup-input | FormItem | form/fields-selectors | datetime-picker |
+| FormField | color-picker | fields-selectors | popup-input | FormItem | form/fields-selectors | color-picker |
+| FormField | slider | fields-direct | inline-control | FormItem | form/fields-direct | slider |
+| FormField | range-slider | fields-direct | inline-control | FormItem | form/fields-direct | range-slider |
+| FormField | rate | fields-direct | inline-control | FormItem | form/fields-direct | rate |
+| FormField | segmented | fields-direct | inline-control | FormItem | form/fields-direct | segmented |
+| FormField | upload | fields-file | file-media | FormItem | form/fields-file | upload |
+| FormField | readonly | fields-file | display | FormItem | form/fields-file | readonly |
+
+| Demo | Dimension | Initial fixture IDs | Interaction or expected result | Reset | Test ID |
+|---|---|---|---|---|---|
+| read-only/text-layout | Basic | cdp-readonly, cdp-readonly-multiline | Compare notes and multiline descriptions. | Reset example | [changes the real read-only Cell, multiline description and Collapse content from the family controller](../../e2e/cdp-playground.spec.ts#L387) |
+| read-only/collapse-content | Interaction | cdp-readonly-collapse, cdp-readonly-collapse-structured | Expand and collapse plain and structured content. | Reset example | [changes the real read-only Cell, multiline description and Collapse content from the family controller](../../e2e/cdp-playground.spec.ts#L387) |
+| copy-text/copy-value | Basic | cdp-copy-text, cdp-copy-text-empty | Copy the sample text to the mock clipboard. | Reset example | [preserves the empty copy row and only runs the adapter for actual content](../../e2e/cdp-playground.spec.ts#L1426) |
+| secret/secret-visibility | Basic | cdp-secret, cdp-secret-empty | Reveal or hide the sample. An empty value cannot be revealed. | Reset example | [shows the secret action only for values that can be revealed](../../e2e/cdp-playground.spec.ts#L1412) |
+| status/status-tones | Basic | cdp-status-neutral, cdp-status, cdp-status-warning, cdp-status-error | The four values have distinct status tones. | Reset example | [changes and resets the registered Status and Tag content from their family controls](../../e2e/cdp-playground.spec.ts#L1376) |
+| tag/tag-placement | Basic | cdp-tag, cdp-tag-label | Compare a single note tag with multiple tags beside the label. | Reset example | [wraps multiple native Tags in note and label positions](../../e2e/cdp-playground.spec.ts#L1357) |
+| avatar/avatar-placement | Basic | cdp-avatar, cdp-avatar-right, cdp-avatar-broken | Compare a fallback on the left with a local image on the right. | Reset example | [shows native Avatar loading for a real image request and configured fallbacks on missing and broken sources](../../e2e/cdp-playground.spec.ts#L2047) |
+| input/text-input | Basic | cdp-text, cdp-text-with-editor-description, cdp-password, cdp-password-empty, cdp-text-empty | Open each Dialog, edit, then confirm or cancel. | Reset example | [demonstrates Input cancel, invalid numbers and shared write failure with preserved drafts](../../e2e/cdp-playground.spec.ts#L223) |
+| input/number-input | Interaction | cdp-number-empty, cdp-number | An empty value stays empty. The bounded example rejects out-of-range numbers. | Reset example | [demonstrates Input cancel, invalid numbers and shared write failure with preserved drafts](../../e2e/cdp-playground.spec.ts#L223) |
+| textarea/textarea-sheet | Basic | cdp-textarea, cdp-textarea-empty | The sheet opens at three quarters height and can be dragged to full height. | Reset example | [opens the Textarea sheet at three quarters height and drags it to full height before saving](../../e2e/cdp-playground.spec.ts#L1440) |
+| stepper/stepper-bounds | Basic | cdp-stepper, cdp-stepper-disabled | Step by two from zero through ten. | Reset example | [operates the registered Stepper, Slider and Rate between their real native bounds](../../e2e/cdp-playground.spec.ts#L1504) |
+| switch/switch-values | Basic | cdp-switch, cdp-switch-off, cdp-switch-disabled | Toggle either enabled example. The disabled switch keeps its original value. | Reset example | [compares actual Switch, Checkbox and Rate modes and leaves disabled controls unchanged](../../e2e/cdp-playground.spec.ts#L1466) |
+| checkbox/single-checkbox | Basic | cdp-checkbox, cdp-checkbox-checked, cdp-checkbox-disabled | Toggle the checked and unchecked examples. | Reset example | [compares actual Switch, Checkbox and Rate modes and leaves disabled controls unchanged](../../e2e/cdp-playground.spec.ts#L1466) |
+| checkbox/checkbox-group | Interaction | cdp-checkbox-group, cdp-checkbox-group-multiple | Confirm multiple choices or cancel to keep the original selection. | Reset example | [selects an empty radio value and a partial checkbox group while rejecting their disabled options](../../e2e/cdp-playground.spec.ts#L1543) |
+| radio/radio-options | Basic | cdp-radio-group, cdp-radio-group-unselected | Change the selected option, then confirm or cancel. | Reset example | [selects an empty radio value and a partial checkbox group while rejecting their disabled options](../../e2e/cdp-playground.spec.ts#L1543) |
+| segmented/segments | Basic | cdp-segmented, cdp-segmented-disabled | Select a segment. Disabled options and controls retain their selection. | Reset example | [skips disabled Segmented choices and only saves available choices from keyboard or click](../../src/cdp/__tests__/editor-interactions.spec.ts) |
+| slider/single-slider | Basic | cdp-slider, slider-drag-writes | Drag and release to commit once. | Reset example | [commits each native Slider and both RangeSlider handles once per release](../../e2e/cdp-playground.spec.ts#L458) |
+| slider/range-slider | Interaction | cdp-range-slider, range-slider-drag-writes | Drag either endpoint and release to commit once. | Reset example | [commits each native Slider and both RangeSlider handles once per release](../../e2e/cdp-playground.spec.ts#L458) |
+| slider/step-slider | boundaries | cdp-slider-step, slider-step-drag-writes | Each step changes the value by ten. | Reset example | [commits each native Slider and both RangeSlider handles once per release](../../e2e/cdp-playground.spec.ts#L458) |
+| slider/disabled-slider | availability | cdp-slider-disabled, slider-disabled-drag-writes | Dragging leaves the value and write count unchanged. | Reset example | [commits each native Slider and both RangeSlider handles once per release](../../e2e/cdp-playground.spec.ts#L458) |
+| rate/rating-modes | Basic | cdp-rate, cdp-rate-half, cdp-rate-disabled, cdp-rate-empty, cdp-rate-full | Compare whole stars and half stars. | Reset example | [compares actual Switch, Checkbox and Rate modes and leaves disabled controls unchanged](../../e2e/cdp-playground.spec.ts#L1466) |
+| action-sheet/sheet-selection | Basic | cdp-action-sheet | Selecting an option writes the selection. | Reset example | [distinguishes ActionSheet selection from a command, and mock share from unavailable share](../../e2e/cdp-playground.spec.ts#L1570) |
+| action-sheet/sheet-command | Interaction | cdp-action-menu, action-menu-count | Selecting an option runs a command. Cancel keeps the count unchanged. | Reset example | [distinguishes ActionSheet selection from a command, and mock share from unavailable share](../../e2e/cdp-playground.spec.ts#L1570) |
+| picker/picker-columns | Basic | cdp-picker, cdp-picker-empty, cdp-picker-multiple | Confirm a single choice or independent choices from two columns. | Reset example | [uses native single and multicolumn pickers and three time modes](../../e2e/cdp-playground.spec.ts#L333) |
+| picker/duration-units | Interaction | cdp-duration, cdp-duration-empty | One minute commits 60000 milliseconds. | Reset example | [commits Duration in milliseconds and stages local FilePicker and Avatar Upload changes](../../e2e/cdp-playground.spec.ts#L1746) |
+| cascader/cascader-path | Basic | cdp-cascader, cdp-cascader-empty, cdp-cascader-no-options | Changing the parent changes the visible child options. | Reset example | [commits the selected Cascader leaf as its full path](../../src/cdp/__tests__/editor-interactions.spec.ts) · [opens genuinely empty Cascader and TreeSelect option sources and leaves no committed path](../../e2e/cdp-playground.spec.ts#L413) |
+| tree-select/tree-path | Basic | cdp-tree-select, cdp-tree-select-empty, cdp-tree-select-no-options | Select a node and confirm or cancel the path. | Reset example | [confirms an intermediate TreeSelect path without changing it on cancel](../../src/cdp/__tests__/editor-interactions.spec.ts) · [rejects disabled native wheel and tree options without replacing the committed selection](../../e2e/cdp-playground.spec.ts#L429) |
+| calendar/calendar-modes | Basic | cdp-calendar, cdp-date-range, cdp-calendar-empty, cdp-date-range-empty | Select a day or range within the permitted dates. | Reset example | [demonstrates approved unselected Calendars before confirming valid native days](../../e2e/cdp-playground.spec.ts#L1918) |
+| datetime-picker/datetime-modes | Basic | cdp-date-picker, cdp-time-picker, cdp-datetime-picker | Compare date, time, and date with time. Confirm each mode at its boundaries. | Reset example | [uses native single and multicolumn pickers and three time modes](../../e2e/cdp-playground.spec.ts#L333) |
+| color-picker/color-modes | Basic | cdp-color-picker, cdp-color-picker-swatches | Choose freely or select from a configured palette. | Reset example | [shows native color presets and aligned Cell controls with slash dates and numeric slider values](../../e2e/cdp-playground.spec.ts#L1266) |
+| file-picker/local-file | Basic | cdp-file-picker | Choose a local text file or cancel without changing the selection. | Reset example | [commits Duration in milliseconds and stages local FilePicker and Avatar Upload changes](../../e2e/cdp-playground.spec.ts#L1746) |
+| upload/file-upload | Basic | cdp-file-upload | Stage one file locally and confirm or cancel. | Reset example | [stages an Upload file locally and commits only after confirmation](../../e2e/cdp-playground.spec.ts#L990) |
+| upload/image-upload | Interaction | cdp-image-upload | Choose and preview up to two local images. | Reset example | [previews a chosen image with ImageViewer and revokes its local URL on cancel](../../e2e/cdp-playground.spec.ts#L1000) |
+| upload/avatar-upload | Interaction | cdp-avatar-upload, cdp-avatar-upload-right | Choose a small local image to replace the avatar. | Reset example | [commits Duration in milliseconds and stages local FilePicker and Avatar Upload changes](../../e2e/cdp-playground.spec.ts#L1746) |
+| navigation/local-navigation | Basic | cdp-navigation | Open a local destination and return. | Reset example | [displays real waiting, failed, and successful operations with explicit mock release](../../e2e/cdp-playground.spec.ts#L1032) |
+| external-link/mock-link | Basic | cdp-external-link, cdp-external-link-error, captured-link | Capture the mock HTTP link or observe a mock failure. | Reset example | [keeps external-link demo requests within the safe local mock and captures its result](../../e2e/cdp-playground.spec.ts#L1799) |
+| action/run-action | Basic | cdp-action, cdp-action-labeled, action-count | Each activation calls the mock operation once. | Reset example | [blocks repeats for action while pending, then reports failure and recovers](../../src/cdp/__tests__/matrix-actions.spec.ts) |
+| confirm-action/confirm-operations | Basic | cdp-confirm-action, cdp-danger-action, confirmation-count | Cancel executes nothing. Confirm executes once. | Reset example | [blocks repeats for confirm-action while pending, then reports failure and recovers / blocks repeats for danger-action while pending, then reports failure and recovers](../../src/cdp/__tests__/matrix-actions.spec.ts) |
+| download/mock-download | Basic | cdp-download, download-count | Record a local mock request. | Reset example | [blocks repeats for download while pending, then reports failure and recovers](../../src/cdp/__tests__/matrix-actions.spec.ts) |
+| share/share-mode | Basic | share-capability, cdp-share, share-count | Toggle the mock capability to see the unavailable reason. | Reset example | [distinguishes ActionSheet selection from a command, and mock share from unavailable share](../../e2e/cdp-playground.spec.ts#L1570) |
+| swipe-cell/swipe-combinations | Basic | cell-alignment, cdp-swipe-navigation, cdp-swipe-avatar, cdp-swipe-avatar-right, cdp-swipe-status-neutral, cdp-swipe-status, cdp-swipe-status-warning, cdp-swipe-status-error, cdp-swipe-action, cdp-swipe-form-page, actions | Swipe to reveal actions, or open the keyboard equivalent. | Reset example | [presents all four SwipeCell tones and opens equivalent keyboard actions for every registered swipe row](../../e2e/cdp-playground.spec.ts#L1125) |
+| swipe-cell/swipe-option-availability | availability | state-disable-swipe-action | Disable the secondary action before swiping. | Reset example | [opens registered SwipeCell actions with touch and closes a canceled gesture](../../e2e/cdp-playground.spec.ts#L1056) |
+| form-entry/form-entries | Basic | cdp-form-dialog, cdp-form-page, swipe-form-link, standalone-form-link, field-catalog-link | Compare modal confirmation with a separate editing page. | Reset example | [keeps native form cards when entering through a Cell or SwipeCell](../../e2e/cdp-playground.spec.ts#L1095) |
+| form/fields-input | Basic and interaction | text, password, number, textarea, stepper | Edit the Form draft and submit through the Navbar | Leave and reopen | [operates grouped Input and File FormItems and retains the read-only composition](../../e2e/cdp-playground.spec.ts#L1822) |
+| form/fields-direct | Basic and interaction | switch, checkbox, radio-group, checkbox-group, segmented, slider, range-slider, rate | Edit the Form draft and submit through the Navbar | Leave and reopen | [edits native boolean and choice FormItems and enforces disabled choices](../../e2e/cdp-playground.spec.ts#L750) |
+| form/fields-selectors | Basic and interaction | picker, cascader, tree-select, calendar, date-range, date-picker, time-picker, datetime-picker, color-picker | Edit the Form draft and submit through the Navbar | Leave and reopen | [operates each native selector from its FormItem before saving the standalone draft](../../e2e/cdp-playground.spec.ts#L647) |
+| form/fields-file | Basic and interaction | upload, readonly | Edit the Form draft and submit through the Navbar | Leave and reopen | [operates grouped Input and File FormItems and retains the read-only composition](../../e2e/cdp-playground.spec.ts#L1822) |
+| list/search | Basic, interaction and async | search-results | Type or clear a query, load another page and retry a rejected local request | Reset example | [CDP-SEARCH-01 uses native Search outside Cells and Forms with pageable, abortable results](../../e2e/cdp-playground.spec.ts#L2261) |
+| input/password-permission | Availability | cdp-password, cdp-password-empty | Toggle permitted reveal and verify the eye is absent when prohibited | Close Dialog or Reset example | [CDP-PASSWORD-01 exposes keyboard reveal only with permission and preserves the draft](../../e2e/cdp-playground.spec.ts#L2301) |
+
+Search is a page primitive and uses the native List query, cursor and retry runtime.
+
+Planned items without their own kind include generic Badge, standalone Radio, Sheet, upload list, media preview and retry action. Native Badge, Radio, Sheet, previews and retry are used within the compositions that require them.
 
 ## Interactive State Coverage
 
@@ -1568,64 +1708,64 @@ Applicable pairs: 810. Demo path references: 810. Direct or runtime assertion re
 | Widget | avatar | image-loading | family/avatar · avatar-placement and state-content-control | Chromium: holds a real image request and observes native Loading | CdpCell → native Avatar / Image |
 | Widget | avatar | image-error | family/avatar · avatar-placement and state-content-control | Chromium: real image rejection with configured fallback | CdpCell → native Avatar / Image |
 | Widget | avatar | fallback | family/avatar · avatar-placement and state-content-control | Chromium: real image rejection and missing source show configured text | CdpCell → native Avatar / Image |
-| Widget | text | empty | family/input · cdp-text-empty | bindings.spec.ts: checks the registered empty value shape for this kind | Cell → Dialog + Input |
-| Widget | text | populated | family/input · cdp-text | Chromium: verifies and then changes the committed text | Cell → Dialog + Input |
-| Widget | text | enabled | family/input · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Dialog + Input |
-| Widget | text | disabled | family/input · state-availability-control | bindings.spec.ts: independent binding writer lock | Cell → Dialog + Input |
-| Widget | text | unavailable | family/input · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → Dialog + Input |
+| Widget | text | empty | family/input · cdp-text-empty | bindings.spec.ts: checks the registered empty value shape for this kind | Cell → Dialog + Form + FormItem + Cell + Input |
+| Widget | text | populated | family/input · cdp-text | Chromium: verifies and then changes the committed text | Cell → Dialog + Form + FormItem + Cell + Input |
+| Widget | text | enabled | family/input · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Dialog + Form + FormItem + Cell + Input |
+| Widget | text | disabled | family/input · state-availability-control | bindings.spec.ts: independent binding writer lock | Cell → Dialog + Form + FormItem + Cell + Input |
+| Widget | text | unavailable | family/input · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → Dialog + Form + FormItem + Cell + Input |
 | Widget | text | pending | family/input · state-controlled-response | Chromium: modal failure, preserved draft, retry | Widget model → binding writer |
 | Widget | text | success | family/input · state-controlled-response | Chromium: modal failure, preserved draft, retry | Widget model → binding writer |
 | Widget | text | error | family/input · state-controlled-response | Chromium: modal failure, preserved draft, retry | Widget model → binding writer |
 | Widget | text | retry | family/input · state-controlled-response | Chromium: modal failure, preserved draft, retry | Widget model → binding writer |
 | Widget | text | aborted | family/input · reset or leave during the real pending operation | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
-| Widget | text | readonly | family/input · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell → Dialog + Input |
-| Widget | text | opened | family/input · cdp-text | Chromium: opens a native Input Dialog | Cell → Dialog + Input |
-| Widget | text | canceled | family/input · cdp-text | Chromium: closes Input and verifies prior committed text | Cell → Dialog + Input |
-| Widget | text | invalid | family/input · cdp-text | editor-interactions.spec.ts: retains invalid Input draft and shows the inline alert | Cell → Dialog + Input |
-| Widget | textarea | empty | family/textarea · cdp-textarea-empty | bindings.spec.ts: checks the registered empty value shape for this kind | Cell → resizable bottom Popup + Textarea |
-| Widget | textarea | populated | family/textarea · cdp-textarea | Chromium: reads back the committed first line after confirming multiple lines | Cell → resizable bottom Popup + Textarea |
-| Widget | textarea | enabled | family/textarea · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → resizable bottom Popup + Textarea |
-| Widget | textarea | disabled | family/textarea · state-availability-control | bindings.spec.ts: independent binding writer lock | Cell → resizable bottom Popup + Textarea |
-| Widget | textarea | unavailable | family/textarea · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → resizable bottom Popup + Textarea |
+| Widget | text | readonly | family/input · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell → Dialog + Form + FormItem + Cell + Input |
+| Widget | text | opened | family/input · cdp-text | Chromium: opens a native Input Dialog | Cell → Dialog + Form + FormItem + Cell + Input |
+| Widget | text | canceled | family/input · cdp-text | Chromium: closes Input and verifies prior committed text | Cell → Dialog + Form + FormItem + Cell + Input |
+| Widget | text | invalid | family/input · cdp-text | editor-interactions.spec.ts: retains invalid Input draft and shows the inline alert | Cell → Dialog + Form + FormItem + Cell + Input |
+| Widget | textarea | empty | family/textarea · cdp-textarea-empty | bindings.spec.ts: checks the registered empty value shape for this kind | Cell → Sheet + Form + FormItem + Textarea |
+| Widget | textarea | populated | family/textarea · cdp-textarea | Chromium: reads back the committed first line after confirming multiple lines | Cell → Sheet + Form + FormItem + Textarea |
+| Widget | textarea | enabled | family/textarea · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Sheet + Form + FormItem + Textarea |
+| Widget | textarea | disabled | family/textarea · state-availability-control | bindings.spec.ts: independent binding writer lock | Cell → Sheet + Form + FormItem + Textarea |
+| Widget | textarea | unavailable | family/textarea · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → Sheet + Form + FormItem + Textarea |
 | Widget | textarea | pending | family/textarea · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
 | Widget | textarea | success | family/textarea · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
 | Widget | textarea | error | family/textarea · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
 | Widget | textarea | retry | family/textarea · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
 | Widget | textarea | aborted | family/textarea · reset or leave during the real pending operation | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
-| Widget | textarea | readonly | family/textarea · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell → resizable bottom Popup + Textarea |
-| Widget | textarea | opened | family/textarea · cdp-textarea | Chromium: opens the native Textarea sheet | Cell → resizable bottom Popup + Textarea |
-| Widget | textarea | canceled | family/textarea · cdp-textarea | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → resizable bottom Popup + Textarea |
-| Widget | textarea | invalid | family/textarea · cdp-textarea | page.spec.ts: retains invalid Textarea draft and associates the inline alert with its field | Cell → resizable bottom Popup + Textarea |
-| Widget | textarea | max-length | family/textarea · cdp-textarea | Chromium: shows the configured native Textarea counter | Cell → resizable bottom Popup + Textarea |
-| Widget | password | empty | family/input · cdp-password-empty | bindings.spec.ts: checks the registered empty value shape for this kind | Cell → Dialog + Input(type=password) |
-| Widget | password | populated | family/input · cdp-password | Chromium: reopening the password editor shows the committed native input value | Cell → Dialog + Input(type=password) |
-| Widget | password | enabled | family/input · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Dialog + Input(type=password) |
-| Widget | password | disabled | family/input · state-availability-control | bindings.spec.ts: independent binding writer lock | Cell → Dialog + Input(type=password) |
-| Widget | password | unavailable | family/input · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → Dialog + Input(type=password) |
+| Widget | textarea | readonly | family/textarea · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell → Sheet + Form + FormItem + Textarea |
+| Widget | textarea | opened | family/textarea · cdp-textarea | Chromium: opens the native Textarea sheet | Cell → Sheet + Form + FormItem + Textarea |
+| Widget | textarea | canceled | family/textarea · cdp-textarea | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Sheet + Form + FormItem + Textarea |
+| Widget | textarea | invalid | family/textarea · cdp-textarea | page.spec.ts: retains invalid Textarea draft and associates the inline alert with its field | Cell → Sheet + Form + FormItem + Textarea |
+| Widget | textarea | max-length | family/textarea · cdp-textarea | Chromium: shows the configured native Textarea counter | Cell → Sheet + Form + FormItem + Textarea |
+| Widget | password | empty | family/input · cdp-password-empty | bindings.spec.ts: checks the registered empty value shape for this kind | Cell → Dialog + Form + FormItem + Cell + password input |
+| Widget | password | populated | family/input · cdp-password | Chromium: reopening the password editor shows the committed native input value | Cell → Dialog + Form + FormItem + Cell + password input |
+| Widget | password | enabled | family/input · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Dialog + Form + FormItem + Cell + password input |
+| Widget | password | disabled | family/input · state-availability-control | bindings.spec.ts: independent binding writer lock | Cell → Dialog + Form + FormItem + Cell + password input |
+| Widget | password | unavailable | family/input · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → Dialog + Form + FormItem + Cell + password input |
 | Widget | password | pending | family/input · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
 | Widget | password | success | family/input · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
 | Widget | password | error | family/input · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
 | Widget | password | retry | family/input · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
 | Widget | password | aborted | family/input · reset or leave during the real pending operation | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
-| Widget | password | readonly | family/input · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell → Dialog + Input(type=password) |
-| Widget | password | opened | family/input · cdp-password | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Dialog + Input(type=password) |
-| Widget | password | canceled | family/input · cdp-password | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Dialog + Input(type=password) |
-| Widget | password | invalid | family/input · cdp-password | Chromium: the configured password rule displays an inline alert and aria-invalid | Cell → Dialog + Input(type=password) |
-| Widget | number | empty | family/input · cdp-number-empty | editor-interactions.spec.ts: accepts clearing Number | Cell → Dialog + Input(type=number) |
-| Widget | number | populated | family/input · cdp-number | Chromium: verifies the initial bounded number and the updated committed number | Cell → Dialog + Input(type=number) |
-| Widget | number | enabled | family/input · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Dialog + Input(type=number) |
-| Widget | number | disabled | family/input · state-availability-control | bindings.spec.ts: independent binding writer lock | Cell → Dialog + Input(type=number) |
-| Widget | number | unavailable | family/input · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → Dialog + Input(type=number) |
+| Widget | password | readonly | family/input · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell → Dialog + Form + FormItem + Cell + password input |
+| Widget | password | opened | family/input · cdp-password | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Dialog + Form + FormItem + Cell + password input |
+| Widget | password | canceled | family/input · cdp-password | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Dialog + Form + FormItem + Cell + password input |
+| Widget | password | invalid | family/input · cdp-password | Chromium: the configured password rule displays an inline alert and aria-invalid | Cell → Dialog + Form + FormItem + Cell + password input |
+| Widget | number | empty | family/input · cdp-number-empty | editor-interactions.spec.ts: accepts clearing Number | Cell → Dialog + Form + FormItem + Cell + Input(type=number) |
+| Widget | number | populated | family/input · cdp-number | Chromium: verifies the initial bounded number and the updated committed number | Cell → Dialog + Form + FormItem + Cell + Input(type=number) |
+| Widget | number | enabled | family/input · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Dialog + Form + FormItem + Cell + Input(type=number) |
+| Widget | number | disabled | family/input · state-availability-control | bindings.spec.ts: independent binding writer lock | Cell → Dialog + Form + FormItem + Cell + Input(type=number) |
+| Widget | number | unavailable | family/input · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → Dialog + Form + FormItem + Cell + Input(type=number) |
 | Widget | number | pending | family/input · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
 | Widget | number | success | family/input · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
 | Widget | number | error | family/input · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
 | Widget | number | retry | family/input · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
 | Widget | number | aborted | family/input · reset or leave during the real pending operation | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
-| Widget | number | readonly | family/input · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell → Dialog + Input(type=number) |
-| Widget | number | opened | family/input · cdp-number | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Dialog + Input(type=number) |
-| Widget | number | canceled | family/input · cdp-number | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Dialog + Input(type=number) |
-| Widget | number | invalid | family/input · cdp-number | editor-interactions.spec.ts: rejects an out-of-bounds Number before writing | Cell → Dialog + Input(type=number) |
-| Widget | number | bounds | family/input · cdp-number | editor-interactions.spec.ts: rejects an out-of-bounds Number before writing | Cell → Dialog + Input(type=number) |
+| Widget | number | readonly | family/input · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell → Dialog + Form + FormItem + Cell + Input(type=number) |
+| Widget | number | opened | family/input · cdp-number | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Dialog + Form + FormItem + Cell + Input(type=number) |
+| Widget | number | canceled | family/input · cdp-number | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Dialog + Form + FormItem + Cell + Input(type=number) |
+| Widget | number | invalid | family/input · cdp-number | editor-interactions.spec.ts: rejects an out-of-bounds Number before writing | Cell → Dialog + Form + FormItem + Cell + Input(type=number) |
+| Widget | number | bounds | family/input · cdp-number | editor-interactions.spec.ts: rejects an out-of-bounds Number before writing | Cell → Dialog + Form + FormItem + Cell + Input(type=number) |
 | Widget | stepper | populated | family/stepper · cdp-stepper | Chromium: observes the initial native Stepper amount | Cell + Stepper |
 | Widget | stepper | enabled | family/stepper · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell + Stepper |
 | Widget | stepper | disabled | family/stepper · state-availability-control | bindings.spec.ts: independent binding writer lock | Cell + Stepper |
@@ -1662,58 +1802,58 @@ Applicable pairs: 810. Demo path references: 810. Direct or runtime assertion re
 | Widget | checkbox | readonly | family/checkbox · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell + Checkbox |
 | Widget | checkbox | checked | family/checkbox · cdp-checkbox | Chromium: shows and toggles a checked native Checkbox | Cell + Checkbox |
 | Widget | checkbox | unchecked | family/checkbox · cdp-checkbox | Chromium: shows and toggles an unchecked native Checkbox | Cell + Checkbox |
-| Widget | checkbox-group | empty | family/checkbox · cdp-checkbox-group | Chromium: opens an empty native CheckboxGroup and cancels without writing | Cell → Popup + CheckboxGroup + Checkbox + Buttons |
-| Widget | checkbox-group | populated | family/checkbox · cdp-checkbox-group | Chromium: commits and reads back multiple native Checkbox choices | Cell → Popup + CheckboxGroup + Checkbox + Buttons |
-| Widget | checkbox-group | enabled | family/checkbox · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Popup + CheckboxGroup + Checkbox + Buttons |
-| Widget | checkbox-group | disabled | family/checkbox · state-availability-control | bindings.spec.ts: independent binding writer lock | Cell → Popup + CheckboxGroup + Checkbox + Buttons |
-| Widget | checkbox-group | unavailable | family/checkbox · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → Popup + CheckboxGroup + Checkbox + Buttons |
+| Widget | checkbox-group | empty | family/checkbox · cdp-checkbox-group | Chromium: operates an empty inline CheckboxGroup and cancels without writing | Cell description + square CheckboxGroup + draft actions |
+| Widget | checkbox-group | populated | family/checkbox · cdp-checkbox-group | Chromium: commits and reads back multiple native Checkbox choices | Cell description + square CheckboxGroup + draft actions |
+| Widget | checkbox-group | enabled | family/checkbox · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell description + square CheckboxGroup + draft actions |
+| Widget | checkbox-group | disabled | family/checkbox · state-availability-control | bindings.spec.ts: independent binding writer lock | Cell description + square CheckboxGroup + draft actions |
+| Widget | checkbox-group | unavailable | family/checkbox · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell description + square CheckboxGroup + draft actions |
 | Widget | checkbox-group | pending | family/checkbox · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
 | Widget | checkbox-group | success | family/checkbox · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
 | Widget | checkbox-group | error | family/checkbox · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
 | Widget | checkbox-group | retry | family/checkbox · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
 | Widget | checkbox-group | aborted | family/checkbox · reset or leave during the real pending operation | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
-| Widget | checkbox-group | readonly | family/checkbox · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell → Popup + CheckboxGroup + Checkbox + Buttons |
-| Widget | checkbox-group | opened | family/checkbox · cdp-checkbox-group | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Popup + CheckboxGroup + Checkbox + Buttons |
-| Widget | checkbox-group | canceled | family/checkbox · cdp-checkbox-group | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Popup + CheckboxGroup + Checkbox + Buttons |
-| Widget | checkbox-group | partial | family/checkbox · cdp-checkbox-group | Chromium: commits one selected choice in the native CheckboxGroup | Cell → Popup + CheckboxGroup + Checkbox + Buttons |
-| Widget | checkbox-group | disabled-option | family/checkbox · cdp-checkbox-group | Chromium: disabled native checkbox remains unselected after click dispatch | Cell → Popup + CheckboxGroup + Checkbox + Buttons |
-| Widget | radio-group | empty | family/radio · cdp-radio-group-unselected | Chromium: opens the native RadioGroup without a selected option | Cell → Popup + RadioGroup + Radio + Buttons |
-| Widget | radio-group | populated | family/radio · cdp-radio-group | Chromium: selects an option with Enter and reads back the committed scalar | Cell → Popup + RadioGroup + Radio + Buttons |
-| Widget | radio-group | enabled | family/radio · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Popup + RadioGroup + Radio + Buttons |
-| Widget | radio-group | disabled | family/radio · state-availability-control | bindings.spec.ts: independent binding writer lock | Cell → Popup + RadioGroup + Radio + Buttons |
-| Widget | radio-group | unavailable | family/radio · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → Popup + RadioGroup + Radio + Buttons |
+| Widget | checkbox-group | readonly | family/checkbox · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell description + square CheckboxGroup + draft actions |
+| Widget | checkbox-group | opened | family/checkbox · cdp-checkbox-group | editor-interactions.spec.ts: operates the visible inline group and cancels or confirms its draft | Cell description + square CheckboxGroup + draft actions |
+| Widget | checkbox-group | canceled | family/checkbox · cdp-checkbox-group | editor-interactions.spec.ts: operates the visible inline group and cancels or confirms its draft | Cell description + square CheckboxGroup + draft actions |
+| Widget | checkbox-group | partial | family/checkbox · cdp-checkbox-group | Chromium: commits one selected choice in the native CheckboxGroup | Cell description + square CheckboxGroup + draft actions |
+| Widget | checkbox-group | disabled-option | family/checkbox · cdp-checkbox-group | Chromium: disabled native checkbox remains unselected after click dispatch | Cell description + square CheckboxGroup + draft actions |
+| Widget | radio-group | empty | family/radio · cdp-radio-group-unselected | Chromium: starts the inline native RadioGroup without a selected option | Cell description + circular RadioGroup + draft actions |
+| Widget | radio-group | populated | family/radio · cdp-radio-group | Chromium: selects an option with Enter and reads back the committed scalar | Cell description + circular RadioGroup + draft actions |
+| Widget | radio-group | enabled | family/radio · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell description + circular RadioGroup + draft actions |
+| Widget | radio-group | disabled | family/radio · state-availability-control | bindings.spec.ts: independent binding writer lock | Cell description + circular RadioGroup + draft actions |
+| Widget | radio-group | unavailable | family/radio · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell description + circular RadioGroup + draft actions |
 | Widget | radio-group | pending | family/radio · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
 | Widget | radio-group | success | family/radio · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
 | Widget | radio-group | error | family/radio · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
 | Widget | radio-group | retry | family/radio · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
 | Widget | radio-group | aborted | family/radio · reset or leave during the real pending operation | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
-| Widget | radio-group | readonly | family/radio · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell → Popup + RadioGroup + Radio + Buttons |
-| Widget | radio-group | opened | family/radio · cdp-radio-group | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Popup + RadioGroup + Radio + Buttons |
-| Widget | radio-group | canceled | family/radio · cdp-radio-group | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Popup + RadioGroup + Radio + Buttons |
-| Widget | radio-group | disabled-option | family/radio · cdp-radio-group | Chromium: clicking the disabled radio label leaves the group unselected | Cell → Popup + RadioGroup + Radio + Buttons |
+| Widget | radio-group | readonly | family/radio · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell description + circular RadioGroup + draft actions |
+| Widget | radio-group | opened | family/radio · cdp-radio-group | editor-interactions.spec.ts: operates the visible inline group and cancels or confirms its draft | Cell description + circular RadioGroup + draft actions |
+| Widget | radio-group | canceled | family/radio · cdp-radio-group | editor-interactions.spec.ts: operates the visible inline group and cancels or confirms its draft | Cell description + circular RadioGroup + draft actions |
+| Widget | radio-group | disabled-option | family/radio · cdp-radio-group | Chromium: clicking the disabled radio label leaves the group unselected | Cell description + circular RadioGroup + draft actions |
 | Widget | segmented | populated | family/segmented · cdp-segmented | editor-interactions.spec.ts: changes and reads back the selected segment | Cell + Segmented below content |
 | Widget | segmented | enabled | family/segmented · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell + Segmented below content |
 | Widget | segmented | disabled | family/segmented · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell + Segmented below content |
 | Widget | segmented | unavailable | family/segmented · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell + Segmented below content |
 | Widget | segmented | readonly | family/segmented · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell + Segmented below content |
 | Widget | segmented | disabled-option | family/segmented · cdp-segmented | editor-interactions.spec.ts: skips disabled options by keyboard and click | Cell + Segmented below content |
-| Widget | slider | enabled | family/slider · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell + Slider below content |
-| Widget | slider | disabled | family/slider · state-availability-control | Chromium: disabled slider remains unchanged | Cell + Slider below content |
-| Widget | slider | unavailable | family/slider · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell + Slider below content |
-| Widget | slider | readonly | family/slider · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell + Slider below content |
-| Widget | slider | minimum | family/slider · cdp-slider | Chromium: Home reaches the Slider minimum | Cell + Slider below content |
-| Widget | slider | maximum | family/slider · cdp-slider | Chromium: End reaches the Slider maximum | Cell + Slider below content |
-| Widget | slider | step | family/slider · cdp-slider | Chromium: single write per slider release and step snapping | Cell + Slider below content |
-| Widget | slider | drag | family/slider · cdp-slider | Chromium: single write per slider release | Cell + Slider below content |
-| Widget | range-slider | enabled | family/slider · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell + Slider(range) below content |
-| Widget | range-slider | disabled | family/slider · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell + Slider(range) below content |
-| Widget | range-slider | unavailable | family/slider · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell + Slider(range) below content |
-| Widget | range-slider | readonly | family/slider · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell + Slider(range) below content |
-| Widget | range-slider | minimum | family/slider · cdp-range-slider | Chromium: Home reaches zero on the lower RangeSlider thumb | Cell + Slider(range) below content |
-| Widget | range-slider | maximum | family/slider · cdp-range-slider | Chromium: End reaches the configured maximum on the upper RangeSlider thumb | Cell + Slider(range) below content |
-| Widget | range-slider | step | family/slider · cdp-range-slider | Chromium: ArrowRight moves the lower RangeSlider thumb by one configured step | Cell + Slider(range) below content |
-| Widget | range-slider | drag | family/slider · cdp-range-slider | Chromium: both RangeSlider handles commit once per release | Cell + Slider(range) below content |
-| Widget | range-slider | ordered | family/slider · cdp-range-slider | editor-interactions.spec.ts: clamps both RangeSlider thumbs | Cell + Slider(range) below content |
+| Widget | slider | enabled | family/slider · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell description + Slider; live note |
+| Widget | slider | disabled | family/slider · state-availability-control | Chromium: disabled slider remains unchanged | Cell description + Slider; live note |
+| Widget | slider | unavailable | family/slider · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell description + Slider; live note |
+| Widget | slider | readonly | family/slider · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell description + Slider; live note |
+| Widget | slider | minimum | family/slider · cdp-slider | Chromium: Home reaches the Slider minimum | Cell description + Slider; live note |
+| Widget | slider | maximum | family/slider · cdp-slider | Chromium: End reaches the Slider maximum | Cell description + Slider; live note |
+| Widget | slider | step | family/slider · cdp-slider | Chromium: single write per slider release and step snapping | Cell description + Slider; live note |
+| Widget | slider | drag | family/slider · cdp-slider | Chromium: single write per slider release | Cell description + Slider; live note |
+| Widget | range-slider | enabled | family/slider · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell description + Slider(range); live note |
+| Widget | range-slider | disabled | family/slider · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell description + Slider(range); live note |
+| Widget | range-slider | unavailable | family/slider · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell description + Slider(range); live note |
+| Widget | range-slider | readonly | family/slider · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell description + Slider(range); live note |
+| Widget | range-slider | minimum | family/slider · cdp-range-slider | Chromium: Home reaches zero on the lower RangeSlider thumb | Cell description + Slider(range); live note |
+| Widget | range-slider | maximum | family/slider · cdp-range-slider | Chromium: End reaches the configured maximum on the upper RangeSlider thumb | Cell description + Slider(range); live note |
+| Widget | range-slider | step | family/slider · cdp-range-slider | Chromium: ArrowRight moves the lower RangeSlider thumb by one configured step | Cell description + Slider(range); live note |
+| Widget | range-slider | drag | family/slider · cdp-range-slider | Chromium: both RangeSlider handles commit once per release | Cell description + Slider(range); live note |
+| Widget | range-slider | ordered | family/slider · cdp-range-slider | editor-interactions.spec.ts: clamps both RangeSlider thumbs | Cell description + Slider(range); live note |
 | Widget | rate | empty | family/rate · cdp-rate-empty | Chromium: Home clears the native rating | Cell + Rate |
 | Widget | rate | populated | family/rate · cdp-rate | Chromium: reads the configured initial star count | Cell + Rate |
 | Widget | rate | enabled | family/rate · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell + Rate |

@@ -16,6 +16,7 @@ export interface DemoScenario {
     id: string
     purpose: LocalText
     phase?: 'availability' | 'boundaries'
+    appliesTo?: readonly WidgetKind[]
     trigger: 'static' | 'operation'
     expected: LocalText
     widgets: readonly WidgetConfig[]
@@ -162,19 +163,20 @@ export function getFamilyDemos(id: FamilyId, context: DemoContext): DemoScenario
                     'status-tones',
                     'Status',
                     'The four values have distinct status tones.',
-                    ...tones.map(([tone, title]) => ({
+                    ...tones.map(([tone, title]): WidgetConfig<'status'> => ({
                         ...fixture('status', tone === 'success' ? '' : '-' + tone),
                         label: message(title),
                         binding: status(tone, title),
+                        badgePlacement: tone === 'warning' ? 'inline' : 'trailing',
                     })),
                 ),
             ]
         case 'tag':
-            return [present('tag-placement', 'Tag placement', 'Compare a single note tag with multiple tags beside the label.', { ...fixture('tag'), binding: from(() => tag('Example', 'primary')) }, { ...fixture('tag', '-label'), label: message('Tag beside the label'), tagPosition: 'label', binding: from(() => [tag('Draft', 'default'), tag('Needs review', 'warning'), tag('Unavailable', 'danger'), tag('Available', 'success')]) })]
+            return [present('tag-placement', 'Tag placement', 'Compare a single note tag with multiple tags beside the label.', { ...fixture('tag'), binding: from(() => tag('Example', 'primary')) }, { ...fixture('tag', '-label'), label: message('Tag beside the label'), placement: 'inline', binding: from(() => [tag('Draft', 'default'), tag('Needs review', 'warning'), tag('Unavailable', 'danger'), tag('Available', 'success')]) })]
         case 'avatar':
-            return [present('avatar-placement', 'Avatar placement', 'Compare a fallback on the left with a local image on the right.', fixture('avatar'), { ...fixture('avatar', '-right'), label: message('Avatar on the right'), avatarPosition: 'right', binding: from(() => ({ src: mockAvatar, fallback: 'A' })) }, { ...fixture('avatar', '-broken'), label: message('Broken local avatar image'), binding: from(() => ({ src: 'data:image/png;base64,AAAA', fallback: 'B' })) })]
+            return [present('avatar-placement', 'Avatar placement', 'Compare a fallback on the left with a local image on the right.', fixture('avatar'), { ...fixture('avatar', '-right'), label: message('Avatar on the right'), avatarPosition: 'right', badge: { placement: 'avatar', count: 125, maxCount: 99 }, binding: from(() => ({ src: mockAvatar, fallback: 'A' })) }, { ...fixture('avatar', '-broken'), label: message('Broken local avatar image'), binding: from(() => ({ src: 'data:image/png;base64,AAAA', fallback: 'B' })) })]
         case 'input':
-            return [operate('text-input', 'Text input', 'Open each Dialog, edit, then confirm or cancel.', { ...fixture('text'), editor: { validate: meaningfulText } }, { ...fixture('text', '-with-editor-description'), label: message('Text with description'), editor: { description: message('Editor description') } }, { ...fixture('password'), binding: bind('demo-password'), editor: { validate: meaningfulText } }, { ...fixture('password', '-empty'), label: message('Empty password') }, { ...fixture('text', '-empty', { empty: true }), label: message('Empty text') }), operate('number-input', 'Number input', 'An empty value stays empty. The bounded example rejects out-of-range numbers.', { ...fixture('number', '-empty'), label: message('Empty number'), binding: bind<number | null>(null) }, { ...fixture('number'), min: 6, max: 10, binding: bind<number | null>(8), editor: { description: message('Enter a number from 6 to 10.') } })]
+            return [operate('text-input', 'Text input', 'Open each Dialog, edit, then confirm or cancel.', { ...fixture('text'), editor: { validate: meaningfulText } }, { ...fixture('text', '-with-editor-description'), label: message('Text with description'), editor: { description: message('Editor description') } }, { ...fixture('password'), binding: bind('demo-password'), editor: { allowReveal: true, validate: meaningfulText } }, { ...fixture('password', '-empty'), label: message('Empty password') }, { ...fixture('text', '-empty', { empty: true }), label: message('Empty text') }), operate('number-input', 'Number input', 'An empty value stays empty. The bounded example rejects out-of-range numbers.', { ...fixture('number', '-empty'), label: message('Empty number'), binding: bind<number | null>(null) }, { ...fixture('number'), min: 6, max: 10, binding: bind<number | null>(8), editor: { description: message('Enter a number from 6 to 10.') } })]
         case 'textarea':
             return [operate('textarea-sheet', 'Textarea', 'The sheet opens at three quarters height and can be dragged to full height.', { ...fixture('textarea'), editor: { maxLength: 80, validate: meaningfulText } }, { ...fixture('textarea', '-empty', { empty: true }), label: message('Empty textarea'), editor: { maxLength: 24 } })]
         case 'stepper':
@@ -321,6 +323,7 @@ export function getFamilyDemos(id: FamilyId, context: DemoContext): DemoScenario
                         },
                     }),
                     phase: 'availability',
+                    appliesTo: ['swipe-navigation', 'swipe-avatar', 'swipe-action', 'swipe-form-page'],
                 },
             ]
         }

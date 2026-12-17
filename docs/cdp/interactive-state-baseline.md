@@ -1,5 +1,8 @@
 # CDP 交互状态基线
 
+> Historical reference. The [unified CDP UI Composition and Playground Demo SPEC](CDP-UI-Composition-and-Playground-Demo-SPEC.md) governs current composition and Playground acceptance. The original material is retained below.
+
+
 本地和远端 main 均为 054d141b96256b848dde244bfa9e722be16cef27，初始工作树干净。macOS arm64、Node 26.15.0、npm 11.21.3、TDesign Mobile Vue 1.17.2。基线架构、生成文档和 357 项 CDP 单测通过。头像专项 Chromium 复现像素差。 [运行日志](../../artifacts/cdp/interactive-state/baseline)
 
 7 类、32 个家族、51 个 Widget 和 24 个 FormField。实例 ID 从基线实际组装的 PageConfig 枚举。现有 Registry 状态逐项见 [Widget Catalog](widget-catalog.md) 和 [机器快照](../../artifacts/cdp/interactive-state/baseline/inventory.json)。

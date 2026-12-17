@@ -60,7 +60,7 @@ export function enhanceNativeButtons(panel: Element) {
 }
 
 export function nativeButtonKey(event: KeyboardEvent) {
-    if (event.key !== 'Enter' && event.key !== ' ') return
+    if (event.defaultPrevented || (event.key !== 'Enter' && event.key !== ' ')) return
     const target = event.target
     if (target instanceof HTMLElement && ((target instanceof HTMLInputElement && target.matches(choiceInput) && !target.disabled) || (target.matches(groupCheckbox) && target.tabIndex === 0))) {
         event.preventDefault()

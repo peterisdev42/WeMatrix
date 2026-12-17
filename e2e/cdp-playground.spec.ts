@@ -247,7 +247,7 @@ test('demonstrates Input cancel, invalid numbers and shared write failure with p
     await input.fill('11')
     await confirm.click()
     await expect(dialog.getByRole('alert')).toBeVisible()
-    await expect(dialog.locator('[role=alert] + .t-input')).toBeVisible()
+    await expect(dialog.locator('[role=alert] + form .t-cell .t-input')).toBeVisible()
     await expect(input).toBeFocused()
     await input.fill('9')
     await confirm.click()
@@ -263,7 +263,7 @@ test('demonstrates Input cancel, invalid numbers and shared write failure with p
     await confirm.click()
     await expect(dialog.getByRole('alert')).toHaveText('Example write failed')
     await expect(input).toHaveValue('Unsaved draft')
-    await expect(dialog.locator('[role=alert] + .t-input')).toBeVisible()
+    await expect(dialog.locator('[role=alert] + form .t-cell .t-input')).toBeVisible()
     await confirm.click()
     await expect(failed.locator('.t-cell__note')).toHaveText('Unsaved draft')
     await expect(page.getByTestId('binding-write-count').locator('.t-cell__note')).toHaveText('1')
@@ -276,7 +276,7 @@ function nativeDialogStructure(dialog: Element) {
     return {
         inputs: dialog.querySelectorAll('.t-input input').length,
         type: field.type,
-        description: input.previousElementSibling?.textContent?.trim() ?? '',
+        description: dialog.querySelector('.cdp-text-dialog__description')?.textContent?.trim() ?? '',
         buttons: [...dialog.querySelectorAll('button')].map((button) => button.textContent?.trim()),
         top: styles.marginTop,
         rounding: styles.borderRadius,
@@ -284,26 +284,29 @@ function nativeDialogStructure(dialog: Element) {
     }
 }
 
-test('matches the native input Dialog example with and without a description', async ({ page, context }) => {
-    const reference = await context.newPage()
-    try {
-        await open(page, 'widget', 'text')
-        for (const [row, query] of [
-            ['cdp-text', ''],
-            ['cdp-text-with-editor-description', '?description'],
-        ]) {
-            await page.getByTestId(row).getByRole('button').click()
-            await reference.goto('/docs/cdp/evidence/native-dialog.html' + query)
-            const app = page.locator('.t-dialog:visible')
-            const example = reference.locator('.t-dialog:visible')
-            await expect(example.locator('.t-input')).toBeVisible()
-            await expect(app.locator('.t-input')).toBeVisible()
-            expect(await app.evaluate(nativeDialogStructure)).toEqual(await example.evaluate(nativeDialogStructure))
-            await app.getByRole('button', { name: 'Cancel', exact: true }).click()
-            await expect(app).toHaveCount(0)
-        }
-    } finally {
-        await reference.close()
+test('renders a borderless FormInput Cell in the native Dialog with optional help', async ({ page }) => {
+    await open(page, 'widget', 'text')
+    for (const [row, description] of [
+        ['cdp-text', ''],
+        ['cdp-text-with-editor-description', 'Editor description'],
+    ]) {
+        await page.getByTestId(row).getByRole('button').click()
+        const app = page.locator('.t-dialog:visible')
+        const input = app.locator('form .t-form__item .t-cell .t-input input')
+        await expect(input).toBeVisible()
+        expect(await app.evaluate(nativeDialogStructure)).toEqual({
+            inputs: 1,
+            type: 'text',
+            description,
+            buttons: ['Cancel', 'Confirm'],
+            top: '0px',
+            rounding: '0px',
+            verticalPadding: '0px',
+        })
+        if (description) await expect(input).toHaveAccessibleDescription(description)
+        else await expect(input).not.toHaveAttribute('aria-describedby')
+        await app.getByRole('button', { name: 'Cancel', exact: true }).click()
+        await expect(app).toHaveCount(0)
     }
 })
 
@@ -367,18 +370,16 @@ test('uses native Calendar and group options with the keyboard and restores row 
     await expect(calendarRow).toContainText('2026/12/15')
 
     await open(page, 'widget', 'checkbox-group')
-    const row = page.getByTestId('cdp-checkbox-group').getByRole('button')
-    await row.press('Enter')
-    const group = page.getByRole('dialog', { name: 'Checkbox group' })
+    const row = page.getByTestId('cdp-checkbox-group')
+    const group = row.getByRole('group', { name: 'Checkbox group' })
     const choice = group.getByRole('checkbox', { name: 'Automatic', exact: true })
     await expect(choice).toHaveAttribute('aria-checked', 'false')
     await choice.press('Space')
     await expect(choice).toHaveAttribute('aria-checked', 'true')
     await choice.press('Escape')
-    await expect(group).toHaveCount(0)
-    await expect(row).toBeFocused()
-    await expect(row).not.toContainText('Manual')
-    await expect(row).not.toContainText('Automatic')
+    await expect(choice).toHaveAttribute('aria-checked', 'false')
+    await expect(choice).toBeFocused()
+    await expect(row.locator('.t-cell__note')).toHaveCount(0)
     const multi = page.getByTestId('cdp-checkbox-group-multiple')
     await expect(multi).toContainText('Automatic, Manual')
 })
@@ -421,7 +422,7 @@ test('opens genuinely empty Cascader and TreeSelect option sources and leaves no
         await panel.press('Escape')
         await expect(panel).toBeHidden()
         await expect(opener).toBeFocused()
-        await expect(row.locator('.t-cell__note')).toHaveCount(0)
+        await expect(row.locator('.t-cell__note')).toHaveText('Choose')
     }
 })
 
@@ -815,7 +816,7 @@ test('opens empty and unavailable choice sources in the actual grouped FormField
     ] as const
     for (const [label, selector, noOptions] of emptySelectors) {
         const opener = field(label).getByRole('button')
-        await expect(opener).toHaveText('Choose')
+        await expect(opener.locator('.t-cell__note')).toHaveText('Choose')
         await opener.press('Enter')
         const panel = page.locator(selector)
         await expect(panel).toBeVisible()
@@ -824,7 +825,7 @@ test('opens empty and unavailable choice sources in the actual grouped FormField
         if (selector.includes('picker')) await panel.getByRole('button', { name: 'Cancel', exact: true }).click()
         else await panel.press('Escape')
         await expect(panel).toBeHidden()
-        await expect(opener).toHaveText('Choose')
+        await expect(opener.locator('.t-cell__note')).toHaveText('Choose')
     }
     const multiple = field('Two columns').getByRole('button')
     await multiple.press('Enter')
@@ -1485,11 +1486,9 @@ test('compares actual Switch, Checkbox and Rate modes and leaves disabled contro
     await expect(unchecked).toHaveAttribute('aria-checked', 'true')
     await expect(checked).toHaveAttribute('aria-checked', 'false')
     const group = page.getByTestId('cdp-checkbox-group')
-    await group.getByRole('button').click()
-    const dialog = page.getByRole('dialog', { name: 'Checkbox group' })
-    await dialog.getByRole('checkbox', { name: 'Automatic', exact: true }).press('Space')
-    await dialog.getByRole('checkbox', { name: 'Manual', exact: true }).press('Space')
-    await dialog.getByRole('button', { name: 'Confirm', exact: true }).click()
+    await group.getByRole('checkbox', { name: 'Automatic', exact: true }).press('Space')
+    await group.getByRole('checkbox', { name: 'Manual', exact: true }).press('Space')
+    await group.getByRole('button', { name: 'Confirm', exact: true }).click()
     await expect(group.locator('.t-cell__note')).toHaveText('Automatic, Manual')
 
     await open(page, 'family', 'rate')
@@ -1544,8 +1543,8 @@ test('operates the registered Stepper, Slider and Rate between their real native
 test('selects an empty radio value and a partial checkbox group while rejecting their disabled options', async ({ page }) => {
     await open(page, 'family', 'radio')
     const empty = page.getByTestId('cdp-radio-group-unselected')
-    await empty.getByRole('button').click()
-    const radio = page.getByRole('dialog', { name: 'No radio option selected', exact: true })
+    const radio = empty.getByRole('group', { name: 'No radio option selected', exact: true })
+    await expect(radio.locator('.t-radio__icon-circle').first()).toBeVisible()
     await expect(radio.locator('input:checked')).toHaveCount(0)
     const unavailable = radio.getByRole('radio', { name: 'Unavailable' })
     await expect(unavailable).toBeDisabled()
@@ -1557,8 +1556,8 @@ test('selects an empty radio value and a partial checkbox group while rejecting 
 
     await open(page, 'family', 'checkbox')
     const row = page.getByTestId('cdp-checkbox-group')
-    await row.getByRole('button').click()
-    const group = page.getByRole('dialog', { name: 'Checkbox group', exact: true })
+    const group = row.getByRole('group', { name: 'Checkbox group', exact: true })
+    await expect(group.locator('.t-checkbox__icon-rectangle').first()).toBeVisible()
     const blocked = group.getByRole('checkbox', { name: 'Unavailable', exact: true })
     await expect(blocked).toHaveAttribute('aria-disabled', 'true')
     await blocked.dispatchEvent('click')
@@ -1829,7 +1828,19 @@ test('operates grouped Input and File FormItems and retains the read-only compos
     await password.fill('sample-only')
     await expect(password).toHaveValue('sample-only')
     await form.locator('input[name=number]').fill('20')
-    await form.locator('textarea').fill('Two\nlines')
+    const opener = form.getByRole('button', { name: /^Notes / })
+    await opener.press('Enter')
+    const notesSheet = page.getByRole('dialog', { name: 'Notes' })
+    await notesSheet.locator('textarea').fill('Two\nlines')
+    await notesSheet.getByRole('button', { name: 'Confirm', exact: true }).click()
+    await expect(opener).toBeFocused()
+    await expect(opener).toHaveText(/Two/)
+    await opener.press('Enter')
+    await expect(notesSheet.locator('textarea')).toHaveValue('Two\nlines')
+    await notesSheet.locator('textarea').fill('discard this')
+    await notesSheet.press('Escape')
+    await expect(opener).toBeFocused()
+    await expect(opener).toHaveText(/Two/)
     const stepper = form.locator('.t-stepper')
     await stepper.locator('.t-stepper__plus').click()
     await expect(stepper.locator('input')).toHaveValue('4')
@@ -1909,13 +1920,13 @@ test('demonstrates approved unselected Calendars before confirming valid native 
     const single = page.getByTestId('cdp-calendar-empty')
     const range = page.getByTestId('cdp-date-range-empty')
     const native = page.locator('.t-calendar:visible')
-    await expect(single.locator('.t-cell__note')).toHaveCount(0)
+    await expect(single.locator('.t-cell__note')).toHaveText('Choose')
     await single.getByRole('button').click()
     await expect(native.locator('.t-calendar__dates-item--selected')).toHaveCount(0)
     await native.getByRole('button', { name: '12', exact: true }).first().press('Enter')
     await native.getByRole('button', { name: 'Confirm', exact: true }).press('Enter')
     await expect(single.locator('.t-cell__note')).toHaveText('2026/12/12')
-    await expect(range.locator('.t-cell__note')).toHaveCount(0)
+    await expect(range.locator('.t-cell__note')).toHaveText('Choose')
     await range.getByRole('button').click()
     await expect(native.locator('.t-calendar__dates-item--start, .t-calendar__dates-item--end')).toHaveCount(0)
     await native.getByRole('button', { name: '12', exact: true }).first().press('Enter')
@@ -1941,7 +1952,7 @@ test('cancels unfinished Calendar selections, preserves no date and presents nat
         await native.press('Escape')
         await expect(native).toBeHidden()
         await expect(opener).toBeFocused()
-        await expect(row.locator('.t-cell__note')).toHaveCount(0)
+        await expect(row.locator('.t-cell__note')).toHaveText('Choose')
     }
 })
 
@@ -1967,14 +1978,22 @@ test('exposes a real pending submission and input constraints from the grouped f
     const form = page.locator('.cdp-form')
     const name = form.locator('input[name=text]')
     const password = form.locator('input[type=password]')
-    const notes = form.locator('textarea')
+    const notesEntry = form.getByRole('button', { name: /^Notes / })
+    await notesEntry.press('Enter')
+    const notesSheet = page.getByRole('dialog', { name: 'Notes' })
+    const notes = notesSheet.locator('textarea')
     await expect(name).toHaveValue('Example')
     await expect(notes).toHaveValue('Visible notes')
     await expect(password).toHaveValue('')
+    await notes.fill('')
+    await expect(notes).toHaveValue('')
+    await notes.fill('a'.repeat(81))
+    await expect(notes).toHaveValue('a'.repeat(80))
+    await notesSheet.getByRole('button', { name: 'Confirm', exact: true }).click()
+    await expect(notesEntry).toBeFocused()
     for (const [input, limit] of [
         [name, 40],
         [password, 40],
-        [notes, 80],
     ] as const) {
         await input.fill('')
         await expect(input).toHaveValue('')
@@ -2237,4 +2256,64 @@ test('removes confirmed single-file uploads and refuses a non-image in the Image
     await input.setInputFiles({ name: 'wrong.txt', mimeType: 'text/plain', buffer: Buffer.from('test') })
     await expect(editor.getByRole('alert')).toBeVisible()
     await expect(remove).toHaveCount(0)
+})
+
+test('CDP-SEARCH-01 uses native Search outside Cells and Forms with pageable, abortable results', async ({ page }) => {
+    await open(page, 'list', 'search')
+    const query = page.getByRole('searchbox', { name: 'Search results' })
+    const results = page.locator('.t-list[data-cdp-block=search-results]')
+    await expect(query).toBeVisible()
+    expect(
+        await query.evaluate((input) => ({
+            inCell: Boolean(input.closest('.t-cell, .t-swipe-cell')),
+            inForm: Boolean(input.closest('form')),
+            afterNavbar: !!input.closest('.cdp-search')?.previousElementSibling?.matches('.t-navbar, .cdp-navbar'),
+        })),
+    ).toEqual({ inCell: false, inForm: false, afterNavbar: true })
+    await expect(results.getByText('Design')).toBeVisible()
+    await results.getByRole('button', { name: 'Load more' }).press('Enter')
+    await expect(results.getByText('Support')).toBeVisible()
+    await query.fill('unknown')
+    await expect(results.getByText('Nothing to show')).toBeVisible()
+    await page.getByRole('button', { name: 'Clear search' }).press('Enter')
+    await expect(query).toHaveValue('')
+    await expect(results.getByText('Design')).toBeVisible()
+
+    const gate = page.getByTestId('state-controlled-response').getByRole('switch')
+    const resolve = page.getByTestId('state-resolve').getByRole('button')
+    const reject = page.getByTestId('state-reject').getByRole('button')
+    await gate.click()
+    await query.fill('Design')
+    await expect(results).toHaveAttribute('aria-busy', 'true')
+    await query.fill('Research')
+    await reject.click()
+    await expect(results.getByRole('alert')).toBeVisible()
+    await results.getByRole('button', { name: 'Try again', exact: true }).click()
+    await expect(results).toHaveAttribute('aria-busy', 'true')
+    await resolve.click()
+    await expect(results.getByText('Research')).toBeVisible()
+    await expect(results.getByText('Design')).toHaveCount(0)
+    await page.getByRole('button', { name: 'Reset example', exact: true }).click()
+    await expect(query).toHaveValue('')
+    await expect(results.getByText('Design')).toBeVisible()
+})
+
+test('CDP-PASSWORD-01 exposes keyboard reveal only with permission and preserves the draft', async ({ page }) => {
+    await open(page, 'family', 'input')
+    await page.getByTestId('cdp-password').getByRole('button').click()
+    const dialog = page.getByRole('dialog')
+    const input = dialog.getByRole('textbox', { name: 'Password' }).or(dialog.locator('input[type=password]'))
+    await expect(input).toHaveAttribute('type', 'password')
+    const reveal = dialog.getByRole('button', { name: 'Show password' })
+    await expect(reveal).toHaveAttribute('aria-pressed', 'false')
+    await reveal.press('Space')
+    await expect(input).toHaveAttribute('type', 'text')
+    await expect(input).toHaveValue('demo-password')
+    await expect(reveal).toHaveAttribute('aria-pressed', 'true')
+    await reveal.press('Enter')
+    await expect(input).toHaveAttribute('type', 'password')
+    await dialog.getByRole('button', { name: 'Cancel' }).click()
+    await page.getByTestId('cdp-password-empty').getByRole('button').click()
+    await expect(dialog.locator('input[type=password]')).toBeVisible()
+    await expect(dialog.getByRole('button', { name: 'Show password' })).toHaveCount(0)
 })
