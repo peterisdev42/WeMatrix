@@ -1,0 +1,410 @@
+import { flushPromises, mount } from '@vue/test-utils'
+import { computed, effectScope, ref, shallowRef } from 'vue'
+import { expect, it, vi } from 'vitest'
+import { assertPageConfig, CdpPage, widgetRegistry } from '../index'
+import type { PageConfig, PageAdapters, WidgetConfig, WriteResult } from '../index'
+import { isDateRange, isFiles, isScalar, isSelection, useWidgetModel, type EditorValue } from '../widget/models'
+import { playgroundPage } from '../pages/playground/fixtures'
+import { createStateSession } from '../pages/playground/state-session'
+import { demoCatalog } from '../pages/playground/catalog'
+import { familyStateDemos } from '../pages/playground/state-catalog'
+import { specFields, specWidgets } from './spec-oracle'
+import { interactiveFieldOracle, interactiveWidgetOracle } from './interactive-state-oracle'
+import CdpForm from '../form/CdpForm.vue'
+import CdpFormField from '../form/CdpFormField.vue'
+
+const adapters: PageAdapters = {
+    translate: (key) => key.replace('cdp.', ''),
+    navigation: { navigate() {}, back() {} },
+    browser: { async copy() {}, open() {}, canShare: () => true },
+}
+
+const page = (widgets: WidgetConfig[], actions?: PageConfig['actions']): PageConfig => ({
+    id: 'interactive-state',
+    navbar: { title: 'Interactive state' },
+    actions,
+    blocks: [{ id: 'widgets', kind: 'static', widgets }],
+})
+
+const unavailableKinds = (Object.keys(interactiveWidgetOracle) as (keyof typeof interactiveWidgetOracle)[]).filter((kind) => (interactiveWidgetOracle[kind] as readonly string[]).includes('unavailable')).map((kind) => ({ kind }))
+it.each(unavailableKinds)('marks $kind unavailable and prevents pointer and keyboard activation on its live demo', async ({ kind }) => {
+    const family = demoCatalog.flatMap((category) => [...category.families]).find((entry) => (entry.kinds as readonly string[]).includes(kind))
+    if (!family) throw new Error('Missing family for ' + kind)
+    const lifetime = new AbortController()
+    const session = createStateSession(lifetime.signal, (text) => text)
+    session.controlled.value = true
+    const config = playgroundPage('family', family.id, () => undefined, ref(0), ref('en'), { read: () => 'light' }, undefined, {
+        lifetime: lifetime.signal,
+        shareCapability: { read: () => true },
+        externalLink: { href: () => 'http://localhost', read: () => '' },
+        session,
+    })
+    const active = vi.fn<() => Promise<void>>(async () => {})
+    const probes: PageAdapters = {
+        ...adapters,
+        navigation: { navigate: active, back() {} },
+        browser: { copy: active, open: active, canShare: () => true },
+    }
+    const controller = config.blocks.flatMap((block) => (block.kind === 'group' ? [...block.widgets] : [])).find(({ id }) => id === 'state-availability-control')
+    if (controller?.kind !== 'action-sheet') throw new Error('Missing availability control')
+    const wrapper = mount(CdpPage, { attachTo: document.body, props: { config, adapters: probes } })
+    try {
+        const selected = await controller.binding.write?.('unavailable', lifetime.signal)
+        expect(selected).toEqual({ ok: true })
+        await flushPromises()
+        const cell = wrapper.get('[data-testid="cdp-' + kind + '"] .t-cell')
+        expect(cell.attributes('aria-disabled')).toBe('true')
+        expect(cell.text()).toMatch(/unavailable/i)
+        for (const target of [cell, ...cell.findAll('button, input, [tabindex]')]) {
+            await target.trigger('click')
+            await target.trigger('keydown', { key: 'Enter' })
+        }
+        expect(active).not.toHaveBeenCalled()
+        expect(session.started.value).toBe(0)
+        expect(document.body.querySelector('.t-dialog, .t-action-sheet__list, .t-calendar')).toBeNull()
+    } finally {
+        lifetime.abort()
+        wrapper.unmount()
+    }
+})
+
+it('includes each published kind in the independent applicability oracle and keeps demo references in their primary family', () => {
+    expect(Object.keys(interactiveWidgetOracle).sort()).toEqual(specWidgets.map(({ kind }) => kind).sort())
+    expect(Object.keys(interactiveFieldOracle).sort()).toEqual(specFields.map(({ kind }) => kind).sort())
+    for (const category of demoCatalog) {
+        for (const family of category.families) {
+            for (const examples of Object.values(familyStateDemos[family.id])) {
+                for (const kind of examples) expect(family.kinds).toContain(kind)
+            }
+        }
+    }
+})
+
+it('shows a native loading indicator for the unresolved operation, suppresses duplicates and clears it after failure', async () => {
+    let complete: (value: WriteResult) => void = () => undefined
+    const execute = vi.fn<() => Promise<WriteResult>>(
+        () =>
+            new Promise<WriteResult>((resolve) => {
+                complete = resolve
+            }),
+    )
+    const widget = widgetRegistry.action.fixture('pending')
+    const wrapper = mount(CdpPage, {
+        attachTo: document.body,
+        props: {
+            config: page([widget], { 'fixture-action': { execute } }),
+            adapters,
+        },
+    })
+    try {
+        const cell = wrapper.get('.t-cell')
+        await cell.trigger('click')
+        expect(cell.attributes('aria-busy')).toBe('true')
+        expect(cell.get('.t-loading').isVisible()).toBe(true)
+        await cell.trigger('click')
+        await cell.trigger('keydown', { key: 'Enter' })
+        expect(execute).toHaveBeenCalledTimes(1)
+        complete({ ok: false, error: 'Mock rejection' })
+        await flushPromises()
+        expect(cell.attributes('aria-busy')).toBeUndefined()
+        expect(cell.find('.t-loading').exists()).toBe(false)
+        expect(document.body.textContent).toContain('Mock rejection')
+        await cell.trigger('click')
+        expect(execute).toHaveBeenCalledTimes(2)
+        complete({ ok: true })
+        await flushPromises()
+        expect(document.body.textContent).toContain('actionDone')
+    } finally {
+        wrapper.unmount()
+        document.body.textContent = ''
+    }
+})
+
+it('cancels the old writer when a row rebinds under the same ID', async () => {
+    let settle: (outcome: WriteResult) => void = () => undefined
+    const first = widgetRegistry.text.fixture('persistent-id', {
+        write: () =>
+            new Promise<WriteResult>((resolve) => {
+                settle = resolve
+            }),
+    })
+    const updated = ref('Current value')
+    const config = shallowRef<WidgetConfig>(first)
+    const scope = effectScope()
+    const model = scope.run(() =>
+        useWidgetModel(
+            computed(() => config.value),
+            (key) => key,
+        ),
+    )
+    if (!model) throw new Error('Missing effect scope')
+    try {
+        const pending = model.commit('Old result')
+        expect(model.pending.value).toBe(true)
+        config.value = {
+            ...first,
+            binding: {
+                read: () => updated.value,
+                write(next: string) {
+                    updated.value = next
+                    return { ok: true as const }
+                },
+            },
+        }
+        expect(model.pending.value).toBe(false)
+        await model.commit('New result')
+        settle({ ok: true })
+        expect(await pending).toBeUndefined()
+        expect(model.value.value).toBe('New result')
+        expect(first.binding.read()).toBe('Example')
+    } finally {
+        scope.stop()
+    }
+})
+
+it('distinguishes disabled, unavailable and read-only values while rejecting all three activation attempts', async () => {
+    const rows = [
+        { ...widgetRegistry.text.fixture('disabled'), disabled: true, disabledReason: 'Disabled locally' },
+        widgetRegistry.text.fixture('readonly', { readonly: true }),
+        {
+            ...widgetRegistry.text.fixture('unavailable'),
+            binding: { read: () => 'Existing value', available: false, write: () => ({ ok: true as const }) },
+        },
+    ]
+    const wrapper = mount(CdpPage, { attachTo: document.body, props: { config: page(rows), adapters } })
+    try {
+        expect(wrapper.get('[data-testid=disabled] .t-cell').attributes('aria-disabled')).toBe('true')
+        expect(wrapper.get('[data-testid=readonly] .t-cell').attributes('aria-disabled')).toBeUndefined()
+        expect(wrapper.get('[data-testid=readonly]').text()).toContain('readOnly')
+        expect(wrapper.get('[data-testid=unavailable]').text()).toContain('unavailable')
+        for (const row of rows) {
+            const cell = wrapper.get('[data-testid=' + row.id + '] .t-cell')
+            await cell.trigger('click')
+            await cell.trigger('keydown', { key: 'Enter' })
+            expect(document.body.querySelector('.t-dialog')).toBeNull()
+        }
+    } finally {
+        wrapper.unmount()
+        document.body.textContent = ''
+    }
+})
+
+it('renders an unselected single and range Calendar with normal registered configuration and blank Cell values', () => {
+    const rows = [
+        { ...widgetRegistry.calendar.fixture('blank-calendar'), binding: { read: () => '', write: () => ({ ok: true as const }) } },
+        { ...widgetRegistry['date-range'].fixture('blank-range'), binding: { read: () => ({ start: '', end: '' }), write: () => ({ ok: true as const }) } },
+    ]
+    const config = page(rows)
+    assertPageConfig(config)
+    const wrapper = mount(CdpPage, { props: { config, adapters } })
+    try {
+        expect(wrapper.findAll('.t-cell')).toHaveLength(2)
+        for (const cell of wrapper.findAll('.t-cell')) expect(cell.element.querySelector('.t-cell__note')?.textContent ?? '').toBe('')
+    } finally {
+        wrapper.unmount()
+    }
+})
+
+it.each([
+    ['text', 'input'],
+    ['password', 'input'],
+    ['number', 'input'],
+    ['textarea', 'textarea'],
+    ['stepper', 'stepper'],
+    ['switch', 'switch'],
+    ['checkbox', 'checkbox'],
+    ['checkbox-group', 'checkbox'],
+    ['radio-group', 'radio'],
+    ['picker', 'picker'],
+    ['duration', 'picker'],
+    ['file-picker', 'file-picker'],
+    ['file-upload', 'upload'],
+    ['image-upload', 'upload'],
+    ['avatar-upload', 'upload'],
+] as const)('connects the %s primary demo to its actual deferred write and rejection path', async (kind, family) => {
+    const lifetime = new AbortController()
+    const session = createStateSession(lifetime.signal, (text) => text)
+    const config = playgroundPage('family', family, () => undefined, ref(0), ref('en'), { read: () => 'light' }, undefined, {
+        lifetime: lifetime.signal,
+        shareCapability: { read: () => true },
+        externalLink: { href: () => 'http://localhost', read: () => '' },
+        session,
+    })
+    const rows = config.blocks.flatMap((block) => (block.kind === 'group' ? [...block.widgets] : []))
+    const controller = rows.find((widget) => widget.id === 'state-controlled-response')
+    const row = rows.find((widget) => widget.id === 'cdp-' + kind)
+    if (controller?.kind !== 'switch' || !row || !('binding' in row) || !row.binding.write) throw new Error('Missing persistence demo ' + kind)
+    const scope = effectScope()
+    try {
+        await controller.binding.write?.(true, lifetime.signal)
+        const model = scope.run(() =>
+            useWidgetModel(
+                computed(() => row),
+                (key) => key,
+            ),
+        )
+        if (!model) throw new Error('Missing widget binding scope')
+        const previous = editorValue(model.value.value)
+        const pending = model.commit(previous)
+        expect(model.pending.value).toBe(true)
+        expect(session.started.value).toBe(1)
+        expect(await model.commit(previous)).toBeUndefined()
+        session.release(false)
+        expect(await pending).toMatchObject({ ok: false })
+        expect(model.value.value).toEqual(previous)
+        const retry = model.commit(previous)
+        expect(session.started.value).toBe(2)
+        session.release(true)
+        expect(await retry).toEqual({ ok: true })
+        expect(session.submitted.value).toBe(1)
+        const stale = model.commit(previous)
+        lifetime.abort()
+        expect(await stale).toMatchObject({ ok: false })
+        expect(session.pending.value).toBe(0)
+        expect(session.submitted.value).toBe(1)
+    } finally {
+        lifetime.abort()
+        scope.stop()
+    }
+})
+
+function editorValue(input: unknown): EditorValue {
+    if (isScalar(input) || isDateRange(input) || isSelection(input) || isFiles(input) || input instanceof File || input === null) return input
+    throw new Error('Invalid fixture write value')
+}
+
+it.each(demoCatalog.flatMap((category) => [...category.families]).filter((family) => 'availability' in familyStateDemos[family.id]))('applies the $id availability selection to the live family configuration', async (family) => {
+    const config = playgroundPage('family', family.id, () => undefined, ref(0), ref('en'), { read: () => 'light' })
+    assertPageConfig(config)
+    const rows = config.blocks.flatMap((block) => (block.kind === 'group' ? [...block.widgets] : []))
+    const control = rows.find(({ id }) => id === 'state-availability-control')
+    if (control?.kind !== 'action-sheet') throw new Error('Missing family availability control')
+    const signal = new AbortController().signal
+    const selected = await control.binding.write?.('disabled', signal)
+    expect(selected).toEqual({ ok: true })
+    const demos = familyStateDemos[family.id]
+    if (!('availability' in demos)) throw new Error('Missing availability kinds')
+    for (const kind of demos.availability) {
+        const row = rows.find(({ id }) => id === 'cdp-' + kind)
+        expect(row).toBeDefined()
+        expect(typeof row?.disabled === 'function' && row.disabled()).toBe(true)
+    }
+    await control.binding.write?.('enabled', signal)
+    for (const kind of demos.availability) {
+        const row = rows.find(({ id }) => id === 'cdp-' + kind)
+        expect(typeof row?.disabled === 'function' && row.disabled()).toBe(false)
+    }
+})
+
+it.each(['fields-input', 'fields-direct', 'fields-selectors', 'fields-file'])('drives actual disabled and readonly props across native FormItems in %s', async (group) => {
+    const config = playgroundPage('form', group, () => undefined, ref(0), ref('en'), { read: () => 'light' })
+    assertPageConfig(config)
+    const modeBlock = config.blocks.find((block) => block.kind === 'group' && block.id === 'field-availability')
+    const block = config.blocks.find((block) => block.kind === 'form')
+    const mode = modeBlock?.kind === 'group' ? modeBlock.widgets[0] : undefined
+    if (mode?.kind !== 'action-sheet' || block?.kind !== 'form') throw new Error('Missing field group control')
+    const wrapper = mount(CdpPage, { props: { config, adapters } })
+    try {
+        const signal = new AbortController().signal
+        const native = () => wrapper.findAll('.t-form__item')
+        expect(native()).toHaveLength(block.form.fields.length)
+        await mode.binding.write?.('disabled', signal)
+        await flushPromises()
+        for (const field of block.form.fields) {
+            expect(typeof field.disabled === 'function' && field.disabled()).toBe(true)
+            expect(typeof field.readonly === 'function' && field.readonly()).toBe(false)
+        }
+        await mode.binding.write?.('readonly', signal)
+        await flushPromises()
+        for (const field of block.form.fields) {
+            expect(typeof field.disabled === 'function' && field.disabled()).toBe(false)
+            expect(typeof field.readonly === 'function' && field.readonly()).toBe(true)
+        }
+        expect(native().every((item) => item.text().includes('readOnly'))).toBe(true)
+    } finally {
+        wrapper.unmount()
+    }
+})
+
+it.each(['fields-input', 'fields-direct', 'fields-selectors', 'fields-file'])('locks each FormItem in %s only while its real submit is unresolved', async (group) => {
+    const lifetime = new AbortController()
+    const session = createStateSession(lifetime.signal, (text) => text)
+    session.controlled.value = true
+    const config = playgroundPage('form', group, () => undefined, ref(0), ref('en'), { read: () => 'light' }, undefined, {
+        lifetime: lifetime.signal,
+        shareCapability: { read: () => true },
+        externalLink: { href: () => 'http://localhost', read: () => '' },
+        session,
+    })
+    const wrapper = mount(CdpPage, { attachTo: document.body, props: { config, adapters } })
+    try {
+        const form = wrapper.getComponent(CdpForm)
+        const verifyLock = (locked: boolean) => {
+            const items = form.findAllComponents(CdpFormField)
+            expect(items).toHaveLength(form.props('config').fields.length)
+            expect(Object.fromEntries(items.map((item) => [item.props('field').name, item.props('locked')]))).toEqual(Object.fromEntries(form.props('config').fields.map(({ name }) => [name, locked])))
+        }
+        verifyLock(false)
+        expect(form.vm.dirty).toBe(false)
+        form.vm.submit()
+        await flushPromises()
+        expect(session.pending.value).toBe(1)
+        expect(form.attributes('aria-busy')).toBe('true')
+        verifyLock(true)
+        form.vm.submit()
+        await flushPromises()
+        expect(session.started.value).toBe(1)
+        session.release(false)
+        await flushPromises()
+        expect(form.get('[role=alert]').text()).toBe('Mock operation rejected')
+        expect(form.vm.dirty).toBe(false)
+        verifyLock(false)
+        form.vm.submit()
+        await flushPromises()
+        expect(session.started.value).toBe(2)
+        verifyLock(true)
+        session.release(true)
+        await flushPromises()
+        expect(session.submitted.value).toBe(1)
+        expect(form.attributes('aria-busy')).toBeUndefined()
+        verifyLock(false)
+    } finally {
+        lifetime.abort()
+        wrapper.unmount()
+    }
+})
+
+it.each([
+    ['form-dialog', 'family', 'form-entry'],
+    ['form-page', 'form', 'edit'],
+    ['swipe-form-page', 'form', 'swipe-edit'],
+] as const)('aborts the native %s submit on unmount and refuses late completion', async (kind, section, scenario) => {
+    const lifetime = new AbortController()
+    const session = createStateSession(lifetime.signal, (text) => text)
+    session.controlled.value = true
+    const config = playgroundPage(section, scenario, () => undefined, ref(0), ref('en'), { read: () => 'light' }, undefined, {
+        lifetime: lifetime.signal,
+        shareCapability: { read: () => true },
+        externalLink: { href: () => 'http://localhost', read: () => '' },
+        session,
+    })
+    const wrapper = mount(CdpPage, { attachTo: document.body, props: { config, adapters } })
+    let mounted = true
+    try {
+        if (kind === 'form-dialog') await wrapper.get('[data-testid=cdp-form-dialog] .t-cell').trigger('click')
+        const form = wrapper.getComponent(CdpForm)
+        form.vm.submit()
+        await flushPromises()
+        expect(session.pending.value).toBe(1)
+        wrapper.unmount()
+        mounted = false
+        expect(lifetime.signal.aborted).toBe(false)
+        expect(session.pending.value).toBe(0)
+        session.release(true)
+        await flushPromises()
+        expect(session.submitted.value).toBe(0)
+    } finally {
+        if (mounted) wrapper.unmount()
+        lifetime.abort()
+    }
+})

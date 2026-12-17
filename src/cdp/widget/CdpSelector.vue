@@ -1,7 +1,9 @@
 <template>
     <ActionSheet v-if="config.kind === 'action-sheet'" :visible="visible" :description="title" :items="sheetItems" :show-cancel="!pending" :cancel-text="t('cdp.cancel')" @selected="(_item, index) => selectSheet(index)" @cancel="cancel" @close="closeSheet" />
     <Cascader v-else-if="config.kind === 'cascader'" :visible="visible" :title="nativeTitle" :value="selection.at(-1)" :options="treeNative" @change="(_value, path) => cascadeChange(path)" @close="(trigger) => trigger !== 'finish' && cancel()" />
-    <Calendar v-else-if="config.kind === 'calendar' || config.kind === 'date-range'" :visible="visible" :title="nativeTitle" :min-date="config.minDate" :max-date="config.maxDate" :type="config.kind === 'calendar' ? 'single' : 'range'" :value="date" :confirm-btn="{ content: t('cdp.confirm'), loading: pending, disabled: pending }" @confirm="calendarConfirm" @close="(trigger) => trigger !== 'confirm-btn' && trigger !== 'auto-close' && cancel()" />
+    <template v-else-if="config.kind === 'calendar' || config.kind === 'date-range'">
+        <Calendar v-if="visible" :visible="visible" :title="nativeTitle" :min-date="config.minDate" :max-date="config.maxDate" :type="config.kind === 'calendar' ? 'single' : 'range'" :value="date" :format="formatCalendarDay" :confirm-btn="{ content: t('cdp.confirm'), loading: pending, disabled: pending || (!date && !calendarHasSelection) }" @select="selectCalendarDay" @confirm="calendarConfirm" @close="(trigger) => trigger !== 'confirm-btn' && trigger !== 'auto-close' && cancel()" />
+    </template>
     <Popup v-else :visible="visible" placement="bottom" :close-on-overlay-click="!pending" @opened="focusPanel" @update:visible="(visible) => !visible && cancel()">
         <section ref="content" class="cdp-selector" :class="{ 'cdp-selector--pending': pending }" role="dialog" aria-modal="true" :aria-label="title" :aria-busy="pending || undefined" tabindex="-1" @keydown="keyboard" @pointerup="pointerUp" @pointerdown="colorPointer" @pointermove="colorPointer" @pointercancel="colorPointer">
             <h2 v-if="withButtons">{{ title }}</h2>
@@ -45,7 +47,7 @@
 import { computed, h, nextTick, onUpdated, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { ActionSheet, Button, Calendar, Cascader, Checkbox, CheckboxGroup, ColorPicker, Picker, Popup, Radio, RadioGroup, TreeSelect } from 'tdesign-mobile-vue'
 import { CheckIcon, LoadingIcon } from 'tdesign-icons-vue-next'
-import type { CalendarValue } from 'tdesign-mobile-vue/es/calendar/type'
+import type { CalendarValue, TDate } from 'tdesign-mobile-vue/es/calendar/type'
 import type { TreeOptionData } from 'tdesign-mobile-vue/es/common'
 import type { TreeSelectValue } from 'tdesign-mobile-vue/es/tree-select/type'
 import type { Scalar } from '../core/values'
@@ -68,12 +70,22 @@ const runtime = useRuntime()
 const t = (key: string) => runtime.adapters.value.translate(key)
 const draft = shallowRef<unknown>(props.value)
 const sheetDraft = shallowRef<Scalar>()
+const calendarHasSelection = shallowRef(false)
+const calendarSelectedByUser = shallowRef(false)
 const title = computed(() => ('title' in props.config && props.config.title ? resolveValue(props.config.title) : props.label))
 const content = useTemplateRef<HTMLElement>('content')
 const nativePanel = shallowRef<HTMLElement | null>(null)
 const panel = computed(() => content.value ?? nativePanel.value)
 function findNativePanel(node: unknown) {
-    nativePanel.value = node instanceof HTMLElement ? node.closest('.t-calendar, .t-cascader') : null
+    if (!(node instanceof HTMLElement)) return
+    const locate = () => (node.isConnected ? node.closest<HTMLElement>('.t-calendar, .t-cascader') : null)
+    const mounted = locate()
+    if (mounted) nativePanel.value = mounted
+    else
+        void nextTick(() => {
+            const inside = locate()
+            if (inside && props.visible) nativePanel.value = inside
+        })
 }
 function nativeTitle() {
     return h('span', { ref: findNativePanel }, title.value)
@@ -104,6 +116,8 @@ watch(
         if (visible) {
             draft.value = props.value
             sheetDraft.value = undefined
+            calendarHasSelection.value = false
+            calendarSelectedByUser.value = false
         }
     },
 )
@@ -209,7 +223,7 @@ function confirmSelection() {
     const value = draft.value
     switch (props.config.kind) {
         case 'radio-group':
-            if (isScalar(value)) commit(value)
+            if (isScalar(value) && findOption(options.value, encode(value))) commit(value)
             break
         case 'checkbox-group':
         case 'tree-select':
@@ -240,12 +254,38 @@ function pickerConfirm(keys: Array<string | number>) {
     if (isNumber(amount) && unit) commit(amount * unit.milliseconds)
 }
 
-function calendarConfirm(value: CalendarValue) {
-    if (Array.isArray(value)) {
-        const [left, right] = value
-        if (left !== undefined && right !== undefined) commit({ start: dateString(new Date(left)), end: dateString(new Date(right)) })
-    } else {
-        commit(dateString(new Date(value)))
+function selectCalendarDay(value: CalendarValue) {
+    calendarSelectedByUser.value = true
+    calendarHasSelection.value = Array.isArray(value) ? value.length === 2 : value !== undefined
+}
+
+function formatCalendarDay(day: TDate): TDate {
+    // The native Calendar initializes an omitted value to a day or range at minDate.
+    // Until the first selection, keep the approved empty CDP draft authoritative.
+    if (date.value || calendarSelectedByUser.value || !['selected', 'start', 'centre', 'end', 'start-end'].includes(day.type)) return day
+    const config = props.config
+    if (config.kind !== 'calendar' && config.kind !== 'date-range') return day
+    const name = dateString(day.date)
+    const outside = (config.minDate && name < dateString(config.minDate)) || (config.maxDate && name > dateString(config.maxDate))
+    return { ...day, type: outside ? 'disabled' : '' }
+}
+
+function calendarConfirm(value: CalendarValue | undefined) {
+    if (!date.value && !calendarHasSelection.value) return
+    function canonicalDate(day?: Date | number) {
+        if (day === undefined) return
+        const date = new Date(day)
+        if (Number.isNaN(date.getTime())) return
+        return dateString(date)
+    }
+    if (props.config.kind === 'date-range') {
+        if (!Array.isArray(value)) return
+        const start = canonicalDate(value[0])
+        const end = canonicalDate(value[1])
+        if (start && end && start <= end) commit({ start, end })
+    } else if (!Array.isArray(value)) {
+        const day = canonicalDate(value)
+        if (day) commit(day)
     }
 }
 

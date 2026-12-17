@@ -15,6 +15,7 @@ export interface DemoContext {
 export interface DemoScenario {
     id: string
     purpose: LocalText
+    phase?: 'availability' | 'boundaries'
     trigger: 'static' | 'operation'
     expected: LocalText
     widgets: readonly WidgetConfig[]
@@ -76,8 +77,8 @@ function sliderDemos(context: DemoContext): DemoScenario[] {
             },
             writes('range-slider', range),
         ]),
-        scenario(context, 'step-slider', 'Stepped slider', 'operation', 'Each step changes the value by ten.', [singleSlider('cdp-slider-step', 'Stepped slider', 10, () => stepped.value++), writes('slider-step', stepped)]),
-        scenario(context, 'disabled-slider', 'Disabled slider', 'operation', 'Dragging leaves the value and write count unchanged.', [{ ...singleSlider('cdp-slider-disabled', 'Disabled slider', 1, () => disabled.value++), disabled: true }, writes('slider-disabled', disabled)]),
+        { ...scenario(context, 'step-slider', 'Stepped slider', 'operation', 'Each step changes the value by ten.', [singleSlider('cdp-slider-step', 'Stepped slider', 10, () => stepped.value++), writes('slider-step', stepped)]), phase: 'boundaries' },
+        { ...scenario(context, 'disabled-slider', 'Disabled slider', 'operation', 'Dragging leaves the value and write count unchanged.', [{ ...singleSlider('cdp-slider-disabled', 'Disabled slider', 1, () => disabled.value++), disabled: true }, writes('slider-disabled', disabled)]), phase: 'availability' },
     ]
 }
 
@@ -115,7 +116,7 @@ export function getFamilyDemos(id: FamilyId, context: DemoContext): DemoScenario
     const option = (id: string, title: string): Option => ({ id, value: id, label: message(title) })
     const tree: readonly TreeOption[] = [
         { ...option('team', 'Team'), children: [option('design', 'Design'), option('research', 'Research')] },
-        { ...option('operations', 'Operations'), children: [option('support', 'Support'), option('planning', 'Planning')] },
+        { ...option('operations', 'Operations'), children: [option('support', 'Support'), { ...option('planning', 'Planning'), disabled: true }] },
     ]
     const tones = [
         ['neutral', 'Unknown'],
@@ -126,6 +127,7 @@ export function getFamilyDemos(id: FamilyId, context: DemoContext): DemoScenario
     const status = (tone: StatusValue['tone'], title: string) => from<StatusValue>(() => ({ tone, label: translate(title) }))
     const tag = (label: string, theme: TagValue['theme']): TagValue => ({ label: translate(label), theme })
     const form = (id: string) => createFormFixture(id, true, translate)
+    const meaningfulText = (value: string) => (value.trim().length < 2 ? translate('Enter at least two characters') : undefined)
     const anchor = (id: string, label: string, section: string, scenario: string): WidgetConfig<'navigation'> => ({
         id,
         kind: 'navigation',
@@ -151,7 +153,7 @@ export function getFamilyDemos(id: FamilyId, context: DemoContext): DemoScenario
                 }),
             ]
         case 'copy-text':
-            return [operate('copy-value', 'Copy text', 'Copy the sample text to the mock clipboard.', fixture('copy-text'))]
+            return [operate('copy-value', 'Copy text', 'Copy the sample text to the mock clipboard.', fixture('copy-text'), { ...fixture('copy-text', '-empty'), label: message('Empty text'), binding: from(() => '') })]
         case 'secret':
             return [operate('secret-visibility', 'Secret visibility', 'Reveal or hide the sample. An empty value cannot be revealed.', fixture('secret'), { ...fixture('secret', '-empty', { empty: true }), label: message('Empty secret') })]
         case 'status':
@@ -170,11 +172,11 @@ export function getFamilyDemos(id: FamilyId, context: DemoContext): DemoScenario
         case 'tag':
             return [present('tag-placement', 'Tag placement', 'Compare a single note tag with multiple tags beside the label.', { ...fixture('tag'), binding: from(() => tag('Example', 'primary')) }, { ...fixture('tag', '-label'), label: message('Tag beside the label'), tagPosition: 'label', binding: from(() => [tag('Draft', 'default'), tag('Needs review', 'warning'), tag('Unavailable', 'danger'), tag('Available', 'success')]) })]
         case 'avatar':
-            return [present('avatar-placement', 'Avatar placement', 'Compare a fallback on the left with a local image on the right.', fixture('avatar'), { ...fixture('avatar', '-right'), label: message('Avatar on the right'), avatarPosition: 'right', binding: from(() => ({ src: mockAvatar, fallback: 'A' })) })]
+            return [present('avatar-placement', 'Avatar placement', 'Compare a fallback on the left with a local image on the right.', fixture('avatar'), { ...fixture('avatar', '-right'), label: message('Avatar on the right'), avatarPosition: 'right', binding: from(() => ({ src: mockAvatar, fallback: 'A' })) }, { ...fixture('avatar', '-broken'), label: message('Broken local avatar image'), binding: from(() => ({ src: 'data:image/png;base64,AAAA', fallback: 'B' })) })]
         case 'input':
-            return [operate('text-input', 'Text input', 'Open each Dialog, edit, then confirm or cancel.', fixture('text'), { ...fixture('text', '-with-editor-description'), label: message('Text with description'), editor: { description: message('Editor description') } }, { ...fixture('password'), binding: bind('demo-password') }), operate('number-input', 'Number input', 'An empty value stays empty. The bounded example rejects out-of-range numbers.', { ...fixture('number', '-empty'), label: message('Empty number'), binding: bind<number | null>(null) }, { ...fixture('number'), min: 6, max: 10, binding: bind<number | null>(8), editor: { description: message('Enter a number from 6 to 10.') } })]
+            return [operate('text-input', 'Text input', 'Open each Dialog, edit, then confirm or cancel.', { ...fixture('text'), editor: { validate: meaningfulText } }, { ...fixture('text', '-with-editor-description'), label: message('Text with description'), editor: { description: message('Editor description') } }, { ...fixture('password'), binding: bind('demo-password'), editor: { validate: meaningfulText } }, { ...fixture('password', '-empty'), label: message('Empty password') }, { ...fixture('text', '-empty', { empty: true }), label: message('Empty text') }), operate('number-input', 'Number input', 'An empty value stays empty. The bounded example rejects out-of-range numbers.', { ...fixture('number', '-empty'), label: message('Empty number'), binding: bind<number | null>(null) }, { ...fixture('number'), min: 6, max: 10, binding: bind<number | null>(8), editor: { description: message('Enter a number from 6 to 10.') } })]
         case 'textarea':
-            return [operate('textarea-sheet', 'Textarea', 'The sheet opens at three quarters height and can be dragged to full height.', { ...fixture('textarea'), editor: { maxLength: 80 } }, { ...fixture('textarea', '-empty', { empty: true }), label: message('Empty textarea'), editor: { maxLength: 24 } })]
+            return [operate('textarea-sheet', 'Textarea', 'The sheet opens at three quarters height and can be dragged to full height.', { ...fixture('textarea'), editor: { maxLength: 80, validate: meaningfulText } }, { ...fixture('textarea', '-empty', { empty: true }), label: message('Empty textarea'), editor: { maxLength: 24 } })]
         case 'stepper':
             return [operate('stepper-bounds', 'Stepper', 'Step by two from zero through ten.', { ...fixture('stepper'), step: 2 }, { ...fixture('stepper', '-disabled'), label: message('Disabled stepper'), disabled: true })]
         case 'switch':
@@ -182,23 +184,40 @@ export function getFamilyDemos(id: FamilyId, context: DemoContext): DemoScenario
         case 'checkbox':
             return [operate('single-checkbox', 'Checkbox', 'Toggle the checked and unchecked examples.', { ...fixture('checkbox'), label: message('Unchecked') }, { ...fixture('checkbox', '-checked'), label: message('Checked'), binding: bind(true) }, { ...fixture('checkbox', '-disabled'), label: message('Disabled checkbox'), disabled: true }), operate('checkbox-group', 'Checkbox group', 'Confirm multiple choices or cancel to keep the original selection.', { ...fixture('checkbox-group'), binding: bind<Scalar[]>([]) }, { ...fixture('checkbox-group', '-multiple'), label: message('Multiple choices'), binding: bind<Scalar[]>(['automatic', 'manual']) })]
         case 'radio':
-            return [operate('radio-options', 'Radio group', 'Change the selected option, then confirm or cancel.', fixture('radio-group'))]
+            return [operate('radio-options', 'Radio group', 'Change the selected option, then confirm or cancel.', fixture('radio-group'), { ...fixture('radio-group', '-unselected'), label: message('No radio option selected'), binding: bind<Scalar>('') })]
         case 'segmented':
             return [operate('segments', 'Segmented control', 'Select a segment. Disabled options and controls retain their selection.', fixture('segmented'), { ...fixture('segmented', '-disabled'), label: message('Disabled segmented control'), disabled: true })]
         case 'rate':
-            return [operate('rating-modes', 'Rating', 'Compare whole stars and half stars.', fixture('rate'), { ...fixture('rate', '-half'), label: message('Half-star rating'), allowHalf: true, count: 4, binding: bind(2.5) }, { ...fixture('rate', '-disabled'), label: message('Disabled rating'), disabled: true })]
+            return [operate('rating-modes', 'Rating', 'Compare whole stars and half stars.', fixture('rate'), { ...fixture('rate', '-half'), label: message('Half-star rating'), allowHalf: true, count: 4, binding: bind(2.5) }, { ...fixture('rate', '-disabled'), label: message('Disabled rating'), disabled: true }, { ...fixture('rate', '-empty'), label: message('No stars'), binding: bind(0) }, { ...fixture('rate', '-full'), label: message('Full rating'), binding: bind(5) })]
         case 'action-sheet': {
             const commands = counter('demo-sheet-command')
-            return [operate('sheet-selection', 'Action sheet', 'Selecting an option writes the selection.', fixture('action-sheet')), operate('sheet-command', 'Action menu', 'Selecting an option runs a command. Cancel keeps the count unchanged.', { ...fixture('action-menu'), actions: [{ actionId: 'demo-sheet-command', label: message('Run example action') }] }, resultRow('action-menu-count', commands))]
+            counter('demo-sheet-command-disabled')
+            return [
+                operate('sheet-selection', 'Action sheet', 'Selecting an option writes the selection.', fixture('action-sheet')),
+                operate(
+                    'sheet-command',
+                    'Action menu',
+                    'Selecting an option runs a command. Cancel keeps the count unchanged.',
+                    {
+                        ...fixture('action-menu'),
+                        actions: [
+                            { actionId: 'demo-sheet-command', label: message('Run example action') },
+                            { actionId: 'demo-sheet-command-disabled', label: message('Disabled command'), disabled: true },
+                            { actionId: 'fixture-danger', label: message('Delete example'), confirmation: { title: message('Confirm this example operation?'), message: message('This marks only this Playground operation as done.') } },
+                        ],
+                    },
+                    resultRow('action-menu-count', commands),
+                ),
+            ]
         }
         case 'picker':
-            return [operate('picker-columns', 'Wheel picker', 'Confirm a single choice or independent choices from two columns.', fixture('picker'), { ...fixture('picker', '-multiple'), label: message('Two columns'), columns: [options, [option('low', 'Low'), option('high', 'High')]], binding: bind<Scalar[]>(['automatic', 'high']) }), operate('duration-units', 'Duration', 'One minute commits 60000 milliseconds.', fixture('duration'))]
+            return [operate('picker-columns', 'Wheel picker', 'Confirm a single choice or independent choices from two columns.', fixture('picker'), { ...fixture('picker', '-empty', { empty: true }), label: message('No picker option selected') }, { ...fixture('picker', '-multiple'), label: message('Two columns'), columns: [options, [option('low', 'Low'), option('high', 'High')]], binding: bind<Scalar[]>(['automatic', 'high']) }), operate('duration-units', 'Duration', 'One minute commits 60000 milliseconds.', fixture('duration'), { ...fixture('duration', '-empty', { empty: true }), label: message('No duration selected') })]
         case 'cascader':
-            return [operate('cascader-path', 'Cascader', 'Changing the parent changes the visible child options.', { ...fixture('cascader'), options: tree }, { ...fixture('cascader', '-empty', { empty: true }), label: message('Empty cascader'), options: tree })]
+            return [operate('cascader-path', 'Cascader', 'Changing the parent changes the visible child options.', { ...fixture('cascader'), options: tree }, { ...fixture('cascader', '-empty', { empty: true }), label: message('Empty cascader'), options: tree }, { ...fixture('cascader', '-no-options', { empty: true }), label: message('No choices available'), options: [] })]
         case 'tree-select':
-            return [operate('tree-path', 'Tree select', 'Select a node and confirm or cancel the path.', { ...fixture('tree-select'), options: tree })]
+            return [operate('tree-path', 'Tree select', 'Select a node and confirm or cancel the path.', { ...fixture('tree-select'), options: tree }, { ...fixture('tree-select', '-empty', { empty: true }), label: message('No tree node selected'), options: tree }, { ...fixture('tree-select', '-no-options', { empty: true }), label: message('No choices available'), options: [] })]
         case 'calendar':
-            return [operate('calendar-modes', 'Calendar', 'Select a day or range within the permitted dates.', { ...fixture('calendar'), ...birthMonth }, { ...fixture('date-range'), ...birthMonth, binding: bind<DateRange>({ start: '2026-12-11', end: '2026-12-16' }) })]
+            return [operate('calendar-modes', 'Calendar', 'Select a day or range within the permitted dates.', { ...fixture('calendar'), ...birthMonth }, { ...fixture('date-range'), ...birthMonth, binding: bind<DateRange>({ start: '2026-12-11', end: '2026-12-16' }) }, { ...fixture('calendar', '-empty'), ...birthMonth, label: message('No date selected'), binding: bind('') }, { ...fixture('date-range', '-empty'), ...birthMonth, label: message('No date range selected'), binding: bind<DateRange>({ start: '', end: '' }) })]
         case 'datetime-picker':
             return [operate('datetime-modes', 'Date and time picker', 'Compare date, time, and date with time. Confirm each mode at its boundaries.', { ...fixture('date-picker'), ...dateBounds }, fixture('time-picker'), { ...fixture('datetime-picker'), ...datetimeBounds })]
         case 'color-picker':
@@ -252,11 +271,14 @@ export function getFamilyDemos(id: FamilyId, context: DemoContext): DemoScenario
         }
         case 'swipe-cell': {
             const destination = route('actions')
+            const disableLastAction = ref(false)
+            counter('demo-swipe-disabled')
             const menu = [
                 { actionId: 'fixture-action', label: message('Run example action') },
                 {
                     actionId: 'fixture-danger',
                     label: message('Delete example'),
+                    disabled: () => disableLastAction.value,
                     confirmation: {
                         title: message('Confirm this example operation?'),
                         message: message('This marks only this Playground operation as done.'),
@@ -275,13 +297,31 @@ export function getFamilyDemos(id: FamilyId, context: DemoContext): DemoScenario
                     ...tones.map(([tone, title]): WidgetConfig<'swipe-status'> => ({
                         ...fixture('swipe-status', tone === 'success' ? '' : '-' + tone),
                         equivalent: destination,
-                        actions: menu,
+                        actions: [
+                            { actionId: 'fixture-action', label: message('Run example action') },
+                            { actionId: 'demo-swipe-disabled', label: message('Disabled'), disabled: true },
+                        ],
                         binding: status(tone, title),
                     })),
                     { ...fixture('swipe-action'), equivalent: destination, actions: menu },
                     { ...fixture('swipe-form-page'), equivalent: destination, actions: menu, form: form('playground-swipe-form'), target: route('form', 'swipe-edit') },
                     anchor('actions', 'Actions without swiping', 'actions', ''),
                 ),
+                {
+                    ...operate('swipe-option-availability', 'Swipe action availability', 'Disable the secondary action before swiping.', {
+                        id: 'state-disable-swipe-action',
+                        kind: 'switch',
+                        label: message('Disable secondary swipe action'),
+                        binding: {
+                            read: () => disableLastAction.value,
+                            write(value) {
+                                disableLastAction.value = value
+                                return success
+                            },
+                        },
+                    }),
+                    phase: 'availability',
+                },
             ]
         }
         case 'form-entry':

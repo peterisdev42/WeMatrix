@@ -185,8 +185,8 @@ CollapsePanel 内置 Cell 为唯一标题 Cell。只通过已核实的 `header`�
 | `range-slider` | Cell | Cell + Slider(range=true；实际属性核对)（下方内容区域） | 拖动结束提交一次 | [number,number] | S4 |
 | `rate` | Cell | Cell + Rate，隐藏悬浮数值 | change 提交 | number | S4 |
 | `color-picker` | Cell | Cell 显示色值与方形色样；Popup + ColorPicker + 标准确认/取消 Button | 确认提交 | 颜色字符串 | S1 |
-| `calendar` | Cell | Cell → Calendar（单选） | 原生确认提交 | YYYY-MM-DD | S1 |
-| `date-range` | Cell | Cell → Calendar（范围） | 原生确认提交 | `{start:string;end:string}` | S1 |
+| `calendar` | Cell | Cell → Calendar（单选） | 原生确认提交 | YYYY-MM-DD，未选初值为空字符串 | S1 |
+| `date-range` | Cell | Cell → Calendar（范围） | 原生确认提交 | `{start:string;end:string}`，两个空端点表示未选初值 | S1 |
 | `date-picker` | Cell | Cell → Popup(bottom) + DateTimePicker（mode=['date']；format=YYYY/MM/DD） | 原生确认提交 | YYYY-MM-DD | S1 |
 | `time-picker` | Cell | Cell → Popup(bottom) + DateTimePicker（mode=[null,'minute']；format=HH:mm） | 原生确认提交 | HH:mm | S1 |
 | `datetime-picker` | Cell | Cell → Popup(bottom) + DateTimePicker（mode='minute'；format=YYYY/MM/DD HH:mm） | 原生确认提交 | 本地 YYYY-MM-DD HH:mm，业务 adapter 转换时区 | S1 |
@@ -228,7 +228,9 @@ CollapsePanel 内置 Cell 为唯一标题 Cell。只通过已核实的 `header`�
 
 ### 5.4 状态矩阵及组合封锁
 
-每个 kind 生成默认、有图标、有描述、长文本、浅/深色、适用 Skeleton fixture；值型 Widget 还必须覆盖有效值、空值（允许时）、禁用、只读、保存中、写入失败、取消（有编辑器时）、验证失败（有规则时）。操作型覆盖 disabled、pending、失败、成功；危险动作额外覆盖取消；Swipe 覆盖关闭、打开、切换、拖动取消、非触屏等价操作。只读类无写操作；`secret` 覆盖隐藏/显示/卸载清理；Collapse 覆盖收起/展开。Registry 明确为每一 kind 声明适用状态，不能全部套用同一个状态集合。对于未适用状态记录 N/A 原因。适用状态由独立测试矩阵验证。Playground 的控件特有变体、真实状态转换与共享演示按[专项 SPEC](CDP-Playground-Refinement-SPEC.md)编排。
+[交互状态专项 SPEC](CDP-Interactive-State-Coverage-SPEC.md) 补充可用性、真实异步操作及按家族的演示和覆盖要求。Calendar 单选可用空字符串表示未选初值，范围可用两个空字符串端点表示未选初值。确认只写入有效单日或两个有效、有序的范围端点。
+
+每个 kind 的默认、图标、描述、长文本、浅/深色和适用 Skeleton 由共享示例和独立矩阵覆盖；值型 Widget 还必须覆盖有效值、空值（允许时）、禁用、只读、保存中、写入失败、取消（有编辑器时）、验证失败（有规则时）。操作型覆盖 disabled、pending、失败、成功；危险动作额外覆盖取消；Swipe 覆盖关闭、打开、切换、拖动取消、非触屏等价操作。只读类无写操作；`secret` 覆盖隐藏/显示/卸载清理；Collapse 覆盖收起/展开。Registry 明确为每一 kind 声明适用状态，不能全部套用同一个状态集合。对于未适用状态记录 N/A 原因。适用状态由独立测试矩阵验证。Playground 的控件特有变体、真实状态转换与共享演示按[专项 SPEC](CDP-Playground-Refinement-SPEC.md)编排。
 
 禁止矩阵（非穷尽示例，白名单以 §5.1–5.3 为准）：
 

@@ -6,7 +6,7 @@ Read the approved [SPEC](../../docs/cdp/CDP-Unification-SPEC.md), [generated cat
 
 ## Playground
 
-The [Playground refinement SPEC](../../docs/cdp/CDP-Playground-Refinement-SPEC.md) defines 32 demo families across seven categories, shared runtime examples, and a separate branch of native FormItem examples. The production Registry supplies Widget contracts and reusable fixtures. The independent test matrix verifies applicable states through tests and observable interactions. Open the Playground from Settings → Debug → Widget Gallery.
+The [Playground refinement SPEC](../../docs/cdp/CDP-Playground-Refinement-SPEC.md) defines 32 demo families across seven categories, shared runtime examples, and a separate branch of native FormItem examples. The production Registry supplies Widget contracts and reusable fixtures. The [interactive state coverage SPEC](../../docs/cdp/CDP-Interactive-State-Coverage-SPEC.md) defines applicable family states, deterministic mock operations, and the independent automated matrix. Open the Playground from Settings → Debug → Widget Gallery.
 
 ## Public configuration
 

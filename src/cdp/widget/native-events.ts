@@ -41,6 +41,15 @@ export function nativePickerPointer(event: PointerEvent) {
 
 export function enhanceNativeButtons(panel: Element) {
     labelNativeRadios(panel)
+    for (const day of panel.querySelectorAll<HTMLElement>('.t-calendar__dates-item')) {
+        if (day.classList.contains('t-calendar__dates-item--disabled')) {
+            day.tabIndex = -1
+            day.setAttribute('aria-disabled', 'true')
+            day.removeAttribute('role')
+        } else {
+            day.removeAttribute('aria-disabled')
+        }
+    }
     for (const element of panel.querySelectorAll<HTMLElement>(nativeButtons)) {
         const text = element.textContent?.trim() || element.querySelector<HTMLElement>('.t-color-picker__swatches-inner')?.style.backgroundColor
         if (!text) continue

@@ -413,7 +413,7 @@ const discardEditors = [
     ['avatar-upload', '.cdp-upload-editor', '.cdp-upload-editor button'],
 ] as const
 it.each(discardEditors)('cancels %s from the native editor before calling its writer', async (kind, panel, button) => {
-    const write = vi.fn(async () => ({ ok: true as const }))
+    const write = vi.fn<() => Promise<{ ok: true }>>(async () => ({ ok: true }))
     const fixture = widgetRegistry[kind].fixture('discard-fixture', { write })
     const initial = fixture.binding.read()
     await open(fixture)

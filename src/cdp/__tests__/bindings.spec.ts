@@ -53,7 +53,7 @@ describe('each editable Widget binding', () => {
         if (!model) throw new Error('Missing binding scope')
         type Outcome = { ok: true } | { ok: false; error: string }
         let reply: ((outcome: Outcome) => void) | undefined
-        const execute = vi.fn(
+        const execute = vi.fn<(signal: AbortSignal) => Promise<Outcome>>(
             (_signal: AbortSignal) =>
                 new Promise<Outcome>((resolve) => {
                     reply = resolve

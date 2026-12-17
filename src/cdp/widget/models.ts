@@ -22,7 +22,8 @@ export function useWidgetModel(widget: ComputedRef<WidgetConfig>, t: (key: strin
     const op = useOperation()
     const bound = computed(() => bindingOf(widget.value))
     const value = computed<unknown>(() => bound.value?.read())
-    const disabled = computed(() => resolveValue(widget.value.disabled ?? false) || !resolveValue(bound.value?.available ?? true))
+    const unavailable = computed(() => !resolveValue(bound.value?.available ?? true))
+    const disabled = computed(() => resolveValue(widget.value.disabled ?? false) || unavailable.value)
     const readonly = computed(() => Boolean(bound.value && (resolveValue(bound.value.readonly ?? false) || !bound.value.write)))
     const error = computed(() => op.error.value ?? resolveValue(bound.value?.error))
     watch(
@@ -32,7 +33,7 @@ export function useWidgetModel(widget: ComputedRef<WidgetConfig>, t: (key: strin
         },
         { flush: 'sync' },
     )
-    watch(() => widget.value.id, op.cancel, { flush: 'sync' })
+    watch([() => widget.value.id, bound], op.cancel, { flush: 'sync' })
 
     function commit(next: EditorValue) {
         return op.run((signal) => {
@@ -83,5 +84,5 @@ export function useWidgetModel(widget: ComputedRef<WidgetConfig>, t: (key: strin
             }
         })
     }
-    return { value, error, pending: op.pending, disabled, readonly, commit, reset: op.cancel }
+    return { value, error, pending: op.pending, disabled, unavailable, readonly, commit, reset: op.cancel }
 }

@@ -94,6 +94,10 @@ Each field uses native FormItem and requires `name`, `kind`, and one of `label` 
 | upload | FormItem + Upload(autoUpload=false) | File[] |  | accept, maxFiles, maxSizeBytes |
 | readonly | FormItem + Plain text | string |  |  |
 
+## Calendar initial values
+
+In both Widget and FormField, an empty string means no single date has been selected. A range with two empty string endpoints means no range has been selected. Confirmation commits only a valid canonical date or a complete ordered range.
+
 ## Limits
 
 - Extra props and unregistered kinds are invalid. Widget configurations expose no slots, arbitrary components, renderer overrides, or native prop bags.

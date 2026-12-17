@@ -1,5 +1,5 @@
 <template>
-    <CdpCell :class="{ 'cdp-cell--center-checkbox': widget.kind === 'checkbox' && !rowDescription, 'cdp-cell--single-line-note': widget.kind === 'textarea' }" :title="title" :href="href" :external="widget.kind === 'external-link'" :description="body" :has-description="Boolean(rowDescription)" :icon="widget.icon" :avatar="avatar" :avatar-position="'avatarPosition' in widget ? widget.avatarPosition : undefined" :tags="tags" :tag-position="widget.kind === 'tag' ? widget.tagPosition : undefined" :avatar-size="widget.kind === 'navigation' && widget.accountAvatar ? '52px' : undefined" :note="noteContent" :right-icon="noteIcon" :arrow="arrow" :interactive="interactive" :disabled="disabled || (readonly && 'binding' in widget && !['copy-text', 'secret'].includes(widget.kind))" :busy="pending" :danger="widget.kind === 'danger-action'" @activate="emit('activate')" />
+    <CdpCell :class="{ 'cdp-cell--center-checkbox': widget.kind === 'checkbox' && !rowDescription, 'cdp-cell--single-line-note': widget.kind === 'textarea' }" :title="title" :href="href" :external="widget.kind === 'external-link'" :description="body" :has-description="Boolean(rowDescription)" :icon="widget.icon" :avatar="avatar" :avatar-position="'avatarPosition' in widget ? widget.avatarPosition : undefined" :tags="tags" :tag-position="widget.kind === 'tag' ? widget.tagPosition : undefined" :avatar-size="widget.kind === 'navigation' && widget.accountAvatar ? '52px' : undefined" :note="noteContent" :right-icon="noteIcon" :arrow="arrow" :interactive="interactive && !readOnlyEditor" :disabled="disabled" :busy="pending" :danger="widget.kind === 'danger-action'" @activate="emit('activate')" />
 </template>
 
 <script setup lang="ts">
@@ -15,12 +15,13 @@ import CdpCell from './CdpCell.vue'
 import CdpDirectControl from './CdpDirectControl.vue'
 import type { EditorValue } from './models'
 
-const props = defineProps<{ widget: WidgetConfig; value: unknown; interactive: boolean; disabled: boolean; readonly: boolean; pending: boolean; revealed: boolean }>()
+const props = defineProps<{ widget: WidgetConfig; value: unknown; interactive: boolean; disabled: boolean; unavailable: boolean; readonly: boolean; pending: boolean; revealed: boolean }>()
 const emit = defineEmits<{ activate: []; commit: [value: EditorValue] }>()
 const runtime = useRuntime()
 const t = (key: string) => runtime.adapters.value.translate(key)
 const title = computed(() => runtime.title(props.widget))
 const description = computed(() => resolveValue(props.widget.description ?? ''))
+const readOnlyEditor = computed(() => props.interactive && props.readonly && 'binding' in props.widget && props.widget.kind !== 'copy-text' && props.widget.kind !== 'secret')
 const direct = computed(() => {
     switch (props.widget.kind) {
         case 'switch':
@@ -98,7 +99,7 @@ const unavailable = computed(() => {
     if (!props.disabled) return ''
     const widget = props.widget
     if (widget.kind === 'share' && !runtime.adapters.value.browser.canShare()) return resolveValue(widget.unavailableReason)
-    return resolveValue(widget.disabledReason ?? '')
+    return resolveValue(widget.disabledReason ?? (props.unavailable ? t('cdp.unavailable') : ''))
 })
 const note = computed(() => {
     const { widget, value } = props
@@ -123,13 +124,13 @@ const note = computed(() => {
     }
     if (value instanceof File) return value.name
     if (Array.isArray(value) && value.every((item) => item instanceof File)) return value.map((item) => item.name).join(', ')
-    if (isDateRange(value)) return dateDisplay(value.start) + ' – ' + dateDisplay(value.end)
+    if (isDateRange(value)) return value.start && value.end ? dateDisplay(value.start) + ' – ' + dateDisplay(value.end) : ''
     if (typeof value === 'string' && ['calendar', 'date-picker', 'datetime-picker'].includes(widget.kind)) return dateDisplay(value)
     if (widget.kind === 'textarea' && typeof value === 'string') return value.split(/\r\n|\r|\n/u, 1)[0] ?? ''
     if (widget.kind === 'duration' && typeof value === 'number') return value + ' ' + t('cdp.milliseconds')
     return isScalar(value) ? String(value) : ''
 })
-const rowDescription = computed(() => [description.value, unavailable.value].filter(Boolean).join('\n'))
+const rowDescription = computed(() => [description.value, unavailable.value, !props.disabled && props.readonly && (readOnlyEditor.value || direct.value) ? t('cdp.readOnly') : ''].filter(Boolean).join('\n'))
 function renderControl() {
     return (
         direct.value &&

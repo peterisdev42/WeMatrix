@@ -1,10 +1,10 @@
 <template>
-    <Cell class="cdp-cell" :class="{ 'cdp-cell--danger': danger, 'cdp-cell--center-avatar': centerAvatar, 'cdp-cell--trailing-tags': hasTags && tagPosition !== 'label' }" :title="href || labelTags ? renderTitle : title" :description="description" :note="(avatar && trailingAvatar) || (hasTags && tagPosition !== 'label') ? renderNote : note" :image="avatar && !trailingAvatar ? renderAvatar : undefined" :left-icon="icon ? renderLeftIcon : undefined" :right-icon="rightIcon ? renderRightIcon : undefined" :align="centerAvatar ? 'middle' : undefined" :hover="interactive && !disabled && !busy" :arrow="arrow && interactive && !disabled" :bordered="true" :role="interactive && !href ? 'button' : undefined" :tabindex="interactive && !disabled && !busy && !href ? 0 : undefined" :aria-disabled="disabled || busy ? true : undefined" :aria-busy="busy || undefined" @click="activate" @keydown="key" />
+    <Cell class="cdp-cell" :class="{ 'cdp-cell--danger': danger, 'cdp-cell--center-avatar': centerAvatar, 'cdp-cell--trailing-tags': hasTags && tagPosition !== 'label' }" :title="href || labelTags ? renderTitle : title" :description="description" :note="(avatar && trailingAvatar) || (hasTags && tagPosition !== 'label') ? renderNote : note" :image="avatar && !trailingAvatar ? renderAvatar : undefined" :left-icon="icon ? renderLeftIcon : undefined" :right-icon="busy || rightIcon ? renderRightIcon : undefined" :align="centerAvatar ? 'middle' : undefined" :hover="interactive && !disabled && !busy" :arrow="arrow && interactive && !disabled" :bordered="true" :role="interactive && !href ? 'button' : undefined" :tabindex="interactive && !disabled && !busy && !href ? 0 : undefined" :aria-disabled="disabled || busy ? true : undefined" :aria-busy="busy || undefined" @click="activate" @keydown="key" />
 </template>
 
 <script setup lang="ts">
-import { Avatar, Cell, Tag } from 'tdesign-mobile-vue'
-import { computed, h } from 'vue'
+import { Avatar, Cell, Loading, Tag } from 'tdesign-mobile-vue'
+import { computed, h, ref, watch } from 'vue'
 import type { TNode } from 'tdesign-mobile-vue/es/common'
 import { icons } from '@/icons'
 import type { CdpIconName } from '../core/values'
@@ -54,8 +54,30 @@ function renderTitle() {
     ])
 }
 
+const failedAvatar = ref<string>()
+watch(
+    () => props.avatar?.src,
+    () => {
+        failedAvatar.value = undefined
+    },
+)
+
 function renderAvatar() {
-    return props.avatar && h(Avatar, { image: props.avatar.src, size: props.avatarSize ?? '40px' }, () => props.avatar?.fallback)
+    const avatar = props.avatar
+    if (!avatar) return
+    const src = avatar.src
+    return h(
+        Avatar,
+        {
+            key: src,
+            image: failedAvatar.value === src ? undefined : src,
+            size: props.avatarSize ?? '40px',
+            onError: () => {
+                if (props.avatar?.src === src) failedAvatar.value = src
+            },
+        },
+        () => avatar.fallback,
+    )
 }
 
 function renderNote() {
@@ -72,6 +94,7 @@ function renderLeftIcon() {
 }
 
 function renderRightIcon() {
+    if (props.busy) return h(Loading, { size: '18px', 'aria-hidden': 'true' })
     return props.rightIcon && h(icons[props.rightIcon], { 'aria-hidden': 'true' })
 }
 
@@ -96,6 +119,10 @@ function key(event: KeyboardEvent) {
 }
 .cdp-cell--danger :deep(.t-cell__title-text) {
     color: var(--td-error-color);
+}
+/* The inline native badge leaves a baseline gap below loaded images. */
+.cdp-cell--center-avatar :deep(.t-avatar__badge > .t-badge) {
+    display: flex;
 }
 .cdp-cell--center-avatar :deep(.t-cell__left) {
     align-self: center;

@@ -8,7 +8,7 @@
                 <Button theme="primary" variant="text" :loading="busy" :disabled="busy" :content="t('cdp.confirm')" @click="commit" />
             </header>
             <div class="cdp-textarea-sheet__body">
-                <p v-if="description" class="cdp-text-dialog__description">{{ description }}</p>
+                <p v-if="feedback" :id="feedbackId" class="cdp-text-dialog__description" :class="{ 'cdp-text-dialog__error': validationError || error }" :role="validationError || error ? 'alert' : undefined">{{ feedback }}</p>
                 <Textarea class="cdp-textarea-sheet__input" :aria-label="label" :value="draft" :maxlength="limit" :indicator="Boolean(limit)" :placeholder="resolveValue(config.editor?.placeholder ?? '')" :disabled="busy" @change="edit" />
             </div>
         </section>
@@ -17,7 +17,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, h, nextTick, onMounted, ref, shallowRef, useTemplateRef } from 'vue'
+import { computed, h, nextTick, onMounted, onScopeDispose, ref, shallowRef, useId, useTemplateRef, watchPostEffect } from 'vue'
 import { Button, Dialog, Input, Popup, Textarea } from 'tdesign-mobile-vue'
 import { resolveValue } from '../core/values'
 import { showToast } from '@/feedback'
@@ -36,12 +36,28 @@ const description = computed(() => resolveValue(props.config.editor?.description
 const initial = String(props.value ?? '')
 const draft = ref(initial)
 const validationError = ref<string>()
+const feedbackId = useId()
+const feedback = computed(() => validationError.value || props.error || description.value)
+let active = true
+onScopeDispose(() => {
+    active = false
+})
 const checking = ref(false)
 const busy = computed(() => checking.value || props.pending)
 const limit = computed(() => props.config.editor?.maxLength || undefined)
 const sheetRoot = useTemplateRef<HTMLElement>('sheetRoot')
 const dialogRoot = shallowRef<HTMLElement>()
 const root = computed(() => sheetRoot.value ?? dialogRoot.value)
+watchPostEffect(() => {
+    const input = root.value?.querySelector('input, textarea')
+    const hasFeedback = Boolean(feedback.value)
+    const invalid = Boolean(validationError.value)
+    if (!input) return
+    if (hasFeedback) input.setAttribute('aria-describedby', feedbackId)
+    else input.removeAttribute('aria-describedby')
+    if (invalid) input.setAttribute('aria-invalid', 'true')
+    else input.removeAttribute('aria-invalid')
+})
 
 function dialogContent() {
     const error = validationError.value || props.error
@@ -62,7 +78,7 @@ function dialogContent() {
             },
         },
         [
-            message && h('p', { class: ['cdp-text-dialog__description', { 'cdp-text-dialog__error': error }], role: error ? 'alert' : undefined }, message),
+            message && h('p', { id: feedbackId, class: ['cdp-text-dialog__description', { 'cdp-text-dialog__error': error }], role: error ? 'alert' : undefined }, message),
             h(Input, {
                 class: 'cdp-text-dialog__input',
                 'aria-label': props.label,
@@ -158,15 +174,12 @@ async function commit() {
     checking.value = true
     try {
         validationError.value = config.kind === 'number' ? await config.editor?.validate?.(typeof value === 'number' ? value : null) : await config.editor?.validate?.(String(value))
-        if (!validationError.value) emit('commit', value)
+        if (active && !validationError.value) emit('commit', value)
     } catch (cause) {
         validationError.value = cause instanceof Error ? cause.message : String(cause)
     } finally {
         checking.value = false
-        if (validationError.value) {
-            if (config.kind === 'textarea') showToast(validationError.value, 'error', 1800)
-            focus()
-        }
+        if (active && validationError.value) focus()
     }
 }
 </script>

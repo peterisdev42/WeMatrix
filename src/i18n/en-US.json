@@ -1,5 +1,6 @@
 {
     "cdp": {
+        "readOnly": "Read only",
         "draftDiscarded": "Draft discarded",
         "saved": "Saved",
         "swipeActions": "Row actions",

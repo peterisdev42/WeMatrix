@@ -10,6 +10,7 @@ import { locale, setLocale, t } from '@/i18n'
 import { useNavigation } from '@/router/navigation'
 import { playgroundLocation, playgroundPage } from './fixtures'
 import { canonicalPlaygroundRoute, parentPlaygroundRoute } from './catalog'
+import { createStateSession } from './state-session'
 import { readPreviewTheme, setPreviewTheme } from './theme-preview'
 
 const current = useRoute()
@@ -34,6 +35,7 @@ function translatePlayground(text: string) {
 }
 const previewTheme = ref(readPreviewTheme())
 const lifetime = shallowRef(new AbortController())
+const stateSession = computed(() => createStateSession(lifetime.value.signal, translatePlayground))
 const shareSupported = ref(true)
 const capturedLink = ref('')
 onUnmounted(() => lifetime.value.abort())
@@ -85,6 +87,7 @@ const config = computed(() =>
         translatePlayground,
         {
             lifetime: lifetime.value.signal,
+            session: stateSession.value,
             shareCapability: {
                 read: () => shareSupported.value,
                 write: (value) => {
@@ -104,6 +107,14 @@ function reset() {
     generation.value++
     refresh.value = 0
 }
+async function waitForMockAdapter() {
+    const session = stateSession.value
+    if (!session.controlled.value) return
+    const result = await session.wait()
+    if (!result.ok) throw new Error(result.error)
+    session.submitted.value++
+}
+
 const adapters: PageAdapters = {
     navigation: {
         navigate: async (target) => {
@@ -118,6 +129,7 @@ const adapters: PageAdapters = {
                     return
                 }
             }
+            if (section.value === 'family' && scenario.value === 'navigation' && typeof target !== 'string' && target.query?.section === 'navigation-result') await waitForMockAdapter()
             await navigation.router.replace(target)
         },
         back: async (fallback) => {
@@ -148,8 +160,9 @@ const adapters: PageAdapters = {
         },
     },
     browser: {
-        copy: async () => undefined,
+        copy: waitForMockAdapter,
         open: async (url) => {
+            await waitForMockAdapter()
             if (url.hash === '#mock-rejected') throw new Error(translatePlayground('Example link failed'))
             capturedLink.value = url.hash ? translatePlayground('Example link captured') : url.href
         },

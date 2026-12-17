@@ -1,6 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { createServer } from 'vite'
-import { renderCoverage } from './playground-coverage.mjs'
+import { renderCoverage, renderInteractiveCoverage } from './playground-coverage.mjs'
 
 const server = await createServer({ configFile: false, optimizeDeps: { noDiscovery: true }, server: { middlewareMode: true, watch: null, ws: false } })
 
@@ -40,6 +40,10 @@ try {
             kind, 'FormItem + ' + control, value, required.join(', '), optional.join(', '),
         ].map(cell).join(' | ') + ' |'),
         '',
+        '## Calendar initial values',
+        '',
+        'In both Widget and FormField, an empty string means no single date has been selected. A range with two empty string endpoints means no range has been selected. Confirmation commits only a valid canonical date or a complete ordered range.',
+        '',
         '## Limits',
         '',
         '- Extra props and unregistered kinds are invalid. Widget configurations expose no slots, arbitrary components, renderer overrides, or native prop bags.',
@@ -52,6 +56,16 @@ try {
     const { specPlaygroundFamilies, specPlaygroundFieldGroups, specPlaygroundSharedPages } = await server.ssrLoadModule('/src/cdp/__tests__/playground-oracle.ts')
     const { widgetStateCases } = await server.ssrLoadModule('/src/cdp/__tests__/state-oracle.ts')
     const { specFields } = await server.ssrLoadModule('/src/cdp/__tests__/spec-oracle.ts')
+    const { interactiveWidgetOracle, interactiveFieldOracle } = await server.ssrLoadModule('/src/cdp/__tests__/interactive-state-oracle.ts')
+    const { familyStateDemos } = await server.ssrLoadModule('/src/cdp/pages/playground/state-catalog.ts')
+    const interactive = renderInteractiveCoverage({
+        families: specPlaygroundFamilies,
+        fieldGroups: specPlaygroundFieldGroups,
+        widgetStates: interactiveWidgetOracle,
+        fieldStates: interactiveFieldOracle,
+        registry: widgetRegistry,
+        demoDefinitions: familyStateDemos,
+    })
     const outputs = {
         'docs/cdp/widget-catalog.md': out,
         'docs/cdp/playground-coverage.md': renderCoverage({
@@ -60,7 +74,7 @@ try {
             sharedPages: specPlaygroundSharedPages,
             widgetStates: widgetStateCases,
             fields: specFields,
-        }),
+        }) + '\n' + interactive.markdown,
     }
     for (const [path, contents] of Object.entries(outputs)) {
         if (process.argv.includes('--check')) {
@@ -70,6 +84,9 @@ try {
             await writeFile(path, contents)
             console.log('Generated ' + path)
         }
+    }
+    if (process.argv.includes('--require-interactive') && (interactive.missingDemoReferences || interactive.missingAssertionReferences)) {
+        throw new Error(`CDP_INTERACTIVE_STATE_ACCEPTANCE_INCOMPLETE (${interactive.missingDemoReferences} missing demo references, ${interactive.missingAssertionReferences} missing assertion references)`)
     }
 } finally {
     await server.close()

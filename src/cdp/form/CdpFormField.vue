@@ -1,8 +1,8 @@
 <template>
-    <FormItem ref="wrapper" @keydown="nativeButtonKey" :for="id" :label="title" :name="field.name" :help="resolveValue(field.help ?? '')" :rules="field.rules ? [...field.rules] : undefined" :arrow="Boolean(selector)">
+    <FormItem ref="wrapper" @keydown="nativeButtonKey" :for="id" :label="title" :name="field.name" :help="help" :rules="field.rules ? [...field.rules] : undefined" :arrow="Boolean(selector)">
         <span v-if="field.kind === 'readonly'">{{ note }}</span>
-        <Textarea v-else-if="field.kind === 'textarea'" :id="id" :aria-label="title" :name="field.name" :value="typeof value === 'string' ? value : ''" :maxlength="field.maxLength || undefined" :indicator="Boolean(field.maxLength)" :placeholder="resolveValue(field.placeholder ?? '')" :disabled="disabled" @change="edit" />
-        <Input v-else-if="field.kind === 'number' || field.kind === 'password' || field.kind === 'text'" :id="id" :aria-label="title" :name="field.name" :type="field.kind" :inputmode="field.kind === 'number' ? 'decimal' : undefined" :value="typeof value === 'string' || isNumber(value) ? value : ''" :maxlength="field.maxLength" :placeholder="resolveValue(field.placeholder ?? '')" :disabled="disabled" @change="edit" />
+        <Textarea v-else-if="field.kind === 'textarea'" :id="id" :aria-label="title" :name="field.name" :value="typeof value === 'string' ? value : ''" :maxlength="field.maxLength || undefined" :indicator="Boolean(field.maxLength)" :placeholder="resolveValue(field.placeholder ?? '')" :disabled="uneditable" :readonly="readonly" @change="edit" />
+        <Input v-else-if="field.kind === 'number' || field.kind === 'password' || field.kind === 'text'" :id="id" :aria-label="title" :name="field.name" :type="field.kind" :inputmode="field.kind === 'number' ? 'decimal' : undefined" :value="typeof value === 'string' || isNumber(value) ? value : ''" :maxlength="field.maxLength" :placeholder="resolveValue(field.placeholder ?? '')" :disabled="uneditable" :readonly="readonly" @change="edit" />
         <CdpDirectControl v-else-if="direct" :config="direct" :value="value" :label="title" :disabled="disabled" @commit="fromControl" />
         <RadioGroup v-else-if="field.kind === 'radio-group'" :value="radioValue" :disabled="disabled" @change="select">
             <Radio v-for="option in entries" :key="option.id" :label="resolveValue(option.label)" :disabled="resolveValue(option.disabled ?? false)" :value="encode(option.value)" />
@@ -21,7 +21,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, onUpdated, ref, useId, useTemplateRef } from 'vue'
+import { computed, onMounted, onUpdated, ref, useId, useTemplateRef, watch } from 'vue'
 import { Checkbox, CheckboxGroup, FormItem, Input, Radio, RadioGroup, Textarea } from 'tdesign-mobile-vue'
 import { resolveValue } from '../core/values'
 import type { FormFieldConfig, FormValue } from './types'
@@ -48,7 +48,14 @@ function labelChoices() {
 onMounted(labelChoices)
 onUpdated(labelChoices)
 const title = computed(() => runtime.title(props.field))
-const disabled = computed(() => props.locked || resolveValue(props.field.disabled ?? false) || resolveValue(props.field.readonly ?? false))
+const uneditable = computed(() => props.locked || resolveValue(props.field.disabled ?? false))
+const readonly = computed(() => !uneditable.value && resolveValue(props.field.readonly ?? false))
+const disabled = computed(() => uneditable.value || readonly.value)
+const help = computed(() => [resolveValue(props.field.help ?? ''), readonly.value ? runtime.adapters.value.translate('cdp.readOnly') : ''].filter(Boolean).join(' '))
+watch(disabled, (locked) => {
+    if (locked) open.value = false
+})
+
 const direct = computed(() => {
     switch (props.field.kind) {
         case 'switch':
@@ -91,7 +98,7 @@ const note = computed(() => {
         return treeSummary(resolveValue(field.options), value, runtime.adapters.value.translate('cdp.unknownValue'))
     }
     if (isScalar(props.value)) return ['calendar', 'date-picker', 'datetime-picker'].includes(field.kind) ? dateDisplay(String(props.value)) : String(props.value)
-    if (props.value && 'start' in props.value) return dateDisplay(props.value.start) + ' – ' + dateDisplay(props.value.end)
+    if (props.value && 'start' in props.value && props.value.start && props.value.end) return dateDisplay(props.value.start) + ' – ' + dateDisplay(props.value.end)
     return ''
 })
 

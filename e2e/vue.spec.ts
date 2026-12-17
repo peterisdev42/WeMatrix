@@ -1098,15 +1098,19 @@ test('captures images and audio and joins a MatrixRTC call with local devices', 
     await page.addInitScript(() => {
         const getUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices)
         const captured: MediaStreamTrack[] = []
+        let recordingGeneration = 0
         let recordedBytes = 0
         Object.defineProperties(window, {
             capturedMediaTracks: { value: captured },
             recordedMediaBytes: { get: () => recordedBytes },
+            recordedMediaGeneration: { get: () => recordingGeneration },
         })
         const start = MediaRecorder.prototype.start
         MediaRecorder.prototype.start = function (timeslice) {
+            const current = ++recordingGeneration
+            recordedBytes = 0
             this.addEventListener('dataavailable', ({ data }) => {
-                recordedBytes += data.size
+                if (current === recordingGeneration) recordedBytes += data.size
             })
             return start.call(this, timeslice)
         }
@@ -1136,16 +1140,28 @@ test('captures images and audio and joins a MatrixRTC call with local devices', 
     await expect.poll(deviceTracksEnded).toBe(true)
 
     await page.getByRole('button', { name: '切换到语音' }).click()
-    await page.getByRole('button', { name: '按住说话' }).focus()
+    const voice = page.getByRole('button', { name: '按住说话' })
+    await voice.focus()
+    await expect(voice).toBeFocused()
     await page.keyboard.down('Space')
     await expect.poll(deviceTracksEnded).toBe(false)
+    await expect.poll(() => page.evaluate(() => (window as Window & { recordedMediaGeneration?: number }).recordedMediaGeneration)).toBe(1)
     await page.keyboard.press('Escape')
     await page.keyboard.up('Space')
     await expect.poll(deviceTracksEnded).toBe(true)
     await expect(timeline.locator('audio')).toHaveCount(0)
+    await voice.focus()
+    await expect(voice).toBeFocused()
     await page.keyboard.down('Space')
     await expect.poll(deviceTracksEnded).toBe(false)
-    await expect.poll(() => page.evaluate(() => (window as Window & { recordedMediaBytes?: number }).recordedMediaBytes ?? 0)).toBeGreaterThan(0)
+    await expect
+        .poll(() =>
+            page.evaluate(() => {
+                const media = window as Window & { recordedMediaGeneration?: number; recordedMediaBytes?: number }
+                return media.recordedMediaGeneration === 2 ? (media.recordedMediaBytes ?? 0) : 0
+            }),
+        )
+        .toBeGreaterThan(0)
     await page.keyboard.up('Space')
     await expect(timeline.locator('audio')).toBeVisible()
     await expect.poll(deviceTracksEnded).toBe(true)

@@ -1,5 +1,5 @@
 <template>
-    <div class="cdp-form" :class="{ 'cdp-form--dialog': dialog }" :data-cdp-form="config.id">
+    <div class="cdp-form" :class="{ 'cdp-form--dialog': dialog }" :data-cdp-form="config.id" :aria-busy="pending || undefined">
         <p v-if="dialog && operation.error.value" class="cdp-text-dialog__description cdp-text-dialog__error" role="alert">{{ operation.error.value }}</p>
         <p v-else-if="config.description" :class="{ 'cdp-text-dialog__description': dialog }">{{ resolveValue(config.description) }}</p>
         <CellGroup class="cdp-form__card" theme="card" :bordered="false">
@@ -12,10 +12,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onUnmounted, reactive, shallowRef, useTemplateRef } from 'vue'
+import { computed, onUnmounted, shallowReactive, shallowRef, useTemplateRef } from 'vue'
 import { CellGroup, Form } from 'tdesign-mobile-vue'
 import type { FormInstanceFunctions, FormRule, FormRules, FormValidateMessage, SubmitContext } from 'tdesign-mobile-vue/es/form/type'
-import type { FormConfig, FormData, FormValue } from './types'
+import type { FormConfig, FormData, FormFieldConfig, FormValue } from './types'
 import { resolveValue } from '../core/values'
 import { useRuntime } from '../runtime/context'
 import { useOperation } from '../runtime/operation'
@@ -27,10 +27,30 @@ const runtime = useRuntime()
 const operation = useOperation()
 const form = useTemplateRef<FormInstanceFunctions<FormData>>('form')
 const baseline = shallowRef({ ...(props.config.initial ?? props.config.read()) })
-const draft = reactive<FormData>({ ...baseline.value })
+const draft = shallowReactive<FormData>({ ...baseline.value })
 const actionId = props.config.submitActionId
-const fields = computed(() => props.config.fields.map((field) => (field.rules ? { ...field, rules: bindRules(field.name, field.rules) } : field)))
+const fields = computed(() =>
+    props.config.fields.map((field) => {
+        const rules = rulesForField(field)
+        return rules ? { ...field, rules: bindRules(field.name, rules) } : field
+    }),
+)
 const rules = computed<FormRules<FormData>>(() => Object.fromEntries(Object.entries(props.config.rules ?? {}).flatMap(([name, rules]) => (rules ? [[name, bindRules(name, rules)]] : []))))
+
+function rulesForField(field: FormFieldConfig): readonly FormRule[] | undefined {
+    if (field.kind !== 'number' || (field.min === undefined && field.max === undefined)) return field.rules
+    // A nonempty FormItem rule list takes precedence over the Form rules.
+    const configured = field.rules?.length ? field.rules : (props.config.rules?.[field.name] ?? [])
+    const min = field.min ?? -Infinity
+    const max = field.max ?? Infinity
+    return [
+        ...configured,
+        {
+            validator: (value: unknown) => value === null || (typeof value === 'number' && value >= min && value <= max),
+            message: runtime.adapters.value.translate('cdp.invalidNumber'),
+        },
+    ]
+}
 
 function bindRules(name: string, rules: readonly FormRule[]): FormRule[] {
     return rules.map((rule) => {

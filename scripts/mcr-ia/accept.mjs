@@ -160,7 +160,7 @@ try {
     commit = git('rev-parse', 'HEAD')
     before = worktreeFingerprint(root, commit)
     write('environment.json', { runId, branch: git('branch', '--show-current'), commit, before, remote: git('rev-parse', integrationBaseline), main: git('rev-parse', 'origin/main'), macOS: execFileSync('sw_vers', { encoding: 'utf8' }).trim(), arch: process.arch, node: process.version, lockSha256: hash(readFileSync(join(root, 'package-lock.json'))), status: git('status', '--short', '--branch') })
-    writeFileSync(join(dir, 'git.diff'), execFileSync('git', ['diff', integrationBaseline, '--binary'], { cwd: root }))
+    writeFileSync(join(dir, 'git.diff'), execFileSync('git', ['diff', integrationBaseline, '--binary'], { cwd: root, maxBuffer: 16 * 1024 * 1024 }))
     copyFileSync(join(root, 'scripts/mcr-ia/oracle.json'), join(dir, 'ia-oracle.json'))
     await run('IA01', 'browser-inventory', node, ['scripts/mcr-widget/browser-inventory.mjs'])
     await run('IA01', 'mcr-check', 'npm', ['run', 'mcr:check'])

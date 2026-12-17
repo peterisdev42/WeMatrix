@@ -8,6 +8,7 @@
 import { computed, onUnmounted, ref, shallowRef, watch } from 'vue'
 import { ImageViewer, Upload } from 'tdesign-mobile-vue'
 import type { UploadFile, UploadValidateType, TdUploadProps } from 'tdesign-mobile-vue/es/upload/type'
+import { acceptsFile } from './file-accept'
 import { useRuntime } from '../runtime/context'
 
 const props = defineProps<{ value: File[]; accept?: string; maxFiles?: number; maxSizeBytes?: number; imagesOnly?: boolean; preview?: boolean; disabled?: boolean; label: string }>()
@@ -51,6 +52,14 @@ function change(items: UploadFile[]) {
     const files = items.flatMap((item) => (item.raw ? [item.raw] : []))
     if (props.imagesOnly && files.some((file) => !file.type.startsWith('image/'))) {
         validationError.value = runtime.adapters.value.translate('cdp.imageRequired')
+        return
+    }
+    if (files.some((file) => !acceptsFile(file, props.accept))) {
+        validationError.value = runtime.adapters.value.translate('cdp.invalidFile')
+        return
+    }
+    if (props.maxFiles !== undefined && files.length > props.maxFiles) {
+        validate({ type: 'FILES_OVER_LENGTH_LIMIT' })
         return
     }
     if (props.maxSizeBytes && files.some((file) => file.size > (props.maxSizeBytes ?? Infinity))) {

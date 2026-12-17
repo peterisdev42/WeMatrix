@@ -1,5 +1,6 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { expect, it, vi } from 'vitest'
+import * as feedback from '@/feedback'
 import { CdpPage, widgetRegistry } from '../index'
 import type { PageAdapters, PageConfig, WriteResult } from '../index'
 
@@ -47,6 +48,8 @@ it.each(cases)('blocks repeats for %s while pending, then reports failure and re
         },
     }
     const wrapper = mount(CdpPage, { attachTo: document.body, props: { config, adapters } })
+    const toast = vi.spyOn(feedback, 'showToast')
+    let mounted = true
     function button(selector: string, label?: string) {
         const match = [...document.body.querySelectorAll<HTMLElement>(selector)].find((candidate) => !label || candidate.textContent?.trim() === label)
         if (!match) throw new Error('Missing native operation ' + selector)
@@ -77,31 +80,34 @@ it.each(cases)('blocks repeats for %s while pending, then reports failure and re
         await flushPromises()
     }
     try {
+        let dangerTheme = false
+        const swipeStates: (string | undefined)[] = []
         if (mechanism === 'dialog') {
             await row.trigger('click')
             await flushPromises()
+            dangerTheme = actionButton().classList.contains('t-button--danger')
             button('.t-dialog button', 'cancel').click()
             await flushPromises()
-            expect(execute).not.toHaveBeenCalled()
         }
         if (mechanism === 'sheet') {
             await row.trigger('click')
             await flushPromises()
             button('.t-action-sheet__cancel').click()
             await flushPromises()
-            expect(execute).not.toHaveBeenCalled()
         }
         if (mechanism === 'swipe') {
             const actions = wrapper.get('.cdp-swipe-actions')
-            expect(actions.attributes('aria-hidden')).toBe('true')
+            swipeStates.push(actions.attributes('aria-hidden'))
             await swipe('touchcancel')
-            expect(actions.attributes('aria-hidden')).toBe('true')
+            swipeStates.push(actions.attributes('aria-hidden'))
             await swipe('touchend')
-            expect(actions.attributes('aria-hidden')).toBeUndefined()
+            swipeStates.push(actions.attributes('aria-hidden'))
             await wrapper.get('[role=group]').trigger('keydown', { key: 'Escape' })
-            expect(actions.attributes('aria-hidden')).toBe('true')
-            expect(execute).not.toHaveBeenCalled()
+            swipeStates.push(actions.attributes('aria-hidden'))
         }
+        expect(dangerTheme).toBe(kind === 'danger-action')
+        expect(swipeStates).toEqual(mechanism === 'swipe' ? ['true', 'true', undefined, 'true'] : [])
+        expect(execute).not.toHaveBeenCalled()
         await activate()
         expect(execute).toHaveBeenCalledTimes(1)
         expect(row.attributes('aria-busy')).toBe('true')
@@ -120,9 +126,19 @@ it.each(cases)('blocks repeats for %s while pending, then reports failure and re
         reply?.(true)
         await flushPromises()
         expect(row.attributes('aria-busy')).toBeUndefined()
-        if (!['navigate', 'open'].includes(mechanism)) expect(document.body.textContent).toContain(mechanism === 'copy' ? 'copied' : 'actionDone')
-    } finally {
+        expect(document.body.textContent?.includes(mechanism === 'copy' ? 'copied' : 'actionDone')).toBe(!['navigate', 'open'].includes(mechanism))
+        await activate()
+        expect(execute).toHaveBeenCalledTimes(3)
+        expect(row.attributes('aria-busy')).toBe('true')
         wrapper.unmount()
+        mounted = false
+        const notifications = toast.mock.calls.length
+        reply?.(false)
+        await flushPromises()
+        expect(toast).toHaveBeenCalledTimes(notifications)
+    } finally {
+        if (mounted) wrapper.unmount()
+        toast.mockRestore()
         document.body.textContent = ''
     }
 })

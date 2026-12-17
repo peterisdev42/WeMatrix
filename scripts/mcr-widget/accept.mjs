@@ -25,7 +25,7 @@ const write = (name, value) => writeFileSync(join(runDir, name), typeof value ==
 const file = (path, name) => freshJson(join(path, name), started)
 
 function git(...args) {
-    return execFileSync('git', args, { cwd: root, encoding: 'utf8' })
+    return execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
 }
 
 function issue(gate, message, status = 'FAIL') {

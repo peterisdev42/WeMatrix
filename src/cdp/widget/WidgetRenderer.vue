@@ -2,14 +2,14 @@
     <div v-if="resolveValue(widget.visible ?? true)" ref="root" class="cdp-widget" :data-cdp-widget="widget.id" :data-testid="widget.id">
         <CdpCollapse v-if="widget.kind === 'readonly-collapse'" :widget="widget" />
         <CdpSwipeCell v-else-if="swipe" :id="widget.id" :actions="swipe.actions" :equivalent="swipe.equivalent" :disabled="disabled || pending" @action="actionOption">
-            <CdpWidgetRow :widget="widget" :value="value" :interactive="!passive" :readonly="model.readonly.value" :disabled="disabled" :pending="pending" :revealed="revealed" @activate="activate" @commit="commit" />
+            <CdpWidgetRow :widget="widget" :value="value" :interactive="!passive" :readonly="model.readonly.value" :disabled="disabled" :unavailable="unavailable" :pending="pending" :revealed="revealed" @activate="activate" @commit="commit" />
         </CdpSwipeCell>
-        <CdpWidgetRow v-else :widget="widget" :value="value" :interactive="!passive" :readonly="model.readonly.value" :disabled="disabled" :pending="pending" :revealed="revealed" @activate="activate" @commit="commit" />
+        <CdpWidgetRow v-else :widget="widget" :value="value" :interactive="!passive" :readonly="model.readonly.value" :disabled="disabled" :unavailable="unavailable" :pending="pending" :revealed="revealed" @activate="activate" @commit="commit" />
 
         <input v-if="widget.kind === 'file-picker'" ref="file" type="file" hidden :accept="widget.accept" @change="chooseFile" />
         <CdpTextDialog v-if="open && textEditor" :config="textEditor" :label="title" :value="value" :pending="pending" :error="error" @edit="model.reset" @commit="commit" @cancel="cancel" />
         <CdpSelector v-if="selector" :visible="open" :config="selector" :label="title" :value="value" :pending="pending" @commit="commit" @cancel="cancel" />
-        <CdpUploadDialog v-if="open && upload" :config="upload" :label="title" :value="value" :pending="pending" @commit="commit" @cancel="cancel" />
+        <CdpUploadDialog v-if="open && upload" :config="upload" :label="title" :value="value" :error="error" :pending="pending" @commit="commit" @cancel="cancel" />
         <Dialog v-if="open && formDialog" :visible="true" :title="resolveValue(formDialog.title)" :cancel-btn="{ content: t('cdp.cancel'), variant: 'text', disabled: formPending }" :confirm-btn="{ content: t('cdp.confirm'), variant: 'text', loading: formPending }" :close-on-overlay-click="!formPending" @confirm="form?.submit()" @close="cancel">
             <CdpForm ref="form" :config="formDialog" dialog @saved="close" />
         </Dialog>
@@ -39,6 +39,7 @@ import CdpTextDialog from './CdpTextDialog.vue'
 import CdpUploadDialog from './CdpUploadDialog.vue'
 import CdpWidgetRow from './CdpWidgetRow.vue'
 import { isActionSheetSelection } from './native-events'
+import { acceptsFile } from './file-accept'
 
 const props = defineProps<{ widget: WidgetConfig }>()
 const runtime = useRuntime()
@@ -62,9 +63,13 @@ const confirmation = shallowRef<{ actionId: string; config: Confirmation; danger
 
 const passive = computed(() => spec.value.renderer === 'control' || ['readonly', 'readonly-multiline', 'readonly-collapse', 'status', 'swipe-status', 'tag', 'avatar'].includes(props.widget.kind))
 const availableText = computed(() => typeof value.value === 'string' && value.value.length > 0)
+const unavailable = computed(() => {
+    const widget = props.widget
+    return model.unavailable.value || (widget.kind === 'share' && !runtime.adapters.value.browser.canShare()) || ('actionId' in widget && !runtime.actionAvailable(widget.actionId))
+})
 const disabled = computed(() => {
     const widget = props.widget
-    return model.disabled.value || ((widget.kind === 'copy-text' || widget.kind === 'secret') && !availableText.value) || (widget.kind === 'share' && !runtime.adapters.value.browser.canShare()) || ('actionId' in widget && !runtime.actionAvailable(widget.actionId))
+    return model.disabled.value || unavailable.value || ((widget.kind === 'copy-text' || widget.kind === 'secret') && !availableText.value)
 })
 const swipe = computed(() => ('equivalent' in props.widget ? props.widget : undefined))
 const choices = computed(() => (props.widget.kind === 'action-menu' ? props.widget.actions : []))
@@ -72,6 +77,7 @@ const activeChoice = shallowRef<string>()
 const menuItems = computed(() =>
     choices.value.map((item) => ({
         label: resolveValue(item.label),
+        color: item.confirmation ? 'var(--td-error-color)' : undefined,
         disabled: pending.value || resolveValue(item.disabled ?? false) || !runtime.actionAvailable(item.actionId),
         suffixIcon: pending.value && item.actionId === activeChoice.value ? () => h(LoadingIcon, { class: 'cdp-loading-icon', 'aria-hidden': 'true' }) : undefined,
     })),
@@ -97,13 +103,17 @@ watch(disabled, (disabled) => {
     close()
 })
 watch(
-    () => props.widget.id,
+    [() => props.widget.id, () => ('binding' in props.widget ? props.widget.binding : undefined)],
     () => {
         revealed.value = false
         operation.cancel()
         close()
     },
+    { flush: 'sync' },
 )
+watch(model.readonly, (readonly) => {
+    if (readonly && open.value) close()
+})
 
 function close() {
     open.value = false
@@ -213,7 +223,7 @@ async function commit(value: EditorValue) {
     if (result?.ok) {
         if (props.widget.kind === 'textarea') showToast(t('cdp.saved'), 'success', 1400)
         close()
-    } else if (model.error.value && (!textEditor.value || props.widget.kind === 'textarea')) {
+    } else if (model.error.value && !upload.value && !textEditor.value) {
         showToast(model.error.value, 'error', 1800)
     }
 }
@@ -221,7 +231,12 @@ async function commit(value: EditorValue) {
 function chooseFile(event: Event) {
     if (!(event.target instanceof HTMLInputElement)) return
     const value = event.target.files?.[0]
-    if (value) void commit(value)
+    if (!value || disabled.value || model.readonly.value || pending.value || props.widget.kind !== 'file-picker') return
+    if (!acceptsFile(value, props.widget.accept)) {
+        showToast(t('cdp.invalidFile'), 'error', 1800)
+        return
+    }
+    void commit(value)
 }
 
 const textEditor = computed(() => {

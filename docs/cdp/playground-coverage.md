@@ -1476,3 +1476,1275 @@ Every field participates in the local draft and standalone Form composition. Rea
 - Cancel applies to native editors, confirmation, file chooser cancellation and the eligible Swipe or Form flows. An immediate write has no separate draft to cancel.
 - Validation applies to configured text, number, upload and Form rules. Selectors only offer configured valid choices.
 - Reveal and leave-page masking are secret states. Collapse expansion and Swipe gestures apply only to their native combinations.
+
+## Interactive State Coverage
+
+This matrix uses the separately maintained interactive-state oracle. Applicable entries with Unverified evidence are open. A demo or runtime path identifies the production composition to exercise. Actual run outcomes are recorded in the [interactive-state acceptance report](interactive-state-acceptance-report.md).
+
+Applicable pairs: 810. Demo path references: 810. Direct or runtime assertion references: 810. Runtime path references: 810. N/A with reason: 3348.
+
+| Family or form group | Applicable pairs | Assertion references | Open assertion gaps |
+|---|---:|---:|---:|
+| Widget / read-only | 13 | 13 | 0 |
+| Widget / copy-text | 10 | 10 | 0 |
+| Widget / secret | 7 | 7 | 0 |
+| Widget / status | 4 | 4 | 0 |
+| Widget / tag | 5 | 5 | 0 |
+| Widget / avatar | 5 | 5 | 0 |
+| Widget / input | 43 | 43 | 0 |
+| Widget / textarea | 15 | 15 | 0 |
+| Widget / stepper | 13 | 13 | 0 |
+| Widget / switch | 12 | 12 | 0 |
+| Widget / checkbox | 26 | 26 | 0 |
+| Widget / radio | 14 | 14 | 0 |
+| Widget / segmented | 6 | 6 | 0 |
+| Widget / slider | 17 | 17 | 0 |
+| Widget / rate | 8 | 8 | 0 |
+| Widget / action-sheet | 20 | 20 | 0 |
+| Widget / picker | 29 | 29 | 0 |
+| Widget / cascader | 10 | 10 | 0 |
+| Widget / tree-select | 10 | 10 | 0 |
+| Widget / calendar | 21 | 21 | 0 |
+| Widget / datetime-picker | 24 | 24 | 0 |
+| Widget / color-picker | 8 | 8 | 0 |
+| Widget / file-picker | 13 | 13 | 0 |
+| Widget / upload | 52 | 52 | 0 |
+| Widget / navigation | 8 | 8 | 0 |
+| Widget / external-link | 8 | 8 | 0 |
+| Widget / action | 8 | 8 | 0 |
+| Widget / confirm-action | 21 | 21 | 0 |
+| Widget / download | 8 | 8 | 0 |
+| Widget / share | 8 | 8 | 0 |
+| Widget / swipe-cell | 76 | 76 | 0 |
+| Widget / form-entry | 31 | 31 | 0 |
+| Form / fields-input | 51 | 51 | 0 |
+| Form / fields-direct | 82 | 82 | 0 |
+| Form / fields-selectors | 108 | 108 | 0 |
+| Form / fields-file | 16 | 16 | 0 |
+
+| Scope | Kind | Applicable state | Demo path | Assertion evidence | Production runtime |
+|---|---|---|---|---|---|
+| Widget | readonly | empty | family/read-only · state-content-control | Chromium: checks empty, populated and long content in the live Cell or Collapse | Cell + note |
+| Widget | readonly | populated | family/read-only · cdp-readonly | Chromium: checks empty, populated and long content in the live Cell or Collapse | Cell + note |
+| Widget | readonly | long | family/read-only · state-content-control | Chromium: checks empty, populated and long content in the live Cell or Collapse | Cell + note |
+| Widget | readonly-multiline | empty | family/read-only · state-content-control | Chromium: checks empty, populated and long content in the live Cell or Collapse | Cell + description |
+| Widget | readonly-multiline | populated | family/read-only · cdp-readonly-multiline | Chromium: checks empty, populated and long content in the live Cell or Collapse | Cell + description |
+| Widget | readonly-multiline | long | family/read-only · state-content-control | Chromium: checks empty, populated and long content in the live Cell or Collapse | Cell + description |
+| Widget | readonly-collapse | empty | family/read-only · state-content-control | Chromium: checks empty, populated and long content in the live Cell or Collapse | Collapse + CollapsePanel + native header Cell |
+| Widget | readonly-collapse | populated | family/read-only · cdp-readonly-collapse | Chromium: checks empty, populated and long content in the live Cell or Collapse | Collapse + CollapsePanel + native header Cell |
+| Widget | readonly-collapse | long | family/read-only · state-content-control | Chromium: checks empty, populated and long content in the live Cell or Collapse | Collapse + CollapsePanel + native header Cell |
+| Widget | readonly-collapse | enabled | family/read-only · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Collapse + CollapsePanel + native header Cell |
+| Widget | readonly-collapse | disabled | family/read-only · state-availability-control | page.spec.ts: disabled native Collapse header cannot expand | Collapse + CollapsePanel + native header Cell |
+| Widget | readonly-collapse | expanded | family/read-only · cdp-readonly-collapse | page.spec.ts: opens a structured readonly Collapse | Collapse + CollapsePanel + native header Cell |
+| Widget | readonly-collapse | collapsed | family/read-only · cdp-readonly-collapse | page.spec.ts: opens a structured readonly Collapse | Collapse + CollapsePanel + native header Cell |
+| Widget | copy-text | empty | family/copy-text · cdp-copy-text-empty | Chromium: empty row has no copy icon and cannot invoke its adapter | Cell + note + copy Icon |
+| Widget | copy-text | populated | family/copy-text · cdp-copy-text | Chromium: copies the visible sample via its live registered Cell | Cell + note + copy Icon |
+| Widget | copy-text | enabled | family/copy-text · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell + note + copy Icon |
+| Widget | copy-text | disabled | family/copy-text · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell + note + copy Icon |
+| Widget | copy-text | unavailable | family/copy-text · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell + note + copy Icon |
+| Widget | copy-text | pending | family/copy-text · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | copy-text | success | family/copy-text · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | copy-text | error | family/copy-text · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | copy-text | retry | family/copy-text · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | copy-text | aborted | family/copy-text · reset or leave during the real pending operation | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | secret | empty | family/secret · cdp-secret-empty | Chromium: secret action is available only for revealable values | Cell + masked note + visibility Icon |
+| Widget | secret | populated | family/secret · cdp-secret | Chromium: native secret Cell reveals the actual configured string | Cell + masked note + visibility Icon |
+| Widget | secret | enabled | family/secret · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell + masked note + visibility Icon |
+| Widget | secret | disabled | family/secret · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell + masked note + visibility Icon |
+| Widget | secret | concealed | family/secret · cdp-secret | Chromium: secret action is available only for revealable values | Cell + masked note + visibility Icon |
+| Widget | secret | revealed | family/secret · cdp-secret | Chromium: secret action is available only for revealable values | Cell + masked note + visibility Icon |
+| Widget | secret | remount | family/secret · cdp-secret | Chromium: hides a revealed demo secret after remount | Cell + masked note + visibility Icon |
+| Widget | status | neutral | family/status · status-tones and state-content-control | Chromium: selects each visible status text and distinct native Badge color, then resets | Cell + Badge + status text |
+| Widget | status | success-tone | family/status · status-tones and state-content-control | Chromium: selects each visible status text and distinct native Badge color, then resets | Cell + Badge + status text |
+| Widget | status | warning | family/status · status-tones and state-content-control | Chromium: selects each visible status text and distinct native Badge color, then resets | Cell + Badge + status text |
+| Widget | status | error-tone | family/status · status-tones and state-content-control | Chromium: selects each visible status text and distinct native Badge color, then resets | Cell + Badge + status text |
+| Widget | tag | tag-themes | family/tag · tag-placement and state-content-control | Chromium: selects each real Tag theme and resets to primary | Cell + Tag (note or label) |
+| Widget | tag | single | family/tag · tag-placement and state-content-control | Chromium: observes one native Tag in the main example | Cell + Tag (note or label) |
+| Widget | tag | multiple | family/tag · tag-placement and state-content-control | Chromium: verifies wrapping of four native Tags | Cell + Tag (note or label) |
+| Widget | tag | note-placement | family/tag · tag-placement and state-content-control | Chromium: verifies native tags in the Cell note slot | Cell + Tag (note or label) |
+| Widget | tag | label-placement | family/tag · tag-placement and state-content-control | Chromium: verifies multiple tags in the Cell title slot | Cell + Tag (note or label) |
+| Widget | avatar | image | family/avatar · avatar-placement and state-content-control | Chromium: verifies real Avatar image dimensions after loading | CdpCell → native Avatar / Image |
+| Widget | avatar | missing-image | family/avatar · avatar-placement and state-content-control | Chromium: removes the Avatar image using the source menu | CdpCell → native Avatar / Image |
+| Widget | avatar | image-loading | family/avatar · avatar-placement and state-content-control | Chromium: holds a real image request and observes native Loading | CdpCell → native Avatar / Image |
+| Widget | avatar | image-error | family/avatar · avatar-placement and state-content-control | Chromium: real image rejection with configured fallback | CdpCell → native Avatar / Image |
+| Widget | avatar | fallback | family/avatar · avatar-placement and state-content-control | Chromium: real image rejection and missing source show configured text | CdpCell → native Avatar / Image |
+| Widget | text | empty | family/input · cdp-text-empty | bindings.spec.ts: checks the registered empty value shape for this kind | Cell → Dialog + Input |
+| Widget | text | populated | family/input · cdp-text | Chromium: verifies and then changes the committed text | Cell → Dialog + Input |
+| Widget | text | enabled | family/input · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Dialog + Input |
+| Widget | text | disabled | family/input · state-availability-control | bindings.spec.ts: independent binding writer lock | Cell → Dialog + Input |
+| Widget | text | unavailable | family/input · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → Dialog + Input |
+| Widget | text | pending | family/input · state-controlled-response | Chromium: modal failure, preserved draft, retry | Widget model → binding writer |
+| Widget | text | success | family/input · state-controlled-response | Chromium: modal failure, preserved draft, retry | Widget model → binding writer |
+| Widget | text | error | family/input · state-controlled-response | Chromium: modal failure, preserved draft, retry | Widget model → binding writer |
+| Widget | text | retry | family/input · state-controlled-response | Chromium: modal failure, preserved draft, retry | Widget model → binding writer |
+| Widget | text | aborted | family/input · reset or leave during the real pending operation | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | text | readonly | family/input · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell → Dialog + Input |
+| Widget | text | opened | family/input · cdp-text | Chromium: opens a native Input Dialog | Cell → Dialog + Input |
+| Widget | text | canceled | family/input · cdp-text | Chromium: closes Input and verifies prior committed text | Cell → Dialog + Input |
+| Widget | text | invalid | family/input · cdp-text | editor-interactions.spec.ts: retains invalid Input draft and shows the inline alert | Cell → Dialog + Input |
+| Widget | textarea | empty | family/textarea · cdp-textarea-empty | bindings.spec.ts: checks the registered empty value shape for this kind | Cell → resizable bottom Popup + Textarea |
+| Widget | textarea | populated | family/textarea · cdp-textarea | Chromium: reads back the committed first line after confirming multiple lines | Cell → resizable bottom Popup + Textarea |
+| Widget | textarea | enabled | family/textarea · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → resizable bottom Popup + Textarea |
+| Widget | textarea | disabled | family/textarea · state-availability-control | bindings.spec.ts: independent binding writer lock | Cell → resizable bottom Popup + Textarea |
+| Widget | textarea | unavailable | family/textarea · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → resizable bottom Popup + Textarea |
+| Widget | textarea | pending | family/textarea · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | textarea | success | family/textarea · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | textarea | error | family/textarea · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | textarea | retry | family/textarea · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | textarea | aborted | family/textarea · reset or leave during the real pending operation | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | textarea | readonly | family/textarea · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell → resizable bottom Popup + Textarea |
+| Widget | textarea | opened | family/textarea · cdp-textarea | Chromium: opens the native Textarea sheet | Cell → resizable bottom Popup + Textarea |
+| Widget | textarea | canceled | family/textarea · cdp-textarea | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → resizable bottom Popup + Textarea |
+| Widget | textarea | invalid | family/textarea · cdp-textarea | page.spec.ts: retains invalid Textarea draft and associates the inline alert with its field | Cell → resizable bottom Popup + Textarea |
+| Widget | textarea | max-length | family/textarea · cdp-textarea | Chromium: shows the configured native Textarea counter | Cell → resizable bottom Popup + Textarea |
+| Widget | password | empty | family/input · cdp-password-empty | bindings.spec.ts: checks the registered empty value shape for this kind | Cell → Dialog + Input(type=password) |
+| Widget | password | populated | family/input · cdp-password | Chromium: reopening the password editor shows the committed native input value | Cell → Dialog + Input(type=password) |
+| Widget | password | enabled | family/input · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Dialog + Input(type=password) |
+| Widget | password | disabled | family/input · state-availability-control | bindings.spec.ts: independent binding writer lock | Cell → Dialog + Input(type=password) |
+| Widget | password | unavailable | family/input · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → Dialog + Input(type=password) |
+| Widget | password | pending | family/input · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | password | success | family/input · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | password | error | family/input · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | password | retry | family/input · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | password | aborted | family/input · reset or leave during the real pending operation | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | password | readonly | family/input · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell → Dialog + Input(type=password) |
+| Widget | password | opened | family/input · cdp-password | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Dialog + Input(type=password) |
+| Widget | password | canceled | family/input · cdp-password | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Dialog + Input(type=password) |
+| Widget | password | invalid | family/input · cdp-password | Chromium: the configured password rule displays an inline alert and aria-invalid | Cell → Dialog + Input(type=password) |
+| Widget | number | empty | family/input · cdp-number-empty | editor-interactions.spec.ts: accepts clearing Number | Cell → Dialog + Input(type=number) |
+| Widget | number | populated | family/input · cdp-number | Chromium: verifies the initial bounded number and the updated committed number | Cell → Dialog + Input(type=number) |
+| Widget | number | enabled | family/input · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Dialog + Input(type=number) |
+| Widget | number | disabled | family/input · state-availability-control | bindings.spec.ts: independent binding writer lock | Cell → Dialog + Input(type=number) |
+| Widget | number | unavailable | family/input · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → Dialog + Input(type=number) |
+| Widget | number | pending | family/input · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | number | success | family/input · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | number | error | family/input · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | number | retry | family/input · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | number | aborted | family/input · reset or leave during the real pending operation | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | number | readonly | family/input · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell → Dialog + Input(type=number) |
+| Widget | number | opened | family/input · cdp-number | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Dialog + Input(type=number) |
+| Widget | number | canceled | family/input · cdp-number | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Dialog + Input(type=number) |
+| Widget | number | invalid | family/input · cdp-number | editor-interactions.spec.ts: rejects an out-of-bounds Number before writing | Cell → Dialog + Input(type=number) |
+| Widget | number | bounds | family/input · cdp-number | editor-interactions.spec.ts: rejects an out-of-bounds Number before writing | Cell → Dialog + Input(type=number) |
+| Widget | stepper | populated | family/stepper · cdp-stepper | Chromium: observes the initial native Stepper amount | Cell + Stepper |
+| Widget | stepper | enabled | family/stepper · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell + Stepper |
+| Widget | stepper | disabled | family/stepper · state-availability-control | bindings.spec.ts: independent binding writer lock | Cell + Stepper |
+| Widget | stepper | unavailable | family/stepper · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell + Stepper |
+| Widget | stepper | pending | family/stepper · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | stepper | success | family/stepper · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | stepper | error | family/stepper · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | stepper | retry | family/stepper · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | stepper | aborted | family/stepper · reset or leave during the real pending operation | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | stepper | readonly | family/stepper · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell + Stepper |
+| Widget | stepper | minimum | family/stepper · cdp-stepper | Chromium: native Stepper cannot decrement below zero | Cell + Stepper |
+| Widget | stepper | maximum | family/stepper · cdp-stepper | Chromium: native Stepper cannot increment beyond ten | Cell + Stepper |
+| Widget | stepper | step | family/stepper · cdp-stepper | Chromium: each native increment applies one configured step of two | Cell + Stepper |
+| Widget | switch | enabled | family/switch · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell + Switch |
+| Widget | switch | disabled | family/switch · state-availability-control | Chromium: rejects click dispatch on a disabled native Switch | Cell + Switch |
+| Widget | switch | unavailable | family/switch · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell + Switch |
+| Widget | switch | pending | family/switch · state-controlled-response | Chromium: Switch pending, rollback and retry on its own family | Widget model → binding writer |
+| Widget | switch | success | family/switch · state-controlled-response | Chromium: Switch pending, rollback and retry on its own family | Widget model → binding writer |
+| Widget | switch | error | family/switch · state-controlled-response | Chromium: Switch pending, rollback and retry on its own family | Widget model → binding writer |
+| Widget | switch | retry | family/switch · state-controlled-response | Chromium: Switch pending, rollback and retry on its own family | Widget model → binding writer |
+| Widget | switch | aborted | family/switch · reset or leave during the real pending operation | Chromium: Switch pending, rollback and retry on its own family | Widget model → binding writer |
+| Widget | switch | readonly | family/switch · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell + Switch |
+| Widget | switch | on | family/switch · cdp-switch | Chromium: starts from on and updates aria-checked with the keyboard | Cell + Switch |
+| Widget | switch | off | family/switch · cdp-switch | Chromium: starts from off and updates aria-checked with the keyboard | Cell + Switch |
+| Widget | switch | rollback | family/switch · state-controlled-response | Chromium: Switch pending, rollback and retry on its own family | Widget model → binding writer |
+| Widget | checkbox | enabled | family/checkbox · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell + Checkbox |
+| Widget | checkbox | disabled | family/checkbox · state-availability-control | bindings.spec.ts: independent binding writer lock | Cell + Checkbox |
+| Widget | checkbox | unavailable | family/checkbox · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell + Checkbox |
+| Widget | checkbox | pending | family/checkbox · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | checkbox | success | family/checkbox · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | checkbox | error | family/checkbox · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | checkbox | retry | family/checkbox · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | checkbox | aborted | family/checkbox · reset or leave during the real pending operation | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | checkbox | readonly | family/checkbox · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell + Checkbox |
+| Widget | checkbox | checked | family/checkbox · cdp-checkbox | Chromium: shows and toggles a checked native Checkbox | Cell + Checkbox |
+| Widget | checkbox | unchecked | family/checkbox · cdp-checkbox | Chromium: shows and toggles an unchecked native Checkbox | Cell + Checkbox |
+| Widget | checkbox-group | empty | family/checkbox · cdp-checkbox-group | Chromium: opens an empty native CheckboxGroup and cancels without writing | Cell → Popup + CheckboxGroup + Checkbox + Buttons |
+| Widget | checkbox-group | populated | family/checkbox · cdp-checkbox-group | Chromium: commits and reads back multiple native Checkbox choices | Cell → Popup + CheckboxGroup + Checkbox + Buttons |
+| Widget | checkbox-group | enabled | family/checkbox · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Popup + CheckboxGroup + Checkbox + Buttons |
+| Widget | checkbox-group | disabled | family/checkbox · state-availability-control | bindings.spec.ts: independent binding writer lock | Cell → Popup + CheckboxGroup + Checkbox + Buttons |
+| Widget | checkbox-group | unavailable | family/checkbox · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → Popup + CheckboxGroup + Checkbox + Buttons |
+| Widget | checkbox-group | pending | family/checkbox · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | checkbox-group | success | family/checkbox · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | checkbox-group | error | family/checkbox · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | checkbox-group | retry | family/checkbox · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | checkbox-group | aborted | family/checkbox · reset or leave during the real pending operation | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | checkbox-group | readonly | family/checkbox · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell → Popup + CheckboxGroup + Checkbox + Buttons |
+| Widget | checkbox-group | opened | family/checkbox · cdp-checkbox-group | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Popup + CheckboxGroup + Checkbox + Buttons |
+| Widget | checkbox-group | canceled | family/checkbox · cdp-checkbox-group | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Popup + CheckboxGroup + Checkbox + Buttons |
+| Widget | checkbox-group | partial | family/checkbox · cdp-checkbox-group | Chromium: commits one selected choice in the native CheckboxGroup | Cell → Popup + CheckboxGroup + Checkbox + Buttons |
+| Widget | checkbox-group | disabled-option | family/checkbox · cdp-checkbox-group | Chromium: disabled native checkbox remains unselected after click dispatch | Cell → Popup + CheckboxGroup + Checkbox + Buttons |
+| Widget | radio-group | empty | family/radio · cdp-radio-group-unselected | Chromium: opens the native RadioGroup without a selected option | Cell → Popup + RadioGroup + Radio + Buttons |
+| Widget | radio-group | populated | family/radio · cdp-radio-group | Chromium: selects an option with Enter and reads back the committed scalar | Cell → Popup + RadioGroup + Radio + Buttons |
+| Widget | radio-group | enabled | family/radio · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Popup + RadioGroup + Radio + Buttons |
+| Widget | radio-group | disabled | family/radio · state-availability-control | bindings.spec.ts: independent binding writer lock | Cell → Popup + RadioGroup + Radio + Buttons |
+| Widget | radio-group | unavailable | family/radio · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → Popup + RadioGroup + Radio + Buttons |
+| Widget | radio-group | pending | family/radio · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | radio-group | success | family/radio · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | radio-group | error | family/radio · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | radio-group | retry | family/radio · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | radio-group | aborted | family/radio · reset or leave during the real pending operation | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | radio-group | readonly | family/radio · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell → Popup + RadioGroup + Radio + Buttons |
+| Widget | radio-group | opened | family/radio · cdp-radio-group | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Popup + RadioGroup + Radio + Buttons |
+| Widget | radio-group | canceled | family/radio · cdp-radio-group | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Popup + RadioGroup + Radio + Buttons |
+| Widget | radio-group | disabled-option | family/radio · cdp-radio-group | Chromium: clicking the disabled radio label leaves the group unselected | Cell → Popup + RadioGroup + Radio + Buttons |
+| Widget | segmented | populated | family/segmented · cdp-segmented | editor-interactions.spec.ts: changes and reads back the selected segment | Cell + Segmented below content |
+| Widget | segmented | enabled | family/segmented · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell + Segmented below content |
+| Widget | segmented | disabled | family/segmented · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell + Segmented below content |
+| Widget | segmented | unavailable | family/segmented · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell + Segmented below content |
+| Widget | segmented | readonly | family/segmented · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell + Segmented below content |
+| Widget | segmented | disabled-option | family/segmented · cdp-segmented | editor-interactions.spec.ts: skips disabled options by keyboard and click | Cell + Segmented below content |
+| Widget | slider | enabled | family/slider · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell + Slider below content |
+| Widget | slider | disabled | family/slider · state-availability-control | Chromium: disabled slider remains unchanged | Cell + Slider below content |
+| Widget | slider | unavailable | family/slider · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell + Slider below content |
+| Widget | slider | readonly | family/slider · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell + Slider below content |
+| Widget | slider | minimum | family/slider · cdp-slider | Chromium: Home reaches the Slider minimum | Cell + Slider below content |
+| Widget | slider | maximum | family/slider · cdp-slider | Chromium: End reaches the Slider maximum | Cell + Slider below content |
+| Widget | slider | step | family/slider · cdp-slider | Chromium: single write per slider release and step snapping | Cell + Slider below content |
+| Widget | slider | drag | family/slider · cdp-slider | Chromium: single write per slider release | Cell + Slider below content |
+| Widget | range-slider | enabled | family/slider · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell + Slider(range) below content |
+| Widget | range-slider | disabled | family/slider · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell + Slider(range) below content |
+| Widget | range-slider | unavailable | family/slider · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell + Slider(range) below content |
+| Widget | range-slider | readonly | family/slider · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell + Slider(range) below content |
+| Widget | range-slider | minimum | family/slider · cdp-range-slider | Chromium: Home reaches zero on the lower RangeSlider thumb | Cell + Slider(range) below content |
+| Widget | range-slider | maximum | family/slider · cdp-range-slider | Chromium: End reaches the configured maximum on the upper RangeSlider thumb | Cell + Slider(range) below content |
+| Widget | range-slider | step | family/slider · cdp-range-slider | Chromium: ArrowRight moves the lower RangeSlider thumb by one configured step | Cell + Slider(range) below content |
+| Widget | range-slider | drag | family/slider · cdp-range-slider | Chromium: both RangeSlider handles commit once per release | Cell + Slider(range) below content |
+| Widget | range-slider | ordered | family/slider · cdp-range-slider | editor-interactions.spec.ts: clamps both RangeSlider thumbs | Cell + Slider(range) below content |
+| Widget | rate | empty | family/rate · cdp-rate-empty | Chromium: Home clears the native rating | Cell + Rate |
+| Widget | rate | populated | family/rate · cdp-rate | Chromium: reads the configured initial star count | Cell + Rate |
+| Widget | rate | enabled | family/rate · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell + Rate |
+| Widget | rate | disabled | family/rate · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell + Rate |
+| Widget | rate | unavailable | family/rate · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell + Rate |
+| Widget | rate | readonly | family/rate · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell + Rate |
+| Widget | rate | maximum | family/rate · cdp-rate | Chromium: End sets the native rating to its configured maximum | Cell + Rate |
+| Widget | rate | half | family/rate · cdp-rate | editor-interactions.spec.ts: respects native Rate half steps | Cell + Rate |
+| Widget | action-sheet | populated | family/action-sheet · cdp-action-sheet | editor-interactions.spec.ts: checks the current option and committed native selection | Cell → ActionSheet |
+| Widget | action-sheet | enabled | family/action-sheet · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → ActionSheet |
+| Widget | action-sheet | disabled | family/action-sheet · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → ActionSheet |
+| Widget | action-sheet | unavailable | family/action-sheet · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → ActionSheet |
+| Widget | action-sheet | readonly | family/action-sheet · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell → ActionSheet |
+| Widget | action-sheet | opened | family/action-sheet · cdp-action-sheet | editor-interactions.spec.ts: opens the native selection ActionSheet | Cell → ActionSheet |
+| Widget | action-sheet | canceled | family/action-sheet · cdp-action-sheet | Chromium: cancels the native selection ActionSheet and preserves its committed value | Cell → ActionSheet |
+| Widget | action-sheet | disabled-option | family/action-sheet · cdp-action-sheet | editor-interactions.spec.ts: refuses the unavailable native item and preserves selection | Cell → ActionSheet |
+| Widget | action-menu | enabled | family/action-sheet · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → ActionSheet |
+| Widget | action-menu | disabled | family/action-sheet · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → ActionSheet |
+| Widget | action-menu | unavailable | family/action-sheet · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → ActionSheet |
+| Widget | action-menu | pending | family/action-sheet · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | action-menu | success | family/action-sheet · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | action-menu | error | family/action-sheet · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | action-menu | retry | family/action-sheet · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | action-menu | aborted | family/action-sheet · reset or leave during the real pending operation | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | action-menu | opened | family/action-sheet · cdp-action-menu | Chromium: opens the actual command ActionSheet | Cell → ActionSheet |
+| Widget | action-menu | canceled | family/action-sheet · cdp-action-menu | Chromium: cancels command ActionSheet without incrementing the action count | Cell → ActionSheet |
+| Widget | action-menu | disabled-option | family/action-sheet · cdp-action-menu | Chromium: dispatches click to a disabled command and checks no effect | Cell → ActionSheet |
+| Widget | action-menu | destructive | family/action-sheet · cdp-action-menu | Chromium: destructive menu option requires a separate confirmation | Cell → ActionSheet |
+| Widget | picker | empty | family/picker · cdp-picker-empty | bindings.spec.ts: checks the registered empty value shape for this kind | Cell → Popup(bottom) + Picker |
+| Widget | picker | populated | family/picker · cdp-picker | editor-interactions.spec.ts: confirms the displayed native Picker value | Cell → Popup(bottom) + Picker |
+| Widget | picker | enabled | family/picker · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Popup(bottom) + Picker |
+| Widget | picker | disabled | family/picker · state-availability-control | bindings.spec.ts: independent binding writer lock | Cell → Popup(bottom) + Picker |
+| Widget | picker | unavailable | family/picker · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → Popup(bottom) + Picker |
+| Widget | picker | pending | family/picker · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | picker | success | family/picker · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | picker | error | family/picker · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | picker | retry | family/picker · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | picker | aborted | family/picker · reset or leave during the real pending operation | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | picker | multiple | family/picker · cdp-picker | Chromium: verifies independent native columns in the multi-picker | Cell → Popup(bottom) + Picker |
+| Widget | picker | readonly | family/picker · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell → Popup(bottom) + Picker |
+| Widget | picker | opened | family/picker · cdp-picker | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Popup(bottom) + Picker |
+| Widget | picker | canceled | family/picker · cdp-picker | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Popup(bottom) + Picker |
+| Widget | picker | disabled-option | family/picker · cdp-picker | Chromium: presses the disabled wheel option and verifies the original committed selection | Cell → Popup(bottom) + Picker |
+| Widget | duration | empty | family/picker · cdp-duration-empty | bindings.spec.ts: checks the registered empty value shape for this kind | Cell → Popup(bottom) + Picker(amount and unit) |
+| Widget | duration | populated | family/picker · cdp-duration | editor-interactions.spec.ts: confirms the displayed native Duration value | Cell → Popup(bottom) + Picker(amount and unit) |
+| Widget | duration | enabled | family/picker · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Popup(bottom) + Picker(amount and unit) |
+| Widget | duration | disabled | family/picker · state-availability-control | bindings.spec.ts: independent binding writer lock | Cell → Popup(bottom) + Picker(amount and unit) |
+| Widget | duration | unavailable | family/picker · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → Popup(bottom) + Picker(amount and unit) |
+| Widget | duration | pending | family/picker · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | duration | success | family/picker · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | duration | error | family/picker · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | duration | retry | family/picker · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | duration | aborted | family/picker · reset or leave during the real pending operation | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | duration | readonly | family/picker · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell → Popup(bottom) + Picker(amount and unit) |
+| Widget | duration | opened | family/picker · cdp-duration | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Popup(bottom) + Picker(amount and unit) |
+| Widget | duration | canceled | family/picker · cdp-duration | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Popup(bottom) + Picker(amount and unit) |
+| Widget | duration | milliseconds | family/picker · cdp-duration | Chromium: commits one minute as 60000 milliseconds | Cell → Popup(bottom) + Picker(amount and unit) |
+| Widget | cascader | empty | family/cascader · cdp-cascader-empty | bindings.spec.ts: checks the registered empty value shape for this kind | Cell → Cascader |
+| Widget | cascader | populated | family/cascader · cdp-cascader | editor-interactions.spec.ts: confirms and reads back the resulting Cascader path | Cell → Cascader |
+| Widget | cascader | enabled | family/cascader · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Cascader |
+| Widget | cascader | disabled | family/cascader · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Cascader |
+| Widget | cascader | unavailable | family/cascader · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → Cascader |
+| Widget | cascader | readonly | family/cascader · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell → Cascader |
+| Widget | cascader | opened | family/cascader · cdp-cascader | editor-interactions.spec.ts: traverses the native Cascader panel | Cell → Cascader |
+| Widget | cascader | canceled | family/cascader · cdp-cascader | Chromium: Escape discards the native Cascader draft and preserves its binding | Cell → Cascader |
+| Widget | cascader | disabled-option | family/cascader · cdp-cascader | Chromium: disabled Cascader leaf rejects dispatch within the native panel | Cell → Cascader |
+| Widget | cascader | empty-result | family/cascader · cdp-cascader-no-options | Chromium: native Cascader with an empty source has no options and returns focus on cancel | Cell → Cascader |
+| Widget | tree-select | empty | family/tree-select · cdp-tree-select-empty | bindings.spec.ts: checks the registered empty value shape for this kind | Cell → Popup + TreeSelect + Buttons |
+| Widget | tree-select | populated | family/tree-select · cdp-tree-select | editor-interactions.spec.ts: confirms an intermediate path using the native TreeSelect | Cell → Popup + TreeSelect + Buttons |
+| Widget | tree-select | enabled | family/tree-select · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Popup + TreeSelect + Buttons |
+| Widget | tree-select | disabled | family/tree-select · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Popup + TreeSelect + Buttons |
+| Widget | tree-select | unavailable | family/tree-select · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → Popup + TreeSelect + Buttons |
+| Widget | tree-select | readonly | family/tree-select · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell → Popup + TreeSelect + Buttons |
+| Widget | tree-select | opened | family/tree-select · cdp-tree-select | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Popup + TreeSelect + Buttons |
+| Widget | tree-select | canceled | family/tree-select · cdp-tree-select | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Popup + TreeSelect + Buttons |
+| Widget | tree-select | disabled-option | family/tree-select · cdp-tree-select | Chromium: tries the disabled TreeSelect node and preserves the committed path | Cell → Popup + TreeSelect + Buttons |
+| Widget | tree-select | empty-result | family/tree-select · cdp-tree-select-no-options | Chromium: native TreeSelect with an empty source has no options and returns focus on cancel | Cell → Popup + TreeSelect + Buttons |
+| Widget | calendar | empty | family/calendar · cdp-calendar-empty | Chromium: approved unselected Calendar | Cell → Calendar(single) |
+| Widget | calendar | populated | family/calendar · cdp-calendar and cdp-calendar-empty | Chromium: selects a day with native Calendar keyboard navigation | Cell → Calendar(single) |
+| Widget | calendar | enabled | family/calendar · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Calendar(single) |
+| Widget | calendar | disabled | family/calendar · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Calendar(single) |
+| Widget | calendar | unavailable | family/calendar · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → Calendar(single) |
+| Widget | calendar | readonly | family/calendar · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell → Calendar(single) |
+| Widget | calendar | opened | family/calendar · cdp-calendar and cdp-calendar-empty | Chromium: opens and focuses the native Calendar from its Cell with Enter | Cell → Calendar(single) |
+| Widget | calendar | canceled | family/calendar · cdp-calendar and cdp-calendar-empty | Chromium: dismisses a valid native draft and preserves the empty initial value | Cell → Calendar(single) |
+| Widget | calendar | bounds | family/calendar · cdp-calendar and cdp-calendar-empty | Chromium: verifies native disabled days for configured Calendar bounds | Cell → Calendar(single) |
+| Widget | calendar | disabled-option | family/calendar · cdp-calendar and cdp-calendar-empty | Chromium: detects the disabled day semantics outside the configured limits | Cell → Calendar(single) |
+| Widget | date-range | empty | family/calendar · cdp-date-range-empty | Chromium: approved unselected range Calendar | Cell → Calendar(range) |
+| Widget | date-range | populated | family/calendar · cdp-date-range and cdp-date-range-empty | Chromium: commits both native Calendar endpoints | Cell → Calendar(range) |
+| Widget | date-range | enabled | family/calendar · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Calendar(range) |
+| Widget | date-range | disabled | family/calendar · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Calendar(range) |
+| Widget | date-range | unavailable | family/calendar · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → Calendar(range) |
+| Widget | date-range | readonly | family/calendar · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell → Calendar(range) |
+| Widget | date-range | opened | family/calendar · cdp-date-range and cdp-date-range-empty | Chromium: operates native range Calendar from its registered Cell | Cell → Calendar(range) |
+| Widget | date-range | canceled | family/calendar · cdp-date-range and cdp-date-range-empty | Chromium: dismisses an incomplete native range without writing | Cell → Calendar(range) |
+| Widget | date-range | bounds | family/calendar · cdp-date-range and cdp-date-range-empty | Chromium: range Calendar constraints | Cell → Calendar(range) |
+| Widget | date-range | disabled-option | family/calendar · cdp-date-range and cdp-date-range-empty | Chromium: observes disabled days outside the configured range | Cell → Calendar(range) |
+| Widget | date-range | ordered | family/calendar · cdp-date-range and cdp-date-range-empty | Chromium: commits both native Calendar endpoints | Cell → Calendar(range) |
+| Widget | date-picker | populated | family/datetime-picker · cdp-date-picker | editor-interactions.spec.ts: round-trips this populated native date/time mode | Cell → Popup(bottom) + DateTimePicker(date) |
+| Widget | date-picker | enabled | family/datetime-picker · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Popup(bottom) + DateTimePicker(date) |
+| Widget | date-picker | disabled | family/datetime-picker · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Popup(bottom) + DateTimePicker(date) |
+| Widget | date-picker | unavailable | family/datetime-picker · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → Popup(bottom) + DateTimePicker(date) |
+| Widget | date-picker | readonly | family/datetime-picker · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell → Popup(bottom) + DateTimePicker(date) |
+| Widget | date-picker | opened | family/datetime-picker · cdp-date-picker | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Popup(bottom) + DateTimePicker(date) |
+| Widget | date-picker | canceled | family/datetime-picker · cdp-date-picker | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Popup(bottom) + DateTimePicker(date) |
+| Widget | date-picker | bounds | family/datetime-picker · cdp-date-picker | Chromium: verifies the configured set of days and writes the first permitted date | Cell → Popup(bottom) + DateTimePicker(date) |
+| Widget | time-picker | populated | family/datetime-picker · cdp-time-picker | editor-interactions.spec.ts: round-trips this populated native date/time mode | Cell → Popup(bottom) + DateTimePicker(time) |
+| Widget | time-picker | enabled | family/datetime-picker · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Popup(bottom) + DateTimePicker(time) |
+| Widget | time-picker | disabled | family/datetime-picker · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Popup(bottom) + DateTimePicker(time) |
+| Widget | time-picker | unavailable | family/datetime-picker · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → Popup(bottom) + DateTimePicker(time) |
+| Widget | time-picker | readonly | family/datetime-picker · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell → Popup(bottom) + DateTimePicker(time) |
+| Widget | time-picker | opened | family/datetime-picker · cdp-time-picker | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Popup(bottom) + DateTimePicker(time) |
+| Widget | time-picker | canceled | family/datetime-picker · cdp-time-picker | editor-interactions.spec.ts: time-picker cancellation | Cell → Popup(bottom) + DateTimePicker(time) |
+| Widget | time-picker | bounds | family/datetime-picker · cdp-time-picker | Chromium: reaches 00:00 and 23:59 | Cell → Popup(bottom) + DateTimePicker(time) |
+| Widget | datetime-picker | populated | family/datetime-picker · cdp-datetime-picker | editor-interactions.spec.ts: round-trips this populated native date/time mode | Cell → Popup(bottom) + DateTimePicker(datetime) |
+| Widget | datetime-picker | enabled | family/datetime-picker · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Popup(bottom) + DateTimePicker(datetime) |
+| Widget | datetime-picker | disabled | family/datetime-picker · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Popup(bottom) + DateTimePicker(datetime) |
+| Widget | datetime-picker | unavailable | family/datetime-picker · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → Popup(bottom) + DateTimePicker(datetime) |
+| Widget | datetime-picker | readonly | family/datetime-picker · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell → Popup(bottom) + DateTimePicker(datetime) |
+| Widget | datetime-picker | opened | family/datetime-picker · cdp-datetime-picker | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Popup(bottom) + DateTimePicker(datetime) |
+| Widget | datetime-picker | canceled | family/datetime-picker · cdp-datetime-picker | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Popup(bottom) + DateTimePicker(datetime) |
+| Widget | datetime-picker | bounds | family/datetime-picker · cdp-datetime-picker | Chromium: chooses the earliest configured day, hour and minute from the actual DateTimePicker | Cell → Popup(bottom) + DateTimePicker(datetime) |
+| Widget | color-picker | populated | family/color-picker · cdp-color-picker | editor-interactions.spec.ts: reads back the chosen palette value after confirmation | Cell → Popup + ColorPicker + Buttons |
+| Widget | color-picker | enabled | family/color-picker · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Popup + ColorPicker + Buttons |
+| Widget | color-picker | disabled | family/color-picker · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Popup + ColorPicker + Buttons |
+| Widget | color-picker | unavailable | family/color-picker · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → Popup + ColorPicker + Buttons |
+| Widget | color-picker | readonly | family/color-picker · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell → Popup + ColorPicker + Buttons |
+| Widget | color-picker | opened | family/color-picker · cdp-color-picker | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Popup + ColorPicker + Buttons |
+| Widget | color-picker | canceled | family/color-picker · cdp-color-picker | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Popup + ColorPicker + Buttons |
+| Widget | color-picker | preset | family/color-picker · cdp-color-picker | editor-interactions.spec.ts: commits a palette swatch only on confirm | Cell → Popup + ColorPicker + Buttons |
+| Widget | file-picker | empty | family/file-picker · cdp-file-picker | bindings.spec.ts: checks the registered empty value shape for this kind | Cell → HTML file input |
+| Widget | file-picker | populated | family/file-picker · cdp-file-picker | editor-interactions.spec.ts: commits a native file selection | Cell → HTML file input |
+| Widget | file-picker | enabled | family/file-picker · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → HTML file input |
+| Widget | file-picker | disabled | family/file-picker · state-availability-control | bindings.spec.ts: independent binding writer lock | Cell → HTML file input |
+| Widget | file-picker | unavailable | family/file-picker · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → HTML file input |
+| Widget | file-picker | pending | family/file-picker · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | file-picker | success | family/file-picker · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | file-picker | error | family/file-picker · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | file-picker | retry | family/file-picker · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | file-picker | aborted | family/file-picker · reset or leave during the real pending operation | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | file-picker | readonly | family/file-picker · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell → HTML file input |
+| Widget | file-picker | canceled | family/file-picker · cdp-file-picker | Chromium: cancels native file selection after a valid choice | Cell → HTML file input |
+| Widget | file-picker | invalid-type | family/file-picker · cdp-file-picker | Chromium: rejects an invalid native file selection and preserves the empty row | Cell → HTML file input |
+| Widget | file-upload | empty | family/upload · cdp-file-upload | bindings.spec.ts: checks the registered empty value shape for this kind | Cell → Popup + Upload + Buttons |
+| Widget | file-upload | populated | family/upload · cdp-file-upload | Chromium: commits a staged text file through a successful retry | Cell → Popup + Upload + Buttons |
+| Widget | file-upload | enabled | family/upload · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Popup + Upload + Buttons |
+| Widget | file-upload | disabled | family/upload · state-availability-control | bindings.spec.ts: independent binding writer lock | Cell → Popup + Upload + Buttons |
+| Widget | file-upload | unavailable | family/upload · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → Popup + Upload + Buttons |
+| Widget | file-upload | pending | family/upload · state-controlled-response | Chromium: typed Upload rejection, pending, failure and retry | Widget model → binding writer |
+| Widget | file-upload | success | family/upload · state-controlled-response | Chromium: typed Upload rejection, pending, failure and retry | Widget model → binding writer |
+| Widget | file-upload | error | family/upload · state-controlled-response | Chromium: typed Upload rejection, pending, failure and retry | Widget model → binding writer |
+| Widget | file-upload | retry | family/upload · state-controlled-response | Chromium: typed Upload rejection, pending, failure and retry | Widget model → binding writer |
+| Widget | file-upload | aborted | family/upload · reset or leave during the real pending operation | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | file-upload | readonly | family/upload · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell → Popup + Upload + Buttons |
+| Widget | file-upload | opened | family/upload · cdp-file-upload | Chromium: stages a file in the native Upload Popup | Cell → Popup + Upload + Buttons |
+| Widget | file-upload | canceled | family/upload · cdp-file-upload | editor-interactions.spec.ts: discards a staged replacement without writing | Cell → Popup + Upload + Buttons |
+| Widget | file-upload | invalid-type | family/upload · cdp-file-upload | Chromium: rejects an unsupported MIME type in the native Upload Popup | Cell → Popup + Upload + Buttons |
+| Widget | file-upload | invalid-size | family/upload · cdp-file-upload | Chromium: rejects an oversized text file before staging | Cell → Popup + Upload + Buttons |
+| Widget | file-upload | remove | family/upload · cdp-file-upload | Chromium: removes a confirmed native file and commits an empty selection | Cell → Popup + Upload + Buttons |
+| Widget | image-upload | empty | family/upload · cdp-image-upload | bindings.spec.ts: checks the registered empty value shape for this kind | Cell → Popup + Upload + ImageViewer + Buttons |
+| Widget | image-upload | populated | family/upload · cdp-image-upload | Chromium: reads the remaining image name after committing | Cell → Popup + Upload + ImageViewer + Buttons |
+| Widget | image-upload | enabled | family/upload · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Popup + Upload + ImageViewer + Buttons |
+| Widget | image-upload | disabled | family/upload · state-availability-control | bindings.spec.ts: independent binding writer lock | Cell → Popup + Upload + ImageViewer + Buttons |
+| Widget | image-upload | unavailable | family/upload · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → Popup + Upload + ImageViewer + Buttons |
+| Widget | image-upload | pending | family/upload · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | image-upload | success | family/upload · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | image-upload | error | family/upload · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | image-upload | retry | family/upload · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | image-upload | aborted | family/upload · reset or leave during the real pending operation | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | image-upload | multiple | family/upload · cdp-image-upload | Chromium: stages two native Upload entries simultaneously | Cell → Popup + Upload + ImageViewer + Buttons |
+| Widget | image-upload | readonly | family/upload · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell → Popup + Upload + ImageViewer + Buttons |
+| Widget | image-upload | opened | family/upload · cdp-image-upload | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Popup + Upload + ImageViewer + Buttons |
+| Widget | image-upload | canceled | family/upload · cdp-image-upload | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell → Popup + Upload + ImageViewer + Buttons |
+| Widget | image-upload | invalid-type | family/upload · cdp-image-upload | Chromium: presents a real error and stages nothing for a non-image file | Cell → Popup + Upload + ImageViewer + Buttons |
+| Widget | image-upload | invalid-size | family/upload · cdp-image-upload | Chromium: rejects an oversized image before staging | Cell → Popup + Upload + ImageViewer + Buttons |
+| Widget | image-upload | remove | family/upload · cdp-image-upload | Chromium: removes one of two staged images and commits the other | Cell → Popup + Upload + ImageViewer + Buttons |
+| Widget | image-upload | invalid-count | family/upload · cdp-image-upload | Chromium: shows native validation on a batch over the configured count | Cell → Popup + Upload + ImageViewer + Buttons |
+| Widget | image-upload | preview | family/upload · cdp-image-upload | Chromium: previews a local image and revokes the preview URL on cancel | Cell → Popup + Upload + ImageViewer + Buttons |
+| Widget | avatar-upload | empty | family/upload · cdp-avatar-upload | bindings.spec.ts: checks the registered empty value shape for this kind | Cell + Avatar → Popup + Upload + Buttons |
+| Widget | avatar-upload | populated | family/upload · cdp-avatar-upload | Chromium: verifies the committed avatar image after confirmation | Cell + Avatar → Popup + Upload + Buttons |
+| Widget | avatar-upload | enabled | family/upload · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell + Avatar → Popup + Upload + Buttons |
+| Widget | avatar-upload | disabled | family/upload · state-availability-control | bindings.spec.ts: independent binding writer lock | Cell + Avatar → Popup + Upload + Buttons |
+| Widget | avatar-upload | unavailable | family/upload · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell + Avatar → Popup + Upload + Buttons |
+| Widget | avatar-upload | pending | family/upload · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | avatar-upload | success | family/upload · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | avatar-upload | error | family/upload · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | avatar-upload | retry | family/upload · state-controlled-response | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | avatar-upload | aborted | family/upload · reset or leave during the real pending operation | interactive-state.spec.ts: primary demo writer rejects, retries and aborts. Native visibility separately tracked. | Widget model → binding writer |
+| Widget | avatar-upload | readonly | family/upload · state-availability-control | bindings.spec.ts: the configured read-only writer rejects a commit | Cell + Avatar → Popup + Upload + Buttons |
+| Widget | avatar-upload | opened | family/upload · cdp-avatar-upload | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell + Avatar → Popup + Upload + Buttons |
+| Widget | avatar-upload | canceled | family/upload · cdp-avatar-upload | editor-interactions.spec.ts: opens this registered native editor and cancels without writing | Cell + Avatar → Popup + Upload + Buttons |
+| Widget | avatar-upload | invalid-type | family/upload · cdp-avatar-upload | editor-interactions.spec.ts: rejects a non-image file before calling the writer | Cell + Avatar → Popup + Upload + Buttons |
+| Widget | avatar-upload | invalid-size | family/upload · cdp-avatar-upload | Chromium: rejects an oversized avatar before staging | Cell + Avatar → Popup + Upload + Buttons |
+| Widget | avatar-upload | remove | family/upload · cdp-avatar-upload | Chromium: removes the committed local avatar and restores the configured fallback | Cell + Avatar → Popup + Upload + Buttons |
+| Widget | avatar-upload | preview | family/upload · cdp-avatar-upload | Chromium: confirms the avatar as a preview URL and revokes it on reset | Cell + Avatar → Popup + Upload + Buttons |
+| Widget | navigation | enabled | family/navigation · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell(arrow) + Router adapter; Home account retains native Avatar |
+| Widget | navigation | disabled | family/navigation · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell(arrow) + Router adapter; Home account retains native Avatar |
+| Widget | navigation | unavailable | family/navigation · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell(arrow) + Router adapter; Home account retains native Avatar |
+| Widget | navigation | pending | family/navigation · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | navigation | success | family/navigation · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | navigation | error | family/navigation · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | navigation | retry | family/navigation · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | navigation | aborted | family/navigation · reset or leave during the real pending operation | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | external-link | enabled | family/external-link · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell + external-link Icon |
+| Widget | external-link | disabled | family/external-link · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell + external-link Icon |
+| Widget | external-link | unavailable | family/external-link · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell + external-link Icon |
+| Widget | external-link | pending | family/external-link · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | external-link | success | family/external-link · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | external-link | error | family/external-link · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | external-link | retry | family/external-link · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | external-link | aborted | family/external-link · reset or leave during the real pending operation | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | action | enabled | family/action · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell + action label |
+| Widget | action | disabled | family/action · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell + action label |
+| Widget | action | unavailable | family/action · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell + action label |
+| Widget | action | pending | family/action · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | action | success | family/action · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | action | error | family/action · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | action | retry | family/action · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | action | aborted | family/action · reset or leave during the real pending operation | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | confirm-action | enabled | family/confirm-action · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Dialog |
+| Widget | confirm-action | disabled | family/confirm-action · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell → Dialog |
+| Widget | confirm-action | unavailable | family/confirm-action · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell → Dialog |
+| Widget | confirm-action | pending | family/confirm-action · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | confirm-action | success | family/confirm-action · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | confirm-action | error | family/confirm-action · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | confirm-action | retry | family/confirm-action · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | confirm-action | aborted | family/confirm-action · reset or leave during the real pending operation | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | confirm-action | opened | family/confirm-action · cdp-confirm-action | matrix-actions.spec.ts: opens a real confirmation and verifies cancel never calls the adapter | Cell → Dialog |
+| Widget | confirm-action | canceled | family/confirm-action · cdp-confirm-action | matrix-actions.spec.ts: opens a real confirmation and verifies cancel never calls the adapter | Cell → Dialog |
+| Widget | danger-action | enabled | family/confirm-action · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell(danger) → Dialog(danger confirm) |
+| Widget | danger-action | disabled | family/confirm-action · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell(danger) → Dialog(danger confirm) |
+| Widget | danger-action | unavailable | family/confirm-action · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell(danger) → Dialog(danger confirm) |
+| Widget | danger-action | pending | family/confirm-action · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | danger-action | success | family/confirm-action · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | danger-action | error | family/confirm-action · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | danger-action | retry | family/confirm-action · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | danger-action | aborted | family/confirm-action · reset or leave during the real pending operation | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | danger-action | opened | family/confirm-action · cdp-danger-action | matrix-actions.spec.ts: opens a real confirmation and verifies cancel never calls the adapter | Cell(danger) → Dialog(danger confirm) |
+| Widget | danger-action | canceled | family/confirm-action · cdp-danger-action | matrix-actions.spec.ts: opens a real confirmation and verifies cancel never calls the adapter | Cell(danger) → Dialog(danger confirm) |
+| Widget | danger-action | destructive | family/confirm-action · cdp-danger-action | matrix-actions.spec.ts: observes the native danger confirm theme and verifies cancel does not run the command | Cell(danger) → Dialog(danger confirm) |
+| Widget | download | enabled | family/download · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell + download Icon |
+| Widget | download | disabled | family/download · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell + download Icon |
+| Widget | download | unavailable | family/download · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | Cell + download Icon |
+| Widget | download | pending | family/download · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | download | success | family/download · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | download | error | family/download · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | download | retry | family/download · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | download | aborted | family/download · reset or leave during the real pending operation | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | share | enabled | family/share · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell + share Icon |
+| Widget | share | disabled | family/share · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | Cell + share Icon |
+| Widget | share | unavailable | family/share · state-availability-control | Chromium: unavailable share cannot invoke the local adapter | Cell + share Icon |
+| Widget | share | pending | family/share · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | share | success | family/share · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | share | error | family/share · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | share | retry | family/share · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | share | aborted | family/share · reset or leave during the real pending operation | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | swipe-navigation | enabled | family/swipe-cell · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | SwipeCell + navigation Cell + right Buttons |
+| Widget | swipe-navigation | disabled | family/swipe-cell · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | SwipeCell + navigation Cell + right Buttons |
+| Widget | swipe-navigation | unavailable | family/swipe-cell · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | SwipeCell + navigation Cell + right Buttons |
+| Widget | swipe-navigation | pending | family/swipe-cell · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | swipe-navigation | success | family/swipe-cell · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | swipe-navigation | error | family/swipe-cell · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | swipe-navigation | retry | family/swipe-cell · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | swipe-navigation | aborted | family/swipe-cell · reset or leave during the real pending operation | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | swipe-navigation | canceled | family/swipe-cell · cdp-swipe-navigation | Chromium: tests the registered row’s closed, canceled and open SwipeCell gestures | SwipeCell + navigation Cell + right Buttons |
+| Widget | swipe-navigation | disabled-option | family/swipe-cell · state-disable-swipe-action and cdp-swipe-navigation | Chromium: attempts the disabled secondary action on each registered SwipeCell and verifies the strip remains open | SwipeCell + navigation Cell + right Buttons |
+| Widget | swipe-navigation | swipe-closed | family/swipe-cell · cdp-swipe-navigation | Chromium: tests the registered row’s closed, canceled and open SwipeCell gestures | SwipeCell + navigation Cell + right Buttons |
+| Widget | swipe-navigation | swipe-open | family/swipe-cell · cdp-swipe-navigation | Chromium: tests the registered row’s closed, canceled and open SwipeCell gestures | SwipeCell + navigation Cell + right Buttons |
+| Widget | swipe-navigation | keyboard | family/swipe-cell · cdp-swipe-navigation | Chromium: Shift+F10 opens the equivalent actions and runs a command | SwipeCell + navigation Cell + right Buttons |
+| Widget | swipe-avatar | enabled | family/swipe-cell · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | SwipeCell + Cell(arrow) + Avatar + right Buttons |
+| Widget | swipe-avatar | disabled | family/swipe-cell · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | SwipeCell + Cell(arrow) + Avatar + right Buttons |
+| Widget | swipe-avatar | unavailable | family/swipe-cell · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | SwipeCell + Cell(arrow) + Avatar + right Buttons |
+| Widget | swipe-avatar | pending | family/swipe-cell · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | swipe-avatar | success | family/swipe-cell · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | swipe-avatar | error | family/swipe-cell · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | swipe-avatar | retry | family/swipe-cell · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | swipe-avatar | aborted | family/swipe-cell · reset or leave during the real pending operation | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | swipe-avatar | canceled | family/swipe-cell · cdp-swipe-avatar | Chromium: tests the registered row’s closed, canceled and open SwipeCell gestures | SwipeCell + Cell(arrow) + Avatar + right Buttons |
+| Widget | swipe-avatar | disabled-option | family/swipe-cell · state-disable-swipe-action and cdp-swipe-avatar | Chromium: attempts the disabled secondary action on each registered SwipeCell and verifies the strip remains open | SwipeCell + Cell(arrow) + Avatar + right Buttons |
+| Widget | swipe-avatar | swipe-closed | family/swipe-cell · cdp-swipe-avatar | Chromium: tests the registered row’s closed, canceled and open SwipeCell gestures | SwipeCell + Cell(arrow) + Avatar + right Buttons |
+| Widget | swipe-avatar | swipe-open | family/swipe-cell · cdp-swipe-avatar | Chromium: tests the registered row’s closed, canceled and open SwipeCell gestures | SwipeCell + Cell(arrow) + Avatar + right Buttons |
+| Widget | swipe-avatar | keyboard | family/swipe-cell · cdp-swipe-avatar | Chromium: Shift+F10 reaches equivalent actions from each registered SwipeCell | SwipeCell + Cell(arrow) + Avatar + right Buttons |
+| Widget | swipe-status | enabled | family/swipe-cell · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | SwipeCell + status Cell + right Buttons |
+| Widget | swipe-status | disabled | family/swipe-cell · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | SwipeCell + status Cell + right Buttons |
+| Widget | swipe-status | unavailable | family/swipe-cell · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | SwipeCell + status Cell + right Buttons |
+| Widget | swipe-status | pending | family/swipe-cell · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | swipe-status | success | family/swipe-cell · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | swipe-status | error | family/swipe-cell · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | swipe-status | retry | family/swipe-cell · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | swipe-status | aborted | family/swipe-cell · reset or leave during the real pending operation | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | swipe-status | neutral | family/swipe-cell · cdp-swipe-status | Chromium: checks each live SwipeCell status label and its distinct native Badge color | SwipeCell + status Cell + right Buttons |
+| Widget | swipe-status | success-tone | family/swipe-cell · cdp-swipe-status | Chromium: checks each live SwipeCell status label and its distinct native Badge color | SwipeCell + status Cell + right Buttons |
+| Widget | swipe-status | warning | family/swipe-cell · cdp-swipe-status | Chromium: checks each live SwipeCell status label and its distinct native Badge color | SwipeCell + status Cell + right Buttons |
+| Widget | swipe-status | error-tone | family/swipe-cell · cdp-swipe-status | Chromium: checks each live SwipeCell status label and its distinct native Badge color | SwipeCell + status Cell + right Buttons |
+| Widget | swipe-status | canceled | family/swipe-cell · cdp-swipe-status | Chromium: tests the registered row’s closed, canceled and open SwipeCell gestures | SwipeCell + status Cell + right Buttons |
+| Widget | swipe-status | disabled-option | family/swipe-cell · state-disable-swipe-action and cdp-swipe-status | Chromium: disabled SwipeCell option rejects dispatch and keeps the strip open | SwipeCell + status Cell + right Buttons |
+| Widget | swipe-status | swipe-closed | family/swipe-cell · cdp-swipe-status | Chromium: tests the registered row’s closed, canceled and open SwipeCell gestures | SwipeCell + status Cell + right Buttons |
+| Widget | swipe-status | swipe-open | family/swipe-cell · cdp-swipe-status | Chromium: tests the registered row’s closed, canceled and open SwipeCell gestures | SwipeCell + status Cell + right Buttons |
+| Widget | swipe-status | keyboard | family/swipe-cell · cdp-swipe-status | Chromium: Shift+F10 reaches equivalent actions from each registered SwipeCell | SwipeCell + status Cell + right Buttons |
+| Widget | swipe-action | enabled | family/swipe-cell · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | SwipeCell + action Cell + right Buttons |
+| Widget | swipe-action | disabled | family/swipe-cell · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | SwipeCell + action Cell + right Buttons |
+| Widget | swipe-action | unavailable | family/swipe-cell · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | SwipeCell + action Cell + right Buttons |
+| Widget | swipe-action | pending | family/swipe-cell · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | swipe-action | success | family/swipe-cell · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | swipe-action | error | family/swipe-cell · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | swipe-action | retry | family/swipe-cell · state-controlled-response | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | swipe-action | aborted | family/swipe-cell · reset or leave during the real pending operation | matrix-actions.spec.ts: verifies this registered adapter or command, rejection, recovery and late abort | Widget renderer → command or adapter |
+| Widget | swipe-action | canceled | family/swipe-cell · cdp-swipe-action | Chromium: tests the registered row’s closed, canceled and open SwipeCell gestures | SwipeCell + action Cell + right Buttons |
+| Widget | swipe-action | disabled-option | family/swipe-cell · state-disable-swipe-action and cdp-swipe-action | Chromium: attempts the disabled secondary action on each registered SwipeCell and verifies the strip remains open | SwipeCell + action Cell + right Buttons |
+| Widget | swipe-action | swipe-closed | family/swipe-cell · cdp-swipe-action | Chromium: tests the registered row’s closed, canceled and open SwipeCell gestures | SwipeCell + action Cell + right Buttons |
+| Widget | swipe-action | swipe-open | family/swipe-cell · cdp-swipe-action | Chromium: tests the registered row’s closed, canceled and open SwipeCell gestures | SwipeCell + action Cell + right Buttons |
+| Widget | swipe-action | keyboard | family/swipe-cell · cdp-swipe-action | Chromium: Shift+F10 reaches equivalent actions from each registered SwipeCell | SwipeCell + action Cell + right Buttons |
+| Widget | form-dialog | enabled | family/form-entry · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | CdpForm → registered form action |
+| Widget | form-dialog | disabled | family/form-entry · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | CdpForm → registered form action |
+| Widget | form-dialog | unavailable | family/form-entry · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | CdpForm → registered form action |
+| Widget | form-dialog | pending | family/form-entry · state-controlled-response | Chromium: exercises native Form Dialog modes, validation, pending, rollback and retry | CdpForm → registered form action |
+| Widget | form-dialog | success | family/form-entry · state-controlled-response | Chromium: exercises native Form Dialog modes, validation, pending, rollback and retry | CdpForm → registered form action |
+| Widget | form-dialog | error | family/form-entry · state-controlled-response | Chromium: exercises native Form Dialog modes, validation, pending, rollback and retry | CdpForm → registered form action |
+| Widget | form-dialog | retry | family/form-entry · state-controlled-response | Chromium: exercises native Form Dialog modes, validation, pending, rollback and retry | CdpForm → registered form action |
+| Widget | form-dialog | aborted | family/form-entry · reset or leave during the real pending operation | interactive-state.spec.ts: unmount aborts this real Form submission before late completion | CdpForm → registered form action |
+| Widget | form-dialog | opened | family/form-entry · cdp-form-dialog | Chromium: exercises native Form Dialog modes, validation, pending, rollback and retry | CdpForm → registered form action |
+| Widget | form-dialog | canceled | family/form-entry · cdp-form-dialog | Chromium: exercises native Form Dialog modes, validation, pending, rollback and retry | CdpForm → registered form action |
+| Widget | form-dialog | invalid | family/form-entry · cdp-form-dialog | Chromium: exercises native Form Dialog modes, validation, pending, rollback and retry | CdpForm → registered form action |
+| Widget | form-dialog | pristine | family/form-entry · cdp-form-dialog | Chromium: exercises native Form Dialog modes, validation, pending, rollback and retry | CdpForm → registered form action |
+| Widget | form-dialog | dirty | family/form-entry · cdp-form-dialog | Chromium: exercises native Form Dialog modes, validation, pending, rollback and retry | CdpForm → registered form action |
+| Widget | form-dialog | readonly-fields | family/form-entry · state-availability-control | Chromium: exercises native Form Dialog modes, validation, pending, rollback and retry | CdpForm → registered form action |
+| Widget | form-dialog | disabled-fields | family/form-entry · state-availability-control | Chromium: exercises native Form Dialog modes, validation, pending, rollback and retry | CdpForm → registered form action |
+| Widget | form-page | enabled | family/form-entry · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | CdpForm → registered form action |
+| Widget | form-page | disabled | family/form-entry · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | CdpForm → registered form action |
+| Widget | form-page | unavailable | family/form-entry · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | CdpForm → registered form action |
+| Widget | form-page | pending | form/edit · state-controlled-response | Chromium: exercises this native Form Page, validation, pending, Back guard, rollback and retry | CdpForm → registered form action |
+| Widget | form-page | success | form/edit · state-controlled-response | Chromium: exercises this native Form Page, validation, pending, Back guard, rollback and retry | CdpForm → registered form action |
+| Widget | form-page | error | form/edit · state-controlled-response | Chromium: exercises this native Form Page, validation, pending, Back guard, rollback and retry | CdpForm → registered form action |
+| Widget | form-page | retry | form/edit · state-controlled-response | Chromium: exercises this native Form Page, validation, pending, Back guard, rollback and retry | CdpForm → registered form action |
+| Widget | form-page | aborted | family/form-entry · reset or leave during the real pending operation | interactive-state.spec.ts: unmount aborts this real Form submission before late completion | CdpForm → registered form action |
+| Widget | form-page | opened | family/form-entry · cdp-form-page | Chromium: exercises this native Form Page, validation, pending, Back guard, rollback and retry | CdpForm → registered form action |
+| Widget | form-page | canceled | family/form-entry · cdp-form-page | Chromium: cancels leaving the page and preserves the draft | CdpForm → registered form action |
+| Widget | form-page | invalid | family/form-entry · cdp-form-page | Chromium: native Form rejects cross-field validation before leaving | CdpForm → registered form action |
+| Widget | form-page | pristine | family/form-entry · cdp-form-page | Chromium: exercises this native Form Page, validation, pending, Back guard, rollback and retry | CdpForm → registered form action |
+| Widget | form-page | dirty | family/form-entry · cdp-form-page | Chromium: edits the native Form and receives the unsaved change guard | CdpForm → registered form action |
+| Widget | form-page | readonly-fields | form/edit · form-field-state | Chromium: exercises this native Form Page, validation, pending, Back guard, rollback and retry | CdpForm → registered form action |
+| Widget | form-page | disabled-fields | form/edit · form-field-state | Chromium: exercises this native Form Page, validation, pending, Back guard, rollback and retry | CdpForm → registered form action |
+| Widget | form-page | back-guard | family/form-entry · cdp-form-page | Chromium: keeps dirty draft when canceling leave confirmation | CdpForm → registered form action |
+| Widget | swipe-form-page | enabled | family/swipe-cell · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | CdpForm → registered form action |
+| Widget | swipe-form-page | disabled | family/swipe-cell · state-availability-control | interactive-state.spec.ts: switches the live primary configuration between disabled and enabled | CdpForm → registered form action |
+| Widget | swipe-form-page | unavailable | family/swipe-cell · state-availability-control | interactive-state.spec.ts: real row announces unavailable and guards click and Enter | CdpForm → registered form action |
+| Widget | swipe-form-page | pending | family/swipe-cell or form/swipe-edit · state-controlled-response | Chromium: exercises this native Form Page, validation, pending, Back guard, rollback and retry | CdpForm → registered form action |
+| Widget | swipe-form-page | success | family/swipe-cell or form/swipe-edit · state-controlled-response | Chromium: exercises this native Form Page, validation, pending, Back guard, rollback and retry | CdpForm → registered form action |
+| Widget | swipe-form-page | error | family/swipe-cell or form/swipe-edit · state-controlled-response | Chromium: exercises this native Form Page, validation, pending, Back guard, rollback and retry | CdpForm → registered form action |
+| Widget | swipe-form-page | retry | family/swipe-cell or form/swipe-edit · state-controlled-response | Chromium: exercises this native Form Page, validation, pending, Back guard, rollback and retry | CdpForm → registered form action |
+| Widget | swipe-form-page | aborted | family/swipe-cell · reset or leave during the real pending operation | interactive-state.spec.ts: unmount aborts this real Form submission before late completion | CdpForm → registered form action |
+| Widget | swipe-form-page | opened | family/swipe-cell · cdp-swipe-form-page | Chromium: exercises this native Form Page, validation, pending, Back guard, rollback and retry | CdpForm → registered form action |
+| Widget | swipe-form-page | canceled | family/swipe-cell · cdp-swipe-form-page | Chromium: exercises this native Form Page, validation, pending, Back guard, rollback and retry | CdpForm → registered form action |
+| Widget | swipe-form-page | invalid | family/swipe-cell · cdp-swipe-form-page | Chromium: exercises this native Form Page, validation, pending, Back guard, rollback and retry | CdpForm → registered form action |
+| Widget | swipe-form-page | disabled-option | family/swipe-cell · state-disable-swipe-action and cdp-swipe-form-page | Chromium: attempts the disabled secondary action on each registered SwipeCell and verifies the strip remains open | CdpForm → registered form action |
+| Widget | swipe-form-page | swipe-closed | family/swipe-cell · cdp-swipe-form-page | Chromium: tests the registered row’s closed, canceled and open SwipeCell gestures | CdpForm → registered form action |
+| Widget | swipe-form-page | swipe-open | family/swipe-cell · cdp-swipe-form-page | Chromium: tests the registered row’s closed, canceled and open SwipeCell gestures | CdpForm → registered form action |
+| Widget | swipe-form-page | keyboard | family/swipe-cell · cdp-swipe-form-page | Chromium: Shift+F10 reaches equivalent actions from each registered SwipeCell | CdpForm → registered form action |
+| Widget | swipe-form-page | pristine | family/swipe-cell · cdp-swipe-form-page | Chromium: exercises this native Form Page, validation, pending, Back guard, rollback and retry | CdpForm → registered form action |
+| Widget | swipe-form-page | dirty | family/swipe-cell · cdp-swipe-form-page | Chromium: exercises this native Form Page, validation, pending, Back guard, rollback and retry | CdpForm → registered form action |
+| Widget | swipe-form-page | readonly-fields | form/swipe-edit · form-field-state | Chromium: exercises this native Form Page, validation, pending, Back guard, rollback and retry | CdpForm → registered form action |
+| Widget | swipe-form-page | disabled-fields | form/swipe-edit · form-field-state | Chromium: exercises this native Form Page, validation, pending, Back guard, rollback and retry | CdpForm → registered form action |
+| Widget | swipe-form-page | back-guard | family/swipe-cell · cdp-swipe-form-page | Chromium: exercises this native Form Page, validation, pending, Back guard, rollback and retry | CdpForm → registered form action |
+| FormField | text | enabled | form/fields-input · form-field-state | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | text | disabled | form/fields-input · form-field-state | Chromium: readonly field focus and disabled field locking | CdpFormField → FormItem → local form draft |
+| FormField | text | readonly | form/fields-input · form-field-state | Chromium: readonly field focus and disabled field locking | CdpFormField → FormItem → local form draft |
+| FormField | text | pristine | form/fields-input · text | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | text | dirty | form/fields-input · text | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | text | invalid | form/fields-input · form-field-validation | Chromium: rejects pristine values with configured custom rules and displays an error on this native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | text | submission-lock | form/fields-input · state-controlled-response | Chromium: unresolved submit disables the real input and Save button | CdpFormField → FormItem → local form draft |
+| FormField | text | empty | form/fields-input · text | Chromium: clears and populates this actual grouped native input | CdpFormField → FormItem → local form draft |
+| FormField | text | populated | form/fields-input · text | Chromium: clears and populates this actual grouped native input | CdpFormField → FormItem → local form draft |
+| FormField | text | max-length | form/fields-input · text | Chromium: checks the configured native maxlength on the real FormItem | CdpFormField → FormItem → local form draft |
+| FormField | textarea | enabled | form/fields-input · form-field-state | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | textarea | disabled | form/fields-input · form-field-state | interactive-state.spec.ts: checks the resulting field-level disabled state on the native form | CdpFormField → FormItem → local form draft |
+| FormField | textarea | readonly | form/fields-input · form-field-state | interactive-state.spec.ts: checks native FormItem’s readonly mode and visible read-only hint | CdpFormField → FormItem → local form draft |
+| FormField | textarea | pristine | form/fields-input · textarea | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | textarea | dirty | form/fields-input · textarea | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | textarea | invalid | form/fields-input · form-field-validation | Chromium: rejects pristine values with configured custom rules and displays an error on this native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | textarea | submission-lock | form/fields-input · state-controlled-response | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | textarea | empty | form/fields-input · textarea | Chromium: clears and populates this actual grouped native input | CdpFormField → FormItem → local form draft |
+| FormField | textarea | populated | form/fields-input · textarea | Chromium: clears and populates this actual grouped native input | CdpFormField → FormItem → local form draft |
+| FormField | textarea | max-length | form/fields-input · textarea | Chromium: checks the configured native maxlength on the real FormItem | CdpFormField → FormItem → local form draft |
+| FormField | password | enabled | form/fields-input · form-field-state | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | password | disabled | form/fields-input · form-field-state | interactive-state.spec.ts: checks the resulting field-level disabled state on the native form | CdpFormField → FormItem → local form draft |
+| FormField | password | readonly | form/fields-input · form-field-state | interactive-state.spec.ts: checks native FormItem’s readonly mode and visible read-only hint | CdpFormField → FormItem → local form draft |
+| FormField | password | pristine | form/fields-input · password | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | password | dirty | form/fields-input · password | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | password | invalid | form/fields-input · form-field-validation | Chromium: rejects pristine values with configured custom rules and displays an error on this native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | password | submission-lock | form/fields-input · state-controlled-response | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | password | empty | form/fields-input · password | Chromium: checks and edits the actual native password input | CdpFormField → FormItem → local form draft |
+| FormField | password | populated | form/fields-input · password | Chromium: checks and edits the actual native password input | CdpFormField → FormItem → local form draft |
+| FormField | password | max-length | form/fields-input · password | Chromium: checks the configured native maxlength on the real FormItem | CdpFormField → FormItem → local form draft |
+| FormField | password | concealed | form/fields-input · password | Chromium: checks and edits the actual native password input | CdpFormField → FormItem → local form draft |
+| FormField | number | enabled | form/fields-input · form-field-state | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | number | disabled | form/fields-input · form-field-state | interactive-state.spec.ts: checks the resulting field-level disabled state on the native form | CdpFormField → FormItem → local form draft |
+| FormField | number | readonly | form/fields-input · form-field-state | interactive-state.spec.ts: checks native FormItem’s readonly mode and visible read-only hint | CdpFormField → FormItem → local form draft |
+| FormField | number | pristine | form/fields-input · number | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | number | dirty | form/fields-input · number | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | number | invalid | form/fields-input · form-field-validation | Chromium: rejects pristine values with configured custom rules and displays an error on this native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | number | submission-lock | form/fields-input · state-controlled-response | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | number | empty | form/fields-input · number | Chromium: clears the numeric FormItem and enforces its configured maximum at submit | CdpFormField → FormItem → local form draft |
+| FormField | number | populated | form/fields-input · number | Chromium: clears the numeric FormItem and enforces its configured maximum at submit | CdpFormField → FormItem → local form draft |
+| FormField | number | bounds | form/fields-input · number | Chromium: clears the numeric FormItem and enforces its configured maximum at submit | CdpFormField → FormItem → local form draft |
+| FormField | stepper | enabled | form/fields-input · form-field-state | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | stepper | disabled | form/fields-input · form-field-state | interactive-state.spec.ts: checks the resulting field-level disabled state on the native form | CdpFormField → FormItem → local form draft |
+| FormField | stepper | readonly | form/fields-input · form-field-state | interactive-state.spec.ts: checks native FormItem’s readonly mode and visible read-only hint | CdpFormField → FormItem → local form draft |
+| FormField | stepper | pristine | form/fields-input · stepper | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | stepper | dirty | form/fields-input · stepper | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | stepper | invalid | form/fields-input · form-field-validation | Chromium: rejects pristine values with configured custom rules and displays an error on this native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | stepper | submission-lock | form/fields-input · state-controlled-response | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | stepper | minimum | form/fields-input · stepper | Chromium: operates the native Form Stepper at its real limits and configured step | CdpFormField → FormItem → local form draft |
+| FormField | stepper | maximum | form/fields-input · stepper | Chromium: operates the native Form Stepper at its real limits and configured step | CdpFormField → FormItem → local form draft |
+| FormField | stepper | step | form/fields-input · stepper | Chromium: operates the native Form Stepper at its real limits and configured step | CdpFormField → FormItem → local form draft |
+| FormField | switch | enabled | form/fields-direct · form-field-state | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | switch | disabled | form/fields-direct · form-field-state | interactive-state.spec.ts: checks the resulting field-level disabled state on the native form | CdpFormField → FormItem → local form draft |
+| FormField | switch | readonly | form/fields-direct · form-field-state | interactive-state.spec.ts: checks native FormItem’s readonly mode and visible read-only hint | CdpFormField → FormItem → local form draft |
+| FormField | switch | pristine | form/fields-direct · switch | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | switch | dirty | form/fields-direct · switch | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | switch | invalid | form/fields-direct · form-field-validation | Chromium: rejects pristine values with configured custom rules and displays an error on this native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | switch | submission-lock | form/fields-direct · state-controlled-response | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | switch | on | form/fields-direct · switch | Chromium: switches the native FormItem and checks both accessible values | CdpFormField → FormItem → local form draft |
+| FormField | switch | off | form/fields-direct · switch | Chromium: switches the native FormItem and checks both accessible values | CdpFormField → FormItem → local form draft |
+| FormField | checkbox | enabled | form/fields-direct · form-field-state | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | checkbox | disabled | form/fields-direct · form-field-state | interactive-state.spec.ts: checks the resulting field-level disabled state on the native form | CdpFormField → FormItem → local form draft |
+| FormField | checkbox | readonly | form/fields-direct · form-field-state | interactive-state.spec.ts: checks native FormItem’s readonly mode and visible read-only hint | CdpFormField → FormItem → local form draft |
+| FormField | checkbox | pristine | form/fields-direct · checkbox | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | checkbox | dirty | form/fields-direct · checkbox | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | checkbox | invalid | form/fields-direct · form-field-validation | Chromium: rejects pristine values with configured custom rules and displays an error on this native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | checkbox | submission-lock | form/fields-direct · state-controlled-response | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | checkbox | checked | form/fields-direct · checkbox | Chromium: toggles the native FormItem and checks both accessible values | CdpFormField → FormItem → local form draft |
+| FormField | checkbox | unchecked | form/fields-direct · checkbox | Chromium: toggles the native FormItem and checks both accessible values | CdpFormField → FormItem → local form draft |
+| FormField | radio-group | enabled | form/fields-direct · form-field-state | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | radio-group | disabled | form/fields-direct · form-field-state | interactive-state.spec.ts: checks the resulting field-level disabled state on the native form | CdpFormField → FormItem → local form draft |
+| FormField | radio-group | readonly | form/fields-direct · form-field-state | interactive-state.spec.ts: checks native FormItem’s readonly mode and visible read-only hint | CdpFormField → FormItem → local form draft |
+| FormField | radio-group | pristine | form/fields-direct · radio-group | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | radio-group | dirty | form/fields-direct · radio-group | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | radio-group | invalid | form/fields-direct · form-field-validation | Chromium: rejects pristine values with configured custom rules and displays an error on this native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | radio-group | submission-lock | form/fields-direct · state-controlled-response | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | radio-group | empty | form/fields-direct · radio-group-empty | Chromium: operates the independent empty FormItem example without writing a default | CdpFormField → FormItem → local form draft |
+| FormField | radio-group | populated | form/fields-direct · radio-group | Chromium: exercises native FormItem choices including disabled and partially checked values | CdpFormField → FormItem → local form draft |
+| FormField | radio-group | disabled-option | form/fields-direct · radio-group | Chromium: exercises native FormItem choices including disabled and partially checked values | CdpFormField → FormItem → local form draft |
+| FormField | checkbox-group | enabled | form/fields-direct · form-field-state | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | checkbox-group | disabled | form/fields-direct · form-field-state | interactive-state.spec.ts: checks the resulting field-level disabled state on the native form | CdpFormField → FormItem → local form draft |
+| FormField | checkbox-group | readonly | form/fields-direct · form-field-state | interactive-state.spec.ts: checks native FormItem’s readonly mode and visible read-only hint | CdpFormField → FormItem → local form draft |
+| FormField | checkbox-group | pristine | form/fields-direct · checkbox-group | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | checkbox-group | dirty | form/fields-direct · checkbox-group | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | checkbox-group | invalid | form/fields-direct · form-field-validation | Chromium: rejects pristine values with configured custom rules and displays an error on this native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | checkbox-group | submission-lock | form/fields-direct · state-controlled-response | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | checkbox-group | empty | form/fields-direct · checkbox-group-empty | Chromium: operates the independent empty FormItem example without writing a default | CdpFormField → FormItem → local form draft |
+| FormField | checkbox-group | populated | form/fields-direct · checkbox-group | Chromium: exercises native FormItem choices including disabled and partially checked values | CdpFormField → FormItem → local form draft |
+| FormField | checkbox-group | disabled-option | form/fields-direct · checkbox-group | Chromium: exercises native FormItem choices including disabled and partially checked values | CdpFormField → FormItem → local form draft |
+| FormField | checkbox-group | partial | form/fields-direct · checkbox-group | Chromium: exercises native FormItem choices including disabled and partially checked values | CdpFormField → FormItem → local form draft |
+| FormField | picker | enabled | form/fields-selectors · form-field-state | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | picker | disabled | form/fields-selectors · form-field-state | interactive-state.spec.ts: checks the resulting field-level disabled state on the native form | CdpFormField → FormItem → local form draft |
+| FormField | picker | readonly | form/fields-selectors · form-field-state | interactive-state.spec.ts: checks native FormItem’s readonly mode and visible read-only hint | CdpFormField → FormItem → local form draft |
+| FormField | picker | pristine | form/fields-selectors · picker | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | picker | dirty | form/fields-selectors · picker | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | picker | invalid | form/fields-selectors · form-field-validation | Chromium: rejects pristine values with configured custom rules and displays an error on this native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | picker | submission-lock | form/fields-selectors · state-controlled-response | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | picker | empty | form/fields-selectors · picker-empty | Chromium: operates the independent empty FormItem example without writing a default | CdpFormField → FormItem → local form draft |
+| FormField | picker | populated | form/fields-selectors · picker | Chromium: commits a changed native selection to this FormItem draft | CdpFormField → FormItem → local form draft |
+| FormField | picker | disabled-option | form/fields-selectors · picker | Chromium: operates the real disabled option without changing the selection | CdpFormField → FormItem → local form draft |
+| FormField | picker | opened | form/fields-selectors · picker | Chromium: opens and uses this selector from its native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | picker | canceled | form/fields-selectors · picker | Chromium: dismisses the empty native selector and preserves the empty draft | CdpFormField → FormItem → local form draft |
+| FormField | picker | multiple | form/fields-selectors · multi-picker | Chromium: opens the two-column grouped native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | cascader | enabled | form/fields-selectors · form-field-state | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | cascader | disabled | form/fields-selectors · form-field-state | interactive-state.spec.ts: checks the resulting field-level disabled state on the native form | CdpFormField → FormItem → local form draft |
+| FormField | cascader | readonly | form/fields-selectors · form-field-state | interactive-state.spec.ts: checks native FormItem’s readonly mode and visible read-only hint | CdpFormField → FormItem → local form draft |
+| FormField | cascader | pristine | form/fields-selectors · cascader | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | cascader | dirty | form/fields-selectors · cascader | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | cascader | invalid | form/fields-selectors · form-field-validation | Chromium: rejects pristine values with configured custom rules and displays an error on this native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | cascader | submission-lock | form/fields-selectors · state-controlled-response | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | cascader | empty | form/fields-selectors · cascader-empty | Chromium: operates the independent empty FormItem example without writing a default | CdpFormField → FormItem → local form draft |
+| FormField | cascader | populated | form/fields-selectors · cascader | Chromium: commits a changed native selection to this FormItem draft | CdpFormField → FormItem → local form draft |
+| FormField | cascader | disabled-option | form/fields-selectors · cascader | Chromium: operates the real disabled option without changing the selection | CdpFormField → FormItem → local form draft |
+| FormField | cascader | opened | form/fields-selectors · cascader | Chromium: opens and uses this selector from its native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | cascader | canceled | form/fields-selectors · cascader | Chromium: dismisses the empty native selector and preserves the empty draft | CdpFormField → FormItem → local form draft |
+| FormField | cascader | empty-result | form/fields-selectors · cascader-no-options | Chromium: opens a native empty choice source from this FormItem | CdpFormField → FormItem → local form draft |
+| FormField | tree-select | enabled | form/fields-selectors · form-field-state | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | tree-select | disabled | form/fields-selectors · form-field-state | interactive-state.spec.ts: checks the resulting field-level disabled state on the native form | CdpFormField → FormItem → local form draft |
+| FormField | tree-select | readonly | form/fields-selectors · form-field-state | interactive-state.spec.ts: checks native FormItem’s readonly mode and visible read-only hint | CdpFormField → FormItem → local form draft |
+| FormField | tree-select | pristine | form/fields-selectors · tree-select | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | tree-select | dirty | form/fields-selectors · tree-select | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | tree-select | invalid | form/fields-selectors · form-field-validation | Chromium: rejects pristine values with configured custom rules and displays an error on this native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | tree-select | submission-lock | form/fields-selectors · state-controlled-response | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | tree-select | empty | form/fields-selectors · tree-select-empty | Chromium: operates the independent empty FormItem example without writing a default | CdpFormField → FormItem → local form draft |
+| FormField | tree-select | populated | form/fields-selectors · tree-select | Chromium: commits a changed native selection to this FormItem draft | CdpFormField → FormItem → local form draft |
+| FormField | tree-select | disabled-option | form/fields-selectors · tree-select | Chromium: operates the real disabled option without changing the selection | CdpFormField → FormItem → local form draft |
+| FormField | tree-select | opened | form/fields-selectors · tree-select | Chromium: opens and uses this selector from its native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | tree-select | canceled | form/fields-selectors · tree-select | Chromium: dismisses the empty native selector and preserves the empty draft | CdpFormField → FormItem → local form draft |
+| FormField | tree-select | empty-result | form/fields-selectors · tree-select-no-options | Chromium: opens a native empty choice source from this FormItem | CdpFormField → FormItem → local form draft |
+| FormField | calendar | enabled | form/fields-selectors · form-field-state | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | calendar | disabled | form/fields-selectors · form-field-state | interactive-state.spec.ts: checks the resulting field-level disabled state on the native form | CdpFormField → FormItem → local form draft |
+| FormField | calendar | readonly | form/fields-selectors · form-field-state | interactive-state.spec.ts: checks native FormItem’s readonly mode and visible read-only hint | CdpFormField → FormItem → local form draft |
+| FormField | calendar | pristine | form/fields-selectors · calendar | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | calendar | dirty | form/fields-selectors · calendar | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | calendar | invalid | form/fields-selectors · form-field-validation | Chromium: rejects pristine values with configured custom rules and displays an error on this native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | calendar | submission-lock | form/fields-selectors · state-controlled-response | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | calendar | empty | form/fields-selectors · calendar-empty | Chromium: operates the independent empty FormItem example without writing a default | CdpFormField → FormItem → local form draft |
+| FormField | calendar | populated | form/fields-selectors · calendar | Chromium: commits a changed native selection to this FormItem draft | CdpFormField → FormItem → local form draft |
+| FormField | calendar | bounds | form/fields-selectors · calendar | Chromium: verifies the actual FormItem selector bounds and disabled days | CdpFormField → FormItem → local form draft |
+| FormField | calendar | opened | form/fields-selectors · calendar | Chromium: opens and uses this selector from its native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | calendar | canceled | form/fields-selectors · calendar | Chromium: dismisses the empty native selector and preserves the empty draft | CdpFormField → FormItem → local form draft |
+| FormField | date-range | enabled | form/fields-selectors · form-field-state | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | date-range | disabled | form/fields-selectors · form-field-state | interactive-state.spec.ts: checks the resulting field-level disabled state on the native form | CdpFormField → FormItem → local form draft |
+| FormField | date-range | readonly | form/fields-selectors · form-field-state | interactive-state.spec.ts: checks native FormItem’s readonly mode and visible read-only hint | CdpFormField → FormItem → local form draft |
+| FormField | date-range | pristine | form/fields-selectors · date-range | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | date-range | dirty | form/fields-selectors · date-range | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | date-range | invalid | form/fields-selectors · form-field-validation | Chromium: rejects pristine values with configured custom rules and displays an error on this native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | date-range | submission-lock | form/fields-selectors · state-controlled-response | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | date-range | empty | form/fields-selectors · date-range-empty | Chromium: operates the independent empty FormItem example without writing a default | CdpFormField → FormItem → local form draft |
+| FormField | date-range | populated | form/fields-selectors · date-range | Chromium: commits a changed native selection to this FormItem draft | CdpFormField → FormItem → local form draft |
+| FormField | date-range | bounds | form/fields-selectors · date-range | Chromium: verifies the actual FormItem selector bounds and disabled days | CdpFormField → FormItem → local form draft |
+| FormField | date-range | opened | form/fields-selectors · date-range | Chromium: opens and uses this selector from its native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | date-range | canceled | form/fields-selectors · date-range | Chromium: dismisses the empty native selector and preserves the empty draft | CdpFormField → FormItem → local form draft |
+| FormField | date-range | ordered | form/fields-selectors · date-range | Chromium: confirms two ordered native endpoints on the FormItem | CdpFormField → FormItem → local form draft |
+| FormField | date-picker | enabled | form/fields-selectors · form-field-state | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | date-picker | disabled | form/fields-selectors · form-field-state | interactive-state.spec.ts: checks the resulting field-level disabled state on the native form | CdpFormField → FormItem → local form draft |
+| FormField | date-picker | readonly | form/fields-selectors · form-field-state | interactive-state.spec.ts: checks native FormItem’s readonly mode and visible read-only hint | CdpFormField → FormItem → local form draft |
+| FormField | date-picker | pristine | form/fields-selectors · date-picker | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | date-picker | dirty | form/fields-selectors · date-picker | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | date-picker | invalid | form/fields-selectors · form-field-validation | Chromium: rejects pristine values with configured custom rules and displays an error on this native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | date-picker | submission-lock | form/fields-selectors · state-controlled-response | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | date-picker | populated | form/fields-selectors · date-picker | Chromium: commits a changed native selection to this FormItem draft | CdpFormField → FormItem → local form draft |
+| FormField | date-picker | bounds | form/fields-selectors · date-picker | Chromium: verifies the actual FormItem selector bounds and disabled days | CdpFormField → FormItem → local form draft |
+| FormField | date-picker | opened | form/fields-selectors · date-picker | Chromium: opens and uses this selector from its native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | date-picker | canceled | form/fields-selectors · date-picker | Chromium: edits this native selector then cancels and verifies the existing value | CdpFormField → FormItem → local form draft |
+| FormField | time-picker | enabled | form/fields-selectors · form-field-state | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | time-picker | disabled | form/fields-selectors · form-field-state | interactive-state.spec.ts: checks the resulting field-level disabled state on the native form | CdpFormField → FormItem → local form draft |
+| FormField | time-picker | readonly | form/fields-selectors · form-field-state | interactive-state.spec.ts: checks native FormItem’s readonly mode and visible read-only hint | CdpFormField → FormItem → local form draft |
+| FormField | time-picker | pristine | form/fields-selectors · time-picker | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | time-picker | dirty | form/fields-selectors · time-picker | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | time-picker | invalid | form/fields-selectors · form-field-validation | Chromium: rejects pristine values with configured custom rules and displays an error on this native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | time-picker | submission-lock | form/fields-selectors · state-controlled-response | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | time-picker | populated | form/fields-selectors · time-picker | Chromium: commits a changed native selection to this FormItem draft | CdpFormField → FormItem → local form draft |
+| FormField | time-picker | bounds | form/fields-selectors · time-picker | Chromium: verifies the actual FormItem selector bounds and disabled days | CdpFormField → FormItem → local form draft |
+| FormField | time-picker | opened | form/fields-selectors · time-picker | Chromium: opens and uses this selector from its native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | time-picker | canceled | form/fields-selectors · time-picker | Chromium: edits this native selector then cancels and verifies the existing value | CdpFormField → FormItem → local form draft |
+| FormField | datetime-picker | enabled | form/fields-selectors · form-field-state | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | datetime-picker | disabled | form/fields-selectors · form-field-state | interactive-state.spec.ts: checks the resulting field-level disabled state on the native form | CdpFormField → FormItem → local form draft |
+| FormField | datetime-picker | readonly | form/fields-selectors · form-field-state | interactive-state.spec.ts: checks native FormItem’s readonly mode and visible read-only hint | CdpFormField → FormItem → local form draft |
+| FormField | datetime-picker | pristine | form/fields-selectors · datetime-picker | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | datetime-picker | dirty | form/fields-selectors · datetime-picker | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | datetime-picker | invalid | form/fields-selectors · form-field-validation | Chromium: rejects pristine values with configured custom rules and displays an error on this native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | datetime-picker | submission-lock | form/fields-selectors · state-controlled-response | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | datetime-picker | populated | form/fields-selectors · datetime-picker | Chromium: commits a changed native selection to this FormItem draft | CdpFormField → FormItem → local form draft |
+| FormField | datetime-picker | bounds | form/fields-selectors · datetime-picker | Chromium: verifies the actual FormItem selector bounds and disabled days | CdpFormField → FormItem → local form draft |
+| FormField | datetime-picker | opened | form/fields-selectors · datetime-picker | Chromium: opens and uses this selector from its native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | datetime-picker | canceled | form/fields-selectors · datetime-picker | Chromium: edits this native selector then cancels and verifies the existing value | CdpFormField → FormItem → local form draft |
+| FormField | color-picker | enabled | form/fields-selectors · form-field-state | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | color-picker | disabled | form/fields-selectors · form-field-state | interactive-state.spec.ts: checks the resulting field-level disabled state on the native form | CdpFormField → FormItem → local form draft |
+| FormField | color-picker | readonly | form/fields-selectors · form-field-state | interactive-state.spec.ts: checks native FormItem’s readonly mode and visible read-only hint | CdpFormField → FormItem → local form draft |
+| FormField | color-picker | pristine | form/fields-selectors · color-picker | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | color-picker | dirty | form/fields-selectors · color-picker | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | color-picker | invalid | form/fields-selectors · form-field-validation | Chromium: rejects pristine values with configured custom rules and displays an error on this native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | color-picker | submission-lock | form/fields-selectors · state-controlled-response | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | color-picker | populated | form/fields-selectors · color-picker | Chromium: commits a changed native selection to this FormItem draft | CdpFormField → FormItem → local form draft |
+| FormField | color-picker | opened | form/fields-selectors · color-picker | Chromium: opens and uses this selector from its native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | color-picker | canceled | form/fields-selectors · color-picker | Chromium: edits this native selector then cancels and verifies the existing value | CdpFormField → FormItem → local form draft |
+| FormField | color-picker | preset | form/fields-selectors · color-picker | Chromium: selects a native swatch within the actual color FormItem | CdpFormField → FormItem → local form draft |
+| FormField | slider | enabled | form/fields-direct · form-field-state | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | slider | disabled | form/fields-direct · form-field-state | interactive-state.spec.ts: checks the resulting field-level disabled state on the native form | CdpFormField → FormItem → local form draft |
+| FormField | slider | readonly | form/fields-direct · form-field-state | interactive-state.spec.ts: checks native FormItem’s readonly mode and visible read-only hint | CdpFormField → FormItem → local form draft |
+| FormField | slider | pristine | form/fields-direct · slider | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | slider | dirty | form/fields-direct · slider | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | slider | invalid | form/fields-direct · form-field-validation | Chromium: rejects pristine values with configured custom rules and displays an error on this native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | slider | submission-lock | form/fields-direct · state-controlled-response | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | slider | minimum | form/fields-direct · slider | Chromium: checks Form slider bounds and ordering, then drags each visible thumb | CdpFormField → FormItem → local form draft |
+| FormField | slider | maximum | form/fields-direct · slider | Chromium: End sets the native FormItem slider to its configured maximum | CdpFormField → FormItem → local form draft |
+| FormField | slider | step | form/fields-direct · slider | Chromium: checks Form slider bounds and ordering, then drags each visible thumb | CdpFormField → FormItem → local form draft |
+| FormField | slider | drag | form/fields-direct · slider | Chromium: checks Form slider bounds and ordering, then drags each visible thumb | CdpFormField → FormItem → local form draft |
+| FormField | range-slider | enabled | form/fields-direct · form-field-state | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | range-slider | disabled | form/fields-direct · form-field-state | interactive-state.spec.ts: checks the resulting field-level disabled state on the native form | CdpFormField → FormItem → local form draft |
+| FormField | range-slider | readonly | form/fields-direct · form-field-state | interactive-state.spec.ts: checks native FormItem’s readonly mode and visible read-only hint | CdpFormField → FormItem → local form draft |
+| FormField | range-slider | pristine | form/fields-direct · range-slider | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | range-slider | dirty | form/fields-direct · range-slider | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | range-slider | invalid | form/fields-direct · form-field-validation | Chromium: rejects pristine values with configured custom rules and displays an error on this native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | range-slider | submission-lock | form/fields-direct · state-controlled-response | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | range-slider | minimum | form/fields-direct · range-slider | Chromium: checks Form slider bounds and ordering, then drags each visible thumb | CdpFormField → FormItem → local form draft |
+| FormField | range-slider | maximum | form/fields-direct · range-slider | Chromium: End sets the native FormItem slider to its configured maximum | CdpFormField → FormItem → local form draft |
+| FormField | range-slider | step | form/fields-direct · range-slider | Chromium: checks Form slider bounds and ordering, then drags each visible thumb | CdpFormField → FormItem → local form draft |
+| FormField | range-slider | ordered | form/fields-direct · range-slider | Chromium: checks Form slider bounds and ordering, then drags each visible thumb | CdpFormField → FormItem → local form draft |
+| FormField | range-slider | drag | form/fields-direct · range-slider | Chromium: checks Form slider bounds and ordering, then drags each visible thumb | CdpFormField → FormItem → local form draft |
+| FormField | rate | enabled | form/fields-direct · form-field-state | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | rate | disabled | form/fields-direct · form-field-state | interactive-state.spec.ts: checks the resulting field-level disabled state on the native form | CdpFormField → FormItem → local form draft |
+| FormField | rate | readonly | form/fields-direct · form-field-state | interactive-state.spec.ts: checks native FormItem’s readonly mode and visible read-only hint | CdpFormField → FormItem → local form draft |
+| FormField | rate | pristine | form/fields-direct · rate | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | rate | dirty | form/fields-direct · rate | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | rate | invalid | form/fields-direct · form-field-validation | Chromium: rejects pristine values with configured custom rules and displays an error on this native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | rate | submission-lock | form/fields-direct · state-controlled-response | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | rate | empty | form/fields-direct · rate | Chromium: observes the native half-star value and exercises empty and full boundaries | CdpFormField → FormItem → local form draft |
+| FormField | rate | populated | form/fields-direct · rate | Chromium: observes the native half-star value and exercises empty and full boundaries | CdpFormField → FormItem → local form draft |
+| FormField | rate | maximum | form/fields-direct · rate | Chromium: observes the native half-star value and exercises empty and full boundaries | CdpFormField → FormItem → local form draft |
+| FormField | rate | half | form/fields-direct · rate | Chromium: observes the native half-star value and exercises empty and full boundaries | CdpFormField → FormItem → local form draft |
+| FormField | segmented | enabled | form/fields-direct · form-field-state | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | segmented | disabled | form/fields-direct · form-field-state | interactive-state.spec.ts: checks the resulting field-level disabled state on the native form | CdpFormField → FormItem → local form draft |
+| FormField | segmented | readonly | form/fields-direct · form-field-state | interactive-state.spec.ts: checks native FormItem’s readonly mode and visible read-only hint | CdpFormField → FormItem → local form draft |
+| FormField | segmented | pristine | form/fields-direct · segmented | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | segmented | dirty | form/fields-direct · segmented | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | segmented | invalid | form/fields-direct · form-field-validation | Chromium: rejects pristine values with configured custom rules and displays an error on this native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | segmented | submission-lock | form/fields-direct · state-controlled-response | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | segmented | populated | form/fields-direct · segmented | Chromium: exercises native FormItem choices including disabled and partially checked values | CdpFormField → FormItem → local form draft |
+| FormField | segmented | disabled-option | form/fields-direct · segmented | Chromium: exercises native FormItem choices including disabled and partially checked values | CdpFormField → FormItem → local form draft |
+| FormField | upload | enabled | form/fields-file · form-field-state | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | upload | disabled | form/fields-file · form-field-state | interactive-state.spec.ts: checks the resulting field-level disabled state on the native form | CdpFormField → FormItem → local form draft |
+| FormField | upload | readonly | form/fields-file · form-field-state | interactive-state.spec.ts: checks native FormItem’s readonly mode and visible read-only hint | CdpFormField → FormItem → local form draft |
+| FormField | upload | pristine | form/fields-file · upload | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | upload | dirty | form/fields-file · upload | Chromium: edits this native FormItem and successfully saves the group draft | CdpFormField → FormItem → local form draft |
+| FormField | upload | invalid | form/fields-file · form-field-validation | Chromium: rejects pristine values with configured custom rules and displays an error on this native FormItem | CdpFormField → FormItem → local form draft |
+| FormField | upload | submission-lock | form/fields-file · state-controlled-response | interactive-state.spec.ts: verifies pristine grouped fields and locks each item during real submission | CdpFormField → FormItem → local form draft |
+| FormField | upload | empty | form/fields-file · upload | Chromium: checks empty, invalid, multiple and removal states in the native Upload FormItem | CdpFormField → FormItem → local form draft |
+| FormField | upload | populated | form/fields-file · upload | Chromium: checks empty, invalid, multiple and removal states in the native Upload FormItem | CdpFormField → FormItem → local form draft |
+| FormField | upload | multiple | form/fields-file · upload | Chromium: checks empty, invalid, multiple and removal states in the native Upload FormItem | CdpFormField → FormItem → local form draft |
+| FormField | upload | invalid-type | form/fields-file · upload | Chromium: checks empty, invalid, multiple and removal states in the native Upload FormItem | CdpFormField → FormItem → local form draft |
+| FormField | upload | invalid-size | form/fields-file · upload | Chromium: checks empty, invalid, multiple and removal states in the native Upload FormItem | CdpFormField → FormItem → local form draft |
+| FormField | upload | invalid-count | form/fields-file · upload | editor-interactions.spec.ts: associates native count rule with the Upload FormItem | CdpFormField → FormItem → local form draft |
+| FormField | upload | remove | form/fields-file · upload | Chromium: checks empty, invalid, multiple and removal states in the native Upload FormItem | CdpFormField → FormItem → local form draft |
+| FormField | readonly | readonly | form/fields-file · form-field-state | interactive-state.spec.ts: checks native FormItem’s readonly mode and visible read-only hint | CdpFormField → FormItem → local form draft |
+| FormField | readonly | populated | form/fields-file · readonly | Chromium: verifies visible readonly content and the absence of an editable input | CdpFormField → FormItem → local form draft |
+
+### Non-applicable states
+
+| Scope | Kind | N/A states | Reason applicable to the listed pairs |
+|---|---|---|---|
+| Widget | readonly | enabled, disabled, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, disabled-option, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | readonly | unavailable | The production component has no matching business capability gate in this scenario. |
+| Widget | readonly | pending, success, error, retry, aborted, rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | readonly | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | readonly | readonly | The composition has no editable binding. Static content is inherently read-only. |
+| Widget | readonly | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| Widget | readonly | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | readonly | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | readonly-multiline | enabled, disabled, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, disabled-option, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | readonly-multiline | unavailable | The production component has no matching business capability gate in this scenario. |
+| Widget | readonly-multiline | pending, success, error, retry, aborted, rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | readonly-multiline | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | readonly-multiline | readonly | The composition has no editable binding. Static content is inherently read-only. |
+| Widget | readonly-multiline | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| Widget | readonly-multiline | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | readonly-multiline | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | readonly-collapse | unavailable | The production component has no matching business capability gate in this scenario. |
+| Widget | readonly-collapse | pending, success, error, retry, aborted, rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | readonly-collapse | concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, disabled-option, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | readonly-collapse | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | readonly-collapse | readonly | The composition has no editable binding. Static content is inherently read-only. |
+| Widget | readonly-collapse | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| Widget | readonly-collapse | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | readonly-collapse | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | copy-text | long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, disabled-option, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | copy-text | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | copy-text | readonly | The composition has no editable binding. Static content is inherently read-only. |
+| Widget | copy-text | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| Widget | copy-text | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | copy-text | rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | copy-text | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | secret | long, expanded, collapsed, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, disabled-option, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | secret | unavailable | The production component has no matching business capability gate in this scenario. |
+| Widget | secret | pending, success, error, retry, aborted, rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | secret | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | secret | readonly | The composition has no editable binding. Static content is inherently read-only. |
+| Widget | secret | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| Widget | secret | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | secret | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | status | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| Widget | status | populated, long, enabled, disabled, expanded, collapsed, concealed, revealed, remount, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, disabled-option, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | status | unavailable | The production component has no matching business capability gate in this scenario. |
+| Widget | status | pending, success, error, retry, aborted, rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | status | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | status | readonly | The composition has no editable binding. Static content is inherently read-only. |
+| Widget | status | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| Widget | status | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | status | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | tag | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| Widget | tag | populated, long, enabled, disabled, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, disabled-option, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | tag | unavailable | The production component has no matching business capability gate in this scenario. |
+| Widget | tag | pending, success, error, retry, aborted, rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | tag | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | tag | readonly | The composition has no editable binding. Static content is inherently read-only. |
+| Widget | tag | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| Widget | tag | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | tag | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | avatar | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| Widget | avatar | populated, long, enabled, disabled, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, disabled-option, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | avatar | unavailable | The production component has no matching business capability gate in this scenario. |
+| Widget | avatar | pending, success, error, retry, aborted, rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | avatar | readonly | The composition has no editable binding. Static content is inherently read-only. |
+| Widget | avatar | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| Widget | avatar | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | avatar | preview | The control has no matching image or preview surface. |
+| Widget | avatar | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | text | long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, disabled-option, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | text | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | text | rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | text | invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | text | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | textarea | long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, disabled-option, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | textarea | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | textarea | rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | textarea | invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | textarea | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | password | long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, disabled-option, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | password | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | password | rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | password | invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | password | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | number | long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, minimum, maximum, step, on, off, checked, unchecked, partial, disabled-option, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | number | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | number | rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | number | invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | number | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | stepper | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| Widget | stepper | long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, on, off, checked, unchecked, partial, disabled-option, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | stepper | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | stepper | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| Widget | stepper | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | stepper | rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | stepper | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | switch | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| Widget | switch | populated, long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, checked, unchecked, partial, disabled-option, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | switch | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | switch | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| Widget | switch | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | switch | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | checkbox | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| Widget | checkbox | populated, long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, partial, disabled-option, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | checkbox | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | checkbox | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| Widget | checkbox | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | checkbox | rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | checkbox | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | checkbox-group | long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | checkbox-group | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | checkbox-group | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | checkbox-group | rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | checkbox-group | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | radio-group | long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | radio-group | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | radio-group | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | radio-group | rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | radio-group | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | segmented | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| Widget | segmented | long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | segmented | pending, success, error, retry, aborted, rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | segmented | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | segmented | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| Widget | segmented | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | segmented | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | slider | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| Widget | slider | populated, long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, on, off, checked, unchecked, partial, disabled-option, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | slider | pending, success, error, retry, aborted, rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | slider | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | slider | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| Widget | slider | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | slider | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | range-slider | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| Widget | range-slider | populated, long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, on, off, checked, unchecked, partial, disabled-option, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | range-slider | pending, success, error, retry, aborted, rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | range-slider | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | range-slider | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| Widget | range-slider | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | range-slider | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | rate | long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, step, on, off, checked, unchecked, partial, disabled-option, drag, ordered, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | rate | pending, success, error, retry, aborted, rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | rate | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | rate | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| Widget | rate | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | rate | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | action-sheet | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| Widget | action-sheet | long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | action-sheet | pending, success, error, retry, aborted, rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | action-sheet | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | action-sheet | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | action-sheet | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | action-menu | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| Widget | action-menu | populated, long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, drag, ordered, half, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | action-menu | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | action-menu | readonly | The composition has no editable binding. Static content is inherently read-only. |
+| Widget | action-menu | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | action-menu | rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | action-menu | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | picker | long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | picker | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | picker | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | picker | rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | picker | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | duration | long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, drag, ordered, half, destructive, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | duration | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | duration | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | duration | rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | duration | disabled-option | Duration exposes primitive amounts and units with ID, label and multiplier. Its option contract has no disabled flag. |
+| Widget | duration | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | cascader | long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, drag, ordered, half, destructive, milliseconds, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | cascader | pending, success, error, retry, aborted, rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | cascader | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | cascader | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | cascader | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | tree-select | long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, drag, ordered, half, destructive, milliseconds, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | tree-select | pending, success, error, retry, aborted, rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | tree-select | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | tree-select | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | tree-select | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | calendar | long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, minimum, maximum, step, on, off, checked, unchecked, partial, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | calendar | pending, success, error, retry, aborted, rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | calendar | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | calendar | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | calendar | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | date-range | long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, minimum, maximum, step, on, off, checked, unchecked, partial, drag, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | date-range | pending, success, error, retry, aborted, rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | date-range | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | date-range | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | date-range | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | date-picker | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| Widget | date-picker | long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, minimum, maximum, step, on, off, checked, unchecked, partial, disabled-option, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | date-picker | pending, success, error, retry, aborted, rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | date-picker | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | date-picker | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | date-picker | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | time-picker | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| Widget | time-picker | long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, minimum, maximum, step, on, off, checked, unchecked, partial, disabled-option, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | time-picker | pending, success, error, retry, aborted, rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | time-picker | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | time-picker | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | time-picker | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | datetime-picker | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| Widget | datetime-picker | long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, minimum, maximum, step, on, off, checked, unchecked, partial, disabled-option, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | datetime-picker | pending, success, error, retry, aborted, rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | datetime-picker | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | datetime-picker | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | datetime-picker | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | color-picker | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| Widget | color-picker | long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, disabled-option, drag, ordered, half, destructive, milliseconds, empty-result, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | color-picker | pending, success, error, retry, aborted, rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | color-picker | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | color-picker | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | color-picker | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | file-picker | long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, disabled-option, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | file-picker | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | file-picker | opened | There is no independent native editor or confirmation for this scenario. |
+| Widget | file-picker | invalid, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | file-picker | rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | file-picker | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | file-upload | long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, disabled-option, drag, ordered, half, destructive, milliseconds, empty-result, preset, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | file-upload | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | file-upload | invalid | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | file-upload | rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | file-upload | invalid-count | The registered configuration only opens a single-file native chooser and exposes no configurable multi-file limit. |
+| Widget | file-upload | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | image-upload | long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, disabled-option, drag, ordered, half, destructive, milliseconds, empty-result, preset, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | image-upload | image, missing-image, image-loading, image-error, fallback | The control has no matching image or preview surface. |
+| Widget | image-upload | invalid | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | image-upload | rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | image-upload | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | avatar-upload | long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, disabled-option, drag, ordered, half, destructive, milliseconds, empty-result, preset, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | avatar-upload | image, missing-image, image-loading, image-error, fallback | The control has no matching image or preview surface. |
+| Widget | avatar-upload | invalid | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | avatar-upload | rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | avatar-upload | invalid-count | The registered configuration only opens a single-file native chooser and exposes no configurable multi-file limit. |
+| Widget | avatar-upload | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | navigation | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| Widget | navigation | populated, long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, disabled-option, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | navigation | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | navigation | readonly | The composition has no editable binding. Static content is inherently read-only. |
+| Widget | navigation | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| Widget | navigation | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | navigation | rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | navigation | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | external-link | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| Widget | external-link | populated, long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, disabled-option, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | external-link | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | external-link | readonly | The composition has no editable binding. Static content is inherently read-only. |
+| Widget | external-link | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| Widget | external-link | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | external-link | rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | external-link | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | action | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| Widget | action | populated, long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, disabled-option, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | action | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | action | readonly | The composition has no editable binding. Static content is inherently read-only. |
+| Widget | action | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| Widget | action | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | action | rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | action | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | confirm-action | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| Widget | confirm-action | populated, long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, disabled-option, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | confirm-action | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | confirm-action | readonly | The composition has no editable binding. Static content is inherently read-only. |
+| Widget | confirm-action | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | confirm-action | rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | confirm-action | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | danger-action | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| Widget | danger-action | populated, long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, disabled-option, drag, ordered, half, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | danger-action | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | danger-action | readonly | The composition has no editable binding. Static content is inherently read-only. |
+| Widget | danger-action | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | danger-action | rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | danger-action | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | download | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| Widget | download | populated, long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, disabled-option, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | download | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | download | readonly | The composition has no editable binding. Static content is inherently read-only. |
+| Widget | download | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| Widget | download | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | download | rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | download | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | share | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| Widget | share | populated, long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, disabled-option, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | share | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | share | readonly | The composition has no editable binding. Static content is inherently read-only. |
+| Widget | share | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| Widget | share | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | share | rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | share | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | swipe-navigation | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| Widget | swipe-navigation | populated, long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | swipe-navigation | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | swipe-navigation | readonly | The composition has no editable binding. Static content is inherently read-only. |
+| Widget | swipe-navigation | opened | There is no independent native editor or confirmation for this scenario. |
+| Widget | swipe-navigation | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | swipe-navigation | rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | swipe-avatar | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| Widget | swipe-avatar | populated, long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | swipe-avatar | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | swipe-avatar | readonly | The composition has no editable binding. Static content is inherently read-only. |
+| Widget | swipe-avatar | opened | There is no independent native editor or confirmation for this scenario. |
+| Widget | swipe-avatar | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | swipe-avatar | rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | swipe-status | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| Widget | swipe-status | populated, long, expanded, collapsed, concealed, revealed, remount, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | swipe-status | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | swipe-status | readonly | The composition has no editable binding. Static content is inherently read-only. |
+| Widget | swipe-status | opened | There is no independent native editor or confirmation for this scenario. |
+| Widget | swipe-status | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | swipe-status | rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | swipe-action | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| Widget | swipe-action | populated, long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, pristine, dirty, readonly-fields, disabled-fields, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | swipe-action | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | swipe-action | readonly | The composition has no editable binding. Static content is inherently read-only. |
+| Widget | swipe-action | opened | There is no independent native editor or confirmation for this scenario. |
+| Widget | swipe-action | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | swipe-action | rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | form-dialog | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| Widget | form-dialog | populated, long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, disabled-option, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove, back-guard | This state belongs to a different interaction or value capability. |
+| Widget | form-dialog | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | form-dialog | readonly | The composition has no editable binding. Static content is inherently read-only. |
+| Widget | form-dialog | rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | form-dialog | invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | form-dialog | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | form-page | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| Widget | form-page | populated, long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, disabled-option, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove | This state belongs to a different interaction or value capability. |
+| Widget | form-page | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | form-page | readonly | The composition has no editable binding. Static content is inherently read-only. |
+| Widget | form-page | rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | form-page | invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| Widget | form-page | swipe-closed, swipe-open, keyboard | The component has no separate SwipeCell action entry. General native keyboard coverage remains applicable. |
+| Widget | swipe-form-page | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| Widget | swipe-form-page | populated, long, expanded, collapsed, concealed, revealed, remount, neutral, success-tone, warning, error-tone, tag-themes, single, multiple, note-placement, label-placement, max-length, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, drag, ordered, half, destructive, milliseconds, empty-result, preset, remove | This state belongs to a different interaction or value capability. |
+| Widget | swipe-form-page | image, missing-image, image-loading, image-error, fallback, preview | The control has no matching image or preview surface. |
+| Widget | swipe-form-page | readonly | The composition has no editable binding. Static content is inherently read-only. |
+| Widget | swipe-form-page | rollback | This family scenario uses local state or owns no matching async outcome. |
+| Widget | swipe-form-page | invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| FormField | text | concealed, bounds, minimum, maximum, step, on, off, checked, unchecked, disabled-option, partial, multiple, empty-result, ordered, preset, drag, half, remove | This state belongs to a different interaction or value capability. |
+| FormField | text | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| FormField | text | invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| FormField | textarea | concealed, bounds, minimum, maximum, step, on, off, checked, unchecked, disabled-option, partial, multiple, empty-result, ordered, preset, drag, half, remove | This state belongs to a different interaction or value capability. |
+| FormField | textarea | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| FormField | textarea | invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| FormField | password | bounds, minimum, maximum, step, on, off, checked, unchecked, disabled-option, partial, multiple, empty-result, ordered, preset, drag, half, remove | This state belongs to a different interaction or value capability. |
+| FormField | password | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| FormField | password | invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| FormField | number | max-length, concealed, minimum, maximum, step, on, off, checked, unchecked, disabled-option, partial, multiple, empty-result, ordered, preset, drag, half, remove | This state belongs to a different interaction or value capability. |
+| FormField | number | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| FormField | number | invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| FormField | stepper | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| FormField | stepper | populated, max-length, concealed, bounds, on, off, checked, unchecked, disabled-option, partial, multiple, empty-result, ordered, preset, drag, half, remove | This state belongs to a different interaction or value capability. |
+| FormField | stepper | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| FormField | stepper | invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| FormField | switch | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| FormField | switch | populated, max-length, concealed, bounds, minimum, maximum, step, checked, unchecked, disabled-option, partial, multiple, empty-result, ordered, preset, drag, half, remove | This state belongs to a different interaction or value capability. |
+| FormField | switch | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| FormField | switch | invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| FormField | checkbox | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| FormField | checkbox | populated, max-length, concealed, bounds, minimum, maximum, step, on, off, disabled-option, partial, multiple, empty-result, ordered, preset, drag, half, remove | This state belongs to a different interaction or value capability. |
+| FormField | checkbox | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| FormField | checkbox | invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| FormField | radio-group | max-length, concealed, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, multiple, empty-result, ordered, preset, drag, half, remove | This state belongs to a different interaction or value capability. |
+| FormField | radio-group | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| FormField | radio-group | invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| FormField | checkbox-group | max-length, concealed, bounds, minimum, maximum, step, on, off, checked, unchecked, multiple, empty-result, ordered, preset, drag, half, remove | This state belongs to a different interaction or value capability. |
+| FormField | checkbox-group | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| FormField | checkbox-group | invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| FormField | picker | max-length, concealed, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, empty-result, ordered, preset, drag, half, remove | This state belongs to a different interaction or value capability. |
+| FormField | picker | invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| FormField | cascader | max-length, concealed, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, multiple, ordered, preset, drag, half, remove | This state belongs to a different interaction or value capability. |
+| FormField | cascader | invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| FormField | tree-select | max-length, concealed, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, multiple, ordered, preset, drag, half, remove | This state belongs to a different interaction or value capability. |
+| FormField | tree-select | invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| FormField | calendar | max-length, concealed, minimum, maximum, step, on, off, checked, unchecked, disabled-option, partial, multiple, empty-result, ordered, preset, drag, half, remove | This state belongs to a different interaction or value capability. |
+| FormField | calendar | invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| FormField | date-range | max-length, concealed, minimum, maximum, step, on, off, checked, unchecked, disabled-option, partial, multiple, empty-result, preset, drag, half, remove | This state belongs to a different interaction or value capability. |
+| FormField | date-range | invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| FormField | date-picker | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| FormField | date-picker | max-length, concealed, minimum, maximum, step, on, off, checked, unchecked, disabled-option, partial, multiple, empty-result, ordered, preset, drag, half, remove | This state belongs to a different interaction or value capability. |
+| FormField | date-picker | invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| FormField | time-picker | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| FormField | time-picker | max-length, concealed, minimum, maximum, step, on, off, checked, unchecked, disabled-option, partial, multiple, empty-result, ordered, preset, drag, half, remove | This state belongs to a different interaction or value capability. |
+| FormField | time-picker | invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| FormField | datetime-picker | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| FormField | datetime-picker | max-length, concealed, minimum, maximum, step, on, off, checked, unchecked, disabled-option, partial, multiple, empty-result, ordered, preset, drag, half, remove | This state belongs to a different interaction or value capability. |
+| FormField | datetime-picker | invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| FormField | color-picker | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| FormField | color-picker | max-length, concealed, bounds, minimum, maximum, step, on, off, checked, unchecked, disabled-option, partial, multiple, empty-result, ordered, drag, half, remove | This state belongs to a different interaction or value capability. |
+| FormField | color-picker | invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| FormField | slider | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| FormField | slider | populated, max-length, concealed, bounds, on, off, checked, unchecked, disabled-option, partial, multiple, empty-result, ordered, preset, half, remove | This state belongs to a different interaction or value capability. |
+| FormField | slider | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| FormField | slider | invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| FormField | range-slider | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| FormField | range-slider | populated, max-length, concealed, bounds, on, off, checked, unchecked, disabled-option, partial, multiple, empty-result, preset, half, remove | This state belongs to a different interaction or value capability. |
+| FormField | range-slider | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| FormField | range-slider | invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| FormField | rate | max-length, concealed, bounds, minimum, step, on, off, checked, unchecked, disabled-option, partial, multiple, empty-result, ordered, preset, drag, remove | This state belongs to a different interaction or value capability. |
+| FormField | rate | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| FormField | rate | invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| FormField | segmented | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| FormField | segmented | max-length, concealed, bounds, minimum, maximum, step, on, off, checked, unchecked, partial, multiple, empty-result, ordered, preset, drag, half, remove | This state belongs to a different interaction or value capability. |
+| FormField | segmented | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| FormField | segmented | invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| FormField | upload | max-length, concealed, bounds, minimum, maximum, step, on, off, checked, unchecked, disabled-option, partial, empty-result, ordered, preset, drag, half | This state belongs to a different interaction or value capability. |
+| FormField | upload | opened, canceled | There is no independent native editor or confirmation for this scenario. |
+| FormField | readonly | enabled, disabled, pristine, dirty, submission-lock, max-length, concealed, bounds, minimum, maximum, step, on, off, checked, unchecked, disabled-option, partial, multiple, empty-result, ordered, preset, drag, half, remove | This state belongs to a different interaction or value capability. |
+| FormField | readonly | invalid, invalid-type, invalid-size, invalid-count | The corresponding rejected value or constraint lies outside the configured control capability. |
+| FormField | readonly | empty | A Boolean, numeric bound, selected option, or command supplies this scenario’s meaningful initial state. |
+| FormField | readonly | opened, canceled | There is no independent native editor or confirmation for this scenario. |

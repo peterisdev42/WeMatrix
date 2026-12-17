@@ -186,6 +186,8 @@ function dragEnd(next: number | number[], event: TouchEvent) {
 <style scoped>
 .cdp-form-slider {
     display: grid;
+    width: 100%;
+    min-width: 0;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: 12px;

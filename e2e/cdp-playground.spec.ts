@@ -71,7 +71,7 @@ test('retains the debug entry, seven categories, canonical links and multilevel 
     await expect(page).toHaveURL(/section=category&scenario=information$/)
     await page.getByRole('button', { name: 'Tags', exact: true }).click()
     await expect(page).toHaveURL(/section=family&scenario=tag$/)
-    await expect(page.getByRole('button', { name: 'Reset example' })).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Reset example' })).toBeVisible()
     for (const target of [/section=category&scenario=information$/, /section=widgets$/, /widgets$/, /setting\/debug$/]) {
         await page.getByRole('button', { name: 'Back', exact: true }).click()
         await expect(page).toHaveURL(target)
@@ -234,11 +234,16 @@ test('demonstrates Input cancel, invalid numbers and shared write failure with p
     await cancel.click()
     await password.getByRole('button').click()
     await expect(input).toHaveValue('demo-password')
+    await input.fill('X')
+    await confirm.click()
+    await expect(dialog.getByRole('alert')).toHaveText('Enter at least two characters')
+    await expect(input).toHaveAttribute('aria-invalid', 'true')
     await cancel.click()
 
     const number = page.getByTestId('cdp-number')
     await number.getByRole('button').click()
     await expect(input).toHaveAttribute('type', 'number')
+    await expect(input).toHaveValue('8')
     await input.fill('11')
     await confirm.click()
     await expect(dialog.getByRole('alert')).toBeVisible()
@@ -376,6 +381,77 @@ test('uses native Calendar and group options with the keyboard and restores row 
     await expect(row).not.toContainText('Automatic')
     const multi = page.getByTestId('cdp-checkbox-group-multiple')
     await expect(multi).toContainText('Automatic, Manual')
+})
+
+test('changes the real read-only Cell, multiline description and Collapse content from the family controller', async ({ page }) => {
+    await open(page, 'family', 'read-only')
+    const note = page.getByTestId('cdp-readonly').locator('.t-cell__note')
+    const multiline = page.getByTestId('cdp-readonly-multiline').locator('.t-cell__description')
+    const collapse = page.getByTestId('cdp-readonly-collapse')
+    const header = collapse.getByRole('button')
+    await header.press('Enter')
+    const details = collapse.locator('.t-collapse-panel__content p')
+    const values = [note, multiline, details]
+    for (const value of values) await expect(value).toHaveText(/\S/u)
+    const initialNote = await note.textContent()
+    const select = async (option: string) => {
+        await page.getByTestId('state-content-control').getByRole('button').click()
+        await page.locator('.t-action-sheet:visible').getByRole('button', { name: option, exact: true }).click()
+    }
+    await select('Empty content')
+    await expect(note).toHaveCount(0)
+    await expect(multiline).toHaveCount(0)
+    await expect(details).toHaveText('')
+    await select('Long text')
+    for (const value of values) await expect(value).toContainText('A long Widget title for testing wrapping')
+    await page.getByRole('button', { name: 'Reset example' }).click()
+    await expect(note).toHaveText(initialNote ?? '')
+    await expect(header).toHaveAttribute('aria-expanded', 'false')
+})
+
+test('opens genuinely empty Cascader and TreeSelect option sources and leaves no committed path', async ({ page }) => {
+    for (const kind of ['cascader', 'tree-select']) {
+        await open(page, 'family', kind)
+        const row = page.getByTestId('cdp-' + kind + '-no-options')
+        const opener = row.getByRole('button', { name: 'No choices available', exact: true })
+        await opener.press('Enter')
+        const panel = kind === 'cascader' ? page.locator('.t-cascader:visible') : page.locator('.cdp-selector:visible')
+        await expect(panel).toBeVisible()
+        await expect(panel.locator('.t-radio, .t-tree-select__item, .t-tree-select__radio-item')).toHaveCount(0)
+        await panel.press('Escape')
+        await expect(panel).toBeHidden()
+        await expect(opener).toBeFocused()
+        await expect(row.locator('.t-cell__note')).toHaveCount(0)
+    }
+})
+
+test('rejects disabled native wheel and tree options without replacing the committed selection', async ({ page }) => {
+    await open(page, 'family', 'picker')
+    const pickerRow = page.getByTestId('cdp-picker')
+    await pickerRow.getByRole('button').click()
+    const wheel = page.locator('.t-picker:visible')
+    const disabledWheel = wheel.locator('.t-picker-item__item--disabled').filter({ hasText: 'Unavailable' })
+    await expect(disabledWheel).toBeVisible()
+    await disabledWheel.dispatchEvent('pointerup', { pointerType: 'mouse', button: 0 })
+    await wheel.getByRole('button', { name: 'Confirm', exact: true }).click()
+    await expect(pickerRow.locator('.t-cell__note')).toHaveText('Automatic')
+
+    for (const kind of ['cascader', 'tree-select']) {
+        await open(page, 'family', kind)
+        const row = page.getByTestId('cdp-' + kind)
+        const note = row.locator('.t-cell__note')
+        const initial = await note.textContent()
+        await row.getByRole('button').click()
+        const panel = kind === 'cascader' ? page.locator('.t-cascader:visible') : page.locator('.cdp-selector:visible')
+        if (kind === 'cascader') await panel.locator('.t-cascader__step').getByText('Team', { exact: true }).click()
+        await panel.getByText('Operations', { exact: true }).first().click()
+        const disabledNode = panel.getByText('Planning', { exact: true })
+        await expect(disabledNode).toBeVisible()
+        await disabledNode.dispatchEvent('click')
+        await expect(panel).toBeVisible()
+        await panel.press('Escape')
+        await expect(note).toHaveText(initial ?? '')
+    }
 })
 
 test('commits each native Slider and both RangeSlider handles once per release', async ({ page }) => {
@@ -570,7 +646,7 @@ test('keeps the registered control and Collapse Skeleton heights equal to their 
 test('operates each native selector from its FormItem before saving the standalone draft', async ({ page }) => {
     await open(page, 'form', 'fields-direct')
     const form = page.locator('.t-form')
-    await expect(form.locator('.t-form__item')).toHaveCount(9)
+    await expect(form.locator('.t-form__item')).toHaveCount(11)
     const slider = form.getByRole('slider', { name: 'Slider', exact: true })
     await slider.press('End')
     await expect(slider).toHaveAttribute('aria-valuenow', '100')
@@ -584,7 +660,7 @@ test('operates each native selector from its FormItem before saving the standalo
     await page.getByRole('button', { name: 'Save', exact: true }).click()
     await expect(page).toHaveURL(/scenario=field-catalog$/)
     await open(page, 'form', 'fields-selectors')
-    await expect(form.locator('.t-form__item')).toHaveCount(10)
+    await expect(form.locator('.t-form__item')).toHaveCount(17)
     const cases = [
         ['Picker', '.t-picker:visible', 'Confirm'],
         ['Tree select', '.cdp-selector:visible', 'Confirm'],
@@ -625,6 +701,276 @@ test('validates a cross-field rule in native Form before leaving the page', asyn
     await page.locator('input[name=number]').fill('30')
     await save.click()
     await expect(page).toHaveURL(/scenario=validation-submit$/)
+})
+
+test('changes each native Form selector and commits the resulting standalone draft', async ({ page }) => {
+    await open(page, 'form', 'fields-selectors')
+    const form = page.locator('.t-form')
+    const wheel = page.locator('.t-picker:visible')
+    const calendar = page.locator('.t-calendar:visible')
+    const procedure = [
+        ['Picker', wheel, () => wheel.locator('.t-picker-item__item').filter({ hasText: 'Manual' }).press('Enter')],
+        [
+            'Cascader',
+            page.locator('.t-cascader:visible'),
+            async () => {
+                const panel = page.locator('.t-cascader:visible')
+                await panel.locator('.t-cascader__step').getByText('Team', { exact: true }).click()
+                await panel.getByText('Operations', { exact: true }).first().click()
+            },
+        ],
+        ['Tree select', page.locator('.cdp-selector:visible'), () => page.locator('.cdp-selector:visible').getByText('Operations', { exact: true }).click()],
+        ['Calendar', calendar, () => calendar.getByRole('button', { name: '12', exact: true }).first().press('Enter')],
+        [
+            'Date range',
+            calendar,
+            async () => {
+                for (const day of ['12', '15']) await calendar.getByRole('button', { name: day, exact: true }).first().press('Enter')
+            },
+        ],
+        ['Date picker', wheel, () => wheel.locator('.t-picker-item__group').last().locator('.t-picker-item__item').filter({ hasText: /^12\D/u }).press('Enter')],
+        ['Time picker', wheel, () => wheel.locator('.t-picker-item__group').first().locator('.t-picker-item__item').filter({ hasText: /^11\D/u }).press('Enter')],
+        ['Date and time', wheel, () => wheel.locator('.t-picker-item__group').nth(2).locator('.t-picker-item__item').filter({ hasText: /^12\D/u }).press('Enter')],
+        ['Color', page.locator('.cdp-selector:visible'), () => page.locator('.cdp-selector:visible .t-color-picker__swatches-item').nth(1).click()],
+    ] as const
+    for (const [field, panel, select] of procedure) {
+        const opener = form.getByRole('button', { name: new RegExp('^' + field + ' ') })
+        const initial = await opener.textContent()
+        await opener.press('Enter')
+        await select()
+        if (field !== 'Cascader') await panel.getByRole('button', { name: 'Confirm', exact: true }).click()
+        await expect(panel).toBeHidden()
+        await expect(opener).not.toHaveText(initial?.trim() ?? '')
+    }
+    await page.getByRole('button', { name: 'Save', exact: true }).click()
+    await expect(page).toHaveURL(/scenario=field-catalog$/)
+})
+
+test('edits native boolean and choice FormItems and enforces disabled choices', async ({ page }) => {
+    await open(page, 'form', 'fields-direct')
+    const form = page.locator('.t-form')
+    const toggle = form.getByRole('switch', { name: 'Enabled', exact: true })
+    const optIn = form.getByRole('checkbox', { name: 'Opt in', exact: true })
+    await expect(toggle).toHaveAttribute('aria-checked', 'true')
+    await expect(optIn).toHaveAttribute('aria-checked', 'false')
+    await toggle.press('Space')
+    await optIn.press('Space')
+    await expect(toggle).toHaveAttribute('aria-checked', 'false')
+    await expect(optIn).toHaveAttribute('aria-checked', 'true')
+
+    const radioField = form.locator('.t-form__item').filter({ has: page.getByText('Radio', { exact: true }) })
+    const radio = radioField.getByRole('radio', { name: 'Manual', exact: true })
+    await expect(radioField.getByRole('radio', { name: 'Unavailable', exact: true })).toBeDisabled()
+    await radio.press('Enter')
+    await expect(radio).toBeChecked()
+    const checkboxField = form.locator('.t-form__item').filter({ has: page.getByText('Checkbox group', { exact: true }) })
+    const groupOption = checkboxField.getByRole('checkbox', { name: 'Automatic', exact: true })
+    const blockedGroupOption = checkboxField.getByRole('checkbox', { name: 'Unavailable', exact: true })
+    await expect(checkboxField.getByRole('checkbox', { name: 'Manual', exact: true })).toHaveAttribute('aria-checked', 'true')
+    await expect(groupOption).toHaveAttribute('aria-checked', 'false')
+    await blockedGroupOption.dispatchEvent('click')
+    await expect(blockedGroupOption).toHaveAttribute('aria-checked', 'false')
+    await groupOption.press('Space')
+    await expect(groupOption).toHaveAttribute('aria-checked', 'true')
+
+    const segments = form.locator('.t-segmented')
+    await segments.press('ArrowLeft')
+    await expect(segments.locator('.t-segmented__item--active')).toHaveText('Automatic')
+    const blockedSegment = segments.locator('.t-segmented__item--disabled').filter({ hasText: 'Unavailable' })
+    await blockedSegment.scrollIntoViewIfNeeded()
+    const bounds = await blockedSegment.boundingBox()
+    if (!bounds) throw new Error('Missing disabled native segment')
+    await page.mouse.click(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2)
+    await expect(segments.locator('.t-segmented__item--active')).toHaveText('Automatic')
+    const rating = form.getByRole('slider', { name: 'Half-star rating', exact: true })
+    await expect(rating).toHaveAttribute('aria-valuenow', '2.5')
+    await rating.press('ArrowUp')
+    await expect(rating).toHaveAttribute('aria-valuenow', '3')
+    await rating.press('Home')
+    await expect(rating).toHaveAttribute('aria-valuenow', '0')
+    await rating.press('End')
+    await expect(rating).toHaveAttribute('aria-valuenow', '4')
+    await page.getByRole('button', { name: 'Save', exact: true }).click()
+    await expect(page).toHaveURL(/scenario=field-catalog$/)
+})
+
+test('opens empty and unavailable choice sources in the actual grouped FormFields without writing a default', async ({ page }) => {
+    await open(page, 'form', 'fields-direct')
+    const form = page.locator('.t-form')
+    const field = (name: string) => form.locator('.t-form__item').filter({ has: page.getByText(name, { exact: true }) })
+    await expect(field('No radio option selected').locator('input:checked')).toHaveCount(0)
+    const emptyChecks = field('No checkbox option selected').getByRole('checkbox')
+    await expect(emptyChecks).toHaveCount(3)
+    for (const option of await emptyChecks.all()) await expect(option).toHaveAttribute('aria-checked', 'false')
+
+    await open(page, 'form', 'fields-selectors')
+    const emptySelectors = [
+        ['No picker option selected', '.t-picker:visible', false],
+        ['Empty cascader', '.t-cascader:visible', false],
+        ['No Cascader choices', '.t-cascader:visible', true],
+        ['No tree node selected', '.cdp-selector:visible', false],
+        ['No TreeSelect choices', '.cdp-selector:visible', true],
+        ['No date selected', '.t-calendar:visible', false],
+        ['No date range selected', '.t-calendar:visible', false],
+    ] as const
+    for (const [label, selector, noOptions] of emptySelectors) {
+        const opener = field(label).getByRole('button')
+        await expect(opener).toHaveText('Choose')
+        await opener.press('Enter')
+        const panel = page.locator(selector)
+        await expect(panel).toBeVisible()
+        if (noOptions) await expect(panel.locator('.t-radio, .t-tree-select__item, .t-tree-select__radio-item')).toHaveCount(0)
+        if (selector.includes('calendar')) await expect(panel.getByRole('button', { name: 'Confirm', exact: true })).toBeDisabled()
+        if (selector.includes('picker')) await panel.getByRole('button', { name: 'Cancel', exact: true }).click()
+        else await panel.press('Escape')
+        await expect(panel).toBeHidden()
+        await expect(opener).toHaveText('Choose')
+    }
+    const multiple = field('Two columns').getByRole('button')
+    await multiple.press('Enter')
+    await expect(page.locator('.t-picker:visible .t-picker-item__group')).toHaveCount(2)
+})
+
+test('enforces native Form Stepper and slider bounds, ordering, step and drag', async ({ page }) => {
+    await open(page, 'form', 'fields-input')
+    const stepper = page.locator('.t-form .t-stepper')
+    const quantity = stepper.locator('input')
+    await expect(quantity).toHaveValue('2')
+    await stepper.locator('.t-stepper__minus').click()
+    await expect(quantity).toHaveValue('0')
+    for (const next of ['2', '4', '6', '8', '10']) {
+        await stepper.locator('.t-stepper__plus').click()
+        await expect(quantity).toHaveValue(next)
+    }
+    await stepper.locator('.t-stepper__plus').dispatchEvent('click')
+    await expect(quantity).toHaveValue('10')
+
+    await open(page, 'form', 'fields-direct')
+    const form = page.locator('.t-form')
+    const slider = form.getByRole('slider', { name: 'Slider', exact: true })
+    const lower = form.getByRole('slider', { name: 'Range slider 1', exact: true })
+    const upper = form.getByRole('slider', { name: 'Range slider 2', exact: true })
+    await slider.press('Home')
+    await expect(slider).toHaveAttribute('aria-valuenow', '0')
+    await slider.press('ArrowRight')
+    await expect(slider).toHaveAttribute('aria-valuenow', '5')
+    await lower.press('End')
+    await expect(lower).toHaveAttribute('aria-valuenow', '60')
+    await expect(upper).toHaveAttribute('aria-valuemin', '60')
+    await lower.press('Home')
+    await expect(lower).toHaveAttribute('aria-valuenow', '0')
+    await lower.press('ArrowRight')
+    await expect(lower).toHaveAttribute('aria-valuenow', '5')
+    for (const thumb of [slider, lower, upper]) {
+        const previous = Number(await thumb.getAttribute('aria-valuenow'))
+        await thumb.scrollIntoViewIfNeeded()
+        const bounds = await thumb.boundingBox()
+        if (!bounds) throw new Error('Missing real slider thumb')
+        await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2)
+        await page.mouse.down()
+        await page.mouse.move(bounds.x + bounds.width / 2 + 40, bounds.y + bounds.height / 2, { steps: 5 })
+        await page.mouse.up()
+        await expect.poll(async () => Number(await thumb.getAttribute('aria-valuenow'))).toBeGreaterThan(previous)
+    }
+    await page.getByRole('button', { name: 'Save', exact: true }).click()
+    await expect(page).toHaveURL(/scenario=field-catalog$/)
+})
+
+test('leaves an empty Upload FormItem unchanged on type and size errors, then selects and removes files', async ({ page }) => {
+    await open(page, 'form', 'fields-file')
+    const form = page.locator('.t-form')
+    const file = form.locator('.t-upload input[type=file]')
+    const remove = form.locator('.t-upload__delete-btn, .t-upload__list-item-delete')
+    await expect(remove).toHaveCount(0)
+    await file.setInputFiles({ name: 'wrong.txt', mimeType: 'text/plain', buffer: Buffer.from('sample') })
+    await expect(form.getByRole('alert')).toHaveText('The selected file cannot be added')
+    await expect(remove).toHaveCount(0)
+    await file.setInputFiles({ name: 'large.png', mimeType: 'image/png', buffer: Buffer.alloc(100_001) })
+    await expect(form.getByRole('alert')).toHaveText('The selected file exceeds the size limit')
+    await expect(remove).toHaveCount(0)
+    const images = ['first.png', 'second.png'].map((name) => ({ name, mimeType: 'image/png', buffer: Buffer.from('sample') }))
+    await file.setInputFiles(images)
+    await expect(remove).toHaveCount(2)
+    await remove.last().click()
+    await expect(remove).toHaveCount(1)
+    await page.getByRole('button', { name: 'Save', exact: true }).click()
+    await expect(page).toHaveURL(/scenario=field-catalog$/)
+})
+
+test('respects native Form selector limits and cancels edited date, time and color drafts', async ({ page }) => {
+    await open(page, 'form', 'fields-selectors')
+    const form = page.locator('.t-form')
+    const field = (label: string) => form.getByRole('button', { name: new RegExp('^' + label + ' ') })
+    for (const [label, selector, disabledClass] of [
+        ['Picker', '.t-picker:visible', '.t-picker-item__item--disabled'],
+        ['Cascader', '.t-cascader:visible', '.t-radio__title--disabled'],
+        ['Tree select', '.cdp-selector:visible', '.t-tree-select__item--disabled, .t-side-bar-item--disabled'],
+        ['Calendar', '.t-calendar:visible', '.t-calendar__dates-item[aria-disabled=true]'],
+        ['Date range', '.t-calendar:visible', '.t-calendar__dates-item[aria-disabled=true]'],
+    ] as const) {
+        const opener = field(label)
+        const prior = (await opener.textContent())?.trim()
+        await opener.press('Enter')
+        const panel = page.locator(selector)
+        if (label === 'Cascader') await panel.locator('.t-cascader__step').getByText('Team', { exact: true }).click()
+        const blocked = panel.locator(disabledClass).first()
+        await expect(blocked).toBeVisible()
+        await blocked.dispatchEvent('click')
+        await expect(panel).toBeVisible()
+        if (label === 'Picker') await panel.getByRole('button', { name: 'Cancel', exact: true }).click()
+        else await panel.press('Escape')
+        await expect(opener).toHaveText(prior ?? '')
+    }
+
+    const wheel = page.locator('.t-picker:visible')
+    const column = (index: number) => wheel.locator('.t-picker-item__group').nth(index).locator('.t-picker-item__item')
+    for (const [label, count, check] of [
+        [
+            'Date picker',
+            13,
+            async () => {
+                await expect(column(2).first()).toContainText(/^0?8\D/u)
+                await expect(column(2).last()).toContainText(/^20\D/u)
+                await column(2).first().press('Enter')
+            },
+        ],
+        [
+            'Time picker',
+            24,
+            async () => {
+                await expect(column(0).first()).toContainText(/^0\D/u)
+                await expect(column(0).last()).toContainText(/^23\D/u)
+                await expect(column(1)).toHaveCount(60)
+                await expect(column(1).last()).toContainText(/^59\D/u)
+                await column(0).first().press('Enter')
+            },
+        ],
+        [
+            'Date and time',
+            13,
+            async () => {
+                await column(2).first().press('Enter')
+                await expect(column(3).first()).toContainText(/^0?9\D/u)
+                await column(3).first().press('Enter')
+                await expect(column(4).first()).toContainText(/^15\D/u)
+            },
+        ],
+    ] as const) {
+        const opener = field(label)
+        const prior = (await opener.textContent())?.trim()
+        await opener.press('Enter')
+        await expect(column(label === 'Time picker' ? 0 : 2)).toHaveCount(count)
+        await check()
+        await wheel.getByRole('button', { name: 'Cancel', exact: true }).click()
+        await expect(opener).toHaveText(prior ?? '')
+    }
+    const color = field('Color')
+    const priorColor = (await color.textContent())?.trim()
+    await color.press('Enter')
+    const palette = page.locator('.cdp-selector:visible')
+    await palette.locator('.t-color-picker__swatches-item').nth(1).click()
+    await palette.getByRole('button', { name: 'Cancel', exact: true }).click()
+    await expect(color).toHaveText(priorColor ?? '')
 })
 
 test('prompts before leaving dirty Form data and retains drafts on cancel', async ({ page }) => {
@@ -709,6 +1055,7 @@ test('displays real waiting, failed, and successful operations with explicit moc
 test('opens registered SwipeCell actions with touch and closes a canceled gesture', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 844 })
     await open(page, 'runtime', 'swipe-gesture')
+    await page.getByTestId('state-disable-swipe-action').getByRole('switch').press('Space')
     const kinds = ['swipe-navigation', 'swipe-avatar', 'swipe-status', 'swipe-action', 'swipe-form-page']
     for (const kind of kinds) {
         const row = page.getByTestId('cdp-' + kind)
@@ -733,6 +1080,11 @@ test('opens registered SwipeCell actions with touch and closes a canceled gestur
                 }),
             )
             .toBe(true)
+        const disabled = row.getByRole('button', { name: kind === 'swipe-status' ? 'Disabled' : 'Delete example', exact: true })
+        await expect(disabled).toBeVisible()
+        await expect(disabled).toBeDisabled()
+        await disabled.dispatchEvent('click')
+        await expect(action).toBeVisible()
         await action.click()
         await expect(row.getByRole('button', { name: 'Run example action' })).toHaveCount(0)
         await expect(page).toHaveURL(/section=family&scenario=swipe-cell$/)
@@ -767,6 +1119,32 @@ test('requires confirmation for a dangerous swipe operation', async ({ page }) =
     await dialog.getByRole('button', { name: 'Confirm', exact: true }).click()
     await expect(page.locator('.t-toast').getByRole('status')).toHaveText('Done')
     await expect(row.getByRole('status')).toHaveCount(0)
+})
+
+test('presents all four SwipeCell tones and opens equivalent keyboard actions for every registered swipe row', async ({ page }) => {
+    await open(page, 'family', 'swipe-cell')
+    const tones = [
+        ['cdp-swipe-status-neutral', 'Unknown'],
+        ['cdp-swipe-status', 'Available'],
+        ['cdp-swipe-status-warning', 'Needs review'],
+        ['cdp-swipe-status-error', 'Unavailable'],
+    ] as const
+    const colors = new Set<string>()
+    for (const [id, label] of tones) {
+        const state = page.getByTestId(id).locator('.t-cell__note')
+        await expect(state).toHaveText(label)
+        colors.add(await state.locator('.t-badge--dot').evaluate((badge) => getComputedStyle(badge).backgroundColor))
+    }
+    expect(colors.size).toBe(4)
+    for (const kind of ['swipe-navigation', 'swipe-avatar', 'swipe-status', 'swipe-action', 'swipe-form-page']) {
+        await page
+            .getByTestId('cdp-' + kind)
+            .getByRole('group', { name: 'Row actions' })
+            .press('Shift+F10')
+        await expect(page).toHaveURL(/section=actions$/)
+        await page.getByRole('button', { name: 'Back', exact: true }).click()
+        await expect(page).toHaveURL(/section=family&scenario=swipe-cell$/)
+    }
 })
 
 test('hides a revealed demo secret after remounting its fixture', async ({ page }) => {
@@ -994,6 +1372,42 @@ test('wraps multiple native Tags in note and label positions', async ({ page }) 
     expect(overflow).toBeLessThanOrEqual(1)
 })
 
+test('changes and resets the registered Status and Tag content from their family controls', async ({ page }) => {
+    const choose = async (name: string) => {
+        await page.getByTestId('state-content-control').getByRole('button').click()
+        await page.locator('.t-action-sheet:visible').getByRole('button', { name, exact: true }).click()
+    }
+    await open(page, 'family', 'status')
+    const status = page.getByTestId('cdp-status').locator('.t-cell__note')
+    const colors = new Set<string>()
+    for (const label of ['Unknown', 'Needs review', 'Unavailable', 'Available']) {
+        await choose(label)
+        await expect(status).toHaveText(label)
+        colors.add(await status.locator('.t-badge--dot').evaluate((dot) => getComputedStyle(dot).backgroundColor))
+    }
+    expect(colors.size).toBe(4)
+    await choose('Unknown')
+    await page.getByRole('button', { name: 'Reset example' }).click()
+    await expect(status).toHaveText('Available')
+
+    await open(page, 'family', 'tag')
+    const tag = page.getByTestId('cdp-tag').locator('.t-cell__note .t-tag')
+    await expect(tag).toHaveCount(1)
+    for (const [label, theme] of [
+        ['Default', 'default'],
+        ['Available', 'success'],
+        ['Needs review', 'warning'],
+        ['Unavailable', 'danger'],
+        ['Primary', 'primary'],
+    ]) {
+        await choose(label)
+        await expect(tag).toHaveClass(new RegExp('t-tag--' + theme))
+    }
+    await choose('Default')
+    await page.getByRole('button', { name: 'Reset example' }).click()
+    await expect(tag).toHaveClass(/t-tag--primary/u)
+})
+
 test('shows the secret action only for values that can be revealed', async ({ page }) => {
     await open(page, 'widget', 'secret')
     await expect(page.getByTestId('cdp-secret-empty').locator('.t-cell__right-icon')).toHaveCount(0)
@@ -1006,6 +1420,20 @@ test('shows the secret action only for values that can be revealed', async ({ pa
     await expect(secret).not.toContainText('demo-only')
     await mountProbe(page, 'secret')
     await expect(page.getByTestId('cdp-secret-disabled').locator('.t-cell__right-icon')).toHaveCount(0)
+})
+
+test('preserves the empty copy row and only runs the adapter for actual content', async ({ page }) => {
+    await open(page, 'family', 'copy-text')
+    const empty = page.getByTestId('cdp-copy-text-empty')
+    const populated = page.getByTestId('cdp-copy-text')
+    await expect(empty.locator('.t-cell__note, .t-cell__right-icon')).toHaveCount(0)
+    await populated.getByRole('button').click()
+    await expect(populated.locator('.t-cell__note')).toHaveText('Example text')
+    await expect(page.locator('.t-toast').getByRole('status')).toContainText('Copied')
+    await page.getByTestId('state-controlled-response').getByRole('switch').click()
+    await empty.locator('.t-cell').dispatchEvent('click')
+    await empty.locator('.t-cell').dispatchEvent('keydown', { key: 'Enter' })
+    await expect(page.getByTestId('state-started').locator('.t-cell__note')).toHaveText('0')
 })
 
 test('opens the Textarea sheet at three quarters height and drags it to full height before saving', async ({ page }) => {
@@ -1074,6 +1502,72 @@ test('compares actual Switch, Checkbox and Rate modes and leaves disabled contro
     await expect(half).toHaveAttribute('aria-valuemax', '4')
 })
 
+test('operates the registered Stepper, Slider and Rate between their real native bounds', async ({ page }) => {
+    await open(page, 'family', 'stepper')
+    const stepper = page.getByTestId('cdp-stepper')
+    const quantity = stepper.locator('input')
+    await expect(quantity).toHaveValue('2')
+    await stepper.locator('.t-stepper__minus').click()
+    await expect(quantity).toHaveValue('0')
+    await stepper.locator('.t-stepper__minus').dispatchEvent('click')
+    await expect(quantity).toHaveValue('0')
+    for (const next of ['2', '4', '6', '8', '10']) {
+        await stepper.locator('.t-stepper__plus').click()
+        await expect(quantity).toHaveValue(next)
+    }
+    await stepper.locator('.t-stepper__plus').dispatchEvent('click')
+    await expect(quantity).toHaveValue('10')
+
+    await open(page, 'family', 'slider')
+    const single = page.getByTestId('cdp-slider').getByRole('slider')
+    const range = page.getByTestId('cdp-range-slider').getByRole('slider')
+    await single.press('Home')
+    await expect(single).toHaveAttribute('aria-valuenow', '0')
+    await single.press('End')
+    await expect(single).toHaveAttribute('aria-valuenow', '100')
+    await range.first().press('Home')
+    await expect(range.first()).toHaveAttribute('aria-valuenow', '0')
+    await range.last().press('End')
+    await expect(range.last()).toHaveAttribute('aria-valuenow', '100')
+    await range.first().press('ArrowRight')
+    await expect(range.first()).toHaveAttribute('aria-valuenow', '1')
+
+    await open(page, 'family', 'rate')
+    const rating = page.getByTestId('cdp-rate').getByRole('slider')
+    await expect(rating).toHaveAttribute('aria-valuenow', '3')
+    await rating.press('Home')
+    await expect(rating).toHaveAttribute('aria-valuenow', '0')
+    await rating.press('End')
+    await expect(rating).toHaveAttribute('aria-valuenow', '5')
+})
+
+test('selects an empty radio value and a partial checkbox group while rejecting their disabled options', async ({ page }) => {
+    await open(page, 'family', 'radio')
+    const empty = page.getByTestId('cdp-radio-group-unselected')
+    await empty.getByRole('button').click()
+    const radio = page.getByRole('dialog', { name: 'No radio option selected', exact: true })
+    await expect(radio.locator('input:checked')).toHaveCount(0)
+    const unavailable = radio.getByRole('radio', { name: 'Unavailable' })
+    await expect(unavailable).toBeDisabled()
+    await radio.getByText('Unavailable', { exact: true }).click()
+    await expect(radio.locator('input:checked')).toHaveCount(0)
+    await radio.getByRole('radio', { name: 'Manual', exact: true }).press('Enter')
+    await radio.getByRole('button', { name: 'Confirm', exact: true }).click()
+    await expect(empty.locator('.t-cell__note')).toHaveText('Manual')
+
+    await open(page, 'family', 'checkbox')
+    const row = page.getByTestId('cdp-checkbox-group')
+    await row.getByRole('button').click()
+    const group = page.getByRole('dialog', { name: 'Checkbox group', exact: true })
+    const blocked = group.getByRole('checkbox', { name: 'Unavailable', exact: true })
+    await expect(blocked).toHaveAttribute('aria-disabled', 'true')
+    await blocked.dispatchEvent('click')
+    await expect(blocked).toHaveAttribute('aria-checked', 'false')
+    await group.getByRole('checkbox', { name: 'Manual', exact: true }).press('Space')
+    await group.getByRole('button', { name: 'Confirm', exact: true }).click()
+    await expect(row.locator('.t-cell__note')).toHaveText('Manual')
+})
+
 test('distinguishes ActionSheet selection from a command, and mock share from unavailable share', async ({ page }) => {
     await open(page, 'family', 'action-sheet')
     const selection = page.getByTestId('cdp-action-sheet')
@@ -1083,6 +1577,21 @@ test('distinguishes ActionSheet selection from a command, and mock share from un
     await selection.getByRole('button').click()
     await sheet.getByRole('button', { name: 'Manual', exact: true }).click()
     await expect(selection.locator('.t-cell__note')).toHaveText('Manual')
+    await expect(count).toHaveText('0')
+    await selection.getByRole('button').click()
+    await sheet.getByRole('button', { name: 'Cancel', exact: true }).click()
+    await expect(selection.locator('.t-cell__note')).toHaveText('Manual')
+    await command.getByRole('button').click()
+    const disabledCommand = sheet.getByRole('button', { name: 'Disabled command', exact: true })
+    await expect(disabledCommand).toBeDisabled()
+    await disabledCommand.dispatchEvent('click')
+    await expect(sheet).toBeVisible()
+    await expect(count).toHaveText('0')
+    await sheet.getByRole('button', { name: 'Delete example', exact: true }).click()
+    const confirmation = page.locator('.t-dialog:visible').filter({ hasText: 'Confirm this example operation?' })
+    await expect(confirmation).toBeVisible()
+    await confirmation.getByRole('button', { name: 'Cancel', exact: true }).click()
+    await expect(confirmation).toBeHidden()
     await expect(count).toHaveText('0')
     await command.getByRole('button').click()
     await sheet.getByRole('button', { name: 'Cancel', exact: true }).click()
@@ -1143,6 +1652,21 @@ test('observes range Calendar constraints and time-only natural bounds on the na
     await days.first().press('Enter')
     await picker.getByRole('button', { name: 'Confirm', exact: true }).press('Enter')
     await expect(date.locator('.t-cell__note')).toHaveText('2026/12/08')
+    await expect(picker).toHaveCount(0)
+
+    const dateTime = page.getByTestId('cdp-datetime-picker')
+    await dateTime.getByRole('button').click()
+    const dateTimePanel = page.getByRole('dialog', { name: 'Date and time', exact: true })
+    const column = (index: number) => dateTimePanel.locator('.t-picker-item__group').nth(index).locator('.t-picker-item__item')
+    await expect(column(2)).toHaveCount(13)
+    await column(2).first().press('Enter')
+    await expect(column(2).first()).toHaveClass(/t-picker-item__item--active/u)
+    await expect(column(3).first()).toContainText(/^0?9\D/u)
+    await column(3).first().press('Enter')
+    await expect(column(4).first()).toContainText(/^15\D/u)
+    await column(4).first().press('Enter')
+    await dateTimePanel.getByRole('button', { name: 'Confirm', exact: true }).press('Enter')
+    await expect(dateTime.locator('.t-cell__note')).toHaveText('2026/12/08 09:15')
 })
 
 test('steps through compact validation, pending submission and a native Form block', async ({ page }) => {
@@ -1235,6 +1759,10 @@ test('commits Duration in milliseconds and stages local FilePicker and Avatar Up
 
     await open(page, 'family', 'file-picker')
     const fileRow = page.getByTestId('cdp-file-picker')
+    await expect(fileRow.locator('.t-cell__note')).toHaveCount(0)
+    await fileRow.locator('input[type=file]').setInputFiles({ name: 'wrong.gif', mimeType: 'image/gif', buffer: Buffer.from('local sample') })
+    await expect(page.locator('.t-toast').getByRole('alert')).toContainText('The selected file')
+    await expect(fileRow.locator('.t-cell__note')).toHaveCount(0)
     const chooserPromise = page.waitForEvent('filechooser')
     await fileRow.getByRole('button').click()
     const chooser = await chooserPromise
@@ -1317,4 +1845,396 @@ test('operates grouped Input and File FormItems and retains the read-only compos
     await expect(form.locator('.t-upload img').first()).toHaveAttribute('src', /^blob:/u)
     await page.getByRole('button', { name: 'Save', exact: true }).click()
     await expect(page).toHaveURL(/scenario=field-catalog$/)
+})
+
+test('drives Switch pending, duplicate blocking, rollback and retry from its own family', async ({ page }) => {
+    await open(page, 'family', 'switch')
+    const row = page.getByTestId('cdp-switch')
+    const control = row.getByRole('switch')
+    const count = page.getByTestId('state-started').locator('.t-cell__note')
+    const commits = page.getByTestId('state-committed').locator('.t-cell__note')
+    await page.getByTestId('state-controlled-response').getByRole('switch').click()
+    await expect(control).toHaveAttribute('aria-checked', 'true')
+    await control.press('Space')
+    await expect(row.locator('.t-cell')).toHaveAttribute('aria-busy', 'true')
+    await expect(row.locator('.t-loading')).toBeVisible()
+    await control.dispatchEvent('click')
+    await expect(count).toHaveText('1')
+    await page.getByTestId('state-reject').getByRole('button').click()
+    await expect(page.getByRole('alert')).toContainText('Mock operation rejected')
+    await expect(control).toHaveAttribute('aria-checked', 'true')
+    await expect(commits).toHaveText('0')
+    await control.press('Space')
+    await expect(count).toHaveText('2')
+    await page.getByTestId('state-resolve').getByRole('button').click()
+    await expect(control).toHaveAttribute('aria-checked', 'false')
+    await expect(commits).toHaveText('1')
+    await page.getByTestId('state-availability-control').getByRole('button').click()
+    await page.locator('.t-action-sheet:visible').getByRole('button', { name: 'Read-only', exact: true }).click()
+    await expect(row).toContainText('Read only')
+    await control.dispatchEvent('click')
+    await expect(control).toHaveAttribute('aria-checked', 'false')
+    await expect(count).toHaveText('2')
+    await page.getByRole('button', { name: 'Reset example', exact: true }).click()
+    await expect(control).toHaveAttribute('aria-checked', 'true')
+    await expect(count).toHaveText('0')
+})
+
+test('shows real modal write failure, keeps the draft and allows a fresh retry', async ({ page }) => {
+    await open(page, 'family', 'input')
+    await page.getByTestId('state-controlled-response').getByRole('switch').click()
+    await page.getByTestId('state-dialog-response').getByRole('button').click()
+    await page.locator('.t-action-sheet:visible').getByRole('button', { name: 'Reject next modal operation', exact: true }).click()
+    await page.clock.install()
+    const row = page.getByTestId('cdp-text')
+    const dialog = page.locator('.t-dialog:visible')
+    await row.getByRole('button').click()
+    await dialog.locator('input').fill('Preserved draft')
+    await dialog.getByRole('button', { name: 'Confirm', exact: true }).click()
+    await expect(dialog.getByRole('button', { name: 'Confirm', exact: true })).toBeDisabled()
+    await expect(row.locator('.t-cell')).toHaveAttribute('aria-busy', 'true')
+    await page.clock.runFor(2050)
+    await expect(dialog.getByRole('alert')).toHaveText('Mock operation rejected')
+    await expect(dialog.locator('input')).toHaveValue('Preserved draft')
+    await expect(row.locator('.t-cell__note')).toHaveText('Example')
+    await dialog.getByRole('button', { name: 'Confirm', exact: true }).click()
+    await page.clock.runFor(2050)
+    await expect(row.locator('.t-cell__note')).toHaveText('Preserved draft')
+    await expect(page.getByTestId('state-started').locator('.t-cell__note')).toHaveText('2')
+    await expect(page.getByTestId('state-committed').locator('.t-cell__note')).toHaveText('1')
+})
+
+test('demonstrates approved unselected Calendars before confirming valid native days', async ({ page }) => {
+    await open(page, 'family', 'calendar')
+    const single = page.getByTestId('cdp-calendar-empty')
+    const range = page.getByTestId('cdp-date-range-empty')
+    const native = page.locator('.t-calendar:visible')
+    await expect(single.locator('.t-cell__note')).toHaveCount(0)
+    await single.getByRole('button').click()
+    await expect(native.locator('.t-calendar__dates-item--selected')).toHaveCount(0)
+    await native.getByRole('button', { name: '12', exact: true }).first().press('Enter')
+    await native.getByRole('button', { name: 'Confirm', exact: true }).press('Enter')
+    await expect(single.locator('.t-cell__note')).toHaveText('2026/12/12')
+    await expect(range.locator('.t-cell__note')).toHaveCount(0)
+    await range.getByRole('button').click()
+    await expect(native.locator('.t-calendar__dates-item--start, .t-calendar__dates-item--end')).toHaveCount(0)
+    await native.getByRole('button', { name: '12', exact: true }).first().press('Enter')
+    await native.getByRole('button', { name: '15', exact: true }).first().press('Enter')
+    await native.getByRole('button', { name: 'Confirm', exact: true }).press('Enter')
+    await expect(range.locator('.t-cell__note')).toHaveText('2026/12/12 – 2026/12/15')
+})
+
+test('cancels unfinished Calendar selections, preserves no date and presents native disabled days', async ({ page }) => {
+    await open(page, 'family', 'calendar')
+    for (const [kind, title] of [
+        ['calendar', 'No date selected'],
+        ['date-range', 'No date range selected'],
+    ] as const) {
+        const row = page.getByTestId('cdp-' + kind + '-empty')
+        const opener = row.getByRole('button', { name: title, exact: true })
+        await opener.click()
+        const native = page.getByRole('dialog', { name: title, exact: true })
+        const disabled = native.locator('.t-calendar__dates-item--disabled').first()
+        await expect(disabled).toBeVisible()
+        await expect(disabled).toHaveAttribute('aria-disabled', 'true')
+        await native.getByRole('button', { name: '12', exact: true }).first().press('Enter')
+        await native.press('Escape')
+        await expect(native).toBeHidden()
+        await expect(opener).toBeFocused()
+        await expect(row.locator('.t-cell__note')).toHaveCount(0)
+    }
+})
+
+test('keeps readonly Form text focusable and disabled Form text inactive', async ({ page }) => {
+    await open(page, 'form', 'fields-input')
+    const text = page.locator('input[name=text]')
+    const controller = page.getByTestId('form-field-state').getByRole('button')
+    const options = page.locator('.t-action-sheet:visible')
+    await controller.click()
+    await options.getByRole('button', { name: 'Read-only', exact: true }).click()
+    await expect(text).toHaveAttribute('readonly', '')
+    await expect(text).toBeEnabled()
+    await text.focus()
+    await expect(text).toBeFocused()
+    await controller.click()
+    await options.getByRole('button', { name: 'Disabled', exact: true }).click()
+    await expect(text).toBeDisabled()
+    await expect(text).toHaveValue('Example')
+})
+
+test('exposes a real pending submission and input constraints from the grouped fields demo', async ({ page }) => {
+    await open(page, 'form', 'fields-input')
+    const form = page.locator('.cdp-form')
+    const name = form.locator('input[name=text]')
+    const password = form.locator('input[type=password]')
+    const notes = form.locator('textarea')
+    await expect(name).toHaveValue('Example')
+    await expect(notes).toHaveValue('Visible notes')
+    await expect(password).toHaveValue('')
+    for (const [input, limit] of [
+        [name, 40],
+        [password, 40],
+        [notes, 80],
+    ] as const) {
+        await input.fill('')
+        await expect(input).toHaveValue('')
+        await input.fill('a'.repeat(limit + 1))
+        await expect(input).toHaveValue('a'.repeat(limit))
+    }
+    await password.fill('Example secret')
+    await expect(password).toHaveValue('Example secret')
+    const budget = form.locator('input[name=number]')
+    const save = page.getByRole('button', { name: 'Save', exact: true })
+    await budget.fill('101')
+    await save.click()
+    await expect(form.getByText('Enter a valid number', { exact: true })).toBeVisible()
+    await expect(page).toHaveURL(/scenario=fields-input$/)
+    await budget.fill('')
+    await expect(budget).toHaveValue('')
+    await budget.fill('100')
+    await page.getByTestId('state-controlled-response').getByRole('switch').click()
+    await save.click()
+    await expect(form).toHaveAttribute('aria-busy', 'true')
+    await expect(password).toBeDisabled()
+    await page.getByTestId('state-reject').getByRole('button').click()
+    await expect(form.getByRole('alert')).toHaveText('Mock operation rejected')
+    await expect(password).toHaveValue('Example secret')
+    await save.click()
+    await page.getByTestId('state-resolve').getByRole('button').click()
+    await expect(page).toHaveURL(/scenario=field-catalog$/)
+})
+
+test('shows a configured custom validation error on every editable native FormItem', async ({ page }) => {
+    for (const [group, editable] of [
+        ['fields-input', 5],
+        ['fields-direct', 11],
+        ['fields-selectors', 17],
+        ['fields-file', 1],
+    ] as const) {
+        await open(page, 'form', group)
+        const preview = page.getByTestId('form-field-validation').getByRole('switch')
+        const save = page.getByRole('button', { name: 'Save', exact: true })
+        await preview.click()
+        await save.click()
+        const messages = page.locator('.t-form__item').filter({ hasText: 'Change this value before submitting the example' })
+        await expect(messages).toHaveCount(editable)
+        await expect(page).toHaveURL(new RegExp('scenario=' + group + '$'))
+        await preview.click()
+        await save.click()
+        await expect(page).toHaveURL(/scenario=field-catalog$/)
+    }
+})
+
+test('shows native Avatar loading for a real image request and configured fallbacks on missing and broken sources', async ({ page }) => {
+    const image = Promise.withResolvers<void>()
+    await page.route('**/mock/sticker.png', async (route) => {
+        await image.promise
+        await route.continue()
+    })
+    const avatar = page.getByTestId('cdp-avatar-right')
+    try {
+        await page.goto(url + '?section=family&scenario=avatar', { waitUntil: 'domcontentloaded' })
+        await expect(avatar.locator('.t-avatar .t-image__mask .t-loading')).toBeVisible()
+    } finally {
+        image.resolve()
+    }
+    await expect(avatar.locator('.t-avatar .t-image__mask')).toHaveCount(0)
+    await expect.poll(() => avatar.locator('.t-avatar img').evaluate((node: HTMLImageElement) => node.naturalWidth)).toBeGreaterThan(0)
+    const broken = page.getByTestId('cdp-avatar-broken')
+    await expect(broken.locator('.t-avatar')).toHaveText('B')
+    await expect(broken.locator('img')).toHaveCount(0)
+    await page.getByTestId('state-content-control').getByRole('button').click()
+    await page.locator('.t-action-sheet:visible').getByRole('button', { name: 'Missing image' }).click()
+    await expect(avatar.locator('.t-avatar')).toHaveText('A')
+    await expect(avatar.locator('img')).toHaveCount(0)
+})
+
+test('rejects typed Upload selection, then shows actual pending failure and successful retry', async ({ page }) => {
+    await open(page, 'family', 'upload')
+    await page.getByTestId('state-controlled-response').getByRole('switch').click()
+    await page.getByTestId('state-dialog-response').getByRole('button').click()
+    await page.locator('.t-action-sheet:visible').getByRole('button', { name: 'Reject next modal operation', exact: true }).click()
+    await page.clock.install()
+    const row = page.getByTestId('cdp-file-upload')
+    await row.getByRole('button').click()
+    const dialog = page.locator('.cdp-upload-editor:visible')
+    const file = dialog.locator('input[type=file]')
+    await file.setInputFiles({ name: 'wrong.gif', mimeType: 'image/gif', buffer: Buffer.from('sample') })
+    await expect(dialog.getByRole('alert')).toBeVisible()
+    await expect(row).not.toContainText('wrong.gif')
+    const local = { name: 'ready.txt', mimeType: 'text/plain', buffer: Buffer.from('sample') }
+    await file.setInputFiles(local)
+    await dialog.getByRole('button', { name: 'Confirm', exact: true }).click()
+    await expect(dialog.getByRole('button', { name: 'Confirm', exact: true })).toBeDisabled()
+    await expect(row.locator('.t-cell')).toHaveAttribute('aria-busy', 'true')
+    await page.clock.runFor(2100)
+    await expect(dialog.getByRole('alert')).toHaveText('Mock operation rejected')
+    await expect(dialog).toContainText('ready.txt')
+    await expect(row).not.toContainText('ready.txt')
+    await dialog.getByRole('button', { name: 'Confirm', exact: true }).click()
+    await page.clock.runFor(2100)
+    await expect(row).toContainText('ready.txt')
+})
+
+for (const [kind, family, scenario] of [
+    ['form-page', 'form-entry', 'edit'],
+    ['swipe-form-page', 'swipe-cell', 'swipe-edit'],
+] as const) {
+    test('retains the native ' + kind + ' draft through validation, a canceled Back and a rejected submit', async ({ page }) => {
+        await open(page, 'family', family)
+        await page
+            .getByTestId('cdp-' + kind)
+            .getByRole('button')
+            .click()
+        await expect(page).toHaveURL(new RegExp('section=form&scenario=' + scenario + '$'))
+        const name = page.locator('input[name=text]')
+        await expect(name).toHaveValue('Example')
+        const preview = page.getByTestId('form-field-state').getByRole('button')
+        const sheet = page.locator('.t-action-sheet:visible')
+        for (const label of ['Read-only', 'Disabled', 'Enabled']) {
+            await preview.click()
+            await sheet.getByRole('button', { name: label, exact: true }).click()
+            if (label === 'Read-only') {
+                await expect(name).toHaveAttribute('readonly', '')
+                await expect(name).toBeEnabled()
+            }
+            if (label === 'Disabled') await expect(name).toBeDisabled()
+        }
+        await name.fill('')
+        const save = page.getByRole('button', { name: 'Save', exact: true })
+        await save.click()
+        await expect(page.getByText('Enter a name', { exact: true })).toBeVisible()
+        await name.fill('Keep pending draft')
+        await page.getByRole('button', { name: 'Back', exact: true }).click()
+        await expect(page.getByText('Discard changes?', { exact: true })).toBeVisible()
+        await page.getByRole('button', { name: 'Keep editing', exact: true }).click()
+        await expect(name).toHaveValue('Keep pending draft')
+        await page.getByTestId('state-controlled-response').getByRole('switch').click()
+        const attempts = page.getByTestId('state-started').locator('.t-cell__note')
+        await save.click()
+        await expect(page.locator('.cdp-form')).toHaveAttribute('aria-busy', 'true')
+        await expect(name).toBeDisabled()
+        await save.dispatchEvent('click')
+        await expect(attempts).toHaveText('1')
+        await page.getByTestId('state-reject').getByRole('button').click()
+        await expect(page.locator('.cdp-form [role=alert]')).toHaveText('Mock operation rejected')
+        await expect(name).toHaveValue('Keep pending draft')
+        await save.click()
+        await expect(attempts).toHaveText('2')
+        await page.getByTestId('state-resolve').getByRole('button').click()
+        await expect(page).toHaveURL(new RegExp('section=family&scenario=' + family + '$'))
+    })
+}
+
+test('validates, rejects and retries the same real Form Dialog draft and previews unavailable field modes', async ({ page }) => {
+    await open(page, 'family', 'form-entry')
+    const opener = page.getByTestId('cdp-form-dialog').getByRole('button')
+    const availability = page.getByTestId('state-availability-control').getByRole('button')
+    const sheet = page.locator('.t-action-sheet:visible')
+    const dialog = page.locator('.t-dialog:visible').filter({ has: page.locator('.cdp-form') })
+    const name = dialog.locator('input[name=text]')
+    const cancel = dialog.getByRole('button', { name: 'Cancel', exact: true })
+    const confirm = dialog.getByRole('button', { name: 'Confirm', exact: true })
+    for (const label of ['Read-only', 'Disabled fields', 'Enabled']) {
+        await availability.click()
+        await sheet.getByRole('button', { name: label, exact: true }).click()
+        if (label === 'Enabled') break
+        await opener.click()
+        await expect(name).toHaveValue('Example')
+        if (label === 'Read-only') {
+            await expect(name).toHaveAttribute('readonly', '')
+            await expect(name).toBeEnabled()
+        } else {
+            await expect(name).toBeDisabled()
+        }
+        await cancel.click()
+        await expect(dialog).toBeHidden()
+    }
+
+    await page.getByTestId('state-controlled-response').getByRole('switch').click()
+    await page.getByTestId('state-dialog-response').getByRole('button').click()
+    await sheet.getByRole('button', { name: 'Reject next modal operation', exact: true }).click()
+    await page.clock.install()
+    await opener.click()
+    await expect(name).toHaveValue('Example')
+    await name.fill('')
+    await confirm.click()
+    await expect(dialog.getByText('Enter a name', { exact: true })).toBeVisible()
+    await expect(page.getByTestId('state-started').locator('.t-cell__note')).toHaveText('0')
+    await name.fill('Unchanged on retry')
+    await confirm.click()
+    await expect(dialog.locator('.cdp-form')).toHaveAttribute('aria-busy', 'true')
+    await expect(confirm.locator('.t-loading')).toBeVisible()
+    await confirm.dispatchEvent('click')
+    await expect(page.getByTestId('state-started').locator('.t-cell__note')).toHaveText('1')
+    await page.clock.runFor(2050)
+    await expect(dialog.getByRole('alert')).toHaveText('Mock operation rejected')
+    await expect(name).toHaveValue('Unchanged on retry')
+    await confirm.click()
+    await page.clock.runFor(2050)
+    await expect(dialog).toBeHidden()
+    await expect(page.getByTestId('state-started').locator('.t-cell__note')).toHaveText('2')
+    await expect(page.getByTestId('state-committed').locator('.t-cell__note')).toHaveText('1')
+})
+
+test('enforces the real size limits across Upload variants and removes one of two staged images', async ({ page }) => {
+    await open(page, 'family', 'upload')
+    const editor = page.locator('.cdp-upload-editor:visible')
+    const input = editor.locator('input[type=file]')
+    for (const [kind, limit, mime, extension] of [
+        ['file-upload', 1024, 'text/plain', 'txt'],
+        ['image-upload', 100_000, 'image/png', 'png'],
+        ['avatar-upload', 100_000, 'image/png', 'png'],
+    ] as const) {
+        await page
+            .getByTestId('cdp-' + kind)
+            .getByRole('button')
+            .click()
+        await input.setInputFiles({ name: 'large.' + extension, mimeType: mime, buffer: Buffer.alloc(limit + 1) })
+        await expect(editor.getByRole('alert')).toHaveText('The selected file exceeds the size limit')
+        await expect(editor.locator('.t-upload__delete-btn, .t-upload__list-item-delete')).toHaveCount(0)
+        await editor.getByRole('button', { name: 'Cancel', exact: true }).click()
+        await expect(editor).toBeHidden()
+    }
+
+    const row = page.getByTestId('cdp-image-upload')
+    await row.getByRole('button').click()
+    const files = ['first.png', 'second.png', 'third.png'].map((name) => ({ name, mimeType: 'image/png', buffer: Buffer.from('sample') }))
+    await input.setInputFiles(files)
+    await expect(editor.getByRole('alert')).toHaveText('The selection exceeds the file limit')
+    await input.setInputFiles(files.slice(0, 2))
+    const remove = editor.locator('.t-upload__delete-btn, .t-upload__list-item-delete')
+    await expect(remove).toHaveCount(2)
+    await remove.first().click()
+    await expect(remove).toHaveCount(1)
+    await editor.getByRole('button', { name: 'Confirm', exact: true }).click()
+    await expect(row.locator('.t-cell__note')).toHaveText('second.png')
+})
+
+test('removes confirmed single-file uploads and refuses a non-image in the Image Upload editor', async ({ page }) => {
+    await open(page, 'family', 'upload')
+    const editor = page.locator('.cdp-upload-editor:visible')
+    const input = editor.locator('input[type=file]')
+    const confirm = editor.getByRole('button', { name: 'Confirm', exact: true })
+    const remove = editor.locator('.t-upload__delete-btn, .t-upload__list-item-delete')
+    for (const [kind, file] of [
+        ['file-upload', { name: 'local.txt', mimeType: 'text/plain', buffer: Buffer.from('test') }],
+        ['avatar-upload', 'public/mock/sticker-thumb.png'],
+    ] as const) {
+        const row = page.getByTestId('cdp-' + kind)
+        await row.getByRole('button').click()
+        await input.setInputFiles(file)
+        await confirm.click()
+        await row.getByRole('button').click()
+        await expect(remove).toHaveCount(1)
+        await remove.click()
+        await expect(remove).toHaveCount(0)
+        await confirm.click()
+        if (kind === 'file-upload') await expect(row.locator('.t-cell__note')).toHaveCount(0)
+        else await expect(row.locator('.t-avatar')).toHaveText('A')
+    }
+    await page.getByTestId('cdp-image-upload').getByRole('button').click()
+    await input.setInputFiles({ name: 'wrong.txt', mimeType: 'text/plain', buffer: Buffer.from('test') })
+    await expect(editor.getByRole('alert')).toBeVisible()
+    await expect(remove).toHaveCount(0)
 })

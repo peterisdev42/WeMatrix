@@ -2,9 +2,9 @@
     <div :tabindex="swipeEnabled ? 0 : undefined" :role="swipeEnabled ? 'group' : undefined" :aria-label="swipeEnabled ? runtime.adapters.value.translate('cdp.swipeActions') : undefined" @click.capture="tap" @touchcancel.capture="cancel" @keydown="keyboard">
         <SwipeCell class="cdp-swipe-cell" :opened="open" :disabled="!swipeEnabled" @change="change" @dragstart="canceled = false" @dragend="gestureEnd">
             <slot />
-            <template v-if="available.length" #right>
+            <template v-if="swipeEnabled" #right>
                 <div class="cdp-swipe-actions" :inert="!open" :aria-hidden="!open ? true : undefined">
-                    <Button v-for="option in available" :key="option.actionId" :theme="option.confirmation ? 'danger' : 'primary'" :content="resolveValue(option.label)" @click.stop="action(option)" />
+                    <Button v-for="option in options" :key="option.actionId" :theme="option.confirmation ? 'danger' : 'primary'" :content="resolveValue(option.label)" :disabled="optionDisabled(option)" @click.stop="action(option)" />
                 </div>
             </template>
         </SwipeCell>
@@ -24,8 +24,9 @@ const emit = defineEmits<{ action: [option: ActionOption] }>()
 const runtime = useRuntime()
 const active = useSwipeGroup()
 const open = computed(() => active.value === props.id)
-const available = computed(() => props.actions.filter((action) => !resolveValue(action.disabled ?? false) && runtime.actionAvailable(action.actionId)))
-const swipeEnabled = computed(() => !props.disabled && available.value.length > 0)
+const optionDisabled = (action: ActionOption) => resolveValue(action.disabled ?? false)
+const options = computed(() => props.actions.filter((action) => runtime.actionAvailable(action.actionId)))
+const swipeEnabled = computed(() => !props.disabled && options.value.some((action) => !optionDisabled(action)))
 watch(swipeEnabled, (enabled) => {
     if (!enabled) close()
 })
@@ -70,6 +71,7 @@ function keyboard(event: KeyboardEvent) {
     }
 }
 function action(option: ActionOption) {
+    if (props.disabled || optionDisabled(option) || !runtime.actionAvailable(option.actionId)) return
     close()
     emit('action', option)
 }

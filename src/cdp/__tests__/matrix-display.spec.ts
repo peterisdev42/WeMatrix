@@ -42,10 +42,18 @@ it.each(['light', 'dark'])('renders each production Widget with actual icon, des
         expect(wrapper.get('.t-cell-group--card').element.closest('html')?.getAttribute('theme-mode')).toBe(theme)
         for (const row of rows) {
             const mounted = wrapper.get('[data-testid="' + row.id + '"]')
-            expect(mounted.findAll('.t-cell'), row.id).toHaveLength(1)
-            expect(mounted.get('.t-cell').text(), row.id).toContain(row.description)
-            expect(mounted.get('.t-cell').text(), row.id).toContain(row.label)
-            expect(mounted.find('.t-icon-edit').exists(), row.id).toBe(true)
+            expect({
+                id: row.id,
+                cellCount: mounted.findAll('.t-cell').length,
+                text: mounted.get('.t-cell').text(),
+                hasIcon: mounted.find('.t-icon-edit').exists(),
+            }).toEqual({
+                id: row.id,
+                cellCount: 1,
+                text: expect.stringContaining(row.label),
+                hasIcon: true,
+            })
+            expect(mounted.get('.t-cell').text()).toContain(row.description)
         }
     } finally {
         wrapper.unmount()

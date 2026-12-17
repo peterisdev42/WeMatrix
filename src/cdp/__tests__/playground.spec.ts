@@ -98,7 +98,7 @@ it('keeps slider modes, bounds, step and independent write counts in one family'
 it('shows the four actual status tones and distinct calendar and native time contracts', () => {
     const status = widgets(page('family', 'status').blocks).flatMap((widget) => (widget.kind === 'status' ? [widget.binding.read().tone] : []))
     expect(status).toEqual(['neutral', 'success', 'warning', 'error'])
-    const dateTime = widgets(page('family', 'datetime-picker').blocks)
+    const dateTime = widgets(page('family', 'datetime-picker').blocks).filter(({ kind }) => kind !== 'action-sheet')
     expect(dateTime.map(({ kind }) => kind)).toEqual(['date-picker', 'time-picker', 'datetime-picker'])
     expect(dateTime[0]).toMatchObject({ start: '2026/12/08', end: '2026/12/20' })
     expect(dateTime[1]).not.toHaveProperty('start')

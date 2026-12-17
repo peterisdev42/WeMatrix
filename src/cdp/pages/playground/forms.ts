@@ -1,5 +1,6 @@
+import { ref } from 'vue'
 import { createFormFixture, fixtureOptions } from '@/cdp'
-import type { FormConfig, FormFieldKind, FormFieldConfig, ListBlock, PageConfig, WidgetConfig } from '@/cdp'
+import type { FormConfig, FormData, FormFieldKind, FormFieldConfig, ListBlock, PageConfig, WidgetConfig } from '@/cdp'
 import { scenarioId } from './catalog'
 import type { DemoContext } from './family-demos'
 
@@ -14,6 +15,69 @@ const validationModes = ['Validation', 'Cross-field', 'Server error', 'Dirty bac
 
 export function formBlocks(scenario: string, config: PageConfig, context: DemoContext): ListBlock[] {
     const { message, translate } = context
+    const fieldGroup = formFieldGroups.find(({ id }) => id === scenario)
+    const fieldState = ref<'enabled' | 'disabled' | 'readonly'>('enabled')
+    const validatePreview = ref(false)
+    const preview: WidgetConfig<'action-sheet'> = {
+        id: 'form-field-state',
+        kind: 'action-sheet',
+        label: message('Preview field availability'),
+        options: [
+            { id: 'enabled', value: 'enabled', label: message('Enabled') },
+            { id: 'disabled', value: 'disabled', label: message('Disabled') },
+            { id: 'readonly', value: 'readonly', label: message('Read-only') },
+        ],
+        binding: {
+            read: () => fieldState.value,
+            write(value) {
+                if (value !== 'enabled' && value !== 'disabled' && value !== 'readonly') return { ok: false, error: translate('Unavailable') }
+                fieldState.value = value
+                return { ok: true }
+            },
+        },
+    }
+    const validation: WidgetConfig<'switch'> = {
+        id: 'form-field-validation',
+        kind: 'switch',
+        label: message('Validate draft changes'),
+        binding: {
+            read: () => validatePreview.value,
+            write(value) {
+                validatePreview.value = value
+                return { ok: true }
+            },
+        },
+    }
+    const withFieldState = (form: FormConfig): FormConfig => ({
+        ...form,
+        get rules() {
+            if (validatePreview.value) {
+                const initial = form.initial ?? form.read?.() ?? {}
+                const changedFields = form.fields.filter(({ kind }) => kind !== 'readonly')
+                return Object.fromEntries(
+                    changedFields.map(({ name }) => {
+                        const startingValue = JSON.stringify(initial[name])
+                        return [
+                            name,
+                            [
+                                {
+                                    validator: (value: unknown) => JSON.stringify(value) !== startingValue,
+                                    message: translate('Change this value before submitting the example'),
+                                },
+                            ],
+                        ]
+                    }),
+                )
+            }
+            return form.rules
+        },
+        fields: form.fields.map((field) => ({
+            ...field,
+            disabled: () => fieldState.value === 'disabled',
+            readonly: () => fieldState.value === 'readonly',
+        })),
+    })
+    const fieldControls: ListBlock = { id: 'field-availability', kind: 'group', title: message('Availability'), widgets: [preview, ...(fieldGroup ? [validation] : [])] }
     const link = (id: string, title: string, section: string, scenario: string): WidgetConfig<'navigation'> => ({
         id,
         kind: 'navigation',
@@ -61,12 +125,11 @@ export function formBlocks(scenario: string, config: PageConfig, context: DemoCo
                 ),
             ]
         case 'edit':
-            return [submit(createFormFixture('playground-page-form', true, translate))]
+            return [submit(withFieldState(createFormFixture('playground-page-form', true, translate))), fieldControls]
         case 'swipe-edit':
-            return [submit(createFormFixture('playground-swipe-form', true, translate))]
+            return [submit(withFieldState(createFormFixture('playground-swipe-form', true, translate))), fieldControls]
     }
 
-    const fieldGroup = formFieldGroups.find(({ id }) => id === scenario)
     if (fieldGroup) {
         const source = createFormFixture(fieldGroup.id, false, translate)
         const fields: FormFieldConfig[] = fieldGroup.kinds.flatMap((name): FormFieldConfig[] => {
@@ -74,6 +137,7 @@ export function formBlocks(scenario: string, config: PageConfig, context: DemoCo
             if (!field) throw new Error('Missing FormField fixture ' + name)
             switch (field.kind) {
                 case 'text':
+                case 'password':
                     return [{ ...field, maxLength: 40 }]
                 case 'number':
                     return [{ ...field, min: 0, max: 100, step: 1 }]
@@ -86,11 +150,29 @@ export function formBlocks(scenario: string, config: PageConfig, context: DemoCo
                     return [{ ...field, min: 0, max: 100, step: 5 }]
                 case 'rate':
                     return [field, { ...field, name: 'half-rate', labelKey: undefined, label: message('Half-star rating'), count: 4, allowHalf: true }]
+                case 'radio-group':
+                    return [field, { ...field, name: 'radio-group-empty', labelKey: undefined, label: message('No radio option selected') }]
+                case 'checkbox-group':
+                    return [field, { ...field, name: 'checkbox-group-empty', labelKey: undefined, label: message('No checkbox option selected') }]
                 case 'picker':
-                    return [field, { ...field, name: 'multi-picker', labelKey: undefined, label: message('Two columns'), columns: [fixtureOptions(translate), fixtureOptions(translate)] }]
+                    return [field, { ...field, name: 'picker-empty', labelKey: undefined, label: message('No picker option selected') }, { ...field, name: 'multi-picker', labelKey: undefined, label: message('Two columns'), columns: [fixtureOptions(translate), fixtureOptions(translate)] }]
+                case 'cascader':
+                case 'tree-select':
+                    return [
+                        { ...field, options: () => [...(typeof field.options === 'function' ? field.options() : field.options), { id: 'disabled', value: 'unavailable', label: message('Unavailable'), disabled: true }] },
+                        { ...field, name: field.kind + '-empty', labelKey: undefined, label: message(field.kind === 'cascader' ? 'Empty cascader' : 'No tree node selected') },
+                        { ...field, name: field.kind + '-no-options', labelKey: undefined, label: message(field.kind === 'cascader' ? 'No Cascader choices' : 'No TreeSelect choices'), options: [] },
+                    ]
                 case 'calendar':
+                    return [
+                        { ...field, minDate: new Date(2026, 11, 8), maxDate: new Date(2026, 11, 20) },
+                        { ...field, name: 'calendar-empty', labelKey: undefined, label: message('No date selected'), minDate: new Date(2026, 11, 8), maxDate: new Date(2026, 11, 20) },
+                    ]
                 case 'date-range':
-                    return [{ ...field, minDate: new Date(2026, 11, 8), maxDate: new Date(2026, 11, 20) }]
+                    return [
+                        { ...field, minDate: new Date(2026, 11, 8), maxDate: new Date(2026, 11, 20) },
+                        { ...field, name: 'date-range-empty', labelKey: undefined, label: message('No date range selected'), minDate: new Date(2026, 11, 8), maxDate: new Date(2026, 11, 20) },
+                    ]
                 case 'date-picker':
                     return [{ ...field, start: '2026/12/08', end: '2026/12/20' }]
                 case 'datetime-picker':
@@ -101,9 +183,22 @@ export function formBlocks(scenario: string, config: PageConfig, context: DemoCo
                     return [field]
             }
         })
+        const variants: FormData = {
+            'calendar-empty': '',
+            'date-range-empty': { start: '', end: '' },
+            'radio-group-empty': '',
+            'checkbox-group-empty': [],
+            'picker-empty': [],
+            'cascader-empty': [],
+            'cascader-no-options': [],
+            'tree-select-empty': [],
+            'tree-select-no-options': [],
+            'half-rate': 2.5,
+            'multi-picker': ['automatic', 'manual'],
+        }
         return [
             submit(
-                {
+                withFieldState({
                     id: source.id,
                     title: message(fieldGroup.title),
                     submitActionId: source.submitActionId,
@@ -112,15 +207,16 @@ export function formBlocks(scenario: string, config: PageConfig, context: DemoCo
                         const initial = source.read?.() ?? source.initial ?? {}
                         return Object.fromEntries(
                             fields.map(({ name }) => {
-                                const value = name === 'half-rate' ? 2.5 : name === 'multi-picker' ? ['automatic', 'manual'] : initial[name]
+                                const value = variants[name] ?? initial[name]
                                 if (value === undefined) throw new Error('Missing initial FormField value: ' + name)
                                 return [name, value]
                             }),
                         )
                     },
-                },
+                }),
                 fieldGroup.title,
             ),
+            fieldControls,
         ]
     }
 

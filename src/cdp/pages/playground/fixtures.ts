@@ -1,8 +1,10 @@
+import { familyStateController, operationController } from './state-controller'
+import { createStateSession, type StateSession } from './state-session'
 import { ref, shallowRef, type Ref } from 'vue'
 import { widgetRegistry } from '@/cdp'
 import { demoCatalog, findFamily, listModes, navbarModes, parentPlaygroundRoute, sharedPages } from './catalog'
 import { editable, getFamilyDemos, success, type DemoContext } from './family-demos'
-import { formBlocks } from './forms'
+import { formBlocks, formFieldGroups } from './forms'
 import type { ListBlock, LocalText, NavigationTarget, PageAction, PageConfig, RemoteBlock, Scalar, SkeletonLayout, WidgetBinding, WidgetConfig, WidgetKind } from '@/cdp'
 
 export const playgroundLocation = (section?: string, scenario?: string): NavigationTarget => ({
@@ -86,7 +88,7 @@ export function playgroundPage(
     language: Ref<'en' | 'zh'>,
     theme: WidgetBinding<Scalar>,
     translate: (text: string) => string = (text) => text,
-    environment: Pick<DemoContext, 'shareCapability' | 'lifetime' | 'externalLink'> = {
+    environment: Pick<DemoContext, 'shareCapability' | 'lifetime' | 'externalLink'> & { session?: StateSession } = {
         shareCapability: { read: () => true },
         lifetime: new AbortController().signal,
         externalLink: { href: () => 'http://localhost/setting/debug/widgets', read: () => '' },
@@ -94,6 +96,7 @@ export function playgroundPage(
 ): PageConfig {
     const message = (text: string) => () => translate(text)
     const result = success
+    const session = environment.session ?? createStateSession(environment.lifetime, translate)
     let rejected = false
     const actions: Record<string, PageAction> = {
         refresh: {
@@ -114,6 +117,11 @@ export function playgroundPage(
         'fixture-submit': {
             kind: 'form',
             execute: async (_draft, { signal }) => {
+                if (session.controlled.value) {
+                    const outcome = await session.wait(signal, section === 'family')
+                    if (!outcome.ok) return outcome
+                    if (!signal.aborted) session.submitted.value++
+                }
                 if (scenario === 'submit-pending') await delay(1200, signal)
                 if (scenario === 'server-error' && !rejected) {
                     rejected = true
@@ -214,22 +222,29 @@ export function playgroundPage(
             if (!entry) break
             const { family } = entry
             config.navbar.title = message(family.title)
-            if (!['status', 'tag', 'avatar'].includes(family.id)) {
-                actions.reset = {
-                    execute: () => {
-                        reset()
-                        return result
-                    },
-                }
-                config.navbar.right = { kind: 'text', label: message('Reset example'), actionId: 'reset' }
+            actions.reset = {
+                execute: () => {
+                    reset()
+                    return result
+                },
             }
-            for (const demo of getFamilyDemos(family.id, context)) {
-                blocks.push(group(demo.id, demo.purpose, demo.widgets))
-            }
+            config.navbar.right = { kind: 'text', label: message('Reset example'), actionId: 'reset' }
+            const demos = getFamilyDemos(family.id, context)
+            const states = familyStateController(
+                family.id,
+                demos.flatMap((demo) => demo.widgets),
+                context,
+                session,
+            )
+            const scenarios = (phase?: (typeof demos)[number]['phase']) => demos.filter((demo) => demo.phase === phase).map((demo) => group(demo.id, demo.purpose, demo.widgets.map(states.apply)))
+            blocks.push(...scenarios(), ...states.blocks.filter(({ id }) => id === 'state-content' || id === 'state-availability'), ...scenarios('availability'), ...states.blocks.filter(({ id }) => id === 'state-operations'), ...scenarios('boundaries'))
             break
         }
         case 'form':
             blocks.push(...formBlocks(scenario, config, context))
+            if (['edit', 'swipe-edit', 'composition', 'server-error', 'submit-pending'].includes(scenario) || formFieldGroups.some(({ id }) => id === scenario)) {
+                blocks.push(operationController(context, session))
+            }
             break
         case 'shared': {
             const shared = sharedPages.find(({ id }) => id === scenario)
