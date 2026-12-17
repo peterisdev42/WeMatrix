@@ -1,3 +1,14 @@
+<template>
+    <!-- TDesign 1.17.2 always inserts a pointer-only eye in password mode. -->
+    <div v-if="kind === 'password'" class="cdp-field-input cdp-field-input--password">
+        <input :id="id" :name="name" :aria-label="label" :type="revealed && canReveal ? 'text' : 'password'" :value="value" :maxlength="maxLength" :placeholder="placeholder" :disabled="disabled" :readonly="readonly" :autofocus="autofocus" @input="emit('change', ($event.target as HTMLInputElement).value)" />
+        <button v-if="canReveal" type="button" :aria-label="runtime.adapters.value.translate('cdp.showPassword')" :aria-pressed="revealed" @click="revealed = !revealed">
+            <component :is="revealed ? icons['browse-off'] : icons.browse" aria-hidden="true" />
+        </button>
+    </div>
+    <Input v-else ref="native" class="cdp-field-input" :name="name" :type="kind" :inputmode="kind === 'number' ? 'decimal' : undefined" :value="value" :maxlength="maxLength" :placeholder="placeholder" :disabled="disabled" :readonly="readonly" :autofocus="autofocus" borderless @change="emit('change', $event)" />
+</template>
+
 <script setup lang="ts">
 import { computed, ref, watch, watchPostEffect } from 'vue'
 import { Input } from 'tdesign-mobile-vue'
@@ -32,17 +43,6 @@ watchPostEffect(() => {
     if (props.id) input.id = props.id
 })
 </script>
-
-<template>
-    <!-- TDesign 1.17.2 always inserts a pointer-only eye in password mode. -->
-    <div v-if="kind === 'password'" class="cdp-field-input cdp-field-input--password">
-        <input :id="id" :name="name" :aria-label="label" :type="revealed && canReveal ? 'text' : 'password'" :value="value" :maxlength="maxLength" :placeholder="placeholder" :disabled="disabled" :readonly="readonly" :autofocus="autofocus" @input="emit('change', ($event.target as HTMLInputElement).value)" />
-        <button v-if="canReveal" type="button" :aria-label="runtime.adapters.value.translate('cdp.showPassword')" :aria-pressed="revealed" @click="revealed = !revealed">
-            <component :is="revealed ? icons['browse-off'] : icons.browse" aria-hidden="true" />
-        </button>
-    </div>
-    <Input v-else ref="native" class="cdp-field-input" :name="name" :type="kind" :inputmode="kind === 'number' ? 'decimal' : undefined" :value="value" :maxlength="maxLength" :placeholder="placeholder" :disabled="disabled" :readonly="readonly" :autofocus="autofocus" borderless @change="emit('change', $event)" />
-</template>
 
 <style scoped>
 .cdp-field-input {

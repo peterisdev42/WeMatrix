@@ -1,3 +1,18 @@
+<template>
+    <div ref="root" class="cdp-choice-group" role="group" :aria-label="label" :aria-busy="pending || undefined" @keydown="keyboard">
+        <CheckboxGroup v-if="props.multiple" :value="checkedKeys" :disabled="locked" @change="choose">
+            <Checkbox v-for="option in options" :key="option.id" icon="rectangle" :label="resolveValue(option.label)" :disabled="locked || resolveValue(option.disabled ?? false)" :value="encode(option.value)" role="checkbox" :aria-label="resolveValue(option.label)" :aria-checked="checkedKeys.includes(encode(option.value))" :aria-disabled="locked || resolveValue(option.disabled ?? false)" :tabindex="locked || resolveValue(option.disabled ?? false) ? -1 : 0" />
+        </CheckboxGroup>
+        <RadioGroup v-else :value="single" :disabled="locked" @change="choose">
+            <Radio v-for="option in options" :key="option.id" icon="circle" :label="resolveValue(option.label)" :disabled="resolveValue(option.disabled ?? false)" :value="encode(option.value)" />
+        </RadioGroup>
+        <div v-if="confirm && !disabled" class="cdp-choice-group__actions">
+            <Button type="button" size="small" variant="text" :disabled="pending" :content="t('cdp.cancel')" @click="reset" />
+            <Button type="button" size="small" variant="text" theme="primary" :disabled="pending || !valid" :loading="pending" :content="t('cdp.confirm')" @click="commit" />
+        </div>
+    </div>
+</template>
+
 <script setup lang="ts">
 import { computed, onMounted, onUpdated, shallowRef, useTemplateRef, watch } from 'vue'
 import { Button, Checkbox, CheckboxGroup, Radio, RadioGroup } from 'tdesign-mobile-vue'
@@ -75,21 +90,6 @@ function describeRadios() {
 onMounted(describeRadios)
 onUpdated(describeRadios)
 </script>
-
-<template>
-    <div ref="root" class="cdp-choice-group" role="group" :aria-label="label" :aria-busy="pending || undefined" @keydown="keyboard">
-        <CheckboxGroup v-if="props.multiple" :value="checkedKeys" :disabled="locked" @change="choose">
-            <Checkbox v-for="option in options" :key="option.id" icon="rectangle" :label="resolveValue(option.label)" :disabled="locked || resolveValue(option.disabled ?? false)" :value="encode(option.value)" role="checkbox" :aria-label="resolveValue(option.label)" :aria-checked="checkedKeys.includes(encode(option.value))" :aria-disabled="locked || resolveValue(option.disabled ?? false)" :tabindex="locked || resolveValue(option.disabled ?? false) ? -1 : 0" />
-        </CheckboxGroup>
-        <RadioGroup v-else :value="single" :disabled="locked" @change="choose">
-            <Radio v-for="option in options" :key="option.id" icon="circle" :label="resolveValue(option.label)" :disabled="resolveValue(option.disabled ?? false)" :value="encode(option.value)" />
-        </RadioGroup>
-        <div v-if="confirm && !disabled" class="cdp-choice-group__actions">
-            <Button type="button" size="small" variant="text" :disabled="pending" :content="t('cdp.cancel')" @click="reset" />
-            <Button type="button" size="small" variant="text" theme="primary" :disabled="pending || !valid" :loading="pending" :content="t('cdp.confirm')" @click="commit" />
-        </div>
-    </div>
-</template>
 
 <style scoped>
 .cdp-choice-group {

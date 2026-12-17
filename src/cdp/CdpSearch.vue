@@ -1,3 +1,7 @@
+<template>
+    <Search ref="native" class="cdp-search" v-model="query" :placeholder="resolveValue(config.placeholder ?? config.label)" clearable clear-trigger="always" @keydown="activateClear" />
+</template>
+
 <script setup lang="ts">
 import { useTemplateRef, watchPostEffect } from 'vue'
 import { Search } from 'tdesign-mobile-vue'
@@ -26,7 +30,3 @@ function activateClear(event: KeyboardEvent) {
     event.target.click()
 }
 </script>
-
-<template>
-    <Search ref="native" class="cdp-search" v-model="query" :placeholder="resolveValue(config.placeholder ?? config.label)" clearable clear-trigger="always" @keydown="activateClear" />
-</template>

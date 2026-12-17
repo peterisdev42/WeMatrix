@@ -1,3 +1,19 @@
+<template>
+    <Popup class="cdp-textarea-popup" :visible="true" placement="bottom" :close-on-overlay-click="!busy" @opened="emit('opened')" @close="cancel">
+        <section ref="sheetRoot" class="cdp-textarea-sheet" :style="{ '--cdp-sheet-height': height / 100 }" role="dialog" aria-modal="true" :aria-busy="busy || undefined" :aria-label="title" @keydown.esc.stop.prevent="cancel" @keydown.tab="cycleFocus">
+            <button type="button" class="cdp-textarea-sheet__handle" :aria-label="t(expanded ? 'cdp.collapseEditor' : 'cdp.expandEditor')" :aria-expanded="expanded" @pointerdown="startDrag" @pointermove="moveDrag" @pointerup="endDrag" @pointercancel="cancelDrag" @click="toggleHeight" @keydown.up.prevent="expanded = true" @keydown.down.prevent="expanded = false" />
+            <header class="cdp-textarea-sheet__header">
+                <Button variant="text" :disabled="busy" :content="t('cdp.cancel')" @click="cancel" />
+                <h2>{{ title }}</h2>
+                <Button theme="primary" variant="text" :loading="busy" :disabled="busy" :content="t('cdp.confirm')" @click="emit('confirm')" />
+            </header>
+            <div class="cdp-textarea-sheet__body">
+                <slot />
+            </div>
+        </section>
+    </Popup>
+</template>
+
 <script setup lang="ts">
 import { computed, ref, useTemplateRef } from 'vue'
 import { Button, Popup } from 'tdesign-mobile-vue'
@@ -50,22 +66,6 @@ function cycleFocus(event: KeyboardEvent) {
     if (root.value) wrapOverlayFocus(event, root.value)
 }
 </script>
-
-<template>
-    <Popup class="cdp-textarea-popup" :visible="true" placement="bottom" :close-on-overlay-click="!busy" @opened="emit('opened')" @close="cancel">
-        <section ref="sheetRoot" class="cdp-textarea-sheet" :style="{ '--cdp-sheet-height': height / 100 }" role="dialog" aria-modal="true" :aria-busy="busy || undefined" :aria-label="title" @keydown.esc.stop.prevent="cancel" @keydown.tab="cycleFocus">
-            <button type="button" class="cdp-textarea-sheet__handle" :aria-label="t(expanded ? 'cdp.collapseEditor' : 'cdp.expandEditor')" :aria-expanded="expanded" @pointerdown="startDrag" @pointermove="moveDrag" @pointerup="endDrag" @pointercancel="cancelDrag" @click="toggleHeight" @keydown.up.prevent="expanded = true" @keydown.down.prevent="expanded = false" />
-            <header class="cdp-textarea-sheet__header">
-                <Button variant="text" :disabled="busy" :content="t('cdp.cancel')" @click="cancel" />
-                <h2>{{ title }}</h2>
-                <Button theme="primary" variant="text" :loading="busy" :disabled="busy" :content="t('cdp.confirm')" @click="emit('confirm')" />
-            </header>
-            <div class="cdp-textarea-sheet__body">
-                <slot />
-            </div>
-        </section>
-    </Popup>
-</template>
 
 <style scoped>
 :global(.t-popup.cdp-textarea-popup) {

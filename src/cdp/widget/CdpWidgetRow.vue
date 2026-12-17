@@ -26,7 +26,10 @@ const emit = defineEmits<{ activate: []; commit: [value: EditorValue] }>()
 const runtime = useRuntime()
 const t = (key: string) => runtime.adapters.value.translate(key)
 const title = computed(() => runtime.title(props.widget))
-const description = computed(() => resolveValue(props.widget.description ?? ''))
+const description = computed(() => {
+    const text = resolveValue(props.widget.description ?? '')
+    return text.trim() ? text : ''
+})
 const readOnlyEditor = computed(() => props.interactive && props.readonly && 'binding' in props.widget && props.widget.kind !== 'copy-text' && props.widget.kind !== 'secret')
 const choiceGroup = computed(() => (props.widget.kind === 'radio-group' || props.widget.kind === 'checkbox-group' ? props.widget : undefined))
 const direct = computed(() => {
@@ -70,7 +73,7 @@ const avatarBadge = computed(() => {
 })
 const tagPosition = computed(() => {
     const widget = props.widget
-    if (widget.kind !== 'tag') return
+    if (widget.kind !== 'tag') return undefined
     if (widget.placement) return widget.placement === 'inline' ? 'label' : 'right'
     return widget.tagPosition
 })

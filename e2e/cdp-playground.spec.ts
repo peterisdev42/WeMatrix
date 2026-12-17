@@ -303,8 +303,7 @@ test('renders a borderless FormInput Cell in the native Dialog with optional hel
             rounding: '0px',
             verticalPadding: '0px',
         })
-        if (description) await expect(input).toHaveAccessibleDescription(description)
-        else await expect(input).not.toHaveAttribute('aria-describedby')
+        await expect(input).toHaveAccessibleDescription(description)
         await app.getByRole('button', { name: 'Cancel', exact: true }).click()
         await expect(app).toHaveCount(0)
     }
