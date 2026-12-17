@@ -175,15 +175,33 @@ export const fieldProofs: Partial<Record<FormFieldKind, readonly StateProof[]>> 
 }
 
 export function widgetAdditionalProofs({ family, kind, profile }: { family: string; kind: WidgetKind; profile: { applicable: readonly DemoState[] } }) {
-    if (!profile.applicable.includes('unavailable') || kind === 'share') return []
-    return [parameters(family + '/state-availability', 'interactive-state.spec.ts', 'marks $kind unavailable and prevents pointer and keyboard activation on its live demo', 'unavailable')]
+    const proofs: StateProof[] = []
+    const existing = new Set(widgetProofs[kind]?.flatMap(({ states }) => states))
+    if (profile.applicable.includes('unavailable') && !existing.has('unavailable')) {
+        proofs.push(parameters(family + '/state-availability', 'interactive-state.spec.ts', 'marks $kind unavailable and prevents pointer and keyboard activation on its live demo', 'unavailable'))
+    }
+    const availability = (['enabled', 'disabled'] as const).filter((state) => profile.applicable.includes(state) && !existing.has(state))
+    if (availability.length) proofs.push(parameters(family + '/state-availability', 'interactive-state.spec.ts', 'disables and restores activation on the mounted $kind availability example', ...availability))
+    const commands = { action: 'run-action', download: 'mock-download', share: 'share-mode', 'confirm-action': 'confirm-operations', 'danger-action': 'confirm-operations' }
+    if (Object.hasOwn(commands, kind)) {
+        const states: DemoState[] = ['idle', 'pending', 'error', 'duplicate-action', 'retry', 'success', 'aborted', 'stale']
+        if (kind === 'confirm-action' || kind === 'danger-action') states.push('opened', 'canceled')
+        proofs.push(parameters(family + '/' + commands[kind as keyof typeof commands], 'interactive-state.spec.ts', 'runs the live $kind command through waiting, rejection, retry and abort', ...states.filter((state) => !existing.has(state))))
+    }
+    return proofs
 }
 
 export function fieldAdditionalProofs({ family, kind, profile }: { family: string; kind: FormFieldKind; profile: { applicable: readonly DemoState[] } }) {
     const proofs: StateProof[] = []
     if (profile.applicable.includes('invalid') && kind !== 'number') proofs.push(browser('form/' + family, validation, 'invalid'))
-    if (profile.applicable.includes('readonly') && !['readonly', 'text', 'password'].includes(kind)) {
-        const proof = unit('form/' + family, 'interactive-state.spec.ts', 'drives actual disabled and readonly props across native FormItems in %s', 'readonly')
+    const existing = new Set(fieldProofs[kind]?.flatMap(({ states }) => states))
+    const availability = (['disabled', 'readonly'] as const).filter((state) => profile.applicable.includes(state) && !existing.has(state))
+    if (availability.length) {
+        const proof = unit('form/' + family, 'interactive-state.spec.ts', 'drives actual disabled and readonly props across native FormItems in %s', ...availability)
+        proofs.push({ ...proof, assertion: { ...proof.assertion, parameter: family } })
+    }
+    if (profile.applicable.includes('submission-lock') && !existing.has('submission-lock')) {
+        const proof = unit('form/' + family, 'interactive-state.spec.ts', 'locks each FormItem in %s only while its real submit is unresolved', 'submission-lock')
         proofs.push({ ...proof, assertion: { ...proof.assertion, parameter: family } })
     }
     return proofs

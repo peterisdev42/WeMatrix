@@ -1,9 +1,9 @@
 import { widgetFixture } from '../pages/playground/widget-fixtures'
-import { flushPromises, mount } from '@vue/test-utils'
+import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { computed, effectScope, ref, shallowRef } from 'vue'
 import { expect, it, vi } from 'vitest'
 import { assertPageConfig, CdpPage } from '../index'
-import type { PageConfig, PageAdapters, WidgetConfig, WriteResult } from '../index'
+import type { PageConfig, PageAdapters, FormFieldConfig, WidgetConfig, WriteResult } from '../index'
 import { isDateRange, isFiles, isScalar, isSelection, useWidgetModel, type EditorValue } from '../widget/models'
 import { playgroundPage } from '../pages/playground/fixtures'
 import { createStateSession } from '../pages/playground/state-session'
@@ -273,28 +273,76 @@ function editorValue(input: unknown): EditorValue {
     throw new Error('Invalid fixture write value')
 }
 
-it.each(demoCatalog.flatMap((category) => [...category.families]).filter((family) => familyStateDemos(family.id).availability.length > 0))('applies the $id availability selection to the live family configuration', async (family) => {
-    const config = playgroundPage('family', family.id, () => undefined, ref(0), ref('en'), { read: () => 'light' })
-    assertPageConfig(config)
-    const rows = config.blocks.flatMap((block) => (block.kind === 'group' ? [...block.widgets] : []))
-    const control = rows.find(({ id }) => id === 'state-availability-control')
-    if (control?.kind !== 'action-sheet') throw new Error('Missing family availability control')
-    const signal = new AbortController().signal
-    const selected = await control.binding.write?.('disabled', signal)
-    expect(selected).toEqual({ ok: true })
-    const demos = familyStateDemos(family.id)
-    if (!('availability' in demos)) throw new Error('Missing availability kinds')
-    for (const kind of demos.availability) {
-        const row = rows.find(({ id }) => id === 'cdp-' + kind)
-        expect(row).toBeDefined()
-        expect(typeof row?.disabled === 'function' && row.disabled()).toBe(true)
-    }
-    await control.binding.write?.('enabled', signal)
-    for (const kind of demos.availability) {
-        const row = rows.find(({ id }) => id === 'cdp-' + kind)
-        expect(typeof row?.disabled === 'function' && row.disabled()).toBe(false)
+it.each(
+    Object.entries(widgetStates)
+        .filter(([, profile]) => (profile.applicable as readonly string[]).includes('disabled'))
+        .map(([kind]) => ({ kind })),
+)('disables and restores activation on the mounted $kind availability example', async ({ kind }) => {
+    const family = demoCatalog.flatMap((category) => [...category.families]).find(({ kinds }) => (kinds as readonly string[]).includes(kind))
+    if (!family) throw new Error('Missing family for ' + kind)
+    const signal = new AbortController()
+    const session = createStateSession(signal.signal, (text) => text)
+    const config = playgroundPage('family', family.id, () => undefined, ref(0), ref('en'), { read: () => 'light' }, undefined, {
+        lifetime: signal.signal,
+        shareCapability: { read: () => true },
+        externalLink: { href: () => 'http://localhost', read: () => '' },
+        session,
+    })
+    const mode = config.blocks.flatMap((block) => (block.kind === 'group' ? [...block.widgets] : [])).find(({ id }) => id === 'state-availability-control')
+    if (mode?.kind !== 'action-sheet') throw new Error('Missing family availability control')
+    const wrapper = mount(CdpPage, { attachTo: document.body, props: { config, adapters } })
+    try {
+        const cell = wrapper.get(`[data-testid="cdp-${kind}"] ${kind === 'readonly-collapse' ? '.t-collapse-panel__header' : '.t-cell'}`)
+        expect(cell.attributes('aria-disabled')).not.toBe('true')
+        const dialogCount = document.body.querySelectorAll('[role=dialog]').length
+        session.controlled.value = true
+        expect(await mode.binding.write?.('disabled', signal.signal)).toEqual({ ok: true })
+        await flushPromises()
+        expect(cell.attributes('aria-disabled')).toBe('true')
+        const disabledText = cell.text()
+        await cell.trigger('click')
+        await cell.trigger('keydown', { key: 'Enter' })
+        expect(cell.text()).toBe(disabledText)
+        expect(session.started.value).toBe(0)
+        expect(wrapper.find('[aria-busy=true]').exists()).toBe(false)
+        expect(document.body.querySelectorAll('[role=dialog]')).toHaveLength(dialogCount)
+        expect(await mode.binding.write?.('enabled', signal.signal)).toEqual({ ok: true })
+        await flushPromises()
+        expect(cell.attributes('aria-disabled')).not.toBe('true')
+    } finally {
+        signal.abort()
+        wrapper.unmount()
     }
 })
+
+function verifyReadonlyInput(attribute: string | undefined) {
+    expect(attribute).toBeDefined()
+}
+
+function verifyNativeLock(item: VueWrapper<{ $props: { field: FormFieldConfig } }>, locked: boolean) {
+    const { kind } = item.vm.$props.field
+    if (kind === 'readonly') return
+    const selectors = {
+        text: 'input[name]',
+        number: 'input[name]',
+        password: 'input[name]',
+        switch: '[role=switch]',
+        checkbox: '[role=checkbox]',
+        'radio-group': '.t-radio',
+        'checkbox-group': '[role=checkbox]',
+        slider: '[role=slider]',
+        'range-slider': '[role=slider]',
+        rate: '.t-rate',
+        segmented: '.t-segmented',
+        stepper: '.t-stepper input',
+        upload: '.t-upload',
+    } as const
+    const selector = Object.hasOwn(selectors, kind) ? selectors[kind as keyof typeof selectors] : '.t-cell'
+    const targets = item.findAll(selector)
+    expect(targets.length).toBeGreaterThan(0)
+    const isLocked = (target: (typeof targets)[number]) => target.attributes('aria-disabled') === 'true' || target.attributes('tabindex') === '-1' || target.attributes('disabled') !== undefined || target.classes().some((name) => name.endsWith('--disabled')) || target.find('[disabled]').exists()
+    expect({ kind, matches: locked ? targets.every(isLocked) : targets.some((target) => !isLocked(target)) }).toEqual({ kind, matches: true })
+}
 
 it.each(['fields-input', 'fields-direct', 'fields-selectors', 'fields-file'])('drives actual disabled and readonly props across native FormItems in %s', async (group) => {
     const config = playgroundPage('form', group, () => undefined, ref(0), ref('en'), { read: () => 'light' })
@@ -314,6 +362,7 @@ it.each(['fields-input', 'fields-direct', 'fields-selectors', 'fields-file'])('d
             expect(typeof field.disabled === 'function' && field.disabled()).toBe(true)
             expect(typeof field.readonly === 'function' && field.readonly()).toBe(false)
         }
+        for (const item of wrapper.findAllComponents(CdpFormField)) verifyNativeLock(item, true)
         await mode.binding.write?.('readonly', signal)
         await flushPromises()
         for (const field of block.form.fields) {
@@ -321,6 +370,11 @@ it.each(['fields-input', 'fields-direct', 'fields-selectors', 'fields-file'])('d
             expect(typeof field.readonly === 'function' && field.readonly()).toBe(true)
         }
         expect(native().every((item) => item.text().includes('readOnly'))).toBe(true)
+        for (const item of wrapper.findAllComponents(CdpFormField)) {
+            const { kind } = item.props('field')
+            if (kind === 'text' || kind === 'number' || kind === 'password') verifyReadonlyInput(item.get('input').attributes('readonly'))
+            else verifyNativeLock(item, true)
+        }
     } finally {
         wrapper.unmount()
     }
@@ -343,6 +397,7 @@ it.each(['fields-input', 'fields-direct', 'fields-selectors', 'fields-file'])('l
             const items = form.findAllComponents(CdpFormField)
             expect(items).toHaveLength(form.props('config').fields.length)
             expect(Object.fromEntries(items.map((item) => [item.props('field').name, item.props('locked')]))).toEqual(Object.fromEntries(form.props('config').fields.map(({ name }) => [name, locked])))
+            for (const item of items) verifyNativeLock(item, locked)
         }
         verifyLock(false)
         expect(form.vm.dirty).toBe(false)
@@ -465,4 +520,78 @@ it('enumerates exact unique decisions for each kind and confines shared contexts
     expect(widgetStates.readonly.applicable).not.toContain('pending')
     expect(widgetStates.slider.applicable).not.toContain('error')
     expect(fieldStates.switch.applicable).not.toContain('retry')
+})
+
+it.each([
+    { kind: 'action', family: 'action', confirmation: false },
+    { kind: 'download', family: 'download', confirmation: false },
+    { kind: 'share', family: 'share', confirmation: false },
+    { kind: 'confirm-action', family: 'confirm-action', confirmation: true },
+    { kind: 'danger-action', family: 'confirm-action', confirmation: true },
+])('runs the live $kind command through waiting, rejection, retry and abort', async ({ kind, family, confirmation }) => {
+    const lifetime = new AbortController()
+    const session = createStateSession(lifetime.signal, (text) => text)
+    const config = playgroundPage('family', family, () => undefined, ref(0), ref('en'), { read: () => 'light' }, undefined, {
+        lifetime: lifetime.signal,
+        shareCapability: { read: () => true },
+        externalLink: { href: () => 'http://localhost', read: () => '' },
+        session,
+    })
+    const wrapper = mount(CdpPage, { attachTo: document.body, props: { config, adapters } })
+    let mounted = true
+    const cell = wrapper.get(`[data-testid="cdp-${kind}"] .t-cell`)
+    const dialogButton = (label: string) => {
+        const button = [...document.body.querySelectorAll<HTMLButtonElement>('.t-dialog button')].find((candidate) => candidate.textContent?.trim() === label)
+        if (!button) throw new Error('Missing Dialog button ' + label)
+        return button
+    }
+    const open = () => cell.trigger('click')
+    const verifyDialog = (open: boolean) => {
+        expect(Boolean(document.body.querySelector('.t-dialog'))).toBe(open)
+    }
+    const start = async () => {
+        if (confirmation) dialogButton('confirm').click()
+        else await open()
+        await flushPromises()
+        expect(cell.attributes('aria-busy')).toBe('true')
+        expect(cell.find('.t-loading').exists()).toBe(true)
+    }
+    try {
+        session.controlled.value = true
+        expect(cell.attributes('aria-busy')).toBeUndefined()
+        if (confirmation) {
+            await open()
+            verifyDialog(true)
+            dialogButton('cancel').click()
+            await flushPromises()
+            verifyDialog(false)
+            await open()
+        }
+        expect(session.started.value).toBe(0)
+        await start()
+        await open()
+        if (confirmation) dialogButton('confirm').click()
+        expect(session.started.value).toBe(1)
+        session.release(false)
+        await flushPromises()
+        expect(cell.attributes('aria-busy')).toBeUndefined()
+        expect(document.body.querySelector('[role=alert]')?.textContent).toContain('Mock operation rejected')
+        await start()
+        session.release(true)
+        await flushPromises()
+        expect(session.started.value).toBe(2)
+        expect(cell.attributes('aria-busy')).toBeUndefined()
+        expect(document.body.querySelector('.t-toast [role=status]')?.textContent).toContain('actionDone')
+        if (confirmation) await open()
+        await start()
+        wrapper.unmount()
+        mounted = false
+        session.release(true)
+        await flushPromises()
+        expect(session.submitted.value).toBe(1)
+        expect(session.pending.value).toBe(0)
+    } finally {
+        if (mounted) wrapper.unmount()
+        lifetime.abort()
+    }
 })

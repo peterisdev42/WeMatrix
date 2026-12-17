@@ -4,7 +4,7 @@
             <Checkbox v-for="option in options" :key="option.id" icon="rectangle" :label="resolveValue(option.label)" :disabled="locked || resolveValue(option.disabled ?? false)" :value="encode(option.value)" role="checkbox" :aria-label="resolveValue(option.label)" :aria-checked="checkedKeys.includes(encode(option.value))" :aria-disabled="locked || resolveValue(option.disabled ?? false)" :tabindex="locked || resolveValue(option.disabled ?? false) ? -1 : 0" />
         </CheckboxGroup>
         <RadioGroup v-else :value="single" :disabled="locked" @change="choose">
-            <Radio v-for="option in options" :key="option.id" icon="circle" :label="resolveValue(option.label)" :disabled="resolveValue(option.disabled ?? false)" :value="encode(option.value)" />
+            <Radio v-for="option in options" :key="option.id" icon="circle" :label="resolveValue(option.label)" :disabled="locked || resolveValue(option.disabled ?? false)" :value="encode(option.value)" />
         </RadioGroup>
         <div v-if="confirm && !disabled" class="cdp-choice-group__actions">
             <Button type="button" size="small" variant="text" :disabled="pending" :content="t('cdp.cancel')" @click="reset" />

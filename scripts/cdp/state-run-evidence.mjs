@@ -32,7 +32,7 @@ export function summarizeStateAssertions(directory) {
     const passing = []
     const missing = plan.blocked.map(({ id, blocked }) => ({ id, reason: blocked }))
     for (const { id, kind, assertion } of plan.linked) {
-        const title = assertion.parameter === '$kind' ? assertion.title.replace('$kind', kind) : assertion.title.replace('%s', assertion.parameter ?? '%s')
+        const title = assertion.parameter === '$kind' ? assertion.title.replace('$kind', "'" + kind + "'") : assertion.title.replace('%s', assertion.parameter ?? '%s')
         const cases = tests.filter((test) =>
             (test.file === assertion.file || test.file.endsWith('/' + assertion.file) || assertion.file.endsWith('/' + test.file)) && test.title === title,
         )

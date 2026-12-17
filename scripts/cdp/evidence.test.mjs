@@ -19,7 +19,7 @@ test('matches exact executed state assertions and keeps absent and failed cases 
         ],
         blocked: [{ id: 'unmapped', blocked: 'Missing scenario assertion' }],
     })
-    fixture('cdp-unit-run.json', { testResults: [{ name: '/workspace/src/check.spec.ts', assertionResults: [{ title: 'checks text', status: 'passed' }] }] })
+    fixture('cdp-unit-run.json', { testResults: [{ name: '/workspace/src/check.spec.ts', assertionResults: [{ title: "checks 'text'", status: 'passed' }] }] })
     fixture('cdp-playground-e2e-run.json', { suites: [{ specs: [{ file: 'cdp-playground.spec.ts', title: 'checks failure', tests: [{ status: 'unexpected', results: [{ status: 'failed' }] }] }] }] })
     const result = summarizeStateAssertions(directory)
     assert.equal(result.status, 'BLOCKED')
