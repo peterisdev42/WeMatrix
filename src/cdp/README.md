@@ -59,4 +59,4 @@ All forms use a native card CellGroup with native FormItem rows. Text and select
 - `npm run test:e2e -- --project=chromium --grep '<feature>'` runs a focused application regression group in headless Chromium.
 - `npm run cdp:accept` runs the full acceptance sequence and writes the JSON report and command logs under `artifacts/cdp/acceptance/`.
 
-The macOS CDP workflow publishes a scoped evidence bundle and verifies its download. The original Widget geometry comparison requires a retained, verified Widget baseline. Missing baseline input is reported by the original gate.
+Use the scoped Git evidence bundle described in the [acceptance report](../../docs/cdp/ui-composition-acceptance-report.md) to review completed runs. The existing MCR gate checks for changes to workflows and the lockfile. The original Widget geometry comparison requires its retained, verified baseline.
