@@ -1,9 +1,9 @@
 import { widgetFixture } from './widget-fixtures'
-import { familyStateController, operationController } from './state-controller'
+import { operationController } from './state-controller'
 import { createStateSession, type StateSession } from './state-session'
 import { ref, shallowRef, type Ref } from 'vue'
 import { widgetRegistry } from '@/cdp'
-import { demoCatalog, findFamily, listModes, navbarModes, parentPlaygroundRoute, sharedPages } from './catalog'
+import { demoCatalog, familyByKind, findFamily, listModes, navbarModes, parentPlaygroundRoute, sharedPages, widgetTitle } from './catalog'
 import { editable, getFamilyDemos, success, type DemoContext } from './family-demos'
 import { formBlocks, formFieldGroups } from './forms'
 import type { ListBlock, LocalText, NavigationTarget, PageAction, PageConfig, RemoteBlock, Scalar, SkeletonLayout, WidgetBinding, WidgetConfig, WidgetKind } from '@/cdp'
@@ -244,32 +244,85 @@ export function playgroundPage(
                 group(
                     'catalog',
                     message(category.title),
-                    category.families.map(({ id, title }) => navigation(id, message(title), 'family', id)),
+                    category.families.flatMap(({ kinds }) => kinds.map((kind) => navigation(kind, message(widgetTitle(kind)), 'control', kind))),
                 ),
             )
             break
         }
         case 'family': {
+            // Compatibility landing page for legacy family links. New catalog navigation opens each control directly.
             const entry = findFamily(scenario)
             if (!entry) break
-            const { family } = entry
-            config.navbar.title = message(family.title)
-            actions.reset = {
-                execute: () => {
-                    reset()
-                    return result
-                },
+            config.navbar.title = message('Controls')
+            blocks.push(group('legacy-family-controls', message('Controls'), entry.family.kinds.map((kind) => navigation(kind, message(widgetTitle(kind)), 'control', kind))))
+            break
+        }
+        case 'control': {
+            const kind = scenario as WidgetKind
+            const family = familyByKind.get(kind)
+            if (!family || !Object.hasOwn(widgetRegistry, kind)) break
+            config.navbar.title = message(widgetTitle(kind))
+            const demos = getFamilyDemos(family, context)
+            const titleFor = (id: string, fallback: LocalText, phase?: 'availability' | 'boundaries'): LocalText => {
+                if (phase === 'availability') return message('Disabled')
+                if (phase === 'boundaries') return message('Boundary values')
+                const titles: Record<string, string> = {
+                    'text-input': 'Default',
+                    'number-input': 'Bounds',
+                    'textarea-sheet': 'Default',
+                    'stepper-bounds': 'Default',
+                    'single-checkbox': 'Default',
+                    'checkbox-group': 'Multiple selection',
+                    'radio-options': 'Default',
+                    'segments': 'Default',
+                    'single-slider': 'Default',
+                    'range-slider': 'Default',
+                    'step-slider': 'Step',
+                    'disabled-slider': 'Disabled',
+                    'rating-modes': 'Values',
+                    'switch-values': 'Default',
+                    'sheet-selection': 'Default',
+                    'sheet-command': 'Actions',
+                    'picker-columns': 'Default',
+                    'duration-units': 'Units',
+                    'cascader-path': 'Default',
+                    'tree-path': 'Default',
+                    'calendar-modes': 'Default',
+                    'datetime-modes': 'Default',
+                    'color-modes': 'Presets',
+                    'local-file': 'Default',
+                    'file-upload': 'Default',
+                    'image-upload': 'Preview',
+                    'avatar-upload': 'Default',
+                    'copy-value': 'Copy',
+                    'secret-visibility': 'Visibility',
+                    'status-tones': 'Status tones',
+                    'tag-placement': 'Placement',
+                    'avatar-placement': 'Image and fallback',
+                    'collapse-content': 'Expanded content',
+                    'swipe-combinations': 'Swipe actions',
+                    'swipe-option-availability': 'Action availability',
+                }
+                return message(titles[id] ?? String(fallback))
             }
-            config.navbar.right = { kind: 'text', label: message('Reset example'), actionId: 'reset' }
-            const demos = getFamilyDemos(family.id, context)
-            const states = familyStateController(
-                family.id,
-                demos.flatMap((demo) => demo.widgets),
-                context,
-                session,
-            )
-            const scenarios = (phase?: (typeof demos)[number]['phase']) => demos.filter((demo) => demo.phase === phase).map((demo) => group(demo.id, demo.purpose, demo.widgets.map(states.apply)))
-            blocks.push(...scenarios(), ...states.blocks.filter(({ id }) => id === 'state-content'), ...scenarios('boundaries'), ...scenarios('availability'), ...states.blocks.filter(({ id }) => id === 'state-availability' || id === 'state-operations'))
+            const supportingRow = (widget: WidgetConfig) => widget.kind === 'readonly' && /count|writes|completed|result|started/i.test(widget.id)
+            for (const demo of demos) {
+                const rows = demo.widgets.filter((widget) => widget.kind === kind || supportingRow(widget))
+                if (!rows.length) continue
+                if (kind === 'switch' && demo.id === 'switch-values') {
+                    const enabled = rows.filter((widget) => widget.kind === kind && !widget.disabled)
+                    const disabled = rows.filter((widget) => widget.kind === kind && widget.disabled)
+                    if (enabled.length) blocks.push(group('switch-default', message('Default'), enabled))
+                    if (disabled.length) blocks.push(group('switch-disabled', message('Disabled'), disabled))
+                    continue
+                }
+                blocks.push(group(demo.id, titleFor(demo.id, demo.purpose, demo.phase), rows))
+            }
+            const hasMutableExamples = demos.some((demo) => demo.trigger === 'operation')
+            if (hasMutableExamples) {
+                actions.reset = { execute: () => { reset(); return result } }
+                config.navbar.right = { kind: 'text', label: message('Reset examples'), actionId: 'reset' }
+            }
             break
         }
         case 'form':
@@ -478,7 +531,7 @@ export function playgroundPage(
             blocks.push(group('navigation-result', message('Navigation'), [info('navigation-complete', message('Result'), message('Navigation completed'))]))
             break
         default:
-            blocks.push(group('categories', message('Examples'), [navigation('navbar', message('Navbar'), 'navbar'), navigation('list', message('List'), 'list'), navigation('widgets', message('Widget Catalog'), 'widgets'), navigation('form', message('Form'), 'form'), navigation('shared', message('Shared & Runtime'), 'shared')]))
+            blocks.push(group('categories', message('Examples'), [navigation('navbar', message('Navbar'), 'navbar'), navigation('list', message('List'), 'list'), navigation('widgets', message('Widgets'), 'widgets'), navigation('form-fields', message('Form Fields'), 'form', 'field-catalog'), navigation('shared', message('Shared Foundations'), 'shared')]))
     }
     return { ...config, blocks }
 }
