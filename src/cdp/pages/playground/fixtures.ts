@@ -303,15 +303,15 @@ export function playgroundPage(
                     'swipe-combinations': 'Swipe actions',
                     'swipe-option-availability': 'Action availability',
                 }
-                return message(titles[id] ?? String(fallback))
+                return titles[id] ? message(titles[id]) : fallback
             }
             const supportingRow = (widget: WidgetConfig) => widget.kind === 'readonly' && /count|writes|completed|result|started/i.test(widget.id)
             for (const demo of demos) {
                 const rows = demo.widgets.filter((widget) => widget.kind === kind || supportingRow(widget))
                 if (!rows.length) continue
                 if (kind === 'switch' && demo.id === 'switch-values') {
-                    const enabled = rows.filter((widget) => widget.kind === kind && !widget.disabled)
-                    const disabled = rows.filter((widget) => widget.kind === kind && widget.disabled)
+                    const enabled = rows.filter((widget) => widget.kind === kind && !('disabled' in widget && widget.disabled))
+                    const disabled = rows.filter((widget) => widget.kind === kind && 'disabled' in widget && widget.disabled)
                     if (enabled.length) blocks.push(group('switch-default', message('Default'), enabled))
                     if (disabled.length) blocks.push(group('switch-disabled', message('Disabled'), disabled))
                     continue
