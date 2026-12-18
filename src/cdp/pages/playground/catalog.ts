@@ -251,6 +251,7 @@ export function parentPlaygroundRoute(section: string, scenario: string): Playgr
         case 'category':
             return route('widgets')
         case 'form':
+            if (scenario === 'field-catalog') return route()
             if (['fields-input', 'fields-direct', 'fields-selectors', 'fields-file', 'password-permission'].includes(scenario)) return route('form', 'field-catalog')
             if (scenario === 'edit') return route('family', 'form-entry')
             if (scenario === 'swipe-edit') return route('family', 'swipe-cell')
