@@ -85,6 +85,24 @@ test('retains the debug entry, seven categories, canonical links and multilevel 
     await open(page, 'widget', 'unknown-widget')
     await expect(page).toHaveURL(/section=widgets$/)
 })
+test('shows each control example statically under Cell Group Titles without a state selector', async ({ page }) => {
+    await open(page, 'control', 'switch')
+    const defaults = page.locator('[data-cdp-block="switch-default"]')
+    const disabled = page.locator('[data-cdp-block="switch-disabled"]')
+    await expect(defaults.locator('[data-cdp-widget]')).toHaveCount(2)
+    await expect(disabled.locator('[data-cdp-widget]')).toHaveCount(1)
+    await expect(defaults).toContainText('Default')
+    await expect(disabled).toContainText('Disabled')
+    await expect(page.locator('[data-cdp-block="state-content-control"], [data-cdp-block="state-availability"], [data-cdp-block="state-operations"]')).toHaveCount(0)
+
+    const enabled = page.getByTestId('cdp-switch').getByRole('switch')
+    await enabled.click()
+    await expect(enabled).toHaveAttribute('aria-checked', 'false')
+    const locked = page.getByTestId('cdp-switch-disabled').getByRole('switch')
+    await expect(locked).toBeDisabled()
+    await expect(locked).toHaveAttribute('aria-checked', 'true')
+})
+
 test('scrolls to load independent native lists', async ({ page }) => {
     await open(page, 'list', 'mixed')
     const left = page.locator('[data-cdp-block="Remote A"]')
