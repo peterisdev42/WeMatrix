@@ -65,7 +65,7 @@ test('retains the debug entry, seven categories, canonical links and multilevel 
     await page.goto('/setting/debug')
     await page.getByText(/widget gallery|widget showcase|control gallery/i).click()
     await expect(page).toHaveURL(new RegExp(url + '$'))
-    await page.getByRole('button', { name: 'Widget Catalog' }).click()
+    await page.getByRole('button', { name: 'Widgets', exact: true }).click()
     await expect(page.locator('[data-cdp-block="widget-categories"] [data-cdp-widget]')).toHaveCount(7)
     await page.getByRole('button', { name: 'Information', exact: true }).click()
     await expect(page).toHaveURL(/section=category&scenario=information$/)
