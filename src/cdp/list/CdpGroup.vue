@@ -1,6 +1,6 @@
 <template>
     <section ref="group" class="cdp-group">
-        <CellGroup theme="card" :title="title ? resolveValue(title) : undefined">
+        <CellGroup theme="card" :bordered="bordered" :title="title ? resolveValue(title) : undefined">
             <p v-if="description" class="cdp-group__description">{{ resolveValue(description) }}</p>
             <slot />
         </CellGroup>
@@ -13,7 +13,7 @@ import { CellGroup } from 'tdesign-mobile-vue'
 import { resolveValue } from '../core/values'
 import type { LocalText } from '../core/values'
 
-defineProps<{ title?: LocalText; description?: LocalText }>()
+withDefaults(defineProps<{ title?: LocalText; description?: LocalText; bordered?: boolean }>(), { bordered: undefined })
 
 const group = useTemplateRef('group')
 function labelHeading() {

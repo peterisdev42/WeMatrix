@@ -7,6 +7,7 @@ export interface PageConfig {
     id: string
     navbar: NavbarConfig
     blocks: readonly ListBlock[]
+    description?: LocalText
     search?: { label: LocalText; placeholder?: LocalText }
     pullToRefresh?: boolean
     actions?: Readonly<Record<string, PageAction>>

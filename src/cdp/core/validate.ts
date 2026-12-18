@@ -395,8 +395,8 @@ function remote(input: unknown, path: string) {
 }
 
 export function assertPageConfig(input: unknown): asserts input is PageConfig {
-    const config = shape(input, 'page', ['id', 'navbar', 'blocks'], ['actions', 'pullToRefresh', 'search'])
-    fields(config, 'page', { pullToRefresh: boolean })
+    const config = shape(input, 'page', ['id', 'navbar', 'blocks'], ['actions', 'pullToRefresh', 'search', 'description'])
+    fields(config, 'page', { pullToRefresh: boolean, description: text })
     if (config.search !== undefined) {
         fields(shape(config.search, 'page.search', ['label'], ['placeholder']), 'page.search', { label, placeholder: text })
     }
@@ -405,7 +405,9 @@ export function assertPageConfig(input: unknown): asserts input is PageConfig {
     navbar(config.navbar, 'page.navbar', reference)
     const blockIds = new Set<string>()
     const widgetIds = new Set<string>()
-    let formActions = 0
+    let navbarForms = 0
+    const formIds = new Set<string>()
+    const formActionIds = new Set<string>()
     for (const input of array(config.blocks, 'page.blocks')) {
         if (!record(input)) return issue('page.blocks', 'expected block object')
         const id = identity(input.id, 'page.blocks.id', blockIds)
@@ -425,11 +427,17 @@ export function assertPageConfig(input: unknown): asserts input is PageConfig {
             case 'remote':
                 remote(input, path)
                 break
-            case 'form':
-                if (++formActions > 1) return issue(path, 'expected one form submission domain')
-                shape(input, path, ['id', 'kind', 'form'])
-                form(input.form, `${path}.form`, reference)
+            case 'form': {
+                const block = shape(input, path, ['id', 'kind', 'form'], ['title', 'submitLabel'])
+                fields(block, path, { title: label, submitLabel: (value) => value === false || label(value) })
+                if (block.submitLabel === undefined && ++navbarForms > 1) return issue(path, 'expected one form submission domain')
+                form(block.form, `${path}.form`, reference)
+                if (record(block.form)) {
+                    identity(block.form.id, `${path}.form.id`, formIds)
+                    identity(block.form.submitActionId, `${path}.form.submitActionId`, formActionIds)
+                }
                 break
+            }
             default:
                 issue(path, `unknown block kind ${String(input.kind)}`)
         }

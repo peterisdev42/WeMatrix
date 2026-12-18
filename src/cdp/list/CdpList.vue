@@ -2,6 +2,7 @@
     <main ref="scroll" class="cdp-content" @scroll.passive="remember" @wheel.passive="stopRestoring" @touchstart.passive="stopRestoring" @pointerdown="stopRestoring" @keydown="stopRestoring" :aria-label="runtime.adapters.value.translate('cdp.contents')">
         <component :is="pullToRefresh ? PullDownRefresh : 'div'" class="cdp-list-container" v-bind="refreshOptions">
             <List class="cdp-list">
+                <p v-if="description" class="cdp-list__description">{{ resolveValue(description) }}</p>
                 <template v-for="block in blocks" :key="block.id">
                     <CdpGroup v-if="block.kind === 'static'" :data-cdp-block="block.id">
                         <WidgetRenderer v-for="widget in block.widgets" :key="widget.id" :widget />
@@ -10,7 +11,7 @@
                         <WidgetRenderer v-for="widget in block.widgets" :key="widget.id" :widget />
                     </CdpGroup>
                     <CdpRemote v-else-if="block.kind === 'remote'" ref="remotes" :block />
-                    <CdpForm v-else-if="block.kind === 'form'" :data-cdp-block="block.id" :config="block.form" @saved="saved" />
+                    <CdpForm v-else-if="block.kind === 'form'" :data-cdp-block="block.id" :config="block.form" :group-title="block.title" :submit-label="block.submitLabel" @saved="block.submitLabel === undefined && saved()" />
                 </template>
                 <Empty v-if="!blocks.length" :description="runtime.adapters.value.translate('cdp.empty')" />
             </List>
@@ -21,6 +22,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
 import { Empty, List, PullDownRefresh } from 'tdesign-mobile-vue'
+import { resolveValue, type LocalText } from '../core/values'
 import type { ListBlock } from './types'
 import { useRuntime } from '../runtime/context'
 import { provideSwipeGroup } from '../widget/swipe-context'
@@ -29,7 +31,7 @@ import CdpForm from '../form/CdpForm.vue'
 import CdpGroup from './CdpGroup.vue'
 import CdpRemote from './CdpRemote.vue'
 
-const props = defineProps<{ blocks: readonly ListBlock[]; pullToRefresh?: boolean }>()
+const props = defineProps<{ blocks: readonly ListBlock[]; description?: LocalText; pullToRefresh?: boolean }>()
 const runtime = useRuntime()
 const t = (key: string) => runtime.adapters.value.translate(key)
 provideSwipeGroup()
@@ -109,6 +111,11 @@ function saved() {
 .cdp-list {
     min-height: 100%;
     padding: 12px 0;
+}
+.cdp-list__description {
+    margin: 0 16px 16px;
+    color: var(--td-text-color-secondary);
+    font: var(--td-font-body-medium);
 }
 .cdp-list > :deep(.cdp-group),
 .cdp-list > :deep(.cdp-remote) {

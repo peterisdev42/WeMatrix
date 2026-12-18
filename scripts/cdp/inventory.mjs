@@ -1,114 +1,69 @@
-function ownership(groups, production, scope) {
-    const owners = new Map()
-    for (const { id, kinds } of groups) {
+const cell = (value) => String(value).replaceAll('|', '\\|')
+const row = (...values) => '| ' + values.map(cell).join(' | ') + ' |'
+const text = (value) => typeof value === 'function' ? value() : value
+
+export function renderInventory({ widgetRegistry, formFieldCatalog, demoCatalog, playgroundPage, assertPageConfig }) {
+    const groups = new Map()
+    const categories = new Map()
+    const widgets = Object.keys(widgetRegistry)
+    const fields = Object.keys(formFieldCatalog)
+    for (const { id, title, families } of demoCatalog) {
+        const menu = playgroundPage('category', id)
+        assertPageConfig(menu)
+        const kinds = menu.blocks.flatMap((block) => block.widgets.map((widget) => widget.id))
+        categories.set(id, { title, kinds })
         for (const kind of kinds) {
-            if (!Object.hasOwn(production, kind) || owners.has(kind)) throw new Error(`Invalid or duplicate ${scope} family for ${kind}`)
-            owners.set(kind, id)
+            if (!Object.hasOwn(widgetRegistry, kind) || groups.has(kind)) throw new Error(`Duplicate or unknown Widget ${kind}`)
+            const family = families.find((family) => family.kinds.includes(kind))
+            if (!family) throw new Error(`Missing legacy mapping for ${kind}`)
+            groups.set(kind, { id, family: family.id })
         }
     }
-    for (const kind of Object.keys(production)) {
-        if (!owners.has(kind)) throw new Error(`Missing ${scope} family for ${kind}`)
-    }
-    return owners
-}
+    if (groups.size !== widgets.length) throw new Error('Incomplete Widget catalog')
+    const fieldMenu = playgroundPage('fields')
+    assertPageConfig(fieldMenu)
+    const fieldLinks = fieldMenu.blocks.flatMap((block) => block.widgets.map((widget) => widget.id)).sort()
+    if (JSON.stringify(fieldLinks) !== JSON.stringify(fields.toSorted())) throw new Error('Incomplete FormField catalog')
 
-export function renderInventory({ widgetRegistry, formFieldCatalog, formFieldPattern, demoCatalog, formFieldGroups, getFamilyDemos, playgroundPage, evidence, demoFixtureId }) {
-    const categories = demoCatalog.flatMap(({ families }) => families)
-    const widgetOwners = ownership(categories, widgetRegistry, 'Widget')
-    const fieldOwners = ownership(formFieldGroups, formFieldCatalog, 'FormField')
-    const kindsByDemo = new Map()
-    const scenariosByFamily = new Map()
-    const scenarioDetails = new Map()
-    const context = {
-        message: (text) => () => text,
-        translate: (text) => text,
-        actions: {},
-        lifetime: new AbortController().signal,
-        shareCapability: { read: () => true },
-        externalLink: { href: () => 'https://example.com', read: () => '' },
-    }
-    for (const { id } of categories) {
-        if (scenariosByFamily.has(id)) throw new Error(`Duplicate Widget family ${id}`)
-        const scenarios = getFamilyDemos(id, context)
-        scenariosByFamily.set(id, scenarios)
-        for (const scenario of scenarios) {
-            const demoId = `${id}/${scenario.id}`
-            if (!evidence.has(demoId)) throw new Error(`Missing assertion ID for ${demoId}`)
-            if (kindsByDemo.has(demoId)) throw new Error(`Duplicate demo ${demoId}`)
-            if (!scenario.purpose() || !scenario.expected() || !scenario.widgets.length) throw new Error(`Incomplete demo ${demoId}`)
-            const kinds = new Set()
-            for (const { kind } of scenario.widgets) {
-                if (!Object.hasOwn(widgetRegistry, kind)) throw new Error(`Unknown Widget ${kind} in ${demoId}`)
-                if (widgetOwners.get(kind) === id) kinds.add(kind)
-            }
-            for (const kind of scenario.appliesTo ?? []) {
-                if (widgetOwners.get(kind) !== id) throw new Error(`Invalid Widget target ${kind} in ${demoId}`)
-                kinds.add(kind)
-            }
-            if (!kinds.size) throw new Error(`Demo has no primary Widget: ${demoId}`)
-            kindsByDemo.set(demoId, kinds)
-            scenarioDetails.set(demoId, {
-                id: demoId, kinds,
-                fixture: scenario.widgets.map(({ id }) => id).join(', '),
-                interaction: scenario.expected(),
-                reset: 'Reset example',
+    const details = new Map()
+    function inventory(scope, kinds, section, composition) {
+        return kinds.map((kind) => {
+            const config = playgroundPage(section, kind)
+            assertPageConfig(config)
+            if (!config.description || !config.blocks.length) throw new Error(`Missing showcase for ${scope}/${kind}`)
+            const examples = config.blocks.map((block) => {
+                if (!(block.kind === (scope === 'Widget' ? 'group' : 'form')) || !text(block.title)) throw new Error(`Missing native Group Title for ${scope}/${kind}/${block.id}`)
+                const controls = block.widgets ?? block.form.fields
+                if (!controls.length || controls.some((control) => control.kind !== kind)) throw new Error(`Invalid controls in ${scope}/${kind}/${block.id}`)
+                const example = { id: block.id, fixture: block.widgets?.map((widget) => widget.id).join(', ') ?? block.form.id, title: text(block.title), interaction: text(block.description ?? config.description), reset: config.navbar.right ? text(config.navbar.right.label) : 'Reopen the page' }
+                if (details.has(example.id)) throw new Error(`Duplicate group ID ${example.id}`)
+                details.set(example.id, { ...example, kind, scope })
+                return example.title
             })
-        }
+            const category = scope === 'Widget' ? groups.get(kind).id : 'Form Fields'
+            return row(scope, kind, category, composition(kind), `\`?section=${section}&control=${kind}\``, examples.join(' · '))
+        })
     }
-
-    const formDemos = new Map()
-    for (const { id, kinds } of formFieldGroups) {
-        if (!evidence.has(`form/${id}`)) throw new Error(`Missing assertion ID for FormField group ${id}`)
-        const page = playgroundPage('form', id, () => {}, { value: 0 }, { value: 'en' }, { read: () => 'light' })
-        const actual = page.blocks.filter(({ kind }) => kind === 'form').flatMap(({ form }) => form.fields.map(({ kind }) => kind))
-        for (const kind of kinds) {
-            if (!actual.includes(kind)) throw new Error(`Missing Form-bound demo for ${kind}`)
-            formDemos.set(kind, `form/${id}`)
-        }
-    }
-
-    const patterns = new Set()
-    const widgets = Object.entries(widgetRegistry).map(([kind, entry]) => {
-        const family = widgetOwners.get(kind)
-        const demos = [...kindsByDemo].filter(([, kinds]) => kinds.has(kind)).map(([id]) => id)
-        if (!entry.renderer || !entry.pattern || !entry.composition || !demos.length) throw new Error(`Missing Widget composition, renderer or demo: ${kind}`)
-        patterns.add(entry.pattern)
-        return `| Widget | ${kind} | ${family} | ${entry.pattern} | ${entry.renderer} | ${demos.join(', ')} | ${demoFixtureId(kind)} |`
-    })
-    const fields = Object.keys(formFieldCatalog).map((kind) => {
-        const pattern = formFieldPattern(kind)
-        if (!pattern || !formDemos.has(kind)) throw new Error(`Missing FormField composition or demo: ${kind}`)
-        patterns.add(pattern)
-        return `| FormField | ${kind} | ${fieldOwners.get(kind)} | ${pattern} | FormItem | ${formDemos.get(kind)} | ${kind} |`
-    })
-
     const markdown = [
-        '## Production inventory and visible scenarios',
+        '## Production inventory and static examples',
         '',
-        `${widgets.length} Widgets, ${fields.length} FormFields, ${categories.length} Widget families, ${formFieldGroups.length} FormField groups and ${patterns.size} composition patterns.`,
+        `${widgets.length} Widgets and ${fields.length} FormFields. Every detail route is under \`/setting/debug/widgets\`.`,
         '',
-        'Rendered example IDs come from the Playground catalog. The evidence matrix below tracks observable assertions independently. A fixture or field ID identifies the production render target.',
+        ...[...categories].map(([id, { title }]) => `- ${title} · \`?section=category&scenario=${id}\``),
+        '- Form Fields · `?section=fields`',
+        '- Shared Foundations · `?section=shared`',
         '',
-        '| Scope | Kind | Family | Pattern | Production renderer | Visible examples | Fixture or field ID |',
-        '|---|---|---|---|---|---|---|',
-        ...widgets, ...fields,
-        '',
-        '| Demo | Dimension | Initial fixture IDs | Interaction or expected result | Reset | Test ID |',
+        '| Scope | Kind | Category | Composition | Detail query | Group Titles in render order |',
         '|---|---|---|---|---|---|',
-        ...[...scenariosByFamily].flatMap(([family, scenarios]) => scenarios.map((scenario, index) => {
-            const dimension = scenario.phase ?? (index === 0 ? 'Basic' : scenario.trigger === 'static' ? 'Variant' : 'Interaction')
-            const id = `${family}/${scenario.id}`
-            const fixtures = scenario.widgets.map(({ id }) => id).join(', ')
-            return `| ${id} | ${dimension} | ${fixtures} | ${scenario.expected().replaceAll('|', '\\|')} | Reset example | ${evidence.get(id)} |`
-        })),
-        ...formFieldGroups.map(({ id, kinds }) => `| form/${id} | Basic and interaction | ${kinds.join(', ')} | Edit the Form draft and submit through the Navbar | Leave and reopen | ${evidence.get(`form/${id}`)} |`),
-        `| list/search | Basic, interaction and async | search-results | Type or clear a query, load another page and retry a rejected local request | Reset example | ${evidence.get('list/search')} |`,
-        `| input/password-permission | Availability | cdp-password, cdp-password-empty | Toggle permitted reveal and verify the eye is absent when prohibited | Close Dialog or Reset example | ${evidence.get('input/password-permission')} |`,
+        ...inventory('Widget', widgets, 'control', (kind) => widgetRegistry[kind].composition),
+        ...inventory('FormField', fields, 'field', (kind) => 'FormItem + ' + formFieldCatalog[kind][0]),
         '',
-        'Search is a page primitive and uses the native List query, cursor and retry runtime.',
+        '## Fixture inventory',
         '',
-        'Planned items without their own kind include generic Badge, standalone Radio, Sheet, upload list, media preview and retry action. Native Badge, Radio, Sheet, previews and retry are used within the compositions that require them.',
+        '| Group | Title | Fixture IDs | Interaction or behavior | Reset |',
+        '|---|---|---|---|---|',
+        ...[...details.values()].map(({ id, title, fixture, interaction, reset }) => row(id, title, fixture, interaction, reset)),
         '',
     ].join('\n')
-    return { markdown, scenarioDetails }
+    return { markdown, details }
 }

@@ -1,5 +1,4 @@
 import type { FormFieldKind, WidgetKind } from '@/cdp'
-import { demoCatalog, type FamilyId } from './catalog'
 
 export const demoStates = ['aborted', 'back-guard', 'bounds', 'canceled', 'checked', 'collapsed', 'concealed', 'dark', 'destructive', 'dirty', 'disabled', 'disabled-fields', 'disabled-option', 'drag', 'duplicate-action', 'empty', 'empty-result', 'enabled', 'error', 'error-tone', 'expanded', 'fallback', 'half', 'idle', 'image', 'image-error', 'image-loading', 'invalid', 'invalid-count', 'invalid-size', 'invalid-type', 'keyboard', 'keyboard-focus', 'label-placement', 'light', 'long', 'long-localization', 'max-length', 'maximum', 'milliseconds', 'minimum', 'missing-image', 'multiple', 'narrow-viewport', 'neutral', 'note-placement', 'off', 'on', 'opened', 'ordered', 'partial', 'pending', 'populated', 'preset', 'preview', 'pristine', 'readonly', 'readonly-fields', 'remount', 'remove', 'reset', 'retry', 'reveal-disabled', 'reveal-permitted', 'reveal-prohibited', 'reveal-readonly', 'revealed', 'rollback', 'single', 'skeleton', 'stale', 'step', 'submission-lock', 'success', 'success-tone', 'swipe-cancel', 'swipe-closed', 'swipe-open', 'swipe-switch', 'tag-themes', 'unavailable', 'unchecked', 'warning'] as const
 export type DemoState = (typeof demoStates)[number]
@@ -18,12 +17,12 @@ export const widgetStates = {
     status: { applicable: ['neutral', 'success-tone', 'warning', 'error-tone'] },
     tag: { applicable: ['tag-themes', 'single', 'multiple', 'note-placement', 'label-placement'] },
     avatar: { applicable: ['image', 'missing-image', 'image-loading', 'image-error', 'fallback'] },
-    text: { applicable: ['enabled', 'disabled', 'readonly', 'unavailable', 'pending', 'success', 'error', 'retry', 'aborted', 'empty', 'populated', 'opened', 'canceled', 'invalid', 'idle', 'duplicate-action', 'stale'], async: 'binding' },
+    text: { applicable: ['enabled', 'disabled', 'readonly', 'unavailable', 'pending', 'success', 'error', 'retry', 'aborted', 'empty', 'populated', 'opened', 'canceled', 'invalid', 'idle', 'duplicate-action', 'stale', 'rollback'], async: 'binding' },
     textarea: { applicable: ['enabled', 'disabled', 'readonly', 'unavailable', 'pending', 'success', 'error', 'retry', 'aborted', 'empty', 'populated', 'opened', 'canceled', 'invalid', 'max-length', 'idle', 'duplicate-action', 'stale'], async: 'binding' },
     password: { applicable: ['enabled', 'disabled', 'readonly', 'unavailable', 'pending', 'success', 'error', 'retry', 'aborted', 'empty', 'populated', 'opened', 'canceled', 'invalid', 'idle', 'duplicate-action', 'stale', 'concealed', 'revealed', 'reveal-permitted', 'reveal-prohibited', 'reveal-disabled', 'reveal-readonly'], async: 'binding' },
     number: { applicable: ['enabled', 'disabled', 'readonly', 'unavailable', 'pending', 'success', 'error', 'retry', 'aborted', 'empty', 'populated', 'opened', 'canceled', 'invalid', 'bounds', 'idle', 'duplicate-action', 'stale'], async: 'binding' },
     stepper: { applicable: ['enabled', 'disabled', 'readonly', 'unavailable', 'pending', 'success', 'error', 'retry', 'aborted', 'minimum', 'populated', 'maximum', 'step', 'idle', 'duplicate-action', 'stale'], async: 'binding' },
-    switch: { applicable: ['enabled', 'disabled', 'readonly', 'unavailable', 'pending', 'success', 'error', 'retry', 'aborted', 'on', 'off', 'rollback', 'idle', 'duplicate-action', 'stale'], async: 'binding' },
+    switch: { applicable: ['enabled', 'disabled', 'readonly', 'unavailable', 'on', 'off', 'reset'] },
     checkbox: { applicable: ['enabled', 'disabled', 'readonly', 'unavailable', 'pending', 'success', 'error', 'retry', 'aborted', 'checked', 'unchecked', 'idle', 'duplicate-action', 'stale'], async: 'binding' },
     'checkbox-group': { applicable: ['enabled', 'disabled', 'readonly', 'unavailable', 'pending', 'success', 'error', 'retry', 'aborted', 'empty', 'populated', 'canceled', 'partial', 'disabled-option', 'idle', 'duplicate-action', 'stale'], async: 'binding' },
     'radio-group': { applicable: ['enabled', 'disabled', 'readonly', 'unavailable', 'pending', 'success', 'error', 'retry', 'aborted', 'empty', 'populated', 'canceled', 'disabled-option', 'idle', 'duplicate-action', 'stale'], async: 'binding' },
@@ -64,7 +63,7 @@ export const widgetStates = {
 } as const satisfies Record<WidgetKind, ControlStates>
 
 export const fieldStates = {
-    text: { applicable: ['enabled', 'disabled', 'readonly', 'pristine', 'dirty', 'invalid', 'submission-lock', 'empty', 'populated', 'max-length', 'reset'] },
+    text: { applicable: ['enabled', 'disabled', 'readonly', 'pristine', 'dirty', 'invalid', 'submission-lock', 'empty', 'populated', 'max-length', 'reset', 'pending', 'success', 'error', 'retry'] },
     textarea: { applicable: ['enabled', 'disabled', 'readonly', 'pristine', 'dirty', 'invalid', 'submission-lock', 'empty', 'populated', 'max-length', 'reset', 'opened', 'canceled'] },
     password: { applicable: ['enabled', 'disabled', 'readonly', 'pristine', 'dirty', 'invalid', 'submission-lock', 'empty', 'populated', 'max-length', 'concealed', 'reset', 'revealed', 'reveal-permitted', 'reveal-prohibited', 'reveal-disabled', 'reveal-readonly'] },
     number: { applicable: ['enabled', 'disabled', 'readonly', 'pristine', 'dirty', 'invalid', 'submission-lock', 'empty', 'populated', 'bounds', 'reset'] },
@@ -87,20 +86,11 @@ export const fieldStates = {
     rate: { applicable: ['enabled', 'disabled', 'readonly', 'pristine', 'dirty', 'invalid', 'submission-lock', 'empty', 'populated', 'half', 'maximum', 'reset'] },
     segmented: { applicable: ['enabled', 'disabled', 'readonly', 'pristine', 'dirty', 'invalid', 'submission-lock', 'populated', 'disabled-option', 'reset'] },
     upload: { applicable: ['enabled', 'disabled', 'readonly', 'pristine', 'dirty', 'invalid', 'submission-lock', 'empty', 'populated', 'multiple', 'invalid-type', 'invalid-size', 'invalid-count', 'remove', 'reset'] },
-    readonly: { applicable: ['populated', 'readonly'] },
+    readonly: { applicable: ['empty', 'populated', 'readonly'] },
 } as const satisfies Record<FormFieldKind, ControlStates>
 
 export function widgetStateProfile(kind: WidgetKind): ControlStates {
     return widgetStates[kind]
-}
-
-export function familyStateDemos(family: FamilyId) {
-    const kinds = demoCatalog.flatMap(({ families }) => [...families]).find(({ id }) => id === family)?.kinds ?? []
-    return {
-        availability: kinds.filter((kind) => widgetStateProfile(kind).applicable.includes('disabled')),
-        persistence: kinds.filter((kind) => widgetStateProfile(kind).async === 'binding'),
-        adapter: kinds.filter((kind) => widgetStateProfile(kind).async === 'adapter'),
-    }
 }
 
 export const stateRequirements = {

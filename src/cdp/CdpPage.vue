@@ -4,7 +4,7 @@
         <template v-else>
             <CdpNavbar :config="config.navbar" />
             <CdpSearch v-if="config.search" v-model="runtime.searchQuery.value" :config="config.search" />
-            <CdpList :blocks="config.blocks" :pull-to-refresh="config.pullToRefresh" />
+            <CdpList :blocks="config.blocks" :description="config.description" :pull-to-refresh="config.pullToRefresh" />
         </template>
         <Dialog v-if="request" :visible="true" :title="t('cdp.discardTitle')" :content="t('cdp.discardDescription')" :cancel-btn="t('cdp.keepEditing')" :confirm-btn="{ content: t('cdp.discard'), theme: 'danger' }" close-on-overlay-click @confirm="done(true)" @close="done(false)" />
     </div>

@@ -6,7 +6,9 @@ Read the approved [SPEC](../../docs/cdp/CDP-UI-Composition-and-Playground-Demo-S
 
 ## Playground
 
-Playground navigation is defined by the family catalog and FormField groups. The production Registry supplies Widget contracts and composition metadata. Playground owns its fixtures, per-kind applicability and assertion references. The [generated coverage report](../../docs/cdp/playground-coverage.md) links the registered kinds to their scenarios and independently maintained evidence. Open Playground from Settings → Debug → Widget Gallery.
+Open Playground from Settings → Debug → Widget Gallery. Widgets are grouped by category and open individual control pages. Form Fields have separate detail routes. Shared Foundations hosts Navbar, List, Cell layout, theme and locale, Skeleton, keyboard, and feedback examples. Older bookmarks redirect to the relevant detail or catalog.
+
+[Control showcases](pages/playground/control-showcases.ts) own the ordered examples. Each group uses a native Cell Group title, and each example creates its own binding or draft. FormField examples submit through an inline native Form button. Reset remounts the current detail and aborts its pending operations. The [generated coverage report](../../docs/cdp/playground-coverage.md) records the routes, group titles, fixture IDs, and verified assertion references.
 
 ## Public configuration
 

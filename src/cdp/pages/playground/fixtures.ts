@@ -1,17 +1,20 @@
 import { widgetFixture } from './widget-fixtures'
-import { familyStateController, operationController } from './state-controller'
+import { operationController } from './operation-controls'
 import { createStateSession, type StateSession } from './state-session'
 import { ref, shallowRef, type Ref } from 'vue'
-import { widgetRegistry } from '@/cdp'
-import { demoCatalog, familyByKind, findFamily, listModes, navbarModes, parentPlaygroundRoute, sharedPages, widgetTitle } from './catalog'
-import { editable, getFamilyDemos, success, type DemoContext } from './family-demos'
-import { formBlocks, formFieldGroups } from './forms'
-import type { ListBlock, LocalText, NavigationTarget, PageAction, PageConfig, RemoteBlock, Scalar, SkeletonLayout, WidgetBinding, WidgetConfig, WidgetKind } from '@/cdp'
+import { formFieldCatalog, isFormFieldKind, isWidgetKind, widgetRegistry } from '@/cdp'
+import { demoCatalog, listModes, navbarModes, parentPlaygroundRoute, playgroundLocation, sharedPages, widgetTitle } from './catalog'
+import { controlDestination, fieldShowcases, widgetShowcases } from './control-showcases'
+import type { ListBlock, LocalText, PageAction, PageConfig, RemoteBlock, Scalar, SkeletonLayout, WidgetBinding, WidgetConfig, WidgetKind } from '@/cdp'
 
-export const playgroundLocation = (section?: string, scenario?: string): NavigationTarget => ({
-    name: 'widget-gallery',
-    query: { ...(section ? { section } : {}), ...(scenario ? { scenario } : {}) },
-})
+const success = { ok: true } as const
+
+interface FoundationEnvironment {
+    lifetime: AbortSignal
+    session?: StateSession
+    disabledCommand?: boolean
+    origin?: string
+}
 
 function navigation(id: string, label: LocalText, section?: string, scenario?: string): WidgetConfig<'navigation'> {
     return { id, kind: 'navigation', label, target: playgroundLocation(section, scenario) }
@@ -81,24 +84,10 @@ function cases(section: string, labels: readonly string[], translate: (text: str
     })
 }
 
-export function playgroundPage(
-    section: string,
-    scenario: string,
-    reset: () => void,
-    refresh: Ref<number>,
-    language: Ref<'en' | 'zh'>,
-    theme: WidgetBinding<Scalar>,
-    translate: (text: string) => string = (text) => text,
-    environment: Pick<DemoContext, 'shareCapability' | 'lifetime' | 'externalLink'> & { session?: StateSession } = {
-        shareCapability: { read: () => true },
-        lifetime: new AbortController().signal,
-        externalLink: { href: () => 'http://localhost/setting/debug/widgets', read: () => '' },
-    },
-): PageConfig {
+export function playgroundPage(section: string, scenario: string, reset: () => void, refresh: Ref<number>, language: Ref<'en' | 'zh'>, theme: WidgetBinding<Scalar>, translate: (text: string) => string = (text) => text, environment: FoundationEnvironment = { lifetime: new AbortController().signal }): PageConfig {
     const message = (text: string) => () => translate(text)
     const result = success
     const session = environment.session ?? createStateSession(environment.lifetime, translate)
-    let rejected = false
     const actions: Record<string, PageAction> = {
         refresh: {
             execute: () => {
@@ -108,6 +97,7 @@ export function playgroundPage(
         },
         'fixture-action': { execute: () => result },
         'fixture-danger': { execute: () => result },
+        'fixture-submit': { kind: 'form', execute: () => result },
         'navbar-example': {
             async execute({ signal }) {
                 if (scenario === 'pending' || scenario === 'pending-failure') await delay(900, signal)
@@ -115,24 +105,8 @@ export function playgroundPage(
                 return result
             },
         },
-        'fixture-submit': {
-            kind: 'form',
-            execute: async (_draft, { signal }) => {
-                if (session.controlled.value) {
-                    const outcome = await session.wait(signal, section === 'family')
-                    if (!outcome.ok) return outcome
-                    if (!signal.aborted) session.submitted.value++
-                }
-                if (scenario === 'submit-pending') await delay(1200, signal)
-                if (scenario === 'server-error' && !rejected) {
-                    rejected = true
-                    return { ok: false, error: translate('Example server rejected the form'), fields: { text: translate('This example name is unavailable') } }
-                }
-                return result
-            },
-        },
     }
-    const context: DemoContext = { message, translate, actions, ...environment }
+    const context = { message, translate, actions, lifetime: environment.lifetime, origin: environment.origin ?? 'http://localhost' }
     const parent = parentPlaygroundRoute(section, scenario)
     const config: PageConfig = {
         id: 'cdp-playground',
@@ -249,115 +223,51 @@ export function playgroundPage(
             )
             break
         }
-        case 'family': {
-            // Legacy deep-link compatibility only. New catalog navigation opens individual controls.
-            const entry = findFamily(scenario)
-            if (!entry) break
-            const { family } = entry
-            config.navbar.title = message(family.title)
-            actions.reset = {
-                execute: () => {
-                    reset()
-                    return result
-                },
-            }
-            config.navbar.right = { kind: 'text', label: message('Reset example'), actionId: 'reset' }
-            const demos = getFamilyDemos(family.id, context)
-            const states = familyStateController(
-                family.id,
-                demos.flatMap((demo) => demo.widgets),
-                context,
-                session,
-            )
-            const scenarios = (phase?: (typeof demos)[number]['phase']) => demos.filter((demo) => demo.phase === phase).map((demo) => group(demo.id, demo.purpose, demo.widgets.map(states.apply)))
-            blocks.push(...scenarios(), ...states.blocks.filter(({ id }) => id === 'state-content'), ...scenarios('boundaries'), ...scenarios('availability'), ...states.blocks.filter(({ id }) => id === 'state-availability' || id === 'state-operations'))
-            break
-        }
-        case 'control': {
-            const kind = scenario as WidgetKind
-            const family = familyByKind.get(kind)
-            if (!family || !Object.hasOwn(widgetRegistry, kind)) break
-            config.navbar.title = message(widgetTitle(kind))
-            const demos = getFamilyDemos(family, context)
-            const titleFor = (id: string, fallback: LocalText, phase?: 'availability' | 'boundaries'): LocalText => {
-                if (phase === 'availability') return message('Disabled')
-                if (phase === 'boundaries') return message('Boundary values')
-                const titles: Record<string, string> = {
-                    'text-input': 'Default',
-                    'number-input': 'Bounds',
-                    'textarea-sheet': 'Default',
-                    'stepper-bounds': 'Default',
-                    'single-checkbox': 'Default',
-                    'checkbox-group': 'Multiple selection',
-                    'radio-options': 'Default',
-                    'segments': 'Default',
-                    'single-slider': 'Default',
-                    'range-slider': 'Default',
-                    'step-slider': 'Step',
-                    'disabled-slider': 'Disabled',
-                    'rating-modes': 'Values',
-                    'switch-values': 'Default',
-                    'sheet-selection': 'Default',
-                    'sheet-command': 'Actions',
-                    'picker-columns': 'Default',
-                    'duration-units': 'Units',
-                    'cascader-path': 'Default',
-                    'tree-path': 'Default',
-                    'calendar-modes': 'Default',
-                    'datetime-modes': 'Default',
-                    'color-modes': 'Presets',
-                    'local-file': 'Default',
-                    'file-upload': 'Default',
-                    'image-upload': 'Preview',
-                    'avatar-upload': 'Default',
-                    'copy-value': 'Copy',
-                    'secret-visibility': 'Visibility',
-                    'status-tones': 'Status tones',
-                    'tag-placement': 'Placement',
-                    'avatar-placement': 'Image and fallback',
-                    'collapse-content': 'Expanded content',
-                    'swipe-combinations': 'Swipe actions',
-                    'swipe-option-availability': 'Action availability',
+        case 'control':
+        case 'field': {
+            const showcase = section === 'control' && isWidgetKind(scenario) ? widgetShowcases[scenario] : section === 'field' && isFormFieldKind(scenario) ? fieldShowcases[scenario] : undefined
+            if (!showcase) break
+            config.navbar.title = message(showcase.title)
+            config.description = message(showcase.description)
+            if (showcase.mutable) {
+                actions.reset = {
+                    execute: () => {
+                        reset()
+                        return result
+                    },
                 }
-                return titles[id] ? message(titles[id]) : fallback
-            }
-            const supportingRow = (widget: WidgetConfig) => widget.kind === 'readonly' && /count|writes|completed|result|started/i.test(widget.id)
-            for (const demo of demos) {
-                const rows = demo.widgets.filter((widget) => widget.kind === kind || supportingRow(widget))
-                if (!rows.length) continue
-                if (kind === 'switch' && demo.id === 'switch-values') {
-                    const enabled = rows.filter((widget) => widget.kind === kind && !('disabled' in widget && widget.disabled))
-                    const disabled = rows.filter((widget) => widget.kind === kind && 'disabled' in widget && widget.disabled)
-                    if (enabled.length) blocks.push(group('switch-default', message('Default'), enabled))
-                    if (disabled.length) blocks.push(group('switch-disabled', message('Disabled'), disabled))
-                    continue
-                }
-                blocks.push(group(demo.id, titleFor(demo.id, demo.purpose, demo.phase), rows))
-            }
-            const hasMutableExamples = demos.some((demo) => demo.trigger === 'operation')
-            if (hasMutableExamples) {
-                actions.reset = { execute: () => { reset(); return result } }
                 config.navbar.right = { kind: 'text', label: message('Reset examples'), actionId: 'reset' }
             }
+            blocks.push(...showcase.blocks(context))
             break
         }
-        case 'form':
-            blocks.push(...formBlocks(scenario, config, context))
-            if (['edit', 'swipe-edit', 'composition', 'server-error', 'submit-pending'].includes(scenario) || formFieldGroups.some(({ id }) => id === scenario)) {
-                blocks.push(operationController(context, session))
-            }
+        case 'fields':
+            config.navbar.title = message('Form Fields')
+            blocks.push(
+                group(
+                    'field-catalog',
+                    message('Form Fields'),
+                    Object.keys(formFieldCatalog)
+                        .filter(isFormFieldKind)
+                        .map((kind) => navigation(kind, message(fieldShowcases[kind].title), 'field', kind)),
+                ),
+            )
             break
+        case 'control-form':
+        case 'control-actions':
+        case 'control-result': {
+            if (!isWidgetKind(scenario)) break
+            const destination = controlDestination(section, scenario, context, environment.disabledCommand ?? false)
+            config.navbar.title = destination.title
+            config.navbar.right = destination.action
+            blocks.push(...destination.blocks)
+            break
+        }
         case 'shared': {
             const shared = sharedPages.find(({ id }) => id === scenario)
-            config.navbar.title = message(shared?.title ?? 'Shared & Runtime')
+            config.navbar.title = message(shared?.title ?? 'Shared Foundations')
             if (!shared) {
-                blocks.push(
-                    group(
-                        'shared-pages',
-                        message('Shared & Runtime'),
-                        sharedPages.map(({ id, title }) => navigation(id, message(title), 'shared', id)),
-                    ),
-                )
+                blocks.push(group('shared-pages', message('Shared Foundations'), [navigation('navbar', message('Navbar'), 'navbar'), navigation('list', message('List'), 'list'), ...sharedPages.map(({ id, title }) => navigation(id, message(title), 'shared', id))]))
                 break
             }
             const fixture = <K extends WidgetKind>(kind: K, id: string) => {
@@ -366,7 +276,11 @@ export function playgroundPage(
             }
             switch (shared.id) {
                 case 'cell-layout':
-                    blocks.push(group('cell-layout', message('Cell Layout'), [fixture('readonly', 'layout-base'), { ...fixture('readonly', 'layout-icon'), label: message('Cell with icon'), icon: 'edit' }, { ...fixture('readonly', 'layout-description'), label: message('Cell with description'), description: message('Description for this row') }, { ...fixture('readonly', 'layout-long'), label: message('A long Widget title for testing wrapping 适用于测试换行的长中文控件标题') }, navigation('editor-description-link', message('Text with description'), 'family', 'input')]))
+                    blocks.push(group('cell-layout', message('Cell Layout'), [fixture('readonly', 'layout-base'), { ...fixture('readonly', 'layout-icon'), label: message('Cell with icon'), icon: 'edit' }, { ...fixture('readonly', 'layout-description'), label: message('Cell with description'), description: message('Description for this row') }, { ...fixture('readonly', 'layout-long'), label: message('A long Widget title for testing wrapping 适用于测试换行的长中文控件标题') }, navigation('editor-description-link', message('Text with description'), 'control', 'text')]))
+                    blocks.push(group('swipe-layout', message('SwipeCell'), [navigation('cell-alignment', message('Swipe navigation'), 'control-result', 'swipe-navigation'), { ...fixture('swipe-navigation', 'layout-swipe'), target: playgroundLocation('control-result', 'swipe-navigation'), equivalent: playgroundLocation('control-actions', 'swipe-navigation') }]))
+                    break
+                case 'accessibility':
+                    blocks.push(group('keyboard', message('Focus & Keyboard'), [navigation('keyboard-swipe', message('Actions without swiping'), 'control-actions', 'swipe-navigation'), { ...fixture('copy-text', 'keyboard-copy'), description: message('Focus the copy action and press Enter.') }, { ...fixture('text', 'keyboard-dialog'), description: message('Cancel the Dialog to return focus to this row.') }]))
                     break
                 case 'theme-locale':
                     blocks.push(
@@ -407,6 +321,7 @@ export function playgroundPage(
                     break
                 case 'editing-binding': {
                     const writes = ref(0)
+                    const switchValue = ref(true)
                     const fail = ref(false)
                     const label = message('Reject next write')
                     const text = widgetFixture('text', 'runtime-text', {
@@ -424,11 +339,15 @@ export function playgroundPage(
                         group('binding', message('Editing & Binding'), [
                             {
                                 ...fixture('switch', 'runtime-switch'),
-                                binding: editable(
-                                    () => true,
-                                    translate,
-                                    () => writes.value++,
-                                ),
+                                binding: {
+                                    read: () => switchValue.value,
+                                    write(value: boolean, signal: AbortSignal) {
+                                        signal.throwIfAborted()
+                                        switchValue.value = value
+                                        writes.value++
+                                        return result
+                                    },
+                                },
                             },
                             text,
                             { ...fixture('text', 'runtime-readonly'), label: message('Read-only text'), binding: { ...widgetFixture('text', 'readonly-binding', { translate }).binding, readonly: true } },
@@ -522,32 +441,8 @@ export function playgroundPage(
             }
             break
         }
-        case 'actions':
-            config.navbar.title = message('Actions without swiping')
-            blocks.push(
-                group('actions', message('Actions'), [
-                    {
-                        ...widgetFixture('action-menu', 'equivalent-actions', { translate }),
-                        actions: [
-                            { actionId: 'fixture-action', label: message('Run example action') },
-                            {
-                                actionId: 'fixture-danger',
-                                label: message('Delete example'),
-                                confirmation: {
-                                    title: message('Confirm this example operation?'),
-                                    message: message('This marks only this Playground operation as done.'),
-                                },
-                            },
-                        ],
-                    },
-                ]),
-            )
-            break
-        case 'navigation-result':
-            blocks.push(group('navigation-result', message('Navigation'), [info('navigation-complete', message('Result'), message('Navigation completed'))]))
-            break
         default:
-            blocks.push(group('categories', message('Examples'), [navigation('navbar', message('Navbar'), 'navbar'), navigation('list', message('List'), 'list'), navigation('widgets', message('Widgets'), 'widgets'), navigation('form-fields', message('Form Fields'), 'form', 'field-catalog'), navigation('shared', message('Shared Foundations'), 'shared')]))
+            blocks.push(group('categories', message('Examples'), [navigation('widgets', message('Widgets'), 'widgets'), navigation('form-fields', message('Form Fields'), 'fields'), navigation('shared', message('Shared Foundations'), 'shared')]))
     }
     return { ...config, blocks }
 }

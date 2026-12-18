@@ -1,9 +1,19 @@
 import { ref } from 'vue'
 import type { ListBlock, PageAction, WidgetBinding, WidgetConfig } from '@/cdp'
-import type { FamilyId } from './catalog'
-import { familyStateDemos } from './state-catalog'
-import { mockAvatar, readonlyRow, success, type DemoContext } from './family-demos'
-import type { StateSession } from './state-session'
+import type { FamilyId } from '../../pages/playground/catalog'
+import { demoCatalog } from '../../pages/playground/catalog'
+import { widgetStateProfile } from '../../pages/playground/state-catalog'
+import { mockAvatar, success, type DemoContext } from './family-demos'
+import type { StateSession } from '../../pages/playground/state-session'
+
+export function familyStateDemos(family: FamilyId) {
+    const kinds = demoCatalog.flatMap(({ families }) => [...families]).find(({ id }) => id === family)?.kinds ?? []
+    return {
+        availability: kinds.filter((kind) => widgetStateProfile(kind).applicable.includes('disabled')),
+        persistence: kinds.filter((kind) => kind === 'switch' || widgetStateProfile(kind).async === 'binding'),
+        adapter: kinds.filter((kind) => widgetStateProfile(kind).async === 'adapter'),
+    }
+}
 
 type Availability = 'enabled' | 'disabled' | 'readonly' | 'unavailable' | 'disabled-fields'
 const availabilityChoices = {
@@ -294,70 +304,4 @@ function valueOf<T>(value: T | (() => T) | undefined, fallback: T): T {
     return typeof value === 'function' ? (value as () => T)() : (value ?? fallback)
 }
 
-export function operationController(context: DemoContext, session: StateSession, { modal, inline } = { modal: false, inline: true }): ListBlock {
-    const { message, actions } = context
-    actions['state-resolve'] = {
-        available: () => session.pending.value > 0,
-        execute: () => {
-            session.release(true)
-            return success
-        },
-    }
-    actions['state-reject'] = {
-        available: () => session.pending.value > 0,
-        execute: () => {
-            session.release(false)
-            return success
-        },
-    }
-    return {
-        id: 'state-operations',
-        kind: 'group',
-        title: message('Operation lifecycle'),
-        widgets: [
-            {
-                id: 'state-controlled-response',
-                kind: 'switch',
-                label: message('Control local mock response'),
-                description: message(modal ? (inline ? 'Resolve inline operations here. A modal releases its planned response after two seconds.' : 'A modal releases its planned response after two seconds.') : 'Activate the example, then resolve or reject its pending operation here.'),
-                binding: {
-                    read: () => session.controlled.value,
-                    write(value) {
-                        if (session.pending.value) return { ok: false, error: context.translate('Resolve the pending operation first') }
-                        session.controlled.value = value
-                        return success
-                    },
-                },
-            },
-            ...(modal
-                ? [
-                      {
-                          id: 'state-dialog-response',
-                          kind: 'action-sheet',
-                          label: message('Planned modal response'),
-                          options: [
-                              { id: 'success', value: 'success', label: message('Resolve operation') },
-                              { id: 'failure', value: 'failure', label: message('Reject next modal operation') },
-                          ],
-                          binding: {
-                              read: () => session.dialogResponse.value,
-                              write(value) {
-                                  if (value !== 'success' && value !== 'failure') return { ok: false, error: context.translate('Unavailable') }
-                                  session.dialogResponse.value = value
-                                  return success
-                              },
-                          },
-                      } satisfies WidgetConfig<'action-sheet'>,
-                  ]
-                : []),
-            ...(inline
-                ? ([
-                      { id: 'state-resolve', kind: 'action', actionId: 'state-resolve', label: message('Resolve operation') },
-                      { id: 'state-reject', kind: 'action', actionId: 'state-reject', label: message('Reject operation') },
-                  ] as const)
-                : []),
-            readonlyRow('state-started', message('Started operations'), () => String(session.started.value)),
-            readonlyRow('state-committed', message('Completed operations'), () => String(session.submitted.value)),
-        ],
-    }
-}
+import { operationController } from '../../pages/playground/operation-controls'

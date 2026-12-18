@@ -55,33 +55,60 @@ const allFields = {
     readonly: name('readonly', 'Read-only detail'),
 } satisfies { [K in FormFieldKind]: FormFieldConfig<K> }
 
-export function createFormFixture(id: string, compact = false, translate?: FixtureTranslate): FormConfig {
-    const values: FormFieldValues = {
-        text: 'Example',
-        textarea: 'Visible notes',
-        password: '',
-        number: 5,
-        stepper: 2,
-        switch: true,
-        checkbox: false,
-        'radio-group': 'automatic',
-        'checkbox-group': ['manual'],
-        picker: ['automatic'],
-        cascader: ['team', 'design'],
-        'tree-select': ['team', 'design'],
-        calendar: date,
-        'date-range': { start: date, end: '2026-12-16' },
-        'date-picker': date,
-        'time-picker': '10:30',
-        'datetime-picker': date + ' 10:30',
-        'color-picker': '#0052d9',
-        slider: 40,
-        'range-slider': [20, 60],
-        rate: 3,
-        segmented: 'manual',
-        upload: [],
-        readonly: 'Visible but not editable',
+const values: FormFieldValues = {
+    text: 'Example',
+    textarea: 'Visible notes',
+    password: '',
+    number: 5,
+    stepper: 2,
+    switch: true,
+    checkbox: false,
+    'radio-group': 'automatic',
+    'checkbox-group': ['manual'],
+    picker: ['automatic'],
+    cascader: ['team', 'design'],
+    'tree-select': ['team', 'design'],
+    calendar: date,
+    'date-range': { start: date, end: '2026-12-16' },
+    'date-picker': date,
+    'time-picker': '10:30',
+    'datetime-picker': date + ' 10:30',
+    'color-picker': '#0052d9',
+    slider: 40,
+    'range-slider': [20, 60],
+    rate: 3,
+    segmented: 'manual',
+    upload: [],
+    readonly: 'Visible but not editable',
+}
+
+function localizeField(field: FormFieldConfig, translate: FixtureTranslate): FormFieldConfig {
+    const localizedText = (text: LocalText): LocalText => (typeof text === 'string' ? () => translate(text) : text)
+    const caption = { label: localizedText(field.label ?? field.name), labelKey: undefined }
+    switch (field.kind) {
+        case 'radio-group':
+        case 'checkbox-group':
+        case 'segmented':
+            return { ...field, ...caption, options: fixtureOptions(translate) }
+        case 'picker':
+            return { ...field, ...caption, columns: [fixtureOptions(translate)] }
+        case 'cascader':
+        case 'tree-select':
+            return { ...field, ...caption, options: fixtureTree(translate) }
+        default:
+            return { ...field, ...caption }
     }
+}
+
+export function createFormFieldFixture<K extends FormFieldKind>(kind: K, translate: FixtureTranslate) {
+    // Localization preserves the kind and only replaces captions and option sources.
+    const field = localizeField(allFields[kind], translate)
+    const initial = values[kind]
+    const value = typeof initial === 'string' && (kind === 'text' || kind === 'textarea' || kind === 'readonly') ? translate(initial) : structuredClone(initial)
+    return { field, value: value as FormFieldValues[K] }
+}
+
+export function createFormFixture(id: string, compact = false, translate?: FixtureTranslate): FormConfig {
     const fields: readonly FormFieldConfig[] = compact ? [allFields.text, allFields.number, allFields.switch] : Object.values(allFields)
     const localizedText = (text: LocalText): LocalText => (translate && typeof text === 'string' ? () => translate(text) : text)
     const getInitial = () => {
@@ -94,24 +121,7 @@ export function createFormFixture(id: string, compact = false, translate?: Fixtu
     }
     return {
         id,
-        fields: translate
-            ? fields.map((field): FormFieldConfig => {
-                  const caption = { label: localizedText(field.label ?? field.name), labelKey: undefined }
-                  switch (field.kind) {
-                      case 'radio-group':
-                      case 'checkbox-group':
-                      case 'segmented':
-                          return { ...field, ...caption, options: fixtureOptions(translate) }
-                      case 'picker':
-                          return { ...field, ...caption, columns: [fixtureOptions(translate)] }
-                      case 'cascader':
-                      case 'tree-select':
-                          return { ...field, ...caption, options: fixtureTree(translate) }
-                      default:
-                          return { ...field, ...caption }
-                  }
-              })
-            : fields,
+        fields: translate ? fields.map((field) => localizeField(field, translate)) : fields,
         ...(translate ? { read: getInitial } : { initial: getInitial() }),
         submitActionId: 'fixture-submit',
         title: localizedText('Edit example'),

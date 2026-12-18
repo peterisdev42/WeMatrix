@@ -16,14 +16,14 @@ try {
     const { widgetRegistry } = await server.ssrLoadModule('/src/cdp/widget/registry.ts')
     const { formFieldCatalog, formFieldPattern } = await server.ssrLoadModule('/src/cdp/form/catalog.ts')
     const { demoCatalog } = await server.ssrLoadModule('/src/cdp/pages/playground/catalog.ts')
-    const { formFieldGroups } = await server.ssrLoadModule('/src/cdp/pages/playground/forms.ts')
-    const { getFamilyDemos } = await server.ssrLoadModule('/src/cdp/pages/playground/family-demos.ts')
+    const { assertPageConfig } = await server.ssrLoadModule('/src/cdp/core/validate.ts')
     const { playgroundPage } = await server.ssrLoadModule('/src/cdp/pages/playground/fixtures.ts')
     const metadata = await server.ssrLoadModule('/src/cdp/pages/playground/scenario-evidence.ts')
-    const { widgetFixtureId } = await server.ssrLoadModule('/src/cdp/pages/playground/widget-fixtures.ts')
+    const { widgetShowcaseProofs, fieldShowcaseProofs } = await server.ssrLoadModule('/src/cdp/pages/playground/showcase-evidence.ts')
     const { widgetStates, fieldStates, stateDecisions } = await server.ssrLoadModule('/src/cdp/pages/playground/state-catalog.ts')
-    const evidence = await verifyScenarioEvidence(metadata)
-    const inventory = renderInventory({ evidence, widgetRegistry, formFieldCatalog, formFieldPattern, demoCatalog, formFieldGroups, getFamilyDemos, playgroundPage, demoFixtureId: widgetFixtureId })
+    const regressionEvidence = await verifyScenarioEvidence(metadata)
+    const renderPage = (section, scenario) => playgroundPage(section, scenario, () => {}, { value: 0 }, { value: 'en' }, { read: () => 'light' })
+    const inventory = renderInventory({ widgetRegistry, formFieldCatalog, demoCatalog, playgroundPage: renderPage, assertPageConfig })
     const out = [
         '# CDP Widget Catalog',
         '',
@@ -66,57 +66,24 @@ try {
         '- Picker scalar values use stable options. External links use HTTP(S). Raw passwords stay out of notes and logs. A secret becomes visible only after explicit reveal and clears when its row leaves the page.',
         '',
     ].join('\n')
-    const pages = new Map()
-    function page(section, scenario) {
-        const key = section + '/' + scenario
-        if (!pages.has(key)) pages.set(key, playgroundPage(section, scenario, () => {}, { value: 0 }, { value: 'en' }, { read: () => 'light' }))
-        return pages.get(key)
-    }
     const sources = new Map()
-    const findWidgetScenario = (id, kind) => {
-        const staticScenario = inventory.scenarioDetails.get(id)
-        if (staticScenario?.kinds.has(kind)) return staticScenario
-        if (id === 'input/password-permission' && kind === 'password') return {
-            id, fixture: 'cdp-password, cdp-password-empty', interaction: 'Reveal with Space and select disabled/readonly from Preview availability', reset: 'Cancel and Reset example',
-        }
-        const [family, block] = id.split('/')
-        const rendered = page('family', family).blocks.find(({ id: candidate }) => candidate === block)
-        const availability = block === 'state-availability'
-        if (!rendered?.widgets || (!availability && block !== 'state-operations')) return
-        const primary = page('family', family).blocks.some(({ widgets }) => widgets?.some((widget) => widget.id === widgetFixtureId(kind) && widget.kind === kind))
-        if (!primary) return
-        return {
-            id,
-            fixture: widgetFixtureId(kind) + ' · ' + rendered.widgets.map(({ id }) => id).join(', '),
-            interaction: availability ? 'Choose the availability in the native ActionSheet, then attempt activation' : 'Hold the local operation, attempt the original control, then release or reject the active operation',
-            reset: 'Reset example',
-        }
+    async function stateCoverage(scope, profiles, entries, groups, assertions, composition) {
+        return renderStateCoverage({
+            scope, profiles, entries, groups, assertions, composition, stateDecisions, sources,
+            extraProofs: () => [],
+            findScenario(id, kind) {
+                const group = inventory.details.get(id)
+                if (group?.kind === kind && group.scope === scope) return group
+            },
+        })
     }
-    const findFieldScenario = (id, kind) => {
-        const [section, name] = id.split('/')
-        if (section !== 'form' || !name) return
-        const fields = page(section, name).blocks.flatMap((block) => block.kind === 'form' ? block.form.fields : []).filter((field) => field.kind === kind)
-        if (!fields.length) return
-        return {
-            id, fixture: fields.map(({ name }) => name).join(', '),
-            interaction: name === 'password-permission' ? 'Reveal via keyboard, change the draft, switch availability, then discard' : 'Operate the named native FormItem and use Save or cancel to exercise the draft',
-            reset: 'Return to Field Catalog and reopen the group',
-        }
-    }
-    const widgets = await renderStateCoverage({
-        scope: 'Widget', profiles: widgetStates, entries: widgetRegistry, groups: demoCatalog.flatMap(({ families }) => families),
-        composition: (kind) => widgetRegistry[kind].composition, assertions: metadata.widgetProofs, stateDecisions, sources,
-        findScenario: findWidgetScenario, extraProofs: metadata.widgetAdditionalProofs,
-    })
-    const fields = await renderStateCoverage({
-        scope: 'FormField', profiles: fieldStates, entries: formFieldCatalog, groups: formFieldGroups,
-        composition: (kind) => 'FormItem + ' + formFieldCatalog[kind][0], assertions: metadata.fieldProofs, stateDecisions, sources,
-        findScenario: findFieldScenario, extraProofs: metadata.fieldAdditionalProofs,
-    })
+    const widgets = await stateCoverage('Widget', widgetStates, widgetRegistry, demoCatalog.flatMap(({ families }) => families), widgetShowcaseProofs, (kind) => widgetRegistry[kind].composition)
+    const fields = await stateCoverage('FormField', fieldStates, formFieldCatalog, [{ id: 'Form Fields', kinds: Object.keys(formFieldCatalog) }], fieldShowcaseProofs, (kind) => 'FormItem + ' + formFieldCatalog[kind][0])
     const interactive = renderCoverage([...widgets, ...fields])
     const foundations = [
         '## Shared foundation examples', '',
-        'Theme, localized layout and Skeleton checks are shared examples. Their assertions do not count as per-kind state evidence.', '',
+        'Navbar, List, Cell layout, theme, locale, Skeleton, keyboard and operation feedback have shared showcase routes.', '',
+        `${regressionEvidence.size} existing regression references cover shared and production behavior, including retired multi-control fixtures. Only assertions linked to a current detail group count toward its showcase evidence.`, '',
         ...Object.entries(metadata.sharedFoundationProofs).map(([scenario, title]) => `- \`${scenario}\` · [${title}](../../e2e/cdp-playground.spec.ts)`), '',
     ].join('\n')
     const outputs = {

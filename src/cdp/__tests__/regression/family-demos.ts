@@ -1,8 +1,8 @@
-import { widgetFixture, widgetFixtureId } from './widget-fixtures'
+import { widgetFixture, widgetFixtureId } from '../../pages/playground/widget-fixtures'
 import { ref, shallowRef } from 'vue'
 import { createFormFixture, fixtureOptions } from '@/cdp'
 import type { DateRange, LocalText, NavigationTarget, Option, PageAction, Range, Scalar, StatusValue, TagValue, TreeOption, WidgetBinding, WidgetConfig, WidgetKind } from '@/cdp'
-import type { FamilyId } from './catalog'
+import type { FamilyId } from '../../pages/playground/catalog'
 
 export interface DemoContext {
     message: (text: string) => () => string

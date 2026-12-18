@@ -32,4 +32,4 @@ export type RemoteBlock<K extends WidgetKind = WidgetKind> = {
     } & ({ pagination: 'none'; paginationTrigger?: never } | { pagination: 'cursor'; paginationTrigger?: 'scroll' | 'manual' })
 }[K]
 
-export type ListBlock = { kind: 'static'; id: string; widgets: readonly WidgetConfig[] } | { kind: 'group'; id: string; title: LocalText; description?: LocalText; widgets: readonly WidgetConfig[] } | RemoteBlock | { kind: 'form'; id: string; form: FormConfig }
+export type ListBlock = { kind: 'static'; id: string; widgets: readonly WidgetConfig[] } | { kind: 'group'; id: string; title: LocalText; description?: LocalText; widgets: readonly WidgetConfig[] } | RemoteBlock | { kind: 'form'; id: string; form: FormConfig; title?: LocalText; submitLabel?: LocalText | false }

@@ -7,16 +7,20 @@ import { computed, onUnmounted, ref, shallowRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { CdpPage, type PageAdapters } from '@/cdp'
 import { locale, setLocale, t } from '@/i18n'
+import { showToast } from '@/feedback'
 import { useNavigation } from '@/router/navigation'
-import { playgroundLocation, playgroundPage } from './fixtures'
-import { canonicalPlaygroundRoute, parentPlaygroundRoute } from './catalog'
+import { playgroundPage } from './fixtures'
+import { canonicalPlaygroundRoute, parentPlaygroundRoute, playgroundLocation } from './catalog'
 import { createStateSession } from './state-session'
 import { readPreviewTheme, setPreviewTheme } from './theme-preview'
 
 const current = useRoute()
 const navigation = useNavigation()
+const swipeStateKey = 'cdp:swipe-disabled-command'
 const entry = navigation.getEntryState()
-const scrollKey = 'cdp:' + current.fullPath
+const disabledCommand = current.query.section === 'control-actions' && entry?.get(swipeStateKey) === true
+entry?.delete(swipeStateKey)
+const identity = computed(() => current.fullPath)
 const generation = ref(0)
 const refresh = ref(0)
 const language = computed<'en' | 'zh'>({
@@ -36,32 +40,38 @@ function translatePlayground(text: string) {
 const previewTheme = ref(readPreviewTheme())
 const lifetime = shallowRef(new AbortController())
 const stateSession = computed(() => createStateSession(lifetime.value.signal, translatePlayground))
-const shareSupported = ref(true)
-const capturedLink = ref('')
 onUnmounted(() => lifetime.value.abort())
 
 function clearMockState() {
     lifetime.value.abort()
     lifetime.value = new AbortController()
-    capturedLink.value = ''
-    shareSupported.value = true
+    refresh.value = 0
 }
 
 function queryValue(value: unknown) {
     return typeof value === 'string' ? value : ''
 }
 const routeSection = computed(() => queryValue(current.query.section))
-const routeScenario = computed(() => queryValue(current.query.scenario))
-const canonical = computed(() => canonicalPlaygroundRoute(routeSection.value, routeScenario.value))
+const routeExample = computed(() => queryValue(current.query.control) || queryValue(current.query.scenario))
+const canonical = computed(() => canonicalPlaygroundRoute(routeSection.value, routeExample.value))
 watch(
-    canonical,
-    ({ section, scenario }, previous) => {
-        if (previous && (previous.section !== section || previous.scenario !== scenario)) clearMockState()
-        if (current.name === 'widget-gallery' && (section !== routeSection.value || scenario !== routeScenario.value)) {
-            void navigation.router.replace(playgroundLocation(section, scenario))
-        }
+    () => current.fullPath,
+    () => {
+        if (current.name !== 'widget-gallery') return
+        const { section, scenario } = canonical.value
+        const target = playgroundLocation(section, scenario)
+        if (navigation.router.resolve(target).fullPath !== current.fullPath) void navigation.router.replace(target)
     },
     { immediate: true },
+)
+watch(
+    () => [canonical.value.section, canonical.value.scenario],
+    ([section, example], [previousSection, previousExample]) => {
+        if (section === previousSection && example === previousExample) return
+        clearMockState()
+        navbarPreview.value = false
+        navbarScenario.value = undefined
+    },
 )
 const navbarPreview = ref(false)
 const section = computed(() => (navbarPreview.value ? 'navbar' : canonical.value.section))
@@ -88,48 +98,38 @@ const config = computed(() =>
         {
             lifetime: lifetime.value.signal,
             session: stateSession.value,
-            shareCapability: {
-                read: () => shareSupported.value,
-                write: (value) => {
-                    shareSupported.value = value
-                    return { ok: true }
-                },
-            },
-            externalLink: {
-                href: (failure) => new URL('/setting/debug/widgets?section=family&scenario=external-link' + (failure ? '#mock-rejected' : '#mock-captured'), window.location.origin).href,
-                read: () => capturedLink.value,
-            },
+            disabledCommand,
+            origin: window.location.origin,
         },
     ),
 )
 function reset() {
     clearMockState()
     generation.value++
-    refresh.value = 0
 }
-async function waitForMockAdapter() {
-    const session = stateSession.value
-    if (!session.controlled.value) return
-    const result = await session.wait()
-    if (!result.ok) throw new Error(result.error)
-    session.submitted.value++
-}
-
 const adapters: PageAdapters = {
     navigation: {
         navigate: async (target) => {
             if (typeof target !== 'string' && target.name === 'widget-gallery') {
-                if (target.query?.section === 'navbar') {
+                if (target.query?.section === 'navbar' && target.query.scenario) {
                     navbarPreview.value = routeSection.value !== 'navbar'
                     navbarScenario.value = typeof target.query.scenario === 'string' ? target.query.scenario : ''
                     return
                 }
-                if (target.query?.section === 'list') {
+                if (target.query?.section === 'control-actions') {
+                    // Carry the originating row's availability to its keyboard action page.
+                    // The public URL identifies the control and can be opened independently.
+                    const entry = navigation.getEntryState()
+                    entry?.set(swipeStateKey, target.query.disabledCommand === 'yes')
+                    const failure = await navigation.router.replace(playgroundLocation('control-actions', queryValue(target.query.control)))
+                    if (failure) entry?.delete(swipeStateKey)
+                    return
+                }
+                if (target.query?.section === 'list' && target.query.scenario) {
                     await navigation.router.push(target)
                     return
                 }
             }
-            if (section.value === 'family' && scenario.value === 'navigation' && typeof target !== 'string' && target.query?.section === 'navigation-result') await waitForMockAdapter()
             await navigation.router.replace(target)
         },
         back: async (fallback) => {
@@ -142,8 +142,8 @@ const adapters: PageAdapters = {
                 navbarScenario.value = undefined
                 return
             }
-            if (section.value === 'list') {
-                navigation.backToParent(scenario.value ? playgroundLocation('list') : playgroundLocation())
+            if (section.value === 'list' && scenario.value) {
+                navigation.backToParent(playgroundLocation('list'))
             } else if (section.value) {
                 const parent = parentPlaygroundRoute(section.value, scenario.value)
                 await navigation.router.replace(playgroundLocation(parent.section, parent.scenario))
@@ -153,20 +153,23 @@ const adapters: PageAdapters = {
         },
     },
     translate: (key) => t(key),
-    scroll: {
-        read: () => Number(entry?.get(scrollKey)) || 0,
-        write: (_id, offset) => {
-            entry?.set(scrollKey, offset)
-        },
+    get scroll(): NonNullable<PageAdapters['scroll']> {
+        const key = 'cdp:' + identity.value
+        const entry = navigation.getEntryState()
+        return {
+            read: () => Number(entry?.get(key)) || 0,
+            write: (_id, offset) => {
+                entry?.set(key, offset)
+            },
+        }
     },
     browser: {
-        copy: waitForMockAdapter,
+        copy: async () => undefined,
         open: async (url) => {
-            await waitForMockAdapter()
             if (url.hash === '#mock-rejected') throw new Error(translatePlayground('Example link failed'))
-            capturedLink.value = url.hash ? translatePlayground('Example link captured') : url.href
+            showToast(translatePlayground('Example link captured'), 'success', 1400)
         },
-        canShare: () => shareSupported.value,
+        canShare: () => true,
     },
 }
 </script>

@@ -1,7 +1,7 @@
 import { ref } from 'vue'
 import { createFormFixture, fixtureOptions } from '@/cdp'
 import type { FormConfig, FormData, FormFieldKind, FormFieldConfig, ListBlock, PageConfig, WidgetConfig } from '@/cdp'
-import { scenarioId } from './catalog'
+import { scenarioId } from '../../pages/playground/catalog'
 import type { DemoContext } from './family-demos'
 
 export const formFieldGroups = [

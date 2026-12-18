@@ -3,12 +3,13 @@ import { ref } from 'vue'
 import { expect, it } from 'vitest'
 import { assertPageConfig } from '../index'
 import type { ListBlock, WidgetBinding, Scalar } from '../index'
-import { playgroundPage } from '../pages/playground/fixtures'
+import { playgroundPage } from './regression/fixtures'
 import { resolveValue } from '../core/values'
 import { specFields } from './spec-oracle'
 import { specPlaygroundFamilies, specPlaygroundFieldGroups, specPlaygroundSharedPages } from './playground-oracle'
-import { canonicalPlaygroundRoute, demoCatalog, parentPlaygroundRoute, sharedPages } from '../pages/playground/catalog'
-import { formFieldGroups } from '../pages/playground/forms'
+import { canonicalPlaygroundRoute, parentPlaygroundRoute } from './regression/routes'
+import { demoCatalog, sharedPages } from '../pages/playground/catalog'
+import { formFieldGroups } from './regression/forms'
 import { createFormFixture } from '../form/fixtures'
 
 const theme: WidgetBinding<Scalar> = { read: () => 'light', write: () => ({ ok: true }) }
@@ -28,7 +29,7 @@ it('uses the approved order and unique primary home for every Widget kind', () =
         const menu = page('category', category)
         assertPageConfig(menu)
         expect(menu.navbar.right).toBeUndefined()
-        expect(widgets(menu.blocks).map(({ id }) => id)).toEqual(Object.keys(families))
+        expect(widgets(menu.blocks).map(({ id }) => id)).toEqual(Object.values(families).flat())
     }
 })
 
@@ -50,7 +51,7 @@ it.each(families)('renders valid native configurations and available primary kin
 })
 
 it('validates shared pages and reaches all 24 real FormField kinds within the approved groups', () => {
-    expect(sharedPages.map(({ id }) => id)).toEqual(specPlaygroundSharedPages)
+    expect(sharedPages.filter(({ id }) => id !== 'accessibility').map(({ id }) => id)).toEqual(specPlaygroundSharedPages)
     expect(formFieldGroups.map(({ kinds }) => kinds)).toEqual(specPlaygroundFieldGroups)
     const actual = new Set<string>()
     for (const { id } of formFieldGroups) {

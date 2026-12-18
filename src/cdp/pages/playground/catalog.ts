@@ -1,4 +1,5 @@
-import { isWidgetKind, widgetRegistry, type WidgetKind } from '@/cdp'
+import { isFormFieldKind, isWidgetKind, widgetRegistry, type WidgetKind } from '@/cdp'
+import { controlLocation, widgetShowcases } from './control-showcases'
 
 interface DemoCategory {
     id: string
@@ -72,10 +73,10 @@ export const demoCatalog = [
 ] as const satisfies readonly DemoCategory[]
 
 export type FamilyId = (typeof demoCatalog)[number]['families'][number]['id']
-type CategoryId = (typeof demoCatalog)[number]['id']
 
 export const sharedPages = [
     { id: 'cell-layout', title: 'Cell Layout' },
+    { id: 'accessibility', title: 'Focus & Keyboard' },
     { id: 'theme-locale', title: 'Theme & Locale' },
     { id: 'skeleton-layout', title: 'Skeleton Layout' },
     { id: 'editing-binding', title: 'Editing & Binding' },
@@ -107,41 +108,7 @@ for (const category of demoCatalog) {
 if (familyByKind.size !== Object.keys(widgetRegistry).length) throw new Error('Incomplete Playground family mapping')
 
 export function categoryForKind(kind: WidgetKind) {
-    return demoCatalog.find(({ families }) => families.some(({ kinds }) => kinds.includes(kind)))
-}
-
-export function widgetTitle(kind: WidgetKind) {
-    const special: Partial<Record<WidgetKind, string>> = {
-        'readonly-multiline': 'Multiline text',
-        'readonly-collapse': 'Collapsible content',
-        'copy-text': 'Copyable text',
-        'radio-group': 'Radio group',
-        'checkbox-group': 'Checkbox group',
-        'range-slider': 'Range slider',
-        'action-sheet': 'Action sheet',
-        'action-menu': 'Action menu',
-        'tree-select': 'Tree select',
-        'date-range': 'Date range',
-        'date-picker': 'Date picker',
-        'time-picker': 'Time picker',
-        'datetime-picker': 'Date and time picker',
-        'color-picker': 'Color picker',
-        'file-picker': 'File picker',
-        'file-upload': 'File upload',
-        'image-upload': 'Image upload',
-        'avatar-upload': 'Avatar upload',
-        'external-link': 'External link',
-        'confirm-action': 'Confirmation action',
-        'danger-action': 'Destructive action',
-        'swipe-navigation': 'Swipe navigation',
-        'swipe-avatar': 'Swipe avatar',
-        'swipe-status': 'Swipe status',
-        'swipe-action': 'Swipe action',
-        'swipe-form-page': 'Swipe form page',
-        'form-dialog': 'Form dialog',
-        'form-page': 'Form page',
-    }
-    return special[kind] ?? kind.split('-').map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(' ')
+    return demoCatalog.find(({ families }) => families.some(({ kinds }) => kinds.some((candidate) => candidate === kind)))
 }
 
 interface PlaygroundRoute {
@@ -150,19 +117,25 @@ interface PlaygroundRoute {
 }
 
 const route = (section = '', scenario = ''): PlaygroundRoute => ({ section, scenario })
+const detail = new Set(['control', 'field', 'control-form', 'control-actions', 'control-result'])
 
-export function canonicalPlaygroundRoute(section: string, scenario: string): PlaygroundRoute {
+export function playgroundLocation(section = '', id = '') {
+    if (detail.has(section)) return controlLocation(section, id)
+    return { name: 'widget-gallery', query: { ...(section ? { section } : {}), ...(id ? { scenario: id } : {}) } }
+}
+
+export function canonicalPlaygroundRoute(section: string, id: string): PlaygroundRoute {
     switch (section) {
-        case 'widget': {
-            const family = isWidgetKind(scenario) ? familyByKind.get(scenario) : undefined
-            return family ? route('family', family) : route('widgets')
-        }
+        case 'widget':
         case 'control':
-            return isWidgetKind(scenario) ? route(section, scenario) : route('widgets')
-        case 'family':
-            return findFamily(scenario) ? route(section, scenario) : route('widgets')
+            return isWidgetKind(id) ? route('control', id) : route('widgets')
+        case 'family': {
+            const match = findFamily(id)
+            const kind = isWidgetKind(id) && match?.family.kinds.some((candidate) => candidate === id) ? id : match?.family.kinds[0]
+            return kind ? route('control', kind) : route('widgets')
+        }
         case 'category':
-            return demoCatalog.some(({ id }) => id === scenario) ? route(section, scenario) : route('widgets')
+            return demoCatalog.some(({ id: category }) => category === id) ? route(section, id) : route('widgets')
         case 'information':
             return route('category', 'information')
         case 'input-selection':
@@ -170,16 +143,16 @@ export function canonicalPlaygroundRoute(section: string, scenario: string): Pla
         case 'widgets':
             return route('widgets')
         case 'runtime':
-            switch (scenario) {
+            switch (id) {
                 case 'locale':
                     return route('shared', 'theme-locale')
                 case 'long-text':
                     return route('shared', 'cell-layout')
                 case 'swipe-gesture':
                 case 'keyboard':
-                    return route('family', 'swipe-cell')
+                    return route('shared', 'accessibility')
                 case 'skeleton-layout':
-                    return route('shared', scenario)
+                    return route('shared', id)
                 case 'error':
                     return route('shared', 'operation-feedback')
                 case 'binding':
@@ -191,79 +164,80 @@ export function canonicalPlaygroundRoute(section: string, scenario: string): Pla
                 default:
                     return route('shared')
             }
-        case 'shared':
-            return route(section, sharedPages.some(({ id }) => id === scenario) ? scenario : '')
-        case 'form':
-            switch (scenario) {
-                case 'dialog':
-                    return route('family', 'form-entry')
-                case 'swipe-page':
-                    return route('family', 'swipe-cell')
-                case 'all-formfields':
-                    return route(section, 'field-catalog')
-                case 'standalone-form-block':
-                    return route(section, 'composition')
-                case 'page':
-                    return route(section, 'edit')
-                case 'composition':
-                case 'password-permission':
-                case 'field-catalog':
-                case 'fields-input':
-                case 'fields-direct':
-                case 'fields-selectors':
-                case 'fields-file':
-                case 'validation-submit':
-                case 'edit':
-                case 'swipe-edit':
-                case 'validation':
-                case 'cross-field':
-                case 'server-error':
-                case 'dirty-back':
-                case 'submit-pending':
-                    return route(section, scenario)
-                default:
-                    return route(section)
-            }
-        case 'navbar':
-            return route(section, navbarModes.some((title) => scenarioId(title) === scenario) ? scenario : '')
-        case 'list':
-            return route(section, scenario === 'loading' ? 'skeleton' : listModes.some((title) => scenarioId(title) === scenario) ? scenario : '')
-        case 'actions':
-        case 'navigation-result':
+        case 'field':
+            return isFormFieldKind(id) ? route(section, id) : route('fields')
+        case 'fields':
             return route(section)
+        case 'form':
+            switch (id) {
+                case 'password-permission':
+                    return route('field', 'password')
+                case 'dialog':
+                    return route('control', 'form-dialog')
+                case 'page':
+                case 'edit':
+                    return route('control-form', 'form-page')
+                case 'swipe-page':
+                    return route('control', 'swipe-form-page')
+                case 'swipe-edit':
+                    return route('control-form', 'swipe-form-page')
+                case 'validation':
+                case 'server-error':
+                case 'submit-pending':
+                case 'validation-submit':
+                    return route('field', 'text')
+                case 'cross-field':
+                case 'dirty-back':
+                case 'composition':
+                case 'standalone-form-block':
+                    return route('control-form', 'form-page')
+                default:
+                    return route('fields')
+            }
+        case 'shared':
+            return route(section, sharedPages.some(({ id: shared }) => shared === id) ? id : '')
+        case 'navbar':
+            return route(section, navbarModes.some((title) => scenarioId(title) === id) ? id : '')
+        case 'list':
+            return route(section, id === 'loading' ? 'skeleton' : listModes.some((title) => scenarioId(title) === id) ? id : '')
+        case 'actions':
+            return route('control-actions', 'swipe-navigation')
+        case 'navigation-result':
         case 'navigation-pending':
-            return route('navigation-result')
+            return route('control-result', 'navigation')
+        case 'control-actions':
+            return isWidgetKind(id) && widgetRegistry[id].container === 'swipe' ? route(section, id) : route('widgets')
+        case 'control-form':
+            return id === 'form-page' || id === 'swipe-form-page' ? route(section, id) : route('widgets')
+        case 'control-result':
+            return id === 'navigation' || id === 'swipe-navigation' || id === 'swipe-avatar' ? route(section, id) : route('widgets')
         default:
             return route()
     }
 }
 
-export function parentPlaygroundRoute(section: string, scenario: string): PlaygroundRoute {
+export function parentPlaygroundRoute(section: string, id: string): PlaygroundRoute {
     switch (section) {
         case 'control': {
-            const category = isWidgetKind(scenario) ? categoryForKind(scenario)?.id : undefined
+            const category = isWidgetKind(id) ? categoryForKind(id)?.id : undefined
             return category ? route('category', category) : route('widgets')
         }
-        case 'family': {
-            const category: CategoryId | undefined = findFamily(scenario)?.category.id
-            return category ? route('category', category) : route('widgets')
-        }
+        case 'field':
+            return route('fields')
         case 'category':
             return route('widgets')
-        case 'form':
-            if (scenario === 'field-catalog') return route()
-            if (['fields-input', 'fields-direct', 'fields-selectors', 'fields-file', 'password-permission'].includes(scenario)) return route('form', 'field-catalog')
-            if (scenario === 'edit') return route('family', 'form-entry')
-            if (scenario === 'swipe-edit') return route('family', 'swipe-cell')
-            if (['validation', 'cross-field', 'server-error', 'dirty-back', 'submit-pending'].includes(scenario)) return route('form', 'validation-submit')
-            return scenario ? route('form') : route()
+        case 'control-actions':
+        case 'control-result':
+        case 'control-form':
+            return route('control', id)
         case 'shared':
-            return scenario ? route('shared') : route()
-        case 'actions':
-            return route('family', 'swipe-cell')
-        case 'navigation-result':
-            return route('family', 'navigation')
+            return id ? route('shared') : route()
+        case 'navbar':
+        case 'list':
+            return id ? route(section) : route('shared')
         default:
             return route()
     }
 }
+
+export const widgetTitle = (kind: WidgetKind) => widgetShowcases[kind].title
