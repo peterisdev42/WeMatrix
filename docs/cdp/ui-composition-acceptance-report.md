@@ -1,4 +1,68 @@
-# CDP UI 组合与 Playground 重构验收
+# CDP UI 组合、Playground 与状态证据验收
+
+## 状态模型与证据修复
+
+**BLOCKED** · 573 个适用状态与本轮通过的具名断言匹配，374 个仍缺少完整证据。GitHub Actions 运行和远端下载尚未执行。此记录不颁发修复 SPEC 的验收 token。
+
+基线 `6ce62c3fcb8fda2af3afdfb2fed1a81e129c2733`，受测源码 `453363beb90a1f0518310ab53b36a0f4589ab7f1`。运行结束的源码 SHA 为 `453363beb90a1f0518310ab53b36a0f4589ab7f1`。MCR 修正复跑的独立源码 SHA 为 `67d9549fd8a5c09757d83c0ebba46b12e23858a4`。
+
+macOS arm64 · Darwin 27.0.0 · Node v26.15.1 · TDesign Mobile Vue 1.17.2。实际入口为 `CDP_ACCEPTANCE_BASE_SHA=6ce62c3fcb8fda2af3afdfb2fed1a81e129c2733 WEMATRIX_E2E_PORT=5208 npm run cdp:accept`。
+
+### 清单和证据判定
+
+- 本轮包含 51 个 Widget 和 24 个 FormField。生产 kind 数量来自生成的状态清单。
+- Widget Registry 只记录生产元数据。Playground 的类型完备状态目录、fixture、及对应断言位于 [state-catalog.ts](../../src/cdp/pages/playground/state-catalog.ts) 和 [scenario-evidence.ts](../../src/cdp/pages/playground/scenario-evidence.ts)。
+- 变更提交包括 `2f96e86`（Registry、Playground、文档生成与证据）、`453363b`（真实状态断言和 Radio 锁定）和 `67d9549`（恢复 MCR workflow 保护）。各提交的 `git show --stat` 列出变更文件。
+- 两套独立生产配置继续由各自类型、验证器和运行时持有。CdpFieldInput 服务 Widget 编辑器和 FormField，前者确认写入绑定，后者先更新 Form 草稿。Radio 在锁定时同步禁用原生选项。密码用例覆盖允许显示、禁止显示、禁用、只读、键盘操作和取消后复位。
+- [生成的逐项清单](playground-coverage.md) 记录 947 个适用状态及每种控件的 N/A 理由。Widget 368 项有通过证据、292 项缺证，FormField 205 项有通过证据、82 项缺证。主题和 Skeleton 以共享场景计量。当前主要证据缺口包括 `aborted` 26、`idle` 26、`stale` 26、`readonly` 26、`pristine` 26、`duplicate-action` 25、`pending` 23。完整待补 ID 与具体原因见证据包 report.json 的 evidence.stateAssertions.missing。
+- 本地执行和发布分别记录。新增 workflow 触发了 MCR UI G08 的现有 workflow 保护门禁。最终树撤回该 workflow，采用 SPEC 允许的 Git 证据包。GitHub Actions 执行、artifact 上传和远端下载均未发生，因此没有相应运行 URL。
+- MCR 复跑保留原始 G08 校验和历史 Widget 几何基线。两轮回归结果都在证据包内。
+
+### 本地命令与结果
+
+总命令结果 `CDP_ACCEPTANCE_NOT_RUN`，退出码 1。G0–G4 通过。G5 的状态断言因缺少证据标记 BLOCKED，初次嵌套 MCR IA 则因 UI G08 标记 FAIL。
+
+| 命令或门禁 | 结果 | 退出码 | 数量 |
+|---|---|---:|---|
+| `environment` | PASS | — | — |
+| `node --test scripts/cdp/evidence.test.mjs` | PASS | 0 | — |
+| `node docs/cdp/evidence/probe-native.mjs` | PASS | 0 | — |
+| `npm exec -- tsc --ignoreConfig --strict --noEmit --skipLibCheck --module esnext --moduleResolution bundler docs/cdp/evidence/probe-approved-time-mode.ts` | PASS | 0 | — |
+| `npm run cdp:check` | PASS | 0 | — |
+| `npm run cdp:docs:check` | PASS | 0 | — |
+| `npm run type-check` | PASS | 0 | — |
+| `npm run build` | PASS | 0 | — |
+| `npm run cdp:test -- --reporter=default --reporter=json --outputFile=$PWD/artifacts/cdp/acceptance/2026-12-18T00-59-57.998Z-LmQcQU/cdp-unit-run.json` | PASS | 0 | 434 项通过 |
+| `npm run cdp:test -- --coverage --coverage.include=src/cdp/**/*.{ts,vue} --coverage.exclude=src/cdp/pages/** --coverage.exclude=src/cdp/__tests__/** --coverage.thresholds.statements=90 --coverage.thresholds.lines=90 --coverage.thresholds.functions=90 --coverage.thresholds.branches=85 --coverage.reporter=text --coverage.reporter=json-summary --coverage.reportsDirectory=$PWD/artifacts/cdp/acceptance/2026-12-18T00-59-57.998Z-LmQcQU/coverage` | PASS | 0 | 434 项通过 |
+| `npm run cdp:e2e -- cdp-playground.spec.ts --list --project=chromium --reporter=json` | PASS | 0 | — |
+| `npm run cdp:e2e -- cdp-playground.spec.ts --project=chromium --retries=0 --workers=4 --reporter=json --output=$PWD/artifacts/cdp/acceptance/2026-12-18T00-59-57.998Z-LmQcQU/cdp-playground-e2e-attachments` | PASS | 0 | 86 项 Chromium |
+| `npm run cdp:e2e -- cdp-settings.spec.ts --list --project=chromium --reporter=json` | PASS | 0 | — |
+| `npm run cdp:e2e -- cdp-settings.spec.ts --project=chromium --retries=0 --workers=4 --reporter=json --output=$PWD/artifacts/cdp/acceptance/2026-12-18T00-59-57.998Z-LmQcQU/cdp-settings-e2e-attachments` | PASS | 0 | 7 项 Chromium |
+| `npm run test:unit -- --run` | PASS | 0 | 737 项通过 |
+| `npm run test:e2e -- --list --project=chromium --reporter=json` | PASS | 0 | — |
+| `npm run test:e2e -- --project=chromium --retries=0 --workers=4 --reporter=json --output=$PWD/artifacts/cdp/acceptance/2026-12-18T00-59-57.998Z-LmQcQU/application-e2e-attachments` | PASS | 0 | 115 项 Chromium |
+| `npm run mcr:test` | PASS | 0 | 73 项通过 |
+| `npm run mcr-ui:test` | PASS | 0 | 154 项通过 |
+| `npm run mcr-ui:e2e -- --project=chromium` | PASS | 0 | 98 项 Chromium |
+| `state-assertions` | BLOCKED | — | — |
+| `npm run mcr-ia:accept` | FAIL | 1 | — |
+| `mcr-widget-accept` | FAIL | — | — |
+| `mcr-ui-accept` | FAIL | — | — |
+
+核心覆盖率为语句 90.57%、分支 85.24%、函数 93.3% 和行 93.31%。整轮工作区指纹一致。
+
+### MCR 复跑
+
+撤回 workflow 后执行 `CI=true WEMATRIX_E2E_PORT=5209 npm run mcr-ia:accept`。退出码 0。IA PASS，Widget MCR_WIDGET_V2_INTEGRATION_PASS，UI UI_INTEGRATION_PASS，UI G08 PASS。状态证据门禁仍有上述缺口。
+
+### 证据检索
+
+[本地提交证据包](evidence/state-model-453363b.tar.gz) · SHA-256 `f5467fdc458c52e6dcf4db9da77b415ebf762126df655bda90be9b8b0989816f`。包内包含同轮 JSON、筛选后的命令日志、Playwright 发现与运行结果、截图和文件校验清单。
+
+解包后可运行 `shasum -a 256 -c SHA256SUMS` 独立核验。工作区与用户目录路径已规范化。浏览器 trace、浏览器存储、环境转储和构建输出均排除在证据包之外。
+
+<details>
+<summary>历史记录 · UI 组合验收</summary>
 
 ## 基线与实现
 
@@ -58,3 +122,5 @@ CDP 核心覆盖率为语句 91.03%、分支 85.39%、函数 93.99%、行 93.63%
 [验收原始报告](../../artifacts/cdp/acceptance/2026-12-17T09-02-32.884Z-YGXun7/report.json) · [补充探针](../../artifacts/cdp/acceptance/2026-12-17T09-02-32.884Z-YGXun7/viewport-probe.mjs) · [探针结果](../../artifacts/cdp/acceptance/2026-12-17T09-02-32.884Z-YGXun7/viewport-probe.json)
 
 `CDP_UI_COMPOSITION_AND_PLAYGROUND_ACCEPTANCE_PASS`
+
+</details>
