@@ -69,9 +69,9 @@ test('retains the debug entry, seven categories, canonical links and multilevel 
     await expect(page.locator('[data-cdp-block="widget-categories"] [data-cdp-widget]')).toHaveCount(7)
     await page.getByRole('button', { name: 'Information', exact: true }).click()
     await expect(page).toHaveURL(/section=category&scenario=information$/)
-    await page.getByRole('button', { name: 'Tags', exact: true }).click()
-    await expect(page).toHaveURL(/section=family&scenario=tag$/)
-    await expect(page.getByRole('button', { name: 'Reset example' })).toBeVisible()
+    await page.getByRole('button', { name: 'Tag', exact: true }).click()
+    await expect(page).toHaveURL(/section=control&scenario=tag$/)
+    await expect(page.getByRole('button', { name: 'Reset examples' })).toBeVisible()
     for (const target of [/section=category&scenario=information$/, /section=widgets$/, /widgets$/, /setting\/debug$/]) {
         await page.getByRole('button', { name: 'Back', exact: true }).click()
         await expect(page).toHaveURL(target)
