@@ -95,7 +95,7 @@ export function findFamily(id: string) {
     }
 }
 
-const familyByKind = new Map<WidgetKind, FamilyId>()
+export const familyByKind = new Map<WidgetKind, FamilyId>()
 for (const category of demoCatalog) {
     for (const family of category.families) {
         for (const kind of family.kinds) {
@@ -105,6 +105,44 @@ for (const category of demoCatalog) {
     }
 }
 if (familyByKind.size !== Object.keys(widgetRegistry).length) throw new Error('Incomplete Playground family mapping')
+
+export function categoryForKind(kind: WidgetKind) {
+    return demoCatalog.find(({ families }) => families.some(({ kinds }) => kinds.includes(kind)))
+}
+
+export function widgetTitle(kind: WidgetKind) {
+    const special: Partial<Record<WidgetKind, string>> = {
+        'readonly-multiline': 'Multiline text',
+        'readonly-collapse': 'Collapsible content',
+        'copy-text': 'Copyable text',
+        'radio-group': 'Radio group',
+        'checkbox-group': 'Checkbox group',
+        'range-slider': 'Range slider',
+        'action-sheet': 'Action sheet',
+        'action-menu': 'Action menu',
+        'tree-select': 'Tree select',
+        'date-range': 'Date range',
+        'date-picker': 'Date picker',
+        'time-picker': 'Time picker',
+        'datetime-picker': 'Date and time picker',
+        'color-picker': 'Color picker',
+        'file-picker': 'File picker',
+        'file-upload': 'File upload',
+        'image-upload': 'Image upload',
+        'avatar-upload': 'Avatar upload',
+        'external-link': 'External link',
+        'confirm-action': 'Confirmation action',
+        'danger-action': 'Destructive action',
+        'swipe-navigation': 'Swipe navigation',
+        'swipe-avatar': 'Swipe avatar',
+        'swipe-status': 'Swipe status',
+        'swipe-action': 'Swipe action',
+        'swipe-form-page': 'Swipe form page',
+        'form-dialog': 'Form dialog',
+        'form-page': 'Form page',
+    }
+    return special[kind] ?? kind.split('-').map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(' ')
+}
 
 interface PlaygroundRoute {
     section: string
@@ -117,8 +155,10 @@ export function canonicalPlaygroundRoute(section: string, scenario: string): Pla
     switch (section) {
         case 'widget': {
             const family = isWidgetKind(scenario) ? familyByKind.get(scenario) : undefined
-            return family ? route('family', family) : route('widgets')
+            return family ? route('control', scenario) : route('widgets')
         }
+        case 'control':
+            return isWidgetKind(scenario) ? route(section, scenario) : route('widgets')
         case 'family':
             return findFamily(scenario) ? route(section, scenario) : route('widgets')
         case 'category':
@@ -200,6 +240,10 @@ export function canonicalPlaygroundRoute(section: string, scenario: string): Pla
 
 export function parentPlaygroundRoute(section: string, scenario: string): PlaygroundRoute {
     switch (section) {
+        case 'control': {
+            const category = isWidgetKind(scenario) ? categoryForKind(scenario)?.id : undefined
+            return category ? route('category', category) : route('widgets')
+        }
         case 'family': {
             const category: CategoryId | undefined = findFamily(scenario)?.category.id
             return category ? route('category', category) : route('widgets')
