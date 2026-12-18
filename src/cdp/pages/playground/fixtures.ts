@@ -1,5 +1,5 @@
 import { widgetFixture } from './widget-fixtures'
-import { operationController } from './state-controller'
+import { familyStateController, operationController } from './state-controller'
 import { createStateSession, type StateSession } from './state-session'
 import { ref, shallowRef, type Ref } from 'vue'
 import { widgetRegistry } from '@/cdp'
@@ -250,11 +250,27 @@ export function playgroundPage(
             break
         }
         case 'family': {
-            // Compatibility landing page for legacy family links. New catalog navigation opens each control directly.
+            // Legacy deep-link compatibility only. New catalog navigation opens individual controls.
             const entry = findFamily(scenario)
             if (!entry) break
-            config.navbar.title = message('Controls')
-            blocks.push(group('legacy-family-controls', message('Controls'), entry.family.kinds.map((kind) => navigation(kind, message(widgetTitle(kind)), 'control', kind))))
+            const { family } = entry
+            config.navbar.title = message(family.title)
+            actions.reset = {
+                execute: () => {
+                    reset()
+                    return result
+                },
+            }
+            config.navbar.right = { kind: 'text', label: message('Reset example'), actionId: 'reset' }
+            const demos = getFamilyDemos(family.id, context)
+            const states = familyStateController(
+                family.id,
+                demos.flatMap((demo) => demo.widgets),
+                context,
+                session,
+            )
+            const scenarios = (phase?: (typeof demos)[number]['phase']) => demos.filter((demo) => demo.phase === phase).map((demo) => group(demo.id, demo.purpose, demo.widgets.map(states.apply)))
+            blocks.push(...scenarios(), ...states.blocks.filter(({ id }) => id === 'state-content'), ...scenarios('boundaries'), ...scenarios('availability'), ...states.blocks.filter(({ id }) => id === 'state-availability' || id === 'state-operations'))
             break
         }
         case 'control': {
