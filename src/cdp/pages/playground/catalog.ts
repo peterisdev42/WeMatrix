@@ -155,7 +155,7 @@ export function canonicalPlaygroundRoute(section: string, scenario: string): Pla
     switch (section) {
         case 'widget': {
             const family = isWidgetKind(scenario) ? familyByKind.get(scenario) : undefined
-            return family ? route('control', scenario) : route('widgets')
+            return family ? route('family', family) : route('widgets')
         }
         case 'control':
             return isWidgetKind(scenario) ? route(section, scenario) : route('widgets')
