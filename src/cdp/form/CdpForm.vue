@@ -4,7 +4,7 @@
         <p v-else-if="config.description" :class="{ 'cdp-text-dialog__description': dialog }">{{ resolveValue(config.description) }}</p>
         <component :is="groupTitle ? CdpGroup : CellGroup" class="cdp-form__card" theme="card" :title="groupTitle" :bordered="false">
             <Form ref="form" :id="config.id" :data="draft" :rules="rules" :disabled="pending" :show-error-message="true" scroll-to-first-error="smooth" @submit="handleSubmit">
-                <CdpFormField v-for="field in fields" :key="field.name" :field="field" :value="draft[field.name]" :locked="pending || !runtime.actionAvailable(actionId)" @change="(value) => set(field.name, value)" />
+                <CdpFormField v-for="field in fields" :key="field.name" :field="field" :value="draft[field.name]" :dialog="dialog" :locked="pending || !runtime.actionAvailable(actionId)" @change="(value) => set(field.name, value)" />
                 <div v-if="submitLabel" class="cdp-form__submit">
                     <Button type="submit" size="small" variant="outline" :loading="pending" :disabled="pending || !runtime.actionAvailable(actionId)" :content="resolveValue(submitLabel)" />
                 </div>

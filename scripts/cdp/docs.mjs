@@ -46,6 +46,7 @@ try {
         '## Form fields',
         '',
         'Each field uses native FormItem and requires `name`, `kind`, and one of `label` or `labelKey`. Common optional fields are `help`, `rules`, `disabled`, and `readonly`. Fields render in Cell and update the form draft. A Form submits the draft through its action.',
+        'Text, number, and password inputs inside a Dialog use their captions as accessible names and omit the visible field label.',
         '',
         '| Kind | Pattern | FormItem composition | Value | Required | Optional |',
         '|---|---|---|---|---|---|',

@@ -14,7 +14,7 @@ import type { CdpIconName } from '../core/values'
 import type { AvatarBadge, AvatarValue, StatusValue, TagValue } from './types'
 
 const props = defineProps<{
-    title: string
+    title?: string
     href?: string
     external?: boolean
     description?: string | TNode

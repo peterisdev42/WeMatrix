@@ -1738,6 +1738,7 @@ test('steps through compact validation, pending submission and a native Form blo
 test('keeps preview theme across family navigation and restores it on exit', async ({ page }) => {
     await open(page, 'shared', 'theme-locale')
     const root = page.locator('html')
+    await expect(root).toHaveAttribute('theme-mode', /^(light|dark)$/)
     const original = await root.getAttribute('theme-mode')
     const mode = original === 'dark' ? 'light' : 'dark'
     await page.getByTestId('preview-theme').getByRole('button').click()
@@ -2542,4 +2543,45 @@ test('uses native SwipeCell gesture and keyboard actions on a single control pag
     await expect(page).toHaveURL(/section=control-actions&control=swipe-navigation$/)
     await expect(page.getByText('Delete example', { exact: true })).toBeVisible()
     await expect(page.getByRole('button', { name: 'Delete example' })).toBeDisabled()
+})
+
+test('omits visible input labels in CDP Dialogs and keeps accessible names', async ({ page }) => {
+    const dialog = page.locator('.t-dialog:visible')
+    const fieldLabels = 'label:not(:empty), .t-cell__title, .t-input__label:not(:empty)'
+    await page.setViewportSize({ width: 390, height: 844 })
+    for (const [kind, name] of [
+        ['text', 'Text'],
+        ['number', 'Number'],
+        ['password', 'Password'],
+    ] as const) {
+        await showcase(page, 'control', kind)
+        await page
+            .getByTestId('cdp-' + kind)
+            .getByRole('button')
+            .click()
+        const field = dialog.locator('.t-form__item')
+        await expect(field.locator('input')).toHaveAccessibleName(name)
+        await expect(field.locator(fieldLabels)).toHaveCount(0)
+        await dialog.getByRole('button', { name: 'Cancel', exact: true }).click()
+    }
+
+    await showcase(page, 'control', 'form-dialog')
+    await page.getByTestId('cdp-form-dialog').getByRole('button').click()
+    for (const [name, caption] of [
+        ['text', 'Name'],
+        ['number', 'Budget'],
+    ] as const) {
+        const input = dialog.locator(`input[name="${name}"]`)
+        await expect(input).toHaveAccessibleName(caption)
+        await expect(
+            dialog
+                .locator('.t-form__item')
+                .filter({ has: page.locator(`input[name="${name}"]`) })
+                .locator(fieldLabels),
+        ).toHaveCount(0)
+    }
+    await expect(dialog.getByRole('switch', { name: 'Enabled' })).toBeVisible()
+
+    await showcase(page, 'field', 'text')
+    await expect(page.locator('.t-form__item .t-cell__title').first()).toHaveText('Name')
 })

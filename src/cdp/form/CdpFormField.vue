@@ -1,6 +1,6 @@
 <template>
     <FormItem ref="wrapper" class="cdp-form-field--cell" @keydown="nativeButtonKey" :for="id" :label-width="0" :name="field.name" :help="help" :rules="field.rules ? [...field.rules] : undefined">
-        <CdpCell :bordered="false" v-if="textInput" class="cdp-cell--field" :title="title" :note="renderInput" />
+        <CdpCell :bordered="false" v-if="textInput" class="cdp-cell--field" :title="dialog ? undefined : title" :note="renderInput" />
         <CdpCell :bordered="false" v-else-if="slider" :title="title" :description="renderSlider" :note="sliderNote" />
         <template v-else-if="field.kind === 'textarea' || selector">
             <CdpCell :bordered="false" ref="entry" :id="id" :title="title" :aria-label="title + ' ' + (note || t('cdp.choose'))" :note="note || t('cdp.choose')" :interactive="!disabled" arrow :disabled="disabled" @activate="startSelection" />
@@ -43,7 +43,7 @@ import CdpFieldInput from './CdpFieldInput.vue'
 import CdpUpload from '../widget/CdpUpload.vue'
 import { nativeButtonKey } from '../widget/native-events'
 
-const props = defineProps<{ field: FormFieldConfig; value: FormValue | undefined; locked: boolean }>()
+const props = defineProps<{ field: FormFieldConfig; value: FormValue | undefined; dialog?: boolean; locked: boolean }>()
 const emit = defineEmits<{ change: [value: FormValue] }>()
 const runtime = useRuntime()
 const id = useId()

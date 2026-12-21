@@ -87,7 +87,6 @@ function dialogContent() {
                             {
                                 default: () =>
                                     h(CdpCell, {
-                                        title: props.label,
                                         bordered: false,
                                         class: 'cdp-cell--field',
                                         note: () =>

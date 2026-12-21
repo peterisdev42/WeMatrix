@@ -296,6 +296,10 @@ Form
 All text entry MUST be Form-bound for value, dirty/pristine, validation,
 errors, submit, cancel/reset and submission lifecycle.
 
+In a Dialog, text, number, and password inputs omit the visible field
+label and fill the input Cell. The configured field caption provides the
+input's accessible name. Standalone Form pages display field labels.
+
   -----------------------------------------------------------------------
   FormField mode          Control                 Required composition
   ----------------------- ----------------------- -----------------------
