@@ -41,6 +41,7 @@ const trailingControl = computed(() => direct.value?.kind === 'switch' || direct
 const iconActionLabel = computed(() => {
     if (props.widget.kind === 'copy-text') return t('cdp.copy') + ' ' + title.value
     if (props.widget.kind === 'secret') return t(props.revealed ? 'cdp.hide' : 'cdp.reveal') + ' ' + title.value
+    return undefined
 })
 const slider = computed(() => direct.value?.kind === 'slider' || direct.value?.kind === 'range-slider')
 const sliderPreview = shallowRef<number | number[]>()

@@ -8,6 +8,7 @@ export default defineConfig({
     testIgnore: [],
     testMatch: '**/cdp-*.spec.ts',
     retries: 0,
+    fullyParallel: true,
     forbidOnly: true,
     reporter: 'line',
     outputDir: 'artifacts/cdp/e2e',

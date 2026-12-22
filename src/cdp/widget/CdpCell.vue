@@ -153,7 +153,7 @@ function key(event: KeyboardEvent) {
     min-width: min(25%, 5em);
 }
 .cdp-cell :deep(.t-cell__note) {
-    min-width: min(20%, 4.5em);
+    min-width: min(28%, 5em);
 }
 .cdp-cell :deep(.t-cell__right) {
     flex-shrink: 0;

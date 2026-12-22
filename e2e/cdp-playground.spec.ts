@@ -2902,11 +2902,12 @@ test('captures editor and disclosure Cards at narrow and wide viewports', async 
     await photo('430-picker-multiple')
     await showcase(page, 'control', 'swipe-avatar')
     await swipeLeft(page.getByTestId('cdp-swipe-avatar').locator('.t-swipe-cell'), 'touchend')
-    const swipeAction = page.getByTestId('cdp-swipe-avatar').getByRole('button', { name: 'Run example action' })
-    await expect.poll(() => swipeAction.evaluate((button) => {
-        const card = button.closest('.t-cell-group--card')?.getBoundingClientRect()
-        const rect = button.getBoundingClientRect()
-        return Boolean(card && rect.right <= card.right + 1 && rect.left >= card.left - 1)
+    const swipeActions = page.getByTestId('cdp-swipe-avatar').locator('.cdp-swipe-actions')
+    await expect(swipeActions).not.toHaveAttribute('inert', '')
+    await expect.poll(() => swipeActions.evaluate((actions) => {
+        const card = actions.closest('.t-cell-group--card')?.getBoundingClientRect()
+        const rect = actions.getBoundingClientRect()
+        return Boolean(card && Math.abs(rect.right - card.right) <= 1 && rect.left >= card.left - 1)
     })).toBe(true)
     await photo('430-swipe-avatar-open')
     await showcase(page, 'control', 'avatar')

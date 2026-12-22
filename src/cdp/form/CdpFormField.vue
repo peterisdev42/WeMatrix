@@ -207,6 +207,7 @@ const cellNote = computed(() => {
     if (slider.value) return sliderNote.value
     if (opensEditor.value) return selectionNote.value
     if (props.field.kind === 'readonly') return note.value
+    return undefined
 })
 
 function set(value: FormValue) {

@@ -56,7 +56,7 @@ afterEach(() => {
 
 describe('direct native controls', () => {
     it('keeps the switch in the native right icon slot and never writes from its caption', async () => {
-        const write = vi.fn(() => ({ ok: true as const }))
+        const write = vi.fn<NonNullable<WidgetConfig<'switch'>['binding']['write']>>(() => ({ ok: true }))
         const wrapper = show({ kind: 'switch', id: 'notify', label: 'Notifications', description: 'Details', binding: { read: () => true, write } })
         await wrapper.get('.t-cell__title').trigger('click')
         expect(write).not.toHaveBeenCalled()
@@ -89,7 +89,7 @@ describe('direct native controls', () => {
     })
 
     it('rejects unsupported files and accepts extensions, exact MIME types and MIME groups from the native picker', async () => {
-        const write = vi.fn(() => ({ ok: true as const }))
+        const write = vi.fn<NonNullable<WidgetConfig<'file-picker'>['binding']['write']>>(() => ({ ok: true }))
         const base = { ...widgetFixture('file-picker', 'accept'), binding: { read: () => null, write } }
         const wrapper = show({ ...base, accept: ' .TXT , application/pdf, image/* ' })
         const input = wrapper.get<HTMLInputElement>('input[type=file]')
