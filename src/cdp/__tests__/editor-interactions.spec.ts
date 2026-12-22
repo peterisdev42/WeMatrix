@@ -230,7 +230,7 @@ describe('selector lifecycle and value round trips', () => {
         expect(wrapper.get('.t-cell').text()).toContain('10:30')
     })
 
-    it('discards an inline Checkbox draft with Escape before touching its binding', async () => {
+    it('discards a Popup Checkbox draft with Escape before touching its binding', async () => {
         const write = vi.fn<() => Promise<{ ok: true }>>(async () => ({ ok: true }))
         const widget = widgetFixture('checkbox-group', 'editor', { write })
         const { wrapper } = await open(widget)
@@ -425,19 +425,23 @@ it.each(discardEditors)('cancels %s from the native editor before calling its wr
 it.each([
     ['radio-group', 'input[aria-label=Manual]', 'manual'],
     ['checkbox-group', '.t-checkbox[aria-label=Automatic]', ['manual', 'automatic']],
-] as const)('keeps %s inline and only calls its binding on confirmation', async (kind, choice, committed) => {
+] as const)('opens %s in a Popup and only calls its binding on confirmation', async (kind, choice, committed) => {
     const write = vi.fn<() => Promise<{ ok: true }>>(async () => ({ ok: true }))
-    const widget = widgetFixture(kind, 'inline-choices', { write })
+    const widget = widgetFixture(kind, 'popup-choices', { write })
     const wrapper = show(widget)
-    const group = wrapper.get('.t-cell__description .cdp-choice-group')
-    expect(wrapper.find('.t-cell[role=button]').exists()).toBe(false)
-    expect(document.querySelector('.t-popup .cdp-choice-group')).toBeNull()
-    await group.get(choice).trigger('keydown', { key: ' ' })
+    const row = wrapper.get('.t-cell[role=button]')
+    const group = '.t-popup .cdp-choice-group'
+    expect(document.querySelector(group)).toBeNull()
+    await row.trigger('click')
+    await key(group + ' ' + choice, ' ')
     expect(write).not.toHaveBeenCalled()
-    await click('.cdp-choice-group button', 'cancel')
+    await click('.cdp-selector button', 'cancel')
+    expect(document.querySelector(group)).toBeNull()
     expect(write).not.toHaveBeenCalled()
-    await group.get(choice).trigger('keydown', { key: ' ' })
-    await click('.cdp-choice-group button', 'confirm')
+    await row.trigger('click')
+    await key(group + ' ' + choice, ' ')
+    await click('.cdp-selector button', 'confirm')
     expect(write).toHaveBeenCalledTimes(1)
     expect(widget.binding.read()).toEqual(committed)
+    expect(document.querySelector(group)).toBeNull()
 })

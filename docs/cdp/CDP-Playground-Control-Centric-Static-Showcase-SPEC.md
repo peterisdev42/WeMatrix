@@ -51,7 +51,7 @@ A detail page contains:
 1. Navbar: Back and concise control title.
 2. One short purpose/composition description.
 3. Ordered Group Title sections, one per meaningful demonstration group.
-4. Optional concise interaction guidance adjacent to the relevant group.
+4. Optional concise interaction guidance. Use the Widget's `description` for guidance specific to one Cell.
 5. Reset action only when fixtures contain mutable interaction or async operations.
 
 Do not show applicability matrices, N/A lists, test IDs or implementation-only terms to ordinary Playground users.
@@ -152,8 +152,9 @@ This table is a planning guide, not a universal mandatory state set. Actual prod
 | Control | Suggested Group Titles and examples |
 |---|---|
 | Switch | Default (ON/OFF); Disabled (ON/OFF); Readonly only if supported; Async Update only if genuinely persisted |
-| Checkbox | Default (checked/unchecked); Disabled; Group selection/partial only for CheckboxGroup |
-| RadioGroup | Default (selected/unselected options); Disabled options; Disabled group; confirm/cancel draft if production uses draft selection |
+| Checkbox | Default (checked/unchecked); Disabled |
+| CheckboxGroup | Cell opens a bottom Popup with one Checkbox per option; Empty, partial or multiple selections; Disabled options; Confirm/Cancel |
+| RadioGroup | Cell opens a bottom Popup with one Radio per option; Selected and unselected; Disabled options and group; Confirm/Cancel |
 | Slider | Default; Boundary values (min/max); Step; Disabled; Range Slider has its own detail page and ordered endpoints |
 | Rate | Default; Empty; Half-step if supported; Maximum; Disabled; no duplicate numeric value |
 | Stepper | Default; Minimum; Maximum; Step; Disabled |

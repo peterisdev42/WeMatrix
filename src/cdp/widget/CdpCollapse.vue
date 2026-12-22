@@ -21,13 +21,15 @@ import { icons } from '@/icons'
 import { resolveValue } from '../core/values'
 import { useRuntime } from '../runtime/context'
 import type { WidgetConfig } from './types'
+import { useCellDescription } from '../list/group-context'
 
 const props = defineProps<{ widget: WidgetConfig<'readonly-collapse'> }>()
 const runtime = useRuntime()
 const root = useTemplateRef<HTMLElement>('root')
 const value = computed(() => props.widget.binding.read())
 const title = computed(() => runtime.title(props.widget))
-const desc = computed(() => resolveValue(props.widget.description ?? ''))
+const describe = useCellDescription(() => title.value)
+const desc = computed(() => describe(resolveValue(props.widget.description ?? '')))
 const disabled = computed(() => resolveValue(props.widget.disabled ?? false) || !resolveValue(props.widget.binding.available ?? true) || resolveValue(props.widget.binding.readonly ?? false))
 const expanded = shallowRef<Array<string | number>>(props.widget.defaultExpanded ? [props.widget.id] : [])
 let header: HTMLElement | null = null

@@ -1,27 +1,18 @@
 <template>
-    <FormItem ref="wrapper" class="cdp-form-field--cell" @keydown="nativeButtonKey" :for="id" :label-width="0" :name="field.name" :help="help" :rules="field.rules ? [...field.rules] : undefined">
-        <CdpCell :bordered="false" v-if="textInput" class="cdp-cell--field" :title="dialog ? undefined : title" :note="renderInput" />
-        <CdpCell :bordered="false" v-else-if="slider" :title="title" :description="renderSlider" :note="sliderNote" />
-        <template v-else-if="field.kind === 'textarea' || selector">
-            <CdpCell :bordered="false" ref="entry" :id="id" :title="title" :aria-label="title + ' ' + (note || t('cdp.choose'))" :note="note || t('cdp.choose')" :interactive="!disabled" arrow :disabled="disabled" @activate="startSelection" />
-            <CdpSheet v-if="open && field.kind === 'textarea'" :title="title" @opened="multiline?.focus()" @confirm="finishSelection(multilineDraft)" @cancel="closeSelection">
-                <Textarea ref="multilineControl" class="cdp-form-field__textarea" :aria-label="title" autofocus :value="multilineDraft" :maxlength="field.maxLength || undefined" :indicator="Boolean(field.maxLength)" :placeholder="resolveValue(field.placeholder ?? '')" :bordered="false" @change="multilineDraft = String($event)" />
-            </CdpSheet>
-            <CdpSelector v-else-if="open && selector" :config="selector" :value="value" :label="title" @cancel="closeSelection" @commit="finishSelection" />
-        </template>
-        <CdpCell v-else-if="field.kind === 'readonly'" :bordered="false" :title="title" :note="note" />
-        <CdpCell v-else-if="direct && direct.kind !== 'segmented'" :bordered="false" :title="title">
-            <template #note>
+    <FormItem ref="wrapper" class="cdp-form-field--cell" :class="{ 'cdp-dialog-field': dialog }" @keydown="nativeButtonKey" :for="id" :label-width="0" :required-mark="false" :name="field.name" :help="help" :rules="field.rules ? [...field.rules] : undefined">
+        <CdpCell ref="entry" :id="opensEditor ? id : undefined" :class="{ 'cdp-cell--field': textInput }" :bordered="false" :title="dialog && textInput ? undefined : title" :required="!dialog && required" :description="slider ? renderSlider : undefined" :note="cellNote" :aria-label="opensEditor ? title + ' ' + selectionNote : undefined" :interactive="opensEditor && !disabled" :arrow="opensEditor" :disabled="opensEditor && disabled" @activate="startSelection">
+            <template v-if="direct && direct.kind !== 'segmented'" #note>
                 <CdpDirectControl :config="direct" :value="value" :label="title" :disabled="disabled" @commit="fromControl" />
             </template>
-        </CdpCell>
-        <CdpCell v-else :bordered="false" :title="title">
-            <template #description>
+            <template v-if="direct?.kind === 'segmented' || field.kind === 'upload'" #description>
                 <CdpDirectControl v-if="direct" :config="direct" :value="value" :label="title" :disabled="disabled" @commit="fromControl" />
-                <CdpChoiceGroup v-else-if="field.kind === 'radio-group' || field.kind === 'checkbox-group'" :multiple="field.kind === 'checkbox-group'" :label="title" :options="resolveValue(field.options)" :value="value" :disabled="disabled" @change="set" />
                 <CdpUpload v-else-if="field.kind === 'upload'" :value="isFiles(value) ? value : []" :label="title" :accept="field.accept" :max-files="field.maxFiles" :max-size-bytes="field.maxSizeBytes" :disabled="disabled" @change="set" />
             </template>
         </CdpCell>
+        <CdpSheet v-if="open && field.kind === 'textarea'" :title="title" @opened="multiline?.focus()" @confirm="finishSelection(multilineDraft)" @cancel="closeSelection">
+            <Textarea ref="multilineControl" class="cdp-form-field__textarea" :aria-label="title" autofocus :value="multilineDraft" :maxlength="field.maxLength || undefined" :indicator="Boolean(field.maxLength)" :placeholder="resolveValue(field.placeholder ?? '')" :bordered="false" @change="multilineDraft = String($event)" />
+        </CdpSheet>
+        <CdpSelector v-else-if="open && selector" :config="selector" :value="value" :label="title" @cancel="closeSelection" @commit="finishSelection" />
     </FormItem>
 </template>
 
@@ -31,19 +22,19 @@ import { FormItem, Textarea } from 'tdesign-mobile-vue'
 import { resolveValue } from '../core/values'
 import type { FormFieldConfig, FormValue } from './types'
 import { useRuntime } from '../runtime/context'
-import { dateDisplay, numericDraft, pickerSummary, treeSummary } from '../widget/choices'
+import { choiceSummary, dateDisplay, numericDraft, pickerSummary, treeSummary } from '../widget/choices'
 import { isFiles, isNumber, isScalar, isSelection } from '../widget/models'
 import type { EditorValue } from '../widget/models'
 import CdpDirectControl from '../widget/CdpDirectControl.vue'
 import CdpSelector from '../widget/CdpSelector.vue'
-import CdpChoiceGroup from '../widget/CdpChoiceGroup.vue'
 import CdpCell from '../widget/CdpCell.vue'
 import CdpSheet from '../widget/CdpSheet.vue'
 import CdpFieldInput from './CdpFieldInput.vue'
 import CdpUpload from '../widget/CdpUpload.vue'
 import { nativeButtonKey } from '../widget/native-events'
+import { useCellDescription } from '../list/group-context'
 
-const props = defineProps<{ field: FormFieldConfig; value: FormValue | undefined; dialog?: boolean; locked: boolean }>()
+const props = defineProps<{ field: FormFieldConfig; value: FormValue | undefined; dialog?: boolean; locked: boolean; required?: boolean }>()
 const emit = defineEmits<{ change: [value: FormValue] }>()
 const runtime = useRuntime()
 const id = useId()
@@ -89,10 +80,11 @@ onMounted(() => {
 })
 onBeforeUnmount(() => feedbackObserver?.disconnect())
 const title = computed(() => runtime.title(props.field))
+const describe = useCellDescription(() => (props.dialog && textInput.value ? '' : title.value))
 const uneditable = computed(() => props.locked || resolveValue(props.field.disabled ?? false))
 const readonly = computed(() => !uneditable.value && resolveValue(props.field.readonly ?? false))
 const disabled = computed(() => uneditable.value || readonly.value)
-const help = computed(() => [resolveValue(props.field.help ?? ''), readonly.value ? runtime.adapters.value.translate('cdp.readOnly') : ''].filter(Boolean).join(' '))
+const help = computed(() => describe(resolveValue(props.field.help ?? ''), readonly.value ? t('cdp.readOnly') : ''))
 watch(disabled, (locked) => {
     if (locked) open.value = false
 })
@@ -135,6 +127,7 @@ function renderInput() {
         label: title.value,
         name: field.name,
         kind: field.kind,
+        dialog: props.dialog,
         value: typeof value === 'string' || isNumber(value) ? value : '',
         maxLength: field.maxLength,
         placeholder: resolveValue(field.placeholder ?? ''),
@@ -158,6 +151,8 @@ const direct = computed(() => {
 })
 const selector = computed(() => {
     switch (props.field.kind) {
+        case 'radio-group':
+        case 'checkbox-group':
         case 'picker':
         case 'cascader':
         case 'tree-select':
@@ -181,9 +176,19 @@ const note = computed(() => {
     if ((field.kind === 'cascader' || field.kind === 'tree-select') && isSelection(value)) {
         return treeSummary(resolveValue(field.options), value, runtime.adapters.value.translate('cdp.unknownValue'))
     }
+    if (field.kind === 'radio-group' || field.kind === 'checkbox-group') return choiceSummary(resolveValue(field.options), value, t('cdp.unknownValue'))
     if (isScalar(props.value)) return ['calendar', 'date-picker', 'datetime-picker'].includes(field.kind) ? dateDisplay(String(props.value)) : String(props.value)
     if (props.value && 'start' in props.value && props.value.start && props.value.end) return dateDisplay(props.value.start) + ' – ' + dateDisplay(props.value.end)
     return ''
+})
+
+const opensEditor = computed(() => props.field.kind === 'textarea' || !!selector.value)
+const selectionNote = computed(() => note.value || t('cdp.choose'))
+const cellNote = computed(() => {
+    if (textInput.value) return renderInput
+    if (slider.value) return sliderNote.value
+    if (opensEditor.value) return selectionNote.value
+    if (props.field.kind === 'readonly') return note.value
 })
 
 function set(value: FormValue) {
@@ -207,17 +212,30 @@ function edit(value: string | number) {
 </script>
 
 <style scoped>
-.cdp-form-field--cell {
+.t-form .cdp-form-field--cell {
     padding: 0;
 }
+.cdp-form-field--cell :deep(.t-form__label) {
+    display: none;
+}
 .cdp-form-field--cell :deep(.t-form__item-tips) {
-    margin-inline: 16px;
+    margin-inline: var(--td-cell-horizontal-padding, 16px);
 }
 .cdp-form-field--cell :deep(.t-form__controls) {
     min-width: 0;
 }
-.cdp-form-field--cell :deep(.t-cell) {
+.cdp-form-field--cell :deep(.cdp-cell) {
     width: 100%;
+}
+/* TDesign Form resets Cell padding. The field Cell provides the page row spacing. */
+.cdp-form-field--cell:not(.cdp-dialog-field) :deep(.cdp-cell) {
+    padding: var(--td-cell-vertical-padding, 16px) var(--td-cell-horizontal-padding, 16px);
+}
+.cdp-form-field--cell:not(.cdp-dialog-field):has(.t-form__item-tips) :deep(.cdp-cell) {
+    padding-bottom: var(--td-spacer, 8px);
+}
+.cdp-form-field--cell:not(.cdp-dialog-field) :deep(.t-form__item-tips) {
+    padding-bottom: var(--td-spacer, 8px);
 }
 .cdp-form-field__textarea {
     --td-textarea-background-color: transparent;

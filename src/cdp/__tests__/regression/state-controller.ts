@@ -187,7 +187,7 @@ export function familyStateController(id: FamilyId, rows: readonly WidgetConfig[
         if (!affected.includes(widget)) return widget
         const disabled = () => availability.value === 'disabled' || valueOf(widget.disabled, false)
         const mock = Boolean(entry.persistence.includes(widget.kind))
-        const modal = !['switch', 'stepper', 'checkbox', 'radio-group', 'checkbox-group', 'file-picker'].includes(widget.kind)
+        const modal = !['switch', 'stepper', 'checkbox', 'file-picker'].includes(widget.kind)
         const props = { disabled }
         switch (widget.kind) {
             case 'copy-text':

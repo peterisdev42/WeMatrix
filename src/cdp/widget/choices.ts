@@ -1,5 +1,6 @@
 import type { Option, Scalar, TreeOption } from '../core/values'
 import { resolveValue } from '../core/values'
+import { isScalar, isSelection } from './models'
 
 export function dateDisplay(value: string) {
     return value.replace(/^(\d{4})-(\d{2})-(\d{2})/u, '$1/$2/$3')
@@ -31,6 +32,16 @@ export function treePath(options: readonly TreeOption[], keys: readonly unknown[
         level = option.children ?? []
     }
     return out
+}
+
+export function choiceSummary(options: readonly Option[], value: unknown, unknown: string) {
+    const values = isSelection(value) ? value : isScalar(value) ? [value] : []
+    return values
+        .map((key) => {
+            const option = options.find((candidate) => candidate.value === key)
+            return option ? resolveValue(option.label) : unknown
+        })
+        .join(', ')
 }
 
 export function pickerSummary(columns: readonly (readonly Option[])[], values: readonly Scalar[], unknown: string): string {

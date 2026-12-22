@@ -15,8 +15,8 @@ number|cell|confirm|S1|Cell → Dialog + Form + FormItem + Cell + Input(type=num
 stepper|cell|change|S4|Cell + Stepper
 switch|cell|change|S4|Cell + Switch
 checkbox|cell|change|S4|Cell + Checkbox
-radio-group|cell|confirm|S1|Cell description + circular RadioGroup + draft actions
-checkbox-group|cell|confirm|S1|Cell description + square CheckboxGroup + draft actions
+radio-group|cell|confirm|S1|Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons
+checkbox-group|cell|confirm|S1|Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons
 action-sheet|cell|select|S1|Cell → ActionSheet
 picker|cell|confirm|S1|Cell → Popup(bottom) + Picker
 cascader|cell|confirm|S1|Cell → Cascader
@@ -61,8 +61,8 @@ number|Cell + Input(type=number)
 stepper|Cell + Stepper
 switch|Cell + Switch
 checkbox|Cell + square Checkbox
-radio-group|Cell + RadioGroup + circular Radio
-checkbox-group|Cell + CheckboxGroup + square Checkbox
+radio-group|Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons
+checkbox-group|Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons
 picker|Cell(arrow) → Popup(bottom) + Picker
 cascader|Cell(arrow) → Cascader
 tree-select|Cell(arrow) → Popup + TreeSelect + Buttons

@@ -19,10 +19,13 @@
                     }
                 "
             />
+            <template v-else-if="config.kind === 'radio-group' || config.kind === 'checkbox-group'">
+                <CdpChoiceGroup v-if="visible" :multiple="config.kind === 'checkbox-group'" :label="title" :options="choiceOptions" :value="draft" :disabled="pending" @change="draft = $event" />
+            </template>
             <CdpDateTime v-else :kind="config.kind" :value="typeof draft === 'string' ? draft : undefined" :title="title" :start="config.start" :end="config.end" :confirm-label="t('cdp.confirm')" :cancel-label="t('cdp.cancel')" @confirm="commit" @cancel="cancel" />
             <div v-if="withButtons" class="cdp-selector__buttons">
                 <Button size="large" variant="text" :disabled="pending" :content="t('cdp.cancel')" @click="cancel" />
-                <Button size="large" theme="primary" variant="text" :disabled="pending" :loading="pending" :content="t('cdp.confirm')" @click="confirmSelection" />
+                <Button size="large" theme="primary" variant="text" :disabled="pending || !choiceValid" :loading="pending" :content="t('cdp.confirm')" @click="confirmSelection" />
             </div>
         </section>
     </Popup>
@@ -40,13 +43,14 @@ import { resolveValue } from '../core/values'
 import type { FormFieldConfig } from '../form/types'
 import { useRuntime } from '../runtime/context'
 import { encode, findOption, present, treeOptions, treePath } from './choices'
-import { isDateRange, isNumber, isSelection } from './models'
+import { isDateRange, isNumber, isScalar, isSelection } from './models'
 import type { EditorValue } from './models'
 import type { WidgetConfig } from './types'
 import CdpDateTime from './CdpDateTime'
+import CdpChoiceGroup from './CdpChoiceGroup.vue'
 import { enhanceNativeButtons, forwardNativePointer, isActionSheetSelection, nativeButtonKey, nativePickerPointer, wrapOverlayFocus } from './native-events'
 
-type Shared = 'picker' | 'tree-select' | 'cascader' | 'calendar' | 'date-range' | 'color-picker' | 'date-picker' | 'time-picker' | 'datetime-picker'
+type Shared = 'radio-group' | 'checkbox-group' | 'picker' | 'tree-select' | 'cascader' | 'calendar' | 'date-range' | 'color-picker' | 'date-picker' | 'time-picker' | 'datetime-picker'
 export type SelectorWidget = WidgetConfig<Shared | 'action-sheet' | 'duration'>
 export type SelectorField = FormFieldConfig<Shared>
 const props = withDefaults(defineProps<{ config: SelectorWidget | SelectorField; label: string; value: unknown; pending?: boolean; visible?: boolean }>(), { visible: true })
@@ -111,6 +115,17 @@ const options = computed(() => {
     const config = props.config
     return config.kind === 'action-sheet' ? resolveValue(config.options) : []
 })
+const choiceOptions = computed(() => {
+    const config = props.config
+    return config.kind === 'radio-group' || config.kind === 'checkbox-group' ? resolveValue(config.options) : []
+})
+const singleChoice = computed(() => (isScalar(draft.value) ? findOption(choiceOptions.value, encode(draft.value)) : undefined))
+const choiceValid = computed(() => {
+    if (props.config.kind === 'radio-group') return Boolean(singleChoice.value)
+    if (props.config.kind === 'checkbox-group') return isSelection(draft.value)
+    return true
+})
+
 const sheetItems = computed(() =>
     options.value.map((option) => ({
         label: resolveValue(option.label),
@@ -196,6 +211,12 @@ function cascadeChange(selected: TreeOptionData[]) {
 function confirmSelection() {
     const value = draft.value
     switch (props.config.kind) {
+        case 'radio-group':
+            if (singleChoice.value) commit(singleChoice.value.value)
+            break
+        case 'checkbox-group':
+            if (isSelection(value)) commit(value)
+            break
         case 'tree-select':
             if (isSelection(value)) commit(value)
             break
@@ -259,7 +280,7 @@ function calendarConfirm(value: CalendarValue | undefined) {
     }
 }
 
-const withButtons = computed(() => ['tree-select', 'color-picker'].includes(props.config.kind))
+const withButtons = computed(() => ['tree-select', 'color-picker', 'radio-group', 'checkbox-group'].includes(props.config.kind))
 
 function colorPointer(event: PointerEvent) {
     if (props.config.kind === 'color-picker' && !props.pending) {

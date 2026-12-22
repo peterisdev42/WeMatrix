@@ -83,7 +83,7 @@ function dialogContent() {
                     default: () =>
                         h(
                             FormItem,
-                            { name: 'value', labelWidth: 0 },
+                            { name: 'value', labelWidth: 0, class: 'cdp-dialog-field' },
                             {
                                 default: () =>
                                     h(CdpCell, {
@@ -93,6 +93,7 @@ function dialogContent() {
                                             h(CdpFieldInput, {
                                                 label: props.label,
                                                 kind: kind === 'textarea' ? 'text' : kind,
+                                                dialog: true,
                                                 value: draft.value,
                                                 maxLength: limit.value,
                                                 placeholder: resolveValue(props.config.editor?.placeholder ?? ''),
@@ -192,11 +193,10 @@ async function commit() {
 :global(.cdp-text-dialog__description) {
     margin: 0;
 }
-:global(.cdp-text-dialog__input) {
-    min-width: 0;
-}
-:global(.cdp-text-dialog__description + .cdp-text-dialog__input) {
-    margin-top: 16px;
+:global(.cdp-text-dialog > .cdp-text-dialog__description) {
+    margin-bottom: var(--td-spacer, 8px);
+    padding-inline: var(--td-cell-horizontal-padding, 16px);
+    text-align: start;
 }
 :global(.cdp-text-dialog__error) {
     color: var(--td-error-color);

@@ -329,8 +329,6 @@ function verifyNativeLock(item: VueWrapper<{ $props: { field: FormFieldConfig } 
         password: 'input[name]',
         switch: '[role=switch]',
         checkbox: '[role=checkbox]',
-        'radio-group': '.t-radio',
-        'checkbox-group': '[role=checkbox]',
         slider: '[role=slider]',
         'range-slider': '[role=slider]',
         rate: '.t-rate',

@@ -405,15 +405,23 @@ test('uses native Calendar and group options with the keyboard and restores row 
 
     await open(page, 'widget', 'checkbox-group')
     const row = page.getByTestId('cdp-checkbox-group-empty')
-    const group = row.getByRole('group', { name: 'Checkbox group' })
-    const choice = group.getByRole('checkbox', { name: 'Automatic', exact: true })
+    const opener = row.getByRole('button')
+    const panel = page.getByRole('dialog', { name: 'Checkbox group', exact: true })
+    await expect(row.getByRole('checkbox')).toHaveCount(0)
+    await opener.press('Enter')
+    await expect(panel).toBeFocused()
+    const choice = panel.getByRole('checkbox', { name: 'Automatic', exact: true })
     await expect(choice).toHaveAttribute('aria-checked', 'false')
     await choice.press('Space')
     await expect(choice).toHaveAttribute('aria-checked', 'true')
     await choice.press('Escape')
+    await expect(panel).toBeHidden()
+    await expect(opener).toBeFocused()
+    await expect(row.locator('.t-cell__note')).toHaveText('Choose')
+    await opener.press('Enter')
     await expect(choice).toHaveAttribute('aria-checked', 'false')
-    await expect(choice).toBeFocused()
-    await expect(row.locator('.t-cell__note')).toHaveCount(0)
+    await panel.getByRole('button', { name: 'Cancel', exact: true }).click()
+    await expect(opener).toBeFocused()
     const multi = page.getByTestId('cdp-checkbox-group-multiple')
     await expect(multi).toContainText('Automatic, Manual')
 })
@@ -793,12 +801,21 @@ test('edits native boolean and choice FormItems and enforces disabled choices', 
     await expect(toggle).toHaveAttribute('aria-checked', 'false')
     await expect(optIn).toHaveAttribute('aria-checked', 'true')
 
-    const radioField = form.locator('.t-form__item').filter({ has: page.getByText('Radio', { exact: true }) })
+    const radioEntry = form.getByRole('button', { name: /^Radio / })
+    await expect(form.getByRole('radio')).toHaveCount(0)
+    await radioEntry.press('Enter')
+    const radioField = page.getByRole('dialog', { name: 'Radio', exact: true })
     const radio = radioField.getByRole('radio', { name: 'Manual', exact: true })
     await expect(radioField.getByRole('radio', { name: 'Unavailable', exact: true })).toBeDisabled()
     await radio.press('Enter')
     await expect(radio).toBeChecked()
-    const checkboxField = form.locator('.t-form__item').filter({ has: page.getByText('Checkbox group', { exact: true }) })
+    await expect(radioEntry).toContainText('Automatic')
+    await radioField.getByRole('button', { name: 'Confirm', exact: true }).click()
+    await expect(radioField).toBeHidden()
+    await expect(radioEntry).toContainText('Manual')
+    const checkboxEntry = form.getByRole('button', { name: /^Checkbox group / })
+    await checkboxEntry.click()
+    const checkboxField = page.getByRole('dialog', { name: 'Checkbox group', exact: true })
     const groupOption = checkboxField.getByRole('checkbox', { name: 'Automatic', exact: true })
     const blockedGroupOption = checkboxField.getByRole('checkbox', { name: 'Unavailable', exact: true })
     await expect(checkboxField.getByRole('checkbox', { name: 'Manual', exact: true })).toHaveAttribute('aria-checked', 'true')
@@ -807,6 +824,9 @@ test('edits native boolean and choice FormItems and enforces disabled choices', 
     await expect(blockedGroupOption).toHaveAttribute('aria-checked', 'false')
     await groupOption.press('Space')
     await expect(groupOption).toHaveAttribute('aria-checked', 'true')
+    await checkboxField.getByRole('button', { name: 'Confirm', exact: true }).click()
+    await expect(checkboxField).toBeHidden()
+    await expect(checkboxEntry).toContainText('Manual, Automatic')
 
     const segments = form.locator('.t-segmented')
     await segments.press('ArrowLeft')
@@ -833,10 +853,21 @@ test('opens empty and unavailable choice sources in the actual grouped FormField
     await open(page, 'form', 'fields-direct')
     const form = page.locator('.t-form')
     const field = (name: string) => form.locator('.t-form__item').filter({ has: page.getByText(name, { exact: true }) })
-    await expect(field('No radio option selected').locator('input:checked')).toHaveCount(0)
-    const emptyChecks = field('No checkbox option selected').getByRole('checkbox')
+    const emptyRadio = field('No radio option selected').getByRole('button')
+    await emptyRadio.press('Enter')
+    const radioPanel = page.getByRole('dialog', { name: 'No radio option selected', exact: true })
+    await expect(radioPanel.locator('input:checked')).toHaveCount(0)
+    await expect(radioPanel.getByRole('button', { name: 'Confirm', exact: true })).toBeDisabled()
+    await radioPanel.press('Escape')
+    await expect(radioPanel).toBeHidden()
+    const emptyCheckbox = field('No checkbox option selected').getByRole('button')
+    await emptyCheckbox.press('Enter')
+    const checkboxPanel = page.getByRole('dialog', { name: 'No checkbox option selected', exact: true })
+    const emptyChecks = checkboxPanel.getByRole('checkbox')
     await expect(emptyChecks).toHaveCount(3)
     for (const option of await emptyChecks.all()) await expect(option).toHaveAttribute('aria-checked', 'false')
+    await checkboxPanel.press('Escape')
+    await expect(checkboxPanel).toBeHidden()
 
     await open(page, 'form', 'fields-selectors')
     const emptySelectors = [
@@ -1027,7 +1058,7 @@ test('stages an Upload file locally and commits only after confirmation', async 
     await row.getByRole('button').click()
     await page.locator('.t-upload input[type=file]').setInputFiles({ name: 'local-example.txt', mimeType: 'text/plain', buffer: Buffer.from('demo') })
     await expect(row).not.toContainText('local-example.txt')
-    await page.getByRole('button', { name: 'Confirm' }).click()
+    await page.getByRole('dialog', { name: 'File upload' }).getByRole('button', { name: 'Confirm', exact: true }).click()
     await expect(row).toContainText('local-example.txt')
 })
 
@@ -1127,14 +1158,29 @@ test('opens registered SwipeCell actions with touch and closes a canceled gestur
 })
 
 test('keeps native form cards when entering through a Cell or SwipeCell', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
     for (const kind of ['form-page', 'swipe-form-page']) {
         await open(page, 'widget', kind)
-        await page
-            .getByTestId('cdp-' + kind)
-            .locator('.t-cell')
-            .click()
-        await expect(page).toHaveURL(/section=control-form&control=(?:swipe-)?form-page$/)
-        await expect(page.locator('.t-cell-group--card .t-form .t-form__item').first()).toBeVisible()
+        const opener = page.getByTestId('cdp-' + kind).locator('.t-cell')
+        const cellPadding = await opener.evaluate((cell) => getComputedStyle(cell).padding)
+        await opener.click()
+        await expect(page).toHaveURL(new RegExp(`section=control-form&control=${kind}$`))
+        const form = page.locator('.t-cell-group--card .t-form')
+        const rows = form.locator(':scope > .t-form__item')
+        await expect(rows).toHaveCount(3)
+        await expect(page.locator('.t-cell .t-form')).toHaveCount(0)
+        for (const [index, title] of ['Name', 'Budget', 'Enabled'].entries()) {
+            const row = rows.nth(index)
+            const cell = row.locator('.t-cell')
+            await expect(cell).toHaveCount(1)
+            await expect(cell.locator('.t-cell__title-text')).toContainText(title)
+            await expect(row.locator('.t-form__label')).toBeHidden()
+            expect(await cell.evaluate((element) => getComputedStyle(element).padding)).toBe(cellPadding)
+        }
+        await expect(rows.nth(0).locator('.t-cell__title-text .t-cell--required')).toBeVisible()
+        await expect(rows.nth(0).getByRole('textbox', { name: 'Name' })).toBeVisible()
+        await expect(rows.nth(1).getByRole('spinbutton', { name: 'Budget' })).toBeVisible()
+        await expect(rows.nth(2).getByRole('switch', { name: 'Enabled' })).toBeVisible()
     }
 })
 
@@ -1531,9 +1577,11 @@ test('compares actual Switch, Checkbox and Rate modes and leaves disabled contro
     await expect(unchecked).toHaveAttribute('aria-checked', 'true')
     await expect(checked).toHaveAttribute('aria-checked', 'false')
     const group = page.getByTestId('cdp-checkbox-group')
-    await group.getByRole('checkbox', { name: 'Automatic', exact: true }).press('Space')
-    await group.getByRole('checkbox', { name: 'Manual', exact: true }).press('Space')
-    await group.getByRole('button', { name: 'Confirm', exact: true }).click()
+    await group.getByRole('button').click()
+    const panel = page.getByRole('dialog', { name: 'Checkbox group', exact: true })
+    await panel.getByRole('checkbox', { name: 'Automatic', exact: true }).press('Space')
+    await panel.getByRole('checkbox', { name: 'Manual', exact: true }).press('Space')
+    await panel.getByRole('button', { name: 'Confirm', exact: true }).click()
     await expect(group.locator('.t-cell__note')).toHaveText('Automatic, Manual')
 
     await open(page, 'family', 'rate')
@@ -1544,6 +1592,37 @@ test('compares actual Switch, Checkbox and Rate modes and leaves disabled contro
     await expect(whole).toHaveAttribute('aria-valuenow', '4')
     await expect(half).toHaveAttribute('aria-valuenow', '3')
     await expect(half).toHaveAttribute('aria-valuemax', '4')
+})
+
+test.describe('half-star Rate hit area', () => {
+    test.use({ hasTouch: true })
+
+    test('aligns both star layers and selects halves by the visual midpoint', async ({ page }) => {
+        await showcase(page, 'control', 'rate')
+        const rate = page.getByTestId('cdp-rate-half').getByRole('slider')
+        await expect(rate).toHaveAttribute('aria-valuenow', '2.5')
+        const third = rate.locator('.t-rate__icon').nth(2)
+        const painted = await third.evaluate((element) => {
+            const outline = element.querySelector(':scope > svg')?.getBoundingClientRect()
+            const fill = element.querySelector('.t-rate__icon-left svg')?.getBoundingClientRect()
+            const clip = element.querySelector('.t-rate__icon-left')?.getBoundingClientRect()
+            return outline && fill && clip && { outline: outline.toJSON(), fill: fill.toJSON(), clipWidth: clip.width }
+        })
+        expect(painted?.fill).toEqual(painted?.outline)
+        expect(painted?.clipWidth).toBe((painted?.outline.width ?? 0) / 2)
+
+        const bounds = await third.boundingBox()
+        if (!bounds) throw new Error('Missing third Rate star')
+        const midpointY = bounds.y + bounds.height / 2
+        await page.mouse.click(bounds.x + bounds.width * 0.6, midpointY)
+        await expect(rate).toHaveAttribute('aria-valuenow', '3')
+        await page.mouse.click(bounds.x + bounds.width * 0.42, midpointY)
+        await expect(rate).toHaveAttribute('aria-valuenow', '2.5')
+        await page.touchscreen.tap(bounds.x + bounds.width * 0.6, midpointY)
+        await expect(rate).toHaveAttribute('aria-valuenow', '3')
+        await page.touchscreen.tap(bounds.x + bounds.width * 0.42, midpointY)
+        await expect(rate).toHaveAttribute('aria-valuenow', '2.5')
+    })
 })
 
 test('operates the registered Stepper, Slider and Rate between their real native bounds', async ({ page }) => {
@@ -1588,7 +1667,9 @@ test('operates the registered Stepper, Slider and Rate between their real native
 test('selects an empty radio value and a partial checkbox group while rejecting their disabled options', async ({ page }) => {
     await open(page, 'family', 'radio')
     const empty = page.getByTestId('cdp-radio-group-unselected')
-    const radio = empty.getByRole('group', { name: 'No radio option selected', exact: true })
+    await empty.getByRole('button').click()
+    const radioPanel = page.getByRole('dialog', { name: 'No radio option selected', exact: true })
+    const radio = radioPanel.getByRole('group')
     await expect(radio.locator('.t-radio__icon-circle').first()).toBeVisible()
     await expect(radio.locator('input:checked')).toHaveCount(0)
     const unavailable = radio.getByRole('radio', { name: 'Unavailable' })
@@ -1596,19 +1677,21 @@ test('selects an empty radio value and a partial checkbox group while rejecting 
     await radio.getByText('Unavailable', { exact: true }).click()
     await expect(radio.locator('input:checked')).toHaveCount(0)
     await radio.getByRole('radio', { name: 'Manual', exact: true }).press('Enter')
-    await radio.getByRole('button', { name: 'Confirm', exact: true }).click()
+    await radioPanel.getByRole('button', { name: 'Confirm', exact: true }).click()
     await expect(empty.locator('.t-cell__note')).toHaveText('Manual')
 
     await open(page, 'family', 'checkbox')
     const row = page.getByTestId('cdp-checkbox-group')
-    const group = row.getByRole('group', { name: 'Checkbox group', exact: true })
+    await row.getByRole('button').click()
+    const checkboxPanel = page.getByRole('dialog', { name: 'Checkbox group', exact: true })
+    const group = checkboxPanel.getByRole('group')
     await expect(group.locator('.t-checkbox__icon-rectangle').first()).toBeVisible()
     const blocked = group.getByRole('checkbox', { name: 'Unavailable', exact: true })
     await expect(blocked).toHaveAttribute('aria-disabled', 'true')
     await blocked.dispatchEvent('click')
     await expect(blocked).toHaveAttribute('aria-checked', 'false')
     await group.getByRole('checkbox', { name: 'Manual', exact: true }).press('Space')
-    await group.getByRole('button', { name: 'Confirm', exact: true }).click()
+    await checkboxPanel.getByRole('button', { name: 'Confirm', exact: true }).click()
     await expect(row.locator('.t-cell__note')).toHaveText('Manual')
 })
 
@@ -2584,4 +2667,96 @@ test('omits visible input labels in CDP Dialogs and keeps accessible names', asy
 
     await showcase(page, 'field', 'text')
     await expect(page.locator('.t-form__item .t-cell__title').first()).toHaveText('Name')
+})
+
+test('renders row-specific showcase guidance in the native Cell description', async ({ page }) => {
+    for (const [kind, examples] of [
+        ['text', [['retry', 'The local save fails once. Confirm again to retry the same draft.']]],
+        ['stepper', [['step', 'Each step changes the value by two.']]],
+        [
+            'file-upload',
+            [
+                ['limits', 'Choose a text file up to 1 KB.'],
+                ['retry', 'The local save fails once. Confirm again to retry the same draft.'],
+            ],
+        ],
+        ['image-upload', [['multiple', 'Choose up to two images, then preview or remove either one.']]],
+    ] as const) {
+        await showcase(page, 'control', kind)
+        for (const [suffix, description] of examples) {
+            const cell = page.getByTestId(`cdp-${kind}-${suffix}`)
+            await expect(cell.locator('.t-cell__description')).toHaveText(description)
+        }
+        await expect(page.locator('.cdp-group__description')).toHaveCount(0)
+    }
+})
+
+test('shows availability once when a group heading already describes its rows', async ({ page }) => {
+    for (const [control, heading] of [
+        ['number', 'Read-only'],
+        ['switch', 'Read-only'],
+        ['download', 'Unavailable'],
+        ['share', 'Unavailable'],
+    ] as const) {
+        await showcase(page, 'control', control)
+        const group = page.locator('.cdp-group').filter({ has: page.getByRole('heading', { name: heading, exact: true }) })
+        await expect(group.getByRole('heading')).toHaveText(heading)
+        await expect(group.locator('.t-cell__description')).toHaveCount(0)
+    }
+
+    await showcase(page, 'field', 'text')
+    const readonlyField = page.locator('[data-cdp-block="field-text-readonly"]')
+    await expect(readonlyField.locator('input')).toHaveAttribute('readonly', '')
+    await expect(readonlyField.locator('.t-form__item-help')).toHaveCount(0)
+})
+
+test('aligns Dialog input dimensions across text, number, password and compact forms', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 })
+    const dialog = page.locator('.t-dialog:visible')
+    const measure = (field: Locator) =>
+        field.evaluate((element) => {
+            const input = element.querySelector('input')!
+            const body = element.closest('.t-dialog__body')!
+            const frame = element.getBoundingClientRect()
+            const actual = input.getBoundingClientRect()
+            const style = getComputedStyle(input)
+            return {
+                width: frame.width,
+                leftInset: actual.left - body.getBoundingClientRect().left,
+                height: actual.height,
+                fontSize: style.fontSize,
+                lineHeight: style.lineHeight,
+            }
+        })
+
+    await showcase(page, 'control', 'text')
+    await page.getByTestId('cdp-text-with-editor-description').getByRole('button').click()
+    const fields = dialog.locator('.cdp-field-input')
+    const dimensions = await measure(fields)
+    expect(dimensions.height).toBeGreaterThanOrEqual(32)
+    const help = dialog.getByText('Editor description')
+    const helpBox = (await help.boundingBox())!
+    const inputBox = (await fields.boundingBox())!
+    expect(inputBox.y - (helpBox.y + helpBox.height)).toBeGreaterThanOrEqual(8)
+    await dialog.getByRole('button', { name: 'Cancel', exact: true }).click()
+
+    for (const [kind, id] of [
+        ['number', 'cdp-number'],
+        ['password', 'cdp-password'],
+        ['password', 'cdp-password-concealed'],
+    ] as const) {
+        await showcase(page, 'control', kind)
+        await page.getByTestId(id).getByRole('button').click()
+        await expect.poll(() => measure(fields)).toEqual(dimensions)
+        await dialog.getByRole('button', { name: 'Cancel', exact: true }).click()
+    }
+
+    await showcase(page, 'control', 'form-dialog')
+    await page.getByTestId('cdp-form-dialog').getByRole('button').click()
+    await expect(fields).toHaveCount(2)
+    await expect.poll(() => measure(fields.first())).toEqual(dimensions)
+    await expect.poll(() => measure(fields.last())).toEqual(dimensions)
+    const first = (await fields.first().boundingBox())!
+    const last = (await fields.last().boundingBox())!
+    expect(last.y - (first.y + first.height)).toBeGreaterThanOrEqual(16)
 })

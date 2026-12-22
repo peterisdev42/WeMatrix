@@ -35,7 +35,8 @@ export function renderInventory({ widgetRegistry, formFieldCatalog, demoCatalog,
                 if (!(block.kind === (scope === 'Widget' ? 'group' : 'form')) || !text(block.title)) throw new Error(`Missing native Group Title for ${scope}/${kind}/${block.id}`)
                 const controls = block.widgets ?? block.form.fields
                 if (!controls.length || controls.some((control) => control.kind !== kind)) throw new Error(`Invalid controls in ${scope}/${kind}/${block.id}`)
-                const example = { id: block.id, fixture: block.widgets?.map((widget) => widget.id).join(', ') ?? block.form.id, title: text(block.title), interaction: text(block.description ?? config.description), reset: config.navbar.right ? text(config.navbar.right.label) : 'Reopen the page' }
+                const rowDescriptions = block.widgets?.map((widget) => text(widget.description)).filter(Boolean).join(' · ')
+                const example = { id: block.id, fixture: block.widgets?.map((widget) => widget.id).join(', ') ?? block.form.id, title: text(block.title), interaction: rowDescriptions || text(block.description ?? config.description), reset: config.navbar.right ? text(config.navbar.right.label) : 'Reopen the page' }
                 if (details.has(example.id)) throw new Error(`Duplicate group ID ${example.id}`)
                 details.set(example.id, { ...example, kind, scope })
                 return example.title

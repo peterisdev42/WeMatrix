@@ -61,7 +61,7 @@ const open = ref(false)
 let opener: HTMLElement | undefined
 const confirmation = shallowRef<{ actionId: string; config: Confirmation; danger: boolean }>()
 
-const passive = computed(() => spec.value.renderer === 'control' || ['radio-group', 'checkbox-group', 'readonly', 'readonly-multiline', 'readonly-collapse', 'status', 'swipe-status', 'tag', 'avatar'].includes(props.widget.kind))
+const passive = computed(() => spec.value.renderer === 'control' || ['readonly', 'readonly-multiline', 'readonly-collapse', 'status', 'swipe-status', 'tag', 'avatar'].includes(props.widget.kind))
 const availableText = computed(() => typeof value.value === 'string' && value.value.length > 0)
 const unavailable = computed(() => {
     const widget = props.widget
@@ -252,6 +252,8 @@ const textEditor = computed(() => {
 })
 const selector = computed(() => {
     switch (props.widget.kind) {
+        case 'radio-group':
+        case 'checkbox-group':
         case 'action-sheet':
         case 'picker':
         case 'cascader':

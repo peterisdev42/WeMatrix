@@ -269,8 +269,8 @@ CollapsePanel 内置 Cell 为唯一标题 Cell。只通过已核实的 `header`�
 | `stepper` | FormItem + Stepper | number |
 | `switch` | FormItem + Switch | boolean |
 | `checkbox` | FormItem + Checkbox | boolean |
-| `radio-group` | FormItem + RadioGroup + Radio | scalar |
-| `checkbox-group` | FormItem + CheckboxGroup + Checkbox | scalar[] |
+| `radio-group` | FormItem + Cell → Popup + RadioGroup + Radio + 标准确认/取消 Button | scalar |
+| `checkbox-group` | FormItem + Cell → Popup + CheckboxGroup + Checkbox + 标准确认/取消 Button | scalar[] |
 | `picker` | FormItem arrow + Popup(bottom) + Picker | scalar[] |
 | `cascader` | FormItem arrow + Cascader | scalar[] |
 | `tree-select` | FormItem arrow + Popup + TreeSelect + 确认/取消 Button | scalar[] |

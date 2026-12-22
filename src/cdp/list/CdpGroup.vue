@@ -8,12 +8,14 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUpdated, useTemplateRef } from 'vue'
+import { onMounted, onUpdated, provide, useTemplateRef } from 'vue'
 import { CellGroup } from 'tdesign-mobile-vue'
 import { resolveValue } from '../core/values'
 import type { LocalText } from '../core/values'
+import { cellGroupTitle } from './group-context'
 
-withDefaults(defineProps<{ title?: LocalText; description?: LocalText; bordered?: boolean }>(), { bordered: undefined })
+const props = withDefaults(defineProps<{ title?: LocalText; description?: LocalText; bordered?: boolean }>(), { bordered: undefined })
+provide(cellGroupTitle, () => resolveValue(props.title ?? ''))
 
 const group = useTemplateRef('group')
 function labelHeading() {

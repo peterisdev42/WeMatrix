@@ -1,10 +1,5 @@
 <template>
-    <CdpCell :class="{ 'cdp-cell--center-checkbox': widget.kind === 'checkbox' && !rowDescription, 'cdp-cell--single-line-note': widget.kind === 'textarea' }" :title="title" :href="href" :external="widget.kind === 'external-link'" :description="body" :has-description="Boolean(rowDescription)" :icon="widget.icon" :avatar="avatar" :avatar-position="'avatarPosition' in widget ? widget.avatarPosition : undefined" :avatar-badge="avatarBadge" :status="status" :status-inline="widget.kind === 'status' && widget.badgePlacement === 'inline'" :tags="tags" :tag-position="tagPosition" :avatar-size="widget.kind === 'navigation' && widget.accountAvatar ? '52px' : undefined" :aria-label="placeholder ? title : undefined" :note="noteContent" :right-icon="noteIcon" :arrow="arrow" :interactive="interactive && !readOnlyEditor" :disabled="disabled" :busy="pending" :danger="widget.kind === 'danger-action'" @activate="emit('activate')">
-        <template v-if="choiceGroup" #description>
-            <span v-if="rowDescription">{{ rowDescription }}</span>
-            <CdpChoiceGroup :key="widget.id" :multiple="choiceGroup.kind === 'checkbox-group'" :label="resolveValue(choiceGroup.title ?? title)" :options="resolveValue(choiceGroup.options)" :value="value" :disabled="disabled || readonly" :pending="pending" confirm @change="emit('commit', $event)" />
-        </template>
-    </CdpCell>
+    <CdpCell :class="{ 'cdp-cell--center-checkbox': widget.kind === 'checkbox' && !rowDescription, 'cdp-cell--single-line-note': widget.kind === 'textarea' }" :title="title" :href="href" :external="widget.kind === 'external-link'" :description="body" :has-description="Boolean(rowDescription)" :icon="widget.icon" :avatar="avatar" :avatar-position="'avatarPosition' in widget ? widget.avatarPosition : undefined" :avatar-badge="avatarBadge" :status="status" :status-inline="widget.kind === 'status' && widget.badgePlacement === 'inline'" :tags="tags" :tag-position="tagPosition" :avatar-size="widget.kind === 'navigation' && widget.accountAvatar ? '52px' : undefined" :aria-label="placeholder ? title : undefined" :note="noteContent" :right-icon="noteIcon" :arrow="arrow" :interactive="interactive && !readOnlyEditor" :disabled="disabled" :busy="pending" :danger="widget.kind === 'danger-action'" @activate="emit('activate')" />
 </template>
 
 <script setup lang="ts">
@@ -12,26 +7,22 @@ import { computed, h, shallowRef, watch } from 'vue'
 import { resolveValue } from '../core/values'
 import { useRuntime } from '../runtime/context'
 import type { AvatarValue, WidgetConfig } from './types'
-import { dateDisplay, pickerSummary, treeSummary } from './choices'
+import { choiceSummary, dateDisplay, pickerSummary, treeSummary } from './choices'
 import { isDateRange, isNumber, isRange, isScalar, isSelection } from './models'
 
 import { widgetRegistry } from './registry'
 import CdpCell from './CdpCell.vue'
-import CdpChoiceGroup from './CdpChoiceGroup.vue'
 import CdpDirectControl from './CdpDirectControl.vue'
 import type { EditorValue } from './models'
+import { useCellDescription } from '../list/group-context'
 
 const props = defineProps<{ widget: WidgetConfig; value: unknown; interactive: boolean; disabled: boolean; unavailable: boolean; readonly: boolean; pending: boolean; revealed: boolean }>()
 const emit = defineEmits<{ activate: []; commit: [value: EditorValue] }>()
 const runtime = useRuntime()
 const t = (key: string) => runtime.adapters.value.translate(key)
 const title = computed(() => runtime.title(props.widget))
-const description = computed(() => {
-    const text = resolveValue(props.widget.description ?? '')
-    return text.trim() ? text : ''
-})
+const describe = useCellDescription(() => title.value)
 const readOnlyEditor = computed(() => props.interactive && props.readonly && 'binding' in props.widget && props.widget.kind !== 'copy-text' && props.widget.kind !== 'secret')
-const choiceGroup = computed(() => (props.widget.kind === 'radio-group' || props.widget.kind === 'checkbox-group' ? props.widget : undefined))
 const direct = computed(() => {
     switch (props.widget.kind) {
         case 'switch':
@@ -133,14 +124,7 @@ const note = computed(() => {
         return treeSummary(resolveValue(widget.options), value, t('cdp.unknownValue'))
     }
     if (widget.kind === 'action-sheet' || widget.kind === 'radio-group' || widget.kind === 'checkbox-group') {
-        const options = resolveValue(widget.options)
-        const keys = isSelection(value) ? value : isScalar(value) ? [value] : []
-        return keys
-            .map((key) => {
-                const item = options.find((candidate) => candidate.value === key)
-                return item ? resolveValue(item.label) : t('cdp.unknownValue')
-            })
-            .join(', ')
+        return choiceSummary(resolveValue(widget.options), value, t('cdp.unknownValue'))
     }
     if (value instanceof File) return value.name
     if (Array.isArray(value) && value.every((item) => item instanceof File)) return value.map((item) => item.name).join(', ')
@@ -150,7 +134,7 @@ const note = computed(() => {
     if (widget.kind === 'duration' && typeof value === 'number') return value + ' ' + t('cdp.milliseconds')
     return isScalar(value) ? String(value) : ''
 })
-const rowDescription = computed(() => [description.value, unavailable.value, !props.disabled && props.readonly && (readOnlyEditor.value || direct.value || choiceGroup.value) ? t('cdp.readOnly') : ''].filter(Boolean).join('\n'))
+const rowDescription = computed(() => describe(resolveValue(props.widget.description ?? ''), unavailable.value, !props.disabled && props.readonly && (readOnlyEditor.value || direct.value) ? t('cdp.readOnly') : ''))
 function renderControl() {
     return (
         direct.value &&
@@ -167,7 +151,6 @@ function renderControl() {
     )
 }
 const body = computed(() => {
-    if (choiceGroup.value) return undefined
     if (belowTitle.value) return () => [rowDescription.value && h('span', rowDescription.value), renderControl()]
     if (props.widget.kind === 'readonly-multiline') return [rowDescription.value, props.value].filter(Boolean).join('\n')
     return rowDescription.value

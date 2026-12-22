@@ -26,8 +26,8 @@ Each Widget requires `id`, `kind`, and one of `label` or `labelKey`. Common opti
 | stepper | inline-control | Cell + Stepper | number | change | S4 | binding | min, max, step |
 | switch | inline-control | Cell + Switch | boolean | change | S4 | binding |  |
 | checkbox | inline-control | Cell + Checkbox | boolean | change | S4 | binding |  |
-| radio-group | inline-control | Cell description + circular RadioGroup + draft actions | scalar | confirm | S1 | binding, options | title |
-| checkbox-group | inline-control | Cell description + square CheckboxGroup + draft actions | scalar[] | confirm | S1 | binding, options | title |
+| radio-group | popup-input | Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons | scalar | confirm | S1 | binding, options | title |
+| checkbox-group | popup-input | Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons | scalar[] | confirm | S1 | binding, options | title |
 | action-sheet | popup-input | Cell → ActionSheet | scalar | select | S1 | binding, options | title |
 | picker | popup-input | Cell → Popup(bottom) + Picker | scalar[] | confirm | S1 | binding, columns | title |
 | cascader | popup-input | Cell → Cascader | scalar[] | confirm | S1 | binding, options | title |
@@ -77,8 +77,8 @@ Text, number, and password inputs inside a Dialog use their captions as accessib
 | stepper | inline-control | FormItem + Cell + Stepper | number |  | min, max, step |
 | switch | inline-control | FormItem + Cell + Switch | boolean |  |  |
 | checkbox | inline-control | FormItem + Cell + square Checkbox | boolean |  |  |
-| radio-group | inline-control | FormItem + Cell + RadioGroup + circular Radio | scalar | options |  |
-| checkbox-group | inline-control | FormItem + Cell + CheckboxGroup + square Checkbox | scalar[] | options |  |
+| radio-group | popup-input | FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons | scalar | options |  |
+| checkbox-group | popup-input | FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons | scalar[] | options |  |
 | picker | popup-input | FormItem + Cell(arrow) → Popup(bottom) + Picker | scalar[] | columns |  |
 | cascader | popup-input | FormItem + Cell(arrow) → Cascader | scalar[] | options |  |
 | tree-select | popup-input | FormItem + Cell(arrow) → Popup + TreeSelect + Buttons | scalar[] | options |  |

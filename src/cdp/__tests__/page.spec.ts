@@ -419,13 +419,21 @@ it('collects native text, number, group, picker, and upload values in a single F
     await wrapper.get('.t-stepper__plus').trigger('click')
     await wrapper.get('[aria-label=Enabled]').trigger('keydown', { key: ' ' })
     await wrapper.get('[aria-label="Opt in"]').trigger('keydown', { key: 'Enter' })
-    const manual = wrapper.findAll('.t-radio-group .t-radio').find((node) => node.text() === 'Manual')
-    const automatic = wrapper.findAll('.t-checkbox-group .t-checkbox').find((node) => node.text() === 'Automatic')
-    if (!manual || !automatic) throw new Error('Missing native group choices')
-    const radio = manual.get('input[aria-label=Manual]')
-    await radio.trigger('keydown', { key: 'Enter' })
-    expect(automatic.attributes('aria-label')).toBe('Automatic')
-    await automatic.trigger('keydown', { key: ' ' })
+    for (const [label, choice, key] of [
+        ['Radio', 'input[aria-label=Manual]', 'Enter'],
+        ['Checkbox group', '[role=checkbox][aria-label=Automatic]', ' '],
+    ] as const) {
+        await wrapper.get(`[role=button][aria-label^="${label} "]`).trigger('click')
+        await flushPromises()
+        const panel = document.querySelector('.cdp-selector')
+        const option = panel?.querySelector(choice)
+        const confirm = Array.from(panel?.querySelectorAll('button') ?? []).find((button) => button.textContent === 'confirm')
+        if (!option || !confirm) throw new Error('Missing native group choices or confirm')
+        option.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }))
+        await flushPromises()
+        confirm.click()
+        await flushPromises()
+    }
     await wrapper.get('[role=button][aria-label^="Picker "]').trigger('click')
     await flushPromises()
     const picker = document.querySelector<HTMLElement>('.t-picker__confirm')

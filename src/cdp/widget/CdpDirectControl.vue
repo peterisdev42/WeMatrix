@@ -3,7 +3,7 @@
     <Switch v-else-if="config.kind === 'switch'" :value="props.value === true" :disabled :aria-label="label" role="switch" :tabindex="disabled ? -1 : 0" :aria-disabled="disabled" :aria-checked="props.value === true" @keydown="toggle" @change="change" />
     <Checkbox v-else-if="config.kind === 'checkbox'" icon="rectangle" :checked="props.value === true" :disabled :aria-label="label" role="checkbox" :tabindex="disabled ? -1 : 0" :aria-disabled="disabled" :aria-checked="props.value === true" @keydown="toggle" @change="change" />
     <Segmented v-else-if="config.kind === 'segmented'" block :options="optionsNative" :value="encoded" :disabled :aria-label="label" :tabindex="disabled ? -1 : 0" @keydown="segmentKey" @change="choice($event.value)" />
-    <Rate v-else-if="config.kind === 'rate'" placement="" :value="value" :count="config.count" :allow-half="config.allowHalf" :disabled :aria-label="label" role="slider" :aria-valuenow="value" :aria-valuemin="0" :aria-valuemax="config.count ?? 5" :tabindex="disabled ? -1 : 0" @keydown="rateKey" @change="change" />
+    <Rate v-else-if="config.kind === 'rate'" class="cdp-rate" placement="" :value="value" :count="config.count" :allow-half="config.allowHalf" :disabled :aria-label="label" role="slider" :aria-valuenow="value" :aria-valuemin="0" :aria-valuemax="config.count ?? 5" :tabindex="disabled ? -1 : 0" @keydown="rateKey" @click.capture="rateClick" @touchstart.capture="rateTouchStart" @touchmove.capture="rateTouchMove" @change="change" />
     <div v-else>
         <Slider ref="slider" :label="false" :show-extreme-value="false" @keydown="sliderKey" v-bind="numeric" :range="config.kind === 'range-slider'" :value="sliderValue" :disabled :aria-label="label" @change="sliderChange" @click.capture="preventDragClick" @pointerdown.capture="startPointer" @pointerdown="pointer" @pointermove="pointer" @pointerup="pointer" @pointercancel="pointer" @dragstart="dragging = true" @dragend="(value, { e }) => dragEnd(value, e)" />
     </div>
@@ -158,6 +158,43 @@ function rateKey(event: KeyboardEvent) {
     change(next)
 }
 
+const halfRate = computed(() => props.config.kind === 'rate' && props.config.allowHalf)
+let rateTouchStarted = 0
+
+function rateClick(event: MouseEvent) {
+    if (!halfRate.value || !(event.target instanceof Element) || !event.target.closest('.t-rate__icon')) return
+    event.stopPropagation()
+    selectHalfRate(event.currentTarget, event.clientX)
+}
+
+function rateTouchStart(event: TouchEvent) {
+    if (halfRate.value) rateTouchStarted = event.timeStamp
+}
+
+function rateTouchMove(event: TouchEvent) {
+    if (!halfRate.value) return
+    event.stopPropagation()
+    const touch = event.touches[0]
+    // Match the native Rate drag delay so scrolling past the control stays possible.
+    if (touch && event.timeStamp - rateTouchStarted > 200) selectHalfRate(event.currentTarget, touch.clientX)
+}
+
+function selectHalfRate(target: EventTarget | null, x: number) {
+    if (props.disabled || !(target instanceof HTMLElement)) return
+    // The native hit test includes the gap in the half-star boundary.
+    let distance = Infinity
+    let next = 0
+    target.querySelectorAll('.t-rate__icon').forEach((star, index) => {
+        const { left, width } = star.getBoundingClientRect()
+        const middle = left + width / 2
+        const candidate = Math.abs(middle - x)
+        if (candidate >= distance) return
+        distance = candidate
+        next = index + (x <= middle ? 0.5 : 1)
+    })
+    if (next && next !== value.value) change(next)
+}
+
 function pointer(event: PointerEvent) {
     if (!props.disabled) forwardNativePointer(event, '.t-slider__dot')
 }
@@ -182,3 +219,10 @@ function dragEnd(next: number | number[], event: TouchEvent) {
     emit('commit', next)
 }
 </script>
+
+<style scoped>
+/* Both star layers use the same SVG size. The overlay clips the selected half. */
+.cdp-rate :deep(.t-rate__icon-left > svg) {
+    max-width: none;
+}
+</style>

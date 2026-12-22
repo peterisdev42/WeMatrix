@@ -1,12 +1,12 @@
 <template>
     <!-- TDesign 1.17.2 always inserts a pointer-only eye in password mode. -->
-    <div v-if="kind === 'password'" class="cdp-field-input cdp-field-input--password">
+    <div v-if="kind === 'password'" class="cdp-field-input cdp-field-input--password" :class="{ 'cdp-field-input--dialog': dialog }">
         <input :id="id" :name="name" :aria-label="label" :type="revealed && canReveal ? 'text' : 'password'" :value="value" :maxlength="maxLength" :placeholder="placeholder" :disabled="disabled" :readonly="readonly" :autofocus="autofocus" @input="emit('change', ($event.target as HTMLInputElement).value)" />
         <button v-if="canReveal" type="button" :aria-label="runtime.adapters.value.translate('cdp.showPassword')" :aria-pressed="revealed" @click="revealed = !revealed">
             <component :is="revealed ? icons['browse-off'] : icons.browse" aria-hidden="true" />
         </button>
     </div>
-    <Input v-else ref="native" class="cdp-field-input" :name="name" :type="kind" :inputmode="kind === 'number' ? 'decimal' : undefined" :value="value" :maxlength="maxLength" :placeholder="placeholder" :disabled="disabled" :readonly="readonly" :autofocus="autofocus" borderless @change="emit('change', $event)" />
+    <Input v-else ref="native" class="cdp-field-input" :class="{ 'cdp-field-input--dialog': dialog }" :name="name" :type="kind" :inputmode="kind === 'number' ? 'decimal' : undefined" :value="value" :maxlength="maxLength" :placeholder="placeholder" :disabled="disabled" :readonly="readonly" :autofocus="autofocus" borderless @change="emit('change', $event)" />
 </template>
 
 <script setup lang="ts">
@@ -21,6 +21,7 @@ const props = defineProps<{
     label: string
     kind: 'text' | 'number' | 'password'
     value: string | number
+    dialog?: boolean
     maxLength?: number
     placeholder?: string
     disabled?: boolean
@@ -45,6 +46,15 @@ watchPostEffect(() => {
 </script>
 
 <style scoped>
+:global(.t-form .t-form__item.cdp-dialog-field) {
+    padding: 0;
+}
+:global(.cdp-dialog-field .t-form__label) {
+    display: none;
+}
+:global(.t-form .cdp-dialog-field .t-cell) {
+    padding: var(--td-spacer, 8px) var(--td-cell-horizontal-padding, 16px);
+}
 .cdp-field-input {
     width: 100%;
     min-width: 0;
@@ -74,5 +84,17 @@ watchPostEffect(() => {
     place-items: center;
     min-width: 32px;
     min-height: 32px;
+}
+.cdp-field-input--dialog :deep(input) {
+    min-block-size: 32px;
+    margin: 0;
+    font: var(--td-font-body-large);
+    text-align: start;
+}
+.cdp-field-input--dialog.cdp-field-input--password input {
+    color: var(--td-text-color-primary);
+}
+.cdp-field-input--dialog.cdp-field-input--password input:disabled {
+    color: var(--td-text-color-disabled);
 }
 </style>

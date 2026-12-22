@@ -132,6 +132,8 @@ page-level interactive controls inside Navbar.
     completely. Never pass empty string, null, whitespace or an empty
     description slot.
 -   Empty description must not force multi-line layout.
+-   Cell descriptions and field help omit text repeated by the Cell title
+    or the surrounding group title. Keep any distinct explanation.
 -   Do not rebuild native Cell spacing manually unless verified native
     API cannot meet the rule.
 
@@ -200,6 +202,12 @@ Planned PopupInput controls:
 
   DateTimePicker          TDesign DateTimePicker  Date/time
 
+  RadioGroup              TDesign bottom Popup    One circular Radio
+                          with RadioGroup         per option
+
+  CheckboxGroup           TDesign bottom Popup    One square Checkbox
+                          with CheckboxGroup      per option
+
   Picker                  TDesign Picker          One or multiple columns
 
   TreeSelect              TDesign TreeSelect      Hierarchical node
@@ -225,11 +233,11 @@ component API requires one.
   -----------------------------------------------------------------------
   Control                 Placement               Mandatory rule
   ----------------------- ----------------------- -----------------------
-  Radio / Radio Group     Right side or           Circular visual shape;
-                          option-row content      single selection
+  Radio                   Right side              Circular visual shape;
+                                                  one option per list row
 
-  Checkbox / Checkbox     Right side or           Square visual shape;
-  Group                   option-row content      multiple selection
+  Checkbox                Right side              Square visual shape;
+                                                  one option per list row
 
   Switch                  Right side              Direct toggle
 
@@ -298,7 +306,12 @@ errors, submit, cancel/reset and submission lifecycle.
 
 In a Dialog, text, number, and password inputs omit the visible field
 label and fill the input Cell. The configured field caption provides the
-input's accessible name. Standalone Form pages display field labels.
+input's accessible name. Use consistent field height, text size and Cell
+insets for all three input types in single-editor and compact Form
+Dialogs. On standalone Form pages, each FormItem renders its own
+full-width Cell with standard row padding. Put the field label and any
+required marker in that Cell's title. Keep validation feedback in the
+same FormItem.
 
   -----------------------------------------------------------------------
   FormField mode          Control                 Required composition
@@ -566,6 +579,12 @@ an existing Widget.
                           selection; confirm      units/options; invalid
                                                   boundary; cancel
 
+  RadioGroup              Empty; selected;        Disabled option/group;
+                          confirm; cancel         Form draft and submission
+
+  CheckboxGroup           Empty; one; multiple;   Disabled option/group;
+                          confirm; cancel         Form draft and submission
+
   Picker                  Placeholder; one        Disabled option;
                           column; multiple        dependent columns;
                           columns; selected value empty options;
@@ -592,20 +611,11 @@ also prove Form binding, validation and submission.
   ------------------------------------------------------------------------------
   Control                 Required scenarios      Specific boundaries/exceptions
   ----------------------- ----------------------- ------------------------------
-  Radio                   Unselected; selected;   Disabled option/group;
-                          group selection;        readonly if supported;
+  Radio                   Unselected; selected;   Disabled option;
                           circular shape          keyboard
-
-  Radio Group             Single selection;       Disabled option; no selection
-                          change; initial value   if allowed; required
-                                                  validation if Form-bound
 
   Checkbox                Unchecked; checked;     Disabled; readonly if
                           square shape            supported; keyboard
-
-  Checkbox Group          None; one; multiple;    Disabled option; min/max
-                          partial if supported    selection; required validation
-                                                  if Form-bound
 
   Switch                  Off; on; toggle         Disabled; readonly if
                                                   supported; async
