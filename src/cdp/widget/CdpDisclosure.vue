@@ -19,10 +19,7 @@ const expanded = defineModel<boolean>({ required: true })
 const root = useTemplateRef<HTMLElement>('root')
 const contentId = useId()
 
-const header = () => h('span', [
-    props.title,
-    props.description ? h('span', { class: 'cdp-collapse__description' }, props.description) : null,
-])
+const header = () => h('span', [props.title, props.description ? h('span', { class: 'cdp-collapse__description' }, props.description) : null])
 const leftIcon = () => props.icon && h(icons[props.icon], { 'aria-hidden': 'true' })
 const headerElement = () => root.value?.querySelector<HTMLElement>('.t-collapse-panel__header')
 watchPostEffect(() => {

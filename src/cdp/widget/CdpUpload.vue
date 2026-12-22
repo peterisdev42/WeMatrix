@@ -1,14 +1,20 @@
 <template>
-    <Upload :files="selected" :auto-upload="false" :max="maxFiles" :multiple="maxFiles !== 1" :accept="accept" :size-limit="limits" :disabled="disabled" :preview="false" :aria-label="label" @change="change" @preview="showPreview" @select-change="validationError = undefined" @validate="validate" />
+    <Upload ref="upload" @keydown="previewKey" :files="selected" :auto-upload="false" :max="maxFiles" :multiple="maxFiles !== 1" :accept="accept" :size-limit="limits" :disabled="disabled" :preview="false" :aria-label="label" @change="change" @preview="showPreview" @select-change="validationError = undefined" @validate="validate" />
     <p v-if="validationError" class="cdp-upload-error" role="alert">{{ validationError }}</p>
-    <ImageViewer v-if="preview && current.length" :images="current" :index="index" :visible="true" :close-btn="true" @close="clear" />
+    <Teleport v-if="preview && current.length" to="body">
+        <section ref="viewer" class="cdp-upload-preview" role="dialog" aria-modal="true" :aria-label="label" @keydown.esc.stop.prevent="closePreview" @keydown.tab="cycleFocus">
+            <ImageViewer :images="current" :index="index" :visible="true" :close-btn="closeButton" @close="closePreview" />
+        </section>
+    </Teleport>
 </template>
 
 <script setup lang="ts">
-import { computed, onUnmounted, ref, shallowRef, watch } from 'vue'
+import { computed, h, nextTick, onUnmounted, ref, shallowRef, useTemplateRef, watch, watchPostEffect } from 'vue'
+import { CloseIcon } from 'tdesign-icons-vue-next'
 import { ImageViewer, Upload } from 'tdesign-mobile-vue'
 import type { UploadFile, UploadValidateType, TdUploadProps } from 'tdesign-mobile-vue/es/upload/type'
 import { acceptsFile } from './file-accept'
+import { wrapOverlayFocus } from './native-events'
 import { useRuntime } from '../runtime/context'
 
 const props = defineProps<{ value: File[]; accept?: string; maxFiles?: number; maxSizeBytes?: number; imagesOnly?: boolean; preview?: boolean; disabled?: boolean; label: string }>()
@@ -20,6 +26,43 @@ const selected = computed<UploadFile[]>(() => props.value.map((file) => ({ name:
 const limits = computed<TdUploadProps['sizeLimit']>(() => (props.maxSizeBytes ? { size: props.maxSizeBytes, unit: 'B' } : undefined))
 const current = shallowRef<string[]>([])
 const index = ref(0)
+const upload = useTemplateRef('upload')
+const viewer = useTemplateRef<HTMLElement>('viewer')
+
+function thumbnailsInUpload() {
+    const root: unknown = upload.value?.$el
+    return root instanceof HTMLElement ? root.querySelectorAll<HTMLElement>('.t-upload__image') : []
+}
+
+watchPostEffect(() => {
+    const files = [...thumbnails.value.keys()]
+    for (const [position, image] of thumbnailsInUpload().entries()) {
+        if (!props.preview) continue
+        image.tabIndex = props.disabled ? -1 : 0
+        image.setAttribute('role', 'button')
+        image.setAttribute('aria-label', [runtime.adapters.value.translate('cdp.previewImage'), files[position]?.name].filter(Boolean).join(' '))
+        image.setAttribute('aria-disabled', String(Boolean(props.disabled)))
+    }
+})
+
+function previewKey(event: KeyboardEvent) {
+    if (!props.preview || props.disabled || !(event.target instanceof HTMLElement) || !event.target.matches('.t-upload__image') || (event.key !== 'Enter' && event.key !== ' ')) return
+    event.preventDefault()
+    event.target.click()
+}
+
+function closeButton() {
+    return h('button', { type: 'button', class: 'cdp-upload-preview__close', 'aria-label': runtime.adapters.value.translate('common.close') }, [h(CloseIcon, { 'aria-hidden': 'true' })])
+}
+
+function closePreview() {
+    clear()
+    void nextTick(() => thumbnailsInUpload()[index.value]?.focus())
+}
+
+function cycleFocus(event: KeyboardEvent) {
+    if (viewer.value) wrapOverlayFocus(event, viewer.value)
+}
 function clear() {
     current.value = []
 }
@@ -43,9 +86,10 @@ onUnmounted(() => {
 })
 
 function showPreview(event: { file: UploadFile; index: number }) {
-    if (!props.preview) return
+    if (!props.preview || props.disabled) return
     current.value = [...thumbnails.value.values()]
     index.value = Math.max(0, Math.min(event.index, current.value.length - 1))
+    void nextTick(() => viewer.value?.querySelector('button')?.focus())
 }
 function change(items: UploadFile[]) {
     if (props.disabled) return
@@ -75,6 +119,26 @@ function validate({ type }: { type: UploadValidateType }) {
 </script>
 
 <style scoped>
+.cdp-upload-preview {
+    position: fixed;
+    inset: 0;
+    /* The native preview is a layer above the TDesign Popup at 1500. */
+    z-index: 1501;
+}
+.cdp-upload-preview :deep(.cdp-upload-preview__close) {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: inherit;
+}
+.cdp-upload-preview :deep(.cdp-upload-preview__close:focus-visible) {
+    outline: 2px solid var(--td-brand-color);
+    outline-offset: -2px;
+}
 .cdp-upload-error {
     color: var(--td-error-color);
 }

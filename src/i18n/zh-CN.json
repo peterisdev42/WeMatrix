@@ -568,6 +568,7 @@
         "swipe-cancel": "取消滑动"
     },
     "cdp": {
+        "previewImage": "预览图片",
         "copy": "复制",
         "reveal": "显示",
         "hide": "隐藏",

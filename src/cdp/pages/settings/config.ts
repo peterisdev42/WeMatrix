@@ -49,14 +49,16 @@ export function homeSettings(matrix: Store): PageConfig {
         id: 'settings-home',
         navbar: { title: tr('navigation.me'), back: false },
         blocks: [
-            group('account', untitled, [{
-                id: 'account',
-                kind: 'navigation',
-                label: () => matrix.profileName,
-                description: () => matrix.session?.user_id ?? '',
-                target: { name: 'setting', params: { category: 'account' } },
-                accountAvatar: () => ({ fallback: matrix.profileName.charAt(0).toUpperCase() }),
-            }]),
+            group('account', untitled, [
+                {
+                    id: 'account',
+                    kind: 'navigation',
+                    label: () => matrix.profileName,
+                    description: () => matrix.session?.user_id ?? '',
+                    target: { name: 'setting', params: { category: 'account' } },
+                    accountAvatar: () => ({ fallback: matrix.profileName.charAt(0).toUpperCase() }),
+                },
+            ]),
             group('settings', untitled, links),
             group('debug', untitled, [{ id: 'debug', kind: 'navigation', labelKey: debugLabel, icon: debugIcon, target: route('debug') }]),
         ],

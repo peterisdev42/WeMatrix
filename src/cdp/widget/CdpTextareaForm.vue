@@ -26,6 +26,7 @@ onMounted(() => {
     display: flex;
     flex: 1;
     min-height: 0;
+    --td-form-item-arrow-align: stretch;
 }
 .cdp-textarea-sheet__form :deep(.t-form__item),
 .cdp-textarea-sheet__form :deep(.t-form__item-main),
@@ -39,6 +40,12 @@ onMounted(() => {
 }
 .cdp-textarea-sheet__form :deep(.t-form__item) {
     padding: 0;
+}
+.cdp-textarea-sheet__form :deep(.t-form__label) {
+    display: none;
+}
+.cdp-textarea-sheet__form :deep(.t-form__controls-content) {
+    align-items: stretch;
 }
 .cdp-textarea-sheet__input {
     display: flex;

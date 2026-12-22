@@ -118,16 +118,20 @@ function renderRightIcon() {
     if (props.rightContent) return props.rightContent(h)
     const icon = props.busy ? h(Loading, { size: '18px', 'aria-hidden': 'true' }) : props.rightIcon && h(icons[props.rightIcon], { 'aria-hidden': 'true' })
     if (!props.iconActionLabel || !icon) return icon
-    return h('button', {
-        type: 'button',
-        class: 'cdp-cell__icon-action',
-        disabled: props.disabled || props.busy,
-        'aria-label': props.iconActionLabel,
-        onClick: (event: MouseEvent) => {
-            event.stopPropagation()
-            if (!props.disabled && !props.busy) emit('activate')
+    return h(
+        'button',
+        {
+            type: 'button',
+            class: 'cdp-cell__icon-action',
+            disabled: props.disabled || props.busy,
+            'aria-label': props.iconActionLabel,
+            onClick: (event: MouseEvent) => {
+                event.stopPropagation()
+                if (!props.disabled && !props.busy) emit('activate')
+            },
         },
-    }, [icon])
+        [icon],
+    )
 }
 
 const emit = defineEmits<{ activate: [] }>()

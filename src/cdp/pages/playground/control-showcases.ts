@@ -238,22 +238,21 @@ export const widgetShowcases = {
             group('default', 'Basic switches', [row('', { label: reminder, binding: bind(true) }), row('off', { label: preview, binding: bind(false) })]),
             group('description', 'Switch with a description', [row('described', { label: message('Do not disturb at night'), description: message('Mute only during scheduled hours'), binding: bind(false) })]),
             group('pending', 'Loading switches', [row('pending', { label: reminder, binding: pending(true) }), row('pending-off', { label: preview, binding: pending(false) })]),
-            group('disabled', 'Disabled', [
-                row('disabled', { label: reminder, binding: bind(true), disabled: true, disabledReason: message('Managed by your administrator') }),
-                row('disabled-off', { label: preview, binding: bind(false), disabled: true, disabledReason: message('Managed by your administrator') }),
-            ]),
+            group('disabled', 'Disabled', [row('disabled', { label: reminder, binding: bind(true), disabled: true, disabledReason: message('Managed by your administrator') }), row('disabled-off', { label: preview, binding: bind(false), disabled: true, disabledReason: message('Managed by your administrator') })]),
             group('readonly', 'Read-only', [row('readonly', { label: reminder, binding: bind(true, { readonly: true }) }), row('readonly-off', { label: preview, binding: bind(false, { readonly: true }) })]),
-            group('retry', 'Save failure and retry', [row('retry', {
-                label: reminder,
-                description: message('The first save fails. Toggle again to retry.'),
-                binding: {
-                    read: retry.read,
-                    write(next, signal) {
-                        if (attempts++ === 0) return { ok: false, error: translate('Example write failed') }
-                        return retry.write!(next, signal)
+            group('retry', 'Save failure and retry', [
+                row('retry', {
+                    label: reminder,
+                    description: message('The first save fails. Toggle again to retry.'),
+                    binding: {
+                        read: retry.read,
+                        write(next, signal) {
+                            if (attempts++ === 0) return { ok: false, error: translate('Example write failed') }
+                            return retry.write!(next, signal)
+                        },
                     },
-                },
-            })]),
+                }),
+            ]),
         ]
     }),
     checkbox: widget('checkbox', 'Checkbox', 'Toggles a boolean with a square Checkbox.', true, ({ group, row, message }) => [group('default', 'Default', [row('checked', { label: message('Checked'), binding: bind(true) }), row('', { label: message('Unchecked') })]), group('description', 'With description', [row('described', { description: message('Example description') })]), group('disabled', 'Disabled', [row('disabled', { binding: bind(true), disabled: true })]), group('readonly', 'Read-only', [row('readonly', {}, { readonly: true })])]),

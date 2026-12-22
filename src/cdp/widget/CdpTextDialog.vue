@@ -78,39 +78,45 @@ function dialogContent() {
                 Form,
                 { data: formData.value, onSubmit: commit },
                 {
-                    default: () => h(CdpGroup, { class: 'cdp-text-dialog__card', bordered: false }, {
-                        default: () => h(
-                            FormItem,
-                            {
-                                name: 'value',
-                                labelWidth: 0,
-                                class: 'cdp-dialog-field',
-                                help: validationError.value ? () => h('span', { role: 'alert', id: feedbackId, class: 'cdp-text-dialog__error' }, validationError.value) : undefined,
-                            },
+                    default: () =>
+                        h(
+                            CdpGroup,
+                            { class: 'cdp-text-dialog__card', bordered: false },
                             {
                                 default: () =>
-                                    h(CdpCell, {
-                                        bordered: false,
-                                        title: props.label,
-                                        description: description.value ? () => h('span', { id: error ? undefined : feedbackId }, description.value) : undefined,
-                                        class: 'cdp-cell--field',
-                                        note: () =>
-                                            h(CdpFieldInput, {
-                                                label: props.label,
-                                                kind: kind === 'textarea' ? 'text' : kind,
-                                                dialog: true,
-                                                value: draft.value,
-                                                maxLength: limit.value,
-                                                placeholder: resolveValue(props.config.editor?.placeholder ?? ''),
-                                                disabled: busy.value,
-                                                allowReveal: props.config.kind === 'password' && props.config.editor?.allowReveal,
-                                                autofocus: true,
-                                                onChange: edit,
-                                            }),
-                                    }),
+                                    h(
+                                        FormItem,
+                                        {
+                                            name: 'value',
+                                            labelWidth: 0,
+                                            class: 'cdp-dialog-field',
+                                            help: validationError.value ? () => h('span', { role: 'alert', id: feedbackId, class: 'cdp-text-dialog__error' }, validationError.value) : undefined,
+                                        },
+                                        {
+                                            default: () =>
+                                                h(CdpCell, {
+                                                    bordered: false,
+                                                    title: props.label,
+                                                    description: description.value ? () => h('span', { id: error ? undefined : feedbackId }, description.value) : undefined,
+                                                    class: 'cdp-cell--field',
+                                                    note: () =>
+                                                        h(CdpFieldInput, {
+                                                            label: props.label,
+                                                            kind: kind === 'textarea' ? 'text' : kind,
+                                                            dialog: true,
+                                                            value: draft.value,
+                                                            maxLength: limit.value,
+                                                            placeholder: resolveValue(props.config.editor?.placeholder ?? ''),
+                                                            disabled: busy.value,
+                                                            allowReveal: props.config.kind === 'password' && props.config.editor?.allowReveal,
+                                                            autofocus: true,
+                                                            onChange: edit,
+                                                        }),
+                                                }),
+                                        },
+                                    ),
                             },
                         ),
-                    }),
                 },
             ),
         ],

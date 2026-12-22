@@ -97,7 +97,7 @@ const noteIcon = computed(() => {
 })
 const arrow = computed(() => {
     const kind = props.widget.kind
-    return ['navigation', 'swipe-navigation', 'swipe-avatar', 'form-dialog', 'form-page', 'swipe-form-page', 'action-menu', 'confirm-action', 'danger-action'].includes(kind) || (!direct.value && 'binding' in props.widget && props.interactive && !['copy-text', 'secret'].includes(kind))
+    return ['navigation', 'swipe-navigation', 'swipe-avatar', 'form-dialog', 'form-page', 'swipe-form-page', 'action-menu'].includes(kind) || (!direct.value && 'binding' in props.widget && props.interactive && !['copy-text', 'secret'].includes(kind))
 })
 const href = computed(() => {
     const widget = props.widget

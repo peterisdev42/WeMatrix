@@ -1,5 +1,6 @@
 {
     "cdp": {
+        "previewImage": "Preview image",
         "copy": "Copy",
         "reveal": "Show",
         "hide": "Hide",

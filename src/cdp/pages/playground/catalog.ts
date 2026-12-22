@@ -91,19 +91,31 @@ function directoryGroup(kind: WidgetKind) {
     if (kind === 'swipe-form-page') return 'forms'
     if (kind === 'duration' || kind === 'calendar' || kind.startsWith('date-') || kind.endsWith('time-picker')) return 'date-time'
     switch (widgetRegistry[kind].pattern) {
-        case 'display': return 'information'
-        case 'form-input': return 'text-editors'
-        case 'inline-control': return 'direct-controls'
-        case 'popup-input': return 'selectors'
-        case 'file-media': return 'file-media'
-        case 'navigation-action': return 'navigation-actions'
-        case 'swipe-cell': return 'swipe'
-        case 'form-entry': return 'forms'
+        case 'display':
+            return 'information'
+        case 'form-input':
+            return 'text-editors'
+        case 'inline-control':
+            return 'direct-controls'
+        case 'popup-input':
+            return 'selectors'
+        case 'file-media':
+            return 'file-media'
+        case 'navigation-action':
+            return 'navigation-actions'
+        case 'swipe-cell':
+            return 'swipe'
+        case 'form-entry':
+            return 'forms'
     }
 }
 
 export const directoryCategories = directoryGroups.map(([id, title]) => ({
-    id, title, kinds: Object.keys(widgetShowcases).filter(isWidgetKind).filter((kind) => directoryGroup(kind) === id),
+    id,
+    title,
+    kinds: Object.keys(widgetShowcases)
+        .filter(isWidgetKind)
+        .filter((kind) => directoryGroup(kind) === id),
 }))
 export const directoryFields = directoryCategories.flatMap<FormFieldKind>(({ id, kinds }) => {
     if (id === 'information') return ['readonly']

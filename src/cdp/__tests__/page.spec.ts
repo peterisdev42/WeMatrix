@@ -92,6 +92,12 @@ describe('CDP real native components', () => {
         expect(wrapper.get('[data-testid="readonly-cdp-navigation"] .t-cell').find('.t-cell__right .t-icon-chevron-right').exists()).toBe(true)
     })
 
+    it('uses native arrows on navigation and editor entries while commands retain their own affordances', () => {
+        const wrapper = show(page([widgetFixture('navigation'), widgetFixture('text'), widgetFixture('action-menu'), widgetFixture('action'), widgetFixture('confirm-action'), widgetFixture('danger-action'), widgetFixture('external-link'), widgetFixture('download')]))
+        const withArrow = wrapper.findAll('[data-cdp-widget]').filter((row) => row.find('.t-cell__right .t-icon-chevron-right').exists())
+        expect(withArrow.map((row) => row.attributes('data-cdp-widget'))).toEqual(['cdp-navigation', 'cdp-text', 'cdp-action-menu'])
+    })
+
     it('projects configured Avatars into the native trailing note and Tags after the native title', () => {
         const wrapper = show(
             page([
@@ -752,19 +758,21 @@ it('keeps native Search outside Cards and resets the remote query from the clear
     const wrapper = show({
         ...base,
         search: { label: 'Search members', placeholder: 'Find a member' },
-        blocks: [{
-            id: 'matches',
-            kind: 'remote',
-            rowKind: 'readonly',
-            pagination: 'none',
-            skeleton: { count: 1, layout: { template: 'S1' } },
-            source: {
-                async load({ query }) {
-                    requests.push(query)
-                    return { items: [widgetFixture('readonly', 'one-result')], nextCursor: null }
+        blocks: [
+            {
+                id: 'matches',
+                kind: 'remote',
+                rowKind: 'readonly',
+                pagination: 'none',
+                skeleton: { count: 1, layout: { template: 'S1' } },
+                source: {
+                    async load({ query }) {
+                        requests.push(query)
+                        return { items: [widgetFixture('readonly', 'one-result')], nextCursor: null }
+                    },
                 },
             },
-        }],
+        ],
     })
     await flushPromises()
     const search = wrapper.get('.t-search')
@@ -792,13 +800,17 @@ it('renders a disclosure directory inside the shared List and opens its control 
     const dependencies = adapters()
     const wrapper = mount(CdpPage, {
         attachTo: document.body,
-        global: { provide: { [catalogExpansion as symbol]: {
-            enabled: () => true,
-            expanded: () => expanded.value,
-            change: (_id: string, value: boolean) => {
-                expanded.value = value
+        global: {
+            provide: {
+                [catalogExpansion as symbol]: {
+                    enabled: () => true,
+                    expanded: () => expanded.value,
+                    change: (_id: string, value: boolean) => {
+                        expanded.value = value
+                    },
+                },
             },
-        } } },
+        },
         props: {
             config: { ...page([]), blocks: [{ kind: 'group', id: 'navigation', title: 'Navigation', widgets: [widgetFixture('navigation', 'directory-link')] }] },
             adapters: dependencies,
@@ -841,12 +853,16 @@ it('coalesces adjacent static blocks without crossing explicit or hidden group b
 
 it('keeps a native Collapse inside its card through keyboard, disability and reopen', async () => {
     const disabled = ref(false)
-    const wrapper = show(page([{
-        ...widgetFixture('readonly-collapse', 'long-disclosure'),
-        disabled: () => disabled.value,
-        disabledReason: 'Unavailable now',
-        icon: 'edit',
-    }]))
+    const wrapper = show(
+        page([
+            {
+                ...widgetFixture('readonly-collapse', 'long-disclosure'),
+                disabled: () => disabled.value,
+                disabledReason: 'Unavailable now',
+                icon: 'edit',
+            },
+        ]),
+    )
     const button = wrapper.get('.t-cell-group--card .t-collapse-panel__header')
     expect(wrapper.findAll('.t-cell')).toHaveLength(1)
     expect(button.attributes('aria-controls')).toBeUndefined()

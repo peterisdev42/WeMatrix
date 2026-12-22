@@ -102,7 +102,11 @@ test('retains the debug entry, inline directory, canonical links and Back', asyn
     await expect(category).toHaveAttribute('aria-expanded', 'true')
     await page.getByRole('button', { name: 'Back', exact: true }).click()
     await expect(page).toHaveURL(/setting\/debug$/)
-    for (const [obsolete, name] of [['information', 'Information'], ['input-selection', 'Text editors'], ['file-action-form', 'File & Media']] as const) {
+    for (const [obsolete, name] of [
+        ['information', 'Information'],
+        ['input-selection', 'Text editors'],
+        ['file-action-form', 'File & Media'],
+    ] as const) {
         await open(page, obsolete)
         await expect(page).toHaveURL(root)
         await expect(page.getByRole('button', { name, exact: true })).toHaveAttribute('aria-expanded', 'true')
@@ -1087,11 +1091,25 @@ test('previews a chosen image with ImageViewer and revokes its local URL on canc
     const thumbnail = page.locator('.t-upload__image img')
     await expect(thumbnail).toHaveAttribute('src', /^blob:/)
     const url = await thumbnail.getAttribute('src')
-    await thumbnail.click()
+    const opener = page.getByRole('button', { name: 'Preview image pixel.png', exact: true })
+    await opener.press('Enter')
     const viewer = page.locator('.t-image-viewer:visible')
     await expect(viewer).toBeVisible()
     await expect(viewer.locator('img').first()).toHaveAttribute('src', /^blob:/)
-    await viewer.locator('.t-image-viewer__nav-close').click()
+    await expect
+        .poll(() =>
+            viewer.evaluate((node) => {
+                const bounds = node.getBoundingClientRect()
+                return { top: bounds.top, height: bounds.height, viewport: window.innerHeight, nestedPopup: Boolean(node.closest('.t-popup')) }
+            }),
+        )
+        .toEqual({ top: 0, height: page.viewportSize()!.height, viewport: page.viewportSize()!.height, nestedPopup: false })
+    const close = viewer.getByRole('button', { name: 'Close' })
+    await expect(close).toBeFocused()
+    await close.press('Escape')
+    await expect(opener).toBeFocused()
+    await opener.press('Space')
+    await viewer.getByRole('button', { name: 'Close' }).click()
     await page.getByRole('button', { name: 'Cancel', exact: true }).click()
     await expect(row).not.toContainText('pixel.png')
     expect(
@@ -2561,7 +2579,9 @@ test('shows six native Switch groups and preserves independent values across pen
     await expect(switches[1]).toHaveAttribute('aria-checked', 'false')
     await expect(page.locator('.t-toast:visible')).toHaveCount(0)
     const viewport = page.locator('.cdp-content')
-    await viewport.evaluate((element) => { element.scrollTop = 0 })
+    await viewport.evaluate((element) => {
+        element.scrollTop = 0
+    })
     await testInfo.attach('switch-390x844', { body: await page.screenshot(), contentType: 'image/png' })
     const contentHeight = await viewport.evaluate((element) => element.scrollHeight)
     const navHeight = await page.locator('.cdp-navbar').evaluate((element) => element.clientHeight)
@@ -2813,7 +2833,6 @@ test('aligns Dialog input dimensions across text, number, password and compact f
     expect(last.y - (first.y + first.height)).toBeGreaterThanOrEqual(16)
 })
 
-
 async function expectCardCells(page: Page) {
     const violations = await page.locator('.t-cell').evaluateAll((cells) =>
         cells.flatMap((cell) => {
@@ -2873,7 +2892,7 @@ for (const scope of ['control', 'field'] as const) {
 test('captures editor and disclosure Cards at narrow and wide viewports', async ({ page }, testInfo) => {
     const photo = async (fixture: string) => {
         await expectCardCells(page)
-        await testInfo.attach(fixture, { body: await page.screenshot(), contentType: 'image/png' })
+        await testInfo.attach(fixture, { body: await page.screenshot({ animations: 'disabled' }), contentType: 'image/png' })
     }
     test.setTimeout(60_000)
     await page.setViewportSize({ width: 320, height: 568 })
@@ -2881,7 +2900,14 @@ test('captures editor and disclosure Cards at narrow and wide viewports', async 
     const disclosure = page.getByTestId('cdp-readonly-collapse').getByRole('button')
     await disclosure.press('Enter')
     await expect(disclosure).toHaveAttribute('aria-expanded', 'true')
-    await expect.poll(() => page.getByTestId('cdp-readonly-collapse').locator('.t-collapse-panel__body').evaluate((panel) => panel.clientHeight)).toBeGreaterThan(20)
+    await expect
+        .poll(() =>
+            page
+                .getByTestId('cdp-readonly-collapse')
+                .locator('.t-collapse-panel__body')
+                .evaluate((panel) => panel.clientHeight),
+        )
+        .toBeGreaterThan(20)
     await photo('320-readonly-collapse')
     await showcase(page, 'control', 'text')
     await page.getByTestId('cdp-text-with-editor-description').getByRole('button').click()
@@ -2894,7 +2920,17 @@ test('captures editor and disclosure Cards at narrow and wide viewports', async 
     await page.setViewportSize({ width: 430, height: 932 })
     await showcase(page, 'control', 'textarea')
     await page.getByTestId('cdp-textarea-limit').getByRole('button').click()
-    await expect(page.getByRole('dialog').locator('textarea')).toBeFocused()
+    const sheet = page.locator('.cdp-textarea-sheet')
+    await expect(sheet.locator('textarea')).toBeFocused()
+    await expect
+        .poll(() =>
+            sheet.evaluate((node) => {
+                const heading = node.querySelector('header')!.getBoundingClientRect()
+                const input = node.querySelector('textarea')!.getBoundingClientRect()
+                return input.top - heading.bottom
+            }),
+        )
+        .toBeLessThan(48)
     await photo('430-textarea-focus')
     await showcase(page, 'control', 'picker')
     await page.getByTestId('cdp-picker-multiple').getByRole('button').click()
@@ -2904,11 +2940,15 @@ test('captures editor and disclosure Cards at narrow and wide viewports', async 
     await swipeLeft(page.getByTestId('cdp-swipe-avatar').locator('.t-swipe-cell'), 'touchend')
     const swipeActions = page.getByTestId('cdp-swipe-avatar').locator('.cdp-swipe-actions')
     await expect(swipeActions).not.toHaveAttribute('inert', '')
-    await expect.poll(() => swipeActions.evaluate((actions) => {
-        const card = actions.closest('.t-cell-group--card')?.getBoundingClientRect()
-        const rect = actions.getBoundingClientRect()
-        return Boolean(card && Math.abs(rect.right - card.right) <= 1 && rect.left >= card.left - 1)
-    })).toBe(true)
+    await expect
+        .poll(() =>
+            swipeActions.evaluate((actions) => {
+                const card = actions.closest('.t-cell-group--card')?.getBoundingClientRect()
+                const rect = actions.getBoundingClientRect()
+                return Boolean(card && Math.abs(rect.right - card.right) <= 1 && rect.left >= card.left - 1)
+            }),
+        )
+        .toBe(true)
     await photo('430-swipe-avatar-open')
     await showcase(page, 'control', 'avatar')
     const avatar = page.getByTestId('cdp-avatar-icon')
@@ -2921,15 +2961,18 @@ test('captures editor and disclosure Cards at narrow and wide viewports', async 
     await expect(slider.locator('.t-cell__note')).toHaveText('20 – 60')
     await photo('430-range-slider')
     await showcase(page, 'control', 'image-upload')
-    await page.getByTestId('cdp-image-upload-preview').getByRole('button').click()
-    await page.locator('.t-upload__image img').click()
+    await page.getByTestId('cdp-image-upload').getByRole('button').click()
+    await page.locator('.t-upload input[type=file]').setInputFiles('public/mock/sticker.png')
+    await page.getByRole('button', { name: 'Preview image sticker.png' }).press('Enter')
     await expect(page.locator('.t-image-viewer:visible')).toBeVisible()
     await photo('430-image-upload-preview')
     await open(page, 'list', 'pagination-error')
     const remote = page.locator('[data-cdp-block="Remote A"]')
     await expect(remote.getByText('Remote A first a')).toBeVisible()
     await scrollToBlockEnd(remote)
-    await expect(remote.getByRole('button', { name: 'Could not load more. Try again' })).toBeVisible()
+    const retry = remote.getByRole('button', { name: 'Could not load more. Try again' })
+    await retry.scrollIntoViewIfNeeded()
+    await expect(retry).toBeInViewport({ ratio: 1 })
     await photo('430-pagination-error')
     await page.goto('/setting/privacy')
     await expect(page.getByTestId('read-receipts').locator('.t-cell__right-icon [role=switch]')).toBeVisible()

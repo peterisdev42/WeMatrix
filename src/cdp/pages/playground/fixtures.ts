@@ -405,10 +405,20 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
         }
         default:
             for (const { id, title, kinds } of directoryCategories) {
-                blocks.push(group(id, message(title), kinds.map((kind) => navigation(kind, message(widgetTitle(kind)), 'control', kind))))
+                blocks.push(
+                    group(
+                        id,
+                        message(title),
+                        kinds.map((kind) => navigation(kind, message(widgetTitle(kind)), 'control', kind)),
+                    ),
+                )
             }
             blocks.push(
-                group('fields', message('Form Fields'), directoryFields.map((kind) => navigation('field-' + kind, message(fieldShowcases[kind].title), 'field', kind))),
+                group(
+                    'fields',
+                    message('Form Fields'),
+                    directoryFields.map((kind) => navigation('field-' + kind, message(fieldShowcases[kind].title), 'field', kind)),
+                ),
                 group('shared', message('Shared Foundations'), [navigation('navbar', message('Navbar'), 'navbar'), navigation('list', message('List'), 'list'), ...sharedPages.map(({ id, title }) => navigation(id, message(title), 'shared', id))]),
             )
     }

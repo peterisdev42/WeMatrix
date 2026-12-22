@@ -172,9 +172,7 @@ const adapters: PageAdapters = {
             } else if (section.value) {
                 const parent = parentPlaygroundRoute(section.value, scenario.value)
                 if (!parent.section) {
-                    const id = section.value === 'control'
-                        ? directoryCategories.find(({ kinds }) => kinds.some((kind) => kind === scenario.value))?.id
-                        : section.value === 'field' ? 'fields' : 'shared'
+                    const id = section.value === 'control' ? directoryCategories.find(({ kinds }) => kinds.some((kind) => kind === scenario.value))?.id : section.value === 'field' ? 'fields' : 'shared'
                     if (id) expand(id, true)
                 }
                 await navigation.router.replace(playgroundLocation(parent.section, parent.scenario))

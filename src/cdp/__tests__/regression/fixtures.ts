@@ -96,7 +96,13 @@ export function playgroundPage(
             const category = demoCatalog.find(({ id }) => id === scenario)
             if (!category) break
             config.navbar.title = message(category.title)
-            blocks.push(group('catalog', message(category.title), category.families.flatMap(({ kinds }) => kinds.map((kind) => navigation(kind, message(widgetTitle(kind)), 'control', kind)))))
+            blocks.push(
+                group(
+                    'catalog',
+                    message(category.title),
+                    category.families.flatMap(({ kinds }) => kinds.map((kind) => navigation(kind, message(widgetTitle(kind)), 'control', kind))),
+                ),
+            )
             break
         }
         case 'family': {
