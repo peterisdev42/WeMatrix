@@ -1,7 +1,7 @@
 <template>
     <!-- TDesign 1.17.2 always inserts a pointer-only eye in password mode. -->
     <div v-if="kind === 'password'" class="cdp-field-input cdp-field-input--password" :class="{ 'cdp-field-input--dialog': dialog }">
-        <input :id="id" :name="name" :aria-label="label" :type="revealed && canReveal ? 'text' : 'password'" :value="value" :maxlength="maxLength" :placeholder="placeholder" :disabled="disabled" :readonly="readonly" :autofocus="autofocus" @input="emit('change', ($event.target as HTMLInputElement).value)" />
+        <input :id="id" :name="name" :aria-label="label" :type="revealed && canReveal ? 'text' : 'password'" :value="value" :maxlength="maxLength" :placeholder="placeholder" :disabled="disabled" :readonly="readonly" :autofocus="autofocus" @input="passwordInput" @compositionend="passwordInput" />
         <button v-if="canReveal" type="button" :aria-label="runtime.adapters.value.translate('cdp.showPassword')" :aria-pressed="revealed" @click="revealed = !revealed">
             <component :is="revealed ? icons['browse-off'] : icons.browse" aria-hidden="true" />
         </button>
@@ -36,6 +36,10 @@ const canReveal = computed(() => !!props.allowReveal && !props.disabled && !prop
 watch(canReveal, (allowed) => {
     if (!allowed) revealed.value = false
 })
+function passwordInput(event: Event) {
+    if (event instanceof InputEvent && (event.isComposing || event.inputType === 'insertCompositionText')) return
+    if (event.target instanceof HTMLInputElement) emit('change', event.target.value)
+}
 const native = ref<InstanceType<typeof Input>>()
 watchPostEffect(() => {
     const input = native.value?.$el.querySelector('input') as HTMLInputElement | null | undefined

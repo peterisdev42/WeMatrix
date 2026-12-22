@@ -1,5 +1,7 @@
 # CDP Playground State Model and Acceptance Evidence Repair SPEC
 
+> The current Card Cell SPEC governs composition and routing. This SPEC continues to govern state ownership and evidence. [Card Cell Refactor SPEC](WeMatrix-CDP-TDesign-Mobile-Card-Cell-Refactor-SPEC.md)
+
 - ID: `WM-CDP-PSME-SPEC`
 - Version: 1.0
 - Status: Implementation specification

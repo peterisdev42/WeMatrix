@@ -1,24 +1,22 @@
 <template>
     <CdpSheet v-if="config.kind === 'textarea'" :title="title" :busy="busy" @opened="focus" @cancel="cancel" @confirm="commit">
         <p v-if="feedback" :id="feedbackId" class="cdp-text-dialog__description" :class="{ 'cdp-text-dialog__error': validationError || error }" :role="validationError || error ? 'alert' : undefined">{{ feedback }}</p>
-        <Form ref="sheetForm" class="cdp-textarea-sheet__form" :data="formData" @submit="commit">
-            <FormItem name="value" :label-width="0">
-                <Textarea class="cdp-textarea-sheet__input" :aria-label="label" :value="draft" :maxlength="limit" :indicator="Boolean(limit)" :placeholder="resolveValue(config.editor?.placeholder ?? '')" :disabled="busy" :bordered="false" @change="edit" />
-            </FormItem>
-        </Form>
+        <CdpTextareaForm ref="sheetForm" :label="label" :value="draft" :maxlength="limit" :placeholder="resolveValue(config.editor?.placeholder ?? '')" :disabled="busy" @change="edit" @submit="commit" />
     </CdpSheet>
     <Dialog v-else :visible="true" :title="title" :content="dialogContent" :close-on-overlay-click="!busy" :cancel-btn="{ content: t('cdp.cancel'), variant: 'text', size: 'large', disabled: busy }" :confirm-btn="{ content: t('cdp.confirm'), variant: 'text', size: 'large', loading: busy, disabled: busy }" @close="cancel" @confirm="commit" />
 </template>
 
 <script setup lang="ts">
 import { computed, h, nextTick, onMounted, onScopeDispose, ref, shallowRef, useId, useTemplateRef, watchPostEffect } from 'vue'
-import { Dialog, Form, FormItem, Textarea } from 'tdesign-mobile-vue'
+import { Dialog, Form, FormItem } from 'tdesign-mobile-vue'
 import { resolveValue } from '../core/values'
 import { showToast } from '@/feedback'
 import { useRuntime } from '../runtime/context'
 import { numericDraft } from './choices'
 import CdpSheet from './CdpSheet.vue'
+import CdpTextareaForm from './CdpTextareaForm.vue'
 import CdpCell from './CdpCell.vue'
+import CdpGroup from '../list/CdpGroup.vue'
 import CdpFieldInput from '../form/CdpFieldInput.vue'
 import type { WidgetConfig } from './types'
 
@@ -57,9 +55,9 @@ watchPostEffect(() => {
 })
 
 function dialogContent() {
-    const error = validationError.value || props.error
+    const error = Boolean(validationError.value || props.error)
+    const message = validationError.value ? undefined : props.error
     const kind = props.config.kind
-    const message = error || description.value
     return h(
         'div',
         {
@@ -80,14 +78,21 @@ function dialogContent() {
                 Form,
                 { data: formData.value, onSubmit: commit },
                 {
-                    default: () =>
-                        h(
+                    default: () => h(CdpGroup, { class: 'cdp-text-dialog__card', bordered: false }, {
+                        default: () => h(
                             FormItem,
-                            { name: 'value', labelWidth: 0, class: 'cdp-dialog-field' },
+                            {
+                                name: 'value',
+                                labelWidth: 0,
+                                class: 'cdp-dialog-field',
+                                help: validationError.value ? () => h('span', { role: 'alert', id: feedbackId, class: 'cdp-text-dialog__error' }, validationError.value) : undefined,
+                            },
                             {
                                 default: () =>
                                     h(CdpCell, {
                                         bordered: false,
+                                        title: props.label,
+                                        description: description.value ? () => h('span', { id: error ? undefined : feedbackId }, description.value) : undefined,
                                         class: 'cdp-cell--field',
                                         note: () =>
                                             h(CdpFieldInput, {
@@ -105,6 +110,7 @@ function dialogContent() {
                                     }),
                             },
                         ),
+                    }),
                 },
             ),
         ],
@@ -141,7 +147,8 @@ async function commit() {
     if (busy.value) return
     const config = props.config
     const value = config.kind === 'number' ? numericDraft(draft.value) : draft.value
-    if (value === undefined || (config.kind === 'number' && typeof value === 'number' && (value < (config.min ?? -Infinity) || value > (config.max ?? Infinity)))) {
+    const badInput = config.kind === 'number' && root.value?.querySelector('input')?.validity.badInput
+    if (badInput || value === undefined || (config.kind === 'number' && typeof value === 'number' && (value < (config.min ?? -Infinity) || value > (config.max ?? Infinity)))) {
         validationError.value = t('cdp.invalidNumber')
         focus()
         return
@@ -160,36 +167,9 @@ async function commit() {
 </script>
 
 <style scoped>
-.cdp-textarea-sheet__form {
-    display: flex;
-    flex: 1;
-    min-height: 0;
+:global(.cdp-text-dialog__card .t-cell-group--card) {
+    margin-inline: 0;
 }
-.cdp-textarea-sheet__form :deep(.t-form__item),
-.cdp-textarea-sheet__form :deep(.t-form__item-main),
-.cdp-textarea-sheet__form :deep(.t-form__item-wrap),
-.cdp-textarea-sheet__form :deep(.t-form__controls),
-.cdp-textarea-sheet__form :deep(.t-form__controls-content) {
-    display: flex;
-    flex: 1;
-    min-height: 0;
-    min-width: 0;
-}
-.cdp-textarea-sheet__form :deep(.t-form__item) {
-    padding: 0;
-}
-.cdp-textarea-sheet__input {
-    display: flex;
-    flex: 1;
-    min-height: 0;
-    --td-textarea-padding: 0px;
-}
-.cdp-textarea-sheet__input :deep(.t-textarea__wrapper),
-.cdp-textarea-sheet__input :deep(.t-textarea__wrapper-inner) {
-    flex: 1;
-    min-height: 0;
-}
-
 :global(.cdp-text-dialog__description) {
     margin: 0;
 }

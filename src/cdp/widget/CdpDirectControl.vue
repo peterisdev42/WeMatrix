@@ -1,6 +1,6 @@
 <template>
     <Stepper v-if="config.kind === 'stepper'" v-bind="numeric" :value="value" :disabled :aria-label="label" @change="step" />
-    <Switch v-else-if="config.kind === 'switch'" :value="props.value === true" :disabled :aria-label="label" role="switch" :tabindex="disabled ? -1 : 0" :aria-disabled="disabled" :aria-checked="props.value === true" @keydown="toggle" @change="change" />
+    <Switch v-else-if="config.kind === 'switch'" :loading="pending" :aria-busy="pending || undefined" :value="props.value === true" :disabled :aria-label="label" role="switch" :tabindex="disabled ? -1 : 0" :aria-disabled="disabled" :aria-checked="props.value === true" @keydown="toggle" @change="change" />
     <Checkbox v-else-if="config.kind === 'checkbox'" icon="rectangle" :checked="props.value === true" :disabled :aria-label="label" role="checkbox" :tabindex="disabled ? -1 : 0" :aria-disabled="disabled" :aria-checked="props.value === true" @keydown="toggle" @change="change" />
     <Segmented v-else-if="config.kind === 'segmented'" block :options="optionsNative" :value="encoded" :disabled :aria-label="label" :tabindex="disabled ? -1 : 0" @keydown="segmentKey" @change="choice($event.value)" />
     <Rate v-else-if="config.kind === 'rate'" class="cdp-rate" placement="" :value="value" :count="config.count" :allow-half="config.allowHalf" :disabled :aria-label="label" role="slider" :aria-valuenow="value" :aria-valuemin="0" :aria-valuemax="config.count ?? 5" :tabindex="disabled ? -1 : 0" @keydown="rateKey" @click.capture="rateClick" @touchstart.capture="rateTouchStart" @touchmove.capture="rateTouchMove" @change="change" />
@@ -27,6 +27,7 @@ const props = defineProps<{
     value: unknown
     label: string
     disabled: boolean
+    pending?: boolean
 }>()
 const emit = defineEmits<{ commit: [value: EditorValue]; preview: [value?: number | number[]] }>()
 

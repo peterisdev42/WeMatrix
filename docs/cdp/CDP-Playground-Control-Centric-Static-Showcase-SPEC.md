@@ -1,5 +1,7 @@
 # CDP Playground Control-Centric Static Showcase SPEC
 
+> The current Card Cell SPEC supersedes §§1.1–1.3, §3, and conflicting navigation acceptance criteria in §10. The static showcase, isolation and evidence requirements still apply. [Card Cell Refactor SPEC](WeMatrix-CDP-TDesign-Mobile-Card-Cell-Refactor-SPEC.md)
+
 - ID: WM-CDP-PLAYGROUND-CCSS-SPEC
 - Version: 1.0
 - Repository: peterisdev42/WeMatrix

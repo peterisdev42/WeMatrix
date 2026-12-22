@@ -1,5 +1,5 @@
 <template>
-    <CdpCell :class="{ 'cdp-cell--center-checkbox': widget.kind === 'checkbox' && !rowDescription, 'cdp-cell--single-line-note': widget.kind === 'textarea' }" :title="title" :href="href" :external="widget.kind === 'external-link'" :description="body" :has-description="Boolean(rowDescription)" :icon="widget.icon" :avatar="avatar" :avatar-position="'avatarPosition' in widget ? widget.avatarPosition : undefined" :avatar-badge="avatarBadge" :status="status" :status-inline="widget.kind === 'status' && widget.badgePlacement === 'inline'" :tags="tags" :tag-position="tagPosition" :avatar-size="widget.kind === 'navigation' && widget.accountAvatar ? '52px' : undefined" :aria-label="placeholder ? title : undefined" :note="noteContent" :right-icon="noteIcon" :arrow="arrow" :interactive="interactive && !readOnlyEditor" :disabled="disabled" :busy="pending" :danger="widget.kind === 'danger-action'" @activate="emit('activate')" />
+    <CdpCell :class="{ 'cdp-cell--center-checkbox': widget.kind === 'checkbox' && !rowDescription, 'cdp-cell--single-line-note': widget.kind === 'textarea' }" :title="title" :href="href" :external="widget.kind === 'external-link'" :description="body" :has-description="Boolean(rowDescription)" :icon="widget.icon" :avatar="avatar" :avatar-position="'avatarPosition' in widget ? widget.avatarPosition : undefined" :avatar-badge="avatarBadge" :status="status" :status-inline="widget.kind === 'status' && widget.badgePlacement === 'inline'" :tags="tags" :tag-position="tagPosition" :avatar-size="widget.kind === 'navigation' && widget.accountAvatar ? '52px' : undefined" :aria-label="placeholder ? title : undefined" :note="noteContent" :right-icon="noteIcon" :right-content="trailingControl ? renderControl : undefined" :icon-action-label="iconActionLabel" :arrow="arrow" :interactive="interactive && !readOnlyEditor && !iconActionLabel" :disabled="disabled" :busy="pending" :danger="widget.kind === 'danger-action'" @activate="emit('activate')" />
 </template>
 
 <script setup lang="ts">
@@ -36,6 +36,11 @@ const direct = computed(() => {
         default:
             return undefined
     }
+})
+const trailingControl = computed(() => direct.value?.kind === 'switch' || direct.value?.kind === 'checkbox')
+const iconActionLabel = computed(() => {
+    if (props.widget.kind === 'copy-text') return t('cdp.copy') + ' ' + title.value
+    if (props.widget.kind === 'secret') return t(props.revealed ? 'cdp.hide' : 'cdp.reveal') + ' ' + title.value
 })
 const slider = computed(() => direct.value?.kind === 'slider' || direct.value?.kind === 'range-slider')
 const sliderPreview = shallowRef<number | number[]>()
@@ -91,7 +96,7 @@ const noteIcon = computed(() => {
 })
 const arrow = computed(() => {
     const kind = props.widget.kind
-    return ['navigation', 'swipe-navigation', 'swipe-avatar', 'form-dialog', 'form-page', 'swipe-form-page', 'action-menu', 'external-link', 'action', 'swipe-action', 'confirm-action', 'danger-action', 'download', 'share'].includes(kind) || (!direct.value && 'binding' in props.widget && props.interactive && !['copy-text', 'secret'].includes(kind))
+    return ['navigation', 'swipe-navigation', 'swipe-avatar', 'form-dialog', 'form-page', 'swipe-form-page', 'action-menu', 'confirm-action', 'danger-action'].includes(kind) || (!direct.value && 'binding' in props.widget && props.interactive && !['copy-text', 'secret'].includes(kind))
 })
 const href = computed(() => {
     const widget = props.widget
@@ -143,6 +148,7 @@ function renderControl() {
             value: props.value,
             label: title.value,
             disabled: props.disabled || props.readonly || props.pending,
+            pending: props.pending,
             onCommit: (value: EditorValue) => emit('commit', value),
             onPreview: (value?: number | number[]) => {
                 sliderPreview.value = value
@@ -157,7 +163,7 @@ const body = computed(() => {
 })
 const placeholder = computed(() => !note.value && !props.disabled && !props.readonly && props.interactive && widgetRegistry[props.widget.kind].pattern === 'popup-input')
 const noteContent = computed(() => {
-    if (direct.value && !belowTitle.value) return renderControl
+    if (direct.value && !belowTitle.value && !trailingControl.value) return renderControl
     if (slider.value) {
         const value = sliderPreview.value ?? props.value
         return isRange(value) ? value.join(' – ') : isNumber(value) ? String(value) : ''

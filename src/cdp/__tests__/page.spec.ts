@@ -4,7 +4,7 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { defineComponent, h, nextTick, ref } from 'vue'
 import { createMemoryHistory, createRouter, isNavigationFailure, NavigationFailureType, RouterView } from 'vue-router'
 import { PullDownRefresh } from 'tdesign-mobile-vue'
-import { assertPageConfig, CdpPage } from '../index'
+import { assertPageConfig, catalogExpansion, CdpPage } from '../index'
 import type { FormData, FormWriteResult, PageAdapters, PageConfig, WidgetConfig } from '../index'
 import { createFormFixture } from '../form/fixtures'
 import { isWidgetKind, widgetRegistry } from '../widget/registry'
@@ -606,13 +606,16 @@ it('copies a read-only value and hides a revealed secret when its entry becomes 
     await copy.trigger('keydown', { key: 'Tab' })
     expect(dependencies.browser.copy).not.toHaveBeenCalled()
     await copy.trigger('keydown', { key: 'Enter' })
+    await copy.trigger('click')
+    expect(dependencies.browser.copy).not.toHaveBeenCalled()
+    await copy.get('button').trigger('click')
     await flushPromises()
     expect(dependencies.browser.copy).toHaveBeenCalledExactlyOnceWith('Example text')
     expect(wrapper.find('[data-testid=copy] [role=status]').exists()).toBe(false)
     expect(document.querySelector('.t-toast [role=status]')?.textContent).toBe('copied')
     const secret = () => wrapper.get('[data-testid=secret] .t-cell')
     expect(secret().text()).not.toContain('demo-only')
-    await secret().trigger('click')
+    await secret().get('button').trigger('click')
     expect(secret().text()).toContain('demo-only')
     visible.value = false
     await nextTick()
@@ -630,7 +633,7 @@ it('uses a Toast for copy failures and hides icons for unavailable actions', asy
     const enabled = ref(true)
     const wrapper = show(page([widgetFixture('copy-text', 'failing-copy'), { ...widgetFixture('copy-text', 'disabled-copy'), disabled: true }, { kind: 'copy-text', id: 'empty-copy', label: 'Empty copy', binding: { read: () => '' } }, { ...widgetFixture('secret', 'secret'), disabled: () => !enabled.value }, widgetFixture('secret', 'empty-secret', { empty: true })]), dependencies)
     const failedCopy = wrapper.get('[data-testid="failing-copy"]')
-    await failedCopy.get('.t-cell').trigger('click')
+    await failedCopy.get('button').trigger('click')
     await flushPromises()
     expect(document.body.querySelector('.t-toast [role=alert]')?.textContent).toBe('copyFailed')
     expect(failedCopy.find('[role=alert]').exists()).toBe(false)
@@ -641,7 +644,7 @@ it('uses a Toast for copy failures and hides icons for unavailable actions', asy
     }
     expect(dependencies.browser.copy).toHaveBeenCalledTimes(1)
     const secret = wrapper.get('[data-testid="secret"]')
-    await secret.get('.t-cell').trigger('click')
+    await secret.get('button').trigger('click')
     expect(secret.text()).toContain('demo-only')
     enabled.value = false
     await nextTick()
@@ -741,6 +744,128 @@ it('keeps the registered native SwipeCell when every action becomes unavailable'
     await wrapper.get('.t-cell').trigger('click')
     await flushPromises()
     expect(dependencies.navigation.navigate).toHaveBeenCalledExactlyOnceWith({ name: 'widget-gallery' })
+})
+
+it('keeps native Search outside Cards and resets the remote query from the clear button by keyboard', async () => {
+    const requests: string[] = []
+    const base = page([])
+    const wrapper = show({
+        ...base,
+        search: { label: 'Search members', placeholder: 'Find a member' },
+        blocks: [{
+            id: 'matches',
+            kind: 'remote',
+            rowKind: 'readonly',
+            pagination: 'none',
+            skeleton: { count: 1, layout: { template: 'S1' } },
+            source: {
+                async load({ query }) {
+                    requests.push(query)
+                    return { items: [widgetFixture('readonly', 'one-result')], nextCursor: null }
+                },
+            },
+        }],
+    })
+    await flushPromises()
+    const search = wrapper.get('.t-search')
+    expect(search.element.closest('.t-cell, .t-form, .t-list')).toBeNull()
+    expect(wrapper.get('.cdp-navbar').element.compareDocumentPosition(search.element) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(search.element.compareDocumentPosition(wrapper.get('.cdp-list').element) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    const input = search.get('input')
+    expect(input.attributes('aria-label')).toBe('Search members')
+    expect(input.attributes('placeholder')).toBe('Find a member')
+    await input.trigger('keydown', { key: 'Enter' })
+    await input.setValue('Alex')
+    await flushPromises()
+    const clear = search.get('[aria-label=clearSearch]')
+    expect(clear.attributes('tabindex')).toBe('0')
+    await clear.trigger('keydown', { key: 'Tab' })
+    expect(input.element.value).toBe('Alex')
+    await clear.trigger('keydown', { key: ' ' })
+    await flushPromises()
+    expect(input.element.value).toBe('')
+    expect(requests).toEqual(['', 'Alex', ''])
+})
+
+it('renders a disclosure directory inside the shared List and opens its control without adding a Card', async () => {
+    const expanded = ref(false)
+    const dependencies = adapters()
+    const wrapper = mount(CdpPage, {
+        attachTo: document.body,
+        global: { provide: { [catalogExpansion as symbol]: {
+            enabled: () => true,
+            expanded: () => expanded.value,
+            change: (_id: string, value: boolean) => {
+                expanded.value = value
+            },
+        } } },
+        props: {
+            config: { ...page([]), blocks: [{ kind: 'group', id: 'navigation', title: 'Navigation', widgets: [widgetFixture('navigation', 'directory-link')] }] },
+            adapters: dependencies,
+        },
+    })
+    wraps.add(wrapper)
+    const header = wrapper.get('.t-collapse-panel__header')
+    expect(header.attributes('aria-expanded')).toBe('false')
+    expect(wrapper.find('[data-cdp-widget=directory-link]').exists()).toBe(false)
+    await header.trigger('keydown', { key: ' ' })
+    expect(header.attributes('aria-expanded')).toBe('true')
+    expect(wrapper.findAll('.t-cell-group--card')).toHaveLength(1)
+    await wrapper.get('.t-cell-group--card [data-cdp-widget=directory-link] .t-cell').trigger('click')
+    expect(dependencies.navigation.navigate).toHaveBeenCalledExactlyOnceWith({ name: 'widget-gallery' })
+})
+
+it('coalesces adjacent static blocks without crossing explicit or hidden group boundaries', async () => {
+    const visible = ref(false)
+    const row = (id: string) => widgetFixture('readonly', id)
+    const wrapper = show({
+        ...page([]),
+        blocks: [
+            { kind: 'static', id: 'first-run', widgets: [row('a'), { ...row('optional'), visible: () => visible.value }] },
+            { kind: 'static', id: 'continuation', widgets: [row('b')] },
+            { kind: 'group', id: 'explicit', title: 'Explicit group', widgets: [{ ...row('nested'), visible: () => visible.value }] },
+            { kind: 'static', id: 'second-run', widgets: [row('c')] },
+            { kind: 'static', id: 'end', widgets: [] },
+        ],
+    })
+    const groups = () => wrapper.findAll('.t-cell-group--card').map((group) => group.findAll('[data-cdp-widget]').map((item) => item.attributes('data-cdp-widget')))
+    expect(groups()).toEqual([['a', 'b'], ['c']])
+    expect(wrapper.find('.t-cell-group__title').exists()).toBe(false)
+    const existing = wrapper.get('[data-cdp-widget=b]').element
+    visible.value = true
+    await nextTick()
+    expect(groups()).toEqual([['a', 'optional', 'b'], ['nested'], ['c']])
+    expect(wrapper.get('.t-cell-group__title').text()).toBe('Explicit group')
+    expect(wrapper.get('[data-cdp-widget=b]').element).toBe(existing)
+})
+
+it('keeps a native Collapse inside its card through keyboard, disability and reopen', async () => {
+    const disabled = ref(false)
+    const wrapper = show(page([{
+        ...widgetFixture('readonly-collapse', 'long-disclosure'),
+        disabled: () => disabled.value,
+        disabledReason: 'Unavailable now',
+        icon: 'edit',
+    }]))
+    const button = wrapper.get('.t-cell-group--card .t-collapse-panel__header')
+    expect(wrapper.findAll('.t-cell')).toHaveLength(1)
+    expect(button.attributes('aria-controls')).toBeUndefined()
+    await button.trigger('keydown', { key: 'Enter' })
+    const content = button.attributes('aria-controls')
+    expect(content).toBeTruthy()
+    expect(document.getElementById(content ?? '')?.closest('.t-cell-group--card')).toBeTruthy()
+    await button.trigger('keydown', { key: ' ' })
+    expect(button.attributes('aria-expanded')).toBe('false')
+    disabled.value = true
+    await nextTick()
+    expect(button.text()).toContain('Unavailable now')
+    expect(button.attributes('tabindex')).toBe('-1')
+    await button.trigger('keydown', { key: 'Enter' })
+    expect(button.attributes('aria-expanded')).toBe('false')
+    disabled.value = false
+    await nextTick()
+    await button.trigger('click')
+    expect(button.attributes('aria-expanded')).toBe('true')
 })
 
 it('keeps grouped Skeletons local to each native List and retries initial and later failures', async () => {
@@ -887,7 +1012,8 @@ it('runs active native action rows and routes via the browser and navigation ada
         await wrapper.get(`[data-testid="cdp-${kind}"] .t-cell`).trigger('click')
         await flushPromises()
     }
-    await clickRow('copy-text')
+    await wrapper.get('[data-testid="cdp-copy-text"] .t-cell button').trigger('click')
+    await flushPromises()
     expect(dependencies.browser.copy).toHaveBeenCalledWith('Example text')
     await clickRow('navigation')
     expect(dependencies.navigation.navigate).toHaveBeenCalledWith({ name: 'widget-gallery' })
@@ -904,9 +1030,9 @@ it('runs active native action rows and routes via the browser and navigation ada
     await clickRow('share')
     expect(action).toHaveBeenCalledTimes(3)
     expect(wrapper.get('[data-testid="cdp-share"]').text()).toContain('Sharing is unavailable')
-    await clickRow('secret')
+    await wrapper.get('[data-testid="cdp-secret"] .t-cell button').trigger('click')
     expect(wrapper.get('[data-testid="cdp-secret"]').text()).toContain('demo-only')
-    await clickRow('secret')
+    await wrapper.get('[data-testid="cdp-secret"] .t-cell button').trigger('click')
     expect(wrapper.get('[data-testid="cdp-secret"]').text()).not.toContain('demo-only')
 })
 
@@ -947,7 +1073,7 @@ it('keeps copy disabled when the browser adapter has no capability', async () =>
     available.value = true
     await nextTick()
     expect(row.find('.t-cell__right-icon').exists()).toBe(true)
-    await row.trigger('keydown', { key: 'Enter' })
+    await row.get('button').trigger('click')
     expect(dependencies.browser.copy).toHaveBeenCalledExactlyOnceWith('Example text')
 })
 

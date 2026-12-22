@@ -55,6 +55,23 @@ afterEach(() => {
 })
 
 describe('direct native controls', () => {
+    it('keeps the switch in the native right icon slot and never writes from its caption', async () => {
+        const write = vi.fn(() => ({ ok: true as const }))
+        const wrapper = show({ kind: 'switch', id: 'notify', label: 'Notifications', description: 'Details', binding: { read: () => true, write } })
+        await wrapper.get('.t-cell__title').trigger('click')
+        expect(write).not.toHaveBeenCalled()
+        await wrapper.get('.t-cell__right-icon [role=switch]').trigger('keydown', { key: ' ' })
+        expect(write).toHaveBeenCalledTimes(1)
+    })
+
+    it('places the teleported editor Cell inside a native card and preserves its caption and help', async () => {
+        await open({ ...widgetFixture('text', 'caption'), label: 'Profile', labelKey: undefined, editor: { description: 'Public name' } })
+        const card = element('.t-dialog .t-cell-group--card')
+        expect(card.querySelector('.t-form__item .t-cell__title-text')?.textContent).toBe('Profile')
+        expect(card.querySelector('.t-cell__description')?.textContent).toBe('Public name')
+        expect(card.querySelector('.t-cell__note input')?.getAttribute('aria-label')).toBe('Profile')
+    })
+
     it('writes native Stepper and Checkbox changes as numbers and booleans', async () => {
         const stepper = widgetFixture('stepper', 'steps')
         const checkbox = widgetFixture('checkbox', 'check')
@@ -69,6 +86,29 @@ describe('direct native controls', () => {
         await flushPromises()
         expect(stepper.binding.read()).toBe(3)
         expect(checkbox.binding.read()).toBe(true)
+    })
+
+    it('rejects unsupported files and accepts extensions, exact MIME types and MIME groups from the native picker', async () => {
+        const write = vi.fn(() => ({ ok: true as const }))
+        const base = { ...widgetFixture('file-picker', 'accept'), binding: { read: () => null, write } }
+        const wrapper = show({ ...base, accept: ' .TXT , application/pdf, image/* ' })
+        const input = wrapper.get<HTMLInputElement>('input[type=file]')
+        const icon = wrapper.get('.t-cell')
+        const choose = async (file?: File) => {
+            Object.defineProperty(input.element, 'files', { value: file ? [file] : [], configurable: true })
+            await input.trigger('change')
+            await flushPromises()
+        }
+        await icon.trigger('click')
+        await choose()
+        await choose(new File(['example'], 'script.js', { type: 'text/javascript' }))
+        expect(write).not.toHaveBeenCalled()
+        expect(document.querySelector('.t-toast [role=alert]')?.textContent).toBe('invalidFile')
+        for (const file of [new File(['example'], 'notes.TXT'), new File(['example'], 'manual', { type: 'application/pdf' }), new File(['example'], 'image', { type: 'image/png' })]) {
+            await choose(file)
+            expect(write).toHaveBeenLastCalledWith(file, expect.any(AbortSignal))
+        }
+        expect(write).toHaveBeenCalledTimes(3)
     })
 
     it('skips disabled Segmented choices and only saves available choices from keyboard or click', async () => {

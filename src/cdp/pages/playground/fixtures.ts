@@ -2,8 +2,8 @@ import { widgetFixture } from './widget-fixtures'
 import { operationController } from './operation-controls'
 import { createStateSession, type StateSession } from './state-session'
 import { ref, shallowRef, type Ref } from 'vue'
-import { formFieldCatalog, isFormFieldKind, isWidgetKind, widgetRegistry } from '@/cdp'
-import { demoCatalog, listModes, navbarModes, parentPlaygroundRoute, playgroundLocation, sharedPages, widgetTitle } from './catalog'
+import { isFormFieldKind, isWidgetKind, widgetRegistry } from '@/cdp'
+import { directoryCategories, directoryFields, listModes, navbarModes, parentPlaygroundRoute, playgroundLocation, sharedPages, widgetTitle } from './catalog'
 import { controlDestination, fieldShowcases, widgetShowcases } from './control-showcases'
 import type { ListBlock, LocalText, PageAction, PageConfig, RemoteBlock, Scalar, SkeletonLayout, WidgetBinding, WidgetConfig, WidgetKind } from '@/cdp'
 
@@ -200,29 +200,6 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
             }
             break
         }
-        case 'widgets':
-            config.navbar.title = message('Widget Catalog')
-            blocks.push(
-                group(
-                    'widget-categories',
-                    message('Widget Catalog'),
-                    demoCatalog.map(({ id, title }) => navigation(id, message(title), 'category', id)),
-                ),
-            )
-            break
-        case 'category': {
-            const category = demoCatalog.find(({ id }) => id === scenario)
-            if (!category) break
-            config.navbar.title = message(category.title)
-            blocks.push(
-                group(
-                    'catalog',
-                    message(category.title),
-                    category.families.flatMap(({ kinds }) => kinds.map((kind) => navigation(kind, message(widgetTitle(kind)), 'control', kind))),
-                ),
-            )
-            break
-        }
         case 'control':
         case 'field': {
             const showcase = section === 'control' && isWidgetKind(scenario) ? widgetShowcases[scenario] : section === 'field' && isFormFieldKind(scenario) ? fieldShowcases[scenario] : undefined
@@ -241,18 +218,6 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
             blocks.push(...showcase.blocks(context))
             break
         }
-        case 'fields':
-            config.navbar.title = message('Form Fields')
-            blocks.push(
-                group(
-                    'field-catalog',
-                    message('Form Fields'),
-                    Object.keys(formFieldCatalog)
-                        .filter(isFormFieldKind)
-                        .map((kind) => navigation(kind, message(fieldShowcases[kind].title), 'field', kind)),
-                ),
-            )
-            break
         case 'control-form':
         case 'control-actions':
         case 'control-result': {
@@ -266,10 +231,7 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
         case 'shared': {
             const shared = sharedPages.find(({ id }) => id === scenario)
             config.navbar.title = message(shared?.title ?? 'Shared Foundations')
-            if (!shared) {
-                blocks.push(group('shared-pages', message('Shared Foundations'), [navigation('navbar', message('Navbar'), 'navbar'), navigation('list', message('List'), 'list'), ...sharedPages.map(({ id, title }) => navigation(id, message(title), 'shared', id))]))
-                break
-            }
+            if (!shared) break
             const fixture = <K extends WidgetKind>(kind: K, id: string) => {
                 const widget = widgetFixture(kind, id, { translate })
                 return { ...widget, label: widget.label ?? message(kind), labelKey: undefined }
@@ -442,7 +404,13 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
             break
         }
         default:
-            blocks.push(group('categories', message('Examples'), [navigation('widgets', message('Widgets'), 'widgets'), navigation('form-fields', message('Form Fields'), 'fields'), navigation('shared', message('Shared Foundations'), 'shared')]))
+            for (const { id, title, kinds } of directoryCategories) {
+                blocks.push(group(id, message(title), kinds.map((kind) => navigation(kind, message(widgetTitle(kind)), 'control', kind))))
+            }
+            blocks.push(
+                group('fields', message('Form Fields'), directoryFields.map((kind) => navigation('field-' + kind, message(fieldShowcases[kind].title), 'field', kind))),
+                group('shared', message('Shared Foundations'), [navigation('navbar', message('Navbar'), 'navbar'), navigation('list', message('List'), 'list'), ...sharedPages.map(({ id, title }) => navigation(id, message(title), 'shared', id))]),
+            )
     }
     return { ...config, blocks }
 }

@@ -1,5 +1,5 @@
 <template>
-    <Cell class="cdp-cell" :class="{ 'cdp-cell--danger': danger, 'cdp-cell--center-avatar': centerAvatar, 'cdp-cell--trailing-tags': hasTags && tagPosition !== 'label' }" :title="href || labelTags || statusInline ? renderTitle : title" v-bind="descriptionProps" :note="(avatar && trailingAvatar) || (hasTags && tagPosition !== 'label') || (status && !statusInline) ? renderNote : note" :image="avatar && !trailingAvatar ? renderAvatar : undefined" :left-icon="icon ? renderLeftIcon : undefined" :right-icon="busy || rightIcon ? renderRightIcon : undefined" :align="centerAvatar ? 'middle' : undefined" :hover="interactive && !disabled && !busy" :arrow="arrow && interactive && !disabled && !busy" :bordered="bordered ?? true" :required="required" :role="interactive && !href ? 'button' : undefined" :tabindex="interactive && !disabled && !busy && !href ? 0 : undefined" :aria-disabled="disabled || busy ? true : undefined" :aria-busy="busy || undefined" @click="activate" @keydown="key">
+    <Cell class="cdp-cell" :class="{ 'cdp-cell--danger': danger, 'cdp-cell--center-avatar': centerAvatar, 'cdp-cell--trailing-tags': hasTags && tagPosition !== 'label' }" :title="href || labelTags || statusInline ? renderTitle : title" v-bind="descriptionProps" :note="(avatar && trailingAvatar) || (hasTags && tagPosition !== 'label') || (status && !statusInline) ? renderNote : note" :image="avatar && !trailingAvatar ? renderAvatar : undefined" :left-icon="icon ? renderLeftIcon : undefined" :right-icon="rightContent || busy || rightIcon ? renderRightIcon : undefined" align="middle" :hover="interactive && !disabled && !busy" :arrow="arrow && !rightContent && !rightIcon && interactive && !disabled && !busy" :bordered="bordered ?? true" :required="required" :role="interactive && !href ? 'button' : undefined" :tabindex="interactive && !disabled && !busy && !href ? 0 : undefined" :aria-disabled="disabled || busy ? true : undefined" :aria-busy="busy || undefined" @click="activate" @keydown="key">
         <template v-if="slots.description" #description><slot name="description" /></template>
         <template v-if="slots.note" #note><slot name="note" /></template>
     </Cell>
@@ -30,6 +30,8 @@ const props = defineProps<{
     tags?: readonly TagValue[]
     tagPosition?: 'right' | 'label'
     rightIcon?: CdpIconName
+    rightContent?: TNode
+    iconActionLabel?: string
     arrow?: boolean
     interactive?: boolean
     disabled?: boolean
@@ -113,8 +115,19 @@ function renderLeftIcon() {
 }
 
 function renderRightIcon() {
-    if (props.busy) return h(Loading, { size: '18px', 'aria-hidden': 'true' })
-    return props.rightIcon && h(icons[props.rightIcon], { 'aria-hidden': 'true' })
+    if (props.rightContent) return props.rightContent(h)
+    const icon = props.busy ? h(Loading, { size: '18px', 'aria-hidden': 'true' }) : props.rightIcon && h(icons[props.rightIcon], { 'aria-hidden': 'true' })
+    if (!props.iconActionLabel || !icon) return icon
+    return h('button', {
+        type: 'button',
+        class: 'cdp-cell__icon-action',
+        disabled: props.disabled || props.busy,
+        'aria-label': props.iconActionLabel,
+        onClick: (event: MouseEvent) => {
+            event.stopPropagation()
+            if (!props.disabled && !props.busy) emit('activate')
+        },
+    }, [icon])
 }
 
 const emit = defineEmits<{ activate: [] }>()
@@ -135,6 +148,28 @@ function key(event: KeyboardEvent) {
 .cdp-cell :deep(.t-cell__title-text) {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+}
+.cdp-cell :deep(.t-cell__title),
+.cdp-cell :deep(.t-cell__note) {
+    min-width: 0;
+}
+.cdp-cell :deep(.t-cell__right) {
+    flex-shrink: 0;
+}
+.cdp-cell :deep(.cdp-cell__icon-action) {
+    display: grid;
+    place-items: center;
+    min-width: 32px;
+    min-height: 32px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+}
+.cdp-cell :deep(.cdp-cell__icon-action:focus-visible) {
+    outline: 2px solid var(--td-brand-color);
+    outline-offset: -2px;
 }
 .cdp-cell--field :deep(.t-cell__title) {
     flex: 0 1 40%;

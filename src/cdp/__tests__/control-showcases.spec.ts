@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { ref } from 'vue'
 import { assertPageConfig, formFieldCatalog, isFormFieldKind, isWidgetKind, widgetRegistry, type ListBlock } from '@/cdp'
-import { canonicalPlaygroundRoute, demoCatalog, parentPlaygroundRoute, playgroundLocation } from '../pages/playground/catalog'
+import { canonicalPlaygroundRoute, directoryCategories, legacyDirectoryGroup, parentPlaygroundRoute, playgroundLocation } from '../pages/playground/catalog'
 import { fieldShowcases, widgetShowcases } from '../pages/playground/control-showcases'
 import { playgroundPage } from '../pages/playground/fixtures'
 
@@ -10,18 +10,20 @@ const rows = (blocks: readonly ListBlock[]) => blocks.flatMap((block) => ('widge
 
 describe('Control-centric Playground', () => {
     it('lists every registered kind once with a direct detail link', () => {
-        expect(rows(page('').blocks).map(({ id }) => id)).toEqual(['widgets', 'form-fields', 'shared'])
-        const widgets = demoCatalog.flatMap(({ id }) => rows(page('category', id).blocks))
+        const directory = page('')
+        assertPageConfig(directory)
+        expect(directory.blocks.map(({ id }) => id)).toEqual([...directoryCategories.map(({ id }) => id), 'fields', 'shared'])
+        const widgets = rows(directory.blocks.filter(({ id }) => id !== 'fields' && id !== 'shared'))
         expect(widgets.map(({ id }) => id).sort()).toEqual(Object.keys(widgetRegistry).sort())
         for (const item of widgets) {
             if (item.kind !== 'navigation') throw new Error('Expected a navigation row for ' + item.id)
             expect(item.target).toEqual(playgroundLocation('control', item.id))
         }
-        const fields = rows(page('fields').blocks)
-        expect(fields.map(({ id }) => id).sort()).toEqual(Object.keys(formFieldCatalog).sort())
+        const fields = rows(directory.blocks.filter(({ id }) => id === 'fields'))
+        expect(fields.map(({ id }) => id.slice('field-'.length)).sort()).toEqual(Object.keys(formFieldCatalog).sort())
         for (const item of fields) {
             if (item.kind !== 'navigation') throw new Error('Expected a navigation row for ' + item.id)
-            expect(item.target).toEqual(playgroundLocation('field', item.id))
+            expect(item.target).toEqual(playgroundLocation('field', item.id.slice('field-'.length)))
         }
     })
 
@@ -60,8 +62,29 @@ describe('Control-centric Playground', () => {
         expect(canonicalPlaygroundRoute('family', 'input')).toEqual({ section: 'control', scenario: 'text' })
         expect(canonicalPlaygroundRoute('family', 'picker')).toEqual({ section: 'control', scenario: 'picker' })
         expect(canonicalPlaygroundRoute('form', 'password-permission')).toEqual({ section: 'field', scenario: 'password' })
-        expect(canonicalPlaygroundRoute('form', 'field-catalog')).toEqual({ section: 'fields', scenario: '' })
-        expect(parentPlaygroundRoute('field', 'password')).toEqual({ section: 'fields', scenario: '' })
+        expect(canonicalPlaygroundRoute('form', 'field-catalog')).toEqual({ section: '', scenario: '' })
+        expect(legacyDirectoryGroup('category', 'selectors')).toBe('selectors')
+        expect(legacyDirectoryGroup('form', 'field-catalog')).toBe('fields')
+        expect(parentPlaygroundRoute('field', 'password')).toEqual({ section: '', scenario: '' })
+    })
+
+    it('cancels both unresolved Switch writes when the showcase resets', async () => {
+        const lifetime = new AbortController()
+        const config = page('control', 'switch', lifetime.signal)
+        const pending = rows(config.blocks.filter(({ id }) => id === 'switch-pending'))
+        expect(pending).toHaveLength(2)
+        const controllers = pending.map(() => new AbortController())
+        const requests = pending.map((item, index) => {
+            if (item.kind !== 'switch' || !item.binding.write) throw new Error('Missing pending Switch binding')
+            return item.binding.write(!item.binding.read(), controllers[index]!.signal)
+        })
+        const outcome = Promise.allSettled(requests)
+        lifetime.abort(new Error('Reset'))
+        expect(await outcome).toEqual([
+            { status: 'rejected', reason: lifetime.signal.reason },
+            { status: 'rejected', reason: lifetime.signal.reason },
+        ])
+        expect(rows(config.blocks.filter(({ id }) => id === 'switch-default')).map((item) => item.kind === 'switch' && item.binding.read())).toEqual([true, false])
     })
 
     it('aborts a pending showcase write when its lifetime ends and leaves the sibling untouched', async () => {

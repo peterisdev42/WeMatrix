@@ -1,5 +1,18 @@
 {
     "playground": {
+        "avatar-with-a-leading-icon": "带前置图标的头像",
+        "text-editors": "文本编辑",
+        "date-and-time": "日期与时间",
+        "message-reminders": "消息提醒",
+        "notification-previews": "通知预览",
+        "basic-switches": "基础开关",
+        "switch-with-a-description": "带描述开关",
+        "do-not-disturb-at-night": "夜间免打扰",
+        "mute-only-during-scheduled-hours": "仅在设定时段内静音",
+        "loading-switches": "加载中",
+        "managed-by-your-administrator": "由管理员管理",
+        "save-failure-and-retry": "保存失败与重试",
+        "the-first-save-fails-toggle-again-to-retry": "首次保存将失败，再切换一次可重试。",
         "status-tones": "状态色",
         "selected-image": "已选图片",
         "selected-file": "已选文件",
@@ -553,6 +566,9 @@
         "swipe-cancel": "取消滑动"
     },
     "cdp": {
+        "copy": "复制",
+        "reveal": "显示",
+        "hide": "隐藏",
         "readOnly": "只读",
         "draftDiscarded": "已放弃修改",
         "saved": "已保存",

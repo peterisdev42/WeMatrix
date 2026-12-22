@@ -13,3 +13,6 @@ export { formFieldCatalog, formFieldPattern, isFormFieldKind } from './form/cata
 export type { CompositionPattern, WidgetEntry } from './widget/registry'
 export { createFormFieldFixture, createFormFixture, fixtureOptions, fixtureTree, sampleOptions } from './form/fixtures'
 export type { FixtureTranslate } from './form/fixtures'
+
+/** @internal Directory composition for the built-in Playground. */
+export { catalogExpansion } from './list/group-context'

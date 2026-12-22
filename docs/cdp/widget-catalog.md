@@ -5,7 +5,7 @@ Generated from the Widget Registry and FormField catalog. Run `npm run cdp:docs`
 Rows use the common Cell renderer or its SwipeCell wrapper. CollapsePanel provides the one native header Cell for `readonly-collapse`. Home account navigation alone can retain its Avatar.
 All Cell and SwipeCell rows use native card CellGroups and the group title prop. An Avatar goes on the right when a Cell has an icon. `avatarPosition` otherwise defaults to `left`. Tags default to trailing placement and support inline placement. The original `tagPosition` spelling remains supported. Status Badge uses trailing or inline placement, and Avatar supports an attached native Badge.
 
-Each Widget requires `id`, `kind`, and one of `label` or `labelKey`. Common optional fields are `description`, `icon`, `visible`, `disabled`, and `disabledReason`. Registry groups describe production metadata. The [unified SPEC](CDP-UI-Composition-and-Playground-Demo-SPEC.md) defines production composition. The [Control-Centric Static Showcase SPEC](CDP-Playground-Control-Centric-Static-Showcase-SPEC.md) defines direct per-control navigation and static Group Title examples. [Playground coverage](playground-coverage.md) records developer-facing state and evidence decisions outside the production Registry.
+Each Widget requires `id`, `kind`, and one of `label` or `labelKey`. Common optional fields are `description`, `icon`, `visible`, `disabled`, and `disabledReason`. Registry groups describe production metadata. The [Card Cell Refactor SPEC](WeMatrix-CDP-TDesign-Mobile-Card-Cell-Refactor-SPEC.md) defines composition and the home directory. The [Control-Centric Static Showcase SPEC](CDP-Playground-Control-Centric-Static-Showcase-SPEC.md) defines static examples and evidence requirements. [Playground coverage](playground-coverage.md) records developer-facing state and evidence decisions outside the production Registry.
 
 ## Widgets
 
@@ -19,23 +19,23 @@ Each Widget requires `id`, `kind`, and one of `label` or `labelKey`. Common opti
 | status | display | Cell + Badge + status text | StatusValue | none | S1 | binding | badgePlacement |
 | tag | display | Cell + Tag (note or label) | TagValue \| readonly TagValue[] | none | S1 | binding | tagPosition, placement |
 | avatar | display | Cell + Avatar (left or right) | AvatarValue | none | S3 | binding | avatarPosition, badge |
-| text | form-input | Cell → Dialog + Form + FormItem + Cell + Input | string | confirm | S1 | binding | editor |
+| text | form-input | Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input | string | confirm | S1 | binding | editor |
 | textarea | form-input | Cell → Sheet + Form + FormItem + Textarea | string | confirm | S2 | binding | editor |
-| password | form-input | Cell → Dialog + Form + FormItem + Cell + password input | string | confirm | S1 | binding | editor |
-| number | form-input | Cell → Dialog + Form + FormItem + Cell + Input(type=number) | number \| null | confirm | S1 | binding | editor, min, max, step |
-| stepper | inline-control | Cell + Stepper | number | change | S4 | binding | min, max, step |
-| switch | inline-control | Cell + Switch | boolean | change | S4 | binding |  |
-| checkbox | inline-control | Cell + Checkbox | boolean | change | S4 | binding |  |
+| password | form-input | Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input | string | confirm | S1 | binding | editor |
+| number | form-input | Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number) | number \| null | confirm | S1 | binding | editor, min, max, step |
+| stepper | inline-control | Cell note + Stepper | number | change | S4 | binding | min, max, step |
+| switch | inline-control | Cell rightIcon + Switch | boolean | change | S4 | binding |  |
+| checkbox | inline-control | Cell rightIcon + square Checkbox | boolean | change | S4 | binding |  |
 | radio-group | popup-input | Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons | scalar | confirm | S1 | binding, options | title |
 | checkbox-group | popup-input | Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons | scalar[] | confirm | S1 | binding, options | title |
 | action-sheet | popup-input | Cell → ActionSheet | scalar | select | S1 | binding, options | title |
 | picker | popup-input | Cell → Popup(bottom) + Picker | scalar[] | confirm | S1 | binding, columns | title |
 | cascader | popup-input | Cell → Cascader | scalar[] | confirm | S1 | binding, options | title |
 | tree-select | popup-input | Cell → Popup + TreeSelect + Buttons | scalar[] | confirm | S1 | binding, options | title |
-| segmented | inline-control | Cell + Segmented below content | scalar | change | S4 | binding, options |  |
+| segmented | inline-control | Cell description + Segmented | scalar | change | S4 | binding, options |  |
 | slider | inline-control | Cell description + Slider; live note | number | drag-end | S4 | binding | min, max, step |
 | range-slider | inline-control | Cell description + Slider(range); live note | [number, number] | drag-end | S4 | binding | min, max, step |
-| rate | inline-control | Cell + Rate | number | change | S4 | binding | count, allowHalf |
+| rate | inline-control | Cell note + Rate | number | change | S4 | binding | count, allowHalf |
 | color-picker | popup-input | Cell → Popup + ColorPicker + Buttons | color string | confirm | S1 | binding | title, swatchColors |
 | calendar | popup-input | Cell → Calendar(single) | YYYY-MM-DD | confirm | S1 | binding | minDate, maxDate, title |
 | date-range | popup-input | Cell → Calendar(range) | DateRange | confirm | S1 | binding | minDate, maxDate, title |
@@ -66,17 +66,17 @@ Each Widget requires `id`, `kind`, and one of `label` or `labelKey`. Common opti
 ## Form fields
 
 Each field uses native FormItem and requires `name`, `kind`, and one of `label` or `labelKey`. Common optional fields are `help`, `rules`, `disabled`, and `readonly`. Fields render in Cell and update the form draft. A Form submits the draft through its action.
-Text, number, and password inputs inside a Dialog use their captions as accessible names and omit the visible field label.
+Text, number, and password editors use a single visible Cell title and expose the caption as the input’s accessible name. Switches and standalone checkboxes use the native rightIcon slot.
 
 | Kind | Pattern | FormItem composition | Value | Required | Optional |
 |---|---|---|---|---|---|
 | text | form-input | FormItem + Cell + Input | string |  | placeholder, maxLength |
-| textarea | form-input | FormItem + Cell → Sheet + Textarea | string |  | placeholder, maxLength |
+| textarea | form-input | FormItem + Cell → Sheet + Form + FormItem + Textarea | string |  | placeholder, maxLength |
 | password | form-input | FormItem + Cell + password input | string |  | placeholder, maxLength, allowReveal |
 | number | form-input | FormItem + Cell + Input(type=number) | number \| null |  | placeholder, maxLength, min, max, step |
-| stepper | inline-control | FormItem + Cell + Stepper | number |  | min, max, step |
-| switch | inline-control | FormItem + Cell + Switch | boolean |  |  |
-| checkbox | inline-control | FormItem + Cell + square Checkbox | boolean |  |  |
+| stepper | inline-control | FormItem + Cell note + Stepper | number |  | min, max, step |
+| switch | inline-control | FormItem + Cell rightIcon + Switch | boolean |  |  |
+| checkbox | inline-control | FormItem + Cell rightIcon + square Checkbox | boolean |  |  |
 | radio-group | popup-input | FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons | scalar | options |  |
 | checkbox-group | popup-input | FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons | scalar[] | options |  |
 | picker | popup-input | FormItem + Cell(arrow) → Popup(bottom) + Picker | scalar[] | columns |  |
@@ -90,7 +90,7 @@ Text, number, and password inputs inside a Dialog use their captions as accessib
 | color-picker | popup-input | FormItem + Cell(arrow) → Popup + ColorPicker + Buttons | color string |  | swatchColors |
 | slider | inline-control | FormItem + Cell description + Slider; live note | number |  | min, max, step |
 | range-slider | inline-control | FormItem + Cell description + Slider(range); live note | [number, number] |  | min, max, step |
-| rate | inline-control | FormItem + Cell + Rate | number |  | count, allowHalf |
+| rate | inline-control | FormItem + Cell note + Rate | number |  | count, allowHalf |
 | segmented | inline-control | FormItem + Cell description + Segmented | scalar | options |  |
 | upload | file-media | FormItem + Cell + Upload(autoUpload=false) | File[] |  | accept, maxFiles, maxSizeBytes |
 | readonly | display | FormItem + Cell + note | string |  |  |

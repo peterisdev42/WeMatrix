@@ -1,11 +1,16 @@
 <template>
     <main ref="scroll" class="cdp-content" @scroll.passive="remember" @wheel.passive="stopRestoring" @touchstart.passive="stopRestoring" @pointerdown="stopRestoring" @keydown="stopRestoring" :aria-label="runtime.adapters.value.translate('cdp.contents')">
         <component :is="pullToRefresh ? PullDownRefresh : 'div'" class="cdp-list-container" v-bind="refreshOptions">
-            <List class="cdp-list">
+            <List class="cdp-list" @scroll="onListScroll">
                 <p v-if="description" class="cdp-list__description">{{ resolveValue(description) }}</p>
-                <template v-for="block in blocks" :key="block.id">
+                <template v-for="block in renderedBlocks" :key="block.id">
                     <CdpGroup v-if="block.kind === 'static'" :data-cdp-block="block.id">
                         <WidgetRenderer v-for="widget in block.widgets" :key="widget.id" :widget />
+                    </CdpGroup>
+                    <CdpGroup v-else-if="block.kind === 'group' && directory?.enabled()" :data-cdp-block="block.id">
+                        <CdpDisclosure class="cdp-list__disclosure" :id="block.id" :title="resolveValue(block.title)" :model-value="directory.expanded(block.id)" @update:model-value="directory.change(block.id, $event)">
+                            <WidgetRenderer v-for="widget in block.widgets" :key="widget.id" :widget />
+                        </CdpDisclosure>
                     </CdpGroup>
                     <CdpGroup v-else-if="block.kind === 'group'" :data-cdp-block="block.id" :title="block.title" :description="block.description">
                         <WidgetRenderer v-for="widget in block.widgets" :key="widget.id" :widget />
@@ -13,14 +18,14 @@
                     <CdpRemote v-else-if="block.kind === 'remote'" ref="remotes" :block />
                     <CdpForm v-else-if="block.kind === 'form'" :data-cdp-block="block.id" :config="block.form" :group-title="block.title" :submit-label="block.submitLabel" @saved="block.submitLabel === undefined && saved()" />
                 </template>
-                <Empty v-if="!blocks.length" :description="runtime.adapters.value.translate('cdp.empty')" />
+                <Empty v-if="!renderedBlocks.length" :description="runtime.adapters.value.translate('cdp.empty')" />
             </List>
         </component>
     </main>
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
+import { computed, inject, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
 import { Empty, List, PullDownRefresh } from 'tdesign-mobile-vue'
 import { resolveValue, type LocalText } from '../core/values'
 import type { ListBlock } from './types'
@@ -29,15 +34,43 @@ import { provideSwipeGroup } from '../widget/swipe-context'
 import WidgetRenderer from '../widget/WidgetRenderer.vue'
 import CdpForm from '../form/CdpForm.vue'
 import CdpGroup from './CdpGroup.vue'
+import CdpDisclosure from '../widget/CdpDisclosure.vue'
+import { catalogExpansion } from './group-context'
 import CdpRemote from './CdpRemote.vue'
 
 const props = defineProps<{ blocks: readonly ListBlock[]; description?: LocalText; pullToRefresh?: boolean }>()
 const runtime = useRuntime()
+const directory = inject(catalogExpansion, undefined)
+const renderedBlocks = computed(() => {
+    const blocks: ListBlock[] = []
+    for (const block of props.blocks) {
+        if (block.kind !== 'static' && block.kind !== 'group') {
+            blocks.push(block)
+            continue
+        }
+        const widgets = block.widgets.filter((widget) => resolveValue(widget.visible ?? true))
+        const previous = blocks.at(-1)
+        if (block.kind === 'static' && previous?.kind === 'static') {
+            previous.widgets = [...previous.widgets, ...widgets]
+        } else {
+            blocks.push({ ...block, widgets })
+        }
+    }
+    return blocks.filter((block) => (block.kind !== 'static' && block.kind !== 'group') || block.widgets.length)
+})
+
 const t = (key: string) => runtime.adapters.value.translate(key)
-provideSwipeGroup()
+const activeSwipe = provideSwipeGroup()
 const scroll = useTemplateRef<HTMLElement>('scroll')
 const remotes = useTemplateRef<InstanceType<typeof CdpRemote>[]>('remotes')
 const refreshing = ref(false)
+let lastScrollTop = 0
+function onListScroll(_bottomDistance: number, scrollTop: number) {
+    const scrollingDown = scrollTop > lastScrollTop
+    lastScrollTop = scrollTop
+    if (scrollingDown) remotes.value?.forEach((remote) => remote.loadNearFooter())
+}
+
 const pageId = runtime.config.value.id
 const scrollStore = runtime.adapters.value.scroll
 let restoring: number | undefined
@@ -88,6 +121,7 @@ onBeforeUnmount(() => {
     stopRestoring()
 })
 function remember(event: Event) {
+    activeSwipe.value = undefined
     if (restoring === undefined && event.currentTarget instanceof HTMLElement) scrollStore?.write(pageId, event.currentTarget.scrollTop)
 }
 function saved() {
@@ -111,6 +145,9 @@ function saved() {
 .cdp-list {
     min-height: 100%;
     padding: 12px 0;
+}
+.cdp-list__disclosure :deep(.t-collapse-panel__content) {
+    padding: 0;
 }
 .cdp-list__description {
     margin: 0 16px 16px;

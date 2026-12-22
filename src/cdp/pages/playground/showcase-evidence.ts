@@ -11,7 +11,7 @@ interface Proof {
 }
 
 const proof = (scenario: string, title: string, states: readonly DemoState[], file = browser): Proof => ({ scenario, assertion: { file, title }, states })
-const toggle = 'keeps both Switch values independent in Default, Disabled and Read-only groups and restores them on reset'
+const toggle = 'shows six native Switch groups and preserves independent values across pending, failure and reset'
 const form = 'submits and validates isolated FormField drafts and restores them on reset'
 const retry = 'keeps a failed production Dialog draft for retry and aborts a pending write on route change'
 const swipe = 'uses native SwipeCell gesture and keyboard actions on a single control page'
@@ -21,7 +21,7 @@ const keyboard = 'uses native Calendar and group options with the keyboard and r
 const geometry = 'shows native color presets and aligned Cell controls with slash dates and numeric slider values'
 
 export const widgetShowcaseProofs: Partial<Record<WidgetKind, readonly Proof[]>> = {
-    switch: [proof('switch-default', toggle, ['enabled', 'on', 'off', 'reset']), proof('switch-disabled', toggle, ['disabled']), proof('switch-readonly', toggle, ['readonly'])],
+    switch: [proof('switch-default', toggle, ['enabled', 'on', 'off', 'reset']), proof('switch-disabled', toggle, ['disabled']), proof('switch-readonly', toggle, ['readonly']), proof('switch-pending', toggle, ['pending']), proof('switch-pending', 'cancels both unresolved Switch writes when the showcase resets', ['aborted'], component), proof('switch-retry', toggle, ['error', 'rollback', 'retry', 'success'])],
     text: [proof('text-default', 'uses a native Input Dialog and only saves a confirmed draft', ['enabled', 'populated', 'canceled']), proof('text-retry', retry, ['opened', 'pending', 'error', 'retry', 'success', 'rollback']), proof('text-retry', 'aborts a pending showcase write when its lifetime ends and leaves the sibling untouched', ['aborted', 'stale'], component)],
     secret: [proof('secret-concealed', 'hides a revealed demo secret after remounting its fixture', ['concealed', 'revealed', 'remount'])],
     'swipe-navigation': [proof('swipe-navigation-default', swipe, ['swipe-closed', 'swipe-open', 'keyboard']), proof('swipe-navigation-disabled', swipe, ['disabled-option'])],

@@ -1,0 +1,54 @@
+<template>
+    <Form class="cdp-textarea-sheet__form" :data="{ value }" @submit="emit('submit')">
+        <FormItem name="value" :label-width="0">
+            <Textarea ref="textarea" autofocus class="cdp-textarea-sheet__input" :aria-label="label" :value="value" :maxlength="maxlength" :indicator="Boolean(maxlength)" :placeholder="placeholder" :disabled="disabled" :bordered="false" @change="emit('change', String($event))" />
+        </FormItem>
+    </Form>
+</template>
+
+<script setup lang="ts">
+import { nextTick, onMounted, useTemplateRef } from 'vue'
+import { Form, FormItem, Textarea } from 'tdesign-mobile-vue'
+
+defineProps<{ label: string; value: string; maxlength?: number; placeholder?: string; disabled?: boolean }>()
+const emit = defineEmits<{ change: [value: string]; submit: [] }>()
+const textarea = useTemplateRef('textarea')
+onMounted(() => {
+    void nextTick(() => {
+        const root: unknown = textarea.value?.$el
+        if (root instanceof HTMLElement) root.querySelector('textarea')?.focus()
+    })
+})
+</script>
+
+<style scoped>
+.cdp-textarea-sheet__form {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+.cdp-textarea-sheet__form :deep(.t-form__item),
+.cdp-textarea-sheet__form :deep(.t-form__item-main),
+.cdp-textarea-sheet__form :deep(.t-form__item-wrap),
+.cdp-textarea-sheet__form :deep(.t-form__controls),
+.cdp-textarea-sheet__form :deep(.t-form__controls-content) {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+}
+.cdp-textarea-sheet__form :deep(.t-form__item) {
+    padding: 0;
+}
+.cdp-textarea-sheet__input {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    --td-textarea-padding: 0px;
+}
+.cdp-textarea-sheet__input :deep(.t-textarea__wrapper),
+.cdp-textarea-sheet__input :deep(.t-textarea__wrapper-inner) {
+    flex: 1;
+    min-height: 0;
+}
+</style>

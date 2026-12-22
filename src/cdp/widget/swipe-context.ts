@@ -1,10 +1,12 @@
 import { inject, provide, shallowRef } from 'vue'
 import type { InjectionKey, ShallowRef } from 'vue'
 
-const openIdKey: InjectionKey<ShallowRef<string | undefined>> = Symbol('CDP open swipe row')
+const openIdKey: InjectionKey<ShallowRef<symbol | undefined>> = Symbol('CDP open swipe row')
 
 export function provideSwipeGroup() {
-    provide(openIdKey, shallowRef<string>())
+    const active = shallowRef<symbol>()
+    provide(openIdKey, active)
+    return active
 }
 
 export function useSwipeGroup() {

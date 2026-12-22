@@ -15,7 +15,7 @@ function cell(value) {
 try {
     const { widgetRegistry } = await server.ssrLoadModule('/src/cdp/widget/registry.ts')
     const { formFieldCatalog, formFieldPattern } = await server.ssrLoadModule('/src/cdp/form/catalog.ts')
-    const { demoCatalog } = await server.ssrLoadModule('/src/cdp/pages/playground/catalog.ts')
+    const { demoCatalog, directoryCategories } = await server.ssrLoadModule('/src/cdp/pages/playground/catalog.ts')
     const { assertPageConfig } = await server.ssrLoadModule('/src/cdp/core/validate.ts')
     const { playgroundPage } = await server.ssrLoadModule('/src/cdp/pages/playground/fixtures.ts')
     const metadata = await server.ssrLoadModule('/src/cdp/pages/playground/scenario-evidence.ts')
@@ -23,7 +23,7 @@ try {
     const { widgetStates, fieldStates, stateDecisions } = await server.ssrLoadModule('/src/cdp/pages/playground/state-catalog.ts')
     const regressionEvidence = await verifyScenarioEvidence(metadata)
     const renderPage = (section, scenario) => playgroundPage(section, scenario, () => {}, { value: 0 }, { value: 'en' }, { read: () => 'light' })
-    const inventory = renderInventory({ widgetRegistry, formFieldCatalog, demoCatalog, playgroundPage: renderPage, assertPageConfig })
+    const inventory = renderInventory({ widgetRegistry, formFieldCatalog, directoryCategories, playgroundPage: renderPage, assertPageConfig })
     const out = [
         '# CDP Widget Catalog',
         '',
@@ -32,7 +32,7 @@ try {
         'Rows use the common Cell renderer or its SwipeCell wrapper. CollapsePanel provides the one native header Cell for `readonly-collapse`. Home account navigation alone can retain its Avatar.',
         'All Cell and SwipeCell rows use native card CellGroups and the group title prop. An Avatar goes on the right when a Cell has an icon. `avatarPosition` otherwise defaults to `left`. Tags default to trailing placement and support inline placement. The original `tagPosition` spelling remains supported. Status Badge uses trailing or inline placement, and Avatar supports an attached native Badge.',
         '',
-        'Each Widget requires `id`, `kind`, and one of `label` or `labelKey`. Common optional fields are `description`, `icon`, `visible`, `disabled`, and `disabledReason`. Registry groups describe production metadata. The [unified SPEC](CDP-UI-Composition-and-Playground-Demo-SPEC.md) defines production composition. The [Control-Centric Static Showcase SPEC](CDP-Playground-Control-Centric-Static-Showcase-SPEC.md) defines direct per-control navigation and static Group Title examples. [Playground coverage](playground-coverage.md) records developer-facing state and evidence decisions outside the production Registry.',
+        'Each Widget requires `id`, `kind`, and one of `label` or `labelKey`. Common optional fields are `description`, `icon`, `visible`, `disabled`, and `disabledReason`. Registry groups describe production metadata. The [Card Cell Refactor SPEC](WeMatrix-CDP-TDesign-Mobile-Card-Cell-Refactor-SPEC.md) defines composition and the home directory. The [Control-Centric Static Showcase SPEC](CDP-Playground-Control-Centric-Static-Showcase-SPEC.md) defines static examples and evidence requirements. [Playground coverage](playground-coverage.md) records developer-facing state and evidence decisions outside the production Registry.',
         '',
         '## Widgets',
         '',
@@ -46,7 +46,7 @@ try {
         '## Form fields',
         '',
         'Each field uses native FormItem and requires `name`, `kind`, and one of `label` or `labelKey`. Common optional fields are `help`, `rules`, `disabled`, and `readonly`. Fields render in Cell and update the form draft. A Form submits the draft through its action.',
-        'Text, number, and password inputs inside a Dialog use their captions as accessible names and omit the visible field label.',
+        'Text, number, and password editors use a single visible Cell title and expose the caption as the input’s accessible name. Switches and standalone checkboxes use the native rightIcon slot.',
         '',
         '| Kind | Pattern | FormItem composition | Value | Required | Optional |',
         '|---|---|---|---|---|---|',

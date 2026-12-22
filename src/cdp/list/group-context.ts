@@ -22,3 +22,10 @@ export function useCellDescription(title: () => string) {
             .join('\n')
     }
 }
+
+// The Playground directory uses the same List and renderer as production pages.
+export const catalogExpansion: InjectionKey<{
+    enabled: () => boolean
+    expanded: (id: string) => boolean
+    change: (id: string, expanded: boolean) => void
+}> = Symbol('CDP catalog expansion')

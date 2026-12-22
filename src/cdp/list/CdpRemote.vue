@@ -1,8 +1,8 @@
 <template>
-    <List ref="root" class="cdp-remote" :data-cdp-block="block.id" :async-loading="loading" :aria-busy="state === 'initial' || state === 'refresh' || state === 'paging' || undefined" @load-more="next" @scroll="onScroll">
-        <CdpGroup v-if="state === 'initial' || rows.length" v-bind="block.group">
+    <List ref="root" class="cdp-remote" :data-cdp-block="block.id" :async-loading="loading" :aria-busy="state === 'initial' || state === 'refresh' || state === 'paging' || undefined" @load-more="next">
+        <CdpGroup v-if="state === 'initial' || visibleRows.length" v-bind="block.group">
             <CdpSkeleton v-if="state === 'initial'" v-bind="block.skeleton" :row-kind="block.rowKind" />
-            <WidgetRenderer v-for="row in rows" v-else :key="row.id" :widget="row" />
+            <WidgetRenderer v-for="row in visibleRows" v-else :key="row.id" :widget="row" />
         </CdpGroup>
         <Empty v-else-if="state === 'ready'" :description="t('cdp.empty')" :icon="emptyIcon" />
         <Empty v-if="state === 'error' && !paginationFailed" :description="t('cdp.loadFailed')" :icon="errorIcon" :action="retryAction" role="alert" />
@@ -13,6 +13,7 @@
 import { computed, h, onMounted, onUnmounted, toRef, useTemplateRef, watchEffect } from 'vue'
 import { Button, Empty, List } from 'tdesign-mobile-vue'
 import { ErrorCircleIcon, FileIcon } from 'tdesign-icons-vue-next'
+import { resolveValue } from '../core/values'
 import { useRuntime } from '../runtime/context'
 import WidgetRenderer from '../widget/WidgetRenderer.vue'
 import CdpGroup from './CdpGroup.vue'
@@ -24,7 +25,8 @@ const props = defineProps<{ block: RemoteBlock }>()
 const runtime = useRuntime()
 const t = (key: string) => runtime.adapters.value.translate(key)
 const { rows, state, canLoadMore, paginationFailed, next, retry, refresh } = useRemote(toRef(props, 'block'), runtime.config, () => (runtime.config.value.search ? runtime.searchQuery.value : ''))
-defineExpose({ refresh })
+const visibleRows = computed(() => rows.value.filter((row) => resolveValue(row.visible ?? true)))
+defineExpose({ refresh, loadNearFooter })
 const emptyIcon = () => h(FileIcon, { 'aria-hidden': 'true' })
 const errorIcon = () => h(ErrorCircleIcon, { 'aria-hidden': 'true' })
 const retryAction = () => h(Button, { size: 'small', variant: 'outline', onClick: retry }, () => t('cdp.retry'))
@@ -44,14 +46,7 @@ const loading = computed(() => {
     return undefined
 })
 
-let lastScrollTop = 0
-function onScroll(_bottomDistance: number, scrollTop: number) {
-    const down = scrollTop > lastScrollTop
-    lastScrollTop = scrollTop
-    if (down) loadNearFooter(false)
-}
-
-function loadNearFooter(onlyUnderfilled: boolean) {
+function loadNearFooter(onlyUnderfilled = false) {
     if (manual.value || !canLoadMore.value) return
     const footer = loadTrigger.value
     const viewport = footer?.closest('.cdp-content')

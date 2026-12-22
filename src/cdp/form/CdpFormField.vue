@@ -1,24 +1,24 @@
 <template>
-    <FormItem ref="wrapper" class="cdp-form-field--cell" :class="{ 'cdp-dialog-field': dialog }" @keydown="nativeButtonKey" :for="id" :label-width="0" :required-mark="false" :name="field.name" :help="help" :rules="field.rules ? [...field.rules] : undefined">
-        <CdpCell ref="entry" :id="opensEditor ? id : undefined" :class="{ 'cdp-cell--field': textInput }" :bordered="false" :title="dialog && textInput ? undefined : title" :required="!dialog && required" :description="slider ? renderSlider : undefined" :note="cellNote" :aria-label="opensEditor ? title + ' ' + selectionNote : undefined" :interactive="opensEditor && !disabled" :arrow="opensEditor" :disabled="opensEditor && disabled" @activate="startSelection">
-            <template v-if="direct && direct.kind !== 'segmented'" #note>
+    <FormItem ref="wrapper" class="cdp-form-field--cell" :class="{ 'cdp-dialog-field': dialog }" @keydown="nativeButtonKey" :for="id" :label-width="0" :required-mark="false" :name="field.name" :rules="field.rules ? [...field.rules] : undefined">
+        <CdpCell ref="entry" :id="opensEditor ? id : undefined" :class="{ 'cdp-cell--field': textInput }" :bordered="false" :title="title" :required="required" :description="description" :right-content="trailingControl ? renderDirect : undefined" :note="cellNote" :aria-label="opensEditor ? title + ' ' + selectionNote : undefined" :interactive="opensEditor && !disabled" :arrow="opensEditor" :disabled="opensEditor && disabled" @activate="startSelection">
+            <template v-if="direct && !trailingControl && direct.kind !== 'segmented'" #note>
                 <CdpDirectControl :config="direct" :value="value" :label="title" :disabled="disabled" @commit="fromControl" />
             </template>
-            <template v-if="direct?.kind === 'segmented' || field.kind === 'upload'" #description>
-                <CdpDirectControl v-if="direct" :config="direct" :value="value" :label="title" :disabled="disabled" @commit="fromControl" />
-                <CdpUpload v-else-if="field.kind === 'upload'" :value="isFiles(value) ? value : []" :label="title" :accept="field.accept" :max-files="field.maxFiles" :max-size-bytes="field.maxSizeBytes" :disabled="disabled" @change="set" />
+            <template v-if="field.kind === 'upload'" #description>
+                <span v-if="help">{{ help }}</span>
+                <CdpUpload :value="isFiles(value) ? value : []" :label="title" :accept="field.accept" :max-files="field.maxFiles" :max-size-bytes="field.maxSizeBytes" :disabled="disabled" @change="set" />
             </template>
         </CdpCell>
-        <CdpSheet v-if="open && field.kind === 'textarea'" :title="title" @opened="multiline?.focus()" @confirm="finishSelection(multilineDraft)" @cancel="closeSelection">
-            <Textarea ref="multilineControl" class="cdp-form-field__textarea" :aria-label="title" autofocus :value="multilineDraft" :maxlength="field.maxLength || undefined" :indicator="Boolean(field.maxLength)" :placeholder="resolveValue(field.placeholder ?? '')" :bordered="false" @change="multilineDraft = String($event)" />
+        <CdpSheet v-if="open && field.kind === 'textarea'" :title="title" @opened="focusMultiline" @confirm="finishSelection(multilineDraft)" @cancel="closeSelection">
+            <CdpTextareaForm ref="multilineForm" :label="title" :value="multilineDraft" :maxlength="field.maxLength || undefined" :placeholder="resolveValue(field.placeholder ?? '')" @change="multilineDraft = $event" @submit="finishSelection(multilineDraft)" />
         </CdpSheet>
         <CdpSelector v-else-if="open && selector" :config="selector" :value="value" :label="title" @cancel="closeSelection" @commit="finishSelection" />
     </FormItem>
 </template>
 
 <script setup lang="ts">
-import { computed, h, nextTick, onBeforeUnmount, onMounted, ref, watchPostEffect, useId, useTemplateRef, watch } from 'vue'
-import { FormItem, Textarea } from 'tdesign-mobile-vue'
+import { computed, h, nextTick, onBeforeUnmount, onMounted, ref, useId, useTemplateRef, watch } from 'vue'
+import { FormItem } from 'tdesign-mobile-vue'
 import { resolveValue } from '../core/values'
 import type { FormFieldConfig, FormValue } from './types'
 import { useRuntime } from '../runtime/context'
@@ -29,6 +29,7 @@ import CdpDirectControl from '../widget/CdpDirectControl.vue'
 import CdpSelector from '../widget/CdpSelector.vue'
 import CdpCell from '../widget/CdpCell.vue'
 import CdpSheet from '../widget/CdpSheet.vue'
+import CdpTextareaForm from '../widget/CdpTextareaForm.vue'
 import CdpFieldInput from './CdpFieldInput.vue'
 import CdpUpload from '../widget/CdpUpload.vue'
 import { nativeButtonKey } from '../widget/native-events'
@@ -40,10 +41,15 @@ const runtime = useRuntime()
 const id = useId()
 const t = (key: string) => runtime.adapters.value.translate(key)
 const entry = useTemplateRef('entry')
-const multilineControl = useTemplateRef<InstanceType<typeof Textarea>>('multilineControl')
+const multilineForm = useTemplateRef('multilineForm')
 const multilineDraft = ref('')
-const multiline = computed<HTMLTextAreaElement | undefined>(() => multilineControl.value?.$el.querySelector('textarea') as HTMLTextAreaElement | undefined)
-watchPostEffect(() => multiline.value?.setAttribute('aria-label', title.value))
+function focusMultiline() {
+    const root: unknown = multilineForm.value?.$el
+    if (!(root instanceof HTMLElement)) return
+    const input = root.querySelector('textarea')
+    input?.setAttribute('aria-label', title.value)
+    input?.focus()
+}
 
 function startSelection() {
     multilineDraft.value = typeof props.value === 'string' ? props.value : ''
@@ -63,9 +69,10 @@ onMounted(() => {
     if (!(root instanceof HTMLElement)) return
     const associateFeedback = () => {
         const error = root.querySelector<HTMLElement>('.t-form__item--error .t-form__item-extra')
-        const help = root.querySelector<HTMLElement>('.t-form__item-help')
+        const help = root.querySelector<HTMLElement>('.t-cell__description')
+        if (help && !props.field.help && !readonly.value) help.removeAttribute('id')
+        else if (help) help.id = helpId
         if (error) error.id = id + '-error'
-        if (help) help.id = id + '-help'
         const describedBy = [error?.id, help?.id].filter(Boolean).join(' ')
         for (const control of root.querySelectorAll<HTMLElement>('input, textarea, [role="button"], [role="slider"], [role="switch"], [role="checkbox"]')) {
             if (describedBy) control.setAttribute('aria-describedby', describedBy)
@@ -80,10 +87,11 @@ onMounted(() => {
 })
 onBeforeUnmount(() => feedbackObserver?.disconnect())
 const title = computed(() => runtime.title(props.field))
-const describe = useCellDescription(() => (props.dialog && textInput.value ? '' : title.value))
+const describe = useCellDescription(() => title.value)
 const uneditable = computed(() => props.locked || resolveValue(props.field.disabled ?? false))
-const readonly = computed(() => !uneditable.value && resolveValue(props.field.readonly ?? false))
+const readonly = computed(() => resolveValue(props.field.readonly ?? false))
 const disabled = computed(() => uneditable.value || readonly.value)
+const helpId = id + '-help'
 const help = computed(() => describe(resolveValue(props.field.help ?? ''), readonly.value ? t('cdp.readOnly') : ''))
 watch(disabled, (locked) => {
     if (locked) open.value = false
@@ -148,6 +156,16 @@ const direct = computed(() => {
         default:
             return undefined
     }
+})
+const trailingControl = computed(() => direct.value?.kind === 'switch' || direct.value?.kind === 'checkbox')
+function renderDirect() {
+    if (direct.value) return h(CdpDirectControl, { config: direct.value, value: props.value, label: title.value, disabled: disabled.value, onCommit: fromControl })
+}
+const description = computed(() => {
+    if (props.field.kind === 'upload') return undefined
+    if (slider.value) return () => [help.value && h('span', help.value), renderSlider()]
+    if (direct.value?.kind === 'segmented') return () => [help.value && h('span', help.value), renderDirect()]
+    return help.value
 })
 const selector = computed(() => {
     switch (props.field.kind) {
@@ -236,15 +254,5 @@ function edit(value: string | number) {
 }
 .cdp-form-field--cell:not(.cdp-dialog-field) :deep(.t-form__item-tips) {
     padding-bottom: var(--td-spacer, 8px);
-}
-.cdp-form-field__textarea {
-    --td-textarea-background-color: transparent;
-    flex: 1;
-    min-height: 0;
-}
-.cdp-form-field__textarea :deep(.t-textarea__wrapper),
-.cdp-form-field__textarea :deep(.t-textarea__wrapper-inner) {
-    flex: 1;
-    min-height: 0;
 }
 </style>

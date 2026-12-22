@@ -1,6 +1,6 @@
 import type { ListBlock, LocalText, NavigationTarget, PageAction, PageConfig, Scalar, WidgetBinding, WidgetConfig } from '@/cdp'
 import type { Ref } from 'vue'
-import { findFamily } from '../../pages/playground/catalog'
+import { demoCatalog, findFamily, widgetTitle } from '../../pages/playground/catalog'
 import { createStateSession, type StateSession } from '../../pages/playground/state-session'
 import { delay, playgroundPage as foundationPage } from '../../pages/playground/fixtures'
 import { widgetFixture } from '../../pages/playground/widget-fixtures'
@@ -35,7 +35,7 @@ export function playgroundPage(
         externalLink: { href: () => 'http://localhost/setting/debug/widgets', read: () => '' },
     },
 ): PageConfig {
-    if (['list', 'navbar', 'shared', 'widgets', 'category', 'control', 'field', 'fields'].includes(section)) {
+    if (['list', 'navbar', 'shared', 'widgets', 'control', 'field', 'fields'].includes(section)) {
         const page = foundationPage(section, scenario, reset, refresh, language, theme, translate, environment)
         if (section === 'shared' && scenario === 'cell-layout') {
             return { ...page, blocks: [group('cell-layout', () => translate('Cell Layout'), [...page.blocks.flatMap((block) => (block.kind === 'group' ? block.widgets.filter(({ id }) => id !== 'editor-description-link') : [])), navigation('editor-description-link', () => translate('Text with description'), 'family', 'input')])] }
@@ -92,6 +92,13 @@ export function playgroundPage(
     }
     const blocks: ListBlock[] = []
     switch (section) {
+        case 'category': {
+            const category = demoCatalog.find(({ id }) => id === scenario)
+            if (!category) break
+            config.navbar.title = message(category.title)
+            blocks.push(group('catalog', message(category.title), category.families.flatMap(({ kinds }) => kinds.map((kind) => navigation(kind, message(widgetTitle(kind)), 'control', kind)))))
+            break
+        }
         case 'family': {
             // Legacy deep-link compatibility only. New catalog navigation opens individual controls.
             const entry = findFamily(scenario)

@@ -2,21 +2,21 @@
     <div class="cdp-form" :class="{ 'cdp-form--dialog': dialog }" :data-cdp-form="config.id" :aria-busy="pending || undefined">
         <p v-if="dialog && operation.error.value" class="cdp-text-dialog__description cdp-text-dialog__error" role="alert">{{ operation.error.value }}</p>
         <p v-else-if="config.description" :class="{ 'cdp-text-dialog__description': dialog }">{{ resolveValue(config.description) }}</p>
-        <component :is="groupTitle ? CdpGroup : CellGroup" class="cdp-form__card" theme="card" :title="groupTitle" :bordered="false">
-            <Form ref="form" :id="config.id" :data="draft" :rules="rules" :disabled="pending" :show-error-message="true" scroll-to-first-error="smooth" @submit="handleSubmit">
+        <Form ref="form" :id="config.id" :data="draft" :rules="rules" :disabled="pending" :show-error-message="true" scroll-to-first-error="smooth" @submit="handleSubmit">
+            <CdpGroup class="cdp-form__card" :title="groupTitle" :bordered="false">
                 <CdpFormField v-for="field in fields" :key="field.name" :field="field" :value="draft[field.name]" :required="(field.rules?.length ? field.rules : rules[field.name])?.some((rule) => rule.required)" :dialog="dialog" :locked="pending || !runtime.actionAvailable(actionId)" @change="(value) => set(field.name, value)" />
-                <div v-if="submitLabel" class="cdp-form__submit">
-                    <Button type="submit" size="small" variant="outline" :loading="pending" :disabled="pending || !runtime.actionAvailable(actionId)" :content="resolveValue(submitLabel)" />
-                </div>
-            </Form>
-        </component>
+            </CdpGroup>
+            <div v-if="submitLabel" class="cdp-form__submit">
+                <Button type="submit" size="small" variant="outline" :loading="pending" :disabled="pending || !runtime.actionAvailable(actionId)" :content="resolveValue(submitLabel)" />
+            </div>
+        </Form>
         <p v-if="!dialog && operation.error.value" role="alert">{{ operation.error.value }}</p>
     </div>
 </template>
 
 <script setup lang="ts">
 import { computed, onUnmounted, provide, shallowReactive, shallowRef, useTemplateRef } from 'vue'
-import { Button, CellGroup, Form } from 'tdesign-mobile-vue'
+import { Button, Form } from 'tdesign-mobile-vue'
 import type { FormInstanceFunctions, FormRule, FormRules, FormValidateMessage, SubmitContext } from 'tdesign-mobile-vue/es/form/type'
 import type { FormConfig, FormData, FormFieldConfig, FormValue } from './types'
 import CdpGroup from '../list/CdpGroup.vue'
@@ -106,11 +106,7 @@ defineExpose({ submit, dirty, pending })
 .cdp-form > p {
     padding: 0 16px;
 }
-.cdp-form--dialog > .cdp-form__card {
-    border-radius: var(--td-radius-large, 9px);
-    outline: 1px solid var(--td-component-stroke);
-}
-.cdp-form--dialog > .cdp-form__card :deep(.t-cell-group--card) {
+.cdp-form--dialog .cdp-form__card :deep(.t-cell-group--card) {
     margin-inline: 0;
 }
 .cdp-form--dialog > p {

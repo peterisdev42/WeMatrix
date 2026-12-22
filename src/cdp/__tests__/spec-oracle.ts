@@ -8,23 +8,23 @@ secret|cell|toggle-view|S1|Cell + masked note + visibility Icon
 status|cell|none|S1|Cell + Badge + status text
 tag|cell|none|S1|Cell + Tag (note or label)
 avatar|cell|none|S3|Cell + Avatar (left or right)
-text|cell|confirm|S1|Cell → Dialog + Form + FormItem + Cell + Input
+text|cell|confirm|S1|Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input
 textarea|cell|confirm|S2|Cell → Sheet + Form + FormItem + Textarea
-password|cell|confirm|S1|Cell → Dialog + Form + FormItem + Cell + password input
-number|cell|confirm|S1|Cell → Dialog + Form + FormItem + Cell + Input(type=number)
-stepper|cell|change|S4|Cell + Stepper
-switch|cell|change|S4|Cell + Switch
-checkbox|cell|change|S4|Cell + Checkbox
+password|cell|confirm|S1|Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input
+number|cell|confirm|S1|Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)
+stepper|cell|change|S4|Cell note + Stepper
+switch|cell|change|S4|Cell rightIcon + Switch
+checkbox|cell|change|S4|Cell rightIcon + square Checkbox
 radio-group|cell|confirm|S1|Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons
 checkbox-group|cell|confirm|S1|Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons
 action-sheet|cell|select|S1|Cell → ActionSheet
 picker|cell|confirm|S1|Cell → Popup(bottom) + Picker
 cascader|cell|confirm|S1|Cell → Cascader
 tree-select|cell|confirm|S1|Cell → Popup + TreeSelect + Buttons
-segmented|cell|change|S4|Cell + Segmented below content
+segmented|cell|change|S4|Cell description + Segmented
 slider|cell|drag-end|S4|Cell description + Slider; live note
 range-slider|cell|drag-end|S4|Cell description + Slider(range); live note
-rate|cell|change|S4|Cell + Rate
+rate|cell|change|S4|Cell note + Rate
 color-picker|cell|confirm|S1|Cell → Popup + ColorPicker + Buttons
 calendar|cell|confirm|S1|Cell → Calendar(single)
 date-range|cell|confirm|S1|Cell → Calendar(range)
@@ -55,12 +55,12 @@ swipe-form-page|swipe|form-submit|S6|SwipeCell + form-page Cell + right Buttons
 
 const fieldRows = `
 text|Cell + Input
-textarea|Cell → Sheet + Textarea
+textarea|Cell → Sheet + Form + FormItem + Textarea
 password|Cell + password input
 number|Cell + Input(type=number)
-stepper|Cell + Stepper
-switch|Cell + Switch
-checkbox|Cell + square Checkbox
+stepper|Cell note + Stepper
+switch|Cell rightIcon + Switch
+checkbox|Cell rightIcon + square Checkbox
 radio-group|Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons
 checkbox-group|Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons
 picker|Cell(arrow) → Popup(bottom) + Picker
@@ -74,7 +74,7 @@ datetime-picker|Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)
 color-picker|Cell(arrow) → Popup + ColorPicker + Buttons
 slider|Cell description + Slider; live note
 range-slider|Cell description + Slider(range); live note
-rate|Cell + Rate
+rate|Cell note + Rate
 segmented|Cell description + Segmented
 upload|Cell + Upload(autoUpload=false)
 readonly|Cell + note

@@ -1,5 +1,8 @@
 {
     "cdp": {
+        "copy": "Copy",
+        "reveal": "Show",
+        "hide": "Hide",
         "readOnly": "Read only",
         "draftDiscarded": "Draft discarded",
         "saved": "Saved",

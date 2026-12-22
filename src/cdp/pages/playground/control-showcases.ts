@@ -59,6 +59,7 @@ function bind<T>(initial: T, traits?: Pick<WidgetBinding<T>, 'readonly' | 'avail
 }
 
 const read = <T>(value: T) => ({ read: () => value })
+export const rejectedClipboardSample = 'cdp-clipboard-denied'
 const bounds = { min: 0, max: 100 }
 const calendarBounds = { minDate: new Date(2026, 11, 8), maxDate: new Date(2026, 11, 20) }
 const dateBounds = { start: '2026/12/08', end: '2026/12/20' }
@@ -176,7 +177,7 @@ export const widgetShowcases = {
         ]),
         group('disabled', 'Disabled', [row('disabled', { disabled: true })]),
     ]),
-    'copy-text': widget('copy-text', 'Copyable text', 'Copies the value through a local clipboard adapter and shows feedback.', false, ({ group, row, message }) => [group('available', 'Available', [row()]), group('empty', 'Empty', [row('empty', { label: message('Empty text'), binding: read('') })]), group('disabled', 'Disabled', [row('disabled', { disabled: true })])]),
+    'copy-text': widget('copy-text', 'Copyable text', 'Copies the value through a local clipboard adapter and shows feedback.', false, ({ group, row, message }) => [group('available', 'Available', [row(), row('long', { binding: read('$' + 'event-id_'.repeat(20)) })]), group('empty', 'Empty', [row('empty', { label: message('Empty text'), binding: read('') })]), group('disabled', 'Disabled', [row('disabled', { disabled: true })]), group('failure', 'Failure', [row('rejected', { label: message('Copy failure example'), binding: read(rejectedClipboardSample) })])]),
     secret: widget('secret', 'Secret text', 'Masks the value until you choose to reveal it.', true, ({ group, row, message }) => [group('concealed', 'Concealed', [row()]), group('empty', 'Empty', [row('empty', { label: message('Empty secret') }, { empty: true })]), group('disabled', 'Disabled', [row('disabled', { disabled: true })])]),
     status: widget('status', 'Status', 'Pairs a semantic Badge with readable status text.', false, ({ group, row, message, translate }) => [
         group(
@@ -209,7 +210,7 @@ export const widgetShowcases = {
             }),
         ]),
     ]),
-    avatar: widget('avatar', 'Avatar', 'Compares leading and trailing images and fallback initials.', false, ({ group, row, message }) => [group('image', 'Image', [row('image', { binding: read(avatar) }), row('right', { label: message('Avatar on the right'), avatarPosition: 'right', binding: read(avatar) })]), group('fallback', 'Fallback', [row(), row('broken', { label: message('Broken local avatar image'), binding: read({ src: 'data:image/png;base64,AAAA', fallback: 'B' }) })]), group('badge', 'Avatar badge', [row('overflow', { label: message('Overflow count'), binding: read(avatar), badge: { placement: 'avatar', count: 125, maxCount: 99 } }), row('zero', { label: message('Zero count'), badge: { placement: 'avatar', count: 0, showZero: true } })])]),
+    avatar: widget('avatar', 'Avatar', 'Compares leading and trailing images and fallback initials.', false, ({ group, row, message }) => [group('image', 'Image', [row('image', { binding: read(avatar) }), row('right', { label: message('Avatar on the right'), avatarPosition: 'right', binding: read(avatar) }), row('icon', { label: message('Avatar with a leading icon'), icon: 'user', binding: read(avatar) })]), group('fallback', 'Fallback', [row(), row('broken', { label: message('Broken local avatar image'), binding: read({ src: 'data:image/png;base64,AAAA', fallback: 'B' }) })]), group('badge', 'Avatar badge', [row('overflow', { label: message('Overflow count'), binding: read(avatar), badge: { placement: 'avatar', count: 125, maxCount: 99 } }), row('zero', { label: message('Zero count'), badge: { placement: 'avatar', count: 0, showZero: true } })])]),
     text: widget('text', 'Text input', 'Edits text in a native Dialog. Confirm applies the draft and Cancel discards it.', true, (demo) => {
         const { group, row, message, translate } = demo
         return [group('default', 'Default', [row(), row('with-editor-description', { label: message('Text with description'), editor: { description: message('Editor description') } })]), group('empty', 'Empty', [row('empty', { label: message('Empty text') }, { empty: true })]), group('validation', 'Validation', [row('validation', { editor: { maxLength: 16, validate: (value) => (value.trim().length < 2 ? translate('Enter at least two characters') : undefined) } })]), group('disabled', 'Disabled', [row('disabled', { disabled: true })]), group('readonly', 'Read-only', [row('readonly', {}, { readonly: true })]), group('retry', 'Failure and retry', [row('retry', { description: message('The local save fails once. Confirm again to retry the same draft.') }, { write: onceRejected(demo, 'Example write failed') })])]
@@ -218,16 +219,44 @@ export const widgetShowcases = {
     password: widget('password', 'Password', 'Uses a masked Dialog input with explicit permission to reveal the draft.', true, ({ group, row, translate }) => [group('reveal', 'Reveal permitted', [row('', { binding: bind('demo-password'), editor: { allowReveal: true } })]), group('concealed', 'Reveal prohibited', [row('concealed', { binding: bind('demo-password') })]), group('validation', 'Validation', [row('validation', { editor: { validate: (value) => (value.length < 6 ? translate('Enter at least six characters') : undefined) } })]), group('disabled', 'Disabled', [row('disabled', { binding: bind('demo-password'), editor: { allowReveal: true }, disabled: true })]), group('readonly', 'Read-only', [row('readonly', { binding: bind('demo-password', { readonly: true }), editor: { allowReveal: true } })])]),
     number: widget('number', 'Number input', 'Validates numbers before committing the Dialog draft.', true, ({ group, row, message }) => [group('default', 'Default', [row()]), group('empty', 'Empty', [row('empty', { label: message('Empty number') }, { empty: true })]), group('validation', 'Bounds', [row('bounded', { min: 6, max: 10, binding: bind<number | null>(8), editor: { description: message('Enter a number from 6 to 10.') } })]), group('disabled', 'Disabled', [row('disabled', { disabled: true })]), group('readonly', 'Read-only', [row('readonly', {}, { readonly: true })])]),
     stepper: widget('stepper', 'Stepper', 'Changes a number with increment and decrement controls.', true, ({ group, row, message }) => [group('default', 'Default', [row()]), group('bounds', 'Boundary values', [row('minimum', { label: message('Minimum'), binding: bind(0) }), row('maximum', { label: message('Maximum'), binding: bind(10) })]), group('step', 'Step', [row('step', { step: 2, description: message('Each step changes the value by two.') })]), group('disabled', 'Disabled', [row('disabled', { disabled: true })])]),
-    switch: widget('switch', 'Switch', 'Toggles a boolean value directly in the Cell.', true, ({ group, row, message }) => {
-        const example = (suffix: string, value: boolean, disabled = false, readonly = false) =>
-            row(suffix, {
-                label: message(value ? 'Switch on' : 'Switch off'),
-                binding: bind(value, { readonly }),
-                disabled,
-            })
-        return [group('default', 'Default', [example('', true), example('off', false)]), group('disabled', 'Disabled', [example('disabled', true, true), example('disabled-off', false, true)]), group('readonly', 'Read-only', [example('readonly', true, false, true), example('readonly-off', false, false, true)])]
+    switch: widget('switch', 'Switch', 'Toggles a boolean value directly in the Cell.', true, ({ group, row, message, translate, lifetime }) => {
+        const reminder = message('Message reminders')
+        const preview = message('Notification previews')
+        const pending = (value: boolean): WidgetBinding<boolean> => ({
+            read: () => value,
+            write(_next, signal) {
+                const request = AbortSignal.any([signal, lifetime])
+                return new Promise((_resolve, reject) => {
+                    request.throwIfAborted()
+                    request.addEventListener('abort', () => reject(request.reason), { once: true })
+                })
+            },
+        })
+        let attempts = 0
+        const retry = bind(false)
+        return [
+            group('default', 'Basic switches', [row('', { label: reminder, binding: bind(true) }), row('off', { label: preview, binding: bind(false) })]),
+            group('description', 'Switch with a description', [row('described', { label: message('Do not disturb at night'), description: message('Mute only during scheduled hours'), binding: bind(false) })]),
+            group('pending', 'Loading switches', [row('pending', { label: reminder, binding: pending(true) }), row('pending-off', { label: preview, binding: pending(false) })]),
+            group('disabled', 'Disabled', [
+                row('disabled', { label: reminder, binding: bind(true), disabled: true, disabledReason: message('Managed by your administrator') }),
+                row('disabled-off', { label: preview, binding: bind(false), disabled: true, disabledReason: message('Managed by your administrator') }),
+            ]),
+            group('readonly', 'Read-only', [row('readonly', { label: reminder, binding: bind(true, { readonly: true }) }), row('readonly-off', { label: preview, binding: bind(false, { readonly: true }) })]),
+            group('retry', 'Save failure and retry', [row('retry', {
+                label: reminder,
+                description: message('The first save fails. Toggle again to retry.'),
+                binding: {
+                    read: retry.read,
+                    write(next, signal) {
+                        if (attempts++ === 0) return { ok: false, error: translate('Example write failed') }
+                        return retry.write!(next, signal)
+                    },
+                },
+            })]),
+        ]
     }),
-    checkbox: widget('checkbox', 'Checkbox', 'Toggles a boolean with a square Checkbox.', true, ({ group, row, message }) => [group('default', 'Default', [row('checked', { label: message('Checked'), binding: bind(true) }), row('', { label: message('Unchecked') })]), group('disabled', 'Disabled', [row('disabled', { binding: bind(true), disabled: true })]), group('readonly', 'Read-only', [row('readonly', {}, { readonly: true })])]),
+    checkbox: widget('checkbox', 'Checkbox', 'Toggles a boolean with a square Checkbox.', true, ({ group, row, message }) => [group('default', 'Default', [row('checked', { label: message('Checked'), binding: bind(true) }), row('', { label: message('Unchecked') })]), group('description', 'With description', [row('described', { description: message('Example description') })]), group('disabled', 'Disabled', [row('disabled', { binding: bind(true), disabled: true })]), group('readonly', 'Read-only', [row('readonly', {}, { readonly: true })])]),
     'radio-group': widget('radio-group', 'Radio group', 'Chooses one circular option. Confirm saves the choice and Cancel restores it.', true, ({ group, row, message }) => [group('default', 'Default', [row()]), group('empty', 'Unselected', [row('unselected', { label: message('No radio option selected'), binding: bind<Scalar>('') })]), group('disabled', 'Disabled group', [row('disabled', { disabled: true })])]),
     'checkbox-group': widget('checkbox-group', 'Checkbox group', 'Stages multiple square Checkbox choices before confirmation.', true, ({ group, row, message }) => [group('default', 'Partial selection', [row()]), group('empty', 'Empty', [row('empty', {}, { empty: true })]), group('multiple', 'Multiple selection', [row('multiple', { label: message('Multiple choices'), binding: bind<Scalar[]>(['automatic', 'manual']) })]), group('disabled', 'Disabled group', [row('disabled', { disabled: true })])]),
     'action-sheet': widget('action-sheet', 'Action sheet', 'Selecting a sheet option commits its value immediately.', true, ({ group, row }) => [group('default', 'Selection', [row()]), group('disabled', 'Disabled', [row('disabled', { disabled: true })])]),

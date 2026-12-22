@@ -1,5 +1,7 @@
 # WeMatrix CDP Unified UI Composition & Playground Demo SPEC
 
+> The current Card Cell SPEC supersedes conflicting layout and slot choices in §§2–4 and the directory rules in §5. Retain the remaining contracts and gates. [Card Cell Refactor SPEC](WeMatrix-CDP-TDesign-Mobile-Card-Cell-Refactor-SPEC.md)
+
 -   ID: `WM-CDP-UCPD-SPEC`
 -   Version: 1.0
 -   Scope: production Widget composition, TDesign Mobile Vue

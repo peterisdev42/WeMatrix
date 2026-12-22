@@ -1,16 +1,17 @@
 <template>
-    <CdpPage :key="example.key" :config="config" :adapters="adapters" />
+    <CdpPage ref="cdp" :key="example.key" :config="config" :adapters="adapters" />
 </template>
 
 <script setup lang="ts">
-import { computed, onUnmounted, ref, shallowRef, watch } from 'vue'
+import { computed, provide, ref, shallowRef, useTemplateRef, watch, watchPostEffect, onUnmounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { CdpPage, type PageAdapters } from '@/cdp'
+import { catalogExpansion, CdpPage, type PageAdapters } from '@/cdp'
 import { locale, setLocale, t } from '@/i18n'
 import { showToast } from '@/feedback'
 import { useNavigation } from '@/router/navigation'
 import { playgroundPage } from './fixtures'
-import { canonicalPlaygroundRoute, parentPlaygroundRoute, playgroundLocation } from './catalog'
+import { rejectedClipboardSample } from './control-showcases'
+import { canonicalPlaygroundRoute, directoryCategories, legacyDirectoryGroup, parentPlaygroundRoute, playgroundLocation } from './catalog'
 import { createStateSession } from './state-session'
 import { readPreviewTheme, setPreviewTheme } from './theme-preview'
 
@@ -51,6 +52,16 @@ function clearMockState() {
 function queryValue(value: unknown) {
     return typeof value === 'string' ? value : ''
 }
+const directoryStateKey = 'wematrix.cdp.directory'
+const initialDirectoryGroups = sessionStorage.getItem(directoryStateKey)?.split(',') ?? [directoryCategories[0]?.id ?? 'information']
+const expanded = shallowRef(new Set(initialDirectoryGroups))
+function expand(id: string, open: boolean) {
+    const next = new Set(expanded.value)
+    if (open) next.add(id)
+    else next.delete(id)
+    expanded.value = next
+    sessionStorage.setItem(directoryStateKey, [...next].join(','))
+}
 const routeSection = computed(() => queryValue(current.query.section))
 const routeExample = computed(() => queryValue(current.query.control) || queryValue(current.query.scenario))
 const canonical = computed(() => canonicalPlaygroundRoute(routeSection.value, routeExample.value))
@@ -58,6 +69,8 @@ watch(
     () => current.fullPath,
     () => {
         if (current.name !== 'widget-gallery') return
+        const group = legacyDirectoryGroup(routeSection.value, routeExample.value)
+        if (group) expand(group, true)
         const { section, scenario } = canonical.value
         const target = playgroundLocation(section, scenario)
         if (navigation.router.resolve(target).fullPath !== current.fullPath) void navigation.router.replace(target)
@@ -76,6 +89,11 @@ watch(
 const navbarPreview = ref(false)
 const section = computed(() => (navbarPreview.value ? 'navbar' : canonical.value.section))
 const navbarScenario = ref<string>()
+provide(catalogExpansion, {
+    enabled: () => !section.value,
+    expanded: (id) => expanded.value.has(id),
+    change: expand,
+})
 const scenario = computed(() => navbarScenario.value ?? canonical.value.scenario)
 const example = computed(() => ({ key: current.fullPath + ':' + generation.value, section: section.value, scenario: scenario.value }))
 const config = computed(() =>
@@ -103,6 +121,13 @@ const config = computed(() =>
         },
     ),
 )
+const page = useTemplateRef('cdp')
+watchPostEffect(() => {
+    if (example.value.section !== 'control' || example.value.scenario !== 'switch') return
+    const root: unknown = page.value?.$el
+    if (!(root instanceof HTMLElement)) return
+    for (const control of root.querySelectorAll<HTMLElement>('[data-cdp-block="switch-pending"] [role="switch"]')) control.click()
+})
 function reset() {
     clearMockState()
     generation.value++
@@ -146,6 +171,12 @@ const adapters: PageAdapters = {
                 navigation.backToParent(playgroundLocation('list'))
             } else if (section.value) {
                 const parent = parentPlaygroundRoute(section.value, scenario.value)
+                if (!parent.section) {
+                    const id = section.value === 'control'
+                        ? directoryCategories.find(({ kinds }) => kinds.some((kind) => kind === scenario.value))?.id
+                        : section.value === 'field' ? 'fields' : 'shared'
+                    if (id) expand(id, true)
+                }
                 await navigation.router.replace(playgroundLocation(parent.section, parent.scenario))
             } else {
                 navigation.backTo(fallback ?? { name: 'setting', params: { category: 'debug' } })
@@ -154,7 +185,7 @@ const adapters: PageAdapters = {
     },
     translate: (key) => t(key),
     get scroll(): NonNullable<PageAdapters['scroll']> {
-        const key = 'cdp:' + identity.value
+        const key = 'cdp:' + (canonical.value.section ? identity.value : '/setting/debug/widgets')
         const entry = navigation.getEntryState()
         return {
             read: () => Number(entry?.get(key)) || 0,
@@ -164,7 +195,9 @@ const adapters: PageAdapters = {
         }
     },
     browser: {
-        copy: async () => undefined,
+        copy: async (value) => {
+            if (value === rejectedClipboardSample) throw new Error(translatePlayground('Example copy failed'))
+        },
         open: async (url) => {
             if (url.hash === '#mock-rejected') throw new Error(translatePlayground('Example link failed'))
             showToast(translatePlayground('Example link captured'), 'success', 1400)

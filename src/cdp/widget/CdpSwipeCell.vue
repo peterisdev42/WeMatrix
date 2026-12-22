@@ -23,7 +23,8 @@ const props = defineProps<{ id: string; actions: readonly ActionOption[]; equiva
 const emit = defineEmits<{ action: [option: ActionOption] }>()
 const runtime = useRuntime()
 const active = useSwipeGroup()
-const open = computed(() => active.value === props.id)
+const identity = Symbol(props.id)
+const open = computed(() => active.value === identity)
 const optionDisabled = (action: ActionOption) => resolveValue(action.disabled ?? false)
 const options = computed(() => props.actions.filter((action) => runtime.actionAvailable(action.actionId)))
 const swipeEnabled = computed(() => !props.disabled && options.value.some((action) => !optionDisabled(action)))
@@ -41,7 +42,7 @@ function change(value?: string) {
         close()
         return
     }
-    active.value = props.id
+    active.value = identity
     if (canceled) void nextTick(close)
 }
 function cancel() {
