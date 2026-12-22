@@ -167,6 +167,9 @@ async function commit() {
 </script>
 
 <style scoped>
+:global(.cdp-text-dialog) {
+    text-align: start;
+}
 :global(.cdp-text-dialog__card .t-cell-group--card) {
     margin-inline: 0;
 }

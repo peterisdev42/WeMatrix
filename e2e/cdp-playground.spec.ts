@@ -91,6 +91,7 @@ test('retains the debug entry, inline directory, canonical links and Back', asyn
     await expect(category).toHaveAttribute('aria-expanded', 'true')
     await expect(page).toHaveURL(root)
     expect(await page.evaluate(() => history.length)).toBe(historyLength)
+    await expect.poll(() => page.locator('[data-cdp-block="text-editors"] .t-collapse-panel__body').evaluate((panel) => panel.clientHeight)).toBeGreaterThan(100)
     await testInfo.attach('directory-expanded', { body: await page.screenshot(), contentType: 'image/png' })
     await page.getByRole('button', { name: 'Tag', exact: true }).click()
     await expect(page).toHaveURL(/section=control&control=tag$/)
@@ -290,7 +291,10 @@ test('demonstrates Input cancel, invalid numbers and shared write failure with p
     await input.fill('11')
     await confirm.click()
     await expect(dialog.getByRole('alert')).toBeVisible()
-    await expect(dialog.locator('[role=alert] + form .t-cell .t-input')).toBeVisible()
+    const invalidField = dialog.locator('form .t-cell-group--card .t-form__item')
+    await expect(invalidField.getByRole('alert')).toHaveCount(1)
+    await expect(invalidField.locator('.t-cell .t-input')).toBeVisible()
+    await expect(input).toHaveAccessibleDescription('Enter a valid number')
     await expect(input).toBeFocused()
     await input.fill('9')
     await confirm.click()
@@ -307,6 +311,7 @@ test('demonstrates Input cancel, invalid numbers and shared write failure with p
     await expect(dialog.getByRole('alert')).toHaveText('Example write failed')
     await expect(input).toHaveValue('Unsaved draft')
     await expect(dialog.locator('[role=alert] + form .t-cell .t-input')).toBeVisible()
+    await expect(input).toHaveAccessibleDescription('Example write failed')
     await confirm.click()
     await expect(failed.locator('.t-cell__note')).toHaveText('Unsaved draft')
     await expect(page.getByTestId('binding-write-count').locator('.t-cell__note')).toHaveText('1')
@@ -2554,7 +2559,15 @@ test('shows six native Switch groups and preserves independent values across pen
     await expect(switches[9]).toHaveAttribute('aria-checked', 'false')
     await expect(switches[0]).toHaveAttribute('aria-checked', 'true')
     await expect(switches[1]).toHaveAttribute('aria-checked', 'false')
-    await testInfo.attach('switch-static-groups', { body: await page.locator('.cdp-list').screenshot(), contentType: 'image/png' })
+    await expect(page.locator('.t-toast:visible')).toHaveCount(0)
+    const viewport = page.locator('.cdp-content')
+    await viewport.evaluate((element) => { element.scrollTop = 0 })
+    await testInfo.attach('switch-390x844', { body: await page.screenshot(), contentType: 'image/png' })
+    const contentHeight = await viewport.evaluate((element) => element.scrollHeight)
+    const navHeight = await page.locator('.cdp-navbar').evaluate((element) => element.clientHeight)
+    await page.setViewportSize({ width: 390, height: contentHeight + navHeight })
+    await expect(switches[9]).toBeInViewport()
+    await testInfo.attach('switch-static-groups', { body: await page.screenshot(), contentType: 'image/png' })
 })
 
 test('submits and validates isolated FormField drafts and restores them on reset', async ({ page }, testInfo) => {
@@ -2810,9 +2823,11 @@ async function expectCardCells(page: Page) {
             if (!group?.classList.contains('t-cell-group--card')) return [`${id}: missing native Card`]
             if (group.parentElement?.closest('.t-cell-group')) return [`${id}: nested CellGroup`]
             if (!cell.getClientRects().length) return []
-            const rect = cell.getBoundingClientRect()
+            const swipe = cell.closest('.t-swipe-cell:has(.cdp-swipe-actions:not([inert]))')
+            const rect = (swipe ?? cell).getBoundingClientRect()
             const card = group.getBoundingClientRect()
-            if (rect.left < card.left - 1 || rect.right > card.right + 1) return [`${id}: Cell outside Card`]
+            if (swipe && getComputedStyle(group).overflowX !== 'hidden') return [id + ': open SwipeCell is not clipped by its Card']
+            if (rect.left < card.left - 1 || rect.right > card.right + 1) return [id + ': Cell outside Card']
             const title = cell.querySelector('.t-cell__title')?.getBoundingClientRect()
             const note = cell.querySelector('.t-cell__note')?.getBoundingClientRect()
             const right = cell.querySelector('.t-cell__right')?.getBoundingClientRect()
@@ -2866,6 +2881,7 @@ test('captures editor and disclosure Cards at narrow and wide viewports', async 
     const disclosure = page.getByTestId('cdp-readonly-collapse').getByRole('button')
     await disclosure.press('Enter')
     await expect(disclosure).toHaveAttribute('aria-expanded', 'true')
+    await expect.poll(() => page.getByTestId('cdp-readonly-collapse').locator('.t-collapse-panel__body').evaluate((panel) => panel.clientHeight)).toBeGreaterThan(20)
     await photo('320-readonly-collapse')
     await showcase(page, 'control', 'text')
     await page.getByTestId('cdp-text-with-editor-description').getByRole('button').click()
@@ -2886,7 +2902,12 @@ test('captures editor and disclosure Cards at narrow and wide viewports', async 
     await photo('430-picker-multiple')
     await showcase(page, 'control', 'swipe-avatar')
     await swipeLeft(page.getByTestId('cdp-swipe-avatar').locator('.t-swipe-cell'), 'touchend')
-    await expect(page.getByTestId('cdp-swipe-avatar').locator('.cdp-swipe-actions')).not.toHaveAttribute('inert', '')
+    const swipeAction = page.getByTestId('cdp-swipe-avatar').getByRole('button', { name: 'Run example action' })
+    await expect.poll(() => swipeAction.evaluate((button) => {
+        const card = button.closest('.t-cell-group--card')?.getBoundingClientRect()
+        const rect = button.getBoundingClientRect()
+        return Boolean(card && rect.right <= card.right + 1 && rect.left >= card.left - 1)
+    })).toBe(true)
     await photo('430-swipe-avatar-open')
     await showcase(page, 'control', 'avatar')
     const avatar = page.getByTestId('cdp-avatar-icon')
@@ -2919,7 +2940,7 @@ test('captures editor and disclosure Cards at narrow and wide viewports', async 
     await page.getByRole('button', { name: 'Back', exact: true }).click()
     await page.getByRole('button', { name: 'Cell Layout', exact: true }).click()
     await page.evaluate(() => {
-        for (const node of document.querySelectorAll<HTMLElement>('.t-cell__title-text, .t-cell__description')) {
+        for (const node of document.querySelectorAll<HTMLElement>('.t-cell__title-text, .t-cell__description, .t-cell__note')) {
             node.style.fontSize = Number.parseFloat(getComputedStyle(node).fontSize) * 2 + 'px'
             node.style.lineHeight = '1.3'
         }

@@ -1,5 +1,7 @@
 {
     "playground": {
+        "failure": "失败",
+        "with-description": "带说明",
         "avatar-with-a-leading-icon": "带前置图标的头像",
         "text-editors": "文本编辑",
         "date-and-time": "日期与时间",

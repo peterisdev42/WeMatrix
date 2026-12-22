@@ -149,9 +149,11 @@ function key(event: KeyboardEvent) {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
-.cdp-cell :deep(.t-cell__title),
+.cdp-cell :deep(.t-cell__title) {
+    min-width: min(25%, 5em);
+}
 .cdp-cell :deep(.t-cell__note) {
-    min-width: 0;
+    min-width: min(20%, 4.5em);
 }
 .cdp-cell :deep(.t-cell__right) {
     flex-shrink: 0;
