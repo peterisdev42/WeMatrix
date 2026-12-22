@@ -39,6 +39,8 @@ type Category = keyof typeof settingsCategories
 
 export function homeSettings(matrix: Store): PageConfig {
     const [debugLabel, debugIcon] = settingsCategories.debug
+    // The account, ordinary settings, and Debug are separate groups with no headings.
+    const untitled = () => ''
     const links = (['general', 'notifications', 'privacy', 'about'] as const).map((category): WidgetConfig<'navigation'> => {
         const [labelKey, icon] = settingsCategories[category]
         return { id: category, kind: 'navigation', labelKey, icon, target: route(category) }
@@ -47,22 +49,16 @@ export function homeSettings(matrix: Store): PageConfig {
         id: 'settings-home',
         navbar: { title: tr('navigation.me'), back: false },
         blocks: [
-            {
-                kind: 'static',
+            group('account', untitled, [{
                 id: 'account',
-                widgets: [
-                    {
-                        id: 'account',
-                        kind: 'navigation',
-                        label: () => matrix.profileName,
-                        description: () => matrix.session?.user_id ?? '',
-                        target: { name: 'setting', params: { category: 'account' } },
-                        accountAvatar: () => ({ fallback: matrix.profileName.charAt(0).toUpperCase() }),
-                    },
-                ],
-            },
-            { kind: 'static', id: 'settings', widgets: links },
-            { kind: 'static', id: 'debug', widgets: [{ id: 'debug', kind: 'navigation', labelKey: debugLabel, icon: debugIcon, target: route('debug') }] },
+                kind: 'navigation',
+                label: () => matrix.profileName,
+                description: () => matrix.session?.user_id ?? '',
+                target: { name: 'setting', params: { category: 'account' } },
+                accountAvatar: () => ({ fallback: matrix.profileName.charAt(0).toUpperCase() }),
+            }]),
+            group('settings', untitled, links),
+            group('debug', untitled, [{ id: 'debug', kind: 'navigation', labelKey: debugLabel, icon: debugIcon, target: route('debug') }]),
         ],
     }
 }
