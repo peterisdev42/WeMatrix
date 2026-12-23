@@ -1,0 +1,763 @@
+{
+  "route": "#/r10?member=alice&layer=remove",
+  "viewport": [
+    320,
+    568
+  ],
+  "rows": [
+    {
+      "id": "",
+      "cls": "t-button t-button--size-medium t-button--text t-button--default t-button--square",
+      "tag": "BUTTON",
+      "role": null,
+      "name": "Back",
+      "checked": null,
+      "busy": null,
+      "disabled": false,
+      "range": [
+        22,
+        14,
+        20,
+        20
+      ],
+      "txt": "",
+      "box": [
+        12,
+        4,
+        40,
+        40
+      ],
+      "scroll": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "hit": "t-overlay t-overlay--active t-popup-zIndex",
+      "containsHit": false,
+      "style": {
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "32px",
+        "weight": "600",
+        "height": "48px",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(255, 255, 255, 0.9)",
+        "shadow": "none",
+        "align": "center"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell-group t-cell-group--card",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        16,
+        48,
+        288,
+        120
+      ],
+      "txt": "Member roleRoom admin",
+      "box": [
+        16,
+        48,
+        288,
+        120
+      ],
+      "scroll": [
+        288,
+        288,
+        120,
+        120
+      ],
+      "hit": "t-overlay t-overlay--active t-popup-zIndex",
+      "containsHit": false,
+      "style": {
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "height": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(255, 255, 255, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        32,
+        64,
+        256,
+        88
+      ],
+      "txt": "Member roleRoom admin",
+      "box": [
+        16,
+        48,
+        288,
+        120
+      ],
+      "scroll": [
+        288,
+        288,
+        120,
+        120
+      ],
+      "hit": "t-overlay t-overlay--active t-popup-zIndex",
+      "containsHit": false,
+      "style": {
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "height": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgb(36, 36, 36)",
+        "pad": "16px",
+        "opacity": "1",
+        "outline": "3px none rgba(255, 255, 255, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell__title",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        32,
+        64,
+        187.91,
+        48
+      ],
+      "txt": "Member role",
+      "box": [
+        32,
+        64,
+        128.22,
+        88
+      ],
+      "scroll": [
+        128,
+        128,
+        88,
+        88
+      ],
+      "hit": "t-overlay t-overlay--active t-popup-zIndex",
+      "containsHit": false,
+      "style": {
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "height": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(255, 255, 255, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell__title-text",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        32,
+        65,
+        187.91,
+        45
+      ],
+      "txt": "Member role",
+      "box": [
+        32,
+        64,
+        128.22,
+        48
+      ],
+      "scroll": [
+        128,
+        188,
+        48,
+        48
+      ],
+      "hit": "t-overlay t-overlay--active t-popup-zIndex",
+      "containsHit": false,
+      "style": {
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "32px",
+        "weight": "400",
+        "height": "48px",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(255, 255, 255, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell__note",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        176.22,
+        66,
+        78.83,
+        84
+      ],
+      "txt": "Room admin",
+      "box": [
+        176.22,
+        64,
+        111.78,
+        88
+      ],
+      "scroll": [
+        112,
+        112,
+        88,
+        88
+      ],
+      "hit": "t-overlay t-overlay--active t-popup-zIndex",
+      "containsHit": false,
+      "style": {
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "28px",
+        "weight": "400",
+        "height": "44px",
+        "color": "rgba(255, 255, 255, 0.35)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(255, 255, 255, 0.35)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell-group t-cell-group--card",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        16,
+        168,
+        288,
+        80
+      ],
+      "txt": "Remove member",
+      "box": [
+        16,
+        168,
+        288,
+        80
+      ],
+      "scroll": [
+        288,
+        288,
+        80,
+        80
+      ],
+      "hit": "t-dialog__content",
+      "containsHit": false,
+      "style": {
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "height": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(255, 255, 255, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell remove-cell",
+      "tag": "DIV",
+      "role": "button",
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        32,
+        184,
+        250.03,
+        48
+      ],
+      "txt": "Remove member",
+      "box": [
+        16,
+        168,
+        288,
+        80
+      ],
+      "scroll": [
+        288,
+        288,
+        80,
+        80
+      ],
+      "hit": "t-dialog__content",
+      "containsHit": false,
+      "style": {
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "height": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgb(36, 36, 36)",
+        "pad": "16px",
+        "opacity": "1",
+        "outline": "3px none rgba(255, 255, 255, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell__title",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        32,
+        184,
+        250.03,
+        48
+      ],
+      "txt": "Remove member",
+      "box": [
+        32,
+        184,
+        240,
+        48
+      ],
+      "scroll": [
+        240,
+        240,
+        48,
+        48
+      ],
+      "hit": "t-dialog__content",
+      "containsHit": false,
+      "style": {
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "height": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(255, 255, 255, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell__title-text",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        32,
+        185,
+        250.03,
+        45
+      ],
+      "txt": "Remove member",
+      "box": [
+        32,
+        184,
+        240,
+        48
+      ],
+      "scroll": [
+        240,
+        250,
+        48,
+        48
+      ],
+      "hit": "t-dialog__content",
+      "containsHit": false,
+      "style": {
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "32px",
+        "weight": "400",
+        "height": "48px",
+        "color": "rgb(198, 71, 81)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgb(198, 71, 81)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-dialog__wrapper reference-layer reference-dialog t-popup t-popup--center",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        16,
+        126,
+        288,
+        316
+      ],
+      "txt": "Remove AliceThis member will lose access to the room.CancelRemove",
+      "box": [
+        16,
+        126,
+        288,
+        316
+      ],
+      "scroll": [
+        288,
+        288,
+        316,
+        316
+      ],
+      "hit": "t-toast__text t-toast__text--row",
+      "containsHit": false,
+      "style": {
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "height": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgb(36, 36, 36)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(255, 255, 255, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-dialog reference-layer reference-dialog",
+      "tag": "DIV",
+      "role": "dialog",
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        16,
+        126,
+        288,
+        316
+      ],
+      "txt": "Remove AliceThis member will lose access to the room.CancelRemove",
+      "box": [
+        16,
+        126,
+        288,
+        316
+      ],
+      "scroll": [
+        288,
+        288,
+        316,
+        316
+      ],
+      "hit": "t-toast__text t-toast__text--row",
+      "containsHit": false,
+      "style": {
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "height": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgb(36, 36, 36)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(255, 255, 255, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-dialog__body",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        40,
+        210,
+        240,
+        144
+      ],
+      "txt": "This member will lose access to the room.",
+      "box": [
+        40,
+        210,
+        240,
+        144
+      ],
+      "scroll": [
+        240,
+        240,
+        144,
+        144
+      ],
+      "hit": "t-toast__text t-toast__text--row",
+      "containsHit": false,
+      "style": {
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "32px",
+        "weight": "400",
+        "height": "48px",
+        "color": "rgba(255, 255, 255, 0.55)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(255, 255, 255, 0.55)",
+        "shadow": "none",
+        "align": "center"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-dialog__footer",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        40,
+        375,
+        244.14,
+        45
+      ],
+      "txt": "CancelRemove",
+      "box": [
+        16,
+        354,
+        288,
+        88
+      ],
+      "scroll": [
+        288,
+        288,
+        88,
+        88
+      ],
+      "hit": "t-dialog__footer",
+      "containsHit": true,
+      "style": {
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "height": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "24px",
+        "opacity": "1",
+        "outline": "3px none rgba(255, 255, 255, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-button t-button--size-medium t-button--base t-button--light t-button--rectangle t-dialog__button t-dialog__button--horizontal",
+      "tag": "BUTTON",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "disabled": false,
+      "range": [
+        44.73,
+        374,
+        104.55,
+        48
+      ],
+      "txt": "Cancel",
+      "box": [
+        40,
+        378,
+        114,
+        40
+      ],
+      "scroll": [
+        114,
+        125,
+        40,
+        45
+      ],
+      "hit": "t-button t-button--size-medium t-button--base t-button--light t-button--rectangle t-dialog__button t-dialog__button--horizontal",
+      "containsHit": true,
+      "style": {
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "32px",
+        "weight": "600",
+        "height": "48px",
+        "color": "rgb(69, 130, 230)",
+        "bg": "rgb(27, 47, 81)",
+        "pad": "1px 16px",
+        "opacity": "1",
+        "outline": "3px none rgb(69, 130, 230)",
+        "shadow": "none",
+        "align": "center"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-button t-button--size-medium t-button--base t-button--danger t-button--rectangle t-dialog__button t-dialog__button--horizontal",
+      "tag": "BUTTON",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "disabled": false,
+      "range": [
+        161.86,
+        374,
+        122.28,
+        48
+      ],
+      "txt": "Remove",
+      "box": [
+        166,
+        378,
+        114,
+        40
+      ],
+      "scroll": [
+        114,
+        134,
+        40,
+        45
+      ],
+      "hit": "t-button t-button--size-medium t-button--base t-button--danger t-button--rectangle t-dialog__button t-dialog__button--horizontal",
+      "containsHit": true,
+      "style": {
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "32px",
+        "weight": "600",
+        "height": "48px",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgb(198, 71, 81)",
+        "pad": "1px 16px",
+        "opacity": "1",
+        "outline": "3px none rgba(255, 255, 255, 0.9)",
+        "shadow": "none",
+        "align": "center"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-toast t-toast__content t-toast__icon t-toast--row t-toast__content--row",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        38,
+        262,
+        437.5,
+        44
+      ],
+      "txt": "Something went wrong. Try again",
+      "box": [
+        16,
+        248,
+        288,
+        72
+      ],
+      "scroll": [
+        288,
+        288,
+        72,
+        72
+      ],
+      "hit": "t-toast__text t-toast__text--row",
+      "containsHit": true,
+      "style": {
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "28px",
+        "weight": "400",
+        "height": "44px",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0.4)",
+        "pad": "14px 22px",
+        "opacity": "1",
+        "outline": "3px none rgba(255, 255, 255, 0.9)",
+        "shadow": "none",
+        "align": "left"
+      }
+    }
+  ],
+  "log": [
+    {
+      "event": "member.navigate",
+      "value": "alice"
+    },
+    {
+      "event": "request",
+      "id": 1,
+      "action": "remove-member",
+      "value": "alice"
+    },
+    {
+      "event": "network",
+      "action": "remove-member"
+    },
+    {
+      "event": "toast",
+      "value": "Something went wrong. Try again"
+    }
+  ]
+}

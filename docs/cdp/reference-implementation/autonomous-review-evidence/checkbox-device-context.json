@@ -1,0 +1,314 @@
+{
+  "route": "#/r09?edit=devices",
+  "viewport": [
+    390,
+    844
+  ],
+  "rows": [
+    {
+      "id": "",
+      "cls": "t-button t-button--size-medium t-button--text t-button--default t-button--square",
+      "tag": "BUTTON",
+      "role": null,
+      "name": "返回",
+      "checked": null,
+      "busy": null,
+      "disabled": false,
+      "range": [
+        22,
+        14,
+        20,
+        20
+      ],
+      "txt": "",
+      "box": [
+        12,
+        4,
+        40,
+        40
+      ],
+      "scroll": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "hit": "t-button t-button--size-medium t-button--text t-button--default t-button--square",
+      "containsHit": true,
+      "style": {
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "16px",
+        "weight": "600",
+        "height": "24px",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(0, 0, 0, 0.9)",
+        "shadow": "none",
+        "align": "center"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-button t-button--size-medium t-button--text t-button--primary t-button--rectangle t-button--disabled",
+      "tag": "BUTTON",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": "false",
+      "disabled": true,
+      "range": [
+        330,
+        12,
+        32,
+        24
+      ],
+      "txt": "保存",
+      "box": [
+        314,
+        4,
+        64,
+        40
+      ],
+      "scroll": [
+        64,
+        64,
+        40,
+        40
+      ],
+      "hit": "t-button t-button--size-medium t-button--text t-button--primary t-button--rectangle t-button--disabled",
+      "containsHit": true,
+      "style": {
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "16px",
+        "weight": "600",
+        "height": "24px",
+        "color": "rgb(181, 199, 255)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "1px 16px",
+        "opacity": "1",
+        "outline": "3px none rgb(181, 199, 255)",
+        "shadow": "none",
+        "align": "center"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell-group t-cell-group--card",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        16,
+        48,
+        358,
+        56
+      ],
+      "txt": "同时通知其他设备",
+      "box": [
+        16,
+        48,
+        358,
+        56
+      ],
+      "scroll": [
+        358,
+        358,
+        56,
+        56
+      ],
+      "hit": "t-cell__title-text",
+      "containsHit": true,
+      "style": {
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "height": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(0, 0, 0, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell",
+      "tag": "DIV",
+      "role": "checkbox",
+      "name": null,
+      "checked": "true",
+      "busy": null,
+      "disabled": "false",
+      "range": [
+        32,
+        64,
+        326,
+        24
+      ],
+      "txt": "同时通知其他设备",
+      "box": [
+        16,
+        48,
+        358,
+        56
+      ],
+      "scroll": [
+        358,
+        358,
+        56,
+        56
+      ],
+      "hit": "t-cell__title-text",
+      "containsHit": true,
+      "style": {
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "height": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgb(255, 255, 255)",
+        "pad": "16px",
+        "opacity": "1",
+        "outline": "3px none rgba(0, 0, 0, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell__title",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        32,
+        64,
+        278,
+        24
+      ],
+      "txt": "同时通知其他设备",
+      "box": [
+        32,
+        64,
+        278,
+        24
+      ],
+      "scroll": [
+        278,
+        278,
+        24,
+        24
+      ],
+      "hit": "t-cell__title-text",
+      "containsHit": true,
+      "style": {
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "height": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(0, 0, 0, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell__title-text",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        32,
+        65,
+        128,
+        22
+      ],
+      "txt": "同时通知其他设备",
+      "box": [
+        32,
+        64,
+        278,
+        24
+      ],
+      "scroll": [
+        278,
+        278,
+        24,
+        24
+      ],
+      "hit": "t-cell__title-text",
+      "containsHit": true,
+      "style": {
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "16px",
+        "weight": "400",
+        "height": "24px",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(0, 0, 0, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell__right t-cell__right--middle",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        326,
+        64,
+        32,
+        24
+      ],
+      "txt": "",
+      "box": [
+        326,
+        64,
+        32,
+        24
+      ],
+      "scroll": [
+        32,
+        32,
+        24,
+        24
+      ],
+      "hit": "t-cell__right-icon",
+      "containsHit": true,
+      "style": {
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "height": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(0, 0, 0, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    }
+  ],
+  "log": []
+}

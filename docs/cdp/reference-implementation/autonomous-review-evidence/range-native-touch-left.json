@@ -1,0 +1,596 @@
+{
+  "route": "#/native/r04",
+  "viewport": [
+    390,
+    844
+  ],
+  "rows": [
+    {
+      "id": "",
+      "cls": "t-button t-button--size-medium t-button--text t-button--default t-button--square",
+      "tag": "BUTTON",
+      "role": null,
+      "name": "返回",
+      "checked": null,
+      "busy": null,
+      "disabled": false,
+      "range": [
+        22,
+        14,
+        20,
+        20
+      ],
+      "txt": "",
+      "box": [
+        12,
+        4,
+        40,
+        40
+      ],
+      "scroll": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "hit": "t-button t-button--size-medium t-button--text t-button--default t-button--square",
+      "containsHit": true,
+      "style": {
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "16px",
+        "weight": "600",
+        "height": "24px",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(0, 0, 0, 0.9)",
+        "shadow": "none",
+        "align": "center"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell-group t-cell-group--card",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        16,
+        48,
+        358,
+        178
+      ],
+      "txt": "媒体音量调整媒体播放时的音量。20%提醒范围10–90%",
+      "box": [
+        16,
+        48,
+        358,
+        178
+      ],
+      "scroll": [
+        358,
+        358,
+        178,
+        178
+      ],
+      "hit": "t-slider",
+      "containsHit": true,
+      "style": {
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "height": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(0, 0, 0, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        32,
+        64,
+        326,
+        50
+      ],
+      "txt": "媒体音量调整媒体播放时的音量。20%",
+      "box": [
+        16,
+        48,
+        358,
+        82
+      ],
+      "scroll": [
+        358,
+        358,
+        82,
+        82
+      ],
+      "hit": "t-cell__title",
+      "containsHit": true,
+      "style": {
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "height": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgb(255, 255, 255)",
+        "pad": "16px",
+        "opacity": "1",
+        "outline": "3px none rgba(0, 0, 0, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell__title",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        32,
+        64,
+        216.8,
+        50
+      ],
+      "txt": "媒体音量调整媒体播放时的音量。",
+      "box": [
+        32,
+        64,
+        216.8,
+        50
+      ],
+      "scroll": [
+        217,
+        217,
+        50,
+        50
+      ],
+      "hit": "t-cell__title",
+      "containsHit": true,
+      "style": {
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "height": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(0, 0, 0, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell__title-text",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        32,
+        65,
+        64,
+        22
+      ],
+      "txt": "媒体音量",
+      "box": [
+        32,
+        64,
+        216.8,
+        24
+      ],
+      "scroll": [
+        217,
+        217,
+        24,
+        24
+      ],
+      "hit": "t-cell__title-text",
+      "containsHit": true,
+      "style": {
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "16px",
+        "weight": "400",
+        "height": "24px",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(0, 0, 0, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell__description",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        32,
+        93,
+        154,
+        20
+      ],
+      "txt": "调整媒体播放时的音量。",
+      "box": [
+        32,
+        92,
+        216.8,
+        22
+      ],
+      "scroll": [
+        217,
+        217,
+        22,
+        22
+      ],
+      "hit": "t-cell__description",
+      "containsHit": true,
+      "style": {
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "14px",
+        "weight": "400",
+        "height": "22px",
+        "color": "rgba(0, 0, 0, 0.6)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(0, 0, 0, 0.6)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell__note",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        327.61,
+        79,
+        30.39,
+        20
+      ],
+      "txt": "20%",
+      "box": [
+        264.8,
+        64,
+        93.2,
+        50
+      ],
+      "scroll": [
+        93,
+        93,
+        50,
+        50
+      ],
+      "hit": "t-cell__note",
+      "containsHit": true,
+      "style": {
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "14px",
+        "weight": "400",
+        "height": "22px",
+        "color": "rgba(0, 0, 0, 0.4)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(0, 0, 0, 0.4)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-slider",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        48,
+        138,
+        294,
+        4
+      ],
+      "txt": "",
+      "box": [
+        32,
+        130,
+        326,
+        20
+      ],
+      "scroll": [
+        326,
+        326,
+        20,
+        20
+      ],
+      "hit": "t-slider__bar t-slider__bar--default",
+      "containsHit": true,
+      "style": {
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "14px",
+        "weight": "400",
+        "height": "22px",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(0, 0, 0, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        32,
+        166,
+        326,
+        24
+      ],
+      "txt": "提醒范围10–90%",
+      "box": [
+        16,
+        150,
+        358,
+        56
+      ],
+      "scroll": [
+        358,
+        358,
+        56,
+        56
+      ],
+      "hit": "t-cell",
+      "containsHit": true,
+      "style": {
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "height": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgb(255, 255, 255)",
+        "pad": "16px",
+        "opacity": "1",
+        "outline": "3px none rgba(0, 0, 0, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell__title",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        32,
+        166,
+        159.03,
+        24
+      ],
+      "txt": "提醒范围",
+      "box": [
+        32,
+        166,
+        159.03,
+        24
+      ],
+      "scroll": [
+        159,
+        159,
+        24,
+        24
+      ],
+      "hit": "t-cell__title-text",
+      "containsHit": true,
+      "style": {
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "height": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(0, 0, 0, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell__title-text",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        32,
+        167,
+        64,
+        22
+      ],
+      "txt": "提醒范围",
+      "box": [
+        32,
+        166,
+        159.03,
+        24
+      ],
+      "scroll": [
+        159,
+        159,
+        24,
+        24
+      ],
+      "hit": "t-cell__title-text",
+      "containsHit": true,
+      "style": {
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "16px",
+        "weight": "400",
+        "height": "24px",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(0, 0, 0, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell__note",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        302.06,
+        168,
+        55.94,
+        20
+      ],
+      "txt": "10–90%",
+      "box": [
+        207.03,
+        166,
+        150.97,
+        24
+      ],
+      "scroll": [
+        151,
+        151,
+        24,
+        24
+      ],
+      "hit": "t-cell__note",
+      "containsHit": true,
+      "style": {
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "14px",
+        "weight": "400",
+        "height": "22px",
+        "color": "rgba(0, 0, 0, 0.4)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(0, 0, 0, 0.4)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-slider t-slider--range",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        48,
+        214,
+        294,
+        4
+      ],
+      "txt": "",
+      "box": [
+        32,
+        206,
+        326,
+        20
+      ],
+      "scroll": [
+        326,
+        326,
+        20,
+        20
+      ],
+      "hit": "t-slider__bar t-slider__bar--default",
+      "containsHit": true,
+      "style": {
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "14px",
+        "weight": "400",
+        "height": "22px",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(0, 0, 0, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    }
+  ],
+  "log": [
+    {
+      "event": "native.change",
+      "value": [
+        83,
+        90
+      ]
+    },
+    {
+      "event": "native.change",
+      "value": [
+        77,
+        83
+      ]
+    },
+    {
+      "event": "native.change",
+      "value": [
+        70,
+        77
+      ]
+    }
+  ],
+  "start": [
+    313,
+    216
+  ]
+}

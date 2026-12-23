@@ -1,0 +1,74 @@
+[
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "aria": "返回",
+    "html": "<button aria-label=\"返回\" class=\"t-button t-button--size-medium t-button--text t-button--default t-button--square\" type=\"button\" tabindex=\"0\"><svg fill=\"none\" viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" class=\"t-icon t-icon-chevron-left\" style=\"fill: none;\"><g id=\"chevron-left\"><path id=\"stroke1\" stroke=\"currentColor\" d=\"M14.5 17.5L9 12L14.5 6.5\" stroke-linecap=\"square\" stroke-width=\"2\"></path></g></svg><spa",
+    "class": "t-button t-button--size-medium t-button--text t-button--default t-button--square",
+    "box": [
+      12,
+      4,
+      40,
+      40
+    ],
+    "outline": "3px solid rgba(0, 0, 0, 0.9)",
+    "shadow": "none",
+    "border": "0px none rgba(0, 0, 0, 0.9)",
+    "active": true,
+    "hidden": false
+  },
+  {
+    "tag": "INPUT",
+    "role": null,
+    "aria": "昵称",
+    "html": "<input class=\"t-input__control t-input--right t-input--default\" name=\"nickname\" type=\"text\" autocomplete=\"Off\" placeholder=\"请输入昵称\" spellcheck=\"false\" value=\"\" aria-label=\"昵称\" id=\"v-1\" aria-required=\"true\" style=\"--td-input-cursor-color: #0052d9;\">",
+    "class": "t-input__control t-input--right t-input--default",
+    "box": [
+      178.390625,
+      56,
+      179.609375,
+      44
+    ],
+    "outline": "3px none rgba(0, 0, 0, 0.9)",
+    "shadow": "none",
+    "border": "0px none rgba(0, 0, 0, 0.9)",
+    "active": true,
+    "hidden": false
+  },
+  {
+    "tag": "INPUT",
+    "role": null,
+    "aria": "密码",
+    "html": "<input data-v-d1ea1906=\"\" id=\"v-2\" name=\"password\" type=\"password\" autocomplete=\"new-password\" class=\"reference-input\" placeholder=\"请输入密码\" aria-label=\"密码\" aria-required=\"false\" style=\"\">",
+    "class": "reference-input",
+    "box": [
+      178.390625,
+      116,
+      179.609375,
+      44
+    ],
+    "outline": "1px auto rgb(0, 95, 204)",
+    "shadow": "none",
+    "border": "0px none rgba(0, 0, 0, 0.9)",
+    "active": true,
+    "hidden": false
+  },
+  {
+    "tag": "INPUT",
+    "role": null,
+    "aria": "人数上限",
+    "html": "<input data-v-d1ea1906=\"\" id=\"v-3\" name=\"limit\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" class=\"reference-input\" placeholder=\"请输入人数上限\" aria-label=\"人数上限\" aria-required=\"true\" style=\"\">",
+    "class": "reference-input",
+    "box": [
+      178.390625,
+      179,
+      179.609375,
+      44
+    ],
+    "outline": "1px auto rgb(0, 95, 204)",
+    "shadow": "none",
+    "border": "0px none rgba(0, 0, 0, 0.9)",
+    "active": true,
+    "hidden": false
+  }
+]

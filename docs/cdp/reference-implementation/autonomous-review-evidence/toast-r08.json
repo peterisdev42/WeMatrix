@@ -1,0 +1,727 @@
+{
+  "route": "#/r08?layer=interval",
+  "viewport": [
+    320,
+    568
+  ],
+  "rows": [
+    {
+      "id": "",
+      "cls": "t-button t-button--size-medium t-button--text t-button--default t-button--square",
+      "tag": "BUTTON",
+      "role": null,
+      "name": "Back",
+      "checked": null,
+      "busy": null,
+      "disabled": false,
+      "range": [
+        22,
+        14,
+        20,
+        20
+      ],
+      "txt": "",
+      "box": [
+        12,
+        4,
+        40,
+        40
+      ],
+      "scroll": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "hit": "t-overlay t-overlay--active t-popup-zIndex",
+      "containsHit": false,
+      "style": {
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "32px",
+        "weight": "600",
+        "height": "48px",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(255, 255, 255, 0.9)",
+        "shadow": "none",
+        "align": "center"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell-group t-cell-group--card",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        16,
+        48,
+        348.44,
+        160
+      ],
+      "txt": "Alert levelAll messagesInterval15 min",
+      "box": [
+        16,
+        48,
+        288,
+        160
+      ],
+      "scroll": [
+        288,
+        288,
+        160,
+        160
+      ],
+      "hit": "t-toast__text t-toast__text--row",
+      "containsHit": false,
+      "style": {
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "height": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(255, 255, 255, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell reference-value",
+      "tag": "DIV",
+      "role": "button",
+      "name": null,
+      "checked": null,
+      "busy": "false",
+      "disabled": "false",
+      "range": [
+        32,
+        64,
+        332.44,
+        48
+      ],
+      "txt": "Alert levelAll messages",
+      "box": [
+        16,
+        48,
+        288,
+        80
+      ],
+      "scroll": [
+        288,
+        288,
+        80,
+        80
+      ],
+      "hit": "t-overlay t-overlay--active t-popup-zIndex",
+      "containsHit": false,
+      "style": {
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "height": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgb(36, 36, 36)",
+        "pad": "16px",
+        "opacity": "1",
+        "outline": "3px none rgba(255, 255, 255, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell__title",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        32,
+        64,
+        145.98,
+        48
+      ],
+      "txt": "Alert level",
+      "box": [
+        32,
+        64,
+        145.91,
+        48
+      ],
+      "scroll": [
+        146,
+        146,
+        48,
+        48
+      ],
+      "hit": "t-overlay t-overlay--active t-popup-zIndex",
+      "containsHit": false,
+      "style": {
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "height": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(255, 255, 255, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell__title-text",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        32,
+        65,
+        145.98,
+        45
+      ],
+      "txt": "Alert level",
+      "box": [
+        32,
+        64,
+        145.91,
+        48
+      ],
+      "scroll": [
+        146,
+        146,
+        48,
+        48
+      ],
+      "hit": "t-overlay t-overlay--active t-popup-zIndex",
+      "containsHit": false,
+      "style": {
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "32px",
+        "weight": "400",
+        "height": "48px",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(255, 255, 255, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell__note",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        193.91,
+        68,
+        170.53,
+        40
+      ],
+      "txt": "All messages",
+      "box": [
+        193.91,
+        66,
+        66.09,
+        44
+      ],
+      "scroll": [
+        66,
+        171,
+        44,
+        44
+      ],
+      "hit": "t-overlay t-overlay--active t-popup-zIndex",
+      "containsHit": false,
+      "style": {
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "28px",
+        "weight": "400",
+        "height": "44px",
+        "color": "rgba(255, 255, 255, 0.35)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(255, 255, 255, 0.35)",
+        "shadow": "none",
+        "align": "end"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell__right t-cell__right--middle",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        264,
+        76,
+        24,
+        24
+      ],
+      "txt": "",
+      "box": [
+        264,
+        64,
+        24,
+        48
+      ],
+      "scroll": [
+        24,
+        24,
+        48,
+        48
+      ],
+      "hit": "t-overlay t-overlay--active t-popup-zIndex",
+      "containsHit": false,
+      "style": {
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "height": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(255, 255, 255, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell reference-value",
+      "tag": "DIV",
+      "role": "button",
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        32,
+        144,
+        256,
+        48
+      ],
+      "txt": "Interval15 min",
+      "box": [
+        16,
+        128,
+        288,
+        80
+      ],
+      "scroll": [
+        288,
+        288,
+        80,
+        80
+      ],
+      "hit": "t-toast t-toast__content t-toast__icon t-toast--row t-toast__content--row",
+      "containsHit": false,
+      "style": {
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "height": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgb(36, 36, 36)",
+        "pad": "16px",
+        "opacity": "1",
+        "outline": "3px none rgba(255, 255, 255, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell__title",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        32,
+        144,
+        107.11,
+        48
+      ],
+      "txt": "Interval",
+      "box": [
+        32,
+        144,
+        107.11,
+        48
+      ],
+      "scroll": [
+        107,
+        107,
+        48,
+        48
+      ],
+      "hit": "t-toast t-toast__content t-toast__icon t-toast--row t-toast__content--row",
+      "containsHit": false,
+      "style": {
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "height": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(255, 255, 255, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell__title-text",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        32,
+        145,
+        107.11,
+        45
+      ],
+      "txt": "Interval",
+      "box": [
+        32,
+        144,
+        107.11,
+        48
+      ],
+      "scroll": [
+        107,
+        107,
+        48,
+        48
+      ],
+      "hit": "t-toast t-toast__content t-toast__icon t-toast--row t-toast__content--row",
+      "containsHit": false,
+      "style": {
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "32px",
+        "weight": "400",
+        "height": "48px",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(255, 255, 255, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell__note",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        175.88,
+        148,
+        84.13,
+        40
+      ],
+      "txt": "15 min",
+      "box": [
+        155.11,
+        146,
+        104.89,
+        44
+      ],
+      "scroll": [
+        105,
+        105,
+        44,
+        44
+      ],
+      "hit": "t-toast t-toast__content t-toast__icon t-toast--row t-toast__content--row",
+      "containsHit": false,
+      "style": {
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "28px",
+        "weight": "400",
+        "height": "44px",
+        "color": "rgba(255, 255, 255, 0.35)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(255, 255, 255, 0.35)",
+        "shadow": "none",
+        "align": "end"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-cell__right t-cell__right--middle",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        264,
+        156,
+        24,
+        24
+      ],
+      "txt": "",
+      "box": [
+        264,
+        144,
+        24,
+        48
+      ],
+      "scroll": [
+        24,
+        24,
+        48,
+        48
+      ],
+      "hit": "t-toast t-toast__content t-toast__icon t-toast--row t-toast__content--row",
+      "containsHit": false,
+      "style": {
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "height": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(255, 255, 255, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "reference-layer t-popup t-popup--bottom",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        0,
+        244,
+        320,
+        324
+      ],
+      "txt": "CancelReminder intervalConfirm5 min10 min15 min30 min60 min",
+      "box": [
+        0,
+        244,
+        320,
+        324
+      ],
+      "scroll": [
+        320,
+        320,
+        324,
+        324
+      ],
+      "hit": "t-picker-item__item",
+      "containsHit": true,
+      "style": {
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "height": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgb(36, 36, 36)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(255, 255, 255, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "interval-picker",
+      "tag": "DIV",
+      "role": "dialog",
+      "name": "Reminder interval",
+      "checked": null,
+      "busy": null,
+      "range": [
+        0,
+        244,
+        320,
+        324
+      ],
+      "txt": "CancelReminder intervalConfirm5 min10 min15 min30 min60 min",
+      "box": [
+        0,
+        244,
+        320,
+        324
+      ],
+      "scroll": [
+        320,
+        320,
+        324,
+        324
+      ],
+      "hit": "t-picker-item__item",
+      "containsHit": true,
+      "style": {
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "32px",
+        "weight": "400",
+        "height": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(255, 255, 255, 0.9)",
+        "shadow": "none",
+        "align": "start"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-picker__title",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        9.31,
+        253,
+        301.36,
+        50
+      ],
+      "txt": "Reminder interval",
+      "box": [
+        0,
+        252,
+        320,
+        52
+      ],
+      "scroll": [
+        320,
+        320,
+        52,
+        52
+      ],
+      "hit": "t-picker__title",
+      "containsHit": true,
+      "style": {
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "36px",
+        "weight": "600",
+        "height": "52px",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "pad": "0px",
+        "opacity": "1",
+        "outline": "3px none rgba(255, 255, 255, 0.9)",
+        "shadow": "none",
+        "align": "center"
+      }
+    },
+    {
+      "id": "",
+      "cls": "t-toast t-toast__content t-toast__icon t-toast--row t-toast__content--row",
+      "tag": "DIV",
+      "role": null,
+      "name": null,
+      "checked": null,
+      "busy": null,
+      "range": [
+        38,
+        120,
+        437.5,
+        44
+      ],
+      "txt": "Something went wrong. Try again",
+      "box": [
+        16,
+        106,
+        288,
+        72
+      ],
+      "scroll": [
+        288,
+        288,
+        72,
+        72
+      ],
+      "hit": "t-toast__text t-toast__text--row",
+      "containsHit": true,
+      "style": {
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "28px",
+        "weight": "400",
+        "height": "44px",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0.4)",
+        "pad": "14px 22px",
+        "opacity": "1",
+        "outline": "3px none rgba(255, 255, 255, 0.9)",
+        "shadow": "none",
+        "align": "left"
+      }
+    }
+  ],
+  "log": [
+    {
+      "event": "interval.pick",
+      "value": [
+        "m30"
+      ]
+    },
+    {
+      "event": "interval.confirm",
+      "value": "m30"
+    },
+    {
+      "event": "request",
+      "id": 1,
+      "action": "interval",
+      "value": [
+        "m30"
+      ]
+    },
+    {
+      "event": "network",
+      "action": "interval"
+    },
+    {
+      "event": "toast",
+      "value": "Something went wrong. Try again"
+    }
+  ]
+}
