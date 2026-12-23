@@ -1,0 +1,142 @@
+{
+  "test": "R06 textarea Sheet isolation, long text, browser back, failed outer save and success",
+  "required": {
+    "error": {
+      "x": 32,
+      "right": 358,
+      "y": 816,
+      "width": 326,
+      "height": 20,
+      "scrollWidth": 326,
+      "clientWidth": 326,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "12px",
+      "lineHeight": "normal",
+      "color": "rgb(213, 73, 65)"
+    },
+    "editor": {
+      "x": 32,
+      "right": 358,
+      "y": 704,
+      "width": 326,
+      "height": 72,
+      "scrollWidth": 326,
+      "clientWidth": 326,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    }
+  },
+  "native": {
+    "root": {
+      "x": 0,
+      "right": 390,
+      "y": 740,
+      "width": 390,
+      "height": 104,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "leftPadding": 16,
+      "rightPadding": 16,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "editor": {
+      "x": 96,
+      "right": 374,
+      "y": 756,
+      "width": 278,
+      "height": 72,
+      "scrollWidth": 278,
+      "clientWidth": 278,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    }
+  },
+  "log": [
+    {
+      "event": "bio.confirm",
+      "value": "standalone",
+      "focus": "确定"
+    },
+    {
+      "event": "request",
+      "id": 1,
+      "action": "bio",
+      "value": "新的简介\n",
+      "focus": "确定"
+    },
+    {
+      "event": "network",
+      "id": 1,
+      "action": "bio",
+      "focus": "确定"
+    },
+    {
+      "event": "toast",
+      "value": "操作失败，请重试",
+      "focus": "确定"
+    },
+    {
+      "event": "bio.confirm",
+      "value": "standalone",
+      "focus": "确定"
+    },
+    {
+      "event": "request",
+      "id": 2,
+      "action": "bio",
+      "value": "新的简介\n",
+      "focus": "确定"
+    },
+    {
+      "event": "ok",
+      "id": 2,
+      "action": "bio",
+      "focus": "确定"
+    },
+    {
+      "event": "bio.confirm",
+      "value": "draft",
+      "focus": "确定"
+    },
+    {
+      "event": "request",
+      "id": 3,
+      "action": "room-profile",
+      "value": "B\n下一行",
+      "focus": "保存"
+    },
+    {
+      "event": "network",
+      "id": 3,
+      "action": "room-profile",
+      "focus": "保存"
+    },
+    {
+      "event": "toast",
+      "value": "操作失败，请重试",
+      "focus": "保存"
+    },
+    {
+      "event": "request",
+      "id": 4,
+      "action": "room-profile",
+      "value": "B\n下一行",
+      "focus": "保存"
+    },
+    {
+      "event": "ok",
+      "id": 4,
+      "action": "room-profile",
+      "focus": "保存"
+    }
+  ]
+}

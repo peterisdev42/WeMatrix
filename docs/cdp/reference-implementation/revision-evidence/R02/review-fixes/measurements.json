@@ -1,0 +1,49 @@
+{
+  "test": "P2-01 and P2-02 keep the failed input reachable and connect labels to editing",
+  "toastRect": {
+    "x": 117,
+    "y": 186,
+    "width": 156,
+    "height": 50
+  },
+  "editor": {
+    "x": 111.48810577392578,
+    "y": 404.85308837890625,
+    "width": 141.62093353271484,
+    "height": 15.24169921875
+  },
+  "log": [
+    {
+      "event": "field.change",
+      "value": "nickname",
+      "focus": "昵称"
+    },
+    {
+      "event": "field.blur",
+      "value": "nickname",
+      "focus": "个人资料账户昵称小林房间资料昵称小林\n        \n  "
+    },
+    {
+      "event": "dialog.confirm",
+      "focus": "确定"
+    },
+    {
+      "event": "request",
+      "id": 1,
+      "action": "nickname",
+      "value": "需要复核的昵称",
+      "focus": "确定"
+    },
+    {
+      "event": "network",
+      "id": 1,
+      "action": "nickname",
+      "focus": "确定"
+    },
+    {
+      "event": "toast",
+      "value": "操作失败，请重试",
+      "focus": "确定"
+    }
+  ]
+}

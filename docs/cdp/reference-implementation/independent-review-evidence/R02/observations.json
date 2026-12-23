@@ -1,0 +1,236 @@
+{
+  "browser": "159.0.8154.6",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "errors": [],
+  "open": {
+    "aria": "- dialog \"修改昵称\":\n  - heading \"修改昵称\" [level=2]\n  - paragraph: 房间成员会看到此昵称。\n  - textbox \"昵称\":\n    - /placeholder: 请输入昵称\n    - text: 小林\n  - button \"清空 昵称\":\n    - img\n  - button \"取消\"\n  - button \"确定\"",
+    "focus": {
+      "tag": "INPUT",
+      "text": "昵称",
+      "inLayer": true,
+      "name": "nickname"
+    },
+    "head": 1
+  },
+  "error": {
+    "input": {
+      "x": 63.5,
+      "y": 395,
+      "w": 263,
+      "h": 24,
+      "r": 326.5,
+      "b": 419,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "16px",
+      "line": "24px",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgba(0, 0, 0, 0)",
+      "text": "",
+      "content": 263
+    },
+    "error": {
+      "x": 63.5,
+      "y": 431,
+      "w": 263,
+      "h": 20,
+      "r": 326.5,
+      "b": 451,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "12px",
+      "line": "normal",
+      "color": "rgb(213, 73, 65)",
+      "background": "rgba(0, 0, 0, 0)",
+      "text": "昵称不能为空",
+      "content": 263
+    },
+    "dialog": {
+      "x": 39.5,
+      "y": 297,
+      "w": 311,
+      "h": 250,
+      "r": 350.5,
+      "b": 547,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "16px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgb(255, 255, 255)",
+      "text": "修改昵称\n\n房间成员会看到此昵称。\n\n昵称不能为空\n取消\n确定",
+      "content": 311
+    }
+  },
+  "fieldAttributes": {
+    "required": false,
+    "invalid": "true",
+    "description": "nickname-error",
+    "linked": true
+  },
+  "pending": {
+    "loading": 1,
+    "focus": {
+      "tag": "BUTTON",
+      "text": "确定",
+      "inLayer": true,
+      "name": null
+    }
+  },
+  "pendingBack": "http://127.0.0.1:5186/cdp-reference/#/r02?layer=room",
+  "fail": {
+    "draft": "审查测试名",
+    "focus": {
+      "tag": "INPUT",
+      "text": "昵称",
+      "inLayer": true,
+      "name": "nickname"
+    },
+    "toast": 1
+  },
+  "success": {
+    "focus": {
+      "tag": "DIV",
+      "text": "昵称审查测试名",
+      "inLayer": false,
+      "name": null
+    },
+    "summary": "昵称\n审查测试名",
+    "url": "http://127.0.0.1:5186/cdp-reference/#/r02"
+  },
+  "imeCancel": {
+    "focus": {
+      "tag": "DIV",
+      "text": "昵称审查测试名",
+      "inLayer": false,
+      "name": null
+    },
+    "url": "http://127.0.0.1:5186/cdp-reference/#/r02"
+  },
+  "events": [
+    {
+      "type": "event",
+      "event": "field.change",
+      "value": "nickname"
+    },
+    {
+      "type": "event",
+      "event": "field.blur",
+      "value": "nickname"
+    },
+    {
+      "type": "event",
+      "event": "field.change",
+      "value": "nickname"
+    },
+    {
+      "type": "event",
+      "event": "field.blur",
+      "value": "nickname"
+    },
+    {
+      "type": "event",
+      "event": "dialog.confirm"
+    },
+    {
+      "type": "request",
+      "id": 1,
+      "action": "nickname",
+      "value": "审查测试名"
+    },
+    {
+      "type": "reply",
+      "action": "nickname",
+      "outcome": "network",
+      "id": 1
+    },
+    {
+      "type": "event",
+      "event": "toast",
+      "value": "操作失败，请重试"
+    },
+    {
+      "type": "event",
+      "event": "dialog.confirm"
+    },
+    {
+      "type": "request",
+      "id": 2,
+      "action": "nickname",
+      "value": "审查测试名"
+    },
+    {
+      "type": "reply",
+      "action": "nickname",
+      "outcome": "ok",
+      "id": 2
+    },
+    {
+      "type": "event",
+      "event": "field.blur",
+      "value": "nickname"
+    },
+    {
+      "type": "event",
+      "event": "field.change",
+      "value": "nickname"
+    },
+    {
+      "type": "event",
+      "event": "field.change",
+      "value": "nickname"
+    },
+    {
+      "type": "event",
+      "event": "field.blur",
+      "value": "nickname"
+    }
+  ],
+  "nativeTitle": "修改昵称",
+  "native": {
+    "root": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "r": 390,
+      "b": 844,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "16px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgba(0, 0, 0, 0)",
+      "text": "修改昵称\n修改昵称",
+      "content": 390
+    },
+    "cell": null,
+    "input": {
+      "x": 79.5,
+      "y": 395,
+      "w": 231,
+      "h": 24,
+      "r": 310.5,
+      "b": 419,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "16px",
+      "line": "24px",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgba(0, 0, 0, 0)",
+      "text": "",
+      "content": 231
+    },
+    "switch": null,
+    "slider": null,
+    "bar": null,
+    "textarea": null,
+    "picker": null,
+    "avatar": null,
+    "radio": null,
+    "checkbox": null
+  }
+}

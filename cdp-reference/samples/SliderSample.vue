@@ -1,0 +1,90 @@
+<script setup lang="ts">
+import { reactive, useTemplateRef } from 'vue'
+import { Toast, type FormInstanceFunctions } from 'tdesign-mobile-vue'
+import { useRoute, useRouter } from 'vue-router'
+import DiscardDialog from '../DiscardDialog.vue'
+import ReferenceNav from '../ReferenceNav.vue'
+import SliderRow from '../SliderRow.vue'
+import { fieldRules, useFieldError } from '../fields'
+import { feedback, useRequest } from '../adapter'
+import { activate, useDraftLeave } from '../navigation'
+import { labels, sampleTitles, t } from '../text'
+
+const route = useRoute()
+const router = useRouter()
+const preset = reactive({ volume: 20, range: [10, 90] })
+const current = reactive({ volume: 20, range: [10, 90] })
+const saved = reactive({ volume: 20, range: [10, 90] })
+const { pending, send } = useRequest()
+const form = useTemplateRef<FormInstanceFunctions>('form')
+const rangeHost = useTemplateRef<HTMLElement>('rangeHost')
+const rangeError = useFieldError(form, 'range', () => (preset.range[1]! - preset.range[0]! < 10 ? t('提醒范围的上限至少比下限高 10 个百分点。', 'The upper bound must be at least 10 percentage points above the lower bound.') : ''))
+const rangeRules = fieldRules(() => rangeError.error.value)
+function setRange(value: number | number[]) {
+    if (!Array.isArray(value)) return
+    preset.range = value
+    rangeError.change()
+}
+const dirty = () => Boolean(route.query.edit) && (preset.volume !== saved.volume || String(preset.range) !== String(saved.range))
+const { asking, discard } = useDraftLeave(
+    dirty,
+    () => pending.value,
+    (to, from) => Boolean(from.query.edit) && !to.query.edit,
+)
+const presetTitle = t('音量预设', 'Volume preset')
+function edit() {
+    Toast.clear()
+    rangeError.reset()
+    preset.volume = saved.volume
+    preset.range = [...saved.range]
+    void router.push({ query: { edit: 'preset' } })
+}
+async function save() {
+    if (pending.value) return
+    if (!rangeError.validate()) {
+        rangeHost.value?.querySelector<HTMLElement>('[role="slider"]')?.focus()
+        return
+    }
+    if (preset.volume === saved.volume && String(preset.range) === String(saved.range)) {
+        router.back()
+        return
+    }
+    const result = await send('volume-preset', { volume: preset.volume, lower: preset.range[0]!, upper: preset.range[1]! })
+    if (result === 'ok') {
+        saved.volume = preset.volume
+        saved.range = [...preset.range]
+        router.back()
+    } else if (result !== 'aborted') feedback()
+}
+</script>
+
+<template>
+    <main class="reference-page">
+        <ReferenceNav v-if="route.query.edit" :inert="asking" :title="presetTitle" :action="labels.save" :busy="pending" @action="save" />
+        <ReferenceNav v-else :inert="asking" :title="sampleTitles[3]!" />
+        <t-list class="reference-list" :inert="asking">
+            <t-form v-if="route.query.edit" ref="form" :data="preset" show-error-message :label-width="0" @submit="save">
+                <t-cell-group theme="card">
+                    <t-form-item name="volume" class="reference-field" :label-width="0">
+                        <SliderRow :title="labels.volume" :initial="preset.volume" action="draft-volume" :locked="pending" draft @commit="preset.volume = Number($event)" />
+                    </t-form-item>
+                    <div ref="rangeHost" class="reference-field-row">
+                        <t-form-item name="range" :rules="rangeRules" class="reference-field" :label-width="0">
+                            <SliderRow :title="labels.range" :initial="preset.range" action="draft-range" :locked="pending" draft @commit="setRange" />
+                        </t-form-item>
+                    </div>
+                </t-cell-group>
+            </t-form>
+            <div v-show="!route.query.edit">
+                <t-cell-group theme="card">
+                    <SliderRow :title="labels.volume" :initial="current.volume" :description="labels.volumeHelp" action="volume" @commit="current.volume = Number($event)" />
+                    <SliderRow :title="labels.range" :initial="current.range" action="range" @commit="current.range = $event as number[]" />
+                </t-cell-group>
+                <t-cell-group theme="card" class="reference-card-spaced">
+                    <t-cell :title="presetTitle" :note="saved.volume + '%'" arrow hover role="button" tabindex="0" @click="edit" @keydown="activate" />
+                </t-cell-group>
+            </div>
+        </t-list>
+        <DiscardDialog v-model="asking" @discard="discard" />
+    </main>
+</template>

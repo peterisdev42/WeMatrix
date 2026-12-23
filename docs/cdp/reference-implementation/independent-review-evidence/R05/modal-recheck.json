@@ -1,0 +1,22 @@
+{
+  "before": {
+    "n": null,
+    "t": "创建",
+    "popup": false
+  },
+  "at": {
+    "n": null,
+    "t": "提醒间隔15 分钟",
+    "popup": false
+  },
+  "after": {
+    "url": "http://127.0.0.1:5186/cdp-reference/#/r05?layer=interval",
+    "business": true,
+    "picker": true,
+    "active": {
+      "n": null,
+      "t": "提醒间隔15 分钟",
+      "popup": false
+    }
+  }
+}

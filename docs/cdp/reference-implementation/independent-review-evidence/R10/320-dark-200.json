@@ -1,0 +1,129 @@
+{
+  "sample": "r10",
+  "errors": [],
+  "geometry": {
+    "width": 320,
+    "height": 568,
+    "lang": "en",
+    "titles": [
+      {
+        "t": "Alice",
+        "w": 84.109375,
+        "h": 52,
+        "x": 117.9375,
+        "y": -2,
+        "b": 50,
+        "r": 202.046875,
+        "sw": 84,
+        "cw": 84,
+        "size": "36px",
+        "overflow": "hidden",
+        "color": "rgba(255, 255, 255, 0.9)"
+      },
+      {
+        "t": "Member role",
+        "w": 128.21875,
+        "h": 48,
+        "x": 32,
+        "y": 64,
+        "b": 112,
+        "r": 160.21875,
+        "sw": 188,
+        "cw": 128,
+        "size": "32px",
+        "overflow": "hidden",
+        "color": "rgba(255, 255, 255, 0.9)"
+      },
+      {
+        "t": "Remove member",
+        "w": 240,
+        "h": 48,
+        "x": 32,
+        "y": 184,
+        "b": 232,
+        "r": 272,
+        "sw": 250,
+        "cw": 240,
+        "size": "32px",
+        "overflow": "hidden",
+        "color": "rgb(198, 71, 81)"
+      },
+      {
+        "t": "Remove member",
+        "w": 263,
+        "h": 104,
+        "x": 28.5,
+        "y": 124,
+        "b": 228,
+        "r": 291.5,
+        "sw": 263,
+        "cw": 263,
+        "size": "36px",
+        "overflow": "visible",
+        "color": "rgba(255, 255, 255, 0.9)"
+      }
+    ],
+    "values": [
+      {
+        "t": "Room admin",
+        "w": 111.78125,
+        "h": 88,
+        "x": 176.21875,
+        "y": 64,
+        "b": 152,
+        "r": 288,
+        "sw": 112,
+        "cw": 112,
+        "size": "28px",
+        "overflow": "visible",
+        "color": "rgba(255, 255, 255, 0.35)"
+      }
+    ],
+    "controls": [
+      {
+        "t": "Cancel",
+        "w": 125.5,
+        "h": 40,
+        "x": 28.5,
+        "y": 404,
+        "b": 444,
+        "r": 154,
+        "sw": 131,
+        "cw": 126,
+        "size": "32px",
+        "overflow": "hidden",
+        "color": "rgb(69, 130, 230)"
+      },
+      {
+        "t": "Remove",
+        "w": 125.5,
+        "h": 40,
+        "x": 166,
+        "y": 404,
+        "b": 444,
+        "r": 291.5,
+        "sw": 140,
+        "cw": 126,
+        "size": "32px",
+        "overflow": "hidden",
+        "color": "rgba(255, 255, 255, 0.9)"
+      }
+    ],
+    "measured": [
+      {
+        "t": "Remove memberThis member will lose access to the room.C",
+        "w": 311,
+        "h": 368,
+        "x": 4.5,
+        "y": 100,
+        "b": 468,
+        "r": 315.5,
+        "sw": 311,
+        "cw": 311,
+        "size": "16px",
+        "overflow": "hidden",
+        "color": "rgba(255, 255, 255, 0.9)"
+      }
+    ]
+  }
+}

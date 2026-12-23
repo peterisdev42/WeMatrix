@@ -1,0 +1,224 @@
+{
+  "test": "R09 square whole-row checkbox, searchable multiple and circular single selection",
+  "dimensions": {
+    "cell": {
+      "x": 16,
+      "right": 374,
+      "y": 104,
+      "width": 358,
+      "height": 82,
+      "scrollWidth": 358,
+      "clientWidth": 358,
+      "leftPadding": 16,
+      "rightPadding": 16,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "title": {
+      "x": 32,
+      "right": 310,
+      "y": 120,
+      "width": 278,
+      "height": 24,
+      "scrollWidth": 278,
+      "clientWidth": 278,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "right": {
+      "x": 326,
+      "right": 358,
+      "y": 120,
+      "width": 32,
+      "height": 50,
+      "scrollWidth": 32,
+      "clientWidth": 32,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgba(0, 0, 0, 0.9)"
+    }
+  },
+  "native": {
+    "root": {
+      "x": 0,
+      "right": 390,
+      "y": 48,
+      "width": 390,
+      "height": 82,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "leftPadding": 16,
+      "rightPadding": 16,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "icon": {
+      "x": 16,
+      "right": 40,
+      "y": 64,
+      "width": 24,
+      "height": 24,
+      "scrollWidth": 24,
+      "clientWidth": 24,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgb(0, 82, 217)"
+    }
+  },
+  "log": [
+    {
+      "event": "notify-devices.change",
+      "value": true,
+      "focus": "同时通知其他设备将提醒同步到已登录的设备。"
+    },
+    {
+      "event": "request",
+      "id": 1,
+      "action": "notify-devices",
+      "value": true,
+      "focus": "同时通知其他设备将提醒同步到已登录的设备。"
+    },
+    {
+      "event": "ok",
+      "id": 1,
+      "action": "notify-devices",
+      "focus": "同时通知其他设备将提醒同步到已登录的设备。"
+    },
+    {
+      "event": "notify-devices.change",
+      "value": false,
+      "focus": "同时通知其他设备将提醒同步到已登录的设备。"
+    },
+    {
+      "event": "request",
+      "id": 2,
+      "action": "notify-devices",
+      "value": false,
+      "focus": "同时通知其他设备将提醒同步到已登录的设备。"
+    },
+    {
+      "event": "ok",
+      "id": 2,
+      "action": "notify-devices",
+      "focus": "同时通知其他设备将提醒同步到已登录的设备。"
+    },
+    {
+      "event": "notify-devices.change",
+      "value": true,
+      "focus": "同时通知其他设备将提醒同步到已登录的设备。"
+    },
+    {
+      "event": "request",
+      "id": 3,
+      "action": "notify-devices",
+      "value": true,
+      "focus": "同时通知其他设备将提醒同步到已登录的设备。"
+    },
+    {
+      "event": "ok",
+      "id": 3,
+      "action": "notify-devices",
+      "focus": "同时通知其他设备将提醒同步到已登录的设备。"
+    },
+    {
+      "event": "notify-devices.change",
+      "value": false,
+      "focus": "同时通知其他设备将提醒同步到已登录的设备。"
+    },
+    {
+      "event": "request",
+      "id": 4,
+      "action": "notify-devices",
+      "value": false,
+      "focus": "同时通知其他设备将提醒同步到已登录的设备。"
+    },
+    {
+      "event": "ok",
+      "id": 4,
+      "action": "notify-devices",
+      "focus": "同时通知其他设备将提醒同步到已登录的设备。"
+    },
+    {
+      "event": "recipients.change",
+      "value": [
+        "alice",
+        "li"
+      ],
+      "focus": "李四产品团队"
+    },
+    {
+      "event": "recipients.change",
+      "value": [
+        "alice",
+        "li"
+      ],
+      "focus": "李四产品团队"
+    },
+    {
+      "event": "request",
+      "id": 5,
+      "action": "recipients",
+      "value": [
+        "alice",
+        "li"
+      ],
+      "focus": "确定"
+    },
+    {
+      "event": "network",
+      "id": 5,
+      "action": "recipients",
+      "focus": "确定"
+    },
+    {
+      "event": "toast",
+      "value": "操作失败，请重试",
+      "focus": "确定"
+    },
+    {
+      "event": "request",
+      "id": 6,
+      "action": "recipients",
+      "value": [
+        "alice",
+        "li"
+      ],
+      "focus": "确定"
+    },
+    {
+      "event": "ok",
+      "id": 6,
+      "action": "recipients",
+      "focus": "确定"
+    },
+    {
+      "event": "recipients.change",
+      "value": [
+        "li"
+      ],
+      "focus": "李四产品团队"
+    },
+    {
+      "event": "request",
+      "id": 7,
+      "action": "contact",
+      "value": "li",
+      "focus": "确定"
+    },
+    {
+      "event": "ok",
+      "id": 7,
+      "action": "contact",
+      "focus": "确定"
+    }
+  ]
+}

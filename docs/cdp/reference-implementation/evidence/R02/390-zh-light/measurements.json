@@ -1,0 +1,193 @@
+{
+  "test": "R02 dialog title, blur validation, IME, cancel, network failure and retry",
+  "required": {
+    "error": {
+      "x": 63.5,
+      "right": 326.5,
+      "y": 415,
+      "width": 263,
+      "height": 20,
+      "scrollWidth": 263,
+      "clientWidth": 263,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "12px",
+      "lineHeight": "normal",
+      "color": "rgb(213, 73, 65)"
+    },
+    "input": {
+      "x": 63.5,
+      "right": 326.5,
+      "y": 379,
+      "width": 263,
+      "height": 24,
+      "scrollWidth": 263,
+      "clientWidth": 263,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "cell": {
+      "x": 63.5,
+      "right": 326.5,
+      "y": 371,
+      "width": 263,
+      "height": 40,
+      "scrollWidth": 263,
+      "clientWidth": 263,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.6)"
+    }
+  },
+  "longError": {
+    "error": {
+      "x": 63.5,
+      "right": 326.5,
+      "y": 410,
+      "width": 263,
+      "height": 34,
+      "scrollWidth": 263,
+      "clientWidth": 263,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "12px",
+      "lineHeight": "normal",
+      "color": "rgb(213, 73, 65)"
+    },
+    "input": {
+      "x": 63.5,
+      "right": 286.5,
+      "y": 372,
+      "width": 223,
+      "height": 24,
+      "scrollWidth": 720,
+      "clientWidth": 223,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "cell": {
+      "x": 63.5,
+      "right": 326.5,
+      "y": 362,
+      "width": 263,
+      "height": 44,
+      "scrollWidth": 263,
+      "clientWidth": 263,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.6)"
+    }
+  },
+  "native": {
+    "input": {
+      "x": 79.5,
+      "right": 310.5,
+      "y": 395,
+      "width": 231,
+      "height": 24,
+      "scrollWidth": 231,
+      "clientWidth": 231,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    }
+  },
+  "log": [
+    {
+      "event": "field.change",
+      "value": "nickname",
+      "focus": "昵称"
+    },
+    {
+      "event": "field.blur",
+      "value": "nickname",
+      "focus": "个人资料账户昵称小林房间资料昵称小林\n        \n  "
+    },
+    {
+      "event": "field.change",
+      "value": "nickname",
+      "focus": "昵称"
+    },
+    {
+      "event": "field.change",
+      "value": "nickname",
+      "focus": "昵称"
+    },
+    {
+      "event": "field.change",
+      "value": "nickname",
+      "focus": "昵称"
+    },
+    {
+      "event": "field.blur",
+      "value": "nickname",
+      "focus": "个人资料账户昵称小林房间资料昵称小林\n        \n  "
+    },
+    {
+      "event": "field.change",
+      "value": "nickname",
+      "focus": "昵称"
+    },
+    {
+      "event": "field.blur",
+      "value": "nickname",
+      "focus": "个人资料账户昵称小林房间资料昵称小林\n        \n  "
+    },
+    {
+      "event": "dialog.confirm",
+      "focus": "确定"
+    },
+    {
+      "event": "request",
+      "id": 1,
+      "action": "nickname",
+      "value": "新昵称",
+      "focus": "确定"
+    },
+    {
+      "event": "network",
+      "id": 1,
+      "action": "nickname",
+      "focus": "昵称"
+    },
+    {
+      "event": "toast",
+      "value": "操作失败，请重试",
+      "focus": "昵称"
+    },
+    {
+      "event": "dialog.confirm",
+      "focus": "昵称"
+    },
+    {
+      "event": "request",
+      "id": 2,
+      "action": "nickname",
+      "value": "新昵称",
+      "focus": "昵称"
+    },
+    {
+      "event": "ok",
+      "id": 2,
+      "action": "nickname",
+      "focus": "昵称"
+    },
+    {
+      "event": "field.blur",
+      "value": "nickname",
+      "focus": "个人资料账户昵称小林房间资料昵称新昵称\n        \n "
+    }
+  ]
+}

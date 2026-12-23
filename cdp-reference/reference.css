@@ -1,0 +1,217 @@
+body {
+    margin: 0;
+}
+.reference-page {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-width: 0;
+    max-width: 760px;
+    margin-inline: auto;
+}
+.reference-nav {
+    flex: none;
+}
+/* At larger text sizes the native absolute side actions can overlap the title. */
+.reference-nav .t-navbar__content {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
+}
+.reference-nav .t-navbar__left,
+.reference-nav .t-navbar__right {
+    position: static;
+}
+.reference-nav .t-navbar__left {
+    grid-column: 1;
+}
+.reference-nav .t-navbar__center {
+    grid-column: 2;
+}
+.reference-nav .t-navbar__right {
+    grid-column: 3;
+    justify-content: flex-end;
+}
+.reference-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-block-end: env(safe-area-inset-bottom, 0px);
+}
+.reference-page .t-cell__title {
+    min-width: 0;
+}
+.reference-page .t-cell__title-text,
+.reference-page .reference-value .t-cell__note {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.reference-page .reference-value .t-cell__title {
+    flex: 0 0 auto;
+    max-width: 46%;
+}
+.reference-page .reference-value .t-cell__note {
+    align-self: center;
+    min-width: 0;
+    text-align: end;
+}
+.reference-page .reference-card-spaced {
+    margin-block-start: var(--td-spacer-2, 16px);
+}
+.reference-page .t-cell__description {
+    overflow-wrap: anywhere;
+}
+.reference-page .t-form {
+    container-type: inline-size;
+    font-size: var(--td-font-size-body-large, 16px);
+}
+.reference-page .t-form,
+.reference-layer .t-form {
+    background: transparent;
+}
+.t-form .reference-field.t-form__item {
+    padding: 0;
+}
+.t-form .reference-field.t-form__item::after {
+    display: none;
+}
+.reference-field .t-form__label:has(label:empty) {
+    display: none;
+}
+.reference-field .t-form__controls,
+.reference-field .t-form__controls-content {
+    min-width: 0;
+    width: 100%;
+}
+.reference-field .t-form__item-tips {
+    padding: 0 var(--td-cell-horizontal-padding, 16px) var(--td-spacer, 8px);
+    text-align: start;
+    overflow-wrap: anywhere;
+}
+.reference-field .t-form__item-extra {
+    text-align: start;
+    line-height: normal;
+}
+.reference-input.t-input {
+    width: 100%;
+    min-width: 0;
+    --td-input-vertical-padding: 0;
+    --td-input-horizontal-padding: 0;
+}
+.reference-input .t-input__control:not(:focus),
+input.reference-input:not(:focus) {
+    text-overflow: ellipsis;
+}
+input.reference-input {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--td-text-color-primary);
+    font: inherit;
+    text-align: right;
+}
+input.reference-input::placeholder {
+    color: var(--td-text-color-placeholder);
+}
+.reference-layer h2 {
+    margin: 0;
+    font: inherit;
+}
+.reference-dialog {
+    max-width: calc(100vw - 2 * var(--td-spacer-2, 16px));
+}
+.reference-dialog .t-cell-group--card,
+.reference-sheet .t-cell-group--card {
+    margin-inline: 0;
+}
+.reference-dialog .t-cell,
+.reference-sheet .t-cell {
+    text-align: start;
+}
+.reference-sheet {
+    padding: 0 var(--td-spacer-2, 16px) env(safe-area-inset-bottom, 0px);
+}
+.reference-sheet > section {
+    container-type: inline-size;
+    font-size: var(--td-font-size-body-large, 16px);
+    display: flex;
+    flex-direction: column;
+    max-height: calc(85dvh - env(safe-area-inset-bottom, 0px));
+}
+.reference-sheet .t-form {
+    min-height: 0;
+    overflow-y: auto;
+}
+.reference-sheet-header {
+    position: sticky;
+    top: 0;
+    display: grid;
+    grid-template-columns: 1fr minmax(0, auto) 1fr;
+    align-items: center;
+    gap: var(--td-spacer, 8px);
+    padding-block: var(--td-spacer, 8px);
+    background: var(--td-bg-color-container);
+    z-index: 1;
+    text-align: center;
+}
+.reference-sheet-header > :first-child {
+    justify-self: start;
+}
+.reference-sheet-header > :last-child {
+    justify-self: end;
+}
+.reference-sheet-header h2 {
+    overflow-wrap: anywhere;
+}
+@container (width < 13em) {
+    .reference-sheet-header {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        --td-button-medium-padding-horizontal: 4px;
+    }
+    .reference-sheet-header h2 {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+    .reference-sheet-header .t-button {
+        max-width: 100%;
+    }
+}
+.reference-sheet .t-textarea {
+    width: 100%;
+    --td-textarea-vertical-padding: 0;
+    --td-textarea-horizontal-padding: 0;
+}
+.reference-sheet textarea {
+    max-height: 48dvh;
+}
+.reference-search {
+    padding: var(--td-spacer, 8px) var(--td-spacer-2, 16px);
+}
+
+/* Input 1.17.2 emits an empty prefix and label even when neither prop is set. */
+.reference-input .t-input__wrap--prefix:has(> .t-input__label:only-child:empty) {
+    display: none;
+}
+
+/* Native Form suppresses padding on descendant Cells. The Card Cell owns it here. */
+.t-form .reference-field .t-cell {
+    padding: var(--td-cell-vertical-padding, 16px) var(--td-cell-horizontal-padding, 16px);
+}
+.reference-field-row:not(:last-child) .t-cell:not(.t-cell--borderless)::after,
+.reference-field:not(:last-child) .t-cell:not(.t-cell--borderless)::after {
+    display: block;
+}
+.t-cell-group--card > .reference-field,
+.t-cell-group--card > .reference-field-row {
+    background: var(--td-bg-color-container);
+}
+.reference-dialog .reference-field {
+    --td-cell-horizontal-padding: 0px;
+    --td-cell-vertical-padding: var(--td-spacer, 8px);
+}
+.reference-sheet .bio-editor {
+    width: 100%;
+}

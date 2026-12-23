@@ -1,0 +1,180 @@
+{
+  "browser": "159.0.8154.6",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "errors": [],
+  "open": {
+    "value": "这里是产品讨论室。\n\n请在发布前阅读置顶公告。",
+    "focus": {
+      "tag": "TEXTAREA",
+      "text": "房间简介",
+      "inLayer": true,
+      "name": ""
+    },
+    "dialogs": 1
+  },
+  "empty": {
+    "textarea": {
+      "x": 32,
+      "y": 704,
+      "w": 326,
+      "h": 72,
+      "r": 358,
+      "b": 776,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "16px",
+      "line": "24px",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgba(0, 0, 0, 0)",
+      "text": "",
+      "content": 326
+    },
+    "error": {
+      "x": 32,
+      "y": 816,
+      "w": 326,
+      "h": 20,
+      "r": 358,
+      "b": 836,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "12px",
+      "line": "normal",
+      "color": "rgb(213, 73, 65)",
+      "background": "rgba(0, 0, 0, 0)",
+      "text": "简介不能为空",
+      "content": 326
+    }
+  },
+  "long": [
+    "简介最多 280 个字符，请缩短后再试。"
+  ],
+  "cancel": {
+    "focus": {
+      "tag": "DIV",
+      "text": "房间简介这里是产品讨论室。",
+      "inLayer": false,
+      "name": null
+    },
+    "writes": 0
+  },
+  "fail": {
+    "value": "第一段产品目标\n",
+    "focus": {
+      "tag": "TEXTAREA",
+      "text": "房间简介",
+      "inLayer": true,
+      "name": ""
+    }
+  },
+  "duringOuter": {
+    "other": null,
+    "draft": null
+  },
+  "end": "房间简介\n保存\n当前房间\n房间简介\n第一段产品目标\n房间资料\n房间简介\n待保存的外层版本",
+  "events": [
+    {
+      "type": "event",
+      "event": "bio.confirm",
+      "value": "standalone"
+    },
+    {
+      "type": "request",
+      "id": 1,
+      "action": "bio",
+      "value": "第一段产品目标\n"
+    },
+    {
+      "type": "reply",
+      "action": "bio",
+      "outcome": "network",
+      "id": 1
+    },
+    {
+      "type": "event",
+      "event": "toast",
+      "value": "操作失败，请重试"
+    },
+    {
+      "type": "event",
+      "event": "bio.confirm",
+      "value": "standalone"
+    },
+    {
+      "type": "request",
+      "id": 2,
+      "action": "bio",
+      "value": "第一段产品目标\n"
+    },
+    {
+      "type": "reply",
+      "action": "bio",
+      "outcome": "ok",
+      "id": 2
+    },
+    {
+      "type": "event",
+      "event": "bio.confirm",
+      "value": "draft"
+    },
+    {
+      "type": "request",
+      "id": 3,
+      "action": "room-profile",
+      "value": "待保存的外层版本"
+    },
+    {
+      "type": "reply",
+      "action": "room-profile",
+      "outcome": "ok",
+      "id": 3
+    }
+  ],
+  "nativeTitle": "房间简介",
+  "native": {
+    "root": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "r": 390,
+      "b": 844,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "16px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgba(0, 0, 0, 0)",
+      "text": "房间简介\n房间简介",
+      "content": 390
+    },
+    "cell": null,
+    "input": null,
+    "switch": null,
+    "slider": null,
+    "bar": null,
+    "textarea": {
+      "x": 96,
+      "y": 756,
+      "w": 278,
+      "h": 72,
+      "r": 374,
+      "b": 828,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "16px",
+      "line": "24px",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgba(0, 0, 0, 0)",
+      "text": "",
+      "content": 278
+    },
+    "picker": null,
+    "avatar": null,
+    "radio": null,
+    "checkbox": null
+  }
+}

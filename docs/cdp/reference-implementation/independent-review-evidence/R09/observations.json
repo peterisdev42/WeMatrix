@@ -1,0 +1,231 @@
+{
+  "browser": "159.0.8154.6",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "errors": [],
+  "retained": "true",
+  "return": {
+    "focus": {
+      "tag": "DIV",
+      "text": "通知成员张三",
+      "inLayer": false,
+      "name": null
+    },
+    "summary": "通知成员\n张三",
+    "writes": 0
+  },
+  "arrow": {
+    "focus": {
+      "tag": "DIV",
+      "text": "张三房间管理员",
+      "inLayer": false,
+      "name": null
+    },
+    "checked": "false"
+  },
+  "geometry": {
+    "group": {
+      "x": 16,
+      "y": 104,
+      "w": 358,
+      "h": 246,
+      "r": 374,
+      "b": 350,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "16px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgba(0, 0, 0, 0)",
+      "text": "张三\n房间管理员\n李四\n产品团队\n王五\n访客",
+      "content": 358
+    },
+    "row1": {
+      "x": 16,
+      "y": 104,
+      "w": 358,
+      "h": 82,
+      "r": 374,
+      "b": 186,
+      "paddingL": 16,
+      "paddingR": 16,
+      "size": "16px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgb(255, 255, 255)",
+      "text": "张三\n房间管理员",
+      "content": 358
+    },
+    "row2": {
+      "x": 16,
+      "y": 186,
+      "w": 358,
+      "h": 82,
+      "r": 374,
+      "b": 268,
+      "paddingL": 16,
+      "paddingR": 16,
+      "size": "16px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgb(255, 255, 255)",
+      "text": "李四\n产品团队",
+      "content": 358
+    },
+    "control": {
+      "x": 318,
+      "y": 133,
+      "w": 40,
+      "h": 24,
+      "r": 358,
+      "b": 157,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "24px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.4)",
+      "background": "rgb(255, 255, 255)",
+      "text": "",
+      "content": 40
+    },
+    "search": {
+      "x": 16,
+      "y": 56,
+      "w": 358,
+      "h": 40,
+      "r": 374,
+      "b": 96,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "16px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgba(0, 0, 0, 0)",
+      "text": "",
+      "content": 358
+    }
+  },
+  "final": "默认联系人\n李四",
+  "events": [
+    {
+      "type": "event",
+      "event": "notify-devices.change",
+      "value": true
+    },
+    {
+      "type": "request",
+      "id": 1,
+      "action": "notify-devices",
+      "value": true
+    },
+    {
+      "type": "reply",
+      "action": "notify-devices",
+      "outcome": "ok",
+      "id": 1
+    },
+    {
+      "type": "event",
+      "event": "recipients.change",
+      "value": [
+        "alice",
+        "li"
+      ]
+    },
+    {
+      "type": "event",
+      "event": "recipients.change",
+      "value": [
+        "li"
+      ]
+    },
+    {
+      "type": "request",
+      "id": 2,
+      "action": "contact",
+      "value": "li"
+    },
+    {
+      "type": "reply",
+      "action": "contact",
+      "outcome": "ok",
+      "id": 2
+    }
+  ],
+  "nativeTitle": "通知对象",
+  "native": {
+    "root": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "r": 390,
+      "b": 844,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "16px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgba(0, 0, 0, 0)",
+      "text": "通知对象\n张三\n房间管理员\n李四\n产品团队\n王五\n访客\n张三\n房间管理员\n李四\n产品团队\n王五\n访客",
+      "content": 390
+    },
+    "cell": null,
+    "input": {
+      "x": 21,
+      "y": 313,
+      "w": 0,
+      "h": 0,
+      "r": 21,
+      "b": 313,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "13.3333px",
+      "line": "normal",
+      "color": "rgb(0, 0, 0)",
+      "background": "rgba(0, 0, 0, 0)",
+      "text": "",
+      "content": 0
+    },
+    "switch": null,
+    "slider": null,
+    "bar": null,
+    "textarea": null,
+    "picker": null,
+    "avatar": null,
+    "radio": {
+      "x": 0,
+      "y": 294,
+      "w": 390,
+      "h": 82,
+      "r": 390,
+      "b": 376,
+      "paddingL": 16,
+      "paddingR": 16,
+      "size": "16px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgb(255, 255, 255)",
+      "text": "张三\n房间管理员",
+      "content": 390
+    },
+    "checkbox": {
+      "x": 0,
+      "y": 48,
+      "w": 390,
+      "h": 82,
+      "r": 390,
+      "b": 130,
+      "paddingL": 16,
+      "paddingR": 16,
+      "size": "16px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgb(255, 255, 255)",
+      "text": "张三\n房间管理员",
+      "content": 390
+    }
+  }
+}

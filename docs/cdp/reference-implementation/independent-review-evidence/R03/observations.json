@@ -1,0 +1,206 @@
+{
+  "browser": "159.0.8154.6",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "errors": [],
+  "labelTap": {
+    "tag": "BODY",
+    "text": "注册资料昵称 *密码人数上限 *0 表示不限制。",
+    "inLayer": false,
+    "name": null
+  },
+  "longFocused": {
+    "len": 99,
+    "caret": 99,
+    "scroll": 574,
+    "width": 140
+  },
+  "longBlur": {
+    "label": {
+      "x": 32,
+      "y": 64,
+      "w": 130.390625,
+      "h": 24,
+      "r": 162.390625,
+      "b": 88,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "16px",
+      "line": "24px",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgba(0, 0, 0, 0)",
+      "text": "昵称 *",
+      "content": 130
+    },
+    "editor": {
+      "x": 178.390625,
+      "y": 66,
+      "w": 139.609375,
+      "h": 24,
+      "r": 318,
+      "b": 90,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "16px",
+      "line": "24px",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgba(0, 0, 0, 0)",
+      "text": "",
+      "content": 754
+    },
+    "clear": {
+      "x": 330,
+      "y": 64,
+      "w": 28,
+      "h": 28,
+      "r": 358,
+      "b": 92,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "14px",
+      "line": "22px",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgba(0, 0, 0, 0)",
+      "text": "",
+      "content": 28
+    },
+    "error": {
+      "x": 178.390625,
+      "y": 112,
+      "w": 179.609375,
+      "h": 51,
+      "r": 358,
+      "b": 163,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "12px",
+      "line": "normal",
+      "color": "rgb(213, 73, 65)",
+      "background": "rgba(0, 0, 0, 0)",
+      "text": "昵称不能超过 32 个字符，请缩短后再试。字母、数字和中文均可使用。",
+      "content": 180
+    }
+  },
+  "clear": [
+    "",
+    {
+      "tag": "INPUT",
+      "text": "昵称",
+      "inLayer": false,
+      "name": "nickname"
+    }
+  ],
+  "password": {
+    "type": "password",
+    "eyes": 0,
+    "autocomplete": "new-password"
+  },
+  "startLimit": "0",
+  "empty": [
+    "昵称不能为空",
+    "请输入人数上限"
+  ],
+  "bad": [
+    "昵称不能为空",
+    "请输入 0 至 5000 的整数。填写 0 表示房间不限制人数，请勿使用小数、负数或其他字符。"
+  ],
+  "end": "0",
+  "events": [
+    {
+      "type": "event",
+      "event": "field.change",
+      "value": "nickname"
+    },
+    {
+      "type": "event",
+      "event": "field.blur",
+      "value": "nickname"
+    },
+    {
+      "type": "event",
+      "event": "field.change",
+      "value": "nickname"
+    },
+    {
+      "type": "event",
+      "event": "field.blur",
+      "value": "nickname"
+    },
+    {
+      "type": "event",
+      "event": "field.change",
+      "value": "limit"
+    },
+    {
+      "type": "event",
+      "event": "field.blur",
+      "value": "limit"
+    },
+    {
+      "type": "event",
+      "event": "field.change",
+      "value": "limit"
+    },
+    {
+      "type": "event",
+      "event": "field.blur",
+      "value": "limit"
+    },
+    {
+      "type": "event",
+      "event": "field.change",
+      "value": "limit"
+    },
+    {
+      "type": "event",
+      "event": "field.blur",
+      "value": "limit"
+    }
+  ],
+  "nativeTitle": "注册资料",
+  "native": {
+    "root": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "r": 390,
+      "b": 844,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "16px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgba(0, 0, 0, 0)",
+      "text": "注册资料\n昵称\n密码\n人数上限",
+      "content": 390
+    },
+    "cell": null,
+    "input": {
+      "x": 64,
+      "y": 64,
+      "w": 310,
+      "h": 24,
+      "r": 374,
+      "b": 88,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "16px",
+      "line": "24px",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgba(0, 0, 0, 0)",
+      "text": "",
+      "content": 310
+    },
+    "switch": null,
+    "slider": null,
+    "bar": null,
+    "textarea": null,
+    "picker": null,
+    "avatar": null,
+    "radio": null,
+    "checkbox": null
+  }
+}

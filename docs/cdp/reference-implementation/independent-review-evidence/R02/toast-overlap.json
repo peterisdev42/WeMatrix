@@ -1,0 +1,20 @@
+{
+  "input": {
+    "x": 72.70088958740234,
+    "y": 396.88916015625,
+    "right": 280.0978317260742,
+    "bottom": 419.20989990234375
+  },
+  "toast": {
+    "x": 117,
+    "y": 397,
+    "right": 273,
+    "bottom": 447
+  },
+  "overlap": [
+    156,
+    22.20989990234375
+  ],
+  "toastPointerEvents": "auto",
+  "hit": "t-toast t-toast__content t-toast__icon t-toast--row t-toast__content--row"
+}

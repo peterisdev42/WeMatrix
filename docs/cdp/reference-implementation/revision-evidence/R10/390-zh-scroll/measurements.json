@@ -1,0 +1,32 @@
+{
+  "test": "R04 and R10 vertical touch scroll closes gestures without a write",
+  "sliderLog": [
+    {
+      "event": "volume.dragstart",
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。20%提醒范围10–"
+    },
+    {
+      "event": "volume.dragend",
+      "value": "touchend",
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。20%提醒范围10–"
+    }
+  ],
+  "swipeLog": [
+    {
+      "event": "member.swipe",
+      "value": "right",
+      "focus": "成员管理房间成员张张三房间管理员移除成员李李四产品团队移除成"
+    },
+    {
+      "event": "member.swipe",
+      "value": "closed",
+      "focus": "成员管理房间成员张张三房间管理员移除成员李李四产品团队移除成"
+    },
+    {
+      "event": "member.swipe",
+      "value": "closed",
+      "focus": "成员管理房间成员张张三房间管理员移除成员李李四产品团队移除成"
+    }
+  ],
+  "scrollTop": 66
+}

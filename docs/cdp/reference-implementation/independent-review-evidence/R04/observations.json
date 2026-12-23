@@ -1,0 +1,285 @@
+{
+  "browser": "159.0.8154.6",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "errors": [],
+  "geometry": {
+    "cell": {
+      "x": 16,
+      "y": 48,
+      "w": 358,
+      "h": 102,
+      "r": 374,
+      "b": 150,
+      "paddingL": 16,
+      "paddingR": 16,
+      "size": "16px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgb(255, 255, 255)",
+      "text": "媒体音量\n调整媒体播放时的音量。\n20%",
+      "content": 358
+    },
+    "track": {
+      "x": 32,
+      "y": 114,
+      "w": 326,
+      "h": 20,
+      "r": 358,
+      "b": 134,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "14px",
+      "line": "22px",
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background": "rgba(0, 0, 0, 0)",
+      "text": "",
+      "content": 326
+    },
+    "rail": {
+      "x": 48,
+      "y": 122,
+      "w": 294,
+      "h": 4,
+      "r": 342,
+      "b": 126,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "14px",
+      "line": "22px",
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background": "rgb(232, 232, 232)",
+      "text": "",
+      "content": 294
+    },
+    "thumb": {
+      "x": 96.796875,
+      "y": 114,
+      "w": 20,
+      "h": 20,
+      "r": 116.796875,
+      "b": 134,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "14px",
+      "line": "22px",
+      "color": "rgba(0, 0, 0, 0.6)",
+      "background": "rgb(255, 255, 255)",
+      "text": "",
+      "content": 18
+    }
+  },
+  "preview": {
+    "value": "81",
+    "writes": 0
+  },
+  "release": {
+    "value": "81",
+    "writes": [
+      {
+        "type": "request",
+        "id": 1,
+        "action": "volume",
+        "value": 81
+      }
+    ]
+  },
+  "rollback": "20",
+  "cancel": {
+    "value": "20",
+    "writes": 1
+  },
+  "savedBefore": "21",
+  "savedAfter": "20",
+  "coincident": [
+    {
+      "x": 302,
+      "y": 194,
+      "width": 20,
+      "height": 20
+    },
+    {
+      "x": 303,
+      "y": 194,
+      "width": 20,
+      "height": 20
+    }
+  ],
+  "noop": 1,
+  "events": [
+    {
+      "type": "event",
+      "event": "volume.dragstart"
+    },
+    {
+      "type": "event",
+      "event": "volume.change",
+      "value": 48
+    },
+    {
+      "type": "event",
+      "event": "volume.change",
+      "value": 81
+    },
+    {
+      "type": "event",
+      "event": "volume.dragend",
+      "value": "touchend"
+    },
+    {
+      "type": "request",
+      "id": 1,
+      "action": "volume",
+      "value": 81
+    },
+    {
+      "type": "reply",
+      "action": "volume",
+      "outcome": "network",
+      "id": 1
+    },
+    {
+      "type": "event",
+      "event": "toast",
+      "value": "操作失败，请重试"
+    },
+    {
+      "type": "event",
+      "event": "volume.dragstart"
+    },
+    {
+      "type": "event",
+      "event": "volume.change",
+      "value": 62
+    },
+    {
+      "type": "event",
+      "event": "volume.dragend",
+      "value": "touchcancel"
+    },
+    {
+      "type": "event",
+      "event": "volume.change",
+      "value": 21
+    },
+    {
+      "type": "request",
+      "id": 2,
+      "action": "volume",
+      "value": 21
+    },
+    {
+      "type": "reply",
+      "action": "volume",
+      "outcome": "ok",
+      "id": 2
+    },
+    {
+      "type": "event",
+      "event": "range.change",
+      "value": [
+        90,
+        90
+      ]
+    },
+    {
+      "type": "request",
+      "id": 3,
+      "action": "range",
+      "value": [
+        90,
+        90
+      ]
+    },
+    {
+      "type": "reply",
+      "action": "range",
+      "outcome": "ok",
+      "id": 3
+    },
+    {
+      "type": "event",
+      "event": "range.change",
+      "value": [
+        90,
+        90
+      ]
+    }
+  ],
+  "nativeTitle": "音量与提醒",
+  "native": {
+    "root": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "r": 390,
+      "b": 844,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "16px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgba(0, 0, 0, 0)",
+      "text": "音量与提醒\n媒体音量\n调整媒体播放时的音量。\n20%\n提醒范围\n10–90%",
+      "content": 390
+    },
+    "cell": {
+      "x": 16,
+      "y": 48,
+      "w": 358,
+      "h": 82,
+      "r": 374,
+      "b": 130,
+      "paddingL": 16,
+      "paddingR": 16,
+      "size": "16px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgb(255, 255, 255)",
+      "text": "媒体音量\n调整媒体播放时的音量。\n20%",
+      "content": 358
+    },
+    "input": null,
+    "switch": null,
+    "slider": {
+      "x": 32,
+      "y": 130,
+      "w": 326,
+      "h": 20,
+      "r": 358,
+      "b": 150,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "14px",
+      "line": "22px",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgba(0, 0, 0, 0)",
+      "text": "",
+      "content": 326
+    },
+    "bar": {
+      "x": 48,
+      "y": 138,
+      "w": 294,
+      "h": 4,
+      "r": 342,
+      "b": 142,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "14px",
+      "line": "22px",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgb(232, 232, 232)",
+      "text": "",
+      "content": 294
+    },
+    "textarea": null,
+    "picker": null,
+    "avatar": null,
+    "radio": null,
+    "checkbox": null
+  }
+}

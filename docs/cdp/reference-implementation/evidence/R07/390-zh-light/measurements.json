@@ -1,0 +1,211 @@
+{
+  "test": "R07 six groups and ten rows, real pending requests, description clicks and independent rollback",
+  "dimensions": {
+    "cell": {
+      "x": 16,
+      "right": 374,
+      "y": 5,
+      "width": 358,
+      "height": 60,
+      "scrollWidth": 358,
+      "clientWidth": 358,
+      "leftPadding": 16,
+      "rightPadding": 16,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "title": {
+      "x": 32,
+      "right": 297,
+      "y": 21,
+      "width": 265,
+      "height": 24,
+      "scrollWidth": 265,
+      "clientWidth": 265,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "right": {
+      "x": 313,
+      "right": 358,
+      "y": 21,
+      "width": 45,
+      "height": 28,
+      "scrollWidth": 45,
+      "clientWidth": 45,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "control": {
+      "x": 313,
+      "right": 358,
+      "y": 21,
+      "width": 45,
+      "height": 28,
+      "scrollWidth": 45,
+      "clientWidth": 45,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "24px",
+      "lineHeight": "normal",
+      "color": "rgba(0, 0, 0, 0.4)"
+    }
+  },
+  "native": {
+    "cell": {
+      "x": 0,
+      "right": 390,
+      "y": 48,
+      "width": 390,
+      "height": 60,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "leftPadding": 16,
+      "rightPadding": 16,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "title": {
+      "x": 16,
+      "right": 313,
+      "y": 64,
+      "width": 297,
+      "height": 24,
+      "scrollWidth": 297,
+      "clientWidth": 297,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "right": {
+      "x": 329,
+      "right": 374,
+      "y": 64,
+      "width": 45,
+      "height": 28,
+      "scrollWidth": 45,
+      "clientWidth": 45,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "control": {
+      "x": 329,
+      "right": 374,
+      "y": 64,
+      "width": 45,
+      "height": 28,
+      "scrollWidth": 45,
+      "clientWidth": 45,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "24px",
+      "lineHeight": "normal",
+      "color": "rgba(0, 0, 0, 0.4)"
+    }
+  },
+  "log": [
+    {
+      "event": "request",
+      "id": 1,
+      "action": "device-alerts.sync",
+      "value": true,
+      "focus": "通知设置常规消息提醒通知预览锁屏通知预览在锁定的屏幕上显示消"
+    },
+    {
+      "event": "request",
+      "id": 2,
+      "action": "device-preview.sync",
+      "value": false,
+      "focus": "通知设置常规消息提醒通知预览锁屏通知预览在锁定的屏幕上显示消"
+    },
+    {
+      "event": "general-alerts.change",
+      "value": false,
+      "focus": "消息提醒"
+    },
+    {
+      "event": "request",
+      "id": 3,
+      "action": "general-alerts",
+      "value": false,
+      "focus": "消息提醒"
+    },
+    {
+      "event": "network",
+      "id": 3,
+      "action": "general-alerts",
+      "focus": "消息提醒"
+    },
+    {
+      "event": "toast",
+      "value": "操作失败，请重试",
+      "focus": "消息提醒"
+    },
+    {
+      "event": "ok",
+      "id": 1,
+      "action": "device-alerts.sync",
+      "focus": "消息提醒"
+    },
+    {
+      "event": "ok",
+      "id": 2,
+      "action": "device-preview.sync",
+      "focus": "消息提醒"
+    },
+    {
+      "event": "browser-alerts.change",
+      "value": true,
+      "focus": "消息提醒"
+    },
+    {
+      "event": "request",
+      "id": 4,
+      "action": "browser-alerts",
+      "value": true,
+      "focus": "消息提醒"
+    },
+    {
+      "event": "network",
+      "id": 4,
+      "action": "browser-alerts",
+      "focus": "消息提醒"
+    },
+    {
+      "event": "toast",
+      "value": "操作失败，请重试",
+      "focus": "消息提醒"
+    },
+    {
+      "event": "browser-alerts.change",
+      "value": true,
+      "focus": "消息提醒"
+    },
+    {
+      "event": "request",
+      "id": 5,
+      "action": "browser-alerts",
+      "value": true,
+      "focus": "消息提醒"
+    },
+    {
+      "event": "ok",
+      "id": 5,
+      "action": "browser-alerts",
+      "focus": "消息提醒"
+    }
+  ]
+}

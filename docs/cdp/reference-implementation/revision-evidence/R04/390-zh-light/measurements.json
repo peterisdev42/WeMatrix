@@ -1,0 +1,391 @@
+{
+  "test": "R04 full width, native safety inset, drag ends, cancellation, endpoints and form draft",
+  "dimensions": {
+    "cell": {
+      "x": 16,
+      "right": 374,
+      "y": 48,
+      "width": 358,
+      "height": 102,
+      "scrollWidth": 358,
+      "clientWidth": 358,
+      "leftPadding": 16,
+      "rightPadding": 16,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "rail": {
+      "x": 32,
+      "right": 358,
+      "y": 114,
+      "width": 326,
+      "height": 20,
+      "scrollWidth": 326,
+      "clientWidth": 326,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.6)"
+    },
+    "track": {
+      "x": 48,
+      "right": 342,
+      "y": 122,
+      "width": 294,
+      "height": 4,
+      "scrollWidth": 294,
+      "clientWidth": 294,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.6)"
+    },
+    "thumb": {
+      "x": 96.796875,
+      "right": 116.796875,
+      "y": 114,
+      "width": 20,
+      "height": 20,
+      "scrollWidth": 18,
+      "clientWidth": 18,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.6)"
+    }
+  },
+  "longest": {
+    "cell": {
+      "x": 16,
+      "right": 374,
+      "y": 48,
+      "width": 358,
+      "height": 102,
+      "scrollWidth": 358,
+      "clientWidth": 358,
+      "leftPadding": 16,
+      "rightPadding": 16,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "rail": {
+      "x": 32,
+      "right": 358,
+      "y": 114,
+      "width": 326,
+      "height": 20,
+      "scrollWidth": 326,
+      "clientWidth": 326,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.6)"
+    },
+    "track": {
+      "x": 48,
+      "right": 342,
+      "y": 122,
+      "width": 294,
+      "height": 4,
+      "scrollWidth": 304,
+      "clientWidth": 294,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.6)"
+    },
+    "thumb": {
+      "x": 332,
+      "right": 352,
+      "y": 114,
+      "width": 20,
+      "height": 20,
+      "scrollWidth": 18,
+      "clientWidth": 18,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.6)"
+    }
+  },
+  "native": {
+    "cell": {
+      "x": 16,
+      "right": 374,
+      "y": 130,
+      "width": 358,
+      "height": 20,
+      "scrollWidth": 358,
+      "clientWidth": 358,
+      "leftPadding": 16,
+      "rightPadding": 16,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "rail": {
+      "x": 32,
+      "right": 358,
+      "y": 130,
+      "width": 326,
+      "height": 20,
+      "scrollWidth": 326,
+      "clientWidth": 326,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "track": {
+      "x": 48,
+      "right": 342,
+      "y": 138,
+      "width": 294,
+      "height": 4,
+      "scrollWidth": 294,
+      "clientWidth": 294,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "thumb": {
+      "x": 96.796875,
+      "right": 116.796875,
+      "y": 130,
+      "width": 20,
+      "height": 20,
+      "scrollWidth": 18,
+      "clientWidth": 18,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    }
+  },
+  "invalidRange": {
+    "rail": {
+      "x": 32,
+      "right": 358,
+      "y": 172,
+      "width": 326,
+      "height": 20,
+      "scrollWidth": 326,
+      "clientWidth": 326,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.6)"
+    },
+    "error": {
+      "x": 32,
+      "right": 358,
+      "y": 212,
+      "width": 326,
+      "height": 20,
+      "scrollWidth": 326,
+      "clientWidth": 326,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "12px",
+      "lineHeight": "normal",
+      "color": "rgb(213, 73, 65)"
+    }
+  },
+  "log": [
+    {
+      "event": "volume.dragstart",
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。20%提醒范围10–"
+    },
+    {
+      "event": "volume.change",
+      "value": 45,
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。20%提醒范围10–"
+    },
+    {
+      "event": "volume.change",
+      "value": 80,
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。45%提醒范围10–"
+    },
+    {
+      "event": "volume.dragend",
+      "value": "touchend",
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。80%提醒范围10–"
+    },
+    {
+      "event": "request",
+      "id": 1,
+      "action": "volume",
+      "value": 80,
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。80%提醒范围10–"
+    },
+    {
+      "event": "network",
+      "id": 1,
+      "action": "volume",
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。80%提醒范围10–"
+    },
+    {
+      "event": "toast",
+      "value": "操作失败，请重试",
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。80%提醒范围10–"
+    },
+    {
+      "event": "volume.dragstart",
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。20%提醒范围10–"
+    },
+    {
+      "event": "volume.change",
+      "value": 65,
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。20%提醒范围10–"
+    },
+    {
+      "event": "volume.dragend",
+      "value": "touchcancel",
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。65%提醒范围10–"
+    },
+    {
+      "event": "volume.dragstart",
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。20%提醒范围10–"
+    },
+    {
+      "event": "volume.dragend",
+      "value": "touchend",
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。20%提醒范围10–"
+    },
+    {
+      "event": "volume.change",
+      "value": 0,
+      "focus": "媒体音量"
+    },
+    {
+      "event": "request",
+      "id": 2,
+      "action": "volume",
+      "value": 0,
+      "focus": "媒体音量"
+    },
+    {
+      "event": "ok",
+      "id": 2,
+      "action": "volume",
+      "focus": "媒体音量"
+    },
+    {
+      "event": "volume.change",
+      "value": 100,
+      "focus": "媒体音量"
+    },
+    {
+      "event": "request",
+      "id": 3,
+      "action": "volume",
+      "value": 100,
+      "focus": "媒体音量"
+    },
+    {
+      "event": "ok",
+      "id": 3,
+      "action": "volume",
+      "focus": "媒体音量"
+    },
+    {
+      "event": "range.change",
+      "value": [
+        0,
+        90
+      ],
+      "focus": "提醒范围 · 下限"
+    },
+    {
+      "event": "request",
+      "id": 4,
+      "action": "range",
+      "value": [
+        0,
+        90
+      ],
+      "focus": "提醒范围 · 下限"
+    },
+    {
+      "event": "ok",
+      "id": 4,
+      "action": "range",
+      "focus": "提醒范围 · 下限"
+    },
+    {
+      "event": "range.change",
+      "value": [
+        0,
+        100
+      ],
+      "focus": "提醒范围 · 上限"
+    },
+    {
+      "event": "request",
+      "id": 5,
+      "action": "range",
+      "value": [
+        0,
+        100
+      ],
+      "focus": "提醒范围 · 上限"
+    },
+    {
+      "event": "ok",
+      "id": 5,
+      "action": "range",
+      "focus": "提醒范围 · 上限"
+    },
+    {
+      "event": "draft-volume.change",
+      "value": 21,
+      "focus": "媒体音量"
+    },
+    {
+      "event": "draft-range.change",
+      "value": [
+        90,
+        90
+      ],
+      "focus": "提醒范围 · 下限"
+    },
+    {
+      "event": "draft-range.change",
+      "value": [
+        0,
+        90
+      ],
+      "focus": "提醒范围 · 下限"
+    },
+    {
+      "event": "request",
+      "id": 6,
+      "action": "volume-preset",
+      "value": {
+        "volume": 21,
+        "lower": 0,
+        "upper": 90
+      },
+      "focus": "保存"
+    },
+    {
+      "event": "ok",
+      "id": 6,
+      "action": "volume-preset",
+      "focus": "保存"
+    }
+  ]
+}

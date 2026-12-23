@@ -1,0 +1,270 @@
+{
+  "browser": "159.0.8154.6",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "errors": [],
+  "sheet": "- button \"全部消息\"\n- button \"仅提及我\"\n- button \"静音\" [disabled]\n- button \"取消\"",
+  "noop": 0,
+  "levelPending": {
+    "summary": "通知级别\n仅提及我",
+    "busy": "true",
+    "intervalBusy": null,
+    "visibleLoading": 0
+  },
+  "levelRollback": "通知级别\n全部消息",
+  "pickerOpen": {
+    "focus": {
+      "tag": "DIV",
+      "text": "提醒间隔15 分钟",
+      "inLayer": false,
+      "name": null
+    },
+    "tab": [
+      {
+        "tag": "DIV",
+        "text": "提醒间隔",
+        "inLayer": true,
+        "name": null
+      },
+      {
+        "tag": "DIV",
+        "text": "取消",
+        "inLayer": true,
+        "name": null
+      },
+      {
+        "tag": "DIV",
+        "text": "确定",
+        "inLayer": true,
+        "name": null
+      },
+      {
+        "tag": "DIV",
+        "text": "提醒间隔",
+        "inLayer": true,
+        "name": null
+      }
+    ]
+  },
+  "pickOnly": 0,
+  "pending": {
+    "geometry": {
+      "toolbar": {
+        "x": 0,
+        "y": 550,
+        "w": 390,
+        "h": 58,
+        "r": 390,
+        "b": 608,
+        "paddingL": 0,
+        "paddingR": 0,
+        "size": "16px",
+        "line": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "background": "rgba(0, 0, 0, 0)",
+        "text": "取消\n提醒间隔",
+        "content": 390
+      },
+      "confirm": null,
+      "spinner": {
+        "x": 0,
+        "y": 808,
+        "w": 390,
+        "h": 36,
+        "r": 390,
+        "b": 844,
+        "paddingL": 16,
+        "paddingR": 16,
+        "size": "20px",
+        "line": "normal",
+        "color": "rgb(0, 82, 217)",
+        "background": "rgba(0, 0, 0, 0)",
+        "text": "",
+        "content": 390
+      }
+    },
+    "focus": {
+      "tag": "BODY",
+      "text": "提醒偏好通知级别全部消息提醒间隔15 分钟\n        \n    \n\n操作失败，请重试取消提",
+      "inLayer": false,
+      "name": null
+    }
+  },
+  "pickedWhileBusy": [
+    {
+      "type": "event",
+      "event": "interval.pick",
+      "value": [
+        "m30"
+      ]
+    },
+    {
+      "type": "event",
+      "event": "interval.pick",
+      "value": [
+        "m10"
+      ]
+    }
+  ],
+  "rejected": {
+    "focus": {
+      "tag": "BODY",
+      "text": "提醒偏好通知级别全部消息提醒间隔15 分钟\n        \n    \n\n取消提醒间隔确定5 分",
+      "inLayer": false,
+      "name": null
+    },
+    "choice": "10 分钟"
+  },
+  "after": "提醒间隔\n10 分钟",
+  "optionUpdate": {
+    "hint": [
+      "原选项已不可用，请重新选择。"
+    ],
+    "confirm": 0,
+    "visualSelected": [
+      "1 分钟"
+    ]
+  },
+  "events": [
+    {
+      "type": "event",
+      "event": "level.selected",
+      "value": "mentions"
+    },
+    {
+      "type": "request",
+      "id": 1,
+      "action": "level",
+      "value": "mentions"
+    },
+    {
+      "type": "reply",
+      "action": "level",
+      "outcome": "network",
+      "id": 1
+    },
+    {
+      "type": "event",
+      "event": "toast",
+      "value": "操作失败，请重试"
+    },
+    {
+      "type": "event",
+      "event": "interval.pick",
+      "value": [
+        "m30"
+      ]
+    },
+    {
+      "type": "event",
+      "event": "interval.confirm",
+      "value": "m30"
+    },
+    {
+      "type": "request",
+      "id": 2,
+      "action": "interval",
+      "value": [
+        "m30"
+      ]
+    },
+    {
+      "type": "event",
+      "event": "interval.pick",
+      "value": [
+        "m10"
+      ]
+    },
+    {
+      "type": "reply",
+      "action": "interval",
+      "outcome": "network",
+      "id": 2
+    },
+    {
+      "type": "event",
+      "event": "toast",
+      "value": "操作失败，请重试"
+    },
+    {
+      "type": "event",
+      "event": "interval.confirm",
+      "value": "m10"
+    },
+    {
+      "type": "request",
+      "id": 3,
+      "action": "interval",
+      "value": [
+        "m10"
+      ]
+    },
+    {
+      "type": "reply",
+      "action": "interval",
+      "outcome": "ok",
+      "id": 3
+    }
+  ],
+  "nativeTitle": "提醒偏好",
+  "native": {
+    "root": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "r": 390,
+      "b": 844,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "16px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgba(0, 0, 0, 0)",
+      "text": "提醒偏好\n通知级别\n全部消息\n提醒间隔\n15 分钟",
+      "content": 390
+    },
+    "cell": {
+      "x": 0,
+      "y": 48,
+      "w": 390,
+      "h": 56,
+      "r": 390,
+      "b": 104,
+      "paddingL": 16,
+      "paddingR": 16,
+      "size": "16px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgb(255, 255, 255)",
+      "text": "通知级别\n全部消息",
+      "content": 390
+    },
+    "input": null,
+    "switch": null,
+    "slider": null,
+    "bar": null,
+    "textarea": null,
+    "picker": {
+      "x": 0,
+      "y": 586,
+      "w": 390,
+      "h": 258,
+      "r": 390,
+      "b": 844,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "16px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgb(255, 255, 255)",
+      "text": "取消\n提醒间隔\n确定\n5 分钟\n10 分钟\n15 分钟\n30 分钟\n60 分钟",
+      "content": 390
+    },
+    "avatar": null,
+    "radio": null,
+    "checkbox": null
+  }
+}

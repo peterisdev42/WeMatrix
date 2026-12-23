@@ -1,0 +1,192 @@
+{
+  "test": "R10 member swipe, one open row, keyboard, danger confirmation and revoke permissions",
+  "dimensions": {
+    "root": {
+      "x": 16,
+      "right": 374,
+      "y": 93,
+      "width": 358,
+      "height": 82,
+      "scrollWidth": 454,
+      "clientWidth": 358,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "action": {
+      "x": 278,
+      "right": 374,
+      "y": 93,
+      "width": 96,
+      "height": 82,
+      "scrollWidth": 96,
+      "clientWidth": 96,
+      "leftPadding": 16,
+      "rightPadding": 16,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgb(255, 255, 255)"
+    },
+    "row": {
+      "x": -80,
+      "right": 278,
+      "y": 93,
+      "width": 358,
+      "height": 82,
+      "scrollWidth": 358,
+      "clientWidth": 358,
+      "leftPadding": 16,
+      "rightPadding": 16,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgba(0, 0, 0, 0.9)"
+    }
+  },
+  "native": {
+    "root": {
+      "x": 0,
+      "right": 390,
+      "y": 48,
+      "width": 390,
+      "height": 82,
+      "scrollWidth": 486,
+      "clientWidth": 390,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "action": {
+      "x": 294,
+      "right": 390,
+      "y": 48,
+      "width": 96,
+      "height": 82,
+      "scrollWidth": 96,
+      "clientWidth": 96,
+      "leftPadding": 16,
+      "rightPadding": 16,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgb(255, 255, 255)"
+    },
+    "row": {
+      "x": -96,
+      "right": 294,
+      "y": 48,
+      "width": 390,
+      "height": 82,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "leftPadding": 16,
+      "rightPadding": 16,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgba(0, 0, 0, 0.9)"
+    }
+  },
+  "log": [
+    {
+      "event": "member.swipe",
+      "value": "right",
+      "focus": "成员管理房间成员张张三房间管理员移除成员李李四产品团队移除成"
+    },
+    {
+      "event": "member.swipe",
+      "value": "closed",
+      "focus": "成员管理房间成员张张三房间管理员移除成员李李四产品团队移除成"
+    },
+    {
+      "event": "member.swipe",
+      "value": "right",
+      "focus": "成员管理房间成员张张三房间管理员移除成员李李四产品团队移除成"
+    },
+    {
+      "event": "member.swipe",
+      "value": "closed",
+      "focus": "成员管理房间成员张张三房间管理员移除成员李李四产品团队移除成"
+    },
+    {
+      "event": "member.swipe",
+      "value": "right",
+      "focus": "张三 · 房间管理员"
+    },
+    {
+      "event": "member.navigate",
+      "value": "alice",
+      "focus": "张三 · 房间管理员"
+    },
+    {
+      "event": "member.swipe",
+      "value": "right",
+      "focus": "李四 · 产品团队"
+    },
+    {
+      "event": "member.swipe",
+      "value": "closed",
+      "focus": "移除成员"
+    },
+    {
+      "event": "member.swipe",
+      "value": "right",
+      "focus": "李四 · 产品团队"
+    },
+    {
+      "event": "member.swipe",
+      "value": "closed",
+      "focus": "移除成员"
+    },
+    {
+      "event": "request",
+      "id": 1,
+      "action": "remove-member",
+      "value": "li",
+      "focus": "移除"
+    },
+    {
+      "event": "network",
+      "id": 1,
+      "action": "remove-member",
+      "focus": "移除"
+    },
+    {
+      "event": "toast",
+      "value": "操作失败，请重试",
+      "focus": "移除"
+    },
+    {
+      "event": "request",
+      "id": 2,
+      "action": "remove-member",
+      "value": "li",
+      "focus": "移除"
+    },
+    {
+      "event": "aborted",
+      "id": 2,
+      "action": "remove-member",
+      "focus": "移除"
+    },
+    {
+      "event": "member.navigate",
+      "value": "li",
+      "focus": "李四 · 产品团队"
+    },
+    {
+      "event": "request",
+      "id": 3,
+      "action": "remove-member",
+      "value": "li",
+      "focus": "移除"
+    },
+    {
+      "event": "ok",
+      "id": 3,
+      "action": "remove-member",
+      "focus": "移除"
+    }
+  ]
+}

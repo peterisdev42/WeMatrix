@@ -1,0 +1,33 @@
+{
+  "test": "R02, R04, R05 and R06 geometry at 320px",
+  "sheetDimensions": {
+    "editor": {
+      "x": 32,
+      "right": 288,
+      "y": 640,
+      "width": 256,
+      "height": 72,
+      "scrollWidth": 256,
+      "clientWidth": 256,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "error": {
+      "x": 32,
+      "right": 288,
+      "y": 752,
+      "width": 256,
+      "height": 20,
+      "scrollWidth": 256,
+      "clientWidth": 256,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "12px",
+      "lineHeight": "normal",
+      "color": "rgb(213, 73, 65)"
+    }
+  }
+}

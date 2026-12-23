@@ -1,0 +1,113 @@
+{
+  "sample": "r01",
+  "errors": [],
+  "geometry": {
+    "width": 320,
+    "height": 568,
+    "lang": "en",
+    "titles": [
+      {
+        "t": "Account details",
+        "w": 266.984375,
+        "h": 52,
+        "x": 52,
+        "y": -2,
+        "b": 50,
+        "r": 318.984375,
+        "sw": 267,
+        "cw": 267,
+        "size": "36px",
+        "overflow": "hidden",
+        "color": "rgba(255, 255, 255, 0.9)"
+      },
+      {
+        "t": "Account ID",
+        "w": 117.75,
+        "h": 48,
+        "x": 32,
+        "y": 64,
+        "b": 112,
+        "r": 149.75,
+        "sw": 163,
+        "cw": 118,
+        "size": "32px",
+        "overflow": "hidden",
+        "color": "rgba(255, 255, 255, 0.9)"
+      },
+      {
+        "t": "Matrix ID",
+        "w": 117.75,
+        "h": 48,
+        "x": 32,
+        "y": 280,
+        "b": 328,
+        "r": 149.75,
+        "sw": 134,
+        "cw": 118,
+        "size": "32px",
+        "overflow": "hidden",
+        "color": "rgba(255, 255, 255, 0.9)"
+      },
+      {
+        "t": "Account avatar",
+        "w": 192,
+        "h": 48,
+        "x": 32,
+        "y": 366,
+        "b": 414,
+        "r": 224,
+        "sw": 225,
+        "cw": 192,
+        "size": "32px",
+        "overflow": "hidden",
+        "color": "rgba(255, 255, 255, 0.9)"
+      }
+    ],
+    "values": [
+      {
+        "t": "alice",
+        "w": 122.25,
+        "h": 44,
+        "x": 165.75,
+        "y": 134,
+        "b": 178,
+        "r": 288,
+        "sw": 122,
+        "cw": 122,
+        "size": "28px",
+        "overflow": "hidden",
+        "color": "rgba(255, 255, 255, 0.35)"
+      },
+      {
+        "t": "@alice-with-a-long-account-identifier-for-reference-rev",
+        "w": 94.25,
+        "h": 44,
+        "x": 165.75,
+        "y": 282,
+        "b": 326,
+        "r": 260,
+        "sw": 1062,
+        "cw": 94,
+        "size": "28px",
+        "overflow": "hidden",
+        "color": "rgba(255, 255, 255, 0.35)"
+      },
+      {
+        "t": "",
+        "w": 48,
+        "h": 60,
+        "x": 240,
+        "y": 360,
+        "b": 420,
+        "r": 288,
+        "sw": 48,
+        "cw": 48,
+        "size": "28px",
+        "overflow": "visible",
+        "color": "rgba(255, 255, 255, 0.35)"
+      }
+    ],
+    "controls": [],
+    "measured": []
+  }
+}

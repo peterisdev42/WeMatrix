@@ -1,0 +1,143 @@
+{
+  "sample": "r08",
+  "errors": [],
+  "geometry": {
+    "width": 320,
+    "height": 568,
+    "lang": "en",
+    "titles": [
+      {
+        "t": "Alert preferences",
+        "w": 268,
+        "h": 52,
+        "x": 52,
+        "y": -2,
+        "b": 50,
+        "r": 320,
+        "sw": 296,
+        "cw": 268,
+        "size": "36px",
+        "overflow": "hidden",
+        "color": "rgba(255, 255, 255, 0.9)"
+      },
+      {
+        "t": "Notification level",
+        "w": 82.359375,
+        "h": 48,
+        "x": 32,
+        "y": 64,
+        "b": 112,
+        "r": 114.359375,
+        "sw": 249,
+        "cw": 82,
+        "size": "32px",
+        "overflow": "hidden",
+        "color": "rgba(255, 255, 255, 0.9)"
+      },
+      {
+        "t": "Reminder interval",
+        "w": 160.078125,
+        "h": 48,
+        "x": 32,
+        "y": 184,
+        "b": 232,
+        "r": 192.078125,
+        "sw": 259,
+        "cw": 160,
+        "size": "32px",
+        "overflow": "hidden",
+        "color": "rgba(255, 255, 255, 0.9)"
+      },
+      {
+        "t": "Reminder interval",
+        "w": 35.703125,
+        "h": 52,
+        "x": 133.859375,
+        "y": 313,
+        "b": 365,
+        "r": 169.5625,
+        "sw": 301,
+        "cw": 36,
+        "size": "36px",
+        "overflow": "hidden",
+        "color": "rgba(255, 255, 255, 0.9)"
+      }
+    ],
+    "values": [
+      {
+        "t": "All messages",
+        "w": 129.640625,
+        "h": 88,
+        "x": 130.359375,
+        "y": 64,
+        "b": 152,
+        "r": 260,
+        "sw": 130,
+        "cw": 130,
+        "size": "28px",
+        "overflow": "visible",
+        "color": "rgba(255, 255, 255, 0.35)"
+      },
+      {
+        "t": "15 min",
+        "w": 51.921875,
+        "h": 88,
+        "x": 208.078125,
+        "y": 184,
+        "b": 272,
+        "r": 260,
+        "sw": 52,
+        "cw": 52,
+        "size": "28px",
+        "overflow": "visible",
+        "color": "rgba(255, 255, 255, 0.35)"
+      }
+    ],
+    "controls": [
+      {
+        "t": "Cancel",
+        "w": 133.859375,
+        "h": 58,
+        "x": 0,
+        "y": 310,
+        "b": 368,
+        "r": 133.859375,
+        "sw": 134,
+        "cw": 134,
+        "size": "32px",
+        "overflow": "visible",
+        "color": "rgba(255, 255, 255, 0.55)"
+      },
+      {
+        "t": "Confirm",
+        "w": 150.4375,
+        "h": 58,
+        "x": 169.5625,
+        "y": 310,
+        "b": 368,
+        "r": 320,
+        "sw": 150,
+        "cw": 150,
+        "size": "32px",
+        "overflow": "visible",
+        "color": "rgb(69, 130, 230)"
+      }
+    ],
+    "measured": [
+      {
+        "t": "5 min10 min15 min30 min60 min",
+        "w": 256,
+        "h": 200,
+        "x": 32,
+        "y": 368,
+        "b": 568,
+        "r": 288,
+        "sw": 256,
+        "cw": 256,
+        "size": "16px",
+        "overflow": "visible",
+        "color": "rgba(255, 255, 255, 0.9)"
+      }
+    ]
+  }
+}

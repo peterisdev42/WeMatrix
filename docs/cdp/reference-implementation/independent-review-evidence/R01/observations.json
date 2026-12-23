@@ -1,0 +1,270 @@
+{
+  "browser": "159.0.8154.6",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "errors": [],
+  "layout": {
+    "group": {
+      "x": 16,
+      "y": 48,
+      "w": 358,
+      "h": 224,
+      "r": 374,
+      "b": 272,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "16px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgba(0, 0, 0, 0)",
+      "text": "账户 ID\n用于识别当前账户。\nalice\nMatrix ID\n@alice-with-a-long-account-identifier-for-reference-review:matrix.ex",
+      "content": 358
+    },
+    "account": {
+      "x": 16,
+      "y": 48,
+      "w": 358,
+      "h": 82,
+      "r": 374,
+      "b": 130,
+      "paddingL": 16,
+      "paddingR": 16,
+      "size": "16px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgb(255, 255, 255)",
+      "text": "账户 ID\n用于识别当前账户。\nalice",
+      "content": 358
+    },
+    "matrix": {
+      "x": 16,
+      "y": 130,
+      "w": 358,
+      "h": 56,
+      "r": 374,
+      "b": 186,
+      "paddingL": 16,
+      "paddingR": 16,
+      "size": "16px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgb(255, 255, 255)",
+      "text": "Matrix ID\n@alice-with-a-long-account-identifier-for-reference-review:matrix.example.org",
+      "content": 358
+    },
+    "avatar": {
+      "x": 310,
+      "y": 202,
+      "w": 48,
+      "h": 48,
+      "r": 358,
+      "b": 250,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "16px",
+      "line": "22px",
+      "color": "rgb(0, 82, 217)",
+      "background": "rgb(217, 225, 255)",
+      "text": "",
+      "content": 48
+    },
+    "avatarTitle": {
+      "x": 32,
+      "y": 217,
+      "w": 163,
+      "h": 24,
+      "r": 195,
+      "b": 241,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "16px",
+      "line": "24px",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgba(0, 0, 0, 0)",
+      "text": "账户头像",
+      "content": 163
+    }
+  },
+  "permission": "- main:\n  - button \"返回\":\n    - img\n  - text: 账户资料 账户 ID 用于识别当前账户。 Matrix ID @alice-with-a-long-account-identifier-for-reference-review:matrix.example.org 账户头像 A",
+  "after": {
+    "account": {
+      "x": 16,
+      "y": 48,
+      "w": 358,
+      "h": 82,
+      "r": 374,
+      "b": 130,
+      "paddingL": 16,
+      "paddingR": 16,
+      "size": "16px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgb(255, 255, 255)",
+      "text": "账户 ID\n用于识别当前账户。",
+      "content": 358
+    },
+    "note": {
+      "x": 115.234375,
+      "y": 147,
+      "w": 242.765625,
+      "h": 22,
+      "r": 358,
+      "b": 169,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "14px",
+      "line": "22px",
+      "color": "rgba(0, 0, 0, 0.4)",
+      "background": "rgba(0, 0, 0, 0)",
+      "text": "@alice-with-a-long-account-identifier-for-reference-review:matrix.example.org",
+      "content": 531
+    },
+    "badge": {
+      "x": 354,
+      "y": 198,
+      "w": 8,
+      "h": 8,
+      "r": 362,
+      "b": 206,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "10px",
+      "line": "16px",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgb(213, 73, 65)",
+      "text": "",
+      "content": 8
+    }
+  },
+  "events": [
+    {
+      "type": "request",
+      "id": 1,
+      "action": "copy",
+      "value": "@alice-with-a-long-account-identifier-for-reference-review:matrix.example.org"
+    },
+    {
+      "type": "reply",
+      "action": "copy",
+      "outcome": "ok",
+      "id": 1
+    },
+    {
+      "type": "event",
+      "event": "toast",
+      "value": "已复制 Matrix ID"
+    },
+    {
+      "type": "request",
+      "id": 2,
+      "action": "copy",
+      "value": "@alice-with-a-long-account-identifier-for-reference-review:matrix.example.org"
+    },
+    {
+      "type": "reply",
+      "action": "copy",
+      "outcome": "ok",
+      "id": 2
+    },
+    {
+      "type": "event",
+      "event": "toast",
+      "value": "已复制 Matrix ID"
+    },
+    {
+      "type": "request",
+      "id": 3,
+      "action": "copy",
+      "value": "@alice-with-a-long-account-identifier-for-reference-review:matrix.example.org"
+    },
+    {
+      "type": "reply",
+      "action": "copy",
+      "outcome": "ok",
+      "id": 3
+    },
+    {
+      "type": "event",
+      "event": "toast",
+      "value": "已复制 Matrix ID"
+    },
+    {
+      "type": "request",
+      "id": 4,
+      "action": "copy",
+      "value": "@alice-with-a-long-account-identifier-for-reference-review:matrix.example.org"
+    },
+    {
+      "type": "reply",
+      "action": "copy",
+      "outcome": "network",
+      "id": 4
+    },
+    {
+      "type": "event",
+      "event": "toast",
+      "value": "无法复制 Matrix ID"
+    }
+  ],
+  "nativeTitle": "账户资料",
+  "native": {
+    "root": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "r": 390,
+      "b": 844,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "16px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgba(0, 0, 0, 0)",
+      "text": "账户资料\n账户 ID\n用于识别当前账户。\nalice\nMatrix ID\n@alice-with-a-long-account-identifier-for-reference-review:matr",
+      "content": 390
+    },
+    "cell": {
+      "x": 16,
+      "y": 48,
+      "w": 358,
+      "h": 82,
+      "r": 374,
+      "b": 130,
+      "paddingL": 16,
+      "paddingR": 16,
+      "size": "16px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgb(255, 255, 255)",
+      "text": "账户 ID\n用于识别当前账户。\nalice",
+      "content": 358
+    },
+    "input": null,
+    "switch": null,
+    "slider": null,
+    "bar": null,
+    "textarea": null,
+    "picker": null,
+    "avatar": {
+      "x": 310,
+      "y": 202,
+      "w": 48,
+      "h": 48,
+      "r": 358,
+      "b": 250,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "16px",
+      "line": "22px",
+      "color": "rgb(0, 82, 217)",
+      "background": "rgb(217, 225, 255)",
+      "text": "",
+      "content": 48
+    },
+    "radio": null,
+    "checkbox": null
+  }
+}

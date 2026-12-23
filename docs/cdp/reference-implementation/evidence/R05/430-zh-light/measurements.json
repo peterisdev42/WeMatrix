@@ -1,0 +1,77 @@
+{
+  "test": "R02, R04, R05 and R06 geometry at 430px",
+  "formDimensions": {
+    "error": {
+      "x": 194.390625,
+      "right": 398,
+      "y": 153,
+      "width": 203.609375,
+      "height": 20,
+      "scrollWidth": 204,
+      "clientWidth": 204,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "12px",
+      "lineHeight": "normal",
+      "color": "rgb(213, 73, 65)"
+    },
+    "input": {
+      "x": 194.390625,
+      "right": 398,
+      "y": 109,
+      "width": 203.609375,
+      "height": 24,
+      "scrollWidth": 204,
+      "clientWidth": 204,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "cell": {
+      "x": 16,
+      "right": 414,
+      "y": 93,
+      "width": 398,
+      "height": 56,
+      "scrollWidth": 398,
+      "clientWidth": 398,
+      "leftPadding": 16,
+      "rightPadding": 16,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgba(0, 0, 0, 0.9)"
+    }
+  },
+  "formNative": {
+    "error": {
+      "x": 116,
+      "right": 414,
+      "y": 92,
+      "width": 298,
+      "height": 20,
+      "scrollWidth": 298,
+      "clientWidth": 298,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "12px",
+      "lineHeight": "normal",
+      "color": "rgb(213, 73, 65)"
+    },
+    "input": {
+      "x": 116,
+      "right": 414,
+      "y": 64,
+      "width": 298,
+      "height": 24,
+      "scrollWidth": 298,
+      "clientWidth": 298,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    }
+  }
+}

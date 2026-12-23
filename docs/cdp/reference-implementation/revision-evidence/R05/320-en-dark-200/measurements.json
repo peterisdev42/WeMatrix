@@ -1,0 +1,37 @@
+{
+  "test": "P2-02/P2-04 show readable field captions and picker title at 320px with enlarged dark text",
+  "field": {
+    "label": {
+      "x": 32,
+      "right": 105.921875,
+      "y": 166,
+      "width": 73.921875,
+      "height": 45,
+      "scrollWidth": 0,
+      "clientWidth": 0,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "32px",
+      "lineHeight": "48px",
+      "color": "rgba(255, 255, 255, 0.9)"
+    },
+    "input": {
+      "x": 196.46875,
+      "right": 288,
+      "y": 167,
+      "width": 91.53125,
+      "height": 44,
+      "scrollWidth": 92,
+      "clientWidth": 92,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "28px",
+      "lineHeight": "44px",
+      "color": "rgba(255, 255, 255, 0.9)"
+    }
+  },
+  "viewport": {
+    "width": 320,
+    "height": 568
+  }
+}

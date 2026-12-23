@@ -1,0 +1,242 @@
+{
+  "browser": "159.0.8154.6",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "errors": [],
+  "groups": [
+    2,
+    1,
+    2,
+    2,
+    2,
+    1
+  ],
+  "original": [
+    {
+      "checked": "true",
+      "busy": "false",
+      "disabled": "false"
+    },
+    {
+      "checked": "false",
+      "busy": "false",
+      "disabled": "false"
+    },
+    {
+      "checked": "false",
+      "busy": "false",
+      "disabled": "false"
+    },
+    {
+      "checked": "true",
+      "busy": "true",
+      "disabled": "true"
+    },
+    {
+      "checked": "false",
+      "busy": "true",
+      "disabled": "true"
+    },
+    {
+      "checked": "true",
+      "busy": "false",
+      "disabled": "true"
+    },
+    {
+      "checked": "false",
+      "busy": "false",
+      "disabled": "true"
+    },
+    {
+      "checked": "false",
+      "busy": "false",
+      "disabled": "false"
+    }
+  ],
+  "descriptionWrites": 0,
+  "pendingCount": 1,
+  "rollback": "true",
+  "dims": {
+    "row": {
+      "x": 16,
+      "y": 93,
+      "w": 358,
+      "h": 60,
+      "r": 374,
+      "b": 153,
+      "paddingL": 16,
+      "paddingR": 16,
+      "size": "16px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgb(255, 255, 255)",
+      "text": "消息提醒",
+      "content": 358
+    },
+    "switch": {
+      "x": 313,
+      "y": 109,
+      "w": 45,
+      "h": 28,
+      "r": 358,
+      "b": 137,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "24px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.4)",
+      "background": "rgb(0, 82, 217)",
+      "text": "",
+      "content": 45
+    }
+  },
+  "recovered": "true",
+  "events": [
+    {
+      "type": "request",
+      "id": 1,
+      "action": "device-alerts.sync",
+      "value": true
+    },
+    {
+      "type": "request",
+      "id": 2,
+      "action": "device-preview.sync",
+      "value": false
+    },
+    {
+      "type": "event",
+      "event": "general-alerts.change",
+      "value": false
+    },
+    {
+      "type": "request",
+      "id": 3,
+      "action": "general-alerts",
+      "value": false
+    },
+    {
+      "type": "reply",
+      "action": "general-alerts",
+      "outcome": "network",
+      "id": 3
+    },
+    {
+      "type": "event",
+      "event": "toast",
+      "value": "操作失败，请重试"
+    },
+    {
+      "type": "reply",
+      "action": "device-alerts.sync",
+      "outcome": "ok",
+      "id": 1
+    },
+    {
+      "type": "reply",
+      "action": "device-preview.sync",
+      "outcome": "ok",
+      "id": 2
+    },
+    {
+      "type": "event",
+      "event": "browser-alerts.change",
+      "value": true
+    },
+    {
+      "type": "request",
+      "id": 4,
+      "action": "browser-alerts",
+      "value": true
+    },
+    {
+      "type": "reply",
+      "action": "browser-alerts",
+      "outcome": "network",
+      "id": 4
+    },
+    {
+      "type": "event",
+      "event": "toast",
+      "value": "操作失败，请重试"
+    },
+    {
+      "type": "event",
+      "event": "browser-alerts.change",
+      "value": true
+    },
+    {
+      "type": "request",
+      "id": 5,
+      "action": "browser-alerts",
+      "value": true
+    },
+    {
+      "type": "reply",
+      "action": "browser-alerts",
+      "outcome": "ok",
+      "id": 5
+    }
+  ],
+  "nativeTitle": "通知设置",
+  "native": {
+    "root": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "r": 390,
+      "b": 844,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "16px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgba(0, 0, 0, 0)",
+      "text": "通知设置\n消息提醒\n通知预览\n消息提醒\n通知预览",
+      "content": 390
+    },
+    "cell": {
+      "x": 0,
+      "y": 48,
+      "w": 390,
+      "h": 60,
+      "r": 390,
+      "b": 108,
+      "paddingL": 16,
+      "paddingR": 16,
+      "size": "16px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgb(255, 255, 255)",
+      "text": "消息提醒",
+      "content": 390
+    },
+    "input": null,
+    "switch": {
+      "x": 329,
+      "y": 64,
+      "w": 45,
+      "h": 28,
+      "r": 374,
+      "b": 92,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "24px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.4)",
+      "background": "rgb(0, 82, 217)",
+      "text": "",
+      "content": 45
+    },
+    "slider": null,
+    "bar": null,
+    "textarea": null,
+    "picker": null,
+    "avatar": null,
+    "radio": null,
+    "checkbox": null
+  }
+}

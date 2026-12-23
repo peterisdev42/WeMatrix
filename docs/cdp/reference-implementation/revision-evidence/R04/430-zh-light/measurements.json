@@ -1,0 +1,515 @@
+{
+  "test": "R02, R04, R05 and R06 geometry at 430px",
+  "original": {
+    "cell": {
+      "x": 16,
+      "right": 414,
+      "y": 48,
+      "width": 398,
+      "height": 102,
+      "scrollWidth": 398,
+      "clientWidth": 398,
+      "leftPadding": 16,
+      "rightPadding": 16,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "rail": {
+      "x": 32,
+      "right": 398,
+      "y": 114,
+      "width": 366,
+      "height": 20,
+      "scrollWidth": 366,
+      "clientWidth": 366,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.6)"
+    },
+    "bar": {
+      "x": 48,
+      "right": 382,
+      "y": 122,
+      "width": 334,
+      "height": 4,
+      "scrollWidth": 334,
+      "clientWidth": 334,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.6)"
+    }
+  },
+  "short": {
+    "cell": {
+      "x": 16,
+      "right": 414,
+      "y": 48,
+      "width": 398,
+      "height": 102,
+      "scrollWidth": 398,
+      "clientWidth": 398,
+      "leftPadding": 16,
+      "rightPadding": 16,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "rail": {
+      "x": 32,
+      "right": 398,
+      "y": 114,
+      "width": 366,
+      "height": 20,
+      "scrollWidth": 366,
+      "clientWidth": 366,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.6)"
+    },
+    "bar": {
+      "x": 48,
+      "right": 382,
+      "y": 122,
+      "width": 334,
+      "height": 4,
+      "scrollWidth": 334,
+      "clientWidth": 334,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.6)"
+    }
+  },
+  "long": {
+    "cell": {
+      "x": 16,
+      "right": 414,
+      "y": 48,
+      "width": 398,
+      "height": 102,
+      "scrollWidth": 398,
+      "clientWidth": 398,
+      "leftPadding": 16,
+      "rightPadding": 16,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "rail": {
+      "x": 32,
+      "right": 398,
+      "y": 114,
+      "width": 366,
+      "height": 20,
+      "scrollWidth": 366,
+      "clientWidth": 366,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.6)"
+    },
+    "bar": {
+      "x": 48,
+      "right": 382,
+      "y": 122,
+      "width": 334,
+      "height": 4,
+      "scrollWidth": 344,
+      "clientWidth": 334,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.6)"
+    }
+  },
+  "range": {
+    "cell": {
+      "x": 16,
+      "right": 414,
+      "y": 150,
+      "width": 398,
+      "height": 80,
+      "scrollWidth": 398,
+      "clientWidth": 398,
+      "leftPadding": 16,
+      "rightPadding": 16,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "rail": {
+      "x": 32,
+      "right": 398,
+      "y": 194,
+      "width": 366,
+      "height": 20,
+      "scrollWidth": 366,
+      "clientWidth": 366,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.6)"
+    },
+    "bar": {
+      "x": 48,
+      "right": 382,
+      "y": 202,
+      "width": 334,
+      "height": 4,
+      "scrollWidth": 334,
+      "clientWidth": 334,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.6)"
+    }
+  },
+  "wideRange": {
+    "cell": {
+      "x": 16,
+      "right": 414,
+      "y": 150,
+      "width": 398,
+      "height": 80,
+      "scrollWidth": 398,
+      "clientWidth": 398,
+      "leftPadding": 16,
+      "rightPadding": 16,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "rail": {
+      "x": 32,
+      "right": 398,
+      "y": 194,
+      "width": 366,
+      "height": 20,
+      "scrollWidth": 366,
+      "clientWidth": 366,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.6)"
+    },
+    "bar": {
+      "x": 48,
+      "right": 382,
+      "y": 202,
+      "width": 334,
+      "height": 4,
+      "scrollWidth": 344,
+      "clientWidth": 334,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.6)"
+    }
+  },
+  "native": {
+    "cell": {
+      "x": 16,
+      "right": 414,
+      "y": 130,
+      "width": 398,
+      "height": 20,
+      "scrollWidth": 398,
+      "clientWidth": 398,
+      "leftPadding": 16,
+      "rightPadding": 16,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "rail": {
+      "x": 32,
+      "right": 398,
+      "y": 130,
+      "width": 366,
+      "height": 20,
+      "scrollWidth": 366,
+      "clientWidth": 366,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "bar": {
+      "x": 48,
+      "right": 382,
+      "y": 138,
+      "width": 334,
+      "height": 4,
+      "scrollWidth": 334,
+      "clientWidth": 334,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    }
+  },
+  "log": [
+    {
+      "event": "volume.change",
+      "value": 0,
+      "focus": "媒体音量"
+    },
+    {
+      "event": "request",
+      "id": 1,
+      "action": "volume",
+      "value": 0,
+      "focus": "媒体音量"
+    },
+    {
+      "event": "ok",
+      "id": 1,
+      "action": "volume",
+      "focus": "媒体音量"
+    },
+    {
+      "event": "volume.change",
+      "value": 1,
+      "focus": "媒体音量"
+    },
+    {
+      "event": "request",
+      "id": 2,
+      "action": "volume",
+      "value": 1,
+      "focus": "媒体音量"
+    },
+    {
+      "event": "ok",
+      "id": 2,
+      "action": "volume",
+      "focus": "媒体音量"
+    },
+    {
+      "event": "volume.change",
+      "value": 2,
+      "focus": "媒体音量"
+    },
+    {
+      "event": "request",
+      "id": 3,
+      "action": "volume",
+      "value": 2,
+      "focus": "媒体音量"
+    },
+    {
+      "event": "ok",
+      "id": 3,
+      "action": "volume",
+      "focus": "媒体音量"
+    },
+    {
+      "event": "volume.change",
+      "value": 3,
+      "focus": "媒体音量"
+    },
+    {
+      "event": "request",
+      "id": 4,
+      "action": "volume",
+      "value": 3,
+      "focus": "媒体音量"
+    },
+    {
+      "event": "ok",
+      "id": 4,
+      "action": "volume",
+      "focus": "媒体音量"
+    },
+    {
+      "event": "volume.change",
+      "value": 4,
+      "focus": "媒体音量"
+    },
+    {
+      "event": "request",
+      "id": 5,
+      "action": "volume",
+      "value": 4,
+      "focus": "媒体音量"
+    },
+    {
+      "event": "ok",
+      "id": 5,
+      "action": "volume",
+      "focus": "媒体音量"
+    },
+    {
+      "event": "volume.change",
+      "value": 5,
+      "focus": "媒体音量"
+    },
+    {
+      "event": "request",
+      "id": 6,
+      "action": "volume",
+      "value": 5,
+      "focus": "媒体音量"
+    },
+    {
+      "event": "ok",
+      "id": 6,
+      "action": "volume",
+      "focus": "媒体音量"
+    },
+    {
+      "event": "volume.change",
+      "value": 6,
+      "focus": "媒体音量"
+    },
+    {
+      "event": "request",
+      "id": 7,
+      "action": "volume",
+      "value": 6,
+      "focus": "媒体音量"
+    },
+    {
+      "event": "ok",
+      "id": 7,
+      "action": "volume",
+      "focus": "媒体音量"
+    },
+    {
+      "event": "volume.change",
+      "value": 7,
+      "focus": "媒体音量"
+    },
+    {
+      "event": "request",
+      "id": 8,
+      "action": "volume",
+      "value": 7,
+      "focus": "媒体音量"
+    },
+    {
+      "event": "ok",
+      "id": 8,
+      "action": "volume",
+      "focus": "媒体音量"
+    },
+    {
+      "event": "volume.change",
+      "value": 8,
+      "focus": "媒体音量"
+    },
+    {
+      "event": "request",
+      "id": 9,
+      "action": "volume",
+      "value": 8,
+      "focus": "媒体音量"
+    },
+    {
+      "event": "ok",
+      "id": 9,
+      "action": "volume",
+      "focus": "媒体音量"
+    },
+    {
+      "event": "volume.change",
+      "value": 9,
+      "focus": "媒体音量"
+    },
+    {
+      "event": "request",
+      "id": 10,
+      "action": "volume",
+      "value": 9,
+      "focus": "媒体音量"
+    },
+    {
+      "event": "ok",
+      "id": 10,
+      "action": "volume",
+      "focus": "媒体音量"
+    },
+    {
+      "event": "volume.change",
+      "value": 100,
+      "focus": "媒体音量"
+    },
+    {
+      "event": "request",
+      "id": 11,
+      "action": "volume",
+      "value": 100,
+      "focus": "媒体音量"
+    },
+    {
+      "event": "ok",
+      "id": 11,
+      "action": "volume",
+      "focus": "媒体音量"
+    },
+    {
+      "event": "range.change",
+      "value": [
+        10,
+        100
+      ],
+      "focus": "提醒范围 · 上限"
+    },
+    {
+      "event": "request",
+      "id": 12,
+      "action": "range",
+      "value": [
+        10,
+        100
+      ],
+      "focus": "提醒范围 · 上限"
+    },
+    {
+      "event": "ok",
+      "id": 12,
+      "action": "range",
+      "focus": "提醒范围 · 上限"
+    },
+    {
+      "event": "range.change",
+      "value": [
+        0,
+        100
+      ],
+      "focus": "提醒范围 · 下限"
+    },
+    {
+      "event": "request",
+      "id": 13,
+      "action": "range",
+      "value": [
+        0,
+        100
+      ],
+      "focus": "提醒范围 · 下限"
+    },
+    {
+      "event": "ok",
+      "id": 13,
+      "action": "range",
+      "focus": "提醒范围 · 下限"
+    }
+  ]
+}

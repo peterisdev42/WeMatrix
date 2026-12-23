@@ -1,0 +1,15 @@
+{
+  "test": "P2-01 and P2-02 keep the failed input reachable and connect labels to editing",
+  "input": {
+    "x": 178.390625,
+    "y": 56,
+    "width": 123.609375,
+    "height": 44
+  },
+  "clear": {
+    "x": 314,
+    "y": 56,
+    "width": 44,
+    "height": 44
+  }
+}

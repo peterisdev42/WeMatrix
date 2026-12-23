@@ -1,0 +1,185 @@
+{
+  "test": "R05 create, field rejection, busy and duplicate click, business detail, retry and navigation",
+  "required": {
+    "error": {
+      "x": 178.390625,
+      "right": 358,
+      "y": 157,
+      "width": 179.609375,
+      "height": 20,
+      "scrollWidth": 180,
+      "clientWidth": 180,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "12px",
+      "lineHeight": "normal",
+      "color": "rgb(213, 73, 65)"
+    },
+    "input": {
+      "x": 178.390625,
+      "right": 358,
+      "y": 101,
+      "width": 179.609375,
+      "height": 44,
+      "scrollWidth": 180,
+      "clientWidth": 180,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "cell": {
+      "x": 16,
+      "right": 374,
+      "y": 93,
+      "width": 358,
+      "height": 60,
+      "scrollWidth": 358,
+      "clientWidth": 358,
+      "leftPadding": 16,
+      "rightPadding": 16,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgba(0, 0, 0, 0.9)"
+    }
+  },
+  "native": {
+    "error": {
+      "x": 116,
+      "right": 374,
+      "y": 92,
+      "width": 258,
+      "height": 20,
+      "scrollWidth": 258,
+      "clientWidth": 258,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "12px",
+      "lineHeight": "normal",
+      "color": "rgb(213, 73, 65)"
+    },
+    "input": {
+      "x": 116,
+      "right": 374,
+      "y": 64,
+      "width": 258,
+      "height": 24,
+      "scrollWidth": 258,
+      "clientWidth": 258,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    }
+  },
+  "log": [
+    {
+      "event": "field.change",
+      "value": "nickname",
+      "focus": "昵称"
+    },
+    {
+      "event": "field.blur",
+      "value": "nickname",
+      "focus": "创建房间创建基本资料昵称昵称 *人数上限人数上限 *提醒消息"
+    },
+    {
+      "event": "request",
+      "id": 1,
+      "action": "create-room",
+      "value": {
+        "nickname": "公共讨论室",
+        "limit": 0,
+        "reminders": true,
+        "interval": "m15"
+      },
+      "focus": "创建"
+    },
+    {
+      "event": "duplicate",
+      "id": 1,
+      "action": "create-room",
+      "focus": "创建"
+    },
+    {
+      "event": "field.change",
+      "value": "nickname",
+      "focus": "昵称"
+    },
+    {
+      "event": "field.blur",
+      "value": "nickname",
+      "focus": "创建房间创建基本资料昵称昵称 *人数上限人数上限 *提醒消息"
+    },
+    {
+      "event": "request",
+      "id": 2,
+      "action": "create-room",
+      "value": {
+        "nickname": "产品讨论",
+        "limit": 0,
+        "reminders": true,
+        "interval": "m15"
+      },
+      "focus": "创建"
+    },
+    {
+      "event": "network",
+      "id": 2,
+      "action": "create-room",
+      "focus": "创建"
+    },
+    {
+      "event": "toast",
+      "value": "操作失败，请重试",
+      "focus": "创建"
+    },
+    {
+      "event": "request",
+      "id": 3,
+      "action": "create-room",
+      "value": {
+        "nickname": "产品讨论",
+        "limit": 0,
+        "reminders": true,
+        "interval": "m15"
+      },
+      "focus": "创建"
+    },
+    {
+      "event": "business",
+      "id": 3,
+      "action": "create-room",
+      "focus": "创建"
+    },
+    {
+      "event": "business-dialog",
+      "focus": "创建"
+    },
+    {
+      "event": "request",
+      "id": 4,
+      "action": "create-room",
+      "value": {
+        "nickname": "产品讨论",
+        "limit": 0,
+        "reminders": true,
+        "interval": "m15"
+      },
+      "focus": "创建"
+    },
+    {
+      "event": "ok",
+      "id": 4,
+      "action": "create-room",
+      "focus": "创建"
+    },
+    {
+      "event": "create.navigate",
+      "value": "产品讨论",
+      "focus": "创建"
+    }
+  ]
+}

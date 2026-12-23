@@ -1,0 +1,295 @@
+{
+  "browser": "159.0.8154.6",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "errors": [],
+  "empty": {
+    "focus": {
+      "tag": "INPUT",
+      "text": "昵称",
+      "inLayer": false,
+      "name": "nickname"
+    },
+    "geometry": {
+      "input": {
+        "x": 178.390625,
+        "y": 109,
+        "w": 179.609375,
+        "h": 24,
+        "r": 358,
+        "b": 133,
+        "paddingL": 0,
+        "paddingR": 0,
+        "size": "16px",
+        "line": "24px",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "background": "rgba(0, 0, 0, 0)",
+        "text": "",
+        "content": 180
+      },
+      "error": {
+        "x": 178.390625,
+        "y": 153,
+        "w": 179.609375,
+        "h": 20,
+        "r": 358,
+        "b": 173,
+        "paddingL": 0,
+        "paddingR": 0,
+        "size": "12px",
+        "line": "normal",
+        "color": "rgb(213, 73, 65)",
+        "background": "rgba(0, 0, 0, 0)",
+        "text": "昵称不能为空",
+        "content": 180
+      }
+    }
+  },
+  "pending": {
+    "focus": {
+      "tag": "BUTTON",
+      "text": "创建",
+      "inLayer": false,
+      "name": null
+    },
+    "aria": "true"
+  },
+  "pendingCount": 1,
+  "duplicate": {
+    "focus": {
+      "tag": "INPUT",
+      "text": "昵称",
+      "inLayer": false,
+      "name": "nickname"
+    },
+    "error": [
+      "该昵称已被使用，请换一个昵称。"
+    ]
+  },
+  "network": {
+    "value": "审查房间",
+    "enabled": true,
+    "feedback": 1
+  },
+  "business": {
+    "focus": {
+      "tag": "BUTTON",
+      "text": "创建",
+      "inLayer": false,
+      "name": null
+    },
+    "tab": [
+      {
+        "tag": "INPUT",
+        "text": "昵称",
+        "inLayer": false,
+        "name": "nickname"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "清空 昵称",
+        "inLayer": false,
+        "name": null
+      },
+      {
+        "tag": "INPUT",
+        "text": "人数上限",
+        "inLayer": false,
+        "name": "limit"
+      },
+      {
+        "tag": "DIV",
+        "text": "消息提醒",
+        "inLayer": false,
+        "name": null
+      },
+      {
+        "tag": "DIV",
+        "text": "提醒间隔15 分钟",
+        "inLayer": false,
+        "name": null
+      }
+    ],
+    "dialogs": 0,
+    "toast": 0
+  },
+  "success": {
+    "title": "审查房间",
+    "text": "审查房间\n房间已创建\n审查房间"
+  },
+  "events": [
+    {
+      "type": "event",
+      "event": "field.change",
+      "value": "nickname"
+    },
+    {
+      "type": "event",
+      "event": "field.blur",
+      "value": "nickname"
+    },
+    {
+      "type": "request",
+      "id": 1,
+      "action": "create-room",
+      "value": {
+        "nickname": "测试房间",
+        "limit": 0,
+        "reminders": true,
+        "interval": "m15"
+      }
+    },
+    {
+      "type": "reply",
+      "action": "create-room",
+      "outcome": "duplicate",
+      "id": 1
+    },
+    {
+      "type": "event",
+      "event": "field.change",
+      "value": "nickname"
+    },
+    {
+      "type": "event",
+      "event": "field.blur",
+      "value": "nickname"
+    },
+    {
+      "type": "request",
+      "id": 2,
+      "action": "create-room",
+      "value": {
+        "nickname": "审查房间",
+        "limit": 0,
+        "reminders": true,
+        "interval": "m15"
+      }
+    },
+    {
+      "type": "reply",
+      "action": "create-room",
+      "outcome": "network",
+      "id": 2
+    },
+    {
+      "type": "event",
+      "event": "toast",
+      "value": "操作失败，请重试"
+    },
+    {
+      "type": "request",
+      "id": 3,
+      "action": "create-room",
+      "value": {
+        "nickname": "审查房间",
+        "limit": 0,
+        "reminders": true,
+        "interval": "m15"
+      }
+    },
+    {
+      "type": "reply",
+      "action": "create-room",
+      "outcome": "business",
+      "id": 3
+    },
+    {
+      "type": "event",
+      "event": "business-dialog"
+    },
+    {
+      "type": "event",
+      "event": "field.blur",
+      "value": "nickname"
+    },
+    {
+      "type": "event",
+      "event": "field.blur",
+      "value": "limit"
+    },
+    {
+      "type": "request",
+      "id": 4,
+      "action": "create-room",
+      "value": {
+        "nickname": "审查房间",
+        "limit": 0,
+        "reminders": true,
+        "interval": "m15"
+      }
+    },
+    {
+      "type": "reply",
+      "action": "create-room",
+      "outcome": "ok",
+      "id": 4
+    },
+    {
+      "type": "event",
+      "event": "create.navigate",
+      "value": "审查房间"
+    }
+  ],
+  "nativeTitle": "创建房间",
+  "native": {
+    "root": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "r": 390,
+      "b": 844,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "16px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgba(0, 0, 0, 0)",
+      "text": "创建房间\n昵称\n人数上限\n消息提醒\n创建",
+      "content": 390
+    },
+    "cell": null,
+    "input": {
+      "x": 116,
+      "y": 64,
+      "w": 258,
+      "h": 24,
+      "r": 374,
+      "b": 88,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "16px",
+      "line": "24px",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgba(0, 0, 0, 0)",
+      "text": "",
+      "content": 258
+    },
+    "switch": {
+      "x": 116,
+      "y": 176,
+      "w": 45,
+      "h": 28,
+      "r": 161,
+      "b": 204,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "16px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgb(0, 82, 217)",
+      "text": "",
+      "content": 45
+    },
+    "slider": null,
+    "bar": null,
+    "textarea": null,
+    "picker": null,
+    "avatar": null,
+    "radio": null,
+    "checkbox": null
+  }
+}

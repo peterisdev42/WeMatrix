@@ -1,0 +1,152 @@
+{
+  "browser": "159.0.8154.6",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "errors": [],
+  "swipe": {
+    "url": "http://127.0.0.1:5186/cdp-reference/#/r10",
+    "buttons": 1
+  },
+  "confirm": {
+    "aria": "- text: 移除成员 该成员将失去访问此房间的权限。\n- button \"取消\"\n- button \"移除\"",
+    "roleDialog": 0,
+    "focus": {
+      "tag": "BUTTON",
+      "text": "移除成员",
+      "inLayer": false,
+      "name": null
+    },
+    "tabs": [
+      {
+        "tag": "DIV",
+        "text": "李四 · 产品团队",
+        "inLayer": false,
+        "name": null
+      },
+      {
+        "tag": "BUTTON",
+        "text": "取消",
+        "inLayer": true,
+        "name": null
+      },
+      {
+        "tag": "BUTTON",
+        "text": "移除",
+        "inLayer": true,
+        "name": null
+      },
+      {
+        "tag": "BODY",
+        "text": "成员管理房间成员张张三房间管理员移除成员李李四产品团队移除成员\n        \n    \n\n移",
+        "inLayer": false,
+        "name": null
+      }
+    ]
+  },
+  "cancelFocus": {
+    "tag": "BUTTON",
+    "text": "移除成员",
+    "inLayer": false,
+    "name": null
+  },
+  "keyboard": 1,
+  "revocation": {
+    "focus": {
+      "tag": "BODY",
+      "text": "成员管理房间成员张张三房间管理员移除成员李李四产品团队\n        \n    \n\n移除成员该",
+      "inLayer": false,
+      "name": null
+    },
+    "swipeCount": 1,
+    "dialog": 0
+  },
+  "detail": {
+    "url": "http://127.0.0.1:5186/cdp-reference/#/r10?member=li",
+    "text": "李四\n成员角色\n产品团队"
+  },
+  "events": [
+    {
+      "type": "event",
+      "event": "member.swipe",
+      "value": "right"
+    },
+    {
+      "type": "event",
+      "event": "member.swipe",
+      "value": "closed"
+    },
+    {
+      "type": "event",
+      "event": "member.swipe",
+      "value": "right"
+    },
+    {
+      "type": "event",
+      "event": "member.swipe",
+      "value": "closed"
+    },
+    {
+      "type": "request",
+      "id": 1,
+      "action": "remove-member",
+      "value": "li"
+    },
+    {
+      "type": "reply",
+      "action": "remove-member",
+      "outcome": "aborted",
+      "id": 1
+    },
+    {
+      "type": "event",
+      "event": "member.navigate",
+      "value": "li"
+    }
+  ],
+  "nativeTitle": "成员管理",
+  "native": {
+    "root": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "r": 390,
+      "b": 844,
+      "paddingL": 0,
+      "paddingR": 0,
+      "size": "16px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgba(0, 0, 0, 0)",
+      "text": "成员管理\n张三\n房间管理员\n移除成员\n李四\n产品团队\n移除成员",
+      "content": 390
+    },
+    "cell": {
+      "x": 0,
+      "y": 48,
+      "w": 390,
+      "h": 82,
+      "r": 390,
+      "b": 130,
+      "paddingL": 16,
+      "paddingR": 16,
+      "size": "16px",
+      "line": "normal",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "background": "rgb(255, 255, 255)",
+      "text": "张三\n房间管理员",
+      "content": 390
+    },
+    "input": null,
+    "switch": null,
+    "slider": null,
+    "bar": null,
+    "textarea": null,
+    "picker": null,
+    "avatar": null,
+    "radio": null,
+    "checkbox": null
+  }
+}

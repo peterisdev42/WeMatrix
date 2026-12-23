@@ -1,0 +1,157 @@
+{
+  "sample": "r06",
+  "errors": [],
+  "geometry": {
+    "width": 320,
+    "height": 568,
+    "lang": "en",
+    "titles": [
+      {
+        "t": "Room description",
+        "w": 150.515625,
+        "h": 52,
+        "x": 52,
+        "y": -2,
+        "b": 50,
+        "r": 202.515625,
+        "sw": 304,
+        "cw": 151,
+        "size": "36px",
+        "overflow": "hidden",
+        "color": "rgba(255, 255, 255, 0.9)"
+      },
+      {
+        "t": "Room description",
+        "w": 117.75,
+        "h": 48,
+        "x": 32,
+        "y": 109,
+        "b": 157,
+        "r": 149.75,
+        "sw": 262,
+        "cw": 118,
+        "size": "32px",
+        "overflow": "hidden",
+        "color": "rgba(255, 255, 255, 0.9)"
+      },
+      {
+        "t": "Room description",
+        "w": 117.75,
+        "h": 48,
+        "x": 32,
+        "y": 234,
+        "b": 282,
+        "r": 149.75,
+        "sw": 262,
+        "cw": 118,
+        "size": "32px",
+        "overflow": "hidden",
+        "color": "rgba(255, 255, 255, 0.9)"
+      }
+    ],
+    "values": [
+      {
+        "t": "This is the product discussion room.",
+        "w": 94.25,
+        "h": 44,
+        "x": 165.75,
+        "y": 111,
+        "b": 155,
+        "r": 260,
+        "sw": 474,
+        "cw": 94,
+        "size": "28px",
+        "overflow": "hidden",
+        "color": "rgba(255, 255, 255, 0.35)"
+      },
+      {
+        "t": "This is the product discussion room.",
+        "w": 94.25,
+        "h": 44,
+        "x": 165.75,
+        "y": 236,
+        "b": 280,
+        "r": 260,
+        "sw": 474,
+        "cw": 94,
+        "size": "28px",
+        "overflow": "hidden",
+        "color": "rgba(255, 255, 255, 0.35)"
+      },
+      {
+        "t": "82/280",
+        "w": 256,
+        "h": 312.625,
+        "x": 32,
+        "y": 239.375,
+        "b": 552,
+        "r": 288,
+        "sw": 256,
+        "cw": 256,
+        "size": "28px",
+        "overflow": "visible",
+        "color": "rgba(255, 255, 255, 0.35)"
+      }
+    ],
+    "controls": [
+      {
+        "t": "Cancel",
+        "w": 136.546875,
+        "h": 40,
+        "x": 16,
+        "y": 175.375,
+        "b": 215.375,
+        "r": 152.546875,
+        "sw": 137,
+        "cw": 137,
+        "size": "32px",
+        "overflow": "visible",
+        "color": "rgba(255, 255, 255, 0.9)"
+      },
+      {
+        "t": "Confirm",
+        "w": 153.359375,
+        "h": 40,
+        "x": 249.78125,
+        "y": 175.375,
+        "b": 215.375,
+        "r": 403.140625,
+        "sw": 153,
+        "cw": 153,
+        "size": "32px",
+        "overflow": "visible",
+        "color": "rgb(69, 130, 230)"
+      },
+      {
+        "t": "",
+        "w": 256,
+        "h": 272.625,
+        "x": 32,
+        "y": 239.375,
+        "b": 512,
+        "r": 288,
+        "sw": 256,
+        "cw": 256,
+        "size": "32px",
+        "overflow": "auto",
+        "color": "rgba(255, 255, 255, 0.9)"
+      }
+    ],
+    "measured": [
+      {
+        "t": "CancelRoom descriptionConfirm82/280",
+        "w": 320,
+        "h": 400.625,
+        "x": 0,
+        "y": 167.375,
+        "b": 568,
+        "r": 320,
+        "sw": 403,
+        "cw": 320,
+        "size": "16px",
+        "overflow": "auto",
+        "color": "rgba(255, 255, 255, 0.9)"
+      }
+    ]
+  }
+}

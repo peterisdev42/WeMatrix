@@ -1,0 +1,61 @@
+{
+  "test": "English and dark theme with 200% text tokens",
+  "geometry": {
+    "main": {
+      "x": 0,
+      "right": 390,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgba(255, 255, 255, 0.9)"
+    },
+    "list": {
+      "x": 0,
+      "right": 390,
+      "y": 48,
+      "width": 390,
+      "height": 796,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgba(255, 255, 255, 0.9)"
+    },
+    "title": {
+      "x": 32,
+      "right": 178.53125,
+      "y": 109,
+      "width": 146.53125,
+      "height": 48,
+      "scrollWidth": 147,
+      "clientWidth": 147,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "32px",
+      "lineHeight": "48px",
+      "color": "rgba(255, 255, 255, 0.9)"
+    },
+    "nav": {
+      "x": 0,
+      "right": 390,
+      "y": 0,
+      "width": 390,
+      "height": 48,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgba(255, 255, 255, 0.9)"
+    }
+  }
+}

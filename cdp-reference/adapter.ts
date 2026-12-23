@@ -1,0 +1,73 @@
+import { onScopeDispose, ref } from 'vue'
+import { Toast } from 'tdesign-mobile-vue'
+import { labels } from './text'
+
+export type Outcome = 'ok' | 'network' | 'duplicate' | 'business' | 'aborted'
+type Value = string | boolean | number | readonly string[] | readonly number[] | Record<string, string | number | boolean>
+type Request = { id: number; action: string; value: Value }
+type TestDriver = {
+    request: (request: Request, signal: AbortSignal) => Promise<Outcome>
+    record: (event: string, value?: Value) => void
+    fixtures: EventTarget
+}
+declare global {
+    interface Window {
+        cdpReferenceDriver?: TestDriver
+    }
+}
+let serial = 0
+
+export function record(event: string, value?: Value) {
+    window.cdpReferenceDriver?.record(event, value)
+}
+
+export function fixture<T>(event: string, handler: (value: T) => void) {
+    const target = window.cdpReferenceDriver?.fixtures
+    if (!target) return
+    const listener = (change: Event) => handler((change as CustomEvent<T>).detail)
+    target.addEventListener(event, listener)
+    onScopeDispose(() => target.removeEventListener(event, listener))
+}
+
+export function feedback(message = labels.failure, placement: 'top' | 'middle' | 'bottom' = 'middle') {
+    record('toast', message)
+    Toast({ message, placement, duration: 2200 })
+}
+
+export function useRequest() {
+    const pending = ref(false)
+    let active: AbortController | undefined
+    const abort = () => active?.abort()
+    onScopeDispose(abort)
+
+    async function send(action: string, value: Value, fallback: Outcome = 'ok', delay = 450): Promise<Outcome> {
+        if (pending.value) return 'aborted'
+        const controller = new AbortController()
+        active = controller
+        pending.value = true
+        try {
+            const request = { id: ++serial, action, value: structuredClone(value) }
+            const driver = window.cdpReferenceDriver
+            const outcome = driver
+                ? await driver.request(request, controller.signal)
+                : await new Promise<Outcome>((resolve) => {
+                      const timeout = window.setTimeout(() => resolve(fallback), delay)
+                      controller.signal.addEventListener(
+                          'abort',
+                          () => {
+                              window.clearTimeout(timeout)
+                              resolve('aborted')
+                          },
+                          { once: true },
+                      )
+                  })
+            return controller.signal.aborted ? 'aborted' : outcome
+        } catch {
+            return controller.signal.aborted ? 'aborted' : 'network'
+        } finally {
+            pending.value = false
+            active = undefined
+        }
+    }
+    return { pending, send, abort }
+}

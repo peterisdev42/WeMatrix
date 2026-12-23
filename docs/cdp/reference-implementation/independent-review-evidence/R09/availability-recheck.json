@@ -1,0 +1,46 @@
+{
+  "after": [
+    {
+      "label": "张三房间管理员",
+      "disabled": "false",
+      "selected": "true",
+      "focusable": 0,
+      "labelColor": "rgba(0, 0, 0, 0.9)"
+    },
+    {
+      "label": "李四产品团队",
+      "disabled": "false",
+      "selected": "false",
+      "focusable": 0,
+      "labelColor": "rgba(0, 0, 0, 0.9)"
+    },
+    {
+      "label": "王五访客",
+      "disabled": "true",
+      "selected": "false",
+      "focusable": -1,
+      "labelColor": "rgba(0, 0, 0, 0.9)"
+    }
+  ],
+  "failure": {
+    "selection": "true",
+    "toast": 1
+  },
+  "events": [
+    {
+      "k": "recipients.change",
+      "v": [
+        "li"
+      ]
+    },
+    {
+      "id": 1,
+      "action": "contact",
+      "value": "li"
+    },
+    {
+      "k": "toast",
+      "v": "操作失败，请重试"
+    }
+  ]
+}
