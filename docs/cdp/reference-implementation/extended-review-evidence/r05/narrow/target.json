@@ -1,0 +1,1506 @@
+{
+  "viewport": [
+    320,
+    568
+  ],
+  "ratio": 1,
+  "theme": "light",
+  "active": "",
+  "bodyWidth": 320,
+  "scrollable": 520,
+  "events": [],
+  "measurements": {
+    ".reference-nav": [
+      {
+        "text": "创建房间创建",
+        "box": [
+          0,
+          0,
+          320,
+          48
+        ],
+        "scroll": [
+          320,
+          320,
+          48,
+          48
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 0 auto",
+        "display": "block",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      }
+    ],
+    ".t-navbar__content": [
+      {
+        "text": "创建房间创建",
+        "box": [
+          0,
+          0,
+          320,
+          48
+        ],
+        "scroll": [
+          320,
+          320,
+          48,
+          48
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "grid",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      }
+    ],
+    ".t-navbar__center": [
+      {
+        "text": "创建房间",
+        "box": [
+          124,
+          0,
+          72,
+          48
+        ],
+        "content": [
+          124,
+          11,
+          72,
+          26
+        ],
+        "scroll": [
+          72,
+          72,
+          48,
+          48
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "1 1 0%",
+        "display": "flex",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "center",
+        "icon": []
+      }
+    ],
+    ".t-navbar__left button": [
+      {
+        "text": "",
+        "box": [
+          12,
+          4,
+          40,
+          40
+        ],
+        "scroll": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "16px",
+        "weight": "600",
+        "line": "24px",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "center",
+        "disabled": false,
+        "marker": {
+          "content": "\"\"",
+          "size": "16px",
+          "color": "rgba(0, 0, 0, 0.9)"
+        },
+        "icon": [
+          [
+            20,
+            20
+          ]
+        ]
+      }
+    ],
+    ".t-navbar__right button": [
+      {
+        "text": "创建",
+        "box": [
+          244,
+          4,
+          64,
+          40
+        ],
+        "scroll": [
+          64,
+          64,
+          40,
+          40
+        ],
+        "pad": [
+          "1px",
+          "16px",
+          "1px",
+          "16px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "16px",
+        "weight": "600",
+        "line": "24px",
+        "color": "rgb(0, 82, 217)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "center",
+        "disabled": false,
+        "marker": {
+          "content": "\"\"",
+          "size": "16px",
+          "color": "rgb(0, 82, 217)"
+        },
+        "icon": []
+      }
+    ],
+    ".reference-list": [
+      {
+        "text": "基本资料昵称昵称 *人数上限人数上限 *提醒消息提醒提醒间隔15 分钟",
+        "box": [
+          0,
+          48,
+          320,
+          520
+        ],
+        "scroll": [
+          320,
+          320,
+          520,
+          520
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "1 1 0%",
+        "display": "block",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      }
+    ],
+    ".t-cell-group": [
+      {
+        "text": "昵称昵称 *人数上限人数上限 *",
+        "box": [
+          16,
+          93,
+          288,
+          120
+        ],
+        "scroll": [
+          288,
+          288,
+          120,
+          120
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "16px",
+          "0px",
+          "16px"
+        ],
+        "flex": "0 1 auto",
+        "display": "block",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      },
+      {
+        "text": "消息提醒提醒间隔15 分钟",
+        "box": [
+          16,
+          258,
+          288,
+          116
+        ],
+        "scroll": [
+          288,
+          288,
+          116,
+          116
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "16px",
+          "0px",
+          "16px"
+        ],
+        "flex": "0 1 auto",
+        "display": "block",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      }
+    ],
+    ".t-cell-group__title": [
+      {
+        "text": "基本资料",
+        "box": [
+          0,
+          48,
+          320,
+          45
+        ],
+        "scroll": [
+          320,
+          320,
+          45,
+          45
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "16px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "block",
+        "font": "PingFangSC-Regular",
+        "size": "14px",
+        "weight": "400",
+        "line": "45px",
+        "color": "rgba(0, 0, 0, 0.4)",
+        "bg": "rgb(243, 243, 243)",
+        "opacity": "1",
+        "align": "left",
+        "icon": []
+      },
+      {
+        "text": "提醒",
+        "box": [
+          0,
+          213,
+          320,
+          45
+        ],
+        "scroll": [
+          320,
+          320,
+          45,
+          45
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "16px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "block",
+        "font": "PingFangSC-Regular",
+        "size": "14px",
+        "weight": "400",
+        "line": "45px",
+        "color": "rgba(0, 0, 0, 0.4)",
+        "bg": "rgb(243, 243, 243)",
+        "opacity": "1",
+        "align": "left",
+        "icon": []
+      }
+    ],
+    ".t-cell-group--card": [
+      {
+        "text": "昵称昵称 *人数上限人数上限 *",
+        "box": [
+          16,
+          93,
+          288,
+          120
+        ],
+        "scroll": [
+          288,
+          288,
+          120,
+          120
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "16px",
+          "0px",
+          "16px"
+        ],
+        "flex": "0 1 auto",
+        "display": "block",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      },
+      {
+        "text": "消息提醒提醒间隔15 分钟",
+        "box": [
+          16,
+          258,
+          288,
+          116
+        ],
+        "scroll": [
+          288,
+          288,
+          116,
+          116
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "16px",
+          "0px",
+          "16px"
+        ],
+        "flex": "0 1 auto",
+        "display": "block",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      }
+    ],
+    ".t-cell": [
+      {
+        "text": "昵称昵称 *",
+        "box": [
+          16,
+          93,
+          288,
+          60
+        ],
+        "scroll": [
+          288,
+          288,
+          60,
+          60
+        ],
+        "pad": [
+          "8px",
+          "16px",
+          "8px",
+          "16px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "align": "start",
+        "marker": {
+          "content": "\" \"",
+          "size": "16px",
+          "color": "rgba(0, 0, 0, 0.9)"
+        },
+        "icon": []
+      },
+      {
+        "text": "人数上限人数上限 *",
+        "box": [
+          16,
+          153,
+          288,
+          60
+        ],
+        "scroll": [
+          288,
+          288,
+          60,
+          60
+        ],
+        "pad": [
+          "8px",
+          "16px",
+          "8px",
+          "16px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "align": "start",
+        "marker": {
+          "content": "\" \"",
+          "size": "16px",
+          "color": "rgba(0, 0, 0, 0.9)"
+        },
+        "icon": []
+      },
+      {
+        "text": "消息提醒",
+        "box": [
+          16,
+          258,
+          288,
+          60
+        ],
+        "scroll": [
+          288,
+          288,
+          60,
+          60
+        ],
+        "pad": [
+          "16px",
+          "16px",
+          "16px",
+          "16px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "align": "start",
+        "marker": {
+          "content": "\" \"",
+          "size": "16px",
+          "color": "rgba(0, 0, 0, 0.9)"
+        },
+        "icon": []
+      },
+      {
+        "text": "提醒间隔15 分钟",
+        "box": [
+          16,
+          318,
+          288,
+          56
+        ],
+        "scroll": [
+          288,
+          288,
+          56,
+          56
+        ],
+        "pad": [
+          "16px",
+          "16px",
+          "16px",
+          "16px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "align": "start",
+        "marker": {
+          "content": "\" \"",
+          "size": "16px",
+          "color": "rgba(0, 0, 0, 0.9)"
+        },
+        "icon": []
+      }
+    ],
+    ".t-cell__title": [
+      {
+        "text": "昵称昵称 *",
+        "box": [
+          32,
+          111,
+          102.39,
+          24
+        ],
+        "scroll": [
+          102,
+          102,
+          24,
+          24
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "16px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 0 40%",
+        "display": "block",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      },
+      {
+        "text": "人数上限人数上限 *",
+        "box": [
+          32,
+          171,
+          102.39,
+          24
+        ],
+        "scroll": [
+          102,
+          102,
+          24,
+          24
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "16px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 0 40%",
+        "display": "block",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      },
+      {
+        "text": "消息提醒",
+        "box": [
+          32,
+          274,
+          195,
+          28
+        ],
+        "scroll": [
+          195,
+          195,
+          28,
+          28
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "16px",
+          "0px",
+          "0px"
+        ],
+        "flex": "1 1 auto",
+        "display": "block",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      },
+      {
+        "text": "提醒间隔",
+        "box": [
+          32,
+          334,
+          64,
+          24
+        ],
+        "scroll": [
+          64,
+          64,
+          24,
+          24
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "16px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 0 auto",
+        "display": "block",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      }
+    ],
+    ".t-cell__title-text": [
+      {
+        "text": "昵称昵称 *",
+        "box": [
+          32,
+          111,
+          102.39,
+          24
+        ],
+        "content": [
+          32,
+          112,
+          43.75,
+          22
+        ],
+        "scroll": [
+          102,
+          102,
+          24,
+          24
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "block",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "16px",
+        "weight": "400",
+        "line": "24px",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      },
+      {
+        "text": "人数上限人数上限 *",
+        "box": [
+          32,
+          171,
+          102.39,
+          24
+        ],
+        "content": [
+          32,
+          172,
+          75.75,
+          22
+        ],
+        "scroll": [
+          102,
+          102,
+          24,
+          24
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "block",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "16px",
+        "weight": "400",
+        "line": "24px",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      },
+      {
+        "text": "消息提醒",
+        "box": [
+          32,
+          274,
+          195,
+          24
+        ],
+        "content": [
+          32,
+          275,
+          64,
+          22
+        ],
+        "scroll": [
+          195,
+          195,
+          24,
+          24
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "block",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "16px",
+        "weight": "400",
+        "line": "24px",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      },
+      {
+        "text": "提醒间隔",
+        "box": [
+          32,
+          334,
+          64,
+          24
+        ],
+        "content": [
+          32,
+          335,
+          64,
+          22
+        ],
+        "scroll": [
+          64,
+          64,
+          24,
+          24
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "block",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "16px",
+        "weight": "400",
+        "line": "24px",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      }
+    ],
+    ".t-cell__note": [
+      {
+        "text": "",
+        "box": [
+          150.39,
+          101,
+          137.61,
+          44
+        ],
+        "content": [
+          150.39,
+          101,
+          137.61,
+          44
+        ],
+        "scroll": [
+          138,
+          138,
+          44,
+          44
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "1 1 50%",
+        "display": "flex",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "14px",
+        "weight": "400",
+        "line": "22px",
+        "color": "rgba(0, 0, 0, 0.4)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      },
+      {
+        "text": "",
+        "box": [
+          150.39,
+          161,
+          137.61,
+          44
+        ],
+        "content": [
+          150.39,
+          161,
+          137.61,
+          44
+        ],
+        "scroll": [
+          138,
+          138,
+          44,
+          44
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "1 1 50%",
+        "display": "flex",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "14px",
+        "weight": "400",
+        "line": "22px",
+        "color": "rgba(0, 0, 0, 0.4)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      },
+      {
+        "text": "15 分钟",
+        "box": [
+          112,
+          335,
+          148,
+          22
+        ],
+        "content": [
+          213.31,
+          336,
+          46.69,
+          20
+        ],
+        "scroll": [
+          148,
+          148,
+          22,
+          22
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "1 1 auto",
+        "display": "block",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "14px",
+        "weight": "400",
+        "line": "22px",
+        "color": "rgba(0, 0, 0, 0.4)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "end",
+        "icon": []
+      }
+    ],
+    ".t-cell__right": [
+      {
+        "text": "",
+        "box": [
+          243,
+          274,
+          45,
+          28
+        ],
+        "scroll": [
+          45,
+          45,
+          28,
+          28
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      },
+      {
+        "text": "",
+        "box": [
+          264,
+          334,
+          24,
+          24
+        ],
+        "scroll": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "4px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      }
+    ],
+    ".t-input": [
+      {
+        "text": "",
+        "box": [
+          150.39,
+          101,
+          137.61,
+          44
+        ],
+        "scroll": [
+          138,
+          138,
+          44,
+          44
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "1 1 0%",
+        "display": "flex",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "14px",
+        "weight": "400",
+        "line": "22px",
+        "color": "rgba(0, 0, 0, 0.4)",
+        "bg": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      }
+    ],
+    "input": [
+      {
+        "text": "",
+        "box": [
+          150.39,
+          101,
+          137.61,
+          44
+        ],
+        "scroll": [
+          138,
+          138,
+          44,
+          44
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "block",
+        "font": "Arial",
+        "size": "16px",
+        "weight": "400",
+        "line": "24px",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "right",
+        "placeholder": {
+          "text": "请输入昵称",
+          "font": "Arial",
+          "size": "16px",
+          "weight": "400",
+          "line": "normal",
+          "color": "rgb(117, 117, 117)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "opacity": "1",
+          "align": "right"
+        },
+        "disabled": false,
+        "icon": []
+      },
+      {
+        "text": "0",
+        "box": [
+          150.39,
+          161,
+          137.61,
+          44
+        ],
+        "scroll": [
+          138,
+          138,
+          44,
+          44
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "block",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "14px",
+        "weight": "400",
+        "line": "22px",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "right",
+        "placeholder": {
+          "text": "请输入人数上限",
+          "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+          "size": "14px",
+          "weight": "400",
+          "line": "normal",
+          "color": "rgba(0, 0, 0, 0.4)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "opacity": "1",
+          "align": "right"
+        },
+        "disabled": false,
+        "icon": []
+      }
+    ],
+    ".t-switch": [
+      {
+        "text": "",
+        "box": [
+          243,
+          274,
+          45,
+          28
+        ],
+        "scroll": [
+          45,
+          45,
+          28,
+          28
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "24px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(0, 0, 0, 0.4)",
+        "bg": "rgb(0, 82, 217)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      }
+    ],
+    ".t-button": [
+      {
+        "text": "",
+        "box": [
+          12,
+          4,
+          40,
+          40
+        ],
+        "scroll": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "16px",
+        "weight": "600",
+        "line": "24px",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "center",
+        "disabled": false,
+        "marker": {
+          "content": "\"\"",
+          "size": "16px",
+          "color": "rgba(0, 0, 0, 0.9)"
+        },
+        "icon": [
+          [
+            20,
+            20
+          ]
+        ]
+      },
+      {
+        "text": "创建",
+        "box": [
+          244,
+          4,
+          64,
+          40
+        ],
+        "scroll": [
+          64,
+          64,
+          40,
+          40
+        ],
+        "pad": [
+          "1px",
+          "16px",
+          "1px",
+          "16px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "16px",
+        "weight": "600",
+        "line": "24px",
+        "color": "rgb(0, 82, 217)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "center",
+        "disabled": false,
+        "marker": {
+          "content": "\"\"",
+          "size": "16px",
+          "color": "rgb(0, 82, 217)"
+        },
+        "icon": []
+      }
+    ]
+  }
+}

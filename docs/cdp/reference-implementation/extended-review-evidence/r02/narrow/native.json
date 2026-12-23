@@ -1,0 +1,326 @@
+{
+  "viewport": [
+    320,
+    568
+  ],
+  "ratio": 1,
+  "theme": "light",
+  "active": "",
+  "bodyWidth": 320,
+  "scrollable": 520,
+  "events": [],
+  "measurements": {
+    ".reference-nav": [
+      {
+        "text": "修改昵称",
+        "box": [
+          0,
+          0,
+          320,
+          48
+        ],
+        "scroll": [
+          320,
+          320,
+          48,
+          48
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 0 auto",
+        "display": "block",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      }
+    ],
+    ".t-navbar__content": [
+      {
+        "text": "修改昵称",
+        "box": [
+          0,
+          0,
+          320,
+          48
+        ],
+        "scroll": [
+          320,
+          320,
+          48,
+          48
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "grid",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      }
+    ],
+    ".t-navbar__center": [
+      {
+        "text": "修改昵称",
+        "box": [
+          124,
+          0,
+          72,
+          48
+        ],
+        "content": [
+          124,
+          11,
+          72,
+          26
+        ],
+        "scroll": [
+          72,
+          72,
+          48,
+          48
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "1 1 0%",
+        "display": "flex",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "center",
+        "icon": []
+      }
+    ],
+    ".t-navbar__left button": [
+      {
+        "text": "",
+        "box": [
+          12,
+          4,
+          40,
+          40
+        ],
+        "scroll": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "16px",
+        "weight": "600",
+        "line": "24px",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "center",
+        "disabled": false,
+        "marker": {
+          "content": "\"\"",
+          "size": "16px",
+          "color": "rgba(0, 0, 0, 0.9)"
+        },
+        "icon": [
+          [
+            20,
+            20
+          ]
+        ]
+      }
+    ],
+    ".reference-list": [
+      {
+        "text": "修改昵称",
+        "box": [
+          0,
+          48,
+          320,
+          520
+        ],
+        "scroll": [
+          320,
+          320,
+          520,
+          520
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "1 1 0%",
+        "display": "block",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      }
+    ],
+    ".t-button": [
+      {
+        "text": "",
+        "box": [
+          12,
+          4,
+          40,
+          40
+        ],
+        "scroll": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "16px",
+        "weight": "600",
+        "line": "24px",
+        "color": "rgba(0, 0, 0, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "center",
+        "disabled": false,
+        "marker": {
+          "content": "\"\"",
+          "size": "16px",
+          "color": "rgba(0, 0, 0, 0.9)"
+        },
+        "icon": [
+          [
+            20,
+            20
+          ]
+        ]
+      },
+      {
+        "text": "修改昵称",
+        "box": [
+          16,
+          64,
+          288,
+          40
+        ],
+        "scroll": [
+          288,
+          288,
+          40,
+          40
+        ],
+        "pad": [
+          "1px",
+          "16px",
+          "1px",
+          "16px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "16px",
+        "weight": "600",
+        "line": "24px",
+        "color": "rgb(0, 82, 217)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "center",
+        "disabled": false,
+        "marker": {
+          "content": "\"\"",
+          "size": "16px",
+          "color": "rgb(0, 82, 217)"
+        },
+        "icon": []
+      }
+    ]
+  }
+}

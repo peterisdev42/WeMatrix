@@ -1,0 +1,1120 @@
+{
+  "viewport": [
+    320,
+    568
+  ],
+  "ratio": 1,
+  "theme": "dark",
+  "active": "",
+  "bodyWidth": 320,
+  "scrollable": 520,
+  "events": [],
+  "measurements": {
+    ".reference-nav": [
+      {
+        "text": "Room descriptionSave",
+        "box": [
+          0,
+          0,
+          320,
+          48
+        ],
+        "scroll": [
+          320,
+          320,
+          48,
+          48
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 0 auto",
+        "display": "block",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      }
+    ],
+    ".t-navbar__content": [
+      {
+        "text": "Room descriptionSave",
+        "box": [
+          0,
+          0,
+          320,
+          48
+        ],
+        "scroll": [
+          320,
+          320,
+          48,
+          48
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "grid",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgb(36, 36, 36)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      }
+    ],
+    ".t-navbar__center": [
+      {
+        "text": "Room description",
+        "box": [
+          52,
+          0,
+          150.52,
+          48
+        ],
+        "content": [
+          52,
+          -2,
+          303.78,
+          52
+        ],
+        "scroll": [
+          151,
+          151,
+          48,
+          50
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "1 1 0%",
+        "display": "flex",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "center",
+        "icon": []
+      }
+    ],
+    ".t-navbar__left button": [
+      {
+        "text": "",
+        "box": [
+          12,
+          4,
+          40,
+          40
+        ],
+        "scroll": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "32px",
+        "weight": "600",
+        "line": "48px",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "center",
+        "disabled": false,
+        "marker": {
+          "content": "\"\"",
+          "size": "32px",
+          "color": "rgba(255, 255, 255, 0.9)"
+        },
+        "icon": [
+          [
+            20,
+            20
+          ]
+        ]
+      }
+    ],
+    ".t-navbar__right button": [
+      {
+        "text": "Save",
+        "box": [
+          202.52,
+          4,
+          105.48,
+          40
+        ],
+        "scroll": [
+          105,
+          105,
+          40,
+          44
+        ],
+        "pad": [
+          "1px",
+          "16px",
+          "1px",
+          "16px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "32px",
+        "weight": "600",
+        "line": "48px",
+        "color": "rgb(20, 57, 117)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "center",
+        "disabled": true,
+        "marker": {
+          "content": "\"\"",
+          "size": "32px",
+          "color": "rgb(20, 57, 117)"
+        },
+        "icon": []
+      }
+    ],
+    ".reference-list": [
+      {
+        "text": "Current roomDescriptionSave in editor.This is the product discussion room.Room profileDescriptionDraft. Save on page.This is the product discussion room.",
+        "box": [
+          0,
+          48,
+          320,
+          520
+        ],
+        "scroll": [
+          320,
+          320,
+          520,
+          520
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "1 1 0%",
+        "display": "block",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      }
+    ],
+    ".t-cell-group": [
+      {
+        "text": "DescriptionSave in editor.This is the product discussion room.",
+        "box": [
+          16,
+          93,
+          288,
+          172
+        ],
+        "scroll": [
+          288,
+          288,
+          172,
+          172
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "16px",
+          "0px",
+          "16px"
+        ],
+        "flex": "0 1 auto",
+        "display": "block",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      },
+      {
+        "text": "DescriptionDraft. Save on page.This is the product discussion room.",
+        "box": [
+          16,
+          310,
+          288,
+          172
+        ],
+        "scroll": [
+          288,
+          288,
+          172,
+          172
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "16px",
+          "0px",
+          "16px"
+        ],
+        "flex": "0 1 auto",
+        "display": "block",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "32px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      }
+    ],
+    ".t-cell-group__title": [
+      {
+        "text": "Current room",
+        "box": [
+          0,
+          48,
+          320,
+          45
+        ],
+        "scroll": [
+          320,
+          320,
+          45,
+          45
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "16px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "block",
+        "font": "PingFangSC-Regular",
+        "size": "14px",
+        "weight": "400",
+        "line": "45px",
+        "color": "rgba(255, 255, 255, 0.35)",
+        "bg": "rgb(44, 44, 44)",
+        "opacity": "1",
+        "align": "left",
+        "icon": []
+      },
+      {
+        "text": "Room profile",
+        "box": [
+          0,
+          265,
+          320,
+          45
+        ],
+        "scroll": [
+          320,
+          320,
+          45,
+          45
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "16px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "block",
+        "font": "PingFangSC-Regular",
+        "size": "14px",
+        "weight": "400",
+        "line": "45px",
+        "color": "rgba(255, 255, 255, 0.35)",
+        "bg": "rgb(44, 44, 44)",
+        "opacity": "1",
+        "align": "left",
+        "icon": []
+      }
+    ],
+    ".t-cell-group--card": [
+      {
+        "text": "DescriptionSave in editor.This is the product discussion room.",
+        "box": [
+          16,
+          93,
+          288,
+          172
+        ],
+        "scroll": [
+          288,
+          288,
+          172,
+          172
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "16px",
+          "0px",
+          "16px"
+        ],
+        "flex": "0 1 auto",
+        "display": "block",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      },
+      {
+        "text": "DescriptionDraft. Save on page.This is the product discussion room.",
+        "box": [
+          16,
+          310,
+          288,
+          172
+        ],
+        "scroll": [
+          288,
+          288,
+          172,
+          172
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "16px",
+          "0px",
+          "16px"
+        ],
+        "flex": "0 1 auto",
+        "display": "block",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "32px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      }
+    ],
+    ".t-cell": [
+      {
+        "text": "DescriptionSave in editor.This is the product discussion room.",
+        "box": [
+          16,
+          93,
+          288,
+          172
+        ],
+        "scroll": [
+          288,
+          288,
+          172,
+          172
+        ],
+        "pad": [
+          "16px",
+          "16px",
+          "16px",
+          "16px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgb(36, 36, 36)",
+        "opacity": "1",
+        "align": "start",
+        "marker": {
+          "content": "\" \"",
+          "size": "16px",
+          "color": "rgba(255, 255, 255, 0.9)"
+        },
+        "icon": []
+      },
+      {
+        "text": "DescriptionDraft. Save on page.This is the product discussion room.",
+        "box": [
+          16,
+          310,
+          288,
+          172
+        ],
+        "scroll": [
+          288,
+          288,
+          172,
+          172
+        ],
+        "pad": [
+          "16px",
+          "16px",
+          "16px",
+          "16px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "32px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgb(36, 36, 36)",
+        "opacity": "1",
+        "align": "start",
+        "marker": {
+          "content": "\" \"",
+          "size": "32px",
+          "color": "rgba(255, 255, 255, 0.9)"
+        },
+        "icon": []
+      }
+    ],
+    ".t-cell__title": [
+      {
+        "text": "DescriptionSave in editor.",
+        "box": [
+          32,
+          109,
+          168.95,
+          140
+        ],
+        "scroll": [
+          169,
+          169,
+          140,
+          140
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "16px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 0 auto",
+        "display": "block",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      },
+      {
+        "text": "DescriptionDraft. Save on page.",
+        "box": [
+          32,
+          326,
+          168.95,
+          140
+        ],
+        "scroll": [
+          169,
+          169,
+          140,
+          140
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "16px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 0 auto",
+        "display": "block",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "32px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      }
+    ],
+    ".t-cell__title-text": [
+      {
+        "text": "Description",
+        "box": [
+          32,
+          109,
+          168.95,
+          48
+        ],
+        "content": [
+          32,
+          110,
+          168.84,
+          45
+        ],
+        "scroll": [
+          169,
+          169,
+          48,
+          48
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "block",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "32px",
+        "weight": "400",
+        "line": "48px",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      },
+      {
+        "text": "Description",
+        "box": [
+          32,
+          326,
+          168.95,
+          48
+        ],
+        "content": [
+          32,
+          327,
+          168.84,
+          45
+        ],
+        "scroll": [
+          169,
+          169,
+          48,
+          48
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "block",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "32px",
+        "weight": "400",
+        "line": "48px",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      }
+    ],
+    ".t-cell__description": [
+      {
+        "text": "Save in editor.",
+        "box": [
+          32,
+          161,
+          168.95,
+          88
+        ],
+        "content": [
+          32,
+          163,
+          94.53,
+          84
+        ],
+        "scroll": [
+          169,
+          169,
+          88,
+          88
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "4px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "block",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "28px",
+        "weight": "400",
+        "line": "44px",
+        "color": "rgba(255, 255, 255, 0.55)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      },
+      {
+        "text": "Draft. Save on page.",
+        "box": [
+          32,
+          378,
+          168.95,
+          88
+        ],
+        "content": [
+          32,
+          380,
+          145.13,
+          84
+        ],
+        "scroll": [
+          169,
+          169,
+          88,
+          88
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "4px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "block",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "28px",
+        "weight": "400",
+        "line": "44px",
+        "color": "rgba(255, 255, 255, 0.55)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      }
+    ],
+    ".t-cell__note": [
+      {
+        "text": "This is the product discussion room.",
+        "box": [
+          216.95,
+          157,
+          43.05,
+          44
+        ],
+        "content": [
+          216.95,
+          159,
+          474.16,
+          40
+        ],
+        "scroll": [
+          43,
+          474,
+          44,
+          44
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "1 1 auto",
+        "display": "block",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "28px",
+        "weight": "400",
+        "line": "44px",
+        "color": "rgba(255, 255, 255, 0.35)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "end",
+        "icon": []
+      },
+      {
+        "text": "This is the product discussion room.",
+        "box": [
+          216.95,
+          374,
+          43.05,
+          44
+        ],
+        "content": [
+          216.95,
+          376,
+          474.16,
+          40
+        ],
+        "scroll": [
+          43,
+          474,
+          44,
+          44
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "1 1 auto",
+        "display": "block",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "28px",
+        "weight": "400",
+        "line": "44px",
+        "color": "rgba(255, 255, 255, 0.35)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "end",
+        "icon": []
+      }
+    ],
+    ".t-cell__right": [
+      {
+        "text": "",
+        "box": [
+          264,
+          109,
+          24,
+          140
+        ],
+        "scroll": [
+          24,
+          24,
+          140,
+          140
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "4px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      },
+      {
+        "text": "",
+        "box": [
+          264,
+          326,
+          24,
+          140
+        ],
+        "scroll": [
+          24,
+          24,
+          140,
+          140
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "4px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "32px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      }
+    ],
+    ".t-button": [
+      {
+        "text": "",
+        "box": [
+          12,
+          4,
+          40,
+          40
+        ],
+        "scroll": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "32px",
+        "weight": "600",
+        "line": "48px",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "center",
+        "disabled": false,
+        "marker": {
+          "content": "\"\"",
+          "size": "32px",
+          "color": "rgba(255, 255, 255, 0.9)"
+        },
+        "icon": [
+          [
+            20,
+            20
+          ]
+        ]
+      },
+      {
+        "text": "Save",
+        "box": [
+          202.52,
+          4,
+          105.48,
+          40
+        ],
+        "scroll": [
+          105,
+          105,
+          40,
+          44
+        ],
+        "pad": [
+          "1px",
+          "16px",
+          "1px",
+          "16px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "32px",
+        "weight": "600",
+        "line": "48px",
+        "color": "rgb(20, 57, 117)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "center",
+        "disabled": true,
+        "marker": {
+          "content": "\"\"",
+          "size": "32px",
+          "color": "rgb(20, 57, 117)"
+        },
+        "icon": []
+      }
+    ]
+  }
+}

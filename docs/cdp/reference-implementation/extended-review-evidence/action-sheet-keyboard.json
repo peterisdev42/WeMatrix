@@ -1,0 +1,76 @@
+{
+  "keyboard": [
+    [
+      "start",
+      {
+        "tag": "BUTTON",
+        "className": "t-button t-button--size-medium t-button--text t-button--default t-button--rectangle t-button--block t-action-sheet__list-item",
+        "text": "全部消息",
+        "role": null,
+        "inside": true
+      }
+    ],
+    [
+      "Tab",
+      {
+        "tag": "BUTTON",
+        "className": "t-button t-button--size-medium t-button--text t-button--default t-button--rectangle t-button--block t-action-sheet__list-item",
+        "text": "仅提及我",
+        "role": null,
+        "inside": true
+      }
+    ],
+    [
+      "Tab",
+      {
+        "tag": "BUTTON",
+        "className": "t-button t-button--size-medium t-button--text t-button--default t-button--rectangle t-button--block t-action-sheet__cancel",
+        "text": "取消",
+        "role": null,
+        "inside": true
+      }
+    ],
+    [
+      "Shift+Tab",
+      {
+        "tag": "BUTTON",
+        "className": "t-button t-button--size-medium t-button--text t-button--default t-button--rectangle t-button--block t-action-sheet__list-item",
+        "text": "仅提及我",
+        "role": null,
+        "inside": true
+      }
+    ],
+    [
+      "ArrowDown",
+      {
+        "tag": "BUTTON",
+        "className": "t-button t-button--size-medium t-button--text t-button--default t-button--rectangle t-button--block t-action-sheet__list-item",
+        "text": "仅提及我",
+        "role": null,
+        "inside": true
+      }
+    ],
+    [
+      "Enter",
+      {
+        "tag": "DIV",
+        "className": "t-cell reference-value",
+        "text": "通知级别仅提及我",
+        "role": "button",
+        "inside": false
+      }
+    ]
+  ],
+  "log": [
+    {
+      "event": "level.selected",
+      "value": "mentions"
+    },
+    {
+      "event": "request",
+      "id": 1,
+      "action": "level",
+      "value": "mentions"
+    }
+  ]
+}

@@ -1,0 +1,1137 @@
+{
+  "viewport": [
+    320,
+    568
+  ],
+  "ratio": 1,
+  "theme": "dark",
+  "active": "t-button t-button--size-medium t-button--text t-button--default t-button--rectangle t-button--block t-action-sheet__list-item",
+  "bodyWidth": 320,
+  "scrollable": 520,
+  "events": [],
+  "measurements": {
+    ".reference-nav": [
+      {
+        "text": "Alert preferences",
+        "box": [
+          0,
+          0,
+          320,
+          48
+        ],
+        "scroll": [
+          320,
+          320,
+          48,
+          48
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 0 auto",
+        "display": "block",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      }
+    ],
+    ".t-navbar__content": [
+      {
+        "text": "Alert preferences",
+        "box": [
+          0,
+          0,
+          320,
+          48
+        ],
+        "scroll": [
+          320,
+          320,
+          48,
+          48
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "grid",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgb(36, 36, 36)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      }
+    ],
+    ".t-navbar__center": [
+      {
+        "text": "Alert preferences",
+        "box": [
+          52,
+          0,
+          268,
+          48
+        ],
+        "content": [
+          52,
+          -2,
+          296.36,
+          52
+        ],
+        "scroll": [
+          268,
+          268,
+          48,
+          50
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "1 1 0%",
+        "display": "flex",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "center",
+        "icon": []
+      }
+    ],
+    ".t-navbar__left button": [
+      {
+        "text": "",
+        "box": [
+          12,
+          4,
+          40,
+          40
+        ],
+        "scroll": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "32px",
+        "weight": "600",
+        "line": "48px",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "center",
+        "disabled": false,
+        "marker": {
+          "content": "\"\"",
+          "size": "32px",
+          "color": "rgba(255, 255, 255, 0.9)"
+        },
+        "icon": [
+          [
+            20,
+            20
+          ]
+        ]
+      }
+    ],
+    ".reference-list": [
+      {
+        "text": "Alert levelAll messagesInterval15 min",
+        "box": [
+          0,
+          48,
+          320,
+          520
+        ],
+        "scroll": [
+          320,
+          320,
+          520,
+          520
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "1 1 0%",
+        "display": "block",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      }
+    ],
+    ".t-cell-group": [
+      {
+        "text": "Alert levelAll messagesInterval15 min",
+        "box": [
+          16,
+          48,
+          288,
+          160
+        ],
+        "scroll": [
+          288,
+          288,
+          160,
+          160
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "16px",
+          "0px",
+          "16px"
+        ],
+        "flex": "0 1 auto",
+        "display": "block",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      }
+    ],
+    ".t-cell-group--card": [
+      {
+        "text": "Alert levelAll messagesInterval15 min",
+        "box": [
+          16,
+          48,
+          288,
+          160
+        ],
+        "scroll": [
+          288,
+          288,
+          160,
+          160
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "16px",
+          "0px",
+          "16px"
+        ],
+        "flex": "0 1 auto",
+        "display": "block",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      }
+    ],
+    ".t-cell": [
+      {
+        "text": "Alert levelAll messages",
+        "box": [
+          16,
+          48,
+          288,
+          80
+        ],
+        "scroll": [
+          288,
+          288,
+          80,
+          80
+        ],
+        "pad": [
+          "16px",
+          "16px",
+          "16px",
+          "16px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgb(36, 36, 36)",
+        "opacity": "1",
+        "align": "start",
+        "disabled": "false",
+        "marker": {
+          "content": "\" \"",
+          "size": "16px",
+          "color": "rgba(255, 255, 255, 0.9)"
+        },
+        "icon": []
+      },
+      {
+        "text": "Interval15 min",
+        "box": [
+          16,
+          128,
+          288,
+          80
+        ],
+        "scroll": [
+          288,
+          288,
+          80,
+          80
+        ],
+        "pad": [
+          "16px",
+          "16px",
+          "16px",
+          "16px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgb(36, 36, 36)",
+        "opacity": "1",
+        "align": "start",
+        "marker": {
+          "content": "\" \"",
+          "size": "16px",
+          "color": "rgba(255, 255, 255, 0.9)"
+        },
+        "icon": []
+      }
+    ],
+    ".t-cell__title": [
+      {
+        "text": "Alert level",
+        "box": [
+          32,
+          64,
+          145.91,
+          48
+        ],
+        "scroll": [
+          146,
+          146,
+          48,
+          48
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "16px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "block",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      },
+      {
+        "text": "Interval",
+        "box": [
+          32,
+          144,
+          107.11,
+          48
+        ],
+        "scroll": [
+          107,
+          107,
+          48,
+          48
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "16px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "block",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      }
+    ],
+    ".t-cell__title-text": [
+      {
+        "text": "Alert level",
+        "box": [
+          32,
+          64,
+          145.91,
+          48
+        ],
+        "content": [
+          32,
+          65,
+          145.98,
+          45
+        ],
+        "scroll": [
+          146,
+          146,
+          48,
+          48
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "block",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "32px",
+        "weight": "400",
+        "line": "48px",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      },
+      {
+        "text": "Interval",
+        "box": [
+          32,
+          144,
+          107.11,
+          48
+        ],
+        "content": [
+          32,
+          145,
+          107.11,
+          45
+        ],
+        "scroll": [
+          107,
+          107,
+          48,
+          48
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "block",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "32px",
+        "weight": "400",
+        "line": "48px",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      }
+    ],
+    ".t-cell__note": [
+      {
+        "text": "All messages",
+        "box": [
+          193.91,
+          66,
+          66.09,
+          44
+        ],
+        "content": [
+          193.91,
+          68,
+          170.53,
+          40
+        ],
+        "scroll": [
+          66,
+          171,
+          44,
+          44
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "1 1 0px",
+        "display": "block",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "28px",
+        "weight": "400",
+        "line": "44px",
+        "color": "rgba(255, 255, 255, 0.35)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "end",
+        "icon": []
+      },
+      {
+        "text": "15 min",
+        "box": [
+          155.11,
+          146,
+          104.89,
+          44
+        ],
+        "content": [
+          175.88,
+          148,
+          84.13,
+          40
+        ],
+        "scroll": [
+          105,
+          105,
+          44,
+          44
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "1 1 0px",
+        "display": "block",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "28px",
+        "weight": "400",
+        "line": "44px",
+        "color": "rgba(255, 255, 255, 0.35)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "end",
+        "icon": []
+      }
+    ],
+    ".t-cell__right": [
+      {
+        "text": "",
+        "box": [
+          264,
+          64,
+          24,
+          48
+        ],
+        "scroll": [
+          24,
+          24,
+          48,
+          48
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "4px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      },
+      {
+        "text": "",
+        "box": [
+          264,
+          144,
+          24,
+          48
+        ],
+        "scroll": [
+          24,
+          24,
+          48,
+          48
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "4px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      }
+    ],
+    ".t-button": [
+      {
+        "text": "",
+        "box": [
+          12,
+          4,
+          40,
+          40
+        ],
+        "scroll": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "32px",
+        "weight": "600",
+        "line": "48px",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "center",
+        "disabled": false,
+        "marker": {
+          "content": "\"\"",
+          "size": "32px",
+          "color": "rgba(255, 255, 255, 0.9)"
+        },
+        "icon": [
+          [
+            20,
+            20
+          ]
+        ]
+      },
+      {
+        "text": "All messages",
+        "box": [
+          0,
+          261.28,
+          320,
+          80
+        ],
+        "scroll": [
+          320,
+          320,
+          80,
+          80
+        ],
+        "pad": [
+          "16px",
+          "16px",
+          "16px",
+          "16px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "32px",
+        "weight": "600",
+        "line": "48px",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "center",
+        "disabled": false,
+        "marker": {
+          "content": "\"\"",
+          "size": "32px",
+          "color": "rgba(255, 255, 255, 0.9)"
+        },
+        "icon": []
+      },
+      {
+        "text": "Mentions only",
+        "box": [
+          0,
+          341.28,
+          320,
+          80
+        ],
+        "scroll": [
+          320,
+          320,
+          80,
+          80
+        ],
+        "pad": [
+          "16px",
+          "16px",
+          "16px",
+          "16px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "32px",
+        "weight": "600",
+        "line": "48px",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "center",
+        "disabled": false,
+        "marker": {
+          "content": "\"\"",
+          "size": "32px",
+          "color": "rgba(255, 255, 255, 0.9)"
+        },
+        "icon": []
+      },
+      {
+        "text": "Mute",
+        "box": [
+          0,
+          421.28,
+          320,
+          80
+        ],
+        "scroll": [
+          320,
+          320,
+          80,
+          80
+        ],
+        "pad": [
+          "16px",
+          "16px",
+          "16px",
+          "16px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "32px",
+        "weight": "600",
+        "line": "48px",
+        "color": "rgba(255, 255, 255, 0.22)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "center",
+        "disabled": true,
+        "marker": {
+          "content": "\"\"",
+          "size": "32px",
+          "color": "rgba(255, 255, 255, 0.22)"
+        },
+        "icon": []
+      },
+      {
+        "text": "Cancel",
+        "box": [
+          0,
+          496,
+          320,
+          72
+        ],
+        "scroll": [
+          320,
+          320,
+          72,
+          72
+        ],
+        "pad": [
+          "12px",
+          "16px",
+          "12px",
+          "16px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "32px",
+        "weight": "400",
+        "line": "48px",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "center",
+        "disabled": false,
+        "marker": {
+          "content": "\"\"",
+          "size": "32px",
+          "color": "rgba(255, 255, 255, 0.9)"
+        },
+        "icon": []
+      }
+    ],
+    ".t-action-sheet": [
+      {
+        "text": "All messagesMentions onlyMuteCancel",
+        "box": [
+          0,
+          261.28,
+          320,
+          306.72
+        ],
+        "scroll": [
+          320,
+          320,
+          307,
+          307
+        ],
+        "pad": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "Inter, -apple-system, \"system-ui\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgb(36, 36, 36)",
+        "opacity": "1",
+        "align": "start",
+        "icon": []
+      }
+    ],
+    ".t-action-sheet__list-item": [
+      {
+        "text": "All messages",
+        "box": [
+          0,
+          261.28,
+          320,
+          80
+        ],
+        "scroll": [
+          320,
+          320,
+          80,
+          80
+        ],
+        "pad": [
+          "16px",
+          "16px",
+          "16px",
+          "16px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "32px",
+        "weight": "600",
+        "line": "48px",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "center",
+        "disabled": false,
+        "marker": {
+          "content": "\"\"",
+          "size": "32px",
+          "color": "rgba(255, 255, 255, 0.9)"
+        },
+        "icon": []
+      },
+      {
+        "text": "Mentions only",
+        "box": [
+          0,
+          341.28,
+          320,
+          80
+        ],
+        "scroll": [
+          320,
+          320,
+          80,
+          80
+        ],
+        "pad": [
+          "16px",
+          "16px",
+          "16px",
+          "16px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "32px",
+        "weight": "600",
+        "line": "48px",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "center",
+        "disabled": false,
+        "marker": {
+          "content": "\"\"",
+          "size": "32px",
+          "color": "rgba(255, 255, 255, 0.9)"
+        },
+        "icon": []
+      },
+      {
+        "text": "Mute",
+        "box": [
+          0,
+          421.28,
+          320,
+          80
+        ],
+        "scroll": [
+          320,
+          320,
+          80,
+          80
+        ],
+        "pad": [
+          "16px",
+          "16px",
+          "16px",
+          "16px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "flex": "0 1 auto",
+        "display": "flex",
+        "font": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+        "size": "32px",
+        "weight": "600",
+        "line": "48px",
+        "color": "rgba(255, 255, 255, 0.22)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "align": "center",
+        "disabled": true,
+        "marker": {
+          "content": "\"\"",
+          "size": "32px",
+          "color": "rgba(255, 255, 255, 0.22)"
+        },
+        "icon": []
+      }
+    ]
+  }
+}

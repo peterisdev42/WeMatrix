@@ -1,0 +1,151 @@
+{
+  "lockRelease": "0b4f11a87117ef032ccb38fde29fcc96b9002d95",
+  "designSnapshot": "bac6d8fe1e401434279e20a3b624b702a11042ae",
+  "files": [
+    {
+      "path": "src/action-sheet/demos/list.vue",
+      "matchesDesignSnapshot": true,
+      "sha256": "04e6b8896d00144135e2275537472a5042c5cb6fe2ae191d61e8c122c5c7cff6"
+    },
+    {
+      "path": "src/avatar/demos/image-avatar.vue",
+      "matchesDesignSnapshot": true,
+      "sha256": "2fe247205e8ee03e26d47288ced5baa503962440dc4641ccb5007a20affbe141"
+    },
+    {
+      "path": "src/badge/demos/base.vue",
+      "matchesDesignSnapshot": true,
+      "sha256": "d244350b1f6cfa0c0cefd507efd6e2138cae4cac7fc66b76a5e655f6a2a179ca"
+    },
+    {
+      "path": "src/button/demos/base.vue",
+      "matchesDesignSnapshot": true,
+      "sha256": "eb790f482a062493363891464e03424c1679955d501a0518f8b4f07933191460"
+    },
+    {
+      "path": "src/cell/demos/group.vue",
+      "matchesDesignSnapshot": true,
+      "sha256": "253ead5b93198603e866e667d49203872878b2b3820dc5f9b8cd8c8323020fdd"
+    },
+    {
+      "path": "src/checkbox/demos/base.vue",
+      "matchesDesignSnapshot": true,
+      "sha256": "b1ff924eb30c56d36133b1623ee47a955ab6cc164ed6b964aad9abd19ab9b321"
+    },
+    {
+      "path": "src/checkbox/demos/right.vue",
+      "matchesDesignSnapshot": true,
+      "sha256": "02971c475268491f162086c270417e66bb316549c2bd33df4ce1dbc51716d09f"
+    },
+    {
+      "path": "src/checkbox/demos/type.vue",
+      "matchesDesignSnapshot": true,
+      "sha256": "5709641d2a3559a1b6493f5be361fc1c7471e1e51e4f67880fb5179c23543c62"
+    },
+    {
+      "path": "src/dialog/demos/input.vue",
+      "matchesDesignSnapshot": true,
+      "sha256": "52b5261672006309894bfff3edc1fce380238ded53dde2e6ace11e97f4e8d0d7"
+    },
+    {
+      "path": "src/empty/demos/base.vue",
+      "matchesDesignSnapshot": true,
+      "sha256": "f175ef9d3652a5c73347379b4c33da2ef5c1c099b611f5cb632a6359ca3807c0"
+    },
+    {
+      "path": "src/form/demos/base.vue",
+      "matchesDesignSnapshot": true,
+      "sha256": "f70ecf1965bd64d4f90f0a69f067e2362c1e8355ae575eb257c62452bb793dd4"
+    },
+    {
+      "path": "src/form/demos/rules.vue",
+      "matchesDesignSnapshot": true,
+      "sha256": "59e2027d0515f504ade1611a9bdb6367bf167ed322819ddcd68b3ac1bf668af0"
+    },
+    {
+      "path": "src/input/demos/align.vue",
+      "matchesDesignSnapshot": true,
+      "sha256": "4c3b87a30f69e9623a5fa0aa779acaf637702a241fdad2f2239d3eb9d6afb84c"
+    },
+    {
+      "path": "src/input/demos/base.vue",
+      "matchesDesignSnapshot": true,
+      "sha256": "307ad2e786f1d8705ac13c42e9f0f400153f917b232a39937dd7eb22abe19151"
+    },
+    {
+      "path": "src/input/demos/label.vue",
+      "matchesDesignSnapshot": true,
+      "sha256": "bbc79929b2f324e25fce91e3f53c2524be9e5eef49f12f298a334342b1099ba6"
+    },
+    {
+      "path": "src/input/demos/special.vue",
+      "matchesDesignSnapshot": true,
+      "sha256": "7024c300a1b05d9dc72b3aff9938c537cf81f997dac71254efcdb81a956331bb"
+    },
+    {
+      "path": "src/list/demos/base.vue",
+      "matchesDesignSnapshot": true,
+      "sha256": "ffa5aa2e1b24dd0b44a81605cda3d32da5cf0b0ff0bbb80473f57dfdf907b3af"
+    },
+    {
+      "path": "src/navbar/demos/base.vue",
+      "matchesDesignSnapshot": true,
+      "sha256": "2011746d87c65fd8ea8e645a559040ff7930a7bc940f160bea7904d10d87224b"
+    },
+    {
+      "path": "src/picker/demos/base.vue",
+      "matchesDesignSnapshot": true,
+      "sha256": "20588b23f32437d57f6c79a73c88b8d07dc50f4012d2e6224330bf58a5ea2286"
+    },
+    {
+      "path": "src/popup/demos/base.vue",
+      "matchesDesignSnapshot": true,
+      "sha256": "a76d9e202d1782f99bc190b58606483dc2ee748617478cd16ab098f21e449e89"
+    },
+    {
+      "path": "src/radio/demos/base.vue",
+      "matchesDesignSnapshot": true,
+      "sha256": "1b85fd1aa2774740fc274d90d190427b66ce06eb914228f526e217244268aaa2"
+    },
+    {
+      "path": "src/search/demos/base.vue",
+      "matchesDesignSnapshot": true,
+      "sha256": "0201fe0cec6cd51bd651ec596581164dda162b53314d815f72866a43fa2511d8"
+    },
+    {
+      "path": "src/slider/demos/range.vue",
+      "matchesDesignSnapshot": true,
+      "sha256": "0cc542e33d588e0d9aee5ed4e78369fbc40d5e78186c33bd506d6fe6e1d92d52"
+    },
+    {
+      "path": "src/swipe-cell/demos/left.vue",
+      "matchesDesignSnapshot": true,
+      "sha256": "6b4d9465d23b08b35d5ac22150ec66cebe35b2a715816a8318bd3378852627aa"
+    },
+    {
+      "path": "src/swipe-cell/demos/right.vue",
+      "matchesDesignSnapshot": true,
+      "sha256": "59cb05361d2fbd9c2cf2e9ea4a35c6a734ee6e250e2e9fec8b6d4b3136a7713e"
+    },
+    {
+      "path": "src/switch/demos/base.vue",
+      "matchesDesignSnapshot": true,
+      "sha256": "1224302aca19146b880020ebfee6ed2d7a303caf5d543b31151b6dc7be4c4438"
+    },
+    {
+      "path": "src/switch/demos/status.vue",
+      "matchesDesignSnapshot": true,
+      "sha256": "37fa948a490ad6942baca2e0fb716a9ba7664685ba9ec86ec8294cebdbfbf72f"
+    },
+    {
+      "path": "src/textarea/demos/autosize.vue",
+      "matchesDesignSnapshot": true,
+      "sha256": "11889cef71e9f5c96582fceabb3ab99ccce852564d92cf200ac028479ab408a7"
+    },
+    {
+      "path": "src/toast/demos/base.vue",
+      "matchesDesignSnapshot": true,
+      "sha256": "37582a1b1e06c963541986fab40c36e64aae5fb35b154adaa2562eb93562df1a"
+    }
+  ]
+}

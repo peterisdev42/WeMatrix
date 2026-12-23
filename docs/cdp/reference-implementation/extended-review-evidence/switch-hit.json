@@ -1,0 +1,149 @@
+{
+  "target": {
+    "rect": [
+      313,
+      109,
+      45,
+      28
+    ],
+    "points": [
+      {
+        "d": -23,
+        "x": 335.5,
+        "y": 100,
+        "innermost": "t-cell",
+        "hits": false
+      },
+      {
+        "d": -18,
+        "x": 335.5,
+        "y": 105,
+        "innermost": "t-cell",
+        "hits": false
+      },
+      {
+        "d": -13,
+        "x": 335.5,
+        "y": 110,
+        "innermost": "t-switch t-switch--medium t-switch--checked",
+        "hits": true
+      },
+      {
+        "d": 0,
+        "x": 335.5,
+        "y": 123,
+        "innermost": "t-switch__dot t-switch__dot--medium t-switch__dot--checked t-switch__dot--plain",
+        "hits": true
+      },
+      {
+        "d": 13,
+        "x": 335.5,
+        "y": 136,
+        "innermost": "t-switch t-switch--medium t-switch--checked",
+        "hits": true
+      },
+      {
+        "d": 18,
+        "x": 335.5,
+        "y": 141,
+        "innermost": "t-cell",
+        "hits": false
+      },
+      {
+        "d": 23,
+        "x": 335.5,
+        "y": 146,
+        "innermost": "t-cell",
+        "hits": false
+      }
+    ]
+  },
+  "native": {
+    "rect": [
+      329,
+      64,
+      45,
+      28
+    ],
+    "points": [
+      {
+        "d": -23,
+        "x": 351.5,
+        "y": 55,
+        "innermost": "t-cell",
+        "hits": false
+      },
+      {
+        "d": -18,
+        "x": 351.5,
+        "y": 60,
+        "innermost": "t-cell",
+        "hits": false
+      },
+      {
+        "d": -13,
+        "x": 351.5,
+        "y": 65,
+        "innermost": "t-switch t-switch--medium t-switch--checked",
+        "hits": true
+      },
+      {
+        "d": 0,
+        "x": 351.5,
+        "y": 78,
+        "innermost": "t-switch__dot t-switch__dot--medium t-switch__dot--checked t-switch__dot--plain",
+        "hits": true
+      },
+      {
+        "d": 13,
+        "x": 351.5,
+        "y": 91,
+        "innermost": "t-switch t-switch--medium t-switch--checked",
+        "hits": true
+      },
+      {
+        "d": 18,
+        "x": 351.5,
+        "y": 96,
+        "innermost": "t-cell",
+        "hits": false
+      },
+      {
+        "d": 23,
+        "x": 351.5,
+        "y": 101,
+        "innermost": "t-cell",
+        "hits": false
+      }
+    ]
+  },
+  "outside": 3,
+  "inside": 3,
+  "states": [
+    {
+      "outer": "<div class=\"t-switch t-switch--medium t-switch--disabled\" role=\"switch\" tabindex=\"0\" aria-label=\"消息提醒\" aria-checked=\"false\" aria-disabled=\"true\" aria-busy=\"true\"><div class=\"t-switch__dot t-switch__dot--medium t-switch__dot--disabled\"><div class=\"t-switch__label t-switch__label--medium\"><div class=\"t-loading t-switch__loading\" style=\"font-size: 16px;\"><svg class=\"t-loading__gradient t-icon-loading\" viewBox=\"0 0 12 12\" version=\"1.1\" width=\"1em\" height=\"1em\" xmlns=\"http://www.w3.org/2000/svg\" style=\"animation-duratio"
+    },
+    {
+      "outer": "<div class=\"t-switch t-switch--medium\" role=\"switch\" tabindex=\"0\" aria-label=\"通知预览\" aria-checked=\"false\" aria-disabled=\"false\" aria-busy=\"false\"><div class=\"t-switch__dot t-switch__dot--medium t-switch__dot--plain\"><div class=\"t-switch__label t-switch__label--medium\"><!----></div></div></div>"
+    },
+    {
+      "outer": "<div class=\"t-switch t-switch--medium\" role=\"switch\" tabindex=\"0\" aria-label=\"通知预览\" aria-checked=\"false\" aria-disabled=\"false\" aria-busy=\"false\"><div class=\"t-switch__dot t-switch__dot--medium t-switch__dot--plain\"><div class=\"t-switch__label t-switch__label--medium\"><!----></div></div></div>"
+    },
+    {
+      "outer": "<div class=\"t-switch t-switch--medium t-switch--checked t-switch--disabled\" role=\"switch\" tabindex=\"0\" aria-label=\"消息提醒\" aria-checked=\"true\" aria-disabled=\"true\" aria-busy=\"true\"><div class=\"t-switch__dot t-switch__dot--medium t-switch__dot--checked t-switch__dot--disabled\"><div class=\"t-switch__label t-switch__label--medium t-switch__label--checked\"><div class=\"t-loading t-switch__loading\" style=\"font-size: 16px;\"><svg class=\"t-loading__gradient t-icon-loading\" viewBox=\"0 0 12 12\" version=\"1.1\" width=\"1em\" height="
+    },
+    {
+      "outer": "<div class=\"t-switch t-switch--medium t-switch--disabled\" role=\"switch\" tabindex=\"0\" aria-label=\"通知预览\" aria-checked=\"false\" aria-disabled=\"true\" aria-busy=\"true\"><div class=\"t-switch__dot t-switch__dot--medium t-switch__dot--disabled\"><div class=\"t-switch__label t-switch__label--medium\"><div class=\"t-loading t-switch__loading\" style=\"font-size: 16px;\"><svg class=\"t-loading__gradient t-icon-loading\" viewBox=\"0 0 12 12\" version=\"1.1\" width=\"1em\" height=\"1em\" xmlns=\"http://www.w3.org/2000/svg\" style=\"animation-duratio"
+    },
+    {
+      "outer": "<div class=\"t-switch t-switch--medium t-switch--checked t-switch--disabled\" role=\"switch\" aria-label=\"消息提醒\" aria-checked=\"true\" aria-disabled=\"true\" aria-busy=\"false\"><div class=\"t-switch__dot t-switch__dot--medium t-switch__dot--checked t-switch__dot--plain t-switch__dot--disabled\"><div class=\"t-switch__label t-switch__label--medium t-switch__label--checked\"><!----></div></div></div>"
+    },
+    {
+      "outer": "<div class=\"t-switch t-switch--medium t-switch--disabled\" role=\"switch\" aria-label=\"通知预览\" aria-checked=\"false\" aria-disabled=\"true\" aria-busy=\"false\"><div class=\"t-switch__dot t-switch__dot--medium t-switch__dot--plain t-switch__dot--disabled\"><div class=\"t-switch__label t-switch__label--medium\"><!----></div></div></div>"
+    },
+    {
+      "outer": "<div class=\"t-switch t-switch--medium\" role=\"switch\" tabindex=\"0\" aria-label=\"消息提醒\" aria-checked=\"false\" aria-disabled=\"false\" aria-busy=\"false\"><div class=\"t-switch__dot t-switch__dot--medium t-switch__dot--plain\"><div class=\"t-switch__label t-switch__label--medium\"><!----></div></div></div>"
+    }
+  ],
+  "note": "touch counts include initial sync and browser touch target adjustment; use elementFromPoint to establish geometric hit"
+}
