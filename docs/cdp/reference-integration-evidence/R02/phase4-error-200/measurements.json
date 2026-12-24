@@ -1,0 +1,56 @@
+{
+  "test": "A02 large text network feedback stays readable above all four editing or confirmation surfaces",
+  "toastBox": {
+    "x": 26.46875,
+    "y": 8,
+    "width": 267.0625,
+    "height": 72
+  },
+  "dialogBox": {
+    "x": 16,
+    "y": 140,
+    "width": 288,
+    "height": 288
+  },
+  "words": [
+    {
+      "left": 0,
+      "right": 0,
+      "height": 40
+    }
+  ],
+  "log": [
+    {
+      "event": "field.change",
+      "value": "nickname",
+      "focus": "Nickname"
+    },
+    {
+      "event": "field.blur",
+      "value": "nickname",
+      "focus": "ProfileAccountNicknameLinRoom "
+    },
+    {
+      "event": "dialog.confirm",
+      "focus": "Confirm"
+    },
+    {
+      "event": "request",
+      "id": 1,
+      "action": "nickname",
+      "value": "Recheck",
+      "focus": "Confirm"
+    },
+    {
+      "event": "network",
+      "id": 1,
+      "action": "nickname",
+      "focus": "Confirm"
+    },
+    {
+      "event": "toast",
+      "value": "Failed. Try again.",
+      "focus": "Confirm"
+    }
+  ]
+}

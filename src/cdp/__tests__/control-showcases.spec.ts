@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { assertPageConfig, formFieldCatalog, isFormFieldKind, isWidgetKind, widgetRegistry, type ListBlock } from '@/cdp'
 import { canonicalPlaygroundRoute, directoryCategories, legacyDirectoryGroup, parentPlaygroundRoute, playgroundLocation } from '../pages/playground/catalog'
 import { fieldShowcases, widgetShowcases } from '../pages/playground/control-showcases'
+import { workflows } from '../pages/playground/workflow-catalog'
 import { playgroundPage } from '../pages/playground/fixtures'
 
 const page = (section: string, example = '', lifetime = new AbortController().signal) => playgroundPage(section, example, () => {}, ref(0), ref('en'), { read: () => 'light' }, undefined, { lifetime })
@@ -13,14 +14,22 @@ describe('Control-centric Playground', () => {
         const directory = page('')
         assertPageConfig(directory)
         expect(directory.blocks.map(({ id }) => id)).toEqual([...directoryCategories.map(({ id }) => id), 'fields', 'shared'])
-        const widgets = rows(directory.blocks.filter(({ id }) => id !== 'fields' && id !== 'shared'))
+        const catalogRows = rows(directory.blocks.filter(({ id }) => id !== 'fields' && id !== 'shared'))
+        const widgets = catalogRows.filter(({ id }) => !id.startsWith('workflow-'))
+        const flowRows = catalogRows.filter(({ id }) => id.startsWith('workflow-'))
+        expect(flowRows.map(({ id }) => id.slice('workflow-'.length)).sort()).toEqual(Object.keys(workflows).sort())
+        for (const item of flowRows) {
+            if (item.kind !== 'navigation') throw new Error('Expected a workflow link for ' + item.id)
+            expect(item.target).toEqual(playgroundLocation('workflow', item.id.slice('workflow-'.length)))
+        }
         expect(widgets.map(({ id }) => id).sort()).toEqual(Object.keys(widgetRegistry).sort())
         for (const item of widgets) {
             if (item.kind !== 'navigation') throw new Error('Expected a navigation row for ' + item.id)
             expect(item.target).toEqual(playgroundLocation('control', item.id))
         }
         const fields = rows(directory.blocks.filter(({ id }) => id === 'fields'))
-        expect(fields.map(({ id }) => id.slice('field-'.length)).sort()).toEqual(Object.keys(formFieldCatalog).sort())
+        expect(fields.map(({ id }) => id.slice('field-'.length)).sort()).toEqual(Object.keys(formFieldCatalog).filter((kind) => kind !== 'segmented').sort())
+        expect(canonicalPlaygroundRoute('field', 'segmented')).toEqual({ section: 'control', scenario: 'segmented' })
         for (const item of fields) {
             if (item.kind !== 'navigation') throw new Error('Expected a navigation row for ' + item.id)
             expect(item.target).toEqual(playgroundLocation('field', item.id.slice('field-'.length)))

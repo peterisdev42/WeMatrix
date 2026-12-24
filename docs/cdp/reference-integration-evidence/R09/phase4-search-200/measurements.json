@@ -1,0 +1,59 @@
+{
+  "test": "A08 ten pages retain native titled groups and token spacing at 320-en-dark-200",
+  "search": {
+    "x": 16,
+    "right": 304,
+    "y": 56,
+    "width": 288,
+    "height": 58,
+    "scrollWidth": 286,
+    "clientWidth": 286,
+    "leftPadding": 12,
+    "rightPadding": 12,
+    "font": "32px",
+    "lineHeight": "48px",
+    "color": "rgba(255, 255, 255, 0.9)"
+  },
+  "input": {
+    "x": 53,
+    "right": 291,
+    "y": 60,
+    "width": 238,
+    "height": 50,
+    "scrollWidth": 231,
+    "clientWidth": 231,
+    "leftPadding": 5,
+    "rightPadding": 2,
+    "font": "32px",
+    "lineHeight": "48px",
+    "color": "rgba(255, 255, 255, 0.9)"
+  },
+  "list": {
+    "x": 0,
+    "right": 320,
+    "y": 122,
+    "width": 320,
+    "height": 446,
+    "scrollWidth": 320,
+    "clientWidth": 320,
+    "leftPadding": 0,
+    "rightPadding": 0,
+    "font": "32px",
+    "lineHeight": "48px",
+    "color": "rgba(255, 255, 255, 0.9)"
+  },
+  "card": {
+    "x": 16,
+    "right": 304,
+    "y": 130,
+    "width": 288,
+    "height": 428,
+    "scrollWidth": 288,
+    "clientWidth": 288,
+    "leftPadding": 0,
+    "rightPadding": 0,
+    "font": "32px",
+    "lineHeight": "48px",
+    "color": "rgba(255, 255, 255, 0.9)"
+  }
+}

@@ -17,5 +17,7 @@ export interface PageAdapters {
     navigation: NavigationAdapter
     translate: (key: string) => string
     browser: BrowserAdapter
+    cardSpacing?: 'native'
+    remoteEmptyMessage?: (query: string) => string
     scroll?: { read: (pageId: string) => number; write: (pageId: string, offset: number) => void }
 }

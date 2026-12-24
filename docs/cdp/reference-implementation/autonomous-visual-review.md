@@ -1,5 +1,7 @@
 # WeMatrix CDP AI 自主视觉审查
 
+> 历史阶段存档。文中的独立入口、服务器命令和实现路径对应本报告记录的提交。当前评审入口为 WeMatrix 设置 → 调试 → 控件展示。参阅 [集成审查记录](../reference-playground-integration-review.md)。
+
 在提交 `b2dfd543b9cd1c5f8ee16c67ec9de50ef8d2a48f` 审查 R01–R10。现有 Playwright **25/25**，独立取证仍发现 **3 项 Violation、5 项 Defect、2 项 Concern、2 项 Decision Required**。其中，单次拖动改变双端范围的两个值、失败提示遮住弹层关键内容，以及键盘切换字段时焦点样式消失，均有本轮新录制证据。
 
 ## 取材与判定

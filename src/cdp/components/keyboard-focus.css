@@ -1,0 +1,17 @@
+/* Scoped to text editors with an equivalent container focus indicator. */
+.cdp-keyboard-focus :is(input, textarea):focus,
+:is(input, textarea).cdp-keyboard-focus:focus {
+    outline: none;
+}
+
+.cdp-keyboard-focus[data-cdp-keyboard-focus] {
+    outline: 2px solid var(--td-brand-color);
+    outline-offset: -2px;
+    border-radius: var(--td-radius-small);
+}
+
+@media (forced-colors: active) {
+    .cdp-keyboard-focus[data-cdp-keyboard-focus] {
+        outline-color: Highlight;
+    }
+}

@@ -96,10 +96,13 @@ function dialogContent() {
                                             default: () =>
                                                 h(CdpCell, {
                                                     bordered: false,
-                                                    title: props.label,
-                                                    description: description.value ? () => h('span', { id: error ? undefined : feedbackId }, description.value) : undefined,
-                                                    class: 'cdp-cell--field',
-                                                    note: () =>
+                                                    title: title.value === props.label ? undefined : props.label,
+                                                    description: title.value !== props.label && description.value ? () => h('span', { id: error ? undefined : feedbackId }, description.value) : undefined,
+                                                    class: title.value === props.label ? 'cdp-cell--untitled-field' : 'cdp-cell--field',
+                                                    note: () => [
+                                                        title.value === props.label && description.value
+                                                            ? h('p', { class: 't-cell__description cdp-text-dialog__inline-help', id: error ? undefined : feedbackId }, description.value)
+                                                            : null,
                                                         h(CdpFieldInput, {
                                                             label: props.label,
                                                             kind: kind === 'textarea' ? 'text' : kind,
@@ -112,6 +115,7 @@ function dialogContent() {
                                                             autofocus: true,
                                                             onChange: edit,
                                                         }),
+                                                    ],
                                                 }),
                                         },
                                     ),
@@ -189,5 +193,10 @@ async function commit() {
 }
 :global(.cdp-text-dialog__error) {
     color: var(--td-error-color);
+}
+:global(.cdp-text-dialog__inline-help) {
+    margin: 0 0 var(--td-spacer, 8px);
+    text-align: start;
+    overflow-wrap: anywhere;
 }
 </style>

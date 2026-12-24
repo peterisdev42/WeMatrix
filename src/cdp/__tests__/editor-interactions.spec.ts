@@ -67,7 +67,8 @@ describe('direct native controls', () => {
     it('places the teleported editor Cell inside a native card and preserves its caption and help', async () => {
         await open({ ...widgetFixture('text', 'caption'), label: 'Profile', labelKey: undefined, editor: { description: 'Public name' } })
         const card = element('.t-dialog .t-cell-group--card')
-        expect(card.querySelector('.t-form__item .t-cell__title-text')?.textContent).toBe('Profile')
+        expect(element('.t-dialog__header').textContent).toBe('Profile')
+        expect(card.querySelector('.t-form__item .t-cell__title-text')).toBeNull()
         expect(card.querySelector('.t-cell__description')?.textContent).toBe('Public name')
         expect(card.querySelector('.t-cell__note input')?.getAttribute('aria-label')).toBe('Profile')
     })

@@ -1,0 +1,39 @@
+{
+  "test": "A02 large text network feedback stays readable above all four editing or confirmation surfaces",
+  "clip": {
+    "x": 16,
+    "y": 93,
+    "width": 288,
+    "height": 344
+  },
+  "name": {
+    "x": 52,
+    "y": 109,
+    "width": 157,
+    "height": 48
+  },
+  "actionBox": {
+    "x": 264,
+    "y": 93,
+    "width": 40,
+    "height": 172
+  },
+  "cancelBox": {
+    "x": 86.51629638671875,
+    "y": 325.6407470703125,
+    "width": 146.9674072265625,
+    "height": 24.49456787109375
+  },
+  "removeBox": {
+    "x": 83.78327941894531,
+    "y": 360.2167053222656,
+    "width": 152.4334259033203,
+    "height": 25.40557861328125
+  },
+  "bounds": {
+    "left": 39.349395751953125,
+    "right": 39.34938049316406,
+    "buttonWidth": 160.44773864746094,
+    "textWidth": 81.74896240234375
+  }
+}

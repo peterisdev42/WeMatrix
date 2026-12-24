@@ -16,3 +16,13 @@ export type { FixtureTranslate } from './form/fixtures'
 
 /** @internal Directory composition for the built-in Playground. */
 export { catalogExpansion } from './list/group-context'
+
+export { default as CdpAccessibleDialog } from './components/CdpAccessibleDialog.vue'
+export { default as CdpNavbarView } from './components/CdpNavbarView.vue'
+export { default as CdpSwitchRow } from './components/CdpSwitchRow.vue'
+export { default as CdpTextField } from './components/CdpTextField.vue'
+export { vKeyboardFocus } from './components/keyboard-focus'
+export { activate, trapTab } from './components/keyboard'
+export { fieldRules, vFieldName } from './components/field-accessibility'
+export { default as CdpSegmentedBar } from './components/CdpSegmentedBar.vue'
+export { default as CdpSliderRow } from './components/CdpSliderRow.vue'

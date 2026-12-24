@@ -307,7 +307,6 @@ test('demonstrates Input cancel, invalid numbers and shared write failure with p
     await open(page, 'shared', 'editing-binding')
     await expect(page.getByTestId('runtime-disabled').locator('.t-cell__right .t-icon-chevron-right')).toHaveCount(0)
     await expect(page.getByTestId('runtime-readonly').locator('.t-cell__right .t-icon-chevron-right')).toHaveCount(0)
-    await page.getByTestId('reject-next-write').getByRole('switch').click()
     const failed = page.getByTestId('runtime-text')
     await failed.getByRole('button').click()
     await input.fill('Unsaved draft')
@@ -1125,7 +1124,7 @@ test('previews a chosen image with ImageViewer and revokes its local URL on canc
     ).toBe(true)
 })
 
-test('displays real waiting, failed, and successful operations with explicit mock release', async ({ page }) => {
+test('displays real waiting, failed, and successful operations with a natural retry', async ({ page }) => {
     await open(page, 'family', 'copy-text')
     await page.getByTestId('cdp-copy-text').getByRole('button').click()
     await expect(page.locator('.t-toast').getByRole('status')).toContainText('Copied')
@@ -1137,17 +1136,15 @@ test('displays real waiting, failed, and successful operations with explicit moc
     await page.getByTestId('cdp-navigation').getByRole('button').click()
     await expect(page.getByTestId('navigation-complete')).toContainText('Navigation completed')
     await open(page, 'shared', 'operation-feedback')
-    const pending = page.getByRole('button', { name: 'Start mock operation', exact: true })
+    const pending = page.getByRole('button', { name: 'Refresh devices', exact: true })
     await pending.click()
     await expect(pending).toHaveAttribute('aria-busy', 'true')
     await pending.dispatchEvent('click')
-    await expect(page.getByTestId('operations-started').locator('.t-cell__note')).toHaveText('1')
-    await page.getByRole('button', { name: 'Reject operation', exact: true }).click()
     await expect(page.locator('.t-toast').getByRole('alert')).toContainText('Example action failed')
-    await expect(page.getByTestId('operations-completed').locator('.t-cell__note')).toHaveText('0')
+    await expect(pending).not.toHaveAttribute('aria-busy', 'true')
     await pending.click()
-    await page.getByRole('button', { name: 'Resolve operation', exact: true }).click()
-    await expect(page.getByTestId('operations-completed').locator('.t-cell__note')).toHaveText('1')
+    await expect(pending).toHaveAttribute('aria-busy', 'true')
+    await expect(page.locator('.t-toast').getByRole('status')).toHaveText('Done')
 })
 test('opens registered SwipeCell actions with touch and closes a canceled gesture', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 844 })
@@ -1291,12 +1288,18 @@ for (const [category, kinds] of Object.entries(expectedWidgetDirectory)) {
     test(`opens every ${category} control directly with native group titles and isolated rows`, async ({ page }) => {
         test.setTimeout(60_000)
         await open(page, 'category', category)
-        const rows = page.locator('[data-cdp-block="' + category + '"] [data-cdp-widget]')
+        const rows = page.locator('[data-cdp-block="' + category + '"] [data-cdp-widget]:not([data-cdp-widget^=workflow-])')
         await expect(rows).toHaveCount(kinds.length)
         expect(await rows.evaluateAll((entries) => entries.map((entry) => entry.getAttribute('data-cdp-widget')))).toEqual(kinds)
         for (const kind of kinds) {
             await page.getByTestId(kind).getByRole('button').click()
             await expect(page).toHaveURL(new RegExp('section=control&control=' + kind + '$'))
+            if (kind === 'segmented') {
+                await expect(page.locator('.cdp-segmented-bar .t-segmented')).toBeVisible()
+                await page.getByRole('button', { name: 'Back', exact: true }).click()
+                await expect(rows).toHaveCount(kinds.length)
+                continue
+            }
             const groups = page.locator('.cdp-list [data-cdp-block]')
             expect(await groups.count()).toBeGreaterThan(0)
             for (const group of await groups.all()) {
@@ -1328,12 +1331,12 @@ test('updates Navbar in place and shows the pending spinner and result Toasts', 
     await page.getByRole('button', { name: 'Pending', exact: true }).click()
     await run.click()
     await expect(run).toBeDisabled()
-    await expect(run.locator('.t-icon-loading')).toBeVisible()
+    await expect(run.locator('.t-loading')).toBeVisible()
     await expect(page.locator('.t-toast').getByRole('status')).toHaveText('Done')
     await expect(run).toBeEnabled()
     await page.getByRole('button', { name: 'Pending failure', exact: true }).click()
     await run.click()
-    await expect(run.locator('.t-icon-loading')).toBeVisible()
+    await expect(run.locator('.t-loading')).toBeVisible()
     await expect(page.locator('.t-toast').getByRole('alert')).toHaveText('Example action failed')
     await page.getByRole('button', { name: 'Back', exact: true }).click()
     await expect(run).toHaveCount(0)
@@ -1415,7 +1418,7 @@ test('shows native color presets and aligned Cell controls with slash dates and 
     await expect(row.locator('.cdp-cell__swatch')).toHaveCSS('background-color', 'rgb(0, 168, 112)')
 
     await open(page, 'widget', 'segmented')
-    await expect(page.getByTestId('cdp-segmented').locator('.t-cell__description .t-segmented')).toBeVisible()
+    await expect(page.locator('.cdp-segmented-bar .t-cell .t-segmented')).toBeVisible()
     await open(page, 'widget', 'range-slider')
     await expect(page.getByTestId('cdp-range-slider').locator('.t-cell__note')).toHaveText('20 – 60')
     await open(page, 'widget', 'date-picker')
@@ -2650,8 +2653,8 @@ test('lists separate FormField details and redirects legacy bookmarks without st
     await expect(page).toHaveURL(/section=control&control=text$/)
     await page.goto(url + '?section=form&scenario=field-catalog')
     const entries = page.locator('[data-cdp-block="fields"] [data-cdp-widget]')
+    await expect(entries).toHaveCount(23)
     const ids = await entries.evaluateAll((rows) => rows.map((row) => row.getAttribute('data-cdp-widget')))
-    expect(ids.length).toBeGreaterThan(0)
     for (const id of ids) {
         await page.getByTestId(id!).getByRole('button').click()
         await expect(page).toHaveURL(new RegExp('section=field&control=' + id!.slice('field-'.length) + '$'))
@@ -2712,7 +2715,8 @@ test('uses one visible Cell caption and keeps accessible input names in CDP Dial
             .click()
         const field = dialog.locator('.t-form__item')
         await expect(field.locator('input')).toHaveAccessibleName(name)
-        await expect(dialog.locator('.t-cell-group--card .t-cell__title')).toHaveText(name)
+        await expect(dialog.locator('.t-dialog__header')).toHaveText(name)
+        await expect(dialog.locator('.t-cell-group--card .t-cell__title')).toHaveCount(0)
         await expect(field.locator(fieldLabels)).toHaveCount(0)
         await dialog.getByRole('button', { name: 'Cancel', exact: true }).click()
     }
@@ -2809,7 +2813,8 @@ test('aligns Dialog input dimensions across text, number, password and compact f
     const help = dialog.getByText('Editor description')
     const helpBox = (await help.boundingBox())!
     const inputBox = (await fields.boundingBox())!
-    expect(inputBox.x).toBeGreaterThanOrEqual(helpBox.x + helpBox.width)
+    expect(inputBox.x).toBeCloseTo(helpBox.x, 0)
+    expect(inputBox.y).toBeGreaterThanOrEqual(helpBox.y + helpBox.height)
     await dialog.getByRole('button', { name: 'Cancel', exact: true }).click()
 
     for (const [kind, id] of [
@@ -2826,11 +2831,28 @@ test('aligns Dialog input dimensions across text, number, password and compact f
     await showcase(page, 'control', 'form-dialog')
     await page.getByTestId('cdp-form-dialog').getByRole('button').click()
     await expect(fields).toHaveCount(2)
-    await expect.poll(() => measure(fields.first())).toEqual(dimensions)
-    await expect.poll(() => measure(fields.last())).toEqual(dimensions)
+    const { width: untitledWidth, ...typography } = dimensions
+    for (const field of await fields.all()) {
+        const { width, ...actual } = await measure(field)
+        expect(actual).toEqual(typography)
+        expect(width).toBeLessThan(untitledWidth)
+        const spacing = await field.evaluate((element) => {
+            const cell = element.closest('.t-cell')!
+            const label = cell.querySelector('.t-cell__title')!
+            return element.getBoundingClientRect().left - label.getBoundingClientRect().right
+        })
+        expect(spacing).toBeCloseTo(16, 0)
+    }
     const first = (await fields.first().boundingBox())!
     const last = (await fields.last().boundingBox())!
-    expect(last.y - (first.y + first.height)).toBeGreaterThanOrEqual(16)
+    expect(first.x + first.width).toBeCloseTo(last.x + last.width, 0)
+    await fields.first().evaluate((element) => {
+        const label = element.closest('.t-cell')!.querySelector('.t-cell__title-text')!
+        label.textContent = 'Full room display name'
+    })
+    const extended = (await fields.first().boundingBox())!
+    expect(extended.width).toBeLessThan(first.width)
+    expect(extended.x + extended.width).toBeCloseTo(first.x + first.width, 0)
 })
 
 async function expectCardCells(page: Page) {
@@ -2872,8 +2894,8 @@ for (const scope of ['control', 'field'] as const) {
         }
         await expectCardCells(page)
         const groups = scope === 'control' ? '[data-cdp-block]:not([data-cdp-block=fields], [data-cdp-block=shared])' : '[data-cdp-block=fields]'
-        const ids = await page.locator(`.cdp-list > ${groups} [data-cdp-widget]`).evaluateAll((rows) => rows.map((row) => row.getAttribute('data-cdp-widget') ?? ''))
-        expect(ids).toHaveLength(scope === 'control' ? 51 : 24)
+        const ids = await page.locator(`.cdp-list > ${groups} [data-cdp-widget]:not([data-cdp-widget^=workflow-])`).evaluateAll((rows) => rows.map((row) => row.getAttribute('data-cdp-widget') ?? ''))
+        expect(ids).toHaveLength(scope === 'control' ? 51 : 23)
         expect(new Set(ids).size).toBe(ids.length)
         for (const id of ids) {
             const kind = scope === 'field' ? id.slice('field-'.length) : id

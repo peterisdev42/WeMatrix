@@ -9,6 +9,7 @@ interface ShowcaseContext {
     actions: Record<string, PageAction>
     lifetime: AbortSignal
     origin: string
+    navigate?: (target: NavigationTarget) => void | Promise<void>
 }
 
 interface Showcase<K extends string> {
@@ -362,10 +363,24 @@ export const widgetShowcases = {
         ),
         demo.group('disabled', 'Disabled command', [demo.row('disabled-option', { ...swipeOptions(demo, 'swipe-status', 'disabled', true), binding: { read: () => ({ label: demo.translate('Needs review'), tone: 'warning' }) } })]),
     ]),
-    'swipe-action': widget('swipe-action', 'Swipe action', 'Runs a primary command on the row and reveals more commands on swipe.', true, (demo) => [demo.group('default', 'Swipe actions', [demo.row('', swipeOptions(demo, 'swipe-action', 'default'))]), demo.group('disabled', 'Disabled command', [demo.row('disabled-option', swipeOptions(demo, 'swipe-action', 'disabled', true))])]),
+    'swipe-action': widget('swipe-action', 'Swipe action', 'Opens a read-only record and reveals auxiliary commands on swipe.', true, (demo) => {
+        const actionId = 'browse-sync-record'
+        demo.actions[actionId] = {
+            async execute({ signal }) {
+                signal.throwIfAborted()
+                await demo.navigate?.(controlLocation('control-result', 'swipe-action'))
+                return { ok: true }
+            },
+        }
+        const record = { label: demo.message('Sync record'), description: demo.message('Read-only device activity'), actionId }
+        return [
+            demo.group('default', 'Swipe actions', [demo.row('', { ...record, ...swipeOptions(demo, 'swipe-action', 'default') })]),
+            demo.group('disabled', 'Disabled command', [demo.row('disabled-option', { ...record, ...swipeOptions(demo, 'swipe-action', 'disabled', true) })]),
+        ]
+    }),
     'form-dialog': widget('form-dialog', 'Form dialog', 'Opens a compact Form and validates its draft on confirmation.', true, (demo) => [demo.group('default', 'Validation and submit', [demo.row('', { form: formExample('form-dialog', demo) })]), demo.group('disabled', 'Disabled', [demo.row('disabled', { form: formExample('form-dialog', demo), disabled: true })]), demo.group('retry', 'Failure and retry', [demo.row('retry', { form: formExample('form-dialog', demo, true) })])]),
     'form-page': widget('form-page', 'Form page', 'Opens a separate Form with its own draft and save action.', false, (demo) => [demo.group('default', 'Edit and submit', [demo.row('', { form: formExample('form-page', demo), target: controlLocation('control-form', 'form-page') })]), demo.group('disabled', 'Disabled', [demo.row('disabled', { form: formExample('form-page', demo), target: controlLocation('control-form', 'form-page'), disabled: true })])]),
-    'swipe-form-page': widget('swipe-form-page', 'Swipe form page', 'Opens a separate Form and offers equivalent swipe commands.', true, (demo) => [demo.group('default', 'Edit and swipe', [demo.row('', { ...swipeOptions(demo, 'swipe-form-page', 'default'), form: formExample('swipe-form-page', demo), target: controlLocation('control-form', 'swipe-form-page') })]), demo.group('disabled', 'Disabled command', [demo.row('disabled-option', { ...swipeOptions(demo, 'swipe-form-page', 'disabled', true), form: formExample('swipe-form-page', demo), target: controlLocation('control-form', 'swipe-form-page') })])]),
+    'swipe-form-page': widget('swipe-form-page', 'Swipe form page', 'Opens the management page for a browsable member record.', true, (demo) => [demo.group('default', 'Member record', [demo.row('', { label: demo.message('Member details'), ...swipeOptions(demo, 'swipe-form-page', 'default'), form: formExample('swipe-form-page', demo), target: controlLocation('control-form', 'swipe-form-page') })]), demo.group('disabled', 'Disabled command', [demo.row('disabled-option', { ...swipeOptions(demo, 'swipe-form-page', 'disabled', true), form: formExample('swipe-form-page', demo), target: controlLocation('control-form', 'swipe-form-page') })])]),
 } satisfies { [K in WidgetKind]: Showcase<K> }
 
 type FieldExample<K extends FormFieldKind> = {
@@ -482,6 +497,17 @@ export function controlDestination(section: string, kind: WidgetKind, context: S
         const { actions } = swipeOptions(context, kind, 'keyboard', disabledCommand)
         const widgets: WidgetConfig<'action' | 'danger-action'>[] = actions.map(({ label, actionId, confirmation, disabled }) => (confirmation ? { id: actionId, kind: 'danger-action', label, actionId, confirmation, disabled } : { id: actionId, kind: 'action', label, actionId, disabled }))
         return { title: context.message('Actions without swiping'), blocks: [{ id: 'actions', kind: 'group', title: context.message('Actions'), widgets }] satisfies ListBlock[] }
+    }
+    if (kind === 'swipe-action') {
+        return {
+            title: context.message('Sync record'),
+            blocks: [{
+                kind: 'group',
+                id: 'sync-record',
+                title: context.message('Device activity'),
+                widgets: [{ id: 'sync-device', kind: 'readonly', label: context.message('Last sync'), binding: { read: () => '09:30' } }],
+            }] satisfies ListBlock[],
+        }
     }
     return {
         title: context.message('Destination'),

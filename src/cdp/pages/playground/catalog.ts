@@ -1,4 +1,5 @@
 import { isFormFieldKind, isWidgetKind, widgetRegistry, type FormFieldKind, type WidgetKind } from '@/cdp'
+import { findWorkflow } from './workflow-catalog'
 import { controlLocation, widgetShowcases } from './control-showcases'
 
 interface DemoCategory {
@@ -120,7 +121,7 @@ export const directoryCategories = directoryGroups.map(([id, title]) => ({
 export const directoryFields = directoryCategories.flatMap<FormFieldKind>(({ id, kinds }) => {
     if (id === 'information') return ['readonly']
     if (id === 'file-media') return ['upload']
-    return kinds.filter((kind): kind is Exclude<FormFieldKind, 'upload' | 'readonly'> => kind !== 'readonly' && isFormFieldKind(kind))
+    return kinds.filter((kind): kind is Exclude<FormFieldKind, 'upload' | 'readonly'> => kind !== 'readonly' && kind !== 'segmented' && isFormFieldKind(kind))
 })
 
 export function legacyDirectoryGroup(section: string, id: string) {
@@ -187,6 +188,8 @@ export function playgroundLocation(section = '', id = '') {
 
 export function canonicalPlaygroundRoute(section: string, id: string): PlaygroundRoute {
     switch (section) {
+        case 'workflow':
+            return findWorkflow(id) ? route(section, id) : route()
         case 'widget':
         case 'control':
             return isWidgetKind(id) ? route('control', id) : route()
@@ -224,6 +227,7 @@ export function canonicalPlaygroundRoute(section: string, id: string): Playgroun
                     return route()
             }
         case 'field':
+            if (id === 'segmented') return route('control', 'segmented')
             return isFormFieldKind(id) ? route(section, id) : route()
         case 'fields':
             return route()
@@ -269,7 +273,7 @@ export function canonicalPlaygroundRoute(section: string, id: string): Playgroun
         case 'control-form':
             return id === 'form-page' || id === 'swipe-form-page' ? route(section, id) : route()
         case 'control-result':
-            return id === 'navigation' || id === 'swipe-navigation' || id === 'swipe-avatar' ? route(section, id) : route()
+            return id === 'navigation' || id === 'swipe-navigation' || id === 'swipe-avatar' || id === 'swipe-action' ? route(section, id) : route()
         default:
             return route()
     }

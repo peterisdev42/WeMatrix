@@ -1,0 +1,135 @@
+{
+  "test": "R04 touch reaches both single and range endpoints on the native track",
+  "log": [
+    {
+      "event": "volume.dragstart",
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。20%提醒范围10–"
+    },
+    {
+      "event": "volume.change",
+      "value": 10,
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。20%提醒范围10–"
+    },
+    {
+      "event": "volume.change",
+      "value": 0,
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。10%提醒范围10–"
+    },
+    {
+      "event": "volume.dragend",
+      "value": "touchend",
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。0%提醒范围10–9"
+    },
+    {
+      "event": "request",
+      "id": 1,
+      "action": "volume",
+      "value": 0,
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。0%提醒范围10–9"
+    },
+    {
+      "event": "ok",
+      "id": 1,
+      "action": "volume",
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。0%提醒范围10–9"
+    },
+    {
+      "event": "volume.dragstart",
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。0%提醒范围10–9"
+    },
+    {
+      "event": "volume.change",
+      "value": 50,
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。0%提醒范围10–9"
+    },
+    {
+      "event": "volume.change",
+      "value": 100,
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。50%提醒范围10–"
+    },
+    {
+      "event": "volume.dragend",
+      "value": "touchend",
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。100%提醒范围10"
+    },
+    {
+      "event": "request",
+      "id": 2,
+      "action": "volume",
+      "value": 100,
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。100%提醒范围10"
+    },
+    {
+      "event": "ok",
+      "id": 2,
+      "action": "volume",
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。100%提醒范围10"
+    },
+    {
+      "event": "range.dragstart",
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。100%提醒范围10"
+    },
+    {
+      "event": "range.change",
+      "value": [
+        0,
+        90
+      ],
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。100%提醒范围10"
+    },
+    {
+      "event": "range.dragend",
+      "value": "touchend",
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。100%提醒范围0–"
+    },
+    {
+      "event": "request",
+      "id": 3,
+      "action": "range",
+      "value": [
+        0,
+        90
+      ],
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。100%提醒范围0–"
+    },
+    {
+      "event": "ok",
+      "id": 3,
+      "action": "range",
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。100%提醒范围0–"
+    },
+    {
+      "event": "range.dragstart",
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。100%提醒范围0–"
+    },
+    {
+      "event": "range.change",
+      "value": [
+        0,
+        100
+      ],
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。100%提醒范围0–"
+    },
+    {
+      "event": "range.dragend",
+      "value": "touchend",
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。100%提醒范围0–"
+    },
+    {
+      "event": "request",
+      "id": 4,
+      "action": "range",
+      "value": [
+        0,
+        100
+      ],
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。100%提醒范围0–"
+    },
+    {
+      "event": "ok",
+      "id": 4,
+      "action": "range",
+      "focus": "音量与提醒媒体音量调整媒体播放时的音量。100%提醒范围0–"
+    }
+  ]
+}

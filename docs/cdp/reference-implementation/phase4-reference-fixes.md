@@ -1,5 +1,7 @@
 # WeMatrix CDP 第四阶段修复与复验
 
+> 历史阶段存档。文中的独立入口、服务器命令和实现路径对应本报告记录的提交。当前评审入口为 WeMatrix 设置 → 调试 → 控件展示。参阅 [集成审查记录](../reference-playground-integration-review.md)。
+
 以 `main` 的 `57adfaa2332bd874794b78226dfd3664b95489fe` 为起点。修改前工作树干净，重新获取的远端 main 指向同一提交。自主审查基线 `b2dfd54` 到该提交只增加原审查报告与证据。锁定依赖为 TDesign Mobile Vue 1.17.2。先以原始浏览器证据核对 A01–A12，并在修复前再次复现 Tab 焦点、失败 Toast 与原生及参考双端重合后的触摸问题。[独立入口](http://127.0.0.1:5186/cdp-reference/) · [自主审查报告及原始证据](autonomous-visual-review.md) · [修订后的回归用例](../../../cdp-reference/tests/phase4.spec.ts)
 
 五项产品决策均纳入复验。允许双端重合并按首次横向意图锁定端点。独立多选页确认按钮保留不带数量的「确认」。消息和来电同步保留各自状态与提交边界。布局以 TDesign Token 分配留白。Switch 保留 45×28 原生本体与原生触达范围。

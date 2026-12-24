@@ -36,7 +36,7 @@ export const scenarioBrowserCases = {
     'upload/file-upload': 'stages an Upload file locally and commits only after confirmation',
     'upload/image-upload': 'previews a chosen image with ImageViewer and revokes its local URL on cancel',
     'upload/avatar-upload': 'commits Duration in milliseconds and stages local FilePicker and Avatar Upload changes',
-    'navigation/local-navigation': 'displays real waiting, failed, and successful operations with explicit mock release',
+    'navigation/local-navigation': 'displays real waiting, failed, and successful operations with a natural retry',
     'external-link/mock-link': 'keeps external-link demo requests within the safe local mock and captures its result',
     'share/share-mode': 'distinguishes ActionSheet selection from a command, and mock share from unavailable share',
     'swipe-cell/swipe-combinations': 'presents all four SwipeCell tones and opens equivalent keyboard actions for every registered swipe row',

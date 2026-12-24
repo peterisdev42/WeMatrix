@@ -6,9 +6,9 @@ Read the approved [Card Cell Refactor SPEC](../../docs/cdp/WeMatrix-CDP-TDesign-
 
 ## Playground
 
-Open Playground from Settings → Debug → Widget Gallery. Widget categories, Form Fields, and Shared Foundations expand in the home directory. Their rows open individual detail routes. Shared Foundations hosts Navbar, List, Cell layout, theme and locale, Skeleton, keyboard, and feedback examples. Older bookmarks redirect to the relevant detail or catalog.
+Open Playground from Settings → Debug → Widget Gallery at `/setting/debug/widgets`. The [integration phase specification](../../docs/cdp/WeMatrix-CDP-Reference-Playground-Integration-SPEC.md) defines the product review scope and compatibility routes. Widget categories, Form Fields, and Shared Foundations expand in the home directory. Their rows open individual detail routes. Shared Foundations hosts Navbar, List, Cell layout, theme and locale, Skeleton, keyboard, and feedback examples. Older bookmarks redirect to the relevant detail or catalog.
 
-[Control showcases](pages/playground/control-showcases.ts) own the ordered examples. Each group uses a native Cell Group title, and each example creates its own binding or draft. FormField examples submit through an inline native Form button. Reset remounts the current detail and aborts its pending operations. The [generated coverage report](../../docs/cdp/playground-coverage.md) records the routes, group titles, fixture IDs, and verified assertion references.
+[Control showcases](pages/playground/control-showcases.ts) own the ordered examples. Each group uses a native Cell Group title, and each example creates its own binding or draft. FormField examples submit through a native Form button. Settings workflows demonstrate the corresponding draft, popup and Navbar interactions through the same route. The former Segmented field bookmark opens the member-status view. Reset remounts the current detail and aborts its pending operations. The [generated coverage report](../../docs/cdp/playground-coverage.md) records the routes, group titles, fixture IDs, and verified assertion references.
 
 ## Public configuration
 
@@ -59,6 +59,7 @@ All forms use a native card CellGroup with native FormItem rows. Text and select
 - `npm run cdp:docs` regenerates the catalog. `npm run cdp:docs:check` verifies the generated content.
 - `npm run cdp:e2e -- cdp-playground.spec.ts --project=chromium --grep '<feature>'` runs a focused Playground group in headless Chromium. Use `cdp-settings.spec.ts` for the ordinary settings group.
 - `npm run test:e2e -- --project=chromium --grep '<feature>'` runs a focused application regression group in headless Chromium.
+- `npm run cdp:e2e -- cdp-reference --workers=4` runs the migrated workflow and layout suites. Native comparisons load only through test interception on the CDP test server.
 - `npm run cdp:accept` runs the full acceptance sequence and writes the JSON report and command logs under `artifacts/cdp/acceptance/`.
 
 Use the scoped Git evidence bundle described in the [acceptance report](../../docs/cdp/ui-composition-acceptance-report.md) to review completed runs. The existing MCR gate checks for changes to workflows and the lockfile. The original Widget geometry comparison requires its retained, verified baseline.

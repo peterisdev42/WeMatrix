@@ -7,7 +7,7 @@
 <script setup lang="ts">
 import { computed, h, onMounted, onUnmounted, useTemplateRef, watch } from 'vue'
 import { Navbar } from 'tdesign-mobile-vue'
-import { LoadingIcon } from 'tdesign-icons-vue-next'
+import CdpNavbarAction from '../components/CdpNavbarAction.vue'
 import { showToast } from '@/feedback'
 import { icons } from '@/icons'
 import { resolveValue } from '../core/values'
@@ -61,17 +61,13 @@ function rightNode() {
     const right = props.config.right
     if (!right) return null
     const name = resolveValue(right.kind === 'icon' ? right.ariaLabel : right.label)
-    return h(
-        'button',
-        {
-            type: 'button',
-            class: 'cdp-navbar-button',
-            disabled: disabled.value,
-            'aria-label': name,
-            'aria-busy': pendingRight.value,
-        },
-        pendingRight.value ? [h(LoadingIcon, { class: 'cdp-loading-icon', size: '20px', 'aria-hidden': 'true' })] : right.kind === 'icon' ? [h(icons[right.icon], { 'aria-hidden': 'true' })] : name,
-    )
+    return h(CdpNavbarAction, {
+        class: 'cdp-navbar-button',
+        label: name,
+        icon: right.kind === 'icon' ? icons[right.icon] : undefined,
+        busy: pendingRight.value,
+        disabled: disabled.value && !pendingRight.value,
+    })
 }
 
 async function action() {
@@ -88,21 +84,6 @@ async function action() {
 </script>
 
 <style scoped>
-.cdp-navbar :deep(.cdp-navbar-button) {
-    border: 0;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    min-height: 44px;
-    min-width: 44px;
-    padding: 0 8px;
-}
-.cdp-navbar :deep(.cdp-navbar-button:disabled) {
-    opacity: 0.55;
-}
-.cdp-navbar :deep(.cdp-navbar-button[aria-busy='true']) {
-    opacity: 1;
-}
 .cdp-navbar :deep(.t-navbar__content) {
     display: grid;
     grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);

@@ -1,0 +1,53 @@
+{
+  "test": "A08 ten pages retain native titled groups and token spacing at 320-en-dark-200",
+  "groups": [
+    {
+      "x": 16,
+      "width": 288,
+      "gap": 0,
+      "titleHeight": 45,
+      "bottom": 221
+    },
+    {
+      "x": 16,
+      "width": 288,
+      "gap": 0,
+      "titleHeight": 45,
+      "bottom": 438
+    }
+  ],
+  "padding": 16,
+  "bottomGap": 130,
+  "scrolls": false,
+  "overflow": 0,
+  "summary": {
+    "note": {
+      "x": 135.8125,
+      "right": 248,
+      "y": 111,
+      "width": 112.1875,
+      "height": 44,
+      "scrollWidth": 474,
+      "clientWidth": 112,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "28px",
+      "lineHeight": "44px",
+      "color": "rgba(255, 255, 255, 0.35)"
+    },
+    "description": {
+      "x": 32,
+      "right": 288,
+      "y": 161,
+      "width": 256,
+      "height": 44,
+      "scrollWidth": 256,
+      "clientWidth": 256,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "28px",
+      "lineHeight": "44px",
+      "color": "rgba(255, 255, 255, 0.55)"
+    }
+  }
+}

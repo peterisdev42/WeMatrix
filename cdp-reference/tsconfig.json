@@ -1,8 +1,0 @@
-{
-    "extends": "../tsconfig.app.json",
-    "include": ["./**/*.ts", "./**/*.vue"],
-    "exclude": ["./tests"],
-    "compilerOptions": {
-        "tsBuildInfoFile": "../node_modules/.tmp/tsconfig.cdp-reference.tsbuildinfo"
-    }
-}

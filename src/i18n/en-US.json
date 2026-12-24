@@ -1,5 +1,8 @@
 {
     "cdp": {
+        "saving": "Saving",
+        "upperBound": "Upper bound",
+        "lowerBound": "Lower bound",
         "previewImage": "Preview image",
         "copy": "Copy",
         "reveal": "Show",
@@ -25,6 +28,8 @@
         "confirm": "Confirm",
         "cancel": "Cancel",
         "showPassword": "Show password",
+        "clear": "Clear",
+        "noMatchingResults": "No matching results",
         "clearSearch": "Clear search",
         "choose": "Choose",
         "unavailable": "Unavailable",

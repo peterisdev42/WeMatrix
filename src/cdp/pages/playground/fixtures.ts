@@ -1,11 +1,12 @@
+import { workflows } from './workflow-catalog'
 import { widgetFixture } from './widget-fixtures'
 import { operationController } from './operation-controls'
 import { createStateSession, type StateSession } from './state-session'
-import { ref, shallowRef, type Ref } from 'vue'
+import { ref, type Ref } from 'vue'
 import { isFormFieldKind, isWidgetKind, widgetRegistry } from '@/cdp'
 import { directoryCategories, directoryFields, listModes, navbarModes, parentPlaygroundRoute, playgroundLocation, sharedPages, widgetTitle } from './catalog'
 import { controlDestination, fieldShowcases, widgetShowcases } from './control-showcases'
-import type { ListBlock, LocalText, PageAction, PageConfig, RemoteBlock, Scalar, SkeletonLayout, WidgetBinding, WidgetConfig, WidgetKind } from '@/cdp'
+import type { ListBlock, LocalText, NavigationTarget, PageAction, PageConfig, RemoteBlock, Scalar, SkeletonLayout, WidgetBinding, WidgetConfig, WidgetKind } from '@/cdp'
 
 const success = { ok: true } as const
 
@@ -14,6 +15,7 @@ interface FoundationEnvironment {
     session?: StateSession
     disabledCommand?: boolean
     origin?: string
+    navigate?: (target: NavigationTarget) => void | Promise<void>
 }
 
 function navigation(id: string, label: LocalText, section?: string, scenario?: string): WidgetConfig<'navigation'> {
@@ -106,7 +108,7 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
             },
         },
     }
-    const context = { message, translate, actions, lifetime: environment.lifetime, origin: environment.origin ?? 'http://localhost' }
+    const context = { message, translate, actions, lifetime: environment.lifetime, origin: environment.origin ?? 'http://localhost', navigate: environment.navigate }
     const parent = parentPlaygroundRoute(section, scenario)
     const config: PageConfig = {
         id: 'cdp-playground',
@@ -213,7 +215,7 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
                         return result
                     },
                 }
-                config.navbar.right = { kind: 'text', label: message('Reset examples'), actionId: 'reset' }
+                config.navbar.right = { kind: 'icon', icon: 'rollback', ariaLabel: message('Reset examples'), actionId: 'reset' }
             }
             blocks.push(...showcase.blocks(context))
             break
@@ -284,8 +286,7 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
                 case 'editing-binding': {
                     const writes = ref(0)
                     const switchValue = ref(true)
-                    const fail = ref(false)
-                    const label = message('Reject next write')
+                    const fail = ref(true)
                     const text = widgetFixture('text', 'runtime-text', {
                         translate,
                         async write() {
@@ -314,90 +315,39 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
                             text,
                             { ...fixture('text', 'runtime-readonly'), label: message('Read-only text'), binding: { ...widgetFixture('text', 'readonly-binding', { translate }).binding, readonly: true } },
                             { ...fixture('text', 'runtime-disabled'), label: message('Disabled input'), disabled: true, disabledReason: message('Example disabled setting') },
-                            {
-                                id: 'reject-next-write',
-                                kind: 'switch',
-                                label,
-                                binding: {
-                                    read: () => fail.value,
-                                    write: (value) => {
-                                        fail.value = value
-                                        return result
-                                    },
-                                },
-                            },
                             info('binding-write-count', message('Completed writes'), () => String(writes.value)),
                         ]),
                     )
                     break
                 }
                 case 'operation-feedback': {
-                    let finish: ((ok: boolean) => void) | undefined
-                    const running = ref(false)
-                    const started = ref(0)
-                    const completed = ref(0)
-
-                    async function wait(signal: AbortSignal, error: string) {
-                        signal.throwIfAborted()
-                        running.value = true
-                        started.value++
-                        try {
-                            const ok = await new Promise<boolean>((resolve, reject) => {
-                                const abort = () => reject(signal.reason)
-                                signal.addEventListener('abort', abort, { once: true })
-                                finish = (result) => {
-                                    signal.removeEventListener('abort', abort)
-                                    resolve(result)
-                                }
-                            })
-                            if (!ok) return { ok: false, error: translate(error) } as const
-                            completed.value++
-                            return success
-                        } finally {
-                            finish = undefined
-                            running.value = false
-                        }
-                    }
-                    actions['feedback-operation'] = { execute: ({ signal }) => wait(signal, 'Example action failed') }
-                    actions['feedback-pass'] = {
-                        available: () => running.value,
-                        execute: () => {
-                            finish?.(true)
-                            return result
+                    let refreshFailed = false
+                    let updateFailed = false
+                    actions['feedback-operation'] = {
+                        async execute({ signal }) {
+                            await delay(900, signal)
+                            if (refreshFailed) return result
+                            refreshFailed = true
+                            return { ok: false, error: translate('Example action failed') }
                         },
                     }
-                    actions['feedback-fail'] = {
-                        available: () => running.value,
-                        execute: () => {
-                            finish?.(false)
-                            return result
+                    blocks.push(group('feedback', message('Operation Feedback'), [
+                        { ...fixture('action', 'feedback-action'), label: message('Refresh devices'), actionId: 'feedback-operation' },
+                    ]))
+                    blocks.push(group('async-update', message('Async update'), [
+                        {
+                            ...fixture('text', 'feedback-text'),
+                            binding: widgetFixture('text', 'feedback-text', {
+                                translate,
+                                async write(signal) {
+                                    await delay(900, signal)
+                                    if (updateFailed) return result
+                                    updateFailed = true
+                                    return { ok: false, error: translate('Example write failed') }
+                                },
+                            }).binding,
                         },
-                    }
-                    actions['feedback-next-failure'] = {
-                        execute: () => {
-                            nextFailure.value = true
-                            return result
-                        },
-                    }
-                    const nextFailure = shallowRef(false)
-                    blocks.push(group('feedback', message('Operation Feedback'), [{ ...fixture('action', 'feedback-action'), label: message('Start mock operation'), actionId: 'feedback-operation' }, { ...fixture('action', 'feedback-success'), label: message('Resolve operation'), actionId: 'feedback-pass' }, { ...fixture('action', 'feedback-error'), label: message('Reject operation'), actionId: 'feedback-fail' }, info('operations-started', message('Started operations'), () => String(started.value)), info('operations-completed', message('Completed operations'), () => String(completed.value))]))
-                    blocks.push(
-                        group('async-update', message('Async update'), [
-                            { ...fixture('action', 'feedback-fail-update'), label: message('Reject next write'), actionId: 'feedback-next-failure' },
-                            {
-                                ...fixture('text', 'feedback-text'),
-                                binding: widgetFixture('text', 'feedback-text', {
-                                    translate,
-                                    async write(signal) {
-                                        await delay(900, signal)
-                                        if (!nextFailure.value) return result
-                                        nextFailure.value = false
-                                        return { ok: false, error: translate('Example write failed') }
-                                    },
-                                }).binding,
-                            },
-                        ]),
-                    )
+                    ]))
                     break
                 }
             }
@@ -409,7 +359,7 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
                     group(
                         id,
                         message(title),
-                        kinds.map((kind) => navigation(kind, message(widgetTitle(kind)), 'control', kind)),
+                        [...kinds.map((kind) => navigation(kind, message(widgetTitle(kind)), 'control', kind)), ...Object.entries(workflows).filter(([, workflow]) => workflow.group === id).map(([slug, workflow]) => navigation('workflow-' + slug, message(workflow.title), 'workflow', slug))],
                     ),
                 )
             }

@@ -14,7 +14,7 @@ export default defineConfig({
     outputDir: 'artifacts/cdp/e2e',
     use: { ...base.use, baseURL: `http://127.0.0.1:${port}`, headless: true, trace: 'retain-on-failure', screenshot: 'only-on-failure' },
     webServer: {
-        command: `node node_modules/vite/bin/vite.js --host 127.0.0.1 --port ${port} --strictPort`,
+        command: `node node_modules/vite/bin/vite.js --mode cdp-test --host 127.0.0.1 --port ${port} --strictPort`,
         port,
         reuseExistingServer: false,
     },

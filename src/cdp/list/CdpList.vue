@@ -1,7 +1,7 @@
 <template>
     <main ref="scroll" class="cdp-content" @scroll.passive="remember" @wheel.passive="stopRestoring" @touchstart.passive="stopRestoring" @pointerdown="stopRestoring" @keydown="stopRestoring" :aria-label="runtime.adapters.value.translate('cdp.contents')">
         <component :is="pullToRefresh ? PullDownRefresh : 'div'" class="cdp-list-container" v-bind="refreshOptions">
-            <List class="cdp-list" @scroll="onListScroll">
+            <List class="cdp-list" :class="{ 'cdp-list--playground': runtime.adapters.value.cardSpacing === 'native' }" @scroll="onListScroll">
                 <p v-if="description" class="cdp-list__description">{{ resolveValue(description) }}</p>
                 <template v-for="block in renderedBlocks" :key="block.id">
                     <CdpGroup v-if="block.kind === 'static'" :data-cdp-block="block.id">
@@ -157,5 +157,16 @@ function saved() {
 .cdp-list > :deep(.cdp-group),
 .cdp-list > :deep(.cdp-remote) {
     margin-bottom: 12px;
+}
+.cdp-list--playground {
+    padding: 0 0 var(--td-spacer-2, 16px);
+}
+.cdp-list--playground > :deep(.cdp-group),
+.cdp-list--playground > :deep(.cdp-remote) {
+    margin-block: var(--td-spacer-2, 16px) 0;
+}
+.cdp-list--playground > :deep(.cdp-group:has(> div > .t-cell-group__title)),
+.cdp-list--playground > :deep(.cdp-remote:has(.t-cell-group__title)) {
+    margin-block-start: 0;
 }
 </style>

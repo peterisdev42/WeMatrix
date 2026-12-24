@@ -1,18 +1,31 @@
 <template>
-    <CdpPage ref="cdp" :key="example.key" :config="config" :adapters="adapters" />
+    <CdpPage v-if="workflow" :config="workflowConfig" :adapters="adapters">
+        <template #workflow>
+            <component :is="workflow.view" :key="canonical.scenario" />
+        </template>
+    </CdpPage>
+    <CdpPage v-else-if="memberStatus" v-model:search-query="memberQuery" :config="memberConfig" :adapters="memberAdapters">
+        <template #leading>
+            <CdpSegmentedBar v-model="memberView" :label="translatePlayground('Member status')" :options="memberOptions" />
+        </template>
+    </CdpPage>
+    <CdpPage v-else ref="cdp" :key="example.key" :config="config" :adapters="adapters" />
 </template>
 
 <script setup lang="ts">
 import { computed, provide, ref, shallowRef, useTemplateRef, watch, watchPostEffect, onUnmounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { catalogExpansion, CdpPage, type PageAdapters } from '@/cdp'
+import { catalogExpansion, CdpPage, CdpSegmentedBar, type PageAdapters } from '@/cdp'
 import { locale, setLocale, t } from '@/i18n'
 import { showToast } from '@/feedback'
 import { useNavigation } from '@/router/navigation'
+import { memberListPage } from './member-list'
 import { playgroundPage } from './fixtures'
 import { rejectedClipboardSample } from './control-showcases'
 import { canonicalPlaygroundRoute, directoryCategories, legacyDirectoryGroup, parentPlaygroundRoute, playgroundLocation } from './catalog'
 import { createStateSession } from './state-session'
+import { findWorkflow, workflowChildQuery } from './workflow-catalog'
+import './workflows/reference.css'
 import { readPreviewTheme, setPreviewTheme } from './theme-preview'
 
 const current = useRoute()
@@ -65,6 +78,7 @@ function expand(id: string, open: boolean) {
 const routeSection = computed(() => queryValue(current.query.section))
 const routeExample = computed(() => queryValue(current.query.control) || queryValue(current.query.scenario))
 const canonical = computed(() => canonicalPlaygroundRoute(routeSection.value, routeExample.value))
+const workflow = computed(() => canonical.value.section === 'workflow' ? findWorkflow(canonical.value.scenario) : undefined)
 watch(
     () => current.fullPath,
     () => {
@@ -73,6 +87,7 @@ watch(
         if (group) expand(group, true)
         const { section, scenario } = canonical.value
         const target = playgroundLocation(section, scenario)
+        if (workflow.value) Object.assign(target.query, workflowChildQuery(workflow.value, current.query))
         if (navigation.router.resolve(target).fullPath !== current.fullPath) void navigation.router.replace(target)
     },
     { immediate: true },
@@ -118,9 +133,28 @@ const config = computed(() =>
             session: stateSession.value,
             disabledCommand,
             origin: window.location.origin,
+            navigate: (target) => adapters.navigation.navigate(target),
         },
     ),
 )
+const workflowConfig = computed(() => ({ id: canonical.value.scenario, navbar: { title: () => translatePlayground(workflow.value?.title ?? 'CDP Playground') }, blocks: [] }))
+const memberStatus = computed(() => section.value === 'control' && scenario.value === 'segmented')
+const memberView = ref<string | number>('available')
+const memberQueries = ref<Record<string, string>>({})
+const memberQuery = computed({
+    get: () => memberQueries.value[memberView.value] ?? '',
+    set: (query: string) => { memberQueries.value[memberView.value] = query },
+})
+const memberOptions = computed(() => [
+    { label: translatePlayground('Available'), value: 'available' },
+    { label: translatePlayground('Away'), value: 'away' },
+    { label: translatePlayground('Restricted'), value: 'restricted' },
+])
+const memberConfig = computed(() => memberListPage(memberView.value, translatePlayground))
+watch(memberStatus, () => {
+    memberView.value = 'available'
+    memberQueries.value = {}
+})
 const page = useTemplateRef('cdp')
 watchPostEffect(() => {
     if (example.value.section !== 'control' || example.value.scenario !== 'switch') return
@@ -133,6 +167,7 @@ function reset() {
     generation.value++
 }
 const adapters: PageAdapters = {
+    cardSpacing: 'native',
     navigation: {
         navigate: async (target) => {
             if (typeof target !== 'string' && target.name === 'widget-gallery') {
@@ -150,7 +185,7 @@ const adapters: PageAdapters = {
                     if (failure) entry?.delete(swipeStateKey)
                     return
                 }
-                if (target.query?.section === 'list' && target.query.scenario) {
+                if ((target.query?.section === 'list' || target.query?.section === 'workflow') && target.query.scenario) {
                     await navigation.router.push(target)
                     return
                 }
@@ -202,5 +237,13 @@ const adapters: PageAdapters = {
         },
         canShare: () => true,
     },
+}
+const memberAdapters: PageAdapters = {
+    cardSpacing: adapters.cardSpacing,
+    navigation: adapters.navigation,
+    browser: adapters.browser,
+    get scroll() { return adapters.scroll },
+    translate: (key) => t(key),
+    remoteEmptyMessage: (query) => query.trim() ? t('cdp.noMatchingResults') : translatePlayground('No members'),
 }
 </script>

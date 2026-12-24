@@ -3,7 +3,7 @@
         <div class="app-window" :class="{ 'keyboard-open': viewport?.keyboardOpen }" :style="viewportStyle">
             <RouterView v-slot="{ Component, route }">
                 <Transition :name="route.meta.transition || 'page-instant'" :css="route.meta.transition === 'page-forward' || route.meta.transition === 'page-back'" @before-leave="disableOutgoingPage" @leave-cancelled="enablePage">
-                    <component :is="Component" :key="`${route.meta.historyEntryId}:${route.fullPath}`" />
+                    <component :is="Component" :key="pageKey(route)" />
                 </Transition>
             </RouterView>
         </div>
@@ -12,6 +12,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, shallowRef, watchEffect } from 'vue'
+import type { RouteLocationNormalizedLoaded } from 'vue-router'
 import { useMatrixStore } from '@/stores/matrix'
 import { locale } from '@/i18n'
 import enUS from 'tdesign-mobile-vue/es/locale/en_US'
@@ -46,6 +47,12 @@ watchEffect(() => {
     style.setProperty('--app-viewport-bottom', frame ? `${frame.bottom}px` : '')
     style.setProperty('--app-popup-safe-bottom', frame?.keyboardOpen ? '0px' : '')
 })
+
+function pageKey(route: RouteLocationNormalizedLoaded) {
+    // Query-only child views (including overlays) stay inside the same draft.
+    if (route.name === 'widget-gallery' && route.query.section === 'workflow') return route.path + ':' + String(route.query.scenario)
+    return `${route.meta.historyEntryId}:${route.fullPath}`
+}
 
 function disableOutgoingPage(element: Element) {
     element.setAttribute('inert', '')

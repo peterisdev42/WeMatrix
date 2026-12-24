@@ -1,18 +1,19 @@
 <template>
     <!-- TDesign 1.17.2 always inserts a pointer-only eye in password mode. -->
-    <div v-if="kind === 'password'" class="cdp-field-input cdp-field-input--password" :class="{ 'cdp-field-input--dialog': dialog }">
+    <div v-keyboard-focus v-if="kind === 'password'" class="cdp-keyboard-focus cdp-field-input cdp-field-input--password" :class="{ 'cdp-field-input--dialog': dialog }">
         <input :id="id" :name="name" :aria-label="label" :type="revealed && canReveal ? 'text' : 'password'" :value="value" :maxlength="maxLength" :placeholder="placeholder" :disabled="disabled" :readonly="readonly" :autofocus="autofocus" @input="passwordInput" @compositionend="passwordInput" />
         <button v-if="canReveal" type="button" :aria-label="runtime.adapters.value.translate('cdp.showPassword')" :aria-pressed="revealed" @click="revealed = !revealed">
             <component :is="revealed ? icons['browse-off'] : icons.browse" aria-hidden="true" />
         </button>
     </div>
-    <Input v-else ref="native" class="cdp-field-input" :class="{ 'cdp-field-input--dialog': dialog }" :name="name" :type="kind" :inputmode="kind === 'number' ? 'decimal' : undefined" :value="value" :maxlength="maxLength" :placeholder="placeholder" :disabled="disabled" :readonly="readonly" :autofocus="autofocus" borderless @change="emit('change', $event)" />
+    <Input v-else v-keyboard-focus ref="native" class="cdp-keyboard-focus cdp-field-input" :class="{ 'cdp-field-input--dialog': dialog }" :name="name" :type="kind" :inputmode="kind === 'number' ? 'decimal' : undefined" :value="value" :maxlength="maxLength" :placeholder="placeholder" :disabled="disabled" :readonly="readonly" :autofocus="autofocus" :align="dialog ? 'left' : 'right'" borderless @change="emit('change', $event)" />
 </template>
 
 <script setup lang="ts">
 import { computed, ref, watch, watchPostEffect } from 'vue'
 import { Input } from 'tdesign-mobile-vue'
 import { icons } from '@/icons'
+import { vKeyboardFocus } from '../components/keyboard-focus'
 import { useRuntime } from '../runtime/context'
 
 const props = defineProps<{
@@ -78,7 +79,9 @@ watchPostEffect(() => {
     padding: 0;
     background: transparent;
     color: inherit;
-    font: inherit;
+    font: var(--td-font-body-large);
+    font-family: revert;
+    text-align: end;
 }
 .cdp-field-input--password button {
     background: transparent;
@@ -100,5 +103,11 @@ watchPostEffect(() => {
 }
 .cdp-field-input--dialog.cdp-field-input--password input:disabled {
     color: var(--td-text-color-disabled);
+}
+.cdp-field-input :deep(.t-input__wrap--prefix:has(> .t-input__label:only-child:empty)) {
+    display: none;
+}
+.cdp-field-input :deep(input:not(:focus)) {
+    text-overflow: ellipsis;
 }
 </style>

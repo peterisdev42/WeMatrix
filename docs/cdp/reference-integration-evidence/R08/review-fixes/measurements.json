@@ -1,0 +1,75 @@
+{
+  "test": "P1-04 and P2-04 lock a submitted wheel value and keep sibling entry usable",
+  "log": [
+    {
+      "event": "level.selected",
+      "value": "mentions",
+      "focus": "仅提及我"
+    },
+    {
+      "event": "request",
+      "id": 1,
+      "action": "level",
+      "value": "mentions",
+      "focus": "仅提及我"
+    },
+    {
+      "event": "ok",
+      "id": 1,
+      "action": "level",
+      "focus": "提醒间隔15 分钟"
+    },
+    {
+      "event": "interval.pick",
+      "value": [
+        "m30"
+      ],
+      "focus": "提醒间隔"
+    },
+    {
+      "event": "interval.confirm",
+      "value": "m30",
+      "focus": "确定"
+    },
+    {
+      "event": "request",
+      "id": 2,
+      "action": "interval",
+      "value": [
+        "m30"
+      ],
+      "focus": "确定"
+    },
+    {
+      "event": "network",
+      "id": 2,
+      "action": "interval",
+      "focus": "确定"
+    },
+    {
+      "event": "toast",
+      "value": "操作失败，请重试",
+      "focus": "确定"
+    },
+    {
+      "event": "interval.confirm",
+      "value": "m30",
+      "focus": "确定"
+    },
+    {
+      "event": "request",
+      "id": 3,
+      "action": "interval",
+      "value": [
+        "m30"
+      ],
+      "focus": "确定"
+    },
+    {
+      "event": "ok",
+      "id": 3,
+      "action": "interval",
+      "focus": "确定"
+    }
+  ]
+}

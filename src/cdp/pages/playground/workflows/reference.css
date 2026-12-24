@@ -1,0 +1,155 @@
+.reference-page {
+    --reference-section-gap: var(--td-spacer-2, 16px);
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    inset: 0;
+    padding-inline: var(--safe-left, 0px) var(--safe-right, 0px);
+    min-width: 0;
+    max-width: 760px;
+    margin-inline: auto;
+}
+.reference-page:not(:has(> .native-comparison)) {
+    container-type: inline-size;
+    font-size: var(--td-font-size-body-large, 16px);
+}
+.reference-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-block-end: calc(var(--reference-section-gap) + env(safe-area-inset-bottom, 0px));
+}
+.reference-list.native-comparison {
+    padding-block-end: env(safe-area-inset-bottom, 0px);
+}
+.reference-page .t-cell__title {
+    min-width: 0;
+}
+.reference-page .t-cell__title-text,
+.reference-page .reference-value .t-cell__note {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.reference-page .reference-value .t-cell__title {
+    flex: 0 0 auto;
+    max-width: 46%;
+}
+.reference-page .reference-value .t-cell__note {
+    align-self: center;
+    min-width: 0;
+    text-align: end;
+}
+/* The native title owns titled group spacing. The Card wrapper owns the untitled gap. */
+.reference-list:not(.native-comparison) :where(div:has(> .t-cell-group--card:first-child)) {
+    margin-block-start: var(--reference-section-gap);
+}
+.reference-search + .reference-list :where(div:has(> .t-cell-group--card:first-child)) {
+    margin-block-start: var(--td-spacer, 8px);
+}
+.reference-page .t-cell__description {
+    overflow-wrap: break-word;
+}
+.reference-page .t-form {
+    container-type: inline-size;
+    font-size: var(--td-font-size-body-large, 16px);
+}
+.reference-layer h2 {
+    margin: 0;
+    font: inherit;
+}
+.reference-dialog {
+    max-width: calc(100vw - 2 * var(--td-spacer-2, 16px));
+}
+.reference-dialog .t-cell-group--card,
+.reference-sheet .t-cell-group--card {
+    margin-inline: 0;
+}
+.reference-dialog .t-cell,
+.reference-sheet .t-cell {
+    text-align: start;
+}
+.reference-sheet {
+    padding: 0 var(--td-spacer-2, 16px) env(safe-area-inset-bottom, 0px);
+}
+.reference-sheet > section {
+    container-type: inline-size;
+    font-size: var(--td-font-size-body-large, 16px);
+    display: flex;
+    flex-direction: column;
+    max-height: calc(85dvh - env(safe-area-inset-bottom, 0px));
+}
+.reference-sheet .t-form {
+    min-height: 0;
+    overflow-y: auto;
+}
+.reference-sheet-header {
+    position: sticky;
+    top: 0;
+    display: grid;
+    grid-template-columns: 1fr minmax(0, auto) 1fr;
+    align-items: center;
+    gap: var(--td-spacer, 8px);
+    padding-block: var(--td-spacer, 8px);
+    background: var(--td-bg-color-container);
+    z-index: 1;
+    text-align: center;
+}
+.reference-sheet-header > :first-child {
+    justify-self: start;
+}
+.reference-sheet-header > :last-child {
+    justify-self: end;
+}
+.reference-sheet-header h2 {
+    overflow-wrap: anywhere;
+}
+@container (width < 13em) {
+    .reference-sheet-header {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        --td-button-medium-padding-horizontal: 4px;
+    }
+    .reference-sheet-header h2 {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+    .reference-sheet-header .t-button {
+        max-width: 100%;
+    }
+}
+.reference-sheet .t-textarea {
+    width: 100%;
+    --td-textarea-vertical-padding: 0;
+    --td-textarea-horizontal-padding: 0;
+}
+.reference-sheet textarea {
+    max-height: 48dvh;
+}
+.reference-search {
+    padding: var(--td-spacer, 8px) var(--reference-section-gap);
+    --td-search-height: max(40px, calc(var(--td-line-height-body-large, 24px) + 2px + var(--td-spacer, 8px)));
+}
+.reference-search .t-input__keyword {
+    min-width: 0;
+}
+
+:is(.reference-feedback .t-toast, .t-toast.reference-feedback) .t-toast__text {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    overflow: visible;
+}
+.reference-feedback--above .t-toast,
+.t-toast.reference-feedback--above {
+    top: calc(env(safe-area-inset-top, 0px) + var(--td-spacer, 8px)) !important;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.reference-dialog .reference-field {
+    --td-cell-horizontal-padding: 0px;
+    --td-cell-vertical-padding: var(--td-spacer, 8px);
+}
+.reference-sheet .bio-editor {
+    width: 100%;
+}

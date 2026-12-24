@@ -4,7 +4,7 @@
             <CdpSkeleton v-if="state === 'initial'" v-bind="block.skeleton" :row-kind="block.rowKind" />
             <WidgetRenderer v-for="row in visibleRows" v-else :key="row.id" :widget="row" />
         </CdpGroup>
-        <Empty v-else-if="state === 'ready'" :description="t('cdp.empty')" :icon="emptyIcon" />
+        <Empty v-else-if="state === 'ready'" :description="runtime.adapters.value.remoteEmptyMessage?.(runtime.searchQuery.value) ?? t('cdp.empty')" :icon="emptyIcon" />
         <Empty v-if="state === 'error' && !paginationFailed" :description="t('cdp.loadFailed')" :icon="errorIcon" :action="retryAction" role="alert" />
     </List>
 </template>

@@ -1,5 +1,5 @@
 <template>
-    <Search ref="native" class="cdp-search" v-model="query" :placeholder="resolveValue(config.placeholder ?? config.label)" clearable clear-trigger="always" @keydown="activateClear" />
+    <Search ref="native" v-keyboard-focus class="cdp-search cdp-keyboard-focus" v-model="query" :placeholder="resolveValue(config.placeholder ?? config.label)" clearable clear-trigger="always" @keydown="activateClear" @clear="focusSearch" />
 </template>
 
 <script setup lang="ts">
@@ -7,6 +7,7 @@ import { useTemplateRef, watchPostEffect } from 'vue'
 import { Search } from 'tdesign-mobile-vue'
 import type { PageConfig } from './core/page'
 import { resolveValue } from './core/values'
+import { vKeyboardFocus } from './components/keyboard-focus'
 import { useRuntime } from './runtime/context'
 
 const props = defineProps<{ config: NonNullable<PageConfig['search']> }>()
@@ -24,9 +25,21 @@ watchPostEffect(() => {
     clear.setAttribute('aria-label', runtime.adapters.value.translate('cdp.clearSearch'))
 })
 
+function focusSearch() {
+    const root = native.value?.$el as HTMLElement | undefined
+    root?.querySelector('input')?.focus({ preventScroll: true })
+}
+
 function activateClear(event: KeyboardEvent) {
     if (!(event.target instanceof HTMLElement) || !event.target.matches('.t-search__clear') || (event.key !== 'Enter' && event.key !== ' ')) return
     event.preventDefault()
     event.target.click()
 }
 </script>
+
+
+<style scoped>
+.cdp-search {
+    --td-search-height: max(40px, calc(var(--td-line-height-body-large, 24px) + var(--td-spacer, 8px)));
+}
+</style>

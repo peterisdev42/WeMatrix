@@ -1,0 +1,192 @@
+{
+  "test": "R01 card adjacency, copy by title, value and icon, empty value and revoked permission",
+  "dimensions": {
+    "cell": {
+      "x": 16,
+      "right": 374,
+      "y": 146,
+      "width": 358,
+      "height": 56,
+      "scrollWidth": 358,
+      "clientWidth": 358,
+      "leftPadding": 16,
+      "rightPadding": 16,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "title": {
+      "x": 32,
+      "right": 99.234375,
+      "y": 162,
+      "width": 67.234375,
+      "height": 24,
+      "scrollWidth": 67,
+      "clientWidth": 67,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "note": {
+      "x": 115.234375,
+      "right": 343.671875,
+      "y": 163,
+      "width": 228.4375,
+      "height": 22,
+      "scrollWidth": 531,
+      "clientWidth": 228,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.4)"
+    },
+    "right": {
+      "x": 347.671875,
+      "right": 358,
+      "y": 162,
+      "width": 10.328125,
+      "height": 24,
+      "scrollWidth": 10,
+      "clientWidth": 10,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    }
+  },
+  "native": {
+    "cell": {
+      "x": 16,
+      "right": 374,
+      "y": 130,
+      "width": 358,
+      "height": 56,
+      "scrollWidth": 358,
+      "clientWidth": 358,
+      "leftPadding": 16,
+      "rightPadding": 16,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "title": {
+      "x": 32,
+      "right": 99.234375,
+      "y": 146,
+      "width": 67.234375,
+      "height": 24,
+      "scrollWidth": 67,
+      "clientWidth": 67,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "note": {
+      "x": 115.234375,
+      "right": 358,
+      "y": 147,
+      "width": 242.765625,
+      "height": 22,
+      "scrollWidth": 531,
+      "clientWidth": 243,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.4)"
+    }
+  },
+  "log": [
+    {
+      "event": "request",
+      "id": 1,
+      "action": "copy",
+      "value": "@alice-with-a-long-account-identifier-for-reference-review:matrix.example.org",
+      "focus": "复制 Matrix ID @alice-with-a-long-account-identifier-for-reference-review:matrix.example.org"
+    },
+    {
+      "event": "ok",
+      "id": 1,
+      "action": "copy",
+      "focus": "复制 Matrix ID @alice-with-a-long-account-identifier-for-reference-review:matrix.example.org"
+    },
+    {
+      "event": "toast",
+      "value": "已复制 Matrix ID",
+      "focus": "复制 Matrix ID @alice-with-a-long-account-identifier-for-reference-review:matrix.example.org"
+    },
+    {
+      "event": "request",
+      "id": 2,
+      "action": "copy",
+      "value": "@alice-with-a-long-account-identifier-for-reference-review:matrix.example.org",
+      "focus": "复制 Matrix ID @alice-with-a-long-account-identifier-for-reference-review:matrix.example.org"
+    },
+    {
+      "event": "ok",
+      "id": 2,
+      "action": "copy",
+      "focus": "复制 Matrix ID @alice-with-a-long-account-identifier-for-reference-review:matrix.example.org"
+    },
+    {
+      "event": "toast",
+      "value": "已复制 Matrix ID",
+      "focus": "复制 Matrix ID @alice-with-a-long-account-identifier-for-reference-review:matrix.example.org"
+    },
+    {
+      "event": "request",
+      "id": 3,
+      "action": "copy",
+      "value": "@alice-with-a-long-account-identifier-for-reference-review:matrix.example.org",
+      "focus": "复制 Matrix ID @alice-with-a-long-account-identifier-for-reference-review:matrix.example.org"
+    },
+    {
+      "event": "ok",
+      "id": 3,
+      "action": "copy",
+      "focus": "复制 Matrix ID @alice-with-a-long-account-identifier-for-reference-review:matrix.example.org"
+    },
+    {
+      "event": "toast",
+      "value": "已复制 Matrix ID",
+      "focus": "复制 Matrix ID @alice-with-a-long-account-identifier-for-reference-review:matrix.example.org"
+    },
+    {
+      "event": "request",
+      "id": 4,
+      "action": "copy",
+      "value": "@alice-with-a-long-account-identifier-for-reference-review:matrix.example.org",
+      "focus": "复制 Matrix ID @alice-with-a-long-account-identifier-for-reference-review:matrix.example.org"
+    },
+    {
+      "event": "network",
+      "id": 4,
+      "action": "copy",
+      "focus": "复制 Matrix ID @alice-with-a-long-account-identifier-for-reference-review:matrix.example.org"
+    },
+    {
+      "event": "toast",
+      "value": "无法复制 Matrix ID",
+      "focus": "复制 Matrix ID @alice-with-a-long-account-identifier-for-reference-review:matrix.example.org"
+    },
+    {
+      "event": "request",
+      "id": 5,
+      "action": "copy",
+      "value": "@alice-with-a-long-account-identifier-for-reference-review:matrix.example.org",
+      "focus": "复制 Matrix ID @alice-with-a-long-account-identifier-for-reference-review:matrix.example.org"
+    },
+    {
+      "event": "aborted",
+      "id": 5,
+      "action": "copy",
+      "focus": "复制 Matrix ID @alice-with-a-long-account-identifier-for-reference-review:matrix.example.org"
+    }
+  ]
+}

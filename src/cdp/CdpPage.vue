@@ -1,9 +1,11 @@
 <template>
-    <div class="cdp-page" :class="{ 'cdp-page--search': config.search }" :data-cdp-page="config.id">
+    <div class="cdp-page" :class="{ 'cdp-page--search': config.search, 'cdp-page--leading': $slots.leading, 'cdp-page--workflow': $slots.workflow }" :data-cdp-page="config.id">
         <Empty v-if="validation" role="alert" :description="validation" />
+        <slot v-else-if="$slots.workflow" name="workflow" />
         <template v-else>
             <CdpNavbar :config="config.navbar" />
-            <CdpSearch v-if="config.search" v-model="runtime.searchQuery.value" :config="config.search" />
+            <slot name="leading" />
+            <CdpSearch v-if="config.search" v-model="searchQuery" :config="config.search" />
             <CdpList :blocks="config.blocks" :description="config.description" :pull-to-refresh="config.pullToRefresh" />
         </template>
         <Dialog v-if="request" :visible="true" :title="t('cdp.discardTitle')" :content="t('cdp.discardDescription')" :cancel-btn="t('cdp.keepEditing')" :confirm-btn="{ content: t('cdp.discard'), theme: 'danger' }" close-on-overlay-click @confirm="done(true)" @close="done(false)" />
@@ -23,12 +25,20 @@ import { provideRuntime } from './runtime/context'
 
 const props = defineProps<{ config: PageConfig; adapters: PageAdapters }>()
 const runtime = provideRuntime(toRef(props, 'config'), toRef(props, 'adapters'))
-watch(
-    () => props.config.id,
-    () => {
-        runtime.searchQuery.value = ''
+const managedQuery = defineModel<string>('searchQuery')
+const searchQuery = computed({
+    get: () => managedQuery.value ?? runtime.searchQuery.value,
+    set: (value: string) => {
+        if (managedQuery.value !== undefined) managedQuery.value = value
+        else runtime.searchQuery.value = value
     },
-)
+})
+watch(managedQuery, (value) => {
+    if (value !== undefined) runtime.searchQuery.value = value
+}, { immediate: true, flush: 'sync' })
+watch(() => props.config.id, () => {
+    if (managedQuery.value === undefined) runtime.searchQuery.value = ''
+})
 const t = (key: string) => props.adapters.translate(key)
 const validation = computed(() => {
     try {
@@ -72,7 +82,15 @@ onScopeDispose(() => done(false))
     padding-inline: var(--safe-left, 0px) var(--safe-right, 0px);
     background: var(--td-bg-color-page);
 }
-.cdp-page--search {
+.cdp-page--workflow {
+    display: block;
+    padding-inline: 0;
+}
+.cdp-page--search,
+.cdp-page--leading {
     grid-template-rows: auto auto minmax(0, 1fr);
+}
+.cdp-page--search.cdp-page--leading {
+    grid-template-rows: auto auto auto minmax(0, 1fr);
 }
 </style>

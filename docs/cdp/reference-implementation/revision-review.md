@@ -1,5 +1,7 @@
 # WeMatrix CDP 独立设计审查修订与复验
 
+> 历史阶段存档。文中的独立入口、服务器命令和实现路径对应本报告记录的提交。当前评审入口为 WeMatrix 设置 → 调试 → 控件展示。参阅 [集成审查记录](../reference-playground-integration-review.md)。
+
 2026-12-23 · `main e8726118e6c97333d1d1670ae04ebdd1474095d1` · TDesign Mobile Vue **1.17.2**。按原报告顺序处理 5 个 P1 和 7 个 P2。修订仅涉及独立参考实现及其测试。以下是修订方的浏览器复验结果，提交独立复审。[原审查报告](independent-design-review.md) · [独立参考入口](http://127.0.0.1:5186/cdp-reference/) · [复验用例](../../../cdp-reference/tests/review-fixes.spec.ts)
 
 ## P1 逐项复验

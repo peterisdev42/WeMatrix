@@ -14,6 +14,7 @@ import { licensingPlugin } from './scripts/licensing-vite.mts'
 
 // https://vite.dev/config/
 export default defineConfig(async ({ mode }) => ({
+    optimizeDeps: mode === 'cdp-test' ? { entries: ['index.html'] } : undefined,
     plugins: [
         vue(),
         await licensingPlugin(mode),

@@ -178,12 +178,25 @@ function key(event: KeyboardEvent) {
     outline-offset: -2px;
 }
 .cdp-cell--field :deep(.t-cell__title) {
-    flex: 0 1 40%;
+    flex: 0 1 auto;
+    max-width: 58%;
     min-width: 0;
 }
 .cdp-cell--field :deep(.t-cell__note) {
     flex: 1;
+    max-width: none;
     min-width: 0;
+}
+.cdp-cell--untitled-field :deep(.t-cell__title:empty) {
+    display: none;
+}
+.cdp-cell--untitled-field :deep(.t-cell__note) {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+    text-align: start;
 }
 .cdp-cell--danger :deep(.t-cell__title-text) {
     color: var(--td-error-color);

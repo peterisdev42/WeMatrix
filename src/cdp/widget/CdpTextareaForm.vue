@@ -1,22 +1,31 @@
 <template>
     <Form class="cdp-textarea-sheet__form" :data="{ value }" @submit="emit('submit')">
-        <FormItem name="value" :label-width="0">
-            <Textarea ref="textarea" autofocus class="cdp-textarea-sheet__input" :aria-label="label" :value="value" :maxlength="maxlength" :indicator="Boolean(maxlength)" :placeholder="placeholder" :disabled="disabled" :bordered="false" @change="emit('change', String($event))" />
-        </FormItem>
+        <CdpGroup class="cdp-textarea-sheet__card" :bordered="false">
+            <FormItem name="value" :label-width="0">
+                <Cell :bordered="false">
+            <Textarea ref="textarea" v-keyboard-focus autofocus class="cdp-textarea-sheet__input cdp-keyboard-focus" :aria-label="label" :value="value" :maxlength="maxlength" :indicator="Boolean(maxlength)" :placeholder="placeholder" :disabled="disabled" :bordered="false" @change="emit('change', String($event))" />
+                </Cell>
+            </FormItem>
+        </CdpGroup>
     </Form>
 </template>
 
 <script setup lang="ts">
 import { nextTick, onMounted, useTemplateRef } from 'vue'
-import { Form, FormItem, Textarea } from 'tdesign-mobile-vue'
+import { vKeyboardFocus } from '../components/keyboard-focus'
+import CdpGroup from '../list/CdpGroup.vue'
+import { Cell, Form, FormItem, Textarea } from 'tdesign-mobile-vue'
 
-defineProps<{ label: string; value: string; maxlength?: number; placeholder?: string; disabled?: boolean }>()
+const props = defineProps<{ label: string; value: string; maxlength?: number; placeholder?: string; disabled?: boolean }>()
 const emit = defineEmits<{ change: [value: string]; submit: [] }>()
 const textarea = useTemplateRef('textarea')
 onMounted(() => {
     void nextTick(() => {
         const root: unknown = textarea.value?.$el
-        if (root instanceof HTMLElement) root.querySelector('textarea')?.focus()
+        if (!(root instanceof HTMLElement)) return
+        const editor = root.querySelector('textarea')
+        editor?.setAttribute('aria-label', props.label)
+        editor?.focus()
     })
 })
 </script>
@@ -28,6 +37,9 @@ onMounted(() => {
     min-height: 0;
     --td-form-item-arrow-align: stretch;
 }
+.cdp-textarea-sheet__card,
+.cdp-textarea-sheet__card :deep(.t-cell-group--card),
+.cdp-textarea-sheet__card :deep(.t-cell),
 .cdp-textarea-sheet__form :deep(.t-form__item),
 .cdp-textarea-sheet__form :deep(.t-form__item-main),
 .cdp-textarea-sheet__form :deep(.t-form__item-wrap),
@@ -37,6 +49,14 @@ onMounted(() => {
     flex: 1;
     min-height: 0;
     min-width: 0;
+}
+.cdp-textarea-sheet__card :deep(.t-cell-group--card) {
+    margin-inline: 0;
+}
+.cdp-textarea-sheet__card :deep(.t-cell__left:empty),
+.cdp-textarea-sheet__card :deep(.t-cell__title:empty),
+.cdp-textarea-sheet__card :deep(.t-cell__right:empty) {
+    display: none;
 }
 .cdp-textarea-sheet__form :deep(.t-form__item) {
     padding: 0;
