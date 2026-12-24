@@ -2,12 +2,17 @@ body {
     margin: 0;
 }
 .reference-page {
+    --reference-section-gap: var(--td-spacer-2, 16px);
     display: flex;
     flex-direction: column;
     height: 100%;
     min-width: 0;
     max-width: 760px;
     margin-inline: auto;
+}
+.reference-page:not(:has(> .native-comparison)) {
+    container-type: inline-size;
+    font-size: var(--td-font-size-body-large, 16px);
 }
 .reference-nav {
     flex: none;
@@ -31,10 +36,27 @@ body {
     grid-column: 3;
     justify-content: flex-end;
 }
+.reference-nav .reference-nav-short {
+    display: none;
+}
+@container (width < 14em) {
+    .reference-nav .reference-nav-full {
+        display: none;
+    }
+    .reference-nav .reference-nav-short {
+        display: inline;
+    }
+    .reference-nav .t-navbar__right {
+        --td-button-medium-padding-horizontal: var(--td-spacer, 8px);
+    }
+}
 .reference-list {
     flex: 1;
     min-height: 0;
     overflow-y: auto;
+    padding-block-end: calc(var(--reference-section-gap) + env(safe-area-inset-bottom, 0px));
+}
+.reference-list.native-comparison {
     padding-block-end: env(safe-area-inset-bottom, 0px);
 }
 .reference-page .t-cell__title {
@@ -56,11 +78,15 @@ body {
     min-width: 0;
     text-align: end;
 }
-.reference-page .reference-card-spaced {
-    margin-block-start: var(--td-spacer-2, 16px);
+/* The native title owns titled group spacing. The Card wrapper owns the untitled gap. */
+.reference-list:not(.native-comparison) :where(div:has(> .t-cell-group--card:first-child)) {
+    margin-block-start: var(--reference-section-gap);
+}
+.reference-search + .reference-list :where(div:has(> .t-cell-group--card:first-child)) {
+    margin-block-start: var(--td-spacer, 8px);
 }
 .reference-page .t-cell__description {
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
 }
 .reference-page .t-form {
     container-type: inline-size;
@@ -110,11 +136,18 @@ input.reference-input {
     border: 0;
     background: transparent;
     color: var(--td-text-color-primary);
-    font: inherit;
+    /* TDesign Input's inner control inherits its native form-control family. */
+    font: var(--td-font-body-large);
+    font-family: revert;
     text-align: right;
 }
-input.reference-input::placeholder {
-    color: var(--td-text-color-placeholder);
+.reference-input :is(.t-input__control, .t-input__keyword):focus-visible,
+input.reference-input:focus-visible,
+.reference-search input:focus-visible,
+.reference-sheet textarea:focus-visible {
+    outline: 2px solid var(--td-brand-color);
+    outline-offset: -2px;
+    border-radius: var(--td-radius-small, 3px);
 }
 .reference-layer h2 {
     margin: 0;
@@ -188,7 +221,23 @@ input.reference-input::placeholder {
     max-height: 48dvh;
 }
 .reference-search {
-    padding: var(--td-spacer, 8px) var(--td-spacer-2, 16px);
+    padding: var(--td-spacer, 8px) var(--reference-section-gap);
+    --td-search-height: max(40px, calc(var(--td-line-height-body-large, 24px) + 2px + var(--td-spacer, 8px)));
+}
+.reference-search .t-input__keyword {
+    min-width: 0;
+}
+
+:is(.reference-feedback .t-toast, .t-toast.reference-feedback) .t-toast__text {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    overflow: visible;
+}
+.reference-feedback--above .t-toast,
+.t-toast.reference-feedback--above {
+    top: calc(env(safe-area-inset-top, 0px) + var(--td-spacer, 8px)) !important;
+    transform: translateX(-50%);
+    pointer-events: none;
 }
 
 /* Input 1.17.2 emits an empty prefix and label even when neither prop is set. */

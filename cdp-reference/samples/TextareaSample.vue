@@ -69,7 +69,7 @@ async function confirm() {
             standalone.value = next
             close()
         } else if (result !== 'aborted') {
-            feedback()
+            feedback(labels.failure, 'top')
             focus()
         }
     }
@@ -85,15 +85,15 @@ async function save() {
 
 <template>
     <main class="reference-page">
-        <ReferenceNav :inert="Boolean(layer) || asking" :title="sampleTitles[5]!" :action="labels.save" :busy="outside.pending.value" :disabled="formDraft.bio === committed" @action="save" />
+        <ReferenceNav :inert="Boolean(layer) || asking" :title="sampleTitles[5]!" :short-title="t('房间简介', 'About')" :action="labels.save" :busy="outside.pending.value" :disabled="formDraft.bio === committed" @action="save" />
         <t-list class="reference-list bio-list" :inert="Boolean(layer) || asking">
             <t-cell-group theme="card" :title="t('当前房间', 'Current room')">
-                <t-cell class="reference-value" :title="t('房间简介', 'Description')" :description="t('在编辑器中直接保存。', 'Save in editor.')" :note="summary(standalone)" arrow hover role="button" tabindex="0" @keydown="activate" @click="edit('standalone', $event.e.currentTarget)" />
+                <t-cell class="reference-value" :title="t('房间简介', 'About')" :description="t('在编辑器中直接保存。', 'Save in editor.')" :note="summary(standalone)" arrow hover role="button" tabindex="0" @keydown="activate" @click="edit('standalone', $event.e.currentTarget)" />
             </t-cell-group>
             <t-form :data="formDraft" :label-width="0" @submit="save">
                 <t-cell-group theme="card" :title="t('房间资料', 'Room profile')">
                     <t-form-item name="bio" class="reference-field" :label-width="0">
-                        <t-cell class="reference-value" :title="t('房间简介', 'Description')" :description="t('先存入草稿，再从页顶保存。', 'Draft. Save on page.')" :note="summary(formDraft.bio)" arrow hover role="button" tabindex="0" @keydown="activate" @click="edit('draft', $event.e.currentTarget)" />
+                        <t-cell class="reference-value" :title="t('房间简介', 'About')" :description="t('先存入草稿，再从页顶保存。', 'Draft. Save on page.')" :note="summary(formDraft.bio)" :arrow="!outside.pending.value" :hover="!outside.pending.value" :role="outside.pending.value ? undefined : 'button'" :tabindex="outside.pending.value ? undefined : 0" @keydown="!outside.pending.value && activate($event)" @click="edit('draft', $event.e.currentTarget)" />
                     </t-form-item>
                 </t-cell-group>
             </t-form>
@@ -129,6 +129,30 @@ async function save() {
 }
 .bio-list :deep(.t-cell__description) {
     overflow-wrap: normal;
+}
+@container (width < 14em) {
+    .bio-list :deep(.reference-value) {
+        display: grid;
+        grid-template-columns: fit-content(50%) minmax(0, 1fr) auto;
+        column-gap: var(--td-spacer-2, 16px);
+        align-items: start;
+    }
+    .bio-list :deep(.reference-value .t-cell__left:empty) {
+        display: none;
+    }
+    .bio-list :deep(.reference-value .t-cell__title) {
+        display: contents;
+    }
+    .bio-list :deep(.reference-value .t-cell__description) {
+        grid-area: 2 / 1 / 3 / -1;
+    }
+    .bio-list :deep(.reference-value .t-cell__note) {
+        grid-area: 1 / 2;
+    }
+    .bio-list :deep(.reference-value .t-cell__right) {
+        grid-area: 1 / 3;
+        margin-inline-start: 0;
+    }
 }
 .bio-editor-cell :deep(.t-cell__note) {
     width: 100%;

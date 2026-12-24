@@ -5,7 +5,7 @@ import { ChevronLeftIcon } from 'tdesign-icons-vue-next'
 import { useRouter } from 'vue-router'
 import { labels } from './text'
 
-const props = defineProps<{ title: string; action?: string; busy?: boolean; disabled?: boolean; root?: boolean; back?: () => void }>()
+const props = defineProps<{ title: string; shortTitle?: string; action?: string; busy?: boolean; disabled?: boolean; root?: boolean; back?: () => void }>()
 const emit = defineEmits<{ action: [] }>()
 const router = useRouter()
 
@@ -16,6 +16,7 @@ function back() {
 }
 
 const left = () => h(Button, { variant: 'text', shape: 'square', icon: () => h(ChevronLeftIcon), 'aria-label': labels.back, onClick: back })
+const adaptiveTitle = () => h('span', { class: 't-navbar__center-title', role: 'heading', 'aria-level': 1, 'aria-label': props.title }, [h('span', { class: 'reference-nav-full', 'aria-hidden': 'true' }, props.title), h('span', { class: 'reference-nav-short', 'aria-hidden': 'true' }, props.shortTitle)])
 const right = () =>
     h(Button, {
         variant: 'text',
@@ -29,5 +30,5 @@ const right = () =>
 </script>
 
 <template>
-    <Navbar class="reference-nav" :fixed="false" :title="title" :left="root ? undefined : left" :right="action ? right : undefined" />
+    <Navbar class="reference-nav" :fixed="false" :title="shortTitle && shortTitle !== title ? adaptiveTitle : title" :left="root ? undefined : left" :right="action ? right : undefined" />
 </template>

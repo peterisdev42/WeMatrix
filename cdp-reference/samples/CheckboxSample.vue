@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, h, nextTick, ref, watch } from 'vue'
 import { onBeforeRouteUpdate, useRoute, useRouter } from 'vue-router'
-import { Checkbox, Radio } from 'tdesign-mobile-vue'
+import { Checkbox, Loading, Radio } from 'tdesign-mobile-vue'
 import DiscardDialog from '../DiscardDialog.vue'
 import ReferenceNav from '../ReferenceNav.vue'
 import { feedback, record, useRequest } from '../adapter'
@@ -15,7 +15,25 @@ const notifications = ref(false)
 const editingDevices = computed(() => route.query.edit === 'devices')
 const savedDevices = ref(true)
 const deviceDraft = ref(savedDevices.value)
-const deviceTitle = t('设备通知偏好', 'Device alerts')
+const deviceTitle = t('来电通知偏好', 'Call alerts')
+const vSearchControls = {
+    mounted: nameSearchControls,
+    updated: nameSearchControls,
+}
+function nameSearchControls(root: HTMLElement) {
+    const clear = root.querySelector<HTMLElement>('.t-search__clear')
+    const input = root.querySelector('input')
+    input?.setAttribute('aria-label', t('搜索成员', 'Find people'))
+    if (!clear) return
+    clear.tabIndex = 0
+    clear.setAttribute('role', 'button')
+    clear.setAttribute('aria-label', t('清除搜索', 'Clear search'))
+    clear.onkeydown = activate
+}
+function focusSearch() {
+    document.querySelector<HTMLElement>('.reference-search input')?.focus({ preventScroll: true })
+}
+const callsLabel = t('同步来电通知', 'Sync call alerts')
 const deviceDirty = () => editingDevices.value && deviceDraft.value !== savedDevices.value
 const savedMulti = ref(['alice'])
 const savedSingle = ref('alice')
@@ -28,7 +46,7 @@ const { asking, discard } = useDraftLeave(
     () => editingDevices.value && request.pending.value,
     (to, from) => from.query.edit === 'devices' && to.query.edit !== 'devices',
 )
-const notifyLabel = t('同时通知其他设备', 'Notify other devices')
+const notifyLabel = t('同步消息通知', 'Sync message alerts')
 const multiTitle = t('通知成员', 'Notify members')
 const singleTitle = t('默认联系人', 'Default contact')
 const visiblePeople = computed(() => people.filter((person) => (person.label + ' ' + person.description).toLowerCase().includes(search.value.trim().toLowerCase())))
@@ -37,6 +55,7 @@ const tabRadio = computed(() => availablePeople.value.find((person) => selected.
 const personName = (id: string) => people.find((person) => person.id === id)?.label
 const summary = computed(() => savedMulti.value.map(personName).join(t('、', ', ')) || t('请选择', 'Choose contacts'))
 let opener: 'multi' | 'single' | undefined
+const busyIndicator = () => h(Loading, { size: '24px', 'aria-hidden': true })
 const indicator =
     (checked: boolean, disabled = false, radio = false) =>
     () => {
@@ -144,15 +163,15 @@ async function confirm() {
 
 <template>
     <main class="reference-page">
-        <ReferenceNav :inert="asking" :title="editingDevices ? deviceTitle : mode === 'multi' ? multiTitle : mode === 'single' ? singleTitle : sampleTitles[8]!" :action="editingDevices ? labels.save : mode ? labels.confirm : undefined" :disabled="editingDevices && !deviceDirty()" :busy="request.pending.value" :back="back" @action="confirm" />
+        <ReferenceNav :inert="asking" :title="editingDevices ? deviceTitle : mode === 'multi' ? multiTitle : mode === 'single' ? singleTitle : sampleTitles[8]!" :short-title="editingDevices ? t('来电通知偏好', 'Calls') : mode === 'multi' ? t('通知成员', 'People') : mode ? t('默认联系人', 'Person') : t('通知对象', 'Recipients')" :action="editingDevices ? labels.save : mode ? t('确认', 'Confirm') : undefined" :disabled="editingDevices && !deviceDirty()" :busy="request.pending.value" :back="back" @action="confirm" />
         <div v-if="mode" class="reference-search">
-            <t-search v-model="search" :placeholder="t('搜索成员', 'Search members')" />
+            <t-search v-model="search" v-search-controls clear-trigger="always" :placeholder="t('搜索成员', 'Find people')" @clear="focusSearch" />
         </div>
         <t-list class="reference-list" :inert="asking">
             <t-form v-if="editingDevices" :data="{ notifyOtherDevices: deviceDraft }" :label-width="0" @submit="saveDevices">
                 <t-cell-group theme="card">
                     <t-form-item name="notifyOtherDevices" class="reference-field" :label-width="0">
-                        <t-cell :title="notifyLabel" :right-icon="indicator(deviceDraft, request.pending.value)" align="middle" role="checkbox" :aria-checked="deviceDraft" :aria-disabled="request.pending.value" :hover="!request.pending.value" tabindex="0" @click="!request.pending.value && (deviceDraft = !deviceDraft)" @keydown="activate" />
+                        <t-cell :title="callsLabel" :right-icon="indicator(deviceDraft, request.pending.value)" align="middle" role="checkbox" :aria-checked="deviceDraft" :aria-disabled="request.pending.value" :hover="!request.pending.value" tabindex="0" @click="!request.pending.value && (deviceDraft = !deviceDraft)" @keydown="activate" />
                     </t-form-item>
                 </t-cell-group>
             </t-form>
@@ -166,11 +185,11 @@ async function confirm() {
             </template>
             <template v-else>
                 <t-cell-group theme="card">
-                    <t-cell :title="notifyLabel" :description="t('将提醒同步到已登录的设备。', 'Sync alerts to signed-in devices.')" :right-icon="indicator(notifications)" align="middle" hover role="checkbox" :aria-checked="notifications" :aria-busy="inline.pending.value" tabindex="0" @click="toggle" @keydown="activate" />
+                    <t-cell :title="notifyLabel" :description="t('将消息通知同步到已登录的设备。', 'Sync message alerts to signed-in devices.')" :right-icon="inline.pending.value ? busyIndicator : indicator(notifications)" align="middle" :hover="!inline.pending.value" role="checkbox" :aria-checked="notifications" :aria-busy="inline.pending.value" :aria-disabled="inline.pending.value" tabindex="0" @click="toggle" @keydown="activate" />
                     <t-cell class="reference-value" :title="multiTitle" :note="summary" arrow hover role="button" tabindex="0" data-choice-entry="multi" @click="open('multi')" @keydown="activate" />
                     <t-cell class="reference-value" :title="singleTitle" :note="personName(savedSingle)" arrow hover role="button" tabindex="0" data-choice-entry="single" @click="open('single')" @keydown="activate" />
                 </t-cell-group>
-                <t-cell-group theme="card" class="reference-card-spaced">
+                <t-cell-group theme="card">
                     <t-cell :title="deviceTitle" :note="savedDevices ? labels.selected : labels.unselected" arrow hover role="button" tabindex="0" data-device-entry @click="openDevices" @keydown="activate" />
                 </t-cell-group>
             </template>

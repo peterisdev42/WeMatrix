@@ -31,7 +31,7 @@ export function fixture<T>(event: string, handler: (value: T) => void) {
 
 export function feedback(message = labels.failure, placement: 'top' | 'middle' | 'bottom' = 'middle') {
     record('toast', message)
-    Toast({ message, placement, duration: 2200 })
+    Toast({ message, placement, duration: 2200, className: placement === 'top' ? 'reference-feedback reference-feedback--above' : 'reference-feedback' })
 }
 
 export function useRequest() {

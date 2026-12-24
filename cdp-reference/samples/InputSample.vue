@@ -14,7 +14,7 @@ const limit = useFieldError(form, 'limit', () => limitError(draft.limit))
 
 <template>
     <main class="reference-page">
-        <ReferenceNav :title="sampleTitles[2]!" />
+        <ReferenceNav :title="sampleTitles[2]!" :short-title="t('注册资料', 'Sign-up')" />
         <t-list class="reference-list">
             <t-form ref="form" :data="draft" :label-width="0" show-error-message>
                 <t-cell-group theme="card">

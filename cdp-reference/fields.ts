@@ -1,11 +1,11 @@
-import { ref, type Directive, type Ref } from 'vue'
+import { nextTick, ref, type Directive, type Ref } from 'vue'
 import type { FormInstanceFunctions, FormRule } from 'tdesign-mobile-vue'
 import { labels, t } from './text'
 
 type NativeField = { label: string; error?: string; errorId?: string; inputId?: string; required?: boolean }
 
 function nameInput(root: HTMLElement, { value }: { value: NativeField }) {
-    const input = root.querySelector('input, textarea')
+    const input = root.matches('input, textarea') ? root : root.querySelector('input, textarea')
     if (!input) return
     input.setAttribute('aria-label', value.label)
     if (value.inputId) input.id = value.inputId
@@ -13,12 +13,14 @@ function nameInput(root: HTMLElement, { value }: { value: NativeField }) {
     if (value.error && value.errorId) {
         input.setAttribute('aria-invalid', 'true')
         input.setAttribute('aria-describedby', value.errorId)
-        const item = root.closest('.t-form__item')
-        const error = item?.querySelector('.t-form__item-extra')
-        if (error) {
-            error.id = value.errorId
-            error.setAttribute('aria-live', 'polite')
-        }
+        void nextTick(() => {
+            if (input.getAttribute('aria-describedby') !== value.errorId) return
+            const error = root.closest('.t-form__item')?.querySelector('.t-form__item-extra')
+            if (error) {
+                error.id = value.errorId!
+                error.setAttribute('aria-live', 'polite')
+            }
+        })
     } else {
         input.removeAttribute('aria-invalid')
         input.removeAttribute('aria-describedby')

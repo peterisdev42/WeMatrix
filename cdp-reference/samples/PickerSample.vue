@@ -53,7 +53,7 @@ async function confirm(next: string) {
 
 <template>
     <main class="reference-page">
-        <ReferenceNav :inert="Boolean(layer)" :title="sampleTitles[7]!" />
+        <ReferenceNav :inert="Boolean(layer)" :title="sampleTitles[7]!" :short-title="t('提醒偏好', 'Reminders')" />
         <t-list class="reference-list" :inert="Boolean(layer)">
             <t-cell-group theme="card" class="preference-summary">
                 <t-cell class="reference-value" :title="t('通知级别', 'Alert level')" :note="levels.find((item) => item.value === level)?.label" :arrow="!levelRequest.pending.value" :right-icon="levelRequest.pending.value ? levelLoading : undefined" :hover="!levelRequest.pending.value" role="button" tabindex="0" :aria-busy="levelRequest.pending.value" :aria-disabled="levelRequest.pending.value" @keydown="activate" @click="!levelRequest.pending.value && open('level', $event.e.currentTarget)" />

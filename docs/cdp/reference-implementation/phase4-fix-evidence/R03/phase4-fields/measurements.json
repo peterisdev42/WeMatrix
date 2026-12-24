@@ -1,0 +1,283 @@
+{
+  "test": "A01 A06 A07 Input matches native typography, shows keyboard focus and spends space on actual labels",
+  "native": {
+    "value": {
+      "family": "Arial",
+      "size": "16px",
+      "weight": "400",
+      "line": "24px",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "opacity": "1",
+      "tracking": "normal"
+    },
+    "placeholder": {
+      "family": "Arial",
+      "size": "16px",
+      "weight": "400",
+      "line": "normal",
+      "color": "rgb(117, 117, 117)",
+      "opacity": "1",
+      "tracking": "normal"
+    }
+  },
+  "focus": [
+    {
+      "ring": "2px solid rgb(0, 82, 217)",
+      "visible": true
+    },
+    {
+      "ring": "2px solid rgb(0, 82, 217)",
+      "visible": true
+    },
+    {
+      "ring": "2px solid rgb(0, 82, 217)",
+      "visible": true
+    },
+    {
+      "ring": "2px solid rgb(0, 82, 217)",
+      "visible": true
+    },
+    {
+      "ring": "2px solid rgb(0, 82, 217)",
+      "visible": true
+    }
+  ],
+  "labels": [
+    {
+      "name": "名",
+      "row": {
+        "x": 16,
+        "right": 374,
+        "y": 64,
+        "width": 358,
+        "height": 60,
+        "scrollWidth": 358,
+        "clientWidth": 358,
+        "leftPadding": 16,
+        "rightPadding": 16,
+        "font": "16px",
+        "lineHeight": "normal",
+        "color": "rgba(0, 0, 0, 0.9)"
+      },
+      "title": {
+        "x": 32,
+        "right": 59.75,
+        "y": 82,
+        "width": 27.75,
+        "height": 24,
+        "scrollWidth": 28,
+        "clientWidth": 28,
+        "leftPadding": 0,
+        "rightPadding": 0,
+        "font": "16px",
+        "lineHeight": "24px",
+        "color": "rgba(0, 0, 0, 0.9)"
+      },
+      "label": {
+        "x": 32,
+        "right": 48,
+        "y": 82,
+        "width": 16,
+        "height": 24,
+        "scrollWidth": 16,
+        "clientWidth": 16,
+        "leftPadding": 0,
+        "rightPadding": 0,
+        "font": "16px",
+        "lineHeight": "24px",
+        "color": "rgba(0, 0, 0, 0.9)"
+      },
+      "input": {
+        "x": 75.75,
+        "right": 358,
+        "y": 72,
+        "width": 282.25,
+        "height": 44,
+        "scrollWidth": 282,
+        "clientWidth": 282,
+        "leftPadding": 0,
+        "rightPadding": 0,
+        "font": "16px",
+        "lineHeight": "24px",
+        "color": "rgba(0, 0, 0, 0.9)"
+      }
+    },
+    {
+      "name": "昵称",
+      "row": {
+        "x": 16,
+        "right": 374,
+        "y": 64,
+        "width": 358,
+        "height": 60,
+        "scrollWidth": 358,
+        "clientWidth": 358,
+        "leftPadding": 16,
+        "rightPadding": 16,
+        "font": "16px",
+        "lineHeight": "normal",
+        "color": "rgba(0, 0, 0, 0.9)"
+      },
+      "title": {
+        "x": 32,
+        "right": 75.75,
+        "y": 82,
+        "width": 43.75,
+        "height": 24,
+        "scrollWidth": 44,
+        "clientWidth": 44,
+        "leftPadding": 0,
+        "rightPadding": 0,
+        "font": "16px",
+        "lineHeight": "24px",
+        "color": "rgba(0, 0, 0, 0.9)"
+      },
+      "label": {
+        "x": 32,
+        "right": 64,
+        "y": 82,
+        "width": 32,
+        "height": 24,
+        "scrollWidth": 32,
+        "clientWidth": 32,
+        "leftPadding": 0,
+        "rightPadding": 0,
+        "font": "16px",
+        "lineHeight": "24px",
+        "color": "rgba(0, 0, 0, 0.9)"
+      },
+      "input": {
+        "x": 91.75,
+        "right": 358,
+        "y": 72,
+        "width": 266.25,
+        "height": 44,
+        "scrollWidth": 266,
+        "clientWidth": 266,
+        "leftPadding": 0,
+        "rightPadding": 0,
+        "font": "16px",
+        "lineHeight": "24px",
+        "color": "rgba(0, 0, 0, 0.9)"
+      }
+    },
+    {
+      "name": "服务器地址",
+      "row": {
+        "x": 16,
+        "right": 374,
+        "y": 64,
+        "width": 358,
+        "height": 60,
+        "scrollWidth": 358,
+        "clientWidth": 358,
+        "leftPadding": 16,
+        "rightPadding": 16,
+        "font": "16px",
+        "lineHeight": "normal",
+        "color": "rgba(0, 0, 0, 0.9)"
+      },
+      "title": {
+        "x": 32,
+        "right": 123.75,
+        "y": 82,
+        "width": 91.75,
+        "height": 24,
+        "scrollWidth": 92,
+        "clientWidth": 92,
+        "leftPadding": 0,
+        "rightPadding": 0,
+        "font": "16px",
+        "lineHeight": "24px",
+        "color": "rgba(0, 0, 0, 0.9)"
+      },
+      "label": {
+        "x": 32,
+        "right": 112,
+        "y": 82,
+        "width": 80,
+        "height": 24,
+        "scrollWidth": 80,
+        "clientWidth": 80,
+        "leftPadding": 0,
+        "rightPadding": 0,
+        "font": "16px",
+        "lineHeight": "24px",
+        "color": "rgba(0, 0, 0, 0.9)"
+      },
+      "input": {
+        "x": 139.75,
+        "right": 358,
+        "y": 72,
+        "width": 218.25,
+        "height": 44,
+        "scrollWidth": 218,
+        "clientWidth": 218,
+        "leftPadding": 0,
+        "rightPadding": 0,
+        "font": "16px",
+        "lineHeight": "24px",
+        "color": "rgba(0, 0, 0, 0.9)"
+      }
+    },
+    {
+      "name": "A very long English server address label",
+      "row": {
+        "x": 16,
+        "right": 374,
+        "y": 64,
+        "width": 358,
+        "height": 60,
+        "scrollWidth": 358,
+        "clientWidth": 358,
+        "leftPadding": 16,
+        "rightPadding": 16,
+        "font": "16px",
+        "lineHeight": "normal",
+        "color": "rgba(0, 0, 0, 0.9)"
+      },
+      "title": {
+        "x": 32,
+        "right": 221.078125,
+        "y": 82,
+        "width": 189.078125,
+        "height": 24,
+        "scrollWidth": 189,
+        "clientWidth": 189,
+        "leftPadding": 0,
+        "rightPadding": 0,
+        "font": "16px",
+        "lineHeight": "24px",
+        "color": "rgba(0, 0, 0, 0.9)"
+      },
+      "label": {
+        "x": 32,
+        "right": 209.328125,
+        "y": 82,
+        "width": 177.328125,
+        "height": 24,
+        "scrollWidth": 296,
+        "clientWidth": 177,
+        "leftPadding": 0,
+        "rightPadding": 0,
+        "font": "16px",
+        "lineHeight": "24px",
+        "color": "rgba(0, 0, 0, 0.9)"
+      },
+      "input": {
+        "x": 237.078125,
+        "right": 358,
+        "y": 72,
+        "width": 120.921875,
+        "height": 44,
+        "scrollWidth": 121,
+        "clientWidth": 121,
+        "leftPadding": 0,
+        "rightPadding": 0,
+        "font": "16px",
+        "lineHeight": "24px",
+        "color": "rgba(0, 0, 0, 0.9)"
+      }
+    }
+  ]
+}

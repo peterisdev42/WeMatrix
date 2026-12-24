@@ -47,7 +47,7 @@ function blurred() {
     emit('blur')
 }
 function keydown(event: KeyboardEvent) {
-    if (event.key === 'Enter') {
+    if (event.key === 'Enter' && event.target === editor()) {
         event.preventDefault()
         if (!event.isComposing && !composing && event.keyCode !== 229) emit('confirm')
     }
@@ -65,7 +65,7 @@ defineExpose({
     },
 })
 const inputId = useId()
-const fieldLabel = () => h('label', { for: inputId }, [h('span', { class: 'field-label-full' }, props.label), props.compactLabel ? h('span', { class: 'field-label-compact' }, props.compactLabel) : null])
+const fieldLabel = () => h('label', { for: inputId }, props.compactLabel ? [h('span', { class: 'field-label-full' }, props.label), h('span', { class: 'field-label-compact' }, props.compactLabel)] : props.label)
 const errorId = props.name + '-error'
 const clearIcon = () =>
     h(Button, {
@@ -97,11 +97,11 @@ const renderInput = () =>
 </script>
 
 <template>
-    <div ref="root" class="reference-field-row" :class="{ 'field-with-title': !untitled, 'field-compact-label': compactLabel }" @keydown="keydown" @compositionstart="compositionStart" @compositionend="compositionEnd">
+    <div ref="root" class="reference-field-row" :class="{ 'field-with-title': !untitled }" @keydown="keydown" @compositionstart="compositionStart" @compositionend="compositionEnd">
         <t-form-item :name="name" :rules="rules" class="reference-field" :label-width="0" :required-mark="false">
             <t-cell :title="untitled ? undefined : fieldLabel" :description="description" :required="required && !untitled" :bordered="!last && !error" :note="kind ? undefined : renderInput" class="reference-input-cell">
                 <template v-if="kind" #default>
-                    <input v-model="value" :id="inputId" :name="name" :type="kind === 'password' ? 'password' : 'text'" :inputmode="kind === 'number' ? 'numeric' : undefined" :autocomplete="kind === 'password' ? 'new-password' : 'off'" class="reference-input" :placeholder="placeholder" :readonly="readonly" :aria-label="label" :aria-required="required" :aria-invalid="error ? true : undefined" :aria-describedby="error ? errorId : undefined" @input="changed" @blur="blurred" />
+                    <input v-model="value" :id="inputId" :name="name" :type="kind === 'password' ? 'password' : 'text'" :inputmode="kind === 'number' ? 'numeric' : undefined" :autocomplete="kind === 'password' ? 'new-password' : 'off'" v-field-name="{ label, error, errorId, inputId, required }" class="reference-input" :placeholder="placeholder" :readonly="readonly" @input="changed" @blur="blurred" />
                 </template>
             </t-cell>
         </t-form-item>
@@ -109,27 +109,44 @@ const renderInput = () =>
 </template>
 
 <style scoped>
-.reference-field-row {
-    --field-title-fraction: 0.4;
-}
 .reference-input-cell :deep(.t-cell__note) {
     display: flex;
-    flex: 1 1 50%;
+    flex: 1 1 0;
     min-width: 0;
     max-width: none;
     align-items: center;
 }
-.reference-input-cell :deep(.t-cell__title) {
-    flex: 0 0 calc(var(--field-title-fraction) * 100%);
+.field-with-title :deep(.t-cell__left:empty) {
+    display: none;
 }
-.reference-input-cell :deep(.t-cell__title + .t-cell__note) {
-    margin-inline-start: 0;
+.field-with-title :deep(.t-cell__title) {
+    display: contents;
 }
-.field-with-title :deep(.t-form__item-tips) {
-    --cell-inset: var(--td-cell-horizontal-padding, 16px);
-    padding-inline-start: calc((100% - 2 * var(--cell-inset)) * var(--field-title-fraction) + var(--cell-inset) + var(--td-spacer-2, 16px));
+.field-with-title :deep(.t-cell__title-text) {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: baseline;
+    min-width: 0;
+}
+.field-with-title :deep(.t-cell__note) {
+    grid-area: 1 / 2;
+}
+.field-with-title :deep(label) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.field-with-title :deep(.t-cell--required) {
+    flex: none;
+}
+.field-with-title :deep(.t-form__item-extra) {
+    overflow-wrap: break-word;
 }
 .field-with-title :deep(.t-cell) {
+    display: grid;
+    grid-template-columns: fit-content(58%) minmax(0, 1fr);
+    column-gap: var(--td-spacer-2, 16px);
     align-items: center;
     --td-cell-vertical-padding: var(--td-spacer, 8px);
 }
@@ -142,26 +159,21 @@ const renderInput = () =>
     min-width: 44px;
 }
 .reference-input-cell :deep(.t-cell__description) {
-    overflow-wrap: normal;
+    grid-area: 2 / 1 / 3 / -1;
+    overflow-wrap: break-word;
 }
 .field-with-title :deep(label) {
     cursor: text;
 }
-.field-with-title :deep(.field-label-compact) {
+:deep(.field-label-compact) {
     display: none;
 }
 @container (width < 13em) {
-    .field-with-title {
-        --field-title-fraction: 0.58;
-    }
-    .field-compact-label :deep(.field-label-full) {
+    :deep(.field-label-full) {
         display: none;
     }
-    .field-compact-label :deep(.field-label-compact) {
+    :deep(.field-label-compact) {
         display: inline;
-    }
-    .field-with-title :deep(.t-cell__title-text) {
-        white-space: normal;
     }
 }
 </style>

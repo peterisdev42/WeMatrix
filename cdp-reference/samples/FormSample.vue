@@ -88,7 +88,7 @@ async function submit() {
 
 <template>
     <main class="reference-page">
-        <ReferenceNav :inert="Boolean(layer) || asking" :title="created || sampleTitles[4]!" :action="created ? undefined : labels.create" :busy="pending" :back="back" @action="submit" />
+        <ReferenceNav :inert="Boolean(layer) || asking" :title="created || sampleTitles[4]!" :short-title="created ? undefined : t('创建房间', 'Room')" :action="created ? undefined : labels.create" :busy="pending" :back="back" @action="submit" />
         <t-list class="reference-list" :inert="Boolean(layer) || asking">
             <t-cell-group v-if="created" theme="card">
                 <t-cell :title="t('房间已创建', 'Room created')" />
@@ -103,7 +103,7 @@ async function submit() {
                         <t-cell :title="labels.reminders" :right-icon="notifySwitch" align="middle" />
                     </t-form-item>
                     <t-form-item name="interval" class="reference-field" :label-width="0">
-                        <t-cell class="reference-value" :title="t('提醒间隔', 'Reminder interval')" :note="intervals.find((option) => option.value === draft.interval)?.label" arrow hover role="button" tabindex="0" @keydown="activate" @click="!pending && open('interval', $event.e.currentTarget)" />
+                        <t-cell class="reference-value" :title="t('提醒间隔', 'Reminder interval')" :note="intervals.find((option) => option.value === draft.interval)?.label" :arrow="!pending" :hover="!pending" :role="pending ? undefined : 'button'" :tabindex="pending ? undefined : 0" @keydown="!pending && activate($event)" @click="!pending && open('interval', $event.e.currentTarget)" />
                     </t-form-item>
                 </t-cell-group>
             </t-form>

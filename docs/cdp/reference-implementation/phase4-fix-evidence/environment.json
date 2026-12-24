@@ -1,0 +1,41 @@
+{
+  "baseline": "57adfaa2332bd874794b78226dfd3664b95489fe",
+  "node": "v26.15.1",
+  "playwright": "1.65.1",
+  "tdesignMobileVue": "1.17.2",
+  "browser": "159.0.8154.6",
+  "browserMode": "Chromium mobile emulation, 1\u00d7 DPR",
+  "viewports": [
+    [
+      390,
+      844,
+      "zh-light"
+    ],
+    [
+      320,
+      568,
+      "zh-light"
+    ],
+    [
+      430,
+      932,
+      "zh-dark"
+    ],
+    [
+      320,
+      568,
+      "en-dark-200% design tokens"
+    ]
+  ],
+  "tests": {
+    "total": 36,
+    "passed": 36,
+    "failed": 0,
+    "skipped": 0
+  },
+  "capture": {
+    "pngs": 80,
+    "contactSheets": 8,
+    "measurementFiles": 58
+  }
+}

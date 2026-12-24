@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, h, ref } from 'vue'
-import { Avatar } from 'tdesign-mobile-vue'
+import { Avatar, Loading } from 'tdesign-mobile-vue'
 import { CopyIcon } from 'tdesign-icons-vue-next'
 import ReferenceNav from '../ReferenceNav.vue'
 import { activate } from '../navigation'
@@ -26,6 +26,7 @@ fixture<{ src?: string; online?: boolean }>('avatar', (value) => {
     online.value = Boolean(value.online)
 })
 const copyIcon = () => h(CopyIcon, { 'aria-hidden': 'true' })
+const copyLoading = () => h(Loading, { size: '24px', 'aria-hidden': true })
 const avatar = () =>
     h(
         Avatar,
@@ -64,8 +65,8 @@ async function copy() {
         <ReferenceNav :title="sampleTitles[0]!" />
         <t-list class="reference-list">
             <t-cell-group theme="card">
-                <t-cell class="reference-value" :title="t('账户 ID', 'Account ID')" :description="t('用于识别当前账户。', 'Identifies this account.')" :note="account || undefined" />
-                <t-cell class="reference-value" title="Matrix ID" :note="id || undefined" :right-icon="copyable ? copyIcon : undefined" :hover="copyable" :role="copyable ? 'button' : undefined" :tabindex="copyable ? 0 : undefined" :aria-label="copyable ? t('复制 Matrix ID ', 'Copy Matrix ID ') + id : undefined" @click="copy" @keydown="copyable && activate($event)" />
+                <t-cell class="reference-value" :title="t('账户 ID', 'Account ID')" :description="t('用于识别账户。', 'Account identifier')" :note="account || undefined" />
+                <t-cell class="reference-value" title="Matrix ID" :note="id || undefined" :right-icon="pending ? copyLoading : copyable ? copyIcon : undefined" :hover="copyable && !pending" :aria-busy="pending" :aria-disabled="copyable && pending" :role="copyable ? 'button' : undefined" :tabindex="copyable ? 0 : undefined" :aria-label="copyable ? t('复制 Matrix ID ', 'Copy Matrix ID ') + id : undefined" @click="copy" @keydown="copyable && activate($event)" />
                 <t-cell class="avatar-row" :title="t('账户头像', 'Account avatar')" :note="avatarNote" align="middle" />
             </t-cell-group>
         </t-list>

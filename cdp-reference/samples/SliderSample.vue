@@ -61,7 +61,7 @@ async function save() {
 <template>
     <main class="reference-page">
         <ReferenceNav v-if="route.query.edit" :inert="asking" :title="presetTitle" :action="labels.save" :busy="pending" @action="save" />
-        <ReferenceNav v-else :inert="asking" :title="sampleTitles[3]!" />
+        <ReferenceNav v-else :inert="asking" :title="sampleTitles[3]!" :short-title="t('音量与提醒', 'Volume')" />
         <t-list class="reference-list" :inert="asking">
             <t-form v-if="route.query.edit" ref="form" :data="preset" show-error-message :label-width="0" @submit="save">
                 <t-cell-group theme="card">
@@ -80,7 +80,7 @@ async function save() {
                     <SliderRow :title="labels.volume" :initial="current.volume" :description="labels.volumeHelp" action="volume" @commit="current.volume = Number($event)" />
                     <SliderRow :title="labels.range" :initial="current.range" action="range" @commit="current.range = $event as number[]" />
                 </t-cell-group>
-                <t-cell-group theme="card" class="reference-card-spaced">
+                <t-cell-group theme="card">
                     <t-cell :title="presetTitle" :note="saved.volume + '%'" arrow hover role="button" tabindex="0" @click="edit" @keydown="activate" />
                 </t-cell-group>
             </div>

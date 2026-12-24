@@ -9,6 +9,7 @@ const props = defineProps<{
     content?: string
     cancelBtn?: TdDialogProps['cancelBtn']
     confirmBtn: TdDialogProps['confirmBtn']
+    buttonLayout?: TdDialogProps['buttonLayout']
     busy?: boolean
 }>()
 const emit = defineEmits<{ cancel: []; confirm: [] }>()
@@ -59,5 +60,5 @@ watch(
 </script>
 
 <template>
-    <t-dialog :visible="visible" class="reference-layer reference-dialog" :title="titleNode" :content="content" :cancel-btn="cancelBtn" :confirm-btn="confirmBtn" destroy-on-close @cancel="!busy && emit('cancel')" @confirm="!busy && emit('confirm')" />
+    <t-dialog :visible="visible" class="reference-layer reference-dialog" :title="titleNode" :content="content" :cancel-btn="cancelBtn" :confirm-btn="confirmBtn" :button-layout="buttonLayout" destroy-on-close @cancel="!busy && emit('cancel')" @confirm="!busy && emit('confirm')" />
 </template>

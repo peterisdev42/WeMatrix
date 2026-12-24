@@ -6,7 +6,7 @@ import { labels, sampleTitles, t } from '../text'
 
 <template>
     <main class="reference-page">
-        <ReferenceNav :title="sampleTitles[6]!" />
+        <ReferenceNav :title="sampleTitles[6]!" :short-title="t('通知设置', 'Alerts')" />
         <t-list class="reference-list">
             <t-cell-group theme="card" :title="t('常规', 'General')">
                 <SwitchRow :title="labels.reminders" :initial="true" :group="t('常规', 'General')" action="general-alerts" />

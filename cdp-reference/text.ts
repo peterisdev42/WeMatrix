@@ -23,7 +23,7 @@ export const labels = {
     volume: t('媒体音量', 'Media volume'),
     volumeHelp: t('调整媒体播放时的音量。', 'Adjust the volume during media playback.'),
     range: t('提醒范围', 'Alert range'),
-    failure: t('操作失败，请重试', 'Something went wrong. Try again'),
+    failure: t('操作失败，请重试', 'Failed. Try again.'),
     selected: t('已开启', 'On'),
     unselected: t('已关闭', 'Off'),
 }
