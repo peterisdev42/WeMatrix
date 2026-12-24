@@ -72,7 +72,6 @@ declare module 'vue' {
     TPicker: typeof import('tdesign-mobile-vue')['Picker']
     TPopover: typeof import('tdesign-mobile-vue')['Popover']
     TPopup: typeof import('tdesign-mobile-vue')['Popup']
-    TRadio: typeof import('tdesign-mobile-vue')['Radio']
     TRadioGroup: typeof import('tdesign-mobile-vue')['RadioGroup']
     TSearch: typeof import('tdesign-mobile-vue')['Search']
     TSegmented: typeof import('tdesign-mobile-vue')['Segmented']

@@ -1,0 +1,171 @@
+{
+  "result": "CDP_ACCEPTANCE_NOT_RUN",
+  "started": "2026-12-24T06:21:41.647Z",
+  "updated": "2026-12-24T06:30:30.066Z",
+  "base": "d9ffd69201b2317a7b3a2d55da864e9d5e00fb7c",
+  "commit": "3f42eabd7f2a088bb6d4c0a41e5c6af0ecee7fd2",
+  "platform": "darwin",
+  "node": "v26.15.1",
+  "gates": {
+    "G0": "PASS",
+    "G1": "PASS",
+    "G2": "PASS",
+    "G3": "PASS",
+    "G4": "PASS",
+    "G5": "FAIL"
+  },
+  "tests": {
+    "environment": {
+      "status": "PASS"
+    },
+    "evidence-tools": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 113
+    },
+    "native-api": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 1833
+    },
+    "tdesign-mode-type": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 683
+    },
+    "architecture-contract": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 5684
+    },
+    "catalog": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 1432
+    },
+    "type-check": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 10184
+    },
+    "build": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 10475
+    },
+    "cdp-unit": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 4487
+    },
+    "cdp-unit-coverage": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 5173
+    },
+    "cdp-playground-e2e-discovery": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 322
+    },
+    "cdp-playground-e2e": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 105725
+    },
+    "cdp-settings-e2e-discovery": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 295
+    },
+    "cdp-settings-e2e": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 9198
+    },
+    "application-unit": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 6288
+    },
+    "application-e2e-discovery": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 323
+    },
+    "application-e2e": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 138367
+    },
+    "mcr-unit": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 25860
+    },
+    "mcr-ui-unit": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 5516
+    },
+    "mcr-ui-e2e": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 192236
+    },
+    "state-assertions": {
+      "status": "BLOCKED"
+    },
+    "mcr-ia-accept": {
+      "status": "FAIL",
+      "exitCode": 2,
+      "durationMs": 535
+    },
+    "mcr-widget-accept": {
+      "status": "NOT_RUN"
+    },
+    "mcr-ui-accept": {
+      "status": "NOT_RUN"
+    }
+  },
+  "coverage": {
+    "lines": {
+      "total": 2127,
+      "covered": 1992,
+      "skipped": 0,
+      "pct": 93.65
+    },
+    "statements": {
+      "total": 2765,
+      "covered": 2511,
+      "skipped": 0,
+      "pct": 90.81
+    },
+    "functions": {
+      "total": 754,
+      "covered": 699,
+      "skipped": 0,
+      "pct": 92.7
+    },
+    "branches": {
+      "total": 2877,
+      "covered": 2447,
+      "skipped": 0,
+      "pct": 85.05
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "missingStateEvidence": 882,
+  "mcrIa": {
+    "status": "BLOCKED",
+    "exitCode": 2,
+    "reason": "git diff --binary exceeds the existing 16 MiB capture buffer",
+    "baselineBytes": 19213341,
+    "candidateBytes": 30350051
+  }
+}

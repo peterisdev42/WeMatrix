@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, h, reactive, ref } from 'vue'
-import { Avatar, Toast, type PickerValue, type SliderValue } from 'tdesign-mobile-vue'
+import { Avatar, Radio, Toast, type PickerValue, type SliderValue } from 'tdesign-mobile-vue'
 import ReferenceNav from '@/cdp/components/CdpNavbarView.vue'
 import { initialBio as createInitialBio, intervals as createIntervals, labels, levels as createLevels, matrixId, people as createPeople, sampleTitles as createSampleTitles, t } from '@/cdp/pages/playground/workflows/text'
 
@@ -116,7 +116,7 @@ const action = [{ text: t('移除成员', 'Remove member'), className: 'native-r
             <template v-else-if="sample === 'r09'">
                 <t-checkbox-group v-model:value="multi" :options="people.map((person) => ({ ...person, value: person.id, content: person.description }))" />
                 <t-radio-group v-model="single">
-                    <t-radio v-for="person in people" :key="person.id" :label="person.label" :value="person.id" :content="person.description" :disabled="person.disabled" />
+                    <Radio v-for="person in people" :key="person.id" :label="person.label" :value="person.id" :content="person.description" :disabled="person.disabled" />
                 </t-radio-group>
             </template>
             <template v-else-if="sample === 'r10'">
