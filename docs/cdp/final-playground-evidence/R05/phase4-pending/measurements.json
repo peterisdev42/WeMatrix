@@ -1,0 +1,38 @@
+{
+  "test": "A10 A12 guarded controls explain the lock and Switch keeps its native hit boundary",
+  "log": [
+    {
+      "event": "field.change",
+      "value": "nickname",
+      "focus": "昵称"
+    },
+    {
+      "event": "field.blur",
+      "value": "nickname",
+      "focus": "创建房间创建基本资料昵称昵称 *人数上限人数上限 *提醒消息"
+    },
+    {
+      "event": "request",
+      "id": 1,
+      "action": "create-room",
+      "value": {
+        "nickname": "新房间",
+        "limit": 0,
+        "reminders": true,
+        "interval": "m15"
+      },
+      "focus": "创建"
+    },
+    {
+      "event": "network",
+      "id": 1,
+      "action": "create-room",
+      "focus": "创建房间创建基本资料昵称昵称 *人数上限人数上限 *提醒消息"
+    },
+    {
+      "event": "toast",
+      "value": "操作失败，请重试",
+      "focus": "创建房间创建基本资料昵称昵称 *人数上限人数上限 *提醒消息"
+    }
+  ]
+}

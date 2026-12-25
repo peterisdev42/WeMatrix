@@ -1,0 +1,31 @@
+{
+  "test": "P1-02 and P1-05 contain member confirmation, identify each member, and return focus",
+  "log": [
+    {
+      "event": "member.swipe",
+      "value": "right",
+      "focus": "张三 · 房间管理员"
+    },
+    {
+      "event": "member.swipe",
+      "value": "closed",
+      "focus": "移除成员"
+    },
+    {
+      "event": "member.swipe",
+      "value": "right",
+      "focus": "李四 · 产品团队"
+    },
+    {
+      "event": "member.swipe",
+      "value": "closed",
+      "focus": "移除成员"
+    },
+    {
+      "event": "member.navigate",
+      "value": "alice",
+      "focus": "张三 · 房间管理员"
+    }
+  ],
+  "restoredFocus": "member row or detail action"
+}

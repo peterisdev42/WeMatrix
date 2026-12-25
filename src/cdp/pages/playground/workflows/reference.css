@@ -73,6 +73,9 @@
 .reference-sheet {
     padding: 0 var(--td-spacer-2, 16px) env(safe-area-inset-bottom, 0px);
 }
+.reference-sheet:has(.t-cell-group--card) {
+    background-color: var(--td-bg-color-page);
+}
 .reference-sheet > section {
     container-type: inline-size;
     font-size: var(--td-font-size-body-large, 16px);

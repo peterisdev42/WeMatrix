@@ -1,0 +1,118 @@
+{
+  "test": "R03 horizontal input, retained long value and caret, clear, numeric zero and private password",
+  "dimensions": {
+    "cell": {
+      "x": 16,
+      "right": 374,
+      "y": 184,
+      "width": 358,
+      "height": 86,
+      "scrollWidth": 358,
+      "clientWidth": 358,
+      "leftPadding": 16,
+      "rightPadding": 16,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "title": {
+      "x": 32,
+      "right": 107.75,
+      "y": 202,
+      "width": 75.75,
+      "height": 24,
+      "scrollWidth": 76,
+      "clientWidth": 76,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "note": {
+      "x": 123.75,
+      "right": 358,
+      "y": 192,
+      "width": 234.25,
+      "height": 44,
+      "scrollWidth": 234,
+      "clientWidth": 234,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.4)"
+    },
+    "input": {
+      "x": 123.75,
+      "right": 358,
+      "y": 192,
+      "width": 234.25,
+      "height": 44,
+      "scrollWidth": 234,
+      "clientWidth": 234,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    }
+  },
+  "log": [
+    {
+      "event": "field.change",
+      "value": "nickname",
+      "focus": "昵称"
+    },
+    {
+      "event": "field.blur",
+      "value": "nickname",
+      "focus": "注册资料昵称昵称 *密码人数上限人数上限 *0 表示不限制。"
+    },
+    {
+      "event": "field.change",
+      "value": "nickname",
+      "focus": "昵称"
+    },
+    {
+      "event": "field.change",
+      "value": "nickname",
+      "focus": "昵称"
+    },
+    {
+      "event": "field.blur",
+      "value": "nickname",
+      "focus": "注册资料昵称昵称 *密码人数上限人数上限 *0 表示不限制。"
+    },
+    {
+      "event": "field.change",
+      "value": "limit",
+      "focus": "人数上限"
+    },
+    {
+      "event": "field.blur",
+      "value": "limit",
+      "focus": "注册资料昵称昵称 *密码人数上限人数上限 *0 表示不限制。"
+    },
+    {
+      "event": "field.change",
+      "value": "limit",
+      "focus": "人数上限"
+    },
+    {
+      "event": "field.blur",
+      "value": "limit",
+      "focus": "注册资料昵称昵称 *密码人数上限人数上限 *0 表示不限制。"
+    },
+    {
+      "event": "field.change",
+      "value": "nickname",
+      "focus": "昵称"
+    },
+    {
+      "event": "field.blur",
+      "value": "nickname",
+      "focus": "注册资料昵称昵称 *密码人数上限人数上限 *0 表示不限制。"
+    }
+  ]
+}

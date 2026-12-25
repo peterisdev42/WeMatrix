@@ -1527,23 +1527,48 @@ test('centers native Avatars in leading and trailing Cell positions', async ({ p
     await expect.poll(() => offset(withIcon, '.t-cell__note')).toBeCloseTo(0, 0)
 })
 
-test('wraps multiple native Tags in note and label positions', async ({ page }) => {
+test('fits native Tags on one line and opens complete details from the remaining count', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 844 })
     await open(page, 'widget', 'tag')
-    await expect(page.getByTestId('cdp-tag').locator('.t-cell__note .t-tag')).toBeVisible()
-    await expect(page.getByTestId('cdp-tag-label').locator('.t-cell__title-text .t-tag')).toHaveCount(4)
+    await expect(page.getByTestId('cdp-tag').locator('.cdp-tags__visible .t-tag')).toBeVisible()
     await mountProbe(page, 'information-layout')
-    for (const [id, slot] of [
-        ['cdp-tags-right', '.t-cell__note'],
-        ['cdp-tags-label', '.t-cell__title-text'],
+    for (const [id, slot, title] of [
+        ['cdp-tags-right', '.t-cell__note', 'Right tags'],
+        ['cdp-tags-label', '.t-cell__title-text', 'Title tags'],
     ]) {
-        const tags = page.getByTestId(id).locator(`${slot} .t-tag`)
-        await expect(tags).toHaveCount(4)
-        const lines = await tags.evaluateAll((nodes) => new Set(nodes.map((tag) => Math.round(tag.getBoundingClientRect().top))).size)
-        expect(lines).toBeGreaterThan(1)
+        const row = page.getByTestId(id).locator(slot)
+        const more = row.getByRole('button', { name: /Show \d more tags/ })
+        await expect(more).toBeVisible()
+        const shown = await row.locator('.cdp-tags__visible .t-tag').count()
+        await expect(more).toHaveText('+' + (4 - shown))
+        await more.press('Enter')
+        const details = page.getByRole('dialog', { name: title, exact: true })
+        await expect(details).toContainText('A long tag wraps at narrow viewports · A long tag wraps at narrow viewports 2 · A long tag wraps at narrow viewports 3 · A long tag wraps at narrow viewports 4')
+        await details.getByRole('button', { name: 'Close', exact: true }).click()
+        await expect(more).toBeFocused()
     }
     const overflow = await page.getByRole('main', { name: 'Contents' }).evaluate((element) => element.scrollWidth - element.clientWidth)
     expect(overflow).toBeLessThanOrEqual(1)
+})
+
+test('previews only an explicitly authorized avatar', async ({ page }) => {
+    await showcase(page, 'control', 'avatar')
+    await expect(page.getByTestId('cdp-avatar-image').getByRole('button', { name: /Preview/ })).toHaveCount(0)
+    const authorized = page.getByTestId('cdp-avatar-right').getByRole('button', { name: 'Preview image Avatar on the right' })
+    await authorized.click()
+    const viewer = page.getByRole('dialog', { name: 'Avatar on the right' })
+    await expect(viewer.getByRole('img')).toBeVisible()
+    await viewer.getByRole('button', { name: 'Close', exact: true }).press('Escape')
+    await expect(viewer).toBeHidden()
+    await expect(authorized).toBeFocused()
+    await showcase(page, 'control', 'avatar-upload')
+    const previewOnly = page.getByTestId('cdp-avatar-upload-preview-only')
+    const preview = previewOnly.getByRole('button', { name: 'Preview image Avatar preview' })
+    await expect(previewOnly.getByRole('button')).toHaveCount(1)
+    await preview.click()
+    await expect(page.getByRole('dialog', { name: 'Avatar preview' }).getByRole('img')).toBeVisible()
+    await expect(page.locator('.cdp-upload-editor:visible')).toHaveCount(0)
+
 })
 
 test('changes and resets the registered Status and Tag content from their family controls', async ({ page }) => {
@@ -1565,7 +1590,7 @@ test('changes and resets the registered Status and Tag content from their family
     await expect(status).toHaveText('Available')
 
     await open(page, 'family', 'tag')
-    const tag = page.getByTestId('cdp-tag').locator('.t-cell__note .t-tag')
+    const tag = page.getByTestId('cdp-tag').locator('.t-cell__note .cdp-tags__visible .t-tag')
     await expect(tag).toHaveCount(1)
     for (const [label, theme] of [
         ['Default', 'default'],
@@ -2766,19 +2791,16 @@ test('shows six native Switch groups and preserves independent values across pen
     await testInfo.attach('switch-static-groups', { body: await page.screenshot(), contentType: 'image/png' })
 })
 
-test('submits and validates isolated FormField drafts and restores them on reset', async ({ page }, testInfo) => {
+test('keeps isolated FormField drafts and restores them on reset', async ({ page }, testInfo) => {
     await showcase(page, 'field', 'text')
     const ordinary = page.locator('[data-cdp-block="field-text-default"]')
     const validation = page.locator('[data-cdp-block="field-text-validation"]')
     const input = ordinary.locator('input')
     await expect(ordinary.locator('.t-cell-group__title')).toHaveText('Default')
     await expect(input).toHaveValue('Example')
-    await validation.getByRole('button', { name: 'Save example' }).click()
-    await expect(validation.getByText('Enter a name', { exact: true })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Save example' })).toHaveCount(0)
     await input.fill('First draft')
     await expect(validation.locator('input')).toHaveValue('')
-    await ordinary.getByRole('button', { name: 'Save example' }).click()
-    await expect(page.getByRole('status')).toContainText('Example saved')
     await expect(page).toHaveURL(/section=field&control=text$/)
     await validation.locator('input').fill('Second draft')
     await expect(input).toHaveValue('First draft')
@@ -2861,15 +2883,17 @@ test('uses native SwipeCell gesture and keyboard actions on a single control pag
     await row.getByRole('group', { name: 'Row actions' }).press('Escape')
     await expect(swipe.locator('.cdp-swipe-actions')).toHaveAttribute('inert', '')
     await row.getByRole('group', { name: 'Row actions' }).press('Shift+F10')
-    await expect(page).toHaveURL(/section=control-actions&control=swipe-navigation$/)
-    await page.getByRole('button', { name: 'Run example action' }).click()
+    const command = row.getByRole('button', { name: 'Run example action' })
+    await expect(command).toBeFocused()
+    await command.press('Enter')
     await expect(page.getByRole('status')).toContainText('Done')
-    await page.getByRole('button', { name: 'Back', exact: true }).click()
     await expect(page).toHaveURL(/section=control&control=swipe-navigation$/)
-    await page.getByTestId('cdp-swipe-navigation-disabled-option').getByRole('group', { name: 'Row actions' }).press('Shift+F10')
-    await expect(page).toHaveURL(/section=control-actions&control=swipe-navigation$/)
-    await expect(page.getByText('Delete example', { exact: true })).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Delete example' })).toBeDisabled()
+    const disabled = page.getByTestId('cdp-swipe-navigation-disabled-option')
+    await disabled.getByRole('group', { name: 'Row actions' }).press('Shift+F10')
+    await expect(disabled.getByRole('button', { name: 'Delete example' })).toBeDisabled()
+    await disabled.getByRole('button', { name: 'Run example action' }).press('Escape')
+    await expect(disabled.getByRole('group', { name: 'Row actions' })).toBeFocused()
+    await expect(disabled.locator('.cdp-swipe-actions')).toHaveAttribute('inert', '')
 })
 
 test('uses one visible Cell caption and keeps accessible input names in CDP Dialogs', async ({ page }) => {
@@ -3108,10 +3132,10 @@ test('captures editor and disclosure Cards at narrow and wide viewports', async 
     await page.getByTestId('cdp-text-with-editor-description').getByRole('button').click()
     await expect(page.locator('.t-dialog:visible .t-cell-group--card input')).toBeFocused()
     await photo('320-text-with-editor-description')
-    await showcase(page, 'field', 'text')
-    await page.locator('[data-cdp-block="field-text-validation"]').getByRole('button', { name: 'Save example' }).click()
-    await expect(page.getByText('Enter a name', { exact: true })).toBeVisible()
-    await photo('320-field-text-validation')
+    await page.goto(url + '?section=workflow&scenario=create-room')
+    await page.getByRole('button', { name: 'Create', exact: true }).click()
+    await expect(page.getByRole('textbox').first()).toHaveAttribute('aria-invalid', 'true')
+    await photo('320-create-room-validation')
     await page.setViewportSize({ width: 430, height: 932 })
     await showcase(page, 'control', 'textarea')
     await page.getByTestId('cdp-textarea-limit').getByRole('button').click()

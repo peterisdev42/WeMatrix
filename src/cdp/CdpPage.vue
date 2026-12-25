@@ -13,6 +13,7 @@
 </template>
 
 <script setup lang="ts">
+import './components/form-surface.css'
 import { computed, inject, onScopeDispose, shallowRef, toRef, watch } from 'vue'
 import { Dialog, Empty } from 'tdesign-mobile-vue'
 import { matchedRouteKey, onBeforeRouteLeave, onBeforeRouteUpdate } from 'vue-router'

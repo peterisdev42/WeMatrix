@@ -19,6 +19,7 @@ export { catalogExpansion } from './list/group-context'
 
 export { default as CdpAccessibleDialog } from './components/CdpAccessibleDialog.vue'
 export { default as CdpNavbarView } from './components/CdpNavbarView.vue'
+export { default as CdpSwitchControl } from './components/CdpSwitchControl.vue'
 export { default as CdpSwitchRow } from './components/CdpSwitchRow.vue'
 export { default as CdpTextField } from './components/CdpTextField.vue'
 export { vKeyboardFocus } from './components/keyboard-focus'

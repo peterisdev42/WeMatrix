@@ -1,0 +1,60 @@
+{
+  "test": "R02, R04, R05 and R06 geometry at 320px",
+  "browser": "159.0.8154.6",
+  "editor": {
+    "dialog": {
+      "x": 16,
+      "right": 304,
+      "y": 148,
+      "width": 288,
+      "height": 272,
+      "scrollWidth": 288,
+      "clientWidth": 288,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "input": {
+      "x": 40,
+      "right": 240,
+      "y": 246,
+      "width": 200,
+      "height": 32,
+      "scrollWidth": 800,
+      "clientWidth": 200,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "error": {
+      "x": 40,
+      "right": 280,
+      "y": 290,
+      "width": 240,
+      "height": 34,
+      "scrollWidth": 240,
+      "clientWidth": 240,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "12px",
+      "lineHeight": "normal",
+      "color": "rgb(213, 73, 65)"
+    }
+  },
+  "log": [
+    {
+      "event": "field.change",
+      "value": "nickname",
+      "focus": "昵称"
+    },
+    {
+      "event": "field.blur",
+      "value": "nickname",
+      "focus": "个人资料账户昵称小林房间资料昵称小林\n        \n  "
+    }
+  ]
+}

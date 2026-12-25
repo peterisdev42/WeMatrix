@@ -1,0 +1,960 @@
+{
+  "stats": {
+    "startTime": "2026-12-25T04:22:50.284Z",
+    "duration": 146895.774,
+    "expected": 158,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "cases": [
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "retains the debug entry, inline directory, canonical links and Back",
+      "status": "passed",
+      "durationMs": 8312
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "shows each control example statically under Cell Group Titles without a state selector",
+      "status": "passed",
+      "durationMs": 4578
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "scrolls to load independent native lists",
+      "status": "passed",
+      "durationMs": 6763
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "pulls down with native resistance and refreshes all remote blocks from the first page",
+      "status": "passed",
+      "durationMs": 7586
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "returns from List examples to the List menu and demonstrates native manual pagination separately",
+      "status": "passed",
+      "durationMs": 7452
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "loads another automatic page when the first page cannot scroll",
+      "status": "passed",
+      "durationMs": 2989
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "shows initial and pagination errors, retries, and resolves an empty source",
+      "status": "passed",
+      "durationMs": 11218
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "uses a native Input Dialog and only saves a confirmed draft",
+      "status": "passed",
+      "durationMs": 2098
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "demonstrates Input cancel, invalid numbers and shared write failure with preserved drafts",
+      "status": "passed",
+      "durationMs": 3785
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "renders a borderless FormInput Cell in the native Dialog with optional help",
+      "status": "passed",
+      "durationMs": 2229
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "navigates accessible Navbar actions and validates a compact native form",
+      "status": "passed",
+      "durationMs": 3709
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "uses native single and multicolumn pickers and three time modes",
+      "status": "passed",
+      "durationMs": 7202
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "uses native Calendar and group options with the keyboard and restores row focus on dismiss",
+      "status": "passed",
+      "durationMs": 3577
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "changes the real read-only Cell, multiline description and Collapse content from the family controller",
+      "status": "passed",
+      "durationMs": 3848
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "opens genuinely empty Cascader and TreeSelect option sources and leaves no committed path",
+      "status": "passed",
+      "durationMs": 3555
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "rejects disabled native wheel and tree options without replacing the committed selection",
+      "status": "passed",
+      "durationMs": 6577
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "commits each native Slider and both RangeSlider handles once per release",
+      "status": "passed",
+      "durationMs": 3476
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "keeps the SwipeCell closed geometry and supports a keyboard action menu",
+      "status": "passed",
+      "durationMs": 2660
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "shows localized long content without horizontal overflow on mobile or tablet",
+      "status": "passed",
+      "durationMs": 20551
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "matches six native Skeleton layouts to the loaded Cells without replacing the Navbar",
+      "status": "passed",
+      "durationMs": 7346
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "uses known List row icon and avatar positions while loading and after loading",
+      "status": "passed",
+      "durationMs": 7856
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "keeps the registered control and Collapse Skeleton heights equal to their loaded rows",
+      "status": "passed",
+      "durationMs": 6999
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "operates each native selector from its FormItem before saving the standalone draft",
+      "status": "passed",
+      "durationMs": 3909
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "validates a cross-field rule in native Form before leaving the page",
+      "status": "passed",
+      "durationMs": 2062
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "changes each native Form selector and commits the resulting standalone draft",
+      "status": "passed",
+      "durationMs": 3229
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "edits native boolean and choice FormItems and enforces disabled choices",
+      "status": "passed",
+      "durationMs": 2300
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "opens empty and unavailable choice sources in the actual grouped FormFields without writing a default",
+      "status": "passed",
+      "durationMs": 3113
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "enforces native Form Stepper and slider bounds, ordering, step and drag",
+      "status": "passed",
+      "durationMs": 3903
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "leaves an empty Upload FormItem unchanged on type and size errors, then selects and removes files",
+      "status": "passed",
+      "durationMs": 2222
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "respects native Form selector limits and cancels edited date, time and color drafts",
+      "status": "passed",
+      "durationMs": 2677
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "prompts before leaving dirty Form data and retains drafts on cancel",
+      "status": "passed",
+      "durationMs": 2213
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "P07 closes only the open Form selector on browser Back, then protects the changed outer draft",
+      "status": "passed",
+      "durationMs": 2661
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "stages an Upload file locally and commits only after confirmation",
+      "status": "passed",
+      "durationMs": 1857
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "previews a chosen image with ImageViewer and revokes its local URL on cancel",
+      "status": "passed",
+      "durationMs": 2150
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "displays real waiting, failed, and successful operations with a natural retry",
+      "status": "passed",
+      "durationMs": 7507
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "opens registered SwipeCell actions with touch and closes a canceled gesture",
+      "status": "passed",
+      "durationMs": 9924
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "keeps native form cards when entering through a Cell or SwipeCell",
+      "status": "passed",
+      "durationMs": 2697
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "requires confirmation for a dangerous swipe operation",
+      "status": "passed",
+      "durationMs": 2847
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "presents all four SwipeCell tones and opens equivalent keyboard actions for every registered swipe row",
+      "status": "passed",
+      "durationMs": 2103
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "hides a revealed demo secret after remounting its fixture",
+      "status": "passed",
+      "durationMs": 1797
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "opens every information control directly with native group titles and isolated rows",
+      "status": "passed",
+      "durationMs": 2509
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "opens every text-editors control directly with native group titles and isolated rows",
+      "status": "passed",
+      "durationMs": 2297
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "opens every direct-controls control directly with native group titles and isolated rows",
+      "status": "passed",
+      "durationMs": 2795
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "opens every selectors control directly with native group titles and isolated rows",
+      "status": "passed",
+      "durationMs": 2625
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "opens every date-time control directly with native group titles and isolated rows",
+      "status": "passed",
+      "durationMs": 2856
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "opens every file-media control directly with native group titles and isolated rows",
+      "status": "passed",
+      "durationMs": 2492
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "opens every navigation-actions control directly with native group titles and isolated rows",
+      "status": "passed",
+      "durationMs": 2893
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "opens every swipe control directly with native group titles and isolated rows",
+      "status": "passed",
+      "durationMs": 2391
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "opens every forms control directly with native group titles and isolated rows",
+      "status": "passed",
+      "durationMs": 2377
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "updates Navbar in place and shows the pending spinner and result Toasts",
+      "status": "passed",
+      "durationMs": 6359
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "restores the scroll offset when leaving a Playground widget and going back to the catalog",
+      "status": "passed",
+      "durationMs": 2019
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "retains native selection popups and shows a spinner on the option or confirmation during saving",
+      "status": "passed",
+      "durationMs": 3621
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "shows the configured textarea counter and previews the first nonempty line while preserving the full draft",
+      "status": "passed",
+      "durationMs": 3994
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "shows native color presets and aligned Cell controls with slash dates and numeric slider values",
+      "status": "passed",
+      "durationMs": 4954
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "uses the app locale for Playground captions, options, and native buttons",
+      "status": "passed",
+      "durationMs": 5993
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "puts settings and swipe rows in native cards and renders the native group title",
+      "status": "passed",
+      "durationMs": 3280
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "centers native Avatars in leading and trailing Cell positions",
+      "status": "passed",
+      "durationMs": 2937
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "fits native Tags on one line and opens complete details from the remaining count",
+      "status": "passed",
+      "durationMs": 2905
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "previews only an explicitly authorized avatar",
+      "status": "passed",
+      "durationMs": 3083
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "changes and resets the registered Status and Tag content from their family controls",
+      "status": "passed",
+      "durationMs": 11635
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "shows the secret action only for values that can be revealed",
+      "status": "passed",
+      "durationMs": 2772
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "preserves the empty copy row and only runs the adapter for actual content",
+      "status": "passed",
+      "durationMs": 2347
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "opens the Textarea sheet at three quarters height and drags it to full height before saving",
+      "status": "passed",
+      "durationMs": 2292
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "compares actual Switch, Checkbox and Rate modes and leaves disabled controls unchanged",
+      "status": "passed",
+      "durationMs": 4467
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "operates the registered Stepper, Slider and Rate between their real native bounds",
+      "status": "passed",
+      "durationMs": 4056
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "W13 previews a Stepper burst, rejects one final write and skips an unchanged burst",
+      "status": "passed",
+      "durationMs": 2739
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "P08 keeps the whole Slider track independent of summary width in Widget and Form Cards",
+      "status": "passed",
+      "durationMs": 4590
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "W19 leaves a removed wheel value uncommitted until the user chooses a valid option",
+      "status": "passed",
+      "durationMs": 2479
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "W15 switches the native Checkbox by its description and preserves the subject label",
+      "status": "passed",
+      "durationMs": 2124
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "selects an empty radio value and a partial checkbox group while rejecting their disabled options",
+      "status": "passed",
+      "durationMs": 4316
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "distinguishes ActionSheet selection from a command, and mock share from unavailable share",
+      "status": "passed",
+      "durationMs": 4919
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "observes range Calendar constraints and time-only natural bounds on the native pickers",
+      "status": "passed",
+      "durationMs": 4776
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "steps through compact validation, pending submission and a native Form block",
+      "status": "passed",
+      "durationMs": 5109
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "keeps preview theme across family navigation and restores it on exit",
+      "status": "passed",
+      "durationMs": 4299
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "captures desktop and mobile evidence for control details and shared views",
+      "status": "passed",
+      "durationMs": 8705
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "commits Duration in milliseconds and stages local FilePicker and Avatar Upload changes",
+      "status": "passed",
+      "durationMs": 5264
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "keeps external-link demo requests within the safe local mock and captures its result",
+      "status": "passed",
+      "durationMs": 1978
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "operates grouped Input and File FormItems and retains the read-only composition",
+      "status": "passed",
+      "durationMs": 3097
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "drives Switch pending, duplicate blocking, rollback and retry from its own family",
+      "status": "passed",
+      "durationMs": 3194
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "shows real modal write failure, keeps the draft and allows a fresh retry",
+      "status": "passed",
+      "durationMs": 3057
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "demonstrates approved unselected Calendars before confirming valid native days",
+      "status": "passed",
+      "durationMs": 1998
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "cancels unfinished Calendar selections, preserves no date and presents native disabled days",
+      "status": "passed",
+      "durationMs": 2341
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "keeps readonly Form text focusable and disabled Form text inactive",
+      "status": "passed",
+      "durationMs": 3340
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "exposes a real pending submission and input constraints from the grouped fields demo",
+      "status": "passed",
+      "durationMs": 2721
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "shows a configured custom validation error on every editable native FormItem",
+      "status": "passed",
+      "durationMs": 6766
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "shows native Avatar loading for a real image request and configured fallbacks on missing and broken sources",
+      "status": "passed",
+      "durationMs": 2486
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "rejects typed Upload selection, then shows actual pending failure and successful retry",
+      "status": "passed",
+      "durationMs": 2905
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "retains the native form-page draft through validation, a canceled Back and a rejected submit",
+      "status": "passed",
+      "durationMs": 4793
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "retains the native swipe-form-page draft through validation, a canceled Back and a rejected submit",
+      "status": "passed",
+      "durationMs": 4601
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "validates, rejects and retries the same real Form Dialog draft and previews unavailable field modes",
+      "status": "passed",
+      "durationMs": 5511
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "enforces the real size limits across Upload variants and removes one of two staged images",
+      "status": "passed",
+      "durationMs": 2525
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "removes confirmed single-file uploads and refuses a non-image in the Image Upload editor",
+      "status": "passed",
+      "durationMs": 2743
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "CDP-SEARCH-01 uses native Search outside Cells and Forms with pageable, abortable results",
+      "status": "passed",
+      "durationMs": 2184
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "CDP-PASSWORD-01 exposes keyboard reveal only with permission and preserves the draft",
+      "status": "passed",
+      "durationMs": 3552
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "CDP-FORM-PASSWORD verifies opt-in reveal, lockout, and draft reset",
+      "status": "passed",
+      "durationMs": 5429
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "shows six native Switch groups and preserves independent values across pending, failure and reset",
+      "status": "passed",
+      "durationMs": 4309
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "keeps isolated FormField drafts and restores them on reset",
+      "status": "passed",
+      "durationMs": 2253
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "keeps a failed production Dialog draft for retry and aborts a pending write on route change",
+      "status": "passed",
+      "durationMs": 4728
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "lists separate FormField details and redirects legacy bookmarks without state controls",
+      "status": "passed",
+      "durationMs": 6193
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "localizes the new catalog and native group headings in Simplified Chinese",
+      "status": "passed",
+      "durationMs": 2484
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "uses native SwipeCell gesture and keyboard actions on a single control page",
+      "status": "passed",
+      "durationMs": 1885
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "uses one visible Cell caption and keeps accessible input names in CDP Dialogs",
+      "status": "passed",
+      "durationMs": 4950
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "renders row-specific showcase guidance in the native Cell description",
+      "status": "passed",
+      "durationMs": 3834
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "shows availability once when a group heading already describes its rows",
+      "status": "passed",
+      "durationMs": 4617
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "aligns Dialog input dimensions across text, number, password and compact forms",
+      "status": "passed",
+      "durationMs": 5083
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "scans the native Card geometry of every control detail linked from the live directory",
+      "status": "passed",
+      "durationMs": 7677
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "scans the native Card geometry of every field detail linked from the live directory",
+      "status": "passed",
+      "durationMs": 4903
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "captures editor and disclosure Cards at narrow and wide viewports",
+      "status": "passed",
+      "durationMs": 12529
+    },
+    {
+      "file": "cdp-playground.spec.ts",
+      "title": "aligns both star layers and selects halves by the visual midpoint",
+      "status": "passed",
+      "durationMs": 2033
+    },
+    {
+      "file": "cdp-reference/cdp-reference-integration.spec.ts",
+      "title": "B05 audits every directory destination and captures its Cards at 390-zh-light",
+      "status": "passed",
+      "durationMs": 24171
+    },
+    {
+      "file": "cdp-reference/cdp-reference-integration.spec.ts",
+      "title": "B05 audits every directory destination and captures its Cards at 320-en-dark-200",
+      "status": "passed",
+      "durationMs": 26896
+    },
+    {
+      "file": "cdp-reference/cdp-reference-integration.spec.ts",
+      "title": "B05 detects an opaque Form masking a correctly inset Card",
+      "status": "passed",
+      "durationMs": 1684
+    },
+    {
+      "file": "cdp-reference/cdp-reference-integration.spec.ts",
+      "title": "B02–B04 keep automatic and touch focus borderless, with a keyboard cue in Search and Sheet",
+      "status": "passed",
+      "durationMs": 2678
+    },
+    {
+      "file": "cdp-reference/cdp-reference-integration.spec.ts",
+      "title": "B06 detects a full-width row, a pointer focus frame and a missing keyboard cue",
+      "status": "passed",
+      "durationMs": 2358
+    },
+    {
+      "file": "cdp-reference/cdp-reference-integration.spec.ts",
+      "title": "P04 switches member views with isolated queries and retries a paginated Card",
+      "status": "passed",
+      "durationMs": 6162
+    },
+    {
+      "file": "cdp-reference/cdp-reference-layout.spec.ts",
+      "title": "R02, R04, R05 and R06 geometry at 320px",
+      "status": "passed",
+      "durationMs": 6734
+    },
+    {
+      "file": "cdp-reference/cdp-reference-layout.spec.ts",
+      "title": "R02, R04, R05 and R06 geometry at 430px",
+      "status": "passed",
+      "durationMs": 7186
+    },
+    {
+      "file": "cdp-reference/cdp-reference-layout.spec.ts",
+      "title": "English and dark theme with 200% text tokens",
+      "status": "passed",
+      "durationMs": 7920
+    },
+    {
+      "file": "cdp-reference/cdp-reference-phase4.spec.ts",
+      "title": "A08 ten pages retain native titled groups and token spacing at 390-zh-light",
+      "status": "passed",
+      "durationMs": 8042
+    },
+    {
+      "file": "cdp-reference/cdp-reference-phase4.spec.ts",
+      "title": "A08 ten pages retain native titled groups and token spacing at 320-zh-light",
+      "status": "passed",
+      "durationMs": 7792
+    },
+    {
+      "file": "cdp-reference/cdp-reference-phase4.spec.ts",
+      "title": "A08 ten pages retain native titled groups and token spacing at 430-zh-dark",
+      "status": "passed",
+      "durationMs": 7919
+    },
+    {
+      "file": "cdp-reference/cdp-reference-phase4.spec.ts",
+      "title": "A08 ten pages retain native titled groups and token spacing at 320-en-dark-200",
+      "status": "passed",
+      "durationMs": 9517
+    },
+    {
+      "file": "cdp-reference/cdp-reference-phase4.spec.ts",
+      "title": "A01 A06 A07 Input matches native typography, shows keyboard focus and spends space on actual labels",
+      "status": "passed",
+      "durationMs": 3977
+    },
+    {
+      "file": "cdp-reference/cdp-reference-phase4.spec.ts",
+      "title": "A03 coincident and crossing range thumbs retain the fixed endpoint throughout touch gestures",
+      "status": "passed",
+      "durationMs": 9817
+    },
+    {
+      "file": "cdp-reference/cdp-reference-phase4.spec.ts",
+      "title": "A02 large text network feedback stays readable above all four editing or confirmation surfaces",
+      "status": "passed",
+      "durationMs": 7927
+    },
+    {
+      "file": "cdp-reference/cdp-reference-phase4.spec.ts",
+      "title": "A04 A05 R09 confirms filtered choices without a count and keeps two notification scopes independent",
+      "status": "passed",
+      "durationMs": 3045
+    },
+    {
+      "file": "cdp-reference/cdp-reference-phase4.spec.ts",
+      "title": "A10 A12 guarded controls explain the lock and Switch keeps its native hit boundary",
+      "status": "passed",
+      "durationMs": 3545
+    },
+    {
+      "file": "cdp-reference/cdp-reference-phase4.spec.ts",
+      "title": "Exploratory R10 successful removal from a member detail returns to the real list entry",
+      "status": "passed",
+      "durationMs": 4655
+    },
+    {
+      "file": "cdp-reference/cdp-reference-phase4.spec.ts",
+      "title": "A01 A06 A07 dark input styles match native and the long field error keeps full words at 200 percent",
+      "status": "passed",
+      "durationMs": 3681
+    },
+    {
+      "file": "cdp-reference/cdp-reference-review-fixes.spec.ts",
+      "title": "P1-01 preserves both committed slider values across preset navigation",
+      "status": "passed",
+      "durationMs": 1821
+    },
+    {
+      "file": "cdp-reference/cdp-reference-review-fixes.spec.ts",
+      "title": "P1-02 isolates the create business dialog and restores the originating control",
+      "status": "passed",
+      "durationMs": 2580
+    },
+    {
+      "file": "cdp-reference/cdp-reference-review-fixes.spec.ts",
+      "title": "P1-02 and P1-05 contain member confirmation, identify each member, and return focus",
+      "status": "passed",
+      "durationMs": 2849
+    },
+    {
+      "file": "cdp-reference/cdp-reference-review-fixes.spec.ts",
+      "title": "P1-03 and P2-03 keep Sheet actions visible and identify the two save boundaries",
+      "status": "passed",
+      "durationMs": 3229
+    },
+    {
+      "file": "cdp-reference/cdp-reference-review-fixes.spec.ts",
+      "title": "P1-04 and P2-04 lock a submitted wheel value and keep sibling entry usable",
+      "status": "passed",
+      "durationMs": 3142
+    },
+    {
+      "file": "cdp-reference/cdp-reference-review-fixes.spec.ts",
+      "title": "P2-01 and P2-02 keep the failed input reachable and connect labels to editing",
+      "status": "passed",
+      "durationMs": 3045
+    },
+    {
+      "file": "cdp-reference/cdp-reference-review-fixes.spec.ts",
+      "title": "P2-05 uses native radio geometry and saves false only from the form action",
+      "status": "passed",
+      "durationMs": 2257
+    },
+    {
+      "file": "cdp-reference/cdp-reference-review-fixes.spec.ts",
+      "title": "P2-02/P2-04 show readable field captions and picker title at 320px with enlarged dark text",
+      "status": "passed",
+      "durationMs": 3797
+    },
+    {
+      "file": "cdp-reference/cdp-reference-samples.spec.ts",
+      "title": "R01 card adjacency, copy by title, value and icon, empty value and revoked permission",
+      "status": "passed",
+      "durationMs": 5056
+    },
+    {
+      "file": "cdp-reference/cdp-reference-samples.spec.ts",
+      "title": "R02 dialog title, blur validation, IME, cancel, network failure and retry",
+      "status": "passed",
+      "durationMs": 3480
+    },
+    {
+      "file": "cdp-reference/cdp-reference-samples.spec.ts",
+      "title": "R03 horizontal input, retained long value and caret, clear, numeric zero and private password",
+      "status": "passed",
+      "durationMs": 2619
+    },
+    {
+      "file": "cdp-reference/cdp-reference-samples.spec.ts",
+      "title": "R04 full width, native safety inset, drag ends, cancellation, endpoints and form draft",
+      "status": "passed",
+      "durationMs": 5229
+    },
+    {
+      "file": "cdp-reference/cdp-reference-samples.spec.ts",
+      "title": "R05 create, field rejection, busy and duplicate click, business detail, retry and navigation",
+      "status": "passed",
+      "durationMs": 3635
+    },
+    {
+      "file": "cdp-reference/cdp-reference-samples.spec.ts",
+      "title": "R05 browser Back closes Picker before showing dirty-page confirmation",
+      "status": "passed",
+      "durationMs": 3518
+    },
+    {
+      "file": "cdp-reference/cdp-reference-samples.spec.ts",
+      "title": "R06 textarea Sheet isolation, long text, browser back, failed outer save and success",
+      "status": "passed",
+      "durationMs": 5194
+    },
+    {
+      "file": "cdp-reference/cdp-reference-samples.spec.ts",
+      "title": "R07 six groups and ten rows, real pending requests, description clicks and independent rollback",
+      "status": "passed",
+      "durationMs": 2684
+    },
+    {
+      "file": "cdp-reference/cdp-reference-samples.spec.ts",
+      "title": "R08 ActionSheet selection and Picker confirmation write at different boundaries",
+      "status": "passed",
+      "durationMs": 6304
+    },
+    {
+      "file": "cdp-reference/cdp-reference-samples.spec.ts",
+      "title": "R09 square whole-row checkbox, searchable multiple and circular single selection",
+      "status": "passed",
+      "durationMs": 5387
+    },
+    {
+      "file": "cdp-reference/cdp-reference-samples.spec.ts",
+      "title": "R10 member swipe, one open row, keyboard, danger confirmation and revoke permissions",
+      "status": "passed",
+      "durationMs": 4423
+    },
+    {
+      "file": "cdp-reference/cdp-reference-samples.spec.ts",
+      "title": "R02 revocation aborts pending work and removes the edit affordance",
+      "status": "passed",
+      "durationMs": 2232
+    },
+    {
+      "file": "cdp-reference/cdp-reference-samples.spec.ts",
+      "title": "R04 and R10 vertical touch scroll closes gestures without a write",
+      "status": "passed",
+      "durationMs": 3120
+    },
+    {
+      "file": "cdp-reference/cdp-reference-samples.spec.ts",
+      "title": "R04 touch reaches both single and range endpoints on the native track",
+      "status": "passed",
+      "durationMs": 2202
+    },
+    {
+      "file": "cdp-settings.spec.ts",
+      "title": "keeps Home avatar, account fields, nickname writes and confirmed sign-out",
+      "status": "passed",
+      "durationMs": 2360
+    },
+    {
+      "file": "cdp-settings.spec.ts",
+      "title": "replaces the history entry between Home tabs and keeps their headers free of back arrows",
+      "status": "passed",
+      "durationMs": 1245
+    },
+    {
+      "file": "cdp-settings.spec.ts",
+      "title": "only saves language after Picker confirmation and preserves a theme from ActionSheet",
+      "status": "passed",
+      "durationMs": 4399
+    },
+    {
+      "file": "cdp-settings.spec.ts",
+      "title": "keeps privacy toggles, About licensing links, unknown category and debug entry",
+      "status": "passed",
+      "durationMs": 3668
+    },
+    {
+      "file": "cdp-settings.spec.ts",
+      "title": "reaches the complete ordinary settings inventory through the named routes",
+      "status": "passed",
+      "durationMs": 4538
+    },
+    {
+      "file": "cdp-settings.spec.ts",
+      "title": "changes the notification sound binding independently of notification delivery",
+      "status": "passed",
+      "durationMs": 2092
+    },
+    {
+      "file": "cdp-settings.spec.ts",
+      "title": "blocks direct access to settings and Playground after sign-out",
+      "status": "passed",
+      "durationMs": 4000
+    }
+  ]
+}

@@ -18,6 +18,7 @@ export interface PageAdapters {
     translate: (key: string) => string
     browser: BrowserAdapter
     cardSpacing?: 'native'
+    swipeKeyboard?: 'inline'
     remoteEmptyMessage?: (query: string) => string
     scroll?: { read: (pageId: string) => number; write: (pageId: string, offset: number) => void }
 }

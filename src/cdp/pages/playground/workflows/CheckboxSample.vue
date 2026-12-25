@@ -173,7 +173,7 @@ async function confirm() {
             <t-search v-model="search" v-search-controls clear-trigger="always" :placeholder="t('搜索成员', 'Find people')" @clear="focusSearch" />
         </div>
         <t-list class="reference-list" :inert="asking">
-            <t-form v-if="editingDevices" :data="{ notifyOtherDevices: deviceDraft }" :label-width="0" @submit="saveDevices">
+            <t-form class="cdp-form-surface" v-if="editingDevices" :data="{ notifyOtherDevices: deviceDraft }" :label-width="0" @submit="saveDevices">
                 <t-cell-group theme="card">
                     <t-form-item name="notifyOtherDevices" class="reference-field" :label-width="0">
                         <t-cell :title="callsLabel" :right-icon="indicator(deviceDraft, request.pending.value)" align="middle" role="checkbox" :aria-checked="deviceDraft" :aria-disabled="request.pending.value" :hover="!request.pending.value" tabindex="0" @click="!request.pending.value && (deviceDraft = !deviceDraft)" @keydown="activate" />

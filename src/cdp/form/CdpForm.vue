@@ -2,7 +2,7 @@
     <div ref="host" class="cdp-form" :class="{ 'cdp-form--dialog': dialog }" :data-cdp-form="config.id" :aria-busy="pending || undefined">
         <p v-if="dialog && operation.error.value" class="cdp-text-dialog__description cdp-text-dialog__error" role="alert">{{ operation.error.value }}</p>
         <p v-else-if="config.description" :class="{ 'cdp-text-dialog__description': dialog }">{{ resolveValue(config.description) }}</p>
-        <Form ref="form" class="cdp-form__fields" :id="config.id" :data="draft" :rules="rules" :disabled="pending" :show-error-message="true" scroll-to-first-error="smooth" @submit="handleSubmit">
+        <Form ref="form" class="cdp-form-surface" :id="config.id" :data="draft" :rules="rules" :disabled="pending" :show-error-message="true" scroll-to-first-error="smooth" @submit="handleSubmit">
             <CdpGroup class="cdp-form__card" :title="groupTitle" :bordered="false">
                 <CdpFormField v-for="field in fields" :key="field.name" :field="field" :value="draft[field.name]" :required="(field.rules?.length ? field.rules : rules[field.name])?.some((rule) => rule.required)" :dialog="dialog" :locked="pending || !runtime.actionAvailable(actionId)" @change="(value) => set(field.name, value)" />
             </CdpGroup>
@@ -104,9 +104,6 @@ defineExpose({ submit, dirty, pending })
 </script>
 
 <style scoped>
-.cdp-form__fields {
-    background-color: transparent;
-}
 .cdp-form__submit {
     padding: 8px 16px 12px;
 }

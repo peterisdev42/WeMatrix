@@ -5,6 +5,8 @@
         "lowerBound": "Lower bound",
         "oneImage": "1 image",
         "imageCount": "{count} images",
+        "tags": "Tags",
+        "moreTags": "Show {count} more tags",
         "previewImage": "Preview image",
         "copy": "Copy",
         "reveal": "Show",

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { h, nextTick, reactive, ref, useTemplateRef, watch } from 'vue'
+import { nextTick, reactive, ref, useTemplateRef, watch } from 'vue'
 import type { FormInstanceFunctions } from 'tdesign-mobile-vue'
-import { CdpNavbarView } from '@/cdp'
+import { CdpAccessibleDialog, CdpNavbarView } from '@/cdp'
 import { CdpTextField as TextField } from '@/cdp'
 import { nicknameError, useFieldError } from './fields'
 import { feedback, fixture, record, useRequest } from './adapter'
@@ -27,15 +27,6 @@ fixture<boolean>('nickname-edit', (allowed) => {
         close(true)
     }
 })
-const vDialogTitle = {
-    mounted(element: HTMLElement) {
-        const dialog = element.closest('.t-dialog')
-        dialog?.setAttribute('role', 'dialog')
-        dialog?.setAttribute('aria-modal', 'true')
-        dialog?.setAttribute('aria-labelledby', 'nickname-heading')
-    },
-}
-const title = () => h('h2', { id: 'nickname-heading' }, sampleTitles[1])
 const visible = () => layer.value === 'personal' || layer.value === 'room'
 
 function edit(key: keyof typeof saved, trigger: EventTarget | null) {
@@ -96,16 +87,16 @@ const backToDirectory = useWorkflowBack()
                 <t-cell class="reference-value" :title="labels.nickname" :note="saved.room" :arrow="editable" :hover="editable" :role="editable ? 'button' : undefined" :tabindex="editable ? 0 : undefined" @click="edit('room', $event.e.currentTarget)" @keydown="editable && activate($event)" />
             </t-cell-group>
         </t-list>
-        <t-dialog :visible="visible()" class="reference-dialog reference-layer" :title="title" :confirm-btn="{ content: labels.confirm, variant: 'text', loading: pending }" :cancel-btn="{ content: labels.cancel, variant: 'text', disabled: pending }" close-on-overlay-click @overlay-click="close()" @cancel="close()" @confirm="confirm">
-            <div v-dialog-title>
+        <CdpAccessibleDialog :visible="visible()" :busy="pending" focus-editor :title="sampleTitles[1] ?? labels.nickname" dismiss-on-overlay :confirm-btn="{ content: labels.confirm, variant: 'text', loading: pending }" :cancel-btn="{ content: labels.cancel, variant: 'text', disabled: pending }" @cancel="close()" @confirm="confirm">
+            <div>
                 <p v-if="layer === 'room'" class="nickname-help">{{ labels.nicknameHelp }}</p>
-                <t-form ref="form" :data="draft" :label-width="0" show-error-message @submit="confirm">
+                <t-form class="cdp-form-surface" ref="form" :data="draft" :label-width="0" show-error-message @submit="confirm">
                     <t-cell-group theme="card">
                         <TextField ref="field" v-model="draft.nickname" name="nickname" error-id="nickname-error" :label="labels.nickname" :placeholder="labels.nicknamePlaceholder" :error="error" :readonly="pending" untitled last @change="record('field.change', 'nickname'); change()" @blur="record('field.blur', 'nickname'); blur()" @confirm="confirm" />
                     </t-cell-group>
                 </t-form>
             </div>
-        </t-dialog>
+        </CdpAccessibleDialog>
     </main>
 </template>
 

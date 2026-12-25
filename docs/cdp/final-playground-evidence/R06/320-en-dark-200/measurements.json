@@ -1,0 +1,140 @@
+{
+  "test": "P1-03 and P2-03 keep Sheet actions visible and identify the two save boundaries",
+  "viewport": {
+    "width": 320,
+    "height": 568
+  },
+  "metrics": [
+    {
+      "action": "Save",
+      "scroll": {
+        "start": 0,
+        "end": 783,
+        "height": 273,
+        "totalHeight": 1056
+      },
+      "heading": {
+        "x": 16,
+        "right": 304,
+        "y": 119.375,
+        "width": 288,
+        "height": 48,
+        "scrollWidth": 288,
+        "clientWidth": 288,
+        "leftPadding": 0,
+        "rightPadding": 0,
+        "font": "32px",
+        "lineHeight": "48px",
+        "color": "rgba(255, 255, 255, 0.9)"
+      },
+      "cancel": {
+        "x": 16,
+        "right": 128.546875,
+        "y": 175.375,
+        "width": 112.546875,
+        "height": 40,
+        "scrollWidth": 113,
+        "clientWidth": 113,
+        "leftPadding": 4,
+        "rightPadding": 4,
+        "font": "32px",
+        "lineHeight": "48px",
+        "color": "rgba(255, 255, 255, 0.9)"
+      },
+      "confirm": {
+        "x": 222.515625,
+        "right": 304,
+        "y": 175.375,
+        "width": 81.484375,
+        "height": 40,
+        "scrollWidth": 81,
+        "clientWidth": 81,
+        "leftPadding": 4,
+        "rightPadding": 4,
+        "font": "32px",
+        "lineHeight": "48px",
+        "color": "rgb(69, 130, 230)"
+      },
+      "editor": {
+        "x": 32,
+        "right": 288,
+        "y": 239.375,
+        "width": 256,
+        "height": 272.625,
+        "scrollWidth": 256,
+        "clientWidth": 256,
+        "leftPadding": 0,
+        "rightPadding": 0,
+        "font": "32px",
+        "lineHeight": "48px",
+        "color": "rgba(255, 255, 255, 0.9)"
+      }
+    },
+    {
+      "action": "Confirm",
+      "scroll": {
+        "start": 0,
+        "end": 783,
+        "height": 273,
+        "totalHeight": 1056
+      },
+      "heading": {
+        "x": 16,
+        "right": 304,
+        "y": 119.375,
+        "width": 288,
+        "height": 48,
+        "scrollWidth": 288,
+        "clientWidth": 288,
+        "leftPadding": 0,
+        "rightPadding": 0,
+        "font": "32px",
+        "lineHeight": "48px",
+        "color": "rgba(255, 255, 255, 0.9)"
+      },
+      "cancel": {
+        "x": 16,
+        "right": 128.546875,
+        "y": 175.375,
+        "width": 112.546875,
+        "height": 40,
+        "scrollWidth": 113,
+        "clientWidth": 113,
+        "leftPadding": 4,
+        "rightPadding": 4,
+        "font": "32px",
+        "lineHeight": "48px",
+        "color": "rgba(255, 255, 255, 0.9)"
+      },
+      "confirm": {
+        "x": 174.640625,
+        "right": 304,
+        "y": 175.375,
+        "width": 129.359375,
+        "height": 40,
+        "scrollWidth": 129,
+        "clientWidth": 129,
+        "leftPadding": 4,
+        "rightPadding": 4,
+        "font": "32px",
+        "lineHeight": "48px",
+        "color": "rgb(69, 130, 230)"
+      },
+      "editor": {
+        "x": 32,
+        "right": 288,
+        "y": 239.375,
+        "width": 256,
+        "height": 272.625,
+        "scrollWidth": 256,
+        "clientWidth": 256,
+        "leftPadding": 0,
+        "rightPadding": 0,
+        "font": "32px",
+        "lineHeight": "48px",
+        "color": "rgba(255, 255, 255, 0.9)"
+      }
+    }
+  ],
+  "log": []
+}

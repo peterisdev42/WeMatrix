@@ -36,7 +36,7 @@ interface WidgetOptions {
     secret: ReadonlyValue<string>
     status: ReadonlyValue<StatusValue> & { badgePlacement?: 'trailing' | 'inline' }
     tag: ReadonlyValue<TagValue | readonly TagValue[]> & { tagPosition?: 'right' | 'label'; placement?: 'trailing' | 'inline' }
-    avatar: ReadonlyValue<AvatarValue> & AvatarPosition & { badge?: AvatarBadge & { placement: 'avatar' } }
+    avatar: ReadonlyValue<AvatarValue> & AvatarPosition & { allowPreview?: ValueSource<boolean>; badge?: AvatarBadge & { placement: 'avatar' } }
     text: Edit<string>
     textarea: Edit<string>
     password: Value<string> & { editor?: Editor<string> & { allowReveal?: boolean } }
@@ -67,7 +67,7 @@ interface WidgetOptions {
     'file-picker': Value<File | null> & Pick<FileLimits, 'accept'>
     'file-upload': TextOptions<File[]> & Omit<FileLimits, 'maxFiles'>
     'image-upload': TextOptions<File[]> & FileLimits
-    'avatar-upload': TextOptions<File | null> & Omit<FileLimits, 'maxFiles'> & { avatar: ValueSource<AvatarValue> } & AvatarPosition
+    'avatar-upload': TextOptions<File | null> & Omit<FileLimits, 'maxFiles'> & { avatar: ValueSource<AvatarValue>; allowPreview?: ValueSource<boolean> } & AvatarPosition
     navigation: (Navigate & { accountAvatar?: never }) | { target: { name: 'setting'; params: { category: 'account' } }; accountAvatar: ValueSource<AvatarValue> }
     'external-link': { url: ValueSource<string> }
     action: Action & { actionLabel?: LocalText }

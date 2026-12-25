@@ -1,0 +1,4 @@
+/* The native CellGroup owns the surface inside a CDP form. */
+.t-form.cdp-form-surface {
+    background-color: transparent;
+}

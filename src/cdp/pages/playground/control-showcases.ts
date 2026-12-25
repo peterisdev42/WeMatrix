@@ -1,5 +1,4 @@
 import { ref, shallowRef } from 'vue'
-import { showToast } from '@/feedback'
 import { createFormFieldFixture, createFormFixture, fixtureOptions, type DateRange, type FormConfig, type FormFieldConfig, type FormFieldKind, type FormFieldValues, type ListBlock, type NavigationTarget, type PageAction, type Range, type Scalar, type TagValue, type TreeOption, type WidgetBinding, type WidgetConfig, type WidgetKind } from '@/cdp'
 import { widgetFixture, type FixtureBehavior } from './widget-fixtures'
 
@@ -211,7 +210,7 @@ export const widgetShowcases = {
             }),
         ]),
     ]),
-    avatar: widget('avatar', 'Avatar', 'Compares leading and trailing images and fallback initials.', false, ({ group, row, message }) => [group('image', 'Image', [row('image', { binding: read(avatar) }), row('right', { label: message('Avatar on the right'), avatarPosition: 'right', binding: read(avatar) }), row('icon', { label: message('Avatar with a leading icon'), icon: 'user', binding: read(avatar) })]), group('fallback', 'Fallback', [row(), row('broken', { label: message('Broken local avatar image'), binding: read({ src: 'data:image/png;base64,AAAA', fallback: 'B' }) })]), group('badge', 'Avatar badge', [row('overflow', { label: message('Overflow count'), binding: read(avatar), badge: { placement: 'avatar', count: 125, maxCount: 99 } }), row('zero', { label: message('Zero count'), badge: { placement: 'avatar', count: 0, showZero: true } })])]),
+    avatar: widget('avatar', 'Avatar', 'Compares leading and trailing images and fallback initials.', false, ({ group, row, message }) => [group('image', 'Image', [row('image', { binding: read(avatar) }), row('right', { label: message('Avatar on the right'), avatarPosition: 'right', binding: read(avatar), allowPreview: true }), row('icon', { label: message('Avatar with a leading icon'), icon: 'user', binding: read(avatar) })]), group('fallback', 'Fallback', [row(), row('broken', { label: message('Broken local avatar image'), binding: read({ src: 'data:image/png;base64,AAAA', fallback: 'B' }) })]), group('badge', 'Avatar badge', [row('overflow', { label: message('Overflow count'), binding: read(avatar), badge: { placement: 'avatar', count: 125, maxCount: 99 } }), row('zero', { label: message('Zero count'), badge: { placement: 'avatar', count: 0, showZero: true } })])]),
     text: widget('text', 'Text input', 'Edits text in a native Dialog. Confirm applies the draft and Cancel discards it.', true, (demo) => {
         const { group, row, message, translate } = demo
         return [group('default', 'Default', [row(), row('with-editor-description', { label: message('Text with description'), editor: { description: message('Editor description') } })]), group('empty', 'Empty', [row('empty', { label: message('Empty text') }, { empty: true })]), group('validation', 'Validation', [row('validation', { editor: { maxLength: 16, validate: (value) => (value.trim().length < 2 ? translate('Enter at least two characters') : undefined) } })]), group('disabled', 'Disabled', [row('disabled', { disabled: true })]), group('readonly', 'Read-only', [row('readonly', {}, { readonly: true })]), group('retry', 'Failure and retry', [row('retry', { description: message('The local save fails once. Confirm again to retry the same draft.') }, { write: onceRejected(demo, 'Example write failed') })])]
@@ -317,9 +316,17 @@ export const widgetShowcases = {
                 },
             }
             let selected: File | null = null
-            return row(suffix, { ...imageFiles, avatarPosition, label: message(avatarPosition === 'right' ? 'Avatar on the right' : 'Avatar upload'), avatar: () => ({ src: preview.value, fallback: 'A' }), binding })
+            return row(suffix, { ...imageFiles, avatarPosition, allowPreview: suffix === 'right', label: message(avatarPosition === 'right' ? 'Avatar on the right' : 'Avatar upload'), avatar: () => ({ src: preview.value, fallback: 'A' }), binding })
         }
-        return [group('default', 'Default', [example('', 'left'), example('right', 'right')]), group('retry', 'Failure and retry', [example('retry', 'left', true)])]
+        return [
+            group('default', 'Default', [example('', 'left'), example('right', 'right')]),
+            group('preview', 'Preview only', [row('preview-only', {
+                label: message('Avatar preview'),
+                avatar, allowPreview: true,
+                binding: bind<File | null>(null, { readonly: true }),
+            })]),
+            group('retry', 'Failure and retry', [example('retry', 'left', true)]),
+        ]
     }),
     navigation: widget('navigation', 'Navigation', 'Opens a local destination and returns using Back.', false, ({ row, group }) => [group('default', 'Destination', [row('', { target: controlLocation('control-result', 'navigation') })]), group('disabled', 'Disabled', [row('disabled', { disabled: true, target: controlLocation('control-result', 'navigation') })])]),
     'external-link': widget('external-link', 'External link', 'Sends an HTTP link to a local browser adapter.', false, ({ row, group, message, origin }) => {
@@ -388,7 +395,6 @@ type FieldExample<K extends FormFieldKind> = {
     title: string
     value?: FormFieldValues[K]
     field?: Partial<Omit<FormFieldConfig<K>, 'kind' | 'name'>>
-    submit?: 'retry'
 }
 
 function field<K extends FormFieldKind>(kind: K, title: string, description: string, examples: (context: ShowcaseContext) => readonly FieldExample<K>[]): Showcase<K> {
@@ -402,17 +408,7 @@ function field<K extends FormFieldKind>(kind: K, title: string, description: str
                 const id = 'field-' + kind + '-' + example.id
                 const initial = createFormFieldFixture(kind, context.translate)
                 const submitActionId = id + '-submit'
-                const submit = example.submit === 'retry' ? onceRejected(context, 'Example server rejected the form') : undefined
-                context.actions[submitActionId] = {
-                    kind: 'form',
-                    execute: async (_draft, { signal }) => {
-                        const result = await submit?.(signal)
-                        if (result && !result.ok) return result
-                        signal.throwIfAborted()
-                        if (!signal.aborted) showToast(context.translate('Example saved'), 'success', 1400)
-                        return { ok: true }
-                    },
-                }
+                context.actions[submitActionId] = { kind: 'form', execute: () => ({ ok: true }) }
                 const config = Object.assign({}, initial.field, example.field)
                 const form: FormConfig = {
                     id: id + '-form',
@@ -426,7 +422,7 @@ function field<K extends FormFieldKind>(kind: K, title: string, description: str
                     id,
                     title: context.message(example.title),
                     form,
-                    submitLabel: kind !== 'readonly' && !config.disabled && !config.readonly && context.message('Save example'),
+                    submitLabel: false,
                 }
             }),
     }
@@ -438,7 +434,7 @@ const readonly = { id: 'readonly', title: 'Read-only', field: { readonly: true }
 const required = (message: string) => [{ required: true, message }]
 
 export const fieldShowcases = {
-    text: field('text', 'Text input', 'Edits a Form draft and validates it on save.', ({ translate }) => [ordinary, { id: 'validation', title: 'Required value', value: '', field: { rules: required(translate('Enter a name')), maxLength: 16 } }, disabled, readonly, { id: 'retry', title: 'Failure and retry', submit: 'retry' }]),
+    text: field('text', 'Text input', 'Edits a Form draft and validates it on save.', ({ translate }) => [ordinary, { id: 'validation', title: 'Required value', value: '', field: { rules: required(translate('Enter a name')), maxLength: 16 } }, disabled, readonly]),
     textarea: field('textarea', 'Textarea', 'Applies the bottom sheet draft to the Form before saving.', ({ translate }) => [ordinary, { id: 'empty', title: 'Empty', value: '' }, { id: 'length', title: 'Character limit', field: { maxLength: 24, rules: required(translate('Enter some notes')) } }, disabled, readonly]),
     password: field('password', 'Password', 'Edits a masked Form draft with optional permission to reveal it.', ({ translate }) => [
         { id: 'reveal', title: 'Reveal permitted', value: 'demo-password', field: { allowReveal: true } },

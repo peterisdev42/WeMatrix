@@ -12,7 +12,7 @@ interface Proof {
 
 const proof = (scenario: string, title: string, states: readonly DemoState[], file = browser): Proof => ({ scenario, assertion: { file, title }, states })
 const toggle = 'shows six native Switch groups and preserves independent values across pending, failure and reset'
-const form = 'submits and validates isolated FormField drafts and restores them on reset'
+const form = 'keeps isolated FormField drafts and restores them on reset'
 const retry = 'keeps a failed production Dialog draft for retry and aborts a pending write on route change'
 const swipe = 'uses native SwipeCell gesture and keyboard actions on a single control page'
 
@@ -41,10 +41,10 @@ export const widgetShowcaseProofs: Partial<Record<WidgetKind, readonly Proof[]>>
     'image-upload': [proof('image-upload-default', 'previews a chosen image with ImageViewer and revokes its local URL on cancel', ['preview', 'opened', 'canceled'])],
     'external-link': [proof('external-link-default', 'keeps external-link demo requests within the safe local mock and captures its result', ['enabled', 'success']), proof('external-link-failure', 'keeps external-link demo requests within the safe local mock and captures its result', ['error'])],
     avatar: [proof('avatar-image', 'centers native Avatars in leading and trailing Cell positions', ['image']), proof('avatar-fallback', 'centers native Avatars in leading and trailing Cell positions', ['fallback'])],
-    tag: [proof('tag-trailing', 'wraps multiple native Tags in note and label positions', ['note-placement', 'single']), proof('tag-inline', 'wraps multiple native Tags in note and label positions', ['label-placement', 'multiple'])],
+    tag: [proof('tag-trailing', 'fits native Tags on one line and opens complete details from the remaining count', ['note-placement', 'single']), proof('tag-inline', 'fits native Tags on one line and opens complete details from the remaining count', ['label-placement', 'multiple'])],
 }
 
 export const fieldShowcaseProofs: Partial<Record<FormFieldKind, readonly Proof[]>> = {
     slider: [proof('field-slider-default', slider, ['minimum', 'maximum', 'dirty'])],
-    text: [proof('field-text-default', form, ['enabled', 'pristine', 'dirty', 'populated', 'reset', 'success']), proof('field-text-validation', form, ['invalid', 'empty']), proof('field-text-disabled', form, ['disabled']), proof('field-text-readonly', form, ['readonly'])],
+    text: [proof('field-text-default', form, ['enabled', 'pristine', 'dirty', 'populated', 'reset']), proof('field-text-disabled', form, ['disabled']), proof('field-text-readonly', form, ['readonly'])],
 }

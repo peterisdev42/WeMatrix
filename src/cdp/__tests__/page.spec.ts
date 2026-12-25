@@ -110,7 +110,7 @@ describe('CDP real native components', () => {
         expect(avatar.get('.t-cell__description').text()).toBe('Profile preview')
         const heading = wrapper.get('[data-testid="label-tag"] .cdp-cell__heading')
         expect(heading.element.firstElementChild?.textContent).toBe('Tag')
-        expect(heading.get('.t-tag').text()).toBe('Example')
+        expect(heading.get('.cdp-tags__visible .t-tag').text()).toBe('Example')
     })
 
     it('shows wrapped Tag collections and places an Avatar after the label when a leading icon is present', () => {
@@ -139,7 +139,7 @@ describe('CDP real native components', () => {
         expect(
             wrapper
                 .get('[data-testid="tags"]')
-                .findAll('.t-cell__note .t-tag')
+                .findAll('.t-cell__note .cdp-tags__visible .t-tag')
                 .map((tag) => tag.text()),
         ).toEqual(['Available', 'Example'])
         expect(wrapper.get('[data-testid="no-tags"]').text()).toBe('No tags')
@@ -781,6 +781,63 @@ it('switches native swipe panels, blocks tap-through and offers the same action 
     expect(leftPanel.attributes('aria-hidden')).toBe('true')
     await left.get('[role=group]').trigger('keydown', { key: 'ContextMenu' })
     expect(dependencies.navigation.navigate).toHaveBeenCalledExactlyOnceWith({ name: 'widget-gallery' })
+})
+
+it('revokes an open avatar preview without unlocking the read-only editor', async () => {
+    const allowed = ref(true)
+    const widget: WidgetConfig<'avatar-upload'> = {
+        ...widgetFixture('avatar-upload', 'stored-avatar'),
+        avatar: { fallback: 'A', src: '/mock/sticker.png' },
+        allowPreview: () => allowed.value,
+        binding: { read: () => null, readonly: true },
+    }
+    const wrapper = show(page([widget]))
+    const avatar = wrapper.get('.cdp-avatar-preview__trigger')
+    expect(wrapper.findAll('button')).toHaveLength(1)
+    await avatar.trigger('click')
+    await flushPromises()
+    expect(document.querySelector('.t-dialog img')?.getAttribute('src')).toBe('/mock/sticker.png')
+    expect(document.querySelector('.cdp-upload-editor')).toBeNull()
+
+    allowed.value = false
+    await flushPromises()
+    expect(wrapper.find('.cdp-avatar-preview__trigger').exists()).toBe(false)
+    expect(document.querySelector('.t-dialog img')).toBeNull()
+    expect(wrapper.get('.t-avatar img').attributes('src')).toBe('/mock/sticker.png')
+})
+
+it('uses the originating swipe commands and follows a live permission change without navigation', async () => {
+    const allowed = ref(true)
+    const execute = vi.fn(() => ({ ok: true as const }))
+    const other = vi.fn(() => ({ ok: true as const }))
+    const fixture: WidgetConfig<'swipe-navigation'> = {
+        ...widgetFixture('swipe-navigation', 'swipe-inline'),
+        actions: [{ actionId: 'first', label: 'First' }, { actionId: 'second', label: 'Second' }],
+    }
+    const dependencies: PageAdapters = { ...adapters(), swipeKeyboard: 'inline' }
+    const wrapper = show({
+        ...page([fixture]),
+        actions: { first: { available: () => allowed.value, execute }, second: { execute: other } },
+    }, dependencies)
+    const origin = wrapper.get('[role=group]')
+    ;(origin.element as HTMLElement).focus()
+    const viewport = wrapper.get('.cdp-content').element
+    viewport.scrollTop = 160
+    await origin.trigger('keydown', { key: 'F10', shiftKey: true })
+    await flushPromises()
+    expect(document.activeElement?.textContent).toBe('First')
+
+    allowed.value = false
+    await flushPromises()
+    expect(wrapper.findAll('.cdp-swipe-actions button').map((button) => button.text())).toEqual(['Second'])
+    expect(document.activeElement?.textContent).toBe('Second')
+    await wrapper.get('.cdp-swipe-actions button').trigger('click')
+    await flushPromises()
+    expect(execute).not.toHaveBeenCalled()
+    expect(other).toHaveBeenCalledTimes(1)
+    expect(dependencies.navigation.navigate).not.toHaveBeenCalled()
+    expect(document.activeElement).toBe(origin.element)
+    expect(viewport.scrollTop).toBe(160)
 })
 
 it('restores the plain Card Cell when every swipe action becomes unavailable', async () => {

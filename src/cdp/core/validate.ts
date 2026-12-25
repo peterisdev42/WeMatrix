@@ -147,6 +147,7 @@ const valueChecks = {
     defaultExpanded: boolean,
     avatarPosition: (value: unknown) => value === 'left' || value === 'right',
     allowReveal: boolean,
+    allowPreview: toggle,
     placement: (value: unknown) => value === 'trailing' || value === 'inline',
     badgePlacement: (value: unknown) => value === 'trailing' || value === 'inline',
     tagPosition: (value: unknown) => value === 'right' || value === 'label',

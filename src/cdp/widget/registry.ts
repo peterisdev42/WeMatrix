@@ -44,7 +44,7 @@ const informationEntries = {
     secret: ['display', 'information', 'Cell + masked note + visibility Icon', 'string', 'toggle-view', 'S1', bound],
     status: ['display', 'information', 'Cell + Badge + status text', 'StatusValue', 'none', 'S1', bound, ['badgePlacement']],
     tag: ['display', 'information', 'Cell + Tag (note or label)', 'TagValue | readonly TagValue[]', 'none', 'S1', bound, ['tagPosition', 'placement']],
-    avatar: ['display', 'information', 'Cell + Avatar (left or right)', 'AvatarValue', 'none', 'S3', bound, ['avatarPosition', 'badge']],
+    avatar: ['display', 'information', 'Cell + Avatar (left or right)', 'AvatarValue', 'none', 'S3', bound, ['avatarPosition', 'badge', 'allowPreview']],
 } as const satisfies Partial<Record<WidgetKind, SourceEntry>>
 
 const selectionEntries = {
@@ -78,7 +78,7 @@ const actionEntries = {
     'file-picker': ['file-media', 'editor', 'Cell → HTML file input', 'File | null', 'choose-file', 'S1', bound, ['accept']],
     'file-upload': ['file-media', 'editor', 'Cell → Popup + Upload + Buttons', 'File[0..1]', 'confirm', 'S1', bound, file],
     'image-upload': ['file-media', 'editor', 'Cell → Popup + Upload + ImageViewer + Buttons', 'File[]', 'confirm', 'S1', bound, [...file, 'maxFiles']],
-    'avatar-upload': ['file-media', 'editor', 'Cell + Avatar → Popup + Upload + Buttons', 'File | null', 'confirm', 'S3', [...bound, 'avatar'], [...file, 'avatarPosition']],
+    'avatar-upload': ['file-media', 'editor', 'Cell + Avatar → Popup + Upload + Buttons', 'File | null', 'confirm', 'S3', [...bound, 'avatar'], [...file, 'avatarPosition', 'allowPreview']],
     navigation: ['navigation-action', 'action', 'Cell(arrow) + Router adapter; Home account retains native Avatar', 'target', 'action', 'S6', target, ['accountAvatar']],
     'external-link': ['navigation-action', 'action', 'Cell + external-link Icon', 'HTTP(S) URL', 'action', 'S6', ['url']],
     action: ['navigation-action', 'action', 'Cell + action label', 'action ID', 'action', 'S1', byAction, ['actionLabel']],

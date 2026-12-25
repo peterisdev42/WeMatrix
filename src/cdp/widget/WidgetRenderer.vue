@@ -10,20 +10,21 @@
         <CdpTextDialog v-if="open && textEditor" :config="textEditor" :label="title" :value="value" :pending="pending" :error="error" @edit="model.reset" @commit="commit" @cancel="cancel" />
         <CdpSelector v-if="selector" :visible="open" :config="selector" :label="title" :value="value" :pending="pending" @commit="commit" @cancel="cancel" />
         <CdpUploadDialog v-if="open && upload" :config="upload" :label="title" :value="value" :error="error" :pending="pending" @commit="commit" @cancel="cancel" />
-        <Dialog v-if="open && formDialog" :visible="true" :title="resolveValue(formDialog.title)" :cancel-btn="{ content: t('cdp.cancel'), variant: 'text', disabled: formPending }" :confirm-btn="{ content: t('cdp.confirm'), variant: 'text', loading: formPending }" :close-on-overlay-click="!formPending" @confirm="form?.submit()" @close="cancel">
+        <CdpAccessibleDialog v-if="open && formDialog" plain dismiss-on-overlay :busy="formPending" :visible="true" :title="resolveValue(formDialog.title)" :cancel-btn="{ content: t('cdp.cancel'), variant: 'text', disabled: formPending }" :confirm-btn="{ content: t('cdp.confirm'), variant: 'text', loading: formPending }" @confirm="form?.submit()" @cancel="cancel">
             <CdpForm ref="form" :config="formDialog" dialog @saved="close" />
-        </Dialog>
+        </CdpAccessibleDialog>
         <ActionSheet v-if="open && widget.kind === 'action-menu'" :visible="true" :description="title" :items="menuItems" :show-cancel="!pending" :cancel-text="t('cdp.cancel')" @selected="(_item, index) => actionOption(choices[index])" @cancel="cancel" @close="(event) => !isActionSheetSelection(event) && cancel()" />
-        <Dialog v-if="confirmation" :visible="true" :title="resolveValue(confirmation.config.title)" :content="error ? dialogError : resolveValue(confirmation.config.message)" :close-on-overlay-click="!pending" :cancel-btn="{ content: t('cdp.cancel'), variant: 'text', disabled: pending }" :confirm-btn="{ content: resolveValue(confirmation.config.confirmLabel ?? t('cdp.confirm')), theme: confirmation.danger ? 'danger' : 'primary', variant: 'text', loading: pending, disabled: pending }" @confirm="confirmAction" @close="cancel" />
+        <CdpAccessibleDialog v-if="confirmation" plain dismiss-on-overlay :busy="pending" :visible="true" :title="resolveValue(confirmation.config.title)" :content="error ? dialogError : resolveValue(confirmation.config.message)" :cancel-btn="{ content: t('cdp.cancel'), variant: 'text', disabled: pending }" :confirm-btn="{ content: resolveValue(confirmation.config.confirmLabel ?? t('cdp.confirm')), theme: confirmation.danger ? 'danger' : 'primary', variant: 'text', loading: pending, disabled: pending }" @confirm="confirmAction" @cancel="cancel" />
     </div>
 </template>
 
 <script setup lang="ts">
+import CdpAccessibleDialog from '../components/CdpAccessibleDialog.vue'
 import { showToast } from '@/feedback'
 import { computed, h, inject, nextTick, ref, shallowRef, useTemplateRef, watch } from 'vue'
 import { matchedRouteKey, onBeforeRouteLeave, onBeforeRouteUpdate } from 'vue-router'
 import { useStepperBatch } from './stepper-batch'
-import { ActionSheet, Dialog } from 'tdesign-mobile-vue'
+import { ActionSheet } from 'tdesign-mobile-vue'
 import { LoadingIcon } from 'tdesign-icons-vue-next'
 import { resolveValue } from '../core/values'
 import { useRuntime } from '../runtime/context'
@@ -132,7 +133,7 @@ function close() {
     confirmation.value = undefined
     const focus = opener
     opener = undefined
-    if (focus?.isConnected) void nextTick(() => focus.focus())
+    if (focus?.isConnected) void nextTick(() => focus.focus({ preventScroll: true }))
 }
 
 function prepare() {

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { h, reactive, ref, useTemplateRef } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Switch, Toast, type FormInstanceFunctions } from 'tdesign-mobile-vue'
+import { Toast, type FormInstanceFunctions } from 'tdesign-mobile-vue'
 import DiscardDialog from './DiscardDialog.vue'
-import { CdpAccessibleDialog } from '@/cdp'
+import { CdpAccessibleDialog, CdpSwitchControl } from '@/cdp'
 import { CdpNavbarView } from '@/cdp'
 import { CdpTextField as TextField } from '@/cdp'
 import IntervalPicker from './IntervalPicker.vue'
@@ -33,19 +33,12 @@ const { asking, discard } = useDraftLeave(
     () => pending.value,
 )
 
-const notifySwitch = () =>
-    h(Switch, {
-        value: draft.reminders,
-        disabled: pending.value,
-        role: 'switch',
-        tabindex: pending.value ? -1 : 0,
-        'aria-label': labels.reminders,
-        'aria-checked': draft.reminders,
-        onChange: (value) => {
-            draft.reminders = Boolean(value)
-        },
-        onKeydown: activate,
-    })
+const notifySwitch = () => h(CdpSwitchControl, {
+    label: labels.reminders,
+    value: draft.reminders,
+    disabled: pending.value,
+    onChange: (value) => { draft.reminders = value },
+})
 const backToDirectory = useWorkflowBack()
 function back() {
     if (layer.value) return close()
@@ -95,7 +88,7 @@ async function submit() {
             <t-cell-group v-if="created" theme="card">
                 <t-cell :title="t('房间已创建', 'Room created')" />
             </t-cell-group>
-            <t-form v-else ref="form" :data="draft" :label-width="0" show-error-message @submit="submit">
+            <t-form class="cdp-form-surface" v-else ref="form" :data="draft" :label-width="0" show-error-message @submit="submit">
                 <t-cell-group theme="card" :title="t('基本资料', 'Room details')">
                     <TextField ref="nicknameInput" v-model="draft.nickname" name="nickname" error-id="nickname-error" :label="labels.nickname" :compact-label="t('昵称', 'Name')" :placeholder="labels.nicknamePlaceholder" :error="nickname.error.value" :readonly="pending" required @change="record('field.change', 'nickname'); nickname.change()" @blur="record('field.blur', 'nickname'); nickname.blur()" @confirm="submit" />
                     <TextField ref="limitInput" v-model="draft.limit" name="limit" error-id="limit-error" :label="labels.limit" :compact-label="t('人数上限', 'Limit')" :placeholder="t('请输入人数上限', 'Enter member limit')" kind="number" :error="limit.error.value" :readonly="pending" required last @change="record('field.change', 'limit'); limit.change()" @blur="record('field.blur', 'limit'); limit.blur()" @confirm="submit" />

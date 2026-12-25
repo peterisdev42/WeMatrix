@@ -1,0 +1,35 @@
+{
+  "test": "A01 A06 A07 Input matches native typography, shows keyboard focus and spends space on actual labels",
+  "field": {
+    "value": {
+      "family": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+      "size": "16px",
+      "weight": "400",
+      "line": "24px",
+      "color": "rgba(0, 0, 0, 0.9)",
+      "opacity": "1",
+      "tracking": "normal"
+    },
+    "placeholder": {
+      "family": "\"PingFang SC\", \"Microsoft YaHei\", \"Arial Regular\"",
+      "size": "16px",
+      "weight": "400",
+      "line": "normal",
+      "color": "rgb(117, 117, 117)",
+      "opacity": "1",
+      "tracking": "normal"
+    }
+  },
+  "log": [
+    {
+      "event": "field.blur",
+      "value": "nickname",
+      "focus": "个人资料账户昵称小林房间资料昵称小林\n        \n  "
+    },
+    {
+      "event": "field.blur",
+      "value": "nickname",
+      "focus": "个人资料账户昵称小林房间资料昵称小林\n        \n  "
+    }
+  ]
+}

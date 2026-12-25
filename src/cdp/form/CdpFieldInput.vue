@@ -2,19 +2,20 @@
     <!-- TDesign 1.17.2 always inserts a pointer-only eye in password mode. -->
     <div v-keyboard-focus v-if="kind === 'password'" class="cdp-keyboard-focus cdp-field-input cdp-field-input--password" :class="{ 'cdp-field-input--dialog': dialog }">
         <input :id="id" :name="name" :aria-label="label" :type="revealed && canReveal ? 'text' : 'password'" :value="value" :maxlength="maxLength" :placeholder="placeholder" :disabled="disabled" :readonly="readonly" :autofocus="autofocus" @input="passwordInput" @compositionend="passwordInput" />
-        <button v-if="canReveal" type="button" :aria-label="runtime.adapters.value.translate('cdp.showPassword')" :aria-pressed="revealed" @click="revealed = !revealed">
+        <button v-if="canReveal" type="button" :aria-label="revealLabel ?? t('cdp.showPassword')" :aria-pressed="revealed" @click="revealed = !revealed">
             <component :is="revealed ? icons['browse-off'] : icons.browse" aria-hidden="true" />
         </button>
     </div>
-    <Input v-else v-keyboard-focus ref="native" class="cdp-keyboard-focus cdp-field-input" :class="{ 'cdp-field-input--dialog': dialog }" :name="name" :type="kind" :inputmode="kind === 'number' ? 'decimal' : undefined" :value="value" :maxlength="maxLength" :placeholder="placeholder" :disabled="disabled" :readonly="readonly" :autofocus="autofocus" :align="dialog ? 'left' : 'right'" borderless @change="emit('change', $event)" />
+    <Input v-else v-keyboard-focus ref="native" class="cdp-keyboard-focus cdp-field-input" :class="{ 'cdp-field-input--dialog': dialog }" :name="name" :type="kind" :inputmode="kind === 'number' ? 'decimal' : undefined" :value="value" :maxlength="maxLength" :placeholder="placeholder" :disabled="disabled" :readonly="readonly" :autofocus="autofocus" :suffix-icon="suffixIcon" :align="dialog ? 'left' : 'right'" borderless @change="emit('change', $event)" @blur="emit('blur')" />
 </template>
 
 <script setup lang="ts">
 import { computed, ref, watch, watchPostEffect } from 'vue'
+import type { TdInputProps } from 'tdesign-mobile-vue/es/input/type'
 import { Input } from 'tdesign-mobile-vue'
 import { icons } from '@/icons'
 import { vKeyboardFocus } from '../components/keyboard-focus'
-import { useRuntime } from '../runtime/context'
+import { t } from '@/i18n'
 
 const props = defineProps<{
     id?: string
@@ -28,10 +29,11 @@ const props = defineProps<{
     disabled?: boolean
     readonly?: boolean
     allowReveal?: boolean
+    revealLabel?: string
     autofocus?: boolean
+    suffixIcon?: TdInputProps['suffixIcon']
 }>()
-const emit = defineEmits<{ change: [value: string | number] }>()
-const runtime = useRuntime()
+const emit = defineEmits<{ change: [value: string | number]; blur: [] }>()
 const revealed = ref(false)
 const canReveal = computed(() => !!props.allowReveal && !props.disabled && !props.readonly)
 watch(canReveal, (allowed) => {

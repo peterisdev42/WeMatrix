@@ -18,7 +18,7 @@ Each Widget requires `id`, `kind`, and one of `label` or `labelKey`. Common opti
 | secret | display | Cell + masked note + visibility Icon | string | toggle-view | S1 | binding |  |
 | status | display | Cell + Badge + status text | StatusValue | none | S1 | binding | badgePlacement |
 | tag | display | Cell + Tag (note or label) | TagValue \| readonly TagValue[] | none | S1 | binding | tagPosition, placement |
-| avatar | display | Cell + Avatar (left or right) | AvatarValue | none | S3 | binding | avatarPosition, badge |
+| avatar | display | Cell + Avatar (left or right) | AvatarValue | none | S3 | binding | avatarPosition, badge, allowPreview |
 | text | form-input | Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input | string | confirm | S1 | binding | editor |
 | textarea | form-input | Cell → Sheet + Form + FormItem + Textarea | string | confirm | S2 | binding | editor |
 | password | form-input | Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input | string | confirm | S1 | binding | editor |
@@ -46,7 +46,7 @@ Each Widget requires `id`, `kind`, and one of `label` or `labelKey`. Common opti
 | file-picker | file-media | Cell → HTML file input | File \| null | choose-file | S1 | binding | accept |
 | file-upload | file-media | Cell → Popup + Upload + Buttons | File[0..1] | confirm | S1 | binding | accept, maxSizeBytes, title |
 | image-upload | file-media | Cell → Popup + Upload + ImageViewer + Buttons | File[] | confirm | S1 | binding | accept, maxSizeBytes, title, maxFiles |
-| avatar-upload | file-media | Cell + Avatar → Popup + Upload + Buttons | File \| null | confirm | S3 | binding, avatar | accept, maxSizeBytes, title, avatarPosition |
+| avatar-upload | file-media | Cell + Avatar → Popup + Upload + Buttons | File \| null | confirm | S3 | binding, avatar | accept, maxSizeBytes, title, avatarPosition, allowPreview |
 | navigation | navigation-action | Cell(arrow) + Router adapter; Home account retains native Avatar | target | action | S6 | target | accountAvatar |
 | external-link | navigation-action | Cell + external-link Icon | HTTP(S) URL | action | S6 | url |  |
 | action | navigation-action | Cell + action label | action ID | action | S1 | actionId | actionLabel |

@@ -1,0 +1,47 @@
+{
+  "test": "A02 large text network feedback stays readable above all four editing or confirmation surfaces",
+  "toastBox": {
+    "x": 26.46875,
+    "y": 8,
+    "width": 267.0625,
+    "height": 72
+  },
+  "dialogBox": {
+    "x": 16,
+    "y": 111.375,
+    "width": 288,
+    "height": 456.625
+  },
+  "words": [
+    {
+      "left": 0,
+      "right": 0,
+      "height": 40
+    }
+  ],
+  "log": [
+    {
+      "event": "bio.confirm",
+      "value": "standalone",
+      "focus": "Save"
+    },
+    {
+      "event": "request",
+      "id": 1,
+      "action": "bio",
+      "value": "A long description that should remain readable after failure.\nA long description that should remain readable after failure.\nA long description that should remain readable after failure.\nA long description that should remain readable after failure.\n",
+      "focus": "Save"
+    },
+    {
+      "event": "network",
+      "id": 1,
+      "action": "bio",
+      "focus": "Save"
+    },
+    {
+      "event": "toast",
+      "value": "Failed. Try again.",
+      "focus": "Save"
+    }
+  ]
+}

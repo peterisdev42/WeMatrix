@@ -95,7 +95,7 @@ const backToDirectory = useWorkflowBack()
             <t-cell-group theme="card" :title="t('当前房间', 'Current room')">
                 <t-cell class="reference-value" :title="t('房间简介', 'About')" :description="t('在编辑器中直接保存。', 'Save in editor.')" :note="summary(standalone)" arrow hover role="button" tabindex="0" @keydown="activate" @click="edit('standalone', $event.e.currentTarget)" />
             </t-cell-group>
-            <t-form :data="formDraft" :label-width="0" @submit="save">
+            <t-form class="cdp-form-surface" :data="formDraft" :label-width="0" @submit="save">
                 <t-cell-group theme="card" :title="t('房间资料', 'Room profile')">
                     <t-form-item name="bio" class="reference-field" :label-width="0">
                         <t-cell class="reference-value" :title="t('房间简介', 'About')" :description="t('先存入草稿，再从页顶保存。', 'Draft. Save on page.')" :note="summary(formDraft.bio)" :arrow="!outside.pending.value" :hover="!outside.pending.value" :role="outside.pending.value ? undefined : 'button'" :tabindex="outside.pending.value ? undefined : 0" @keydown="!outside.pending.value && activate($event)" @click="edit('draft', $event.e.currentTarget)" />
@@ -110,7 +110,7 @@ const backToDirectory = useWorkflowBack()
                     <h2 id="bio-heading">{{ layer === 'draft' ? t('编辑简介草稿', 'Edit description draft') : labels.room }}</h2>
                     <t-button variant="text" theme="primary" :loading="pending" @click="confirm">{{ layer === 'draft' ? labels.confirm : labels.save }}</t-button>
                 </div>
-                <t-form ref="form" :data="draft" :label-width="0" show-error-message @submit="confirm">
+                <t-form class="cdp-form-surface" ref="form" :data="draft" :label-width="0" show-error-message @submit="confirm">
                     <t-cell-group theme="card">
                         <t-form-item name="bio" :rules="rules" class="reference-field" :label-width="0">
                             <t-cell :bordered="false" class="bio-editor-cell">

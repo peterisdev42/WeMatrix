@@ -1,14 +1,17 @@
 <template>
-    <Cell class="cdp-cell" :class="{ 'cdp-cell--danger': danger, 'cdp-cell--center-avatar': centerAvatar, 'cdp-cell--trailing-tags': hasTags && tagPosition !== 'label' }" :title="href || labelTags || statusInline ? renderTitle : title" v-bind="descriptionProps" :note="(avatar && trailingAvatar) || (hasTags && tagPosition !== 'label') || (status && !statusInline) ? renderNote : note" :image="avatar && !trailingAvatar ? renderAvatar : undefined" :left-icon="icon ? renderLeftIcon : undefined" :right-icon="checked !== undefined || rightContent || busy || rightIcon ? renderRightIcon : undefined" align="middle" :hover="interactive && !disabled && !busy" :arrow="arrow && !rightContent && !rightIcon && interactive && !disabled && !busy" :bordered="bordered ?? true" :required="required" :role="checked !== undefined ? 'checkbox' : interactive && !href ? 'button' : undefined" :aria-checked="checked" :tabindex="interactive && !disabled && !busy && !href ? 0 : undefined" :aria-disabled="disabled || busy ? true : undefined" :aria-busy="busy || undefined" @click="activate" @keydown="key">
+    <Cell class="cdp-cell" :class="{ 'cdp-cell--danger': danger, 'cdp-cell--center-avatar': centerAvatar, 'cdp-cell--trailing-tags': hasTags && tagPosition !== 'label' }" :title="href || labelTags || statusInline ? renderTitle : title" v-bind="descriptionProps" :note="(avatar && trailingAvatar) || (hasTags && tagPosition !== 'label') || (status && !statusInline) ? renderNote : note" :image="avatar && !trailingAvatar ? renderAvatar : undefined" :left-icon="icon ? renderLeftIcon : undefined" :right-icon="checked !== undefined || rightContent || busy || rightIcon ? renderRightIcon : undefined" align="middle" :hover="interactive && !disabled && !busy" :arrow="arrow && !rightContent && !rightIcon && interactive && !disabled && !busy" :bordered="bordered ?? true" :required="required" :role="checked !== undefined ? 'checkbox' : interactive && !href ? 'button' : undefined" :aria-checked="checked" :tabindex="interactive && !disabled && !busy && !href ? 0 : undefined" :aria-disabled="(disabled && !avatarPreview) || busy ? true : undefined" :aria-busy="busy || undefined" @click="activate" @keydown="key">
         <template v-if="slots.description" #description><slot name="description" /></template>
         <template v-if="slots.note" #note><slot name="note" /></template>
     </Cell>
 </template>
 
 <script setup lang="ts">
-import { Avatar, Badge, Cell, Checkbox, Loading, Tag } from 'tdesign-mobile-vue'
+import { Avatar, Badge, Cell, Checkbox, Loading } from 'tdesign-mobile-vue'
 import { computed, h, ref, watch } from 'vue'
 import type { TNode } from 'tdesign-mobile-vue/es/common'
+import CdpAccessibleDialog from '../components/CdpAccessibleDialog.vue'
+import { t } from '@/i18n'
+import CdpTags from './CdpTags.vue'
 import { icons } from '@/icons'
 import type { CdpIconName } from '../core/values'
 import type { AvatarBadge, AvatarValue, StatusValue, TagValue } from './types'
@@ -22,6 +25,7 @@ const props = withDefaults(defineProps<{
     note?: string | TNode
     icon?: CdpIconName
     avatar?: AvatarValue
+    avatarPreview?: boolean
     avatarBadge?: AvatarBadge
     status?: StatusValue
     statusInline?: boolean
@@ -64,15 +68,23 @@ function renderTitle() {
               )
             : h('span', props.title),
         props.statusInline && renderStatus(),
-        ...(labelTags.value?.map((tag) => h(Tag, { theme: tag.theme, content: tag.label })) ?? []),
+        labelTags.value && h(CdpTags, { tags: labelTags.value, label: props.title }),
     ])
 }
 
+const avatarOpen = ref(false)
+let avatarOpener: HTMLElement | undefined
+function closeAvatar() {
+    avatarOpen.value = false
+    avatarOpener?.focus({ preventScroll: true })
+}
+watch(() => props.avatarPreview, (allowed) => { if (!allowed) avatarOpen.value = false })
 const failedAvatar = ref<string>()
 watch(
     () => props.avatar?.src,
     () => {
         failedAvatar.value = undefined
+        avatarOpen.value = false
     },
 )
 
@@ -80,7 +92,7 @@ function renderAvatar() {
     const avatar = props.avatar
     if (!avatar) return
     const src = avatar.src
-    return h(
+    const image = h(
         Avatar,
         {
             key: src,
@@ -93,22 +105,40 @@ function renderAvatar() {
         },
         () => avatar.fallback,
     )
+    if (!props.avatarPreview || !src || failedAvatar.value === src) return image
+    return h('span', { class: 'cdp-avatar-preview' }, [
+        h('button', {
+            type: 'button',
+            class: 'cdp-avatar-preview__trigger',
+            'aria-label': t('cdp.previewImage') + ' ' + (props.title ?? ''),
+            onClick: (event: MouseEvent) => {
+                event.stopPropagation()
+                avatarOpener = event.currentTarget instanceof HTMLElement ? event.currentTarget : undefined
+                avatarOpen.value = true
+            },
+        }, [image]),
+        avatarOpen.value && h(CdpAccessibleDialog, {
+            visible: true,
+            title: props.title ?? t('cdp.previewImage'),
+            content: () => h('img', { class: 'cdp-avatar-preview__image', src, alt: props.title ?? '' }),
+            confirmBtn: t('common.close'),
+            dismissOnOverlay: true,
+            onConfirm: closeAvatar,
+            onCancel: closeAvatar,
+        }),
+    ])
 }
 
 const statusColors = { neutral: 'var(--td-text-color-secondary)', success: 'var(--td-success-color)', warning: 'var(--td-warning-color)', error: 'var(--td-error-color)' }
 function renderStatus() {
     const status = props.status
-    if (status) return h('span', { class: 'cdp-cell__status' }, [h(Badge, { dot: true, color: statusColors[status.tone] }), status.label])
+    if (status) return h('span', { class: 'cdp-cell__status' }, [h(Badge, { dot: true, color: statusColors[status.tone] }), h('span', { class: 'cdp-cell__status-text' }, status.label)])
 }
 
 function renderNote() {
     if (props.status) return renderStatus()
     if (trailingAvatar.value) return renderAvatar()
-    return h(
-        'span',
-        { class: 'cdp-cell__tags' },
-        props.tags?.map((tag) => h(Tag, { theme: tag.theme, content: tag.label })),
-    )
+    if (props.tags) return h(CdpTags, { tags: props.tags, label: props.title })
 }
 
 function renderLeftIcon() {
@@ -154,14 +184,29 @@ function key(event: KeyboardEvent) {
 .cdp-cell :deep(.t-cell__description),
 .cdp-cell :deep(.t-cell__note),
 .cdp-cell :deep(.t-cell__title-text) {
-    white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
-.cdp-cell :deep(.t-cell__title) {
-    min-width: min(25%, 5em);
+.cdp-cell :deep(.t-cell__description) {
+    white-space: pre-wrap;
 }
+.cdp-cell :deep(.t-cell__title),
 .cdp-cell :deep(.t-cell__note) {
-    min-width: min(28%, 5em);
+    min-width: 0;
+}
+.cdp-cell :deep(.t-cell__title-text),
+.cdp-cell :deep(.t-cell__note:not(:has(> *))) {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.cdp-cell :deep(.t-cell__title-text:not(:has(> *))) {
+    display: block;
+}
+.cdp-cell :deep(.t-cell__note:not(:has(> *))) {
+    display: block;
+    flex: 0 1 auto;
+    max-width: 55%;
+    text-align: end;
 }
 .cdp-cell :deep(.t-cell__right) {
     flex-shrink: 0;
@@ -202,6 +247,17 @@ function key(event: KeyboardEvent) {
     margin-inline: 0;
     text-align: start;
 }
+.cdp-cell :deep(.cdp-avatar-preview__trigger) {
+    display: flex;
+    border: 0;
+    padding: 0;
+    background: transparent;
+}
+:global(.cdp-avatar-preview__image) {
+    max-width: 100%;
+    max-height: 60vh;
+    object-fit: contain;
+}
 .cdp-cell--danger :deep(.t-cell__title-text) {
     color: var(--td-error-color);
 }
@@ -237,28 +293,38 @@ function key(event: KeyboardEvent) {
     flex: 0 1 60%;
     min-width: 0;
 }
-.cdp-cell :deep(.cdp-cell__heading),
-.cdp-cell :deep(.cdp-cell__tags) {
+.cdp-cell :deep(.cdp-cell__heading) {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 4px 8px;
+    gap: var(--td-spacer, 8px);
     min-width: 0;
 }
-.cdp-cell :deep(.cdp-cell__tags) {
-    justify-content: flex-end;
+.cdp-cell :deep(.cdp-cell__heading:has(.cdp-tags) > span:first-child) {
+    max-width: 52%;
 }
-.cdp-cell :deep(.cdp-cell__heading .t-tag),
-.cdp-cell :deep(.cdp-cell__tags .t-tag) {
-    max-width: 100%;
-    height: auto;
-    white-space: normal;
-    overflow-wrap: anywhere;
+.cdp-cell--trailing-tags :deep(.cdp-tags__visible) {
+    justify-content: flex-end;
 }
 .cdp-cell :deep(.cdp-cell__status) {
     display: inline-flex;
+    min-width: 0;
+    max-width: 100%;
     align-items: center;
     gap: 4px;
+}
+.cdp-cell :deep(.cdp-cell__status-text),
+.cdp-cell :deep(.cdp-cell__color-value) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.cdp-cell :deep(.cdp-cell__link),
+.cdp-cell :deep(.cdp-cell__heading > span:first-child) {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
 .cdp-cell :deep(.cdp-cell__link) {
     color: inherit;

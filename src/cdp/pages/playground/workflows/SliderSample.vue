@@ -71,7 +71,7 @@ const backToDirectory = useWorkflowBack()
         <CdpNavbarView :back="() => closePreset()" v-if="route.query.edit" :inert="asking" :title="presetTitle" :action="labels.save" :busy="pending" @action="save" />
         <CdpNavbarView :back="backToDirectory" v-else :inert="asking" :title="sampleTitles[3]!" :short-title="t('音量与提醒', 'Volume')" />
         <t-list class="reference-list" :inert="asking">
-            <t-form v-if="route.query.edit" ref="form" :data="preset" show-error-message :label-width="0" @submit="save">
+            <t-form class="cdp-form-surface" v-if="route.query.edit" ref="form" :data="preset" show-error-message :label-width="0" @submit="save">
                 <t-cell-group theme="card">
                     <t-form-item name="volume" class="reference-field" :label-width="0">
                         <SliderRow :title="labels.volume" :initial="preset.volume" action="draft-volume" :locked="pending" draft @commit="preset.volume = Number($event)" />

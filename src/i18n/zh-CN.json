@@ -1,5 +1,7 @@
 {
     "playground": {
+        "preview-only": "仅可预览",
+        "avatar-preview": "头像预览",
         "opens-a-read-only-record-and-reveals-auxiliary-commands-on-swipe": "打开只读记录，滑动可显示辅助操作。",
         "opens-the-management-page-for-a-browsable-member-record": "从成员记录进入管理页面。",
         "sync-record": "同步记录",
@@ -147,7 +149,6 @@
         "runs-a-local-command-and-shows-operation-feedback": "执行本地操作并显示结果。",
         "runs-a-primary-command-on-the-row-and-reveals-more-commands-on-swipe": "点击执行主要操作，左滑查看其他操作。",
         "runs-commands-from-a-native-actionsheet": "从原生操作面板执行命令。",
-        "save-example": "保存示例",
         "selected-date": "已选日期",
         "selected-path": "已选路径",
         "selected-range": "已选范围",
@@ -612,6 +613,8 @@
         "lowerBound": "下限",
         "oneImage": "1 张图片",
         "imageCount": "{count} 张图片",
+        "tags": "标签",
+        "moreTags": "查看另外 {count} 个标签",
         "previewImage": "预览图片",
         "copy": "复制",
         "reveal": "显示",

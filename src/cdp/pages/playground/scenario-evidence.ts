@@ -8,7 +8,7 @@ export const scenarioBrowserCases = {
     'copy-text/copy-value': 'preserves the empty copy row and only runs the adapter for actual content',
     'secret/secret-visibility': 'shows the secret action only for values that can be revealed',
     'status/status-tones': 'changes and resets the registered Status and Tag content from their family controls',
-    'tag/tag-placement': 'wraps multiple native Tags in note and label positions',
+    'tag/tag-placement': 'fits native Tags on one line and opens complete details from the remaining count',
     'avatar/avatar-placement': 'shows native Avatar loading for a real image request and configured fallbacks on missing and broken sources',
     'input/text-input': 'demonstrates Input cancel, invalid numbers and shared write failure with preserved drafts',
     'input/number-input': 'demonstrates Input cancel, invalid numbers and shared write failure with preserved drafts',

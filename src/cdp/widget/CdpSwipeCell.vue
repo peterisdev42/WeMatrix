@@ -1,5 +1,5 @@
 <template>
-    <div v-if="hasActions" :tabindex="swipeEnabled ? 0 : undefined" :role="swipeEnabled ? 'group' : undefined" :aria-label="swipeEnabled ? runtime.adapters.value.translate('cdp.swipeActions') : undefined" @click.capture="tap" @touchcancel.capture="cancel" @keydown="keyboard">
+    <div v-if="hasActions" ref="row" :tabindex="swipeEnabled ? 0 : undefined" :role="swipeEnabled ? 'group' : undefined" :aria-label="swipeEnabled ? runtime.adapters.value.translate('cdp.swipeActions') : undefined" @click.capture="tap" @touchcancel.capture="cancel" @keydown="keyboard">
         <SwipeCell class="cdp-swipe-cell" :opened="open" :disabled="!swipeEnabled" @change="change" @dragstart="canceled = false" @dragend="gestureEnd">
             <slot />
             <template v-if="swipeEnabled" #right>
@@ -13,7 +13,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onUnmounted, watch } from 'vue'
+import { computed, nextTick, onUnmounted, useTemplateRef, watch } from 'vue'
 import { Button, SwipeCell } from 'tdesign-mobile-vue'
 import { resolveValue } from '../core/values'
 import { useRuntime } from '../runtime/context'
@@ -24,6 +24,8 @@ const props = defineProps<{ id: string; actions: readonly ActionOption[]; equiva
 const emit = defineEmits<{ action: [option: ActionOption] }>()
 const runtime = useRuntime()
 const active = useSwipeGroup()
+const row = useTemplateRef<HTMLElement>('row')
+let keyboardOpened = false
 const identity = Symbol(props.id)
 const open = computed(() => active.value === identity)
 const optionDisabled = (action: ActionOption) => resolveValue(action.disabled ?? false)
@@ -33,11 +35,27 @@ const swipeEnabled = computed(() => hasActions.value && !props.busy)
 watch(swipeEnabled, (enabled) => {
     if (!enabled) close()
 })
+watch(open, (opened) => {
+    if (!opened) keyboardOpened = false
+})
+watch(() => options.value.filter((option) => !optionDisabled(option)), async () => {
+    if (!keyboardOpened || !open.value || !row.value?.contains(document.activeElement)) return
+    const previous = document.activeElement
+    await nextTick()
+    if (previous?.isConnected && !previous.matches(':disabled')) return
+    focusFirstAction()
+})
+function focusFirstAction() {
+    row.value?.querySelector<HTMLElement>('.cdp-swipe-actions button:not(:disabled)')?.focus({ preventScroll: true })
+}
 let suppressUntil = 0
 let canceled = false
 
 function close() {
-    if (open.value) active.value = undefined
+    if (!open.value) return
+    active.value = undefined
+    if (keyboardOpened) row.value?.focus({ preventScroll: true })
+    keyboardOpened = false
 }
 function change(value?: string) {
     if (!swipeEnabled.value || value !== 'right') {
@@ -70,7 +88,13 @@ function keyboard(event: KeyboardEvent) {
     }
     if ((event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')) && swipeEnabled.value) {
         event.preventDefault()
-        void runtime.adapters.value.navigation.navigate(props.equivalent)
+        if (runtime.adapters.value.swipeKeyboard !== 'inline') {
+            void runtime.adapters.value.navigation.navigate(props.equivalent)
+            return
+        }
+        keyboardOpened = true
+        active.value = identity
+        void nextTick(focusFirstAction)
     }
 }
 function action(option: ActionOption) {

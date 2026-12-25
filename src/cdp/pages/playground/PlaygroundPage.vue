@@ -168,6 +168,7 @@ function reset() {
 }
 const adapters: PageAdapters = {
     cardSpacing: 'native',
+    swipeKeyboard: 'inline',
     navigation: {
         navigate: async (target) => {
             if (typeof target !== 'string' && target.name === 'widget-gallery') {

@@ -37,7 +37,13 @@ function thumbnailsInUpload() {
 watchPostEffect(() => {
     const files = [...thumbnails.value.keys()]
     for (const [position, image] of thumbnailsInUpload().entries()) {
-        if (!props.preview) continue
+        if (!props.preview) {
+            image.removeAttribute('tabindex')
+            image.removeAttribute('role')
+            image.removeAttribute('aria-label')
+            image.removeAttribute('aria-disabled')
+            continue
+        }
         image.tabIndex = props.disabled ? -1 : 0
         image.setAttribute('role', 'button')
         image.setAttribute('aria-label', [runtime.adapters.value.translate('cdp.previewImage'), files[position]?.name].filter(Boolean).join(' '))
@@ -81,6 +87,7 @@ watch(
     },
     { immediate: true },
 )
+watch(() => props.preview, (enabled) => { if (!enabled) clear() })
 onUnmounted(() => {
     thumbnails.value.forEach((url) => URL.revokeObjectURL(url))
 })

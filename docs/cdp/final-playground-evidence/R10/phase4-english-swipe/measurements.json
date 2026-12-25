@@ -1,0 +1,21 @@
+{
+  "test": "Exploratory R10 successful removal from a member detail returns to the real list entry",
+  "card": {
+    "x": 16,
+    "y": 93,
+    "width": 288,
+    "height": 164
+  },
+  "name": {
+    "x": 52,
+    "y": 109,
+    "width": 156,
+    "height": 24
+  },
+  "action": {
+    "x": 264,
+    "y": 93,
+    "width": 40,
+    "height": 82
+  }
+}

@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { h, ref, useId, withDirectives } from 'vue'
-import { Button, Input } from 'tdesign-mobile-vue'
+import { Button } from 'tdesign-mobile-vue'
 import { CloseCircleFilledIcon } from 'tdesign-icons-vue-next'
 import { fieldRules, vFieldName } from './field-accessibility'
 import { t } from '@/i18n'
+import CdpFieldInput from '../form/CdpFieldInput.vue'
 import { vKeyboardFocus } from './keyboard-focus'
 
 const value = defineModel<string>({ required: true })
@@ -79,14 +80,16 @@ const clearIcon = () =>
     })
 const renderInput = () =>
     withDirectives(
-        h(Input, {
+        h(CdpFieldInput, {
             class: 'reference-input',
             name: props.name,
-            modelValue: value.value,
+            value: value.value,
+            kind: 'text',
+            id: inputId,
+            label: props.label,
             onChange: update,
             onBlur: blurred,
-            borderless: true,
-            align: props.untitled ? 'left' : 'right',
+            dialog: props.untitled,
             readonly: props.readonly,
             suffixIcon: value.value && !props.readonly ? clearIcon : undefined,
             placeholder: props.placeholder,

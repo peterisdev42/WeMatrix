@@ -1,5 +1,5 @@
 <template>
-    <CdpCell :class="{ 'cdp-cell--slider': slider, 'cdp-cell--center-checkbox': widget.kind === 'checkbox' && !rowDescription, 'cdp-cell--single-line-note': ['readonly', 'copy-text', 'textarea'].includes(widget.kind) }" :title="title" :href="href" :external="widget.kind === 'external-link'" :description="body" :has-description="Boolean(rowDescription)" :icon="widget.icon" :avatar="avatar" :avatar-position="'avatarPosition' in widget ? widget.avatarPosition : undefined" :avatar-badge="avatarBadge" :status="status" :status-inline="widget.kind === 'status' && widget.badgePlacement === 'inline'" :tags="tags" :tag-position="tagPosition" :avatar-size="widget.kind === 'navigation' && widget.accountAvatar ? '52px' : undefined" :aria-label="placeholder || widget.kind === 'checkbox' ? title : undefined" :note="noteContent" :right-icon="noteIcon" :right-content="direct?.kind === 'switch' ? renderControl : undefined" :checked="widget.kind === 'checkbox' ? value === true : undefined" :icon-action-label="iconActionLabel" :arrow="arrow" :interactive="interactive && !readOnlyEditor && !iconActionLabel" :disabled="disabled || (widget.kind === 'checkbox' && readonly)" :busy="pending" :danger="widget.kind === 'danger-action'" @activate="emit('activate')" />
+    <CdpCell :class="{ 'cdp-cell--slider': slider, 'cdp-cell--center-checkbox': widget.kind === 'checkbox' && !rowDescription, 'cdp-cell--single-line-note': ['readonly', 'copy-text', 'textarea'].includes(widget.kind) }" :title="title" :href="href" :external="widget.kind === 'external-link'" :description="body" :has-description="Boolean(rowDescription)" :icon="widget.icon" :avatar="avatar" :avatar-preview="avatarPreview" :avatar-position="'avatarPosition' in widget ? widget.avatarPosition : undefined" :avatar-badge="avatarBadge" :status="status" :status-inline="widget.kind === 'status' && widget.badgePlacement === 'inline'" :tags="tags" :tag-position="tagPosition" :avatar-size="widget.kind === 'navigation' && widget.accountAvatar ? '52px' : undefined" :aria-label="placeholder || widget.kind === 'checkbox' ? title : undefined" :note="noteContent" :right-icon="noteIcon" :right-content="direct?.kind === 'switch' ? renderControl : undefined" :checked="widget.kind === 'checkbox' ? value === true : undefined" :icon-action-label="iconActionLabel" :arrow="arrow" :interactive="interactive && !readOnlyEditor && !iconActionLabel && !(avatarPreview && disabled)" :disabled="disabled || (widget.kind === 'checkbox' && readonly)" :busy="pending" :danger="widget.kind === 'danger-action'" @activate="emit('activate')" />
 </template>
 
 <script setup lang="ts">
@@ -57,6 +57,11 @@ const avatar = computed<AvatarValue | undefined>(() => {
     if (widget.kind === 'swipe-avatar' || widget.kind === 'avatar-upload') return resolveValue(widget.avatar)
     if (widget.kind === 'navigation' && widget.accountAvatar) return resolveValue(widget.accountAvatar)
     return undefined
+})
+const avatarPreview = computed(() => {
+    const widget = props.widget
+    if (widget.kind === 'avatar') return !props.disabled && resolveValue(widget.allowPreview ?? false)
+    return widget.kind === 'avatar-upload' && (props.disabled || props.readonly) && resolveValue(widget.allowPreview ?? false)
 })
 const status = computed(() => {
     const widget = props.widget
@@ -181,7 +186,7 @@ const noteContent = computed(() => {
         return isRange(value) ? value.join(' – ') : isNumber(value) ? String(value) : ''
     }
     if (props.widget.kind === 'color-picker' && note.value) {
-        return () => [h('span', note.value), h('span', { class: 'cdp-cell__swatch', style: { backgroundColor: note.value }, 'aria-hidden': 'true' })]
+        return () => [h('span', { class: 'cdp-cell__color-value' }, note.value), h('span', { class: 'cdp-cell__swatch', style: { backgroundColor: note.value }, 'aria-hidden': 'true' })]
     }
     return note.value || (placeholder.value ? t('cdp.choose') : undefined)
 })

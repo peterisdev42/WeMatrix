@@ -10,7 +10,7 @@
                             :accept="config.accept ?? (image ? 'image/*' : undefined)"
                             :label="label"
                             :images-only="image"
-                            :preview="image"
+                            :preview="config.kind === 'image-upload' || (config.kind === 'avatar-upload' && resolveValue(config.allowPreview ?? false))"
                             :disabled="pending"
                             :max-files="config.kind === 'image-upload' ? config.maxFiles : 1"
                             :max-size-bytes="config.maxSizeBytes"

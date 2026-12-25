@@ -148,6 +148,7 @@ function renderInput() {
         value: typeof value === 'string' || isNumber(value) ? value : '',
         maxLength: field.maxLength,
         placeholder: resolveValue(field.placeholder ?? ''),
+        revealLabel: t('cdp.showPassword'),
         allowReveal: field.kind === 'password' && field.allowReveal,
         disabled: uneditable.value,
         readonly: readonly.value,

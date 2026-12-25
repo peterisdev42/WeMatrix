@@ -3,16 +3,16 @@
         <p v-if="feedback" :id="feedbackId" class="cdp-text-dialog__description" :class="{ 'cdp-text-dialog__error': validationError || error }" :role="validationError || error ? 'alert' : undefined">{{ feedback }}</p>
         <CdpTextareaForm ref="sheetForm" :label="label" :value="draft" :maxlength="limit" :placeholder="resolveValue(config.editor?.placeholder ?? '')" :disabled="busy" @change="edit" @submit="commit" />
     </CdpSheet>
-    <Dialog v-else :visible="true" :title="title" :content="dialogContent" :close-on-overlay-click="!busy" :cancel-btn="{ content: t('cdp.cancel'), variant: 'text', size: 'large', disabled: busy }" :confirm-btn="{ content: t('cdp.confirm'), variant: 'text', size: 'large', loading: busy, disabled: busy }" @close="cancel" @confirm="commit" />
+    <CdpAccessibleDialog v-else plain focus-editor :visible="true" :busy="busy" dismiss-on-overlay :title="title" :content="dialogContent" :cancel-btn="{ content: t('cdp.cancel'), variant: 'text', size: 'large', disabled: busy }" :confirm-btn="{ content: t('cdp.confirm'), variant: 'text', size: 'large', loading: busy, disabled: busy }" @cancel="cancel" @confirm="commit" />
 </template>
 
 <script setup lang="ts">
 import { computed, h, nextTick, onMounted, onScopeDispose, ref, shallowRef, useId, useTemplateRef, watchPostEffect } from 'vue'
-import { Dialog, Form, FormItem } from 'tdesign-mobile-vue'
+import { Form, FormItem } from 'tdesign-mobile-vue'
 import { resolveValue } from '../core/values'
 import { showToast } from '@/feedback'
 import { useRuntime } from '../runtime/context'
-import { trapTab } from '../components/keyboard'
+import CdpAccessibleDialog from '../components/CdpAccessibleDialog.vue'
 import { numericDraft } from './choices'
 import CdpSheet from './CdpSheet.vue'
 import CdpTextareaForm from './CdpTextareaForm.vue'
@@ -71,7 +71,7 @@ function dialogContent() {
             message && h('p', { id: feedbackId, class: ['cdp-text-dialog__description', { 'cdp-text-dialog__error': error }], role: error ? 'alert' : undefined }, message),
             h(
                 Form,
-                { data: formData.value, onSubmit: commit },
+                { class: 'cdp-form-surface', data: formData.value, onSubmit: commit },
                 {
                     default: () =>
                         h(
@@ -106,6 +106,7 @@ function dialogContent() {
                                                             maxLength: limit.value,
                                                             placeholder: resolveValue(props.config.editor?.placeholder ?? ''),
                                                             disabled: busy.value,
+                                                            revealLabel: t('cdp.showPassword'),
                                                             allowReveal: props.config.kind === 'password' && props.config.editor?.allowReveal,
                                                             autofocus: true,
                                                             onChange: edit,
@@ -133,22 +134,6 @@ onMounted(() => {
     if (props.config.kind !== 'textarea') focus()
     const input = root.value?.querySelector('input, textarea')
     input?.setAttribute('aria-label', props.label)
-})
-watchPostEffect((cleanup) => {
-    const dialog = dialogRoot.value?.closest<HTMLElement>('.t-dialog')
-    if (!dialog) return
-    dialog.setAttribute('role', 'dialog')
-    dialog.setAttribute('aria-modal', 'true')
-    dialog.setAttribute('aria-label', title.value)
-    function key(event: KeyboardEvent) {
-        if (event.key === 'Escape' && !event.isComposing) {
-            event.preventDefault()
-            event.stopPropagation()
-            cancel()
-        } else trapTab(event, dialog ?? null)
-    }
-    dialog.addEventListener('keydown', key)
-    cleanup(() => dialog.removeEventListener('keydown', key))
 })
 function cancel() {
     if (busy.value) return

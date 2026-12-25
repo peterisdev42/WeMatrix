@@ -7,17 +7,39 @@ test.use({ actionTimeout: 9000, viewport: { width: 390, height: 844 }, isMobile:
 
 async function inspectCards(page: Page) {
     return page.locator('.t-cell:visible').evaluateAll((cells) => cells.flatMap((cell) => {
+        const transparent = 'rgba(0, 0, 0, 0)'
+        const backdrop = (element: Element | null, x: number, y: number, stop?: Element | null) => {
+            for (let node = element; node && node !== stop; node = node.parentElement) {
+                const bounds = node.getBoundingClientRect()
+                const color = getComputedStyle(node).backgroundColor
+                if (x >= bounds.left && x < bounds.right && y >= bounds.top && y < bounds.bottom && color !== transparent) return color
+            }
+            return transparent
+        }
         const card = cell.closest('.t-cell-group')
-        const geometry = card?.getBoundingClientRect()
         const row = cell.getBoundingClientRect()
-        const css = card && getComputedStyle(card)
         const violations: string[] = []
-        if (!css || !geometry) violations.push('missing native CellGroup')
+        if (!card) violations.push('missing native CellGroup')
         else {
-            if (!card!.classList.contains('t-cell-group--card')) violations.push('full-width CellGroup')
-            if (parseFloat(css.borderTopLeftRadius) <= 0 || parseFloat(css.borderBottomRightRadius) <= 0) violations.push('missing Card corners')
-            if (row.left < geometry.left - 1 || row.right > geometry.right + 1) violations.push('row exceeds Card')
-            if (css.backgroundColor === 'rgba(0, 0, 0, 0)' && getComputedStyle(cell).backgroundColor === 'rgba(0, 0, 0, 0)') violations.push('missing Card surface')
+            const bounds = card.getBoundingClientRect()
+            const css = getComputedStyle(card)
+            if (!card.classList.contains('t-cell-group--card')) violations.push('full-width CellGroup')
+            if ([css.borderTopLeftRadius, css.borderTopRightRadius, css.borderBottomLeftRadius, css.borderBottomRightRadius].some((radius) => parseFloat(radius) <= 0)) violations.push('missing Card corners')
+            if (row.left < bounds.left - 1 || row.right > bounds.right + 1) violations.push('row exceeds Card')
+            if (css.overflowX !== 'hidden' && css.overflowX !== 'clip') violations.push('Card does not clip its children')
+            const middle = row.top + row.height / 2
+            const cardSurface = backdrop(cell, row.left + row.width / 2, middle, card.parentElement)
+            if (cardSurface === transparent) violations.push('missing Card surface')
+            const overlay = cell.closest('.t-dialog, .t-popup__content')
+            const popup = cell.closest('.cdp-selector--choices, .cdp-upload-editor, .reference-sheet')
+            const content = popup ?? (!overlay && cell.closest('.reference-list, .cdp-content, .cdp-page'))
+            if (content) {
+                const region = content.getBoundingClientRect()
+                if (bounds.left - region.left < 15 || region.right - bounds.right < 15) violations.push('missing Card side gutters')
+                const left = backdrop(card.parentElement, bounds.left - 2, middle)
+                const right = backdrop(card.parentElement, bounds.right + 2, middle)
+                if (left === cardSurface || right === cardSurface) violations.push('outer background masks Card gutters')
+            }
         }
         return violations.length ? [{ text: cell.textContent?.trim().slice(0, 90), violations }] : []
     }))
@@ -91,6 +113,25 @@ for (const review of [
         expect(errors).toEqual([])
     })
 }
+
+test('B05 detects an opaque Form masking a correctly inset Card', async ({ page }) => {
+    await setup(page)
+    await goto(page, 'r03')
+    await expect(page.getByRole('textbox', { name: '昵称' })).toBeVisible()
+    await expect.poll(() => inspectCards(page)).toEqual([])
+    const form = page.locator('main .t-form')
+    const card = form.locator('.t-cell-group--card').first()
+    const geometry = await card.boundingBox()
+    const evidence = resolve(process.env.CDP_REFERENCE_EVIDENCE ?? 'artifacts/cdp-reference/evidence', 'card-gutter')
+    await mkdir(evidence, { recursive: true })
+    await page.screenshot({ path: resolve(evidence, 'correct.png') })
+    await form.evaluate((node) => (node as HTMLElement).style.backgroundColor = 'var(--td-bg-color-container)')
+    expect(await card.boundingBox()).toEqual(geometry)
+    await expect.poll(() => inspectCards(page)).toContainEqual(expect.objectContaining({ violations: expect.arrayContaining(['outer background masks Card gutters']) }))
+    await page.screenshot({ path: resolve(evidence, 'masked.png') })
+    await form.evaluate((node) => (node as HTMLElement).style.removeProperty('background-color'))
+    await expect.poll(() => inspectCards(page)).toEqual([])
+})
 
 test('B02–B04 keep automatic and touch focus borderless, with a keyboard cue in Search and Sheet', async ({ page }) => {
     const errors = await setup(page)

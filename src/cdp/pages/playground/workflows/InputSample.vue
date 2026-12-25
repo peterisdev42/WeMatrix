@@ -21,7 +21,7 @@ const backToDirectory = useWorkflowBack()
     <main class="reference-page">
         <CdpNavbarView :back="backToDirectory" :title="sampleTitles[2]!" :short-title="t('注册资料', 'Sign-up')" />
         <t-list class="reference-list">
-            <t-form ref="form" :data="draft" :label-width="0" show-error-message>
+            <t-form class="cdp-form-surface" ref="form" :data="draft" :label-width="0" show-error-message>
                 <t-cell-group theme="card">
                     <TextField v-model="draft.nickname" name="nickname" error-id="nickname-error" :label="labels.nickname" :compact-label="t('昵称', 'Name')" :placeholder="labels.nicknamePlaceholder" :error="nickname.error.value" required @change="record('field.change', 'nickname'); nickname.change()" @blur="record('field.blur', 'nickname'); nickname.blur()" />
                     <TextField v-model="draft.password" name="password" error-id="password-error" :label="t('密码', 'Password')" :placeholder="t('请输入密码', 'Enter password')" kind="password" />
