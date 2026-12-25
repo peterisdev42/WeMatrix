@@ -1,5 +1,5 @@
 <template>
-    <CdpCell :class="{ 'cdp-cell--center-checkbox': widget.kind === 'checkbox' && !rowDescription, 'cdp-cell--single-line-note': widget.kind === 'textarea' }" :title="title" :href="href" :external="widget.kind === 'external-link'" :description="body" :has-description="Boolean(rowDescription)" :icon="widget.icon" :avatar="avatar" :avatar-position="'avatarPosition' in widget ? widget.avatarPosition : undefined" :avatar-badge="avatarBadge" :status="status" :status-inline="widget.kind === 'status' && widget.badgePlacement === 'inline'" :tags="tags" :tag-position="tagPosition" :avatar-size="widget.kind === 'navigation' && widget.accountAvatar ? '52px' : undefined" :aria-label="placeholder ? title : undefined" :note="noteContent" :right-icon="noteIcon" :right-content="trailingControl ? renderControl : undefined" :icon-action-label="iconActionLabel" :arrow="arrow" :interactive="interactive && !readOnlyEditor && !iconActionLabel" :disabled="disabled" :busy="pending" :danger="widget.kind === 'danger-action'" @activate="emit('activate')" />
+    <CdpCell :class="{ 'cdp-cell--slider': slider, 'cdp-cell--center-checkbox': widget.kind === 'checkbox' && !rowDescription, 'cdp-cell--single-line-note': ['readonly', 'copy-text', 'textarea'].includes(widget.kind) }" :title="title" :href="href" :external="widget.kind === 'external-link'" :description="body" :has-description="Boolean(rowDescription)" :icon="widget.icon" :avatar="avatar" :avatar-position="'avatarPosition' in widget ? widget.avatarPosition : undefined" :avatar-badge="avatarBadge" :status="status" :status-inline="widget.kind === 'status' && widget.badgePlacement === 'inline'" :tags="tags" :tag-position="tagPosition" :avatar-size="widget.kind === 'navigation' && widget.accountAvatar ? '52px' : undefined" :aria-label="placeholder || widget.kind === 'checkbox' ? title : undefined" :note="noteContent" :right-icon="noteIcon" :right-content="direct?.kind === 'switch' ? renderControl : undefined" :checked="widget.kind === 'checkbox' ? value === true : undefined" :icon-action-label="iconActionLabel" :arrow="arrow" :interactive="interactive && !readOnlyEditor && !iconActionLabel" :disabled="disabled || (widget.kind === 'checkbox' && readonly)" :busy="pending" :danger="widget.kind === 'danger-action'" @activate="emit('activate')" />
 </template>
 
 <script setup lang="ts">
@@ -7,7 +7,7 @@ import { computed, h, shallowRef, watch } from 'vue'
 import { resolveValue } from '../core/values'
 import { useRuntime } from '../runtime/context'
 import type { AvatarValue, WidgetConfig } from './types'
-import { choiceSummary, dateDisplay, pickerSummary, treeSummary } from './choices'
+import { choiceSummary, dateDisplay, textareaSummary, pickerSummary, treeSummary } from './choices'
 import { isDateRange, isNumber, isRange, isScalar, isSelection } from './models'
 
 import { widgetRegistry } from './registry'
@@ -39,7 +39,6 @@ const direct = computed(() => {
 })
 const trailingControl = computed(() => direct.value?.kind === 'switch' || direct.value?.kind === 'checkbox')
 const iconActionLabel = computed(() => {
-    if (props.widget.kind === 'copy-text') return t('cdp.copy') + ' ' + title.value
     if (props.widget.kind === 'secret') return t(props.revealed ? 'cdp.hide' : 'cdp.reveal') + ' ' + title.value
     return undefined
 })
@@ -132,12 +131,24 @@ const note = computed(() => {
     if (widget.kind === 'action-sheet' || widget.kind === 'radio-group' || widget.kind === 'checkbox-group') {
         return choiceSummary(resolveValue(widget.options), value, t('cdp.unknownValue'))
     }
+    if (widget.kind === 'image-upload' && Array.isArray(value)) {
+        const count = value.length
+        return count ? t(count === 1 ? 'cdp.oneImage' : 'cdp.imageCount').replace('{count}', String(count)) : ''
+    }
     if (value instanceof File) return value.name
     if (Array.isArray(value) && value.every((item) => item instanceof File)) return value.map((item) => item.name).join(', ')
     if (isDateRange(value)) return value.start && value.end ? dateDisplay(value.start) + ' – ' + dateDisplay(value.end) : ''
     if (typeof value === 'string' && ['calendar', 'date-picker', 'datetime-picker'].includes(widget.kind)) return dateDisplay(value)
-    if (widget.kind === 'textarea' && typeof value === 'string') return value.split(/\r\n|\r|\n/u, 1)[0] ?? ''
-    if (widget.kind === 'duration' && typeof value === 'number') return value + ' ' + t('cdp.milliseconds')
+    if (widget.kind === 'textarea' && typeof value === 'string') return textareaSummary(value)
+    if (widget.kind === 'duration' && typeof value === 'number') {
+        const unit = [...widget.units]
+            .sort((a, b) => b.milliseconds - a.milliseconds)
+            .find((unit) => widget.amounts.includes(value / unit.milliseconds))
+        if (!unit) return value + ' ' + t('cdp.milliseconds')
+        const unitKeys: Record<number, string> = { 1000: 'cdp.secondsShort', 60000: 'cdp.minutesShort', 3600000: 'cdp.hoursShort' }
+        const unitKey = unitKeys[unit.milliseconds]
+        return value / unit.milliseconds + ' ' + (unitKey ? t(unitKey) : resolveValue(unit.label))
+    }
     return isScalar(value) ? String(value) : ''
 })
 const rowDescription = computed(() => describe(resolveValue(props.widget.description ?? ''), unavailable.value, !props.disabled && props.readonly && (readOnlyEditor.value || direct.value) ? t('cdp.readOnly') : ''))

@@ -1,0 +1,62 @@
+{
+  "test": "A04 A05 R09 confirms filtered choices without a count and keeps two notification scopes independent",
+  "log": [
+    {
+      "event": "notify-devices.change",
+      "value": true,
+      "focus": "同步消息通知将消息通知同步到已登录的设备。"
+    },
+    {
+      "event": "request",
+      "id": 1,
+      "action": "notify-devices",
+      "value": true,
+      "focus": "同步消息通知将消息通知同步到已登录的设备。"
+    },
+    {
+      "event": "ok",
+      "id": 1,
+      "action": "notify-devices",
+      "focus": "同步消息通知将消息通知同步到已登录的设备。"
+    },
+    {
+      "event": "request",
+      "id": 2,
+      "action": "save-device-preferences",
+      "value": {
+        "notifyOtherDevices": false
+      },
+      "focus": "保存"
+    },
+    {
+      "event": "ok",
+      "id": 2,
+      "action": "save-device-preferences",
+      "focus": "保存"
+    },
+    {
+      "event": "recipients.change",
+      "value": [
+        "alice",
+        "li"
+      ],
+      "focus": "李四产品团队"
+    },
+    {
+      "event": "request",
+      "id": 3,
+      "action": "recipients",
+      "value": [
+        "alice",
+        "li"
+      ],
+      "focus": "确认"
+    },
+    {
+      "event": "ok",
+      "id": 3,
+      "action": "recipients",
+      "focus": "确认"
+    }
+  ]
+}

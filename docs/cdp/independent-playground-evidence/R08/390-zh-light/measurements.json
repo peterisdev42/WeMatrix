@@ -1,0 +1,140 @@
+{
+  "test": "R08 ActionSheet selection and Picker confirmation write at different boundaries",
+  "dimensions": {
+    "root": {
+      "x": 0,
+      "right": 390,
+      "y": 844,
+      "width": 390,
+      "height": 258,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "wheel": {
+      "x": 0,
+      "right": 390,
+      "y": 902,
+      "width": 390,
+      "height": 200,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "leftPadding": 32,
+      "rightPadding": 32,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    }
+  },
+  "native": {
+    "root": {
+      "x": 0,
+      "right": 390,
+      "y": 586,
+      "width": 390,
+      "height": 258,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "wheel": {
+      "x": 0,
+      "right": 390,
+      "y": 644,
+      "width": 390,
+      "height": 200,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "leftPadding": 32,
+      "rightPadding": 32,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgba(0, 0, 0, 0.9)"
+    }
+  },
+  "log": [
+    {
+      "event": "level.selected",
+      "value": "mentions",
+      "focus": "仅提及我"
+    },
+    {
+      "event": "request",
+      "id": 1,
+      "action": "level",
+      "value": "mentions",
+      "focus": "仅提及我"
+    },
+    {
+      "event": "network",
+      "id": 1,
+      "action": "level",
+      "focus": "通知级别仅提及我"
+    },
+    {
+      "event": "toast",
+      "value": "通知级别更新失败，请重试",
+      "focus": "通知级别仅提及我"
+    },
+    {
+      "event": "level.selected",
+      "value": "mentions",
+      "focus": "仅提及我"
+    },
+    {
+      "event": "request",
+      "id": 2,
+      "action": "level",
+      "value": "mentions",
+      "focus": "仅提及我"
+    },
+    {
+      "event": "ok",
+      "id": 2,
+      "action": "level",
+      "focus": "通知级别仅提及我"
+    },
+    {
+      "event": "interval.pick",
+      "value": [
+        "m10"
+      ],
+      "focus": "提醒间隔"
+    },
+    {
+      "event": "interval.pick",
+      "value": [
+        "m10"
+      ],
+      "focus": "提醒间隔"
+    },
+    {
+      "event": "interval.confirm",
+      "value": "m10",
+      "focus": "确定"
+    },
+    {
+      "event": "request",
+      "id": 3,
+      "action": "interval",
+      "value": [
+        "m10"
+      ],
+      "focus": "确定"
+    },
+    {
+      "event": "ok",
+      "id": 3,
+      "action": "interval",
+      "focus": "确定"
+    }
+  ]
+}

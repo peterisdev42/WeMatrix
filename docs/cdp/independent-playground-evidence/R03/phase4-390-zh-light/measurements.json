@@ -1,0 +1,16 @@
+{
+  "test": "A08 ten pages retain native titled groups and token spacing at 390-zh-light",
+  "groups": [
+    {
+      "x": 16,
+      "width": 358,
+      "gap": 16,
+      "titleHeight": 0,
+      "bottom": 270
+    }
+  ],
+  "padding": 16,
+  "bottomGap": 574,
+  "scrolls": false,
+  "overflow": 0
+}

@@ -5,9 +5,9 @@
         <Calendar v-if="visible" :visible="visible" :title="nativeTitle" :min-date="config.minDate" :max-date="config.maxDate" :type="config.kind === 'calendar' ? 'single' : 'range'" :value="date" :format="formatCalendarDay" :confirm-btn="{ content: t('cdp.confirm'), loading: pending, disabled: pending || (!date && !calendarHasSelection) }" @select="selectCalendarDay" @confirm="calendarConfirm" @close="(trigger) => trigger !== 'confirm-btn' && trigger !== 'auto-close' && cancel()" />
     </template>
     <Popup v-else :visible="visible" placement="bottom" :close-on-overlay-click="!pending" @opened="focusPanel" @update:visible="(visible) => !visible && cancel()">
-        <section ref="content" class="cdp-selector" :class="{ 'cdp-selector--pending': pending }" role="dialog" aria-modal="true" :aria-label="title" :aria-busy="pending || undefined" tabindex="-1" @keydown="keyboard" @pointerup="pointerUp" @pointerdown="colorPointer" @pointermove="colorPointer" @pointercancel="colorPointer">
+        <section ref="content" class="cdp-selector" :class="{ 'cdp-selector--pending': pending, 'cdp-selector--choices': config.kind === 'radio-group' || config.kind === 'checkbox-group' }" role="dialog" aria-modal="true" :aria-label="title" :aria-busy="pending || undefined" tabindex="-1" @keydown="keyboard" @pointerup="pointerUp" @pointerdown="colorPointer" @pointermove="colorPointer" @pointercancel="colorPointer">
             <h2 v-if="withButtons">{{ title }}</h2>
-            <Picker v-if="config.kind === 'picker' || config.kind === 'duration'" :title="title" :columns="columns.map((column) => column.map(present))" :value="selection" :cancel-btn="t('cdp.cancel')" :confirm-btn="t('cdp.confirm')" @confirm="pickerConfirm" @cancel="cancel" />
+            <Picker v-if="config.kind === 'picker' || config.kind === 'duration'" :title="title" :columns="wheelColumns" :value="wheelSelection" @pick="rememberPick" :cancel-btn="t('cdp.cancel')" :confirm-btn="t('cdp.confirm')" @confirm="pickerConfirm" @cancel="cancel" />
             <TreeSelect v-else-if="config.kind === 'tree-select'" :options="treeNative" :value="selection" @change="treeChange" />
             <ColorPicker
                 v-else-if="config.kind === 'color-picker'"
@@ -123,6 +123,7 @@ const singleChoice = computed(() => (isScalar(draft.value) ? findOption(choiceOp
 const choiceValid = computed(() => {
     if (props.config.kind === 'radio-group') return Boolean(singleChoice.value)
     if (props.config.kind === 'checkbox-group') return isSelection(draft.value)
+    if (props.config.kind === 'tree-select') return Boolean(validTree.value)
     return true
 })
 
@@ -137,6 +138,10 @@ const sheetItems = computed(() =>
 function selectSheet(index: number) {
     const option = options.value[index]
     if (!option || props.pending || resolveValue(option.disabled ?? false)) return
+    if (option.value === props.value) {
+        cancel()
+        return
+    }
     sheetDraft.value = option.value
     commit(option.value)
 }
@@ -186,6 +191,22 @@ const selection = computed(() => {
     return isSelection(draft.value) ? draft.value.map(encode) : []
 })
 
+const validTree = computed(() => selection.value.length ? treePath(tree.value, selection.value) : undefined)
+const unselected = ''
+const pickedKeys = shallowRef<Array<string | number>>()
+watch(() => props.visible, () => { pickedKeys.value = undefined })
+const wheelSelection = computed(() => columns.value.map((column, index) => {
+    const key = pickedKeys.value?.[index] ?? selection.value[index]
+    return findOption(column, key) && key !== undefined ? key : unselected
+}))
+const wheelColumns = computed(() => columns.value.map((column, index) => {
+    const options = column.map(present)
+    return wheelSelection.value[index] === unselected ? [{ label: t('cdp.choose'), value: unselected, disabled: false }, ...options] : options
+}))
+function rememberPick(keys: Array<string | number>) {
+    if (!props.pending) pickedKeys.value = keys
+}
+
 function cancel() {
     if (!props.pending) emit('cancel')
 }
@@ -218,7 +239,7 @@ function confirmSelection() {
             if (isSelection(value)) commit(value)
             break
         case 'tree-select':
-            if (isSelection(value)) commit(value)
+            if (validTree.value) commit(validTree.value)
             break
         case 'color-picker':
             if (typeof value === 'string') commit(value)
@@ -318,6 +339,10 @@ onUpdated(enhance)
 .cdp-selector {
     padding-bottom: var(--safe-bottom, env(safe-area-inset-bottom));
 }
+.cdp-selector--choices {
+    display: flow-root;
+    background: var(--td-bg-color-page);
+}
 .cdp-selector h2 {
     margin: 12px 16px;
 }
@@ -329,6 +354,9 @@ onUpdated(enhance)
 .cdp-selector__buttons > * {
     flex: 1 1 0;
     max-width: 180px;
+}
+.cdp-selector--pending :deep(.t-picker__main) {
+    pointer-events: none;
 }
 .cdp-selector--pending :deep(.t-picker__confirm) {
     position: relative;

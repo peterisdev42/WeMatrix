@@ -3,9 +3,9 @@
     <Switch v-else-if="config.kind === 'switch'" :loading="pending" :aria-busy="pending || undefined" :value="props.value === true" :disabled :aria-label="label" role="switch" :tabindex="disabled ? -1 : 0" :aria-disabled="disabled" :aria-checked="props.value === true" @keydown="toggle" @change="change" />
     <Checkbox v-else-if="config.kind === 'checkbox'" icon="rectangle" :checked="props.value === true" :disabled :aria-label="label" role="checkbox" :tabindex="disabled ? -1 : 0" :aria-disabled="disabled" :aria-checked="props.value === true" @keydown="toggle" @change="change" />
     <Segmented v-else-if="config.kind === 'segmented'" block :options="optionsNative" :value="encoded" :disabled :aria-label="label" :tabindex="disabled ? -1 : 0" @keydown="segmentKey" @change="choice($event.value)" />
-    <Rate v-else-if="config.kind === 'rate'" class="cdp-rate" placement="" :value="value" :count="config.count" :allow-half="config.allowHalf" :disabled :aria-label="label" role="slider" :aria-valuenow="value" :aria-valuemin="0" :aria-valuemax="config.count ?? 5" :tabindex="disabled ? -1 : 0" @keydown="rateKey" @click.capture="rateClick" @touchstart.capture="rateTouchStart" @touchmove.capture="rateTouchMove" @change="change" />
-    <div v-else>
-        <Slider ref="slider" :label="false" :show-extreme-value="false" @keydown="sliderKey" v-bind="numeric" :range="config.kind === 'range-slider'" :value="sliderValue" :disabled :aria-label="label" @change="sliderChange" @click.capture="preventDragClick" @pointerdown.capture="startPointer" @pointerdown="pointer" @pointermove="pointer" @pointerup="pointer" @pointercancel="pointer" @dragstart="dragging = true" @dragend="(value, { e }) => dragEnd(value, e)" />
+    <Rate v-else-if="config.kind === 'rate'" class="cdp-rate" placement="" :gap="config.allowHalf ? 0 : undefined" :value="ratePreview ?? value" :count="config.count" :allow-half="config.allowHalf" :disabled :aria-label="label" role="slider" :aria-valuenow="ratePreview ?? value" :aria-valuemin="0" :aria-valuemax="config.count ?? 5" :tabindex="disabled ? -1 : 0" @keydown="rateKey" @touchstart.capture="startRate" @touchmove.capture="moveRate" @touchend="endRate" @touchcancel="cancelRate" @change="rateChange" />
+    <div v-else class="cdp-slider-track" @touchmove.capture="moveSlider">
+        <Slider ref="slider" :label="false" :show-extreme-value="false" @keydown="sliderKey" v-bind="numeric" :range="config.kind === 'range-slider'" :value="sliderValue" :disabled :aria-label="label" @change="sliderChange" @click.capture="preventDragClick" @pointerdown.capture="startPointer" @pointerdown="pointer" @pointermove="pointer" @pointerup="pointer" @pointercancel="pointer" @dragstart="beginSlider" @dragend="(_value, { e }) => dragEnd(e)" />
     </div>
 </template>
 
@@ -15,6 +15,7 @@ import { Checkbox, Rate, Segmented, Slider, Stepper, Switch } from 'tdesign-mobi
 import { resolveValue } from '../core/values'
 import type { WidgetConfig } from './types'
 import type { FormFieldConfig } from '../form/types'
+import { sliderGestureValue, trackSliderGesture, type SliderGesture } from '../components/slider-gesture'
 import { forwardNativePointer } from './native-events'
 import { encode, findOption, present } from './choices'
 import { isNumber, isRange, isScalar } from './models'
@@ -41,7 +42,7 @@ const numeric = computed(() => {
     return { min: config.min, max: config.max, step: config.step }
 })
 const sliderValue = shallowRef<number | number[]>()
-let dragging = false
+let gesture: SliderGesture | undefined
 let ignoreDragClick = false
 
 function startPointer() {
@@ -59,7 +60,7 @@ function preventDragClick(event: MouseEvent) {
 watch(
     () => props.value,
     (value) => {
-        dragging = false
+        gesture = undefined
         sliderValue.value = isNumber(value) || isRange(value) ? value : undefined
     },
     { immediate: true },
@@ -69,7 +70,7 @@ watch(
     (disabled) => {
         if (!disabled) return
         emit('preview')
-        dragging = false
+        gesture = undefined
         const value = props.value
         sliderValue.value = isNumber(value) || isRange(value) ? value : undefined
     },
@@ -115,6 +116,7 @@ function ariaSlider() {
     const current = isRange(sliderValue.value) ? sliderValue.value : [isNumber(sliderValue.value) ? sliderValue.value : (numeric.value.min ?? 0)]
     const thumbs = host.querySelectorAll<HTMLElement>('.t-slider__dot')
     thumbs.forEach((thumb, index) => {
+        thumb.dataset.thumb = String(index)
         thumb.tabIndex = props.disabled ? -1 : 0
         thumb.setAttribute('role', 'slider')
         thumb.setAttribute('aria-label', thumbs.length === 1 ? props.label : props.label + ' ' + (index + 1))
@@ -159,69 +161,87 @@ function rateKey(event: KeyboardEvent) {
     change(next)
 }
 
-const halfRate = computed(() => props.config.kind === 'rate' && props.config.allowHalf)
-let rateTouchStarted = 0
+const ratePreview = shallowRef<number>()
+let rateStart: { x: number; y: number; direction?: 'x' | 'y' } | undefined
 
-function rateClick(event: MouseEvent) {
-    if (!halfRate.value || !(event.target instanceof Element) || !event.target.closest('.t-rate__icon')) return
-    event.stopPropagation()
-    selectHalfRate(event.currentTarget, event.clientX)
-}
-
-function rateTouchStart(event: TouchEvent) {
-    if (halfRate.value) rateTouchStarted = event.timeStamp
-}
-
-function rateTouchMove(event: TouchEvent) {
-    if (!halfRate.value) return
-    event.stopPropagation()
+function startRate(event: TouchEvent) {
     const touch = event.touches[0]
-    // Match the native Rate drag delay so scrolling past the control stays possible.
-    if (touch && event.timeStamp - rateTouchStarted > 200) selectHalfRate(event.currentTarget, touch.clientX)
+    if (touch) rateStart = { x: touch.clientX, y: touch.clientY }
 }
 
-function selectHalfRate(target: EventTarget | null, x: number) {
-    if (props.disabled || !(target instanceof HTMLElement)) return
-    // The native hit test includes the gap in the half-star boundary.
-    let distance = Infinity
-    let next = 0
-    target.querySelectorAll('.t-rate__icon').forEach((star, index) => {
-        const { left, width } = star.getBoundingClientRect()
-        const middle = left + width / 2
-        const candidate = Math.abs(middle - x)
-        if (candidate >= distance) return
-        distance = candidate
-        next = index + (x <= middle ? 0.5 : 1)
-    })
-    if (next && next !== value.value) change(next)
+function moveRate(event: TouchEvent) {
+    const touch = event.touches[0]
+    if (!rateStart || !touch) return
+    const x = Math.abs(touch.clientX - rateStart.x)
+    const y = Math.abs(touch.clientY - rateStart.y)
+    if (!rateStart.direction && Math.max(x, y) >= 5) rateStart.direction = x >= y ? 'x' : 'y'
+    if (rateStart.direction !== 'x') event.stopPropagation()
+}
+
+function rateChange(next: number) {
+    if (rateStart) ratePreview.value = next
+    else change(next)
+}
+
+function cancelRate() {
+    rateStart = undefined
+    ratePreview.value = undefined
+}
+
+function endRate() {
+    const next = ratePreview.value
+    cancelRate()
+    if (next !== undefined && next !== value.value) change(next)
 }
 
 function pointer(event: PointerEvent) {
     if (!props.disabled) forwardNativePointer(event, '.t-slider__dot')
 }
 
-function sliderChange(next: number | number[]) {
-    if (props.disabled || (!isRange(next) && !isNumber(next))) return
-    sliderValue.value = next
-    if (dragging) emit('preview', next)
-    if (!dragging) emit('commit', next)
+function beginSlider({ e }: { e: TouchEvent }) {
+    const touch = e.changedTouches[0]
+    const value = sliderValue.value
+    if (!touch || props.disabled || value === undefined || !(e.target instanceof Element)) return
+    const thumb = e.target.closest<HTMLElement>('.t-slider__dot')
+    const nativeThumb = thumb?.dataset.thumb === '1' ? 1 : 0
+    gesture = { x: touch.clientX, y: touch.clientY, initial: Array.isArray(value) ? [...value] : value, nativeThumb }
 }
 
-function dragEnd(next: number | number[], event: TouchEvent) {
-    const dirty = dragging
-    dragging = false
-    emit('preview')
-    if (dirty) ignoreDragClick = true
-    if (props.disabled || !dirty || (!isRange(next) && !isNumber(next))) return
-    if (event.type === 'touchcancel') {
-        sliderValue.value = isNumber(props.value) || isRange(props.value) ? props.value : undefined
-        return
+function moveSlider(event: TouchEvent) {
+    if (gesture) trackSliderGesture(gesture, event)
+}
+
+function sliderChange(value: number | number[]) {
+    if (props.disabled) return
+    const next = gesture && sliderValue.value !== undefined ? sliderGestureValue(gesture, value, sliderValue.value) : value
+    if (!isRange(next) && !isNumber(next)) return
+    if (String(sliderValue.value) === String(next)) return
+    sliderValue.value = next
+    if (gesture) emit('preview', Array.isArray(next) ? [...next] : next)
+    else emit('commit', next)
+}
+
+function dragEnd(event: TouchEvent) {
+    const current = gesture
+    if (!current) return
+    gesture = undefined
+    ignoreDragClick = true
+    const previous = props.value
+    const next = sliderValue.value
+    if (props.disabled || event.type === 'touchcancel' || current.direction !== 'x') {
+        sliderValue.value = isRange(previous) || isNumber(previous) ? previous : undefined
+    } else if ((isRange(next) || isNumber(next)) && String(next) !== String(previous)) {
+        emit('commit', Array.isArray(next) ? [...next] : next)
     }
-    emit('commit', next)
+    emit('preview')
 }
 </script>
 
 <style scoped>
+.cdp-slider-track {
+    touch-action: pan-y;
+}
+
 /* Both star layers use the same SVG size. The overlay clips the selected half. */
 .cdp-rate :deep(.t-rate__icon-left > svg) {
     max-width: none;

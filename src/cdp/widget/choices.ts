@@ -72,3 +72,7 @@ export function numericDraft(value: string): number | null | undefined {
     const next = Number(text)
     if (Number.isFinite(next)) return next
 }
+
+export function textareaSummary(value: string) {
+    return value.split(/\r\n|\r|\n/u).find((line) => line.trim())?.trim() ?? ''
+}

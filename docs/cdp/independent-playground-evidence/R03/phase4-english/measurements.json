@@ -1,0 +1,23 @@
+{
+  "test": "A01 A06 A07 dark input styles match native and the long field error keeps full words at 200 percent",
+  "native": {
+    "value": {
+      "family": "Arial",
+      "size": "16px",
+      "weight": "400",
+      "line": "24px",
+      "color": "rgba(255, 255, 255, 0.9)",
+      "opacity": "1",
+      "tracking": "normal"
+    },
+    "placeholder": {
+      "family": "Arial",
+      "size": "16px",
+      "weight": "400",
+      "line": "normal",
+      "color": "rgb(117, 117, 117)",
+      "opacity": "1",
+      "tracking": "normal"
+    }
+  }
+}

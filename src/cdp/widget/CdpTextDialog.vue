@@ -12,6 +12,7 @@ import { Dialog, Form, FormItem } from 'tdesign-mobile-vue'
 import { resolveValue } from '../core/values'
 import { showToast } from '@/feedback'
 import { useRuntime } from '../runtime/context'
+import { trapTab } from '../components/keyboard'
 import { numericDraft } from './choices'
 import CdpSheet from './CdpSheet.vue'
 import CdpTextareaForm from './CdpTextareaForm.vue'
@@ -64,12 +65,6 @@ function dialogContent() {
             class: 'cdp-text-dialog',
             ref: (element) => {
                 dialogRoot.value = element instanceof HTMLElement ? element : undefined
-            },
-            onKeydown(event: KeyboardEvent) {
-                if (event.key !== 'Escape') return
-                event.stopPropagation()
-                event.preventDefault()
-                cancel()
             },
         },
         [
@@ -138,10 +133,22 @@ onMounted(() => {
     if (props.config.kind !== 'textarea') focus()
     const input = root.value?.querySelector('input, textarea')
     input?.setAttribute('aria-label', props.label)
-    const dialog = root.value?.closest('.t-dialog')
-    dialog?.setAttribute('role', 'dialog')
-    dialog?.setAttribute('aria-modal', 'true')
-    dialog?.setAttribute('aria-label', title.value)
+})
+watchPostEffect((cleanup) => {
+    const dialog = dialogRoot.value?.closest<HTMLElement>('.t-dialog')
+    if (!dialog) return
+    dialog.setAttribute('role', 'dialog')
+    dialog.setAttribute('aria-modal', 'true')
+    dialog.setAttribute('aria-label', title.value)
+    function key(event: KeyboardEvent) {
+        if (event.key === 'Escape' && !event.isComposing) {
+            event.preventDefault()
+            event.stopPropagation()
+            cancel()
+        } else trapTab(event, dialog ?? null)
+    }
+    dialog.addEventListener('keydown', key)
+    cleanup(() => dialog.removeEventListener('keydown', key))
 })
 function cancel() {
     if (busy.value) return

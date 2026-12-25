@@ -2,8 +2,9 @@ import { widgetFixture } from '../pages/playground/widget-fixtures'
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ref } from 'vue'
+import { Rate, Slider } from 'tdesign-mobile-vue'
 import { CdpPage } from '../index'
-import type { Option, PageAdapters, PageConfig, WidgetConfig } from '../index'
+import type { Option, PageAdapters, PageConfig, Range, WidgetConfig } from '../index'
 
 const active = new Set<{ unmount: () => void }>()
 const adapters: PageAdapters = {
@@ -85,8 +86,101 @@ describe('direct native controls', () => {
         await wrapper.get('.t-stepper__plus').trigger('click')
         await wrapper.get('[role=checkbox]').trigger('keydown', { key: 'Enter' })
         await flushPromises()
-        expect(stepper.binding.read()).toBe(3)
+        await expect.poll(() => stepper.binding.read()).toBe(3)
         expect(checkbox.binding.read()).toBe(true)
+    })
+
+    function touch(type: string, clientX?: number, clientY?: number) {
+        const event = new Event(type, { bubbles: true })
+        const touches = clientX === undefined ? [] : [{ clientX, clientY }]
+        Object.defineProperties(event, { touches: { value: touches }, changedTouches: { value: touches } })
+        return event
+    }
+
+    it('locks a coincident range endpoint, preserves vertical scroll and rolls back on touch cancel', async () => {
+        const value = ref<Range>([90, 90])
+        const write = vi.fn((next: Range) => {
+            value.value = next
+            return { ok: true as const }
+        })
+        const wrapper = show({ ...widgetFixture('range-slider', 'range'), step: 1, binding: { read: () => value.value, write } })
+        const slider = wrapper.getComponent(Slider)
+        const thumb = slider.get('[data-thumb="1"]')
+        function start() {
+            const event = touch('touchstart', 90, 30)
+            thumb.element.dispatchEvent(event)
+            slider.vm.$emit('dragstart', { e: event })
+        }
+        async function change(x: number, y: number, next: Range) {
+            const event = touch('touchmove', x, y)
+            wrapper.get('.cdp-slider-track').element.dispatchEvent(event)
+            slider.vm.$emit('change', next)
+            await flushPromises()
+            return event
+        }
+        async function end(type: 'touchend' | 'touchcancel') {
+            slider.vm.$emit('dragend', value.value, { e: touch(type) })
+            await flushPromises()
+        }
+        const summary = wrapper.get('.t-cell__note')
+        start()
+        await change(90, 65, [50, 90])
+        expect(summary.text()).toBe('90 – 90')
+        await end('touchend')
+        expect(write).not.toHaveBeenCalled()
+
+        start()
+        await change(70, 30, [70, 90])
+        expect(summary.text()).toBe('70 – 90')
+        await change(100, 30, [70, 100])
+        expect(summary.text()).toBe('90 – 90')
+        await end('touchend')
+        expect(write).not.toHaveBeenCalled()
+
+        start()
+        await change(110, 30, [90, 100])
+        expect(summary.text()).toBe('90 – 100')
+        await end('touchcancel')
+        expect(summary.text()).toBe('90 – 90')
+        expect(write).not.toHaveBeenCalled()
+
+        start()
+        const nativeRange: Range = [70, 90]
+        await change(70, 30, nativeRange)
+        await end('touchend')
+        expect(write).toHaveBeenCalledExactlyOnceWith([70, 90], expect.any(AbortSignal))
+        expect(write.mock.lastCall?.[0]).not.toBe(nativeRange)
+    })
+
+    it('keeps Rate touch changes local until release and discards a canceled preview', async () => {
+        const value = ref(3)
+        const write = vi.fn((next: number) => {
+            value.value = next
+            return { ok: true as const }
+        })
+        const wrapper = show({ ...widgetFixture('rate', 'rating'), allowHalf: true, binding: { read: () => value.value, write } })
+        const rate = wrapper.getComponent(Rate)
+        const gesture = (type: string, x?: number, y?: number) => rate.element.dispatchEvent(touch(type, x, y))
+        const nativeChange = (next: number) => rate.vm.$emit('change', next)
+        gesture('touchstart', 10, 30)
+        gesture('touchmove', 50, 30)
+        nativeChange(2.5)
+        await flushPromises()
+        expect(rate.attributes('aria-valuenow')).toBe('2.5')
+        expect(write).not.toHaveBeenCalled()
+        gesture('touchcancel')
+        await flushPromises()
+        expect(rate.attributes('aria-valuenow')).toBe('3')
+        expect(write).not.toHaveBeenCalled()
+
+        gesture('touchstart', 10, 30)
+        gesture('touchmove', 25, 31)
+        nativeChange(3.5)
+        nativeChange(4)
+        gesture('touchend')
+        await flushPromises()
+        expect(write).toHaveBeenCalledExactlyOnceWith(4, expect.any(AbortSignal))
+        expect(rate.attributes('aria-valuenow')).toBe('4')
     })
 
     it('rejects unsupported files and accepts extensions, exact MIME types and MIME groups from the native picker', async () => {

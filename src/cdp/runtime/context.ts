@@ -16,7 +16,14 @@ const runtimeKey: InjectionKey<ReturnType<typeof provideRuntime>> = Symbol('CDP 
 
 export function provideRuntime(config: Readonly<Ref<PageConfig>>, adapters: Readonly<Ref<PageAdapters>>) {
     const forms = shallowReactive(new Map<string, FormHandle>())
+    const formLayers = new Set<() => void>()
     const runtime = {
+        formLayers,
+        closeFormLayer() {
+            const close = [...formLayers].at(-1)
+            close?.()
+            return Boolean(close)
+        },
         config,
         adapters,
         searchQuery: ref(''),

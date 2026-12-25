@@ -30,6 +30,7 @@ export function mountBrowserFixture(name: string, kind?: string) {
             reject = () => settle({ ok: false, error: 'Example write failed' })
         })
     const started = ref(0)
+    const writes: unknown[] = []
     const calls = ref(0)
     const adapters: PageAdapters = {
         navigation: {
@@ -81,6 +82,44 @@ export function mountBrowserFixture(name: string, kind?: string) {
                     }),
                 ]
                 break
+            case 'stepper-burst': {
+                const value = ref(3)
+                rows = [{
+                    id: 'stepper-burst',
+                    kind: 'stepper',
+                    label: 'Preview rows',
+                    min: 0,
+                    max: 6,
+                    binding: {
+                        read: () => value.value,
+                        async write(next, signal) {
+                            writes.push(next)
+                            const result = await wait(signal)
+                            if (result.ok) value.value = next
+                            return result
+                        },
+                    },
+                }]
+                break
+            }
+            case 'stale-picker': {
+                const value = ref<string[]>(['removed'])
+                rows = [{
+                    id: 'stale-picker',
+                    kind: 'picker',
+                    label: 'Reminder interval',
+                    columns: [[{ id: 'first', label: 'First option', value: 'first' }, { id: 'next', label: 'Second option', value: 'next' }]],
+                    binding: {
+                        read: () => value.value,
+                        write(next) {
+                            writes.push(next)
+                            value.value = next.map(String)
+                            return { ok: true }
+                        },
+                    },
+                }]
+                break
+            }
             case 'information-layout': {
                 const wrap = 'A long tag wraps at narrow viewports'
                 const tags = [wrap, wrap + ' 2', wrap + ' 3', wrap + ' 4'].map((label) => ({ label, theme: 'primary' as const }))
@@ -106,5 +145,5 @@ export function mountBrowserFixture(name: string, kind?: string) {
         config = { ...base, actions, blocks: [{ kind: 'group', id: 'matrix-group', title: 'Native CDP fixtures', widgets: rows }] }
     }
     createApp({ render: () => h(CdpPage, { config, adapters }) }).mount(root)
-    return { finish: () => finish?.(), reject: () => reject?.(), count: () => calls.value, started: () => started.value }
+    return { finish: () => finish?.(), reject: () => reject?.(), count: () => calls.value, started: () => started.value, writes: () => [...writes] }
 }

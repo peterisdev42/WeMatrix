@@ -293,12 +293,13 @@ it.each(
     if (mode?.kind !== 'action-sheet') throw new Error('Missing family availability control')
     const wrapper = mount(CdpPage, { attachTo: document.body, props: { config, adapters } })
     try {
-        const cell = wrapper.get(`[data-testid="cdp-${kind}"] ${kind === 'readonly-collapse' ? '.t-collapse-panel__header' : '.t-cell'}`)
-        expect(cell.attributes('aria-disabled')).not.toBe('true')
+        const findCell = () => wrapper.get(`[data-testid="cdp-${kind}"] ${kind === 'readonly-collapse' ? '.t-collapse-panel__header' : '.t-cell'}`)
+        expect(findCell().attributes('aria-disabled')).not.toBe('true')
         const dialogCount = document.body.querySelectorAll('[role=dialog]').length
         session.controlled.value = true
         expect(await mode.binding.write?.('disabled', signal.signal)).toEqual({ ok: true })
         await flushPromises()
+        const cell = findCell()
         expect(cell.attributes('aria-disabled')).toBe('true')
         const disabledText = cell.text()
         await cell.trigger('click')
@@ -309,7 +310,7 @@ it.each(
         expect(document.body.querySelectorAll('[role=dialog]')).toHaveLength(dialogCount)
         expect(await mode.binding.write?.('enabled', signal.signal)).toEqual({ ok: true })
         await flushPromises()
-        expect(cell.attributes('aria-disabled')).not.toBe('true')
+        expect(findCell().attributes('aria-disabled')).not.toBe('true')
     } finally {
         signal.abort()
         wrapper.unmount()

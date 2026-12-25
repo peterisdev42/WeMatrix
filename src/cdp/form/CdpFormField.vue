@@ -1,6 +1,6 @@
 <template>
     <FormItem ref="wrapper" class="cdp-form-field--cell" :class="{ 'cdp-dialog-field': dialog }" @keydown="nativeButtonKey" :for="id" :label-width="0" :required-mark="false" :name="field.name" :rules="field.rules ? [...field.rules] : undefined">
-        <CdpCell ref="entry" :id="opensEditor ? id : undefined" :class="{ 'cdp-cell--field': textInput }" :bordered="false" :title="title" :required="required" :description="description" :right-content="trailingControl ? renderDirect : undefined" :note="cellNote" :aria-label="opensEditor ? title + ' ' + selectionNote : undefined" :interactive="opensEditor && !disabled" :arrow="opensEditor" :disabled="opensEditor && disabled" @activate="startSelection">
+        <CdpCell ref="entry" :id="opensEditor ? id : undefined" :class="{ 'cdp-cell--slider': slider, 'cdp-cell--field': textInput, 'cdp-cell--single-line-note': field.kind === 'textarea' }" :bordered="false" :title="title" :required="required" :description="description" :right-content="direct?.kind === 'switch' ? renderDirect : undefined" :checked="field.kind === 'checkbox' ? value === true : undefined" :note="cellNote" :aria-label="opensEditor ? title + ' ' + selectionNote : field.kind === 'checkbox' ? title : undefined" :interactive="(opensEditor || field.kind === 'checkbox') && !disabled" :arrow="opensEditor" :disabled="(opensEditor || field.kind === 'checkbox') && disabled" @activate="activateField">
             <template v-if="direct && !trailingControl && direct.kind !== 'segmented'" #note>
                 <CdpDirectControl :config="direct" :value="value" :label="title" :disabled="disabled" @commit="fromControl" />
             </template>
@@ -22,7 +22,7 @@ import { FormItem } from 'tdesign-mobile-vue'
 import { resolveValue } from '../core/values'
 import type { FormFieldConfig, FormValue } from './types'
 import { useRuntime } from '../runtime/context'
-import { choiceSummary, dateDisplay, numericDraft, pickerSummary, treeSummary } from '../widget/choices'
+import { choiceSummary, dateDisplay, textareaSummary, numericDraft, pickerSummary, treeSummary } from '../widget/choices'
 import { isFiles, isNumber, isScalar, isSelection } from '../widget/models'
 import type { EditorValue } from '../widget/models'
 import CdpDirectControl from '../widget/CdpDirectControl.vue'
@@ -51,7 +51,11 @@ function focusMultiline() {
     input?.focus()
 }
 
-function startSelection() {
+function activateField() {
+    if (props.field.kind === 'checkbox') {
+        set(props.value !== true)
+        return
+    }
     multilineDraft.value = typeof props.value === 'string' ? props.value : ''
     open.value = true
 }
@@ -62,6 +66,11 @@ function closeSelection() {
     })
 }
 const open = ref(false)
+watch(open, (visible, _previous, cleanup) => {
+    if (!visible) return
+    runtime.formLayers.add(closeSelection)
+    cleanup(() => runtime.formLayers.delete(closeSelection))
+}, { flush: 'sync' })
 const wrapper = useTemplateRef('wrapper')
 let feedbackObserver: MutationObserver | undefined
 onMounted(() => {
@@ -187,7 +196,7 @@ const selector = computed(() => {
 })
 const note = computed(() => {
     const { field, value } = props
-    if (field.kind === 'textarea') return typeof value === 'string' ? (value.split(/\r\n|\r|\n/u, 1)[0] ?? '') : ''
+    if (field.kind === 'textarea') return typeof value === 'string' ? textareaSummary(value) : ''
     if (field.kind === 'picker' && isSelection(value)) {
         return pickerSummary(resolveValue(field.columns), value, runtime.adapters.value.translate('cdp.unknownValue'))
     }

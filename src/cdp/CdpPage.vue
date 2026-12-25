@@ -52,6 +52,7 @@ const validation = computed(() => {
 
 const request = shallowRef<{ result: Promise<boolean>; resolve: (discard: boolean) => void }>()
 function guard() {
+    if (runtime.closeFormLayer()) return false
     if (!runtime.dirty.value) return true
     if (request.value) return request.value.result
     let resolve: (discard: boolean) => void = () => undefined

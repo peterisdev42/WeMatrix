@@ -124,7 +124,7 @@ const adapters: PageAdapters = {
                     navbarScenario.value = typeof target.query.scenario === 'string' ? target.query.scenario : ''
                     return
                 }
-                if (target.query?.section === 'list') {
+                if (target.query?.section === 'list' || (target.query?.section === 'form' && scenario.value === 'field-catalog')) {
                     await navigation.router.push(target)
                     return
                 }

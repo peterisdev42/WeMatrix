@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
+import { evidence } from './cdp-reference/evidence'
 
 const url = '/setting/debug/widgets'
 const regression = '/__cdp-regression'
@@ -1068,6 +1069,32 @@ test('prompts before leaving dirty Form data and retains drafts on cancel', asyn
     await expect(page).toHaveURL(/scenario=validation-submit$/)
 })
 
+test('P07 closes only the open Form selector on browser Back, then protects the changed outer draft', async ({ page }) => {
+    await open(page, 'form', 'field-catalog')
+    const parentUrl = page.url()
+    await page.getByRole('button', { name: 'Selector fields' }).click()
+    const form = page.locator('.t-form')
+    const opener = form.getByRole('button', { name: /^Picker / })
+    await opener.click()
+    const picker = page.locator('.t-picker:visible')
+    await picker.getByRole('button', { name: 'Manual', exact: true }).click()
+    await picker.getByRole('button', { name: 'Confirm', exact: true }).click()
+    await expect(opener).toContainText('Manual')
+    await opener.click()
+    await picker.getByRole('button', { name: 'Automatic', exact: true }).click()
+    const formUrl = page.url()
+    await page.goBack()
+    await expect(picker).toBeHidden()
+    await expect(page).toHaveURL(formUrl)
+    await expect(opener).toHaveText(/Manual/)
+    await expect(opener).toBeFocused()
+    await expect(page.getByText('Discard changes?')).toBeHidden()
+    await page.getByRole('button', { name: 'Back', exact: true }).click()
+    await expect(page.getByText('Discard changes?')).toBeVisible()
+    await page.getByRole('button', { name: 'Discard', exact: true }).click()
+    await expect(page).toHaveURL(parentUrl)
+})
+
 test('stages an Upload file locally and commits only after confirmation', async ({ page }) => {
     await open(page, 'widget', 'file-upload')
     const row = page.getByTestId('cdp-file-upload')
@@ -1393,16 +1420,20 @@ test('retains native selection popups and shows a spinner on the option or confi
     await expect(picker).toHaveCount(0)
 })
 
-test('shows the configured textarea counter and saves only the first line to the Cell preview', async ({ page }) => {
+test('shows the configured textarea counter and previews the first nonempty line while preserving the full draft', async ({ page }) => {
     await open(page, 'widget', 'textarea')
     const row = page.getByTestId('cdp-textarea-limit')
     await row.getByRole('button').click()
     const sheet = page.getByRole('dialog', { name: 'Textarea' })
     await sheet.getByRole('textbox').fill('x'.repeat(70))
     await expect(sheet.locator('.t-textarea__indicator')).toHaveText('70/80')
-    await sheet.getByRole('textbox').fill('First line\nSecond line')
+    const content = '\n   \nFirst line\nSecond line'
+    await sheet.getByRole('textbox').fill(content)
     await sheet.getByRole('button', { name: 'Confirm', exact: true }).click()
     await expect(row.locator('.t-cell__note')).toHaveText('First line')
+    await row.getByRole('button').click()
+    await expect(sheet.getByRole('textbox')).toHaveValue(content)
+    await sheet.getByRole('button', { name: 'Cancel', exact: true }).click()
 })
 
 test('shows native color presets and aligned Cell controls with slash dates and numeric slider values', async ({ page }) => {
@@ -1430,7 +1461,7 @@ test('shows native color presets and aligned Cell controls with slash dates and 
         const rect = element.getBoundingClientRect()
         return rect.y + rect.height / 2
     }
-    expect(await checkbox.locator('.t-cell__title-text').evaluate(center)).toBeCloseTo(await checkbox.getByRole('checkbox').evaluate(center), 0)
+    expect(await checkbox.locator('.t-cell__title-text').evaluate(center)).toBeCloseTo(await checkbox.locator('.t-checkbox').evaluate(center), 0)
 })
 
 test('uses the app locale for Playground captions, options, and native buttons', async ({ page }) => {
@@ -1570,7 +1601,7 @@ test('preserves the empty copy row and only runs the adapter for actual content'
     const empty = page.getByTestId('cdp-copy-text-empty')
     const populated = page.getByTestId('cdp-copy-text')
     await expect(empty.locator('.t-cell__note, .t-cell__right-icon')).toHaveCount(0)
-    await populated.getByRole('button').click()
+    await populated.locator('.t-cell__note').click()
     await expect(populated.locator('.t-cell__note')).toHaveText('Example text')
     await expect(page.locator('.t-toast').getByRole('status')).toContainText('Copied')
     await page.getByTestId('state-controlled-response').getByRole('switch').click()
@@ -1623,7 +1654,14 @@ test('compares actual Switch, Checkbox and Rate modes and leaves disabled contro
     await open(page, 'family', 'checkbox')
     const unchecked = page.getByTestId('cdp-checkbox').getByRole('checkbox')
     const checked = page.getByTestId('cdp-checkbox-checked').getByRole('checkbox')
-    await unchecked.press('Space')
+    await unchecked.locator('.t-cell__title-text').click()
+    const checkedMark = checked.locator('.t-checkbox')
+    const mark = await checkedMark.boundingBox()
+    if (!mark) throw new Error('Missing native Checkbox mark')
+    await page.mouse.click(mark.x + mark.width / 2, mark.y + mark.height / 2)
+    await expect(checked).toHaveAttribute('aria-checked', 'false')
+    await checked.press('Space')
+    await expect(checked).toHaveAttribute('aria-checked', 'true')
     await checked.press('Space')
     await expect(unchecked).toHaveAttribute('aria-checked', 'true')
     await expect(checked).toHaveAttribute('aria-checked', 'false')
@@ -1713,6 +1751,132 @@ test('operates the registered Stepper, Slider and Rate between their real native
     await expect(rating).toHaveAttribute('aria-valuenow', '0')
     await rating.press('End')
     await expect(rating).toHaveAttribute('aria-valuenow', '5')
+})
+
+test('W13 previews a Stepper burst, rejects one final write and skips an unchanged burst', async ({ page }) => {
+    await mountProbe(page, 'stepper-burst')
+    const stepper = page.getByTestId('stepper-burst')
+    const quantity = stepper.locator('input')
+    const button = (sign: 'plus' | 'minus') => stepper.locator('.t-stepper__' + sign)
+    const click = (sign: 'plus' | 'minus') => button(sign).dispatchEvent('click')
+    const writes = () => page.evaluate(() => Reflect.get(window, 'cdpProbe').writes())
+    await expect(quantity).toHaveValue('3')
+    for (const value of ['4', '5', '6']) {
+        await click('plus')
+        await expect(quantity).toHaveValue(value)
+    }
+    await expect.poll(writes).toEqual([6])
+    await page.evaluate(() => Reflect.get(window, 'cdpProbe').reject())
+    await expect(quantity).toHaveValue('3')
+    await expect(page.getByRole('alert')).toContainText('Example write failed')
+
+    await click('plus')
+    await expect(quantity).toHaveValue('4')
+    await click('minus')
+    await expect(quantity).toHaveValue('3')
+    await click('minus')
+    await expect(quantity).toHaveValue('2')
+    await expect.poll(writes).toEqual([6, 2])
+    await finishProbe(page)
+    await expect(quantity).toHaveValue('2')
+})
+
+test('P08 keeps the whole Slider track independent of summary width in Widget and Form Cards', async ({ page }, info) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    const photos = await evidence(info, 'independent', 'configured-slider-and-choices')
+    for (const kind of ['control', 'field'] as const) {
+        await showcase(page, kind, 'slider')
+        const sample = kind === 'control' ? page.getByTestId('cdp-slider') : page.locator('[data-cdp-form="field-slider-default-form"]')
+        const row = sample.locator('.cdp-cell--slider')
+        const cardAppearance = await row.evaluate((cell) => {
+            const card = cell.closest('.t-cell-group--card')
+            if (!card) throw new Error('Missing Slider Card')
+            const form = card.closest('.t-form')
+            return { left: card.getBoundingClientRect().left, formBackground: form && getComputedStyle(form).backgroundColor }
+        })
+        expect(cardAppearance.left).toBe(16)
+        if (kind === 'field') expect(cardAppearance.formBackground).toBe('rgba(0, 0, 0, 0)')
+        const thumb = row.getByRole('slider')
+        const width = () => row.evaluate((cell) => {
+            const track = cell.querySelector('.t-slider')
+            const value = cell.querySelector('.t-cell__note')
+            if (!track || !value) throw new Error('Missing Slider track or summary')
+            const padding = getComputedStyle(cell)
+            return {
+                available: cell.clientWidth - parseFloat(padding.paddingLeft) - parseFloat(padding.paddingRight),
+                track: track.getBoundingClientRect().width,
+                value: value.textContent?.trim(),
+            }
+        })
+        await thumb.press('Home')
+        await expect(thumb).toHaveAttribute('aria-valuenow', '0')
+        const short = await width()
+        await thumb.press('End')
+        await expect(thumb).toHaveAttribute('aria-valuenow', '100')
+        const long = await width()
+        expect(short.value).toBe('0')
+        expect(long.value).toBe('100')
+        expect(long.track).toBeCloseTo(long.available, 0)
+        expect(short.track).toBe(long.track)
+        await photos.image(page, kind + '-full-track')
+    }
+    await showcase(page, 'control', 'checkbox-group')
+    await page.getByTestId('cdp-checkbox-group').getByRole('button').click()
+    const dialog = page.getByRole('dialog', { name: 'Checkbox group', exact: true })
+    const options = dialog.getByRole('checkbox')
+    await expect(options).toHaveCount(3)
+    for (const option of await options.all()) {
+        const spacing = await option.evaluate((node) => {
+            const card = node.closest('.t-cell')?.closest('.t-cell-group--card')
+            const sheet = node.closest('.cdp-selector')
+            if (!card || !sheet) throw new Error('Missing choice Card or sheet')
+            const bounds = card.getBoundingClientRect()
+            const panel = sheet.getBoundingClientRect()
+            return { left: bounds.left - panel.left, right: panel.right - bounds.right }
+        })
+        expect(spacing).toEqual({ left: 16, right: 16 })
+    }
+    await photos.image(page, 'checkbox-group-card')
+    await dialog.getByRole('button', { name: 'Cancel', exact: true }).click()
+    await showcase(page, 'control', 'file-upload')
+    await page.getByTestId('cdp-file-upload').getByRole('button').click()
+    const upload = page.getByRole('dialog', { name: 'File upload' })
+    await expect(upload.locator('.t-cell-group--card .t-cell .t-upload')).toBeVisible()
+    await photos.image(page, 'upload-card')
+})
+
+test('W19 leaves a removed wheel value uncommitted until the user chooses a valid option', async ({ page }) => {
+    await mountProbe(page, 'stale-picker')
+    const row = page.getByTestId('stale-picker')
+    const writes = () => page.evaluate(() => Reflect.get(window, 'cdpProbe').writes())
+    await row.getByRole('button').click()
+    const picker = page.locator('.t-picker:visible')
+    const confirm = picker.getByRole('button', { name: 'Confirm', exact: true })
+    await expect(picker.locator('.t-picker-item__item--active')).toHaveText('Choose')
+    await confirm.click()
+    await expect(picker).toBeVisible()
+    expect(await writes()).toEqual([])
+    await picker.getByRole('button', { name: 'Second option', exact: true }).click()
+    await confirm.click()
+    await expect(row.locator('.t-cell__note')).toHaveText('Second option')
+    expect(await writes()).toEqual([['next']])
+})
+
+test('W15 switches the native Checkbox by its description and preserves the subject label', async ({ page }) => {
+    await showcase(page, 'control', 'checkbox')
+    const row = page.getByTestId('cdp-checkbox-described').getByRole('checkbox', { name: 'Include mobile sessions' })
+    await expect(row).toHaveAttribute('aria-checked', 'false')
+    await row.locator('.t-cell__description').click()
+    await expect(row).toHaveAttribute('aria-checked', 'true')
+    await row.press('Space')
+    await expect(row).toHaveAttribute('aria-checked', 'false')
+    for (const example of ['disabled', 'readonly']) {
+        const unavailable = page.getByTestId('cdp-checkbox-' + example).getByRole('checkbox')
+        const state = await unavailable.getAttribute('aria-checked')
+        await expect(unavailable).toHaveAttribute('aria-disabled', 'true')
+        await unavailable.dispatchEvent('click')
+        expect(await unavailable.getAttribute('aria-checked')).toBe(state)
+    }
 })
 
 test('selects an empty radio value and a partial checkbox group while rejecting their disabled options', async ({ page }) => {
@@ -1926,7 +2090,7 @@ test('captures desktop and mobile evidence for control details and shared views'
 test('commits Duration in milliseconds and stages local FilePicker and Avatar Upload changes', async ({ page }) => {
     await open(page, 'family', 'picker')
     const duration = page.getByTestId('cdp-duration')
-    await expect(duration.locator('.t-cell__note')).toContainText('5000')
+    await expect(duration.locator('.t-cell__note')).toHaveText('5 s')
     await duration.getByRole('button').click()
     const picker = page.locator('.t-picker:visible')
     const amount = picker.locator('.t-picker-item__group').first()
@@ -1934,7 +2098,11 @@ test('commits Duration in milliseconds and stages local FilePicker and Avatar Up
     await amount.getByRole('button', { name: '1', exact: true }).click()
     await unit.getByRole('button', { name: 'Minutes', exact: true }).click()
     await picker.getByRole('button', { name: 'Confirm', exact: true }).click()
-    await expect(duration.locator('.t-cell__note')).toContainText('60000')
+    await expect(duration.locator('.t-cell__note')).toHaveText('1 min')
+    await duration.getByRole('button').click()
+    await expect(picker.locator('.t-picker-item__item--active').first()).toHaveText('1')
+    await expect(picker.locator('.t-picker-item__item--active').last()).toHaveText('Minutes')
+    await picker.getByRole('button', { name: 'Cancel', exact: true }).click()
 
     await open(page, 'family', 'file-picker')
     const fileRow = page.getByTestId('cdp-file-picker')
@@ -2389,6 +2557,7 @@ test('enforces the real size limits across Upload variants and removes one of tw
             .getByTestId('cdp-' + kind)
             .getByRole('button')
             .click()
+        await expect(editor.locator('.t-cell-group--card .t-cell .t-upload')).toHaveCount(1)
         await input.setInputFiles({ name: 'large.' + extension, mimeType: mime, buffer: Buffer.alloc(limit + 1) })
         await expect(editor.getByRole('alert')).toHaveText('The selected file exceeds the size limit')
         await expect(editor.locator('.t-upload__delete-btn, .t-upload__list-item-delete')).toHaveCount(0)
@@ -2407,7 +2576,11 @@ test('enforces the real size limits across Upload variants and removes one of tw
     await remove.first().click()
     await expect(remove).toHaveCount(1)
     await editor.getByRole('button', { name: 'Confirm', exact: true }).click()
-    await expect(row.locator('.t-cell__note')).toHaveText('second.png')
+    await expect(row.locator('.t-cell__note')).toHaveText('1 image')
+    await row.getByRole('button').click()
+    await expect(editor.getByRole('button', { name: 'Preview image second.png' })).toBeVisible()
+    await expect(editor.getByRole('button', { name: 'Preview image first.png' })).toHaveCount(0)
+    await editor.getByRole('button', { name: 'Cancel', exact: true }).click()
 })
 
 test('removes confirmed single-file uploads and refuses a non-image in the Image Upload editor', async ({ page }) => {

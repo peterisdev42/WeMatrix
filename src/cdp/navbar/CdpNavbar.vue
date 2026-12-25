@@ -24,7 +24,7 @@ let backRegion: HTMLElement | null = null
 
 function back() {
     const config = props.config.back
-    if (config !== false) void runtime.adapters.value.navigation.back(config?.fallback)
+    if (config !== false && !runtime.closeFormLayer()) void runtime.adapters.value.navigation.back(config?.fallback)
 }
 
 function key(event: KeyboardEvent) {

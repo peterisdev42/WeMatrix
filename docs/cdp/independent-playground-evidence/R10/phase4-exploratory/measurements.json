@@ -1,0 +1,25 @@
+{
+  "test": "Exploratory R10 successful removal from a member detail returns to the real list entry",
+  "listUrl": "http://127.0.0.1:5184/setting/debug/widgets?section=workflow&scenario=manage-members",
+  "parentUrl": "http://127.0.0.1:5184/setting/debug/widgets",
+  "log": [
+    {
+      "event": "member.navigate",
+      "value": "alice",
+      "focus": "张三 · 房间管理员"
+    },
+    {
+      "event": "request",
+      "id": 1,
+      "action": "remove-member",
+      "value": "alice",
+      "focus": "移除"
+    },
+    {
+      "event": "ok",
+      "id": 1,
+      "action": "remove-member",
+      "focus": "移除"
+    }
+  ]
+}

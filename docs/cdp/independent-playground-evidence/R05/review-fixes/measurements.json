@@ -1,0 +1,64 @@
+{
+  "test": "P1-02 isolates the create business dialog and restores the originating control",
+  "focusInside": [
+    true,
+    true,
+    true
+  ],
+  "log": [
+    {
+      "event": "field.change",
+      "value": "nickname",
+      "focus": "昵称"
+    },
+    {
+      "event": "field.blur",
+      "value": "nickname",
+      "focus": "创建房间创建基本资料昵称昵称 *人数上限人数上限 *提醒消息"
+    },
+    {
+      "event": "request",
+      "id": 1,
+      "action": "create-room",
+      "value": {
+        "nickname": "审查房间",
+        "limit": 0,
+        "reminders": true,
+        "interval": "m15"
+      },
+      "focus": "创建"
+    },
+    {
+      "event": "business",
+      "id": 1,
+      "action": "create-room",
+      "focus": "创建"
+    },
+    {
+      "event": "business-dialog",
+      "focus": "创建"
+    },
+    {
+      "event": "request",
+      "id": 2,
+      "action": "create-room",
+      "value": {
+        "nickname": "审查房间",
+        "limit": 0,
+        "reminders": true,
+        "interval": "m15"
+      },
+      "focus": "创建"
+    },
+    {
+      "event": "business",
+      "id": 2,
+      "action": "create-room",
+      "focus": "创建"
+    },
+    {
+      "event": "business-dialog",
+      "focus": "创建"
+    }
+  ]
+}

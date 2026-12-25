@@ -1,0 +1,50 @@
+{
+  "test": "A10 A12 guarded controls explain the lock and Switch keeps its native hit boundary",
+  "native": {
+    "x": 329,
+    "y": 64,
+    "width": 45,
+    "height": 28
+  },
+  "actual": {
+    "x": 313,
+    "y": 109,
+    "width": 45,
+    "height": 28
+  },
+  "hit": [
+    false,
+    true,
+    true,
+    true,
+    false
+  ],
+  "log": [
+    {
+      "event": "request",
+      "id": 1,
+      "action": "device-alerts.sync",
+      "value": true,
+      "focus": "通知设置常规消息提醒通知预览锁屏通知预览在锁定的屏幕上显示消"
+    },
+    {
+      "event": "request",
+      "id": 2,
+      "action": "device-preview.sync",
+      "value": false,
+      "focus": "通知设置常规消息提醒通知预览锁屏通知预览在锁定的屏幕上显示消"
+    },
+    {
+      "event": "general-alerts.change",
+      "value": false,
+      "focus": "消息提醒"
+    },
+    {
+      "event": "request",
+      "id": 3,
+      "action": "general-alerts",
+      "value": false,
+      "focus": "消息提醒"
+    }
+  ]
+}

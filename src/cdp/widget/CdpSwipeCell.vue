@@ -1,5 +1,5 @@
 <template>
-    <div :tabindex="swipeEnabled ? 0 : undefined" :role="swipeEnabled ? 'group' : undefined" :aria-label="swipeEnabled ? runtime.adapters.value.translate('cdp.swipeActions') : undefined" @click.capture="tap" @touchcancel.capture="cancel" @keydown="keyboard">
+    <div v-if="hasActions" :tabindex="swipeEnabled ? 0 : undefined" :role="swipeEnabled ? 'group' : undefined" :aria-label="swipeEnabled ? runtime.adapters.value.translate('cdp.swipeActions') : undefined" @click.capture="tap" @touchcancel.capture="cancel" @keydown="keyboard">
         <SwipeCell class="cdp-swipe-cell" :opened="open" :disabled="!swipeEnabled" @change="change" @dragstart="canceled = false" @dragend="gestureEnd">
             <slot />
             <template v-if="swipeEnabled" #right>
@@ -9,6 +9,7 @@
             </template>
         </SwipeCell>
     </div>
+    <slot v-else />
 </template>
 
 <script setup lang="ts">
@@ -19,7 +20,7 @@ import { useRuntime } from '../runtime/context'
 import type { ActionOption, NavigationTarget } from '../runtime/actions'
 import { useSwipeGroup } from './swipe-context'
 
-const props = defineProps<{ id: string; actions: readonly ActionOption[]; equivalent: NavigationTarget; disabled?: boolean }>()
+const props = defineProps<{ id: string; actions: readonly ActionOption[]; equivalent: NavigationTarget; disabled?: boolean; busy?: boolean }>()
 const emit = defineEmits<{ action: [option: ActionOption] }>()
 const runtime = useRuntime()
 const active = useSwipeGroup()
@@ -27,7 +28,8 @@ const identity = Symbol(props.id)
 const open = computed(() => active.value === identity)
 const optionDisabled = (action: ActionOption) => resolveValue(action.disabled ?? false)
 const options = computed(() => props.actions.filter((action) => runtime.actionAvailable(action.actionId)))
-const swipeEnabled = computed(() => !props.disabled && options.value.some((action) => !optionDisabled(action)))
+const hasActions = computed(() => !props.disabled && options.value.some((action) => !optionDisabled(action)))
+const swipeEnabled = computed(() => hasActions.value && !props.busy)
 watch(swipeEnabled, (enabled) => {
     if (!enabled) close()
 })
@@ -38,7 +40,7 @@ function close() {
     if (open.value) active.value = undefined
 }
 function change(value?: string) {
-    if (value !== 'right') {
+    if (!swipeEnabled.value || value !== 'right') {
         close()
         return
     }
@@ -72,7 +74,7 @@ function keyboard(event: KeyboardEvent) {
     }
 }
 function action(option: ActionOption) {
-    if (props.disabled || optionDisabled(option) || !runtime.actionAvailable(option.actionId)) return
+    if (!swipeEnabled.value || optionDisabled(option) || !runtime.actionAvailable(option.actionId)) return
     close()
     emit('action', option)
 }

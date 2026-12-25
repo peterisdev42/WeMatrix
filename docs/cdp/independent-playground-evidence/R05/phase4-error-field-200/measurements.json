@@ -1,0 +1,92 @@
+{
+  "test": "A01 A06 A07 dark input styles match native and the long field error keeps full words at 200 percent",
+  "x": 32,
+  "width": 256,
+  "height": 168,
+  "words": [
+    {
+      "word": "Enter",
+      "boxes": 1
+    },
+    {
+      "word": "a",
+      "boxes": 1
+    },
+    {
+      "word": "whole",
+      "boxes": 1
+    },
+    {
+      "word": "number",
+      "boxes": 1
+    },
+    {
+      "word": "from",
+      "boxes": 1
+    },
+    {
+      "word": "0",
+      "boxes": 1
+    },
+    {
+      "word": "to",
+      "boxes": 1
+    },
+    {
+      "word": "5000.",
+      "boxes": 1
+    },
+    {
+      "word": "Use",
+      "boxes": 1
+    },
+    {
+      "word": "0",
+      "boxes": 1
+    },
+    {
+      "word": "for",
+      "boxes": 1
+    },
+    {
+      "word": "unlimited",
+      "boxes": 1
+    },
+    {
+      "word": "members.",
+      "boxes": 1
+    },
+    {
+      "word": "Remove",
+      "boxes": 1
+    },
+    {
+      "word": "decimal",
+      "boxes": 1
+    },
+    {
+      "word": "points,",
+      "boxes": 1
+    },
+    {
+      "word": "minus",
+      "boxes": 1
+    },
+    {
+      "word": "signs",
+      "boxes": 1
+    },
+    {
+      "word": "and",
+      "boxes": 1
+    },
+    {
+      "word": "other",
+      "boxes": 1
+    },
+    {
+      "word": "characters.",
+      "boxes": 1
+    }
+  ]
+}

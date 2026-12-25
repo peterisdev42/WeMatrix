@@ -1,10 +1,10 @@
 <template>
     <div v-if="resolveValue(widget.visible ?? true)" ref="root" class="cdp-widget" :data-cdp-widget="widget.id" :data-testid="widget.id">
         <CdpCollapse v-if="widget.kind === 'readonly-collapse'" :widget="widget" />
-        <CdpSwipeCell v-else-if="swipe" :id="widget.id" :actions="swipe.actions" :equivalent="swipe.equivalent" :disabled="disabled || pending" @action="actionOption">
-            <CdpWidgetRow :widget="widget" :value="value" :interactive="!passive" :readonly="model.readonly.value" :disabled="disabled" :unavailable="unavailable" :pending="pending" :revealed="revealed" @activate="activate" @commit="commit" />
+        <CdpSwipeCell v-else-if="swipe" :id="widget.id" :actions="swipe.actions" :equivalent="swipe.equivalent" :disabled="disabled" :busy="pending" @action="actionOption">
+            <CdpWidgetRow :widget="widget" :value="stepper?.preview.value ?? value" :interactive="!passive" :readonly="model.readonly.value" :disabled="disabled" :unavailable="unavailable" :pending="pending" :revealed="revealed" @activate="activate" @commit="commitControl" />
         </CdpSwipeCell>
-        <CdpWidgetRow v-else :widget="widget" :value="value" :interactive="!passive" :readonly="model.readonly.value" :disabled="disabled" :unavailable="unavailable" :pending="pending" :revealed="revealed" @activate="activate" @commit="commit" />
+        <CdpWidgetRow v-else :widget="widget" :value="stepper?.preview.value ?? value" :interactive="!passive" :readonly="model.readonly.value" :disabled="disabled" :unavailable="unavailable" :pending="pending" :revealed="revealed" @activate="activate" @commit="commitControl" />
 
         <input v-if="widget.kind === 'file-picker'" ref="file" type="file" hidden :accept="widget.accept" @change="chooseFile" />
         <CdpTextDialog v-if="open && textEditor" :config="textEditor" :label="title" :value="value" :pending="pending" :error="error" @edit="model.reset" @commit="commit" @cancel="cancel" />
@@ -14,13 +14,15 @@
             <CdpForm ref="form" :config="formDialog" dialog @saved="close" />
         </Dialog>
         <ActionSheet v-if="open && widget.kind === 'action-menu'" :visible="true" :description="title" :items="menuItems" :show-cancel="!pending" :cancel-text="t('cdp.cancel')" @selected="(_item, index) => actionOption(choices[index])" @cancel="cancel" @close="(event) => !isActionSheetSelection(event) && cancel()" />
-        <Dialog v-if="confirmation" :visible="true" :title="resolveValue(confirmation.config.title)" :content="error ? dialogError : resolveValue(confirmation.config.message)" :close-on-overlay-click="!pending" :cancel-btn="{ content: t('cdp.cancel'), variant: 'text', disabled: pending }" :confirm-btn="{ content: resolveValue(confirmation.config.confirmLabel ?? t('cdp.confirm')), theme: confirmation.danger ? 'danger' : 'primary', variant: 'text', loading: pending, disabled: pending }" @confirm="() => confirmation && action(confirmation.actionId)" @close="cancel" />
+        <Dialog v-if="confirmation" :visible="true" :title="resolveValue(confirmation.config.title)" :content="error ? dialogError : resolveValue(confirmation.config.message)" :close-on-overlay-click="!pending" :cancel-btn="{ content: t('cdp.cancel'), variant: 'text', disabled: pending }" :confirm-btn="{ content: resolveValue(confirmation.config.confirmLabel ?? t('cdp.confirm')), theme: confirmation.danger ? 'danger' : 'primary', variant: 'text', loading: pending, disabled: pending }" @confirm="confirmAction" @close="cancel" />
     </div>
 </template>
 
 <script setup lang="ts">
 import { showToast } from '@/feedback'
-import { computed, h, nextTick, ref, shallowRef, useTemplateRef, watch } from 'vue'
+import { computed, h, inject, nextTick, ref, shallowRef, useTemplateRef, watch } from 'vue'
+import { matchedRouteKey, onBeforeRouteLeave, onBeforeRouteUpdate } from 'vue-router'
+import { useStepperBatch } from './stepper-batch'
 import { ActionSheet, Dialog } from 'tdesign-mobile-vue'
 import { LoadingIcon } from 'tdesign-icons-vue-next'
 import { resolveValue } from '../core/values'
@@ -59,9 +61,9 @@ const pending = computed(() => model.pending.value || operation.pending.value)
 const revealed = ref(false)
 const open = ref(false)
 let opener: HTMLElement | undefined
-const confirmation = shallowRef<{ actionId: string; config: Confirmation; danger: boolean }>()
+const confirmation = shallowRef<{ actionId: string; config: Confirmation; danger: boolean; option?: ActionOption }>()
 
-const passive = computed(() => spec.value.renderer === 'control' || ['readonly', 'readonly-multiline', 'readonly-collapse', 'status', 'swipe-status', 'tag', 'avatar'].includes(props.widget.kind))
+const passive = computed(() => (spec.value.renderer === 'control' && props.widget.kind !== 'checkbox') || ['readonly', 'readonly-multiline', 'readonly-collapse', 'status', 'swipe-status', 'tag', 'avatar'].includes(props.widget.kind))
 const availableText = computed(() => typeof value.value === 'string' && value.value.length > 0)
 const unavailable = computed(() => {
     const widget = props.widget
@@ -71,6 +73,15 @@ const disabled = computed(() => {
     const widget = props.widget
     return model.disabled.value || unavailable.value || ((widget.kind === 'copy-text' || widget.kind === 'secret') && !availableText.value)
 })
+const stepper = props.widget.kind === 'stepper' ? useStepperBatch({
+    read: () => value.value,
+    enabled: () => props.widget.kind === 'stepper' && !disabled.value && !model.readonly.value && resolveValue(props.widget.visible ?? true),
+    write: commit,
+}) : undefined
+if (stepper && inject(matchedRouteKey, null)) {
+    onBeforeRouteLeave(stepper.flush)
+    onBeforeRouteUpdate(stepper.flush)
+}
 const swipe = computed(() => ('equivalent' in props.widget ? props.widget : undefined))
 const choices = computed(() => (props.widget.kind === 'action-menu' ? props.widget.actions : []))
 const activeChoice = shallowRef<string>()
@@ -105,6 +116,7 @@ watch(disabled, (disabled) => {
 watch(
     [() => props.widget.id, () => ('binding' in props.widget ? props.widget.binding : undefined)],
     () => {
+        stepper?.clear()
         revealed.value = false
         operation.cancel()
         close()
@@ -140,12 +152,22 @@ function toastOperationError() {
     if (operation.error.value) showToast(operation.error.value, 'error', 1800)
 }
 
+function confirmAction() {
+    const next = confirmation.value
+    if (!next) return
+    if (next.option && (resolveValue(next.option.disabled ?? false) || !runtime.actionAvailable(next.actionId))) {
+        close()
+        return
+    }
+    void action(next.actionId)
+}
+
 function actionOption(option: ActionOption | undefined) {
     if (!option || pending.value || disabled.value || resolveValue(option.disabled ?? false) || !runtime.actionAvailable(option.actionId)) return
     prepare()
     if (option.confirmation) {
         open.value = false
-        confirmation.value = { actionId: option.actionId, config: option.confirmation, danger: true }
+        confirmation.value = { actionId: option.actionId, config: option.confirmation, danger: true, option }
     } else {
         activeChoice.value = option.actionId
         void action(option.actionId)
@@ -157,6 +179,9 @@ function activate() {
     const widget = props.widget
     prepare()
     switch (widget.kind) {
+        case 'checkbox':
+            if (!model.readonly.value) void commit(value.value !== true)
+            return
         case 'secret':
             revealed.value = !revealed.value
             return
@@ -218,6 +243,11 @@ function activate() {
     }
 }
 
+function commitControl(value: EditorValue) {
+    if (stepper && typeof value === 'number') stepper.queue(value)
+    else void commit(value)
+}
+
 async function commit(value: EditorValue) {
     const result = await model.commit(value)
     if (result?.ok) {
@@ -226,6 +256,7 @@ async function commit(value: EditorValue) {
     } else if (model.error.value && !upload.value && !textEditor.value) {
         showToast(model.error.value, 'error', 1800)
     }
+    return result?.ok === true
 }
 
 function chooseFile(event: Event) {

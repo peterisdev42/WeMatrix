@@ -1,0 +1,52 @@
+{
+  "test": "A02 large text network feedback stays readable above all four editing or confirmation surfaces",
+  "toastBox": {
+    "x": 26.46875,
+    "y": 8,
+    "width": 267.0625,
+    "height": 72
+  },
+  "dialogBox": {
+    "x": 16,
+    "y": 100,
+    "width": 288,
+    "height": 368
+  },
+  "words": [
+    {
+      "left": 0,
+      "right": 0,
+      "height": 40
+    }
+  ],
+  "log": [
+    {
+      "event": "member.swipe",
+      "value": "right",
+      "focus": "Alice · Room admin"
+    },
+    {
+      "event": "member.swipe",
+      "value": "closed",
+      "focus": "More actions"
+    },
+    {
+      "event": "request",
+      "id": 1,
+      "action": "remove-member",
+      "value": "alice",
+      "focus": "Remove"
+    },
+    {
+      "event": "network",
+      "id": 1,
+      "action": "remove-member",
+      "focus": "Remove"
+    },
+    {
+      "event": "toast",
+      "value": "Failed. Try again.",
+      "focus": "Remove"
+    }
+  ]
+}

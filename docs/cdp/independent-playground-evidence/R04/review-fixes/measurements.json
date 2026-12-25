@@ -1,0 +1,74 @@
+{
+  "test": "P1-01 preserves both committed slider values across preset navigation",
+  "log": [
+    {
+      "event": "volume.change",
+      "value": 21,
+      "focus": "媒体音量"
+    },
+    {
+      "event": "request",
+      "id": 1,
+      "action": "volume",
+      "value": 21,
+      "focus": "媒体音量"
+    },
+    {
+      "event": "ok",
+      "id": 1,
+      "action": "volume",
+      "focus": "媒体音量"
+    },
+    {
+      "event": "range.change",
+      "value": [
+        10,
+        89
+      ],
+      "focus": "提醒范围 · 上限"
+    },
+    {
+      "event": "request",
+      "id": 2,
+      "action": "range",
+      "value": [
+        10,
+        89
+      ],
+      "focus": "提醒范围 · 上限"
+    },
+    {
+      "event": "ok",
+      "id": 2,
+      "action": "range",
+      "focus": "提醒范围 · 上限"
+    },
+    {
+      "event": "volume.change",
+      "value": 22,
+      "focus": "媒体音量"
+    },
+    {
+      "event": "request",
+      "id": 3,
+      "action": "volume",
+      "value": 22,
+      "focus": "媒体音量"
+    },
+    {
+      "event": "network",
+      "id": 3,
+      "action": "volume",
+      "focus": "媒体音量"
+    },
+    {
+      "event": "toast",
+      "value": "操作失败，请重试",
+      "focus": "媒体音量"
+    }
+  ],
+  "afterReturn": {
+    "volume": 21,
+    "upper": 89
+  }
+}

@@ -159,7 +159,7 @@ function formExample(kind: 'form-dialog' | 'form-page' | 'swipe-form-page', cont
 }
 
 export const widgetShowcases = {
-    readonly: widget('readonly', 'Read-only text', 'Displays a value in the Cell note.', false, ({ group, row, message }) => [group('default', 'Default', [row()]), group('empty', 'Empty', [row('empty', { binding: read('') })]), group('long', 'Long text', [row('long', { binding: { read: message('A long Widget title for testing wrapping 适用于测试换行的长中文控件标题') } })])]),
+    readonly: widget('readonly', 'Read-only text', 'Displays a value in the Cell note.', false, ({ group, row, message }) => [group('default', 'Default', [row()]), group('empty', 'Empty', [row('empty', { binding: read('') }), row('zero', { binding: read('0') })]), group('long', 'Long text', [row('long', { binding: read('@' + 'a'.repeat(64) + ':example.test') })])]),
     'readonly-multiline': widget('readonly-multiline', 'Multiline text', 'Displays multiple lines in the Cell description.', false, ({ group, row, message }) => [group('default', 'Default', [row()]), group('empty', 'Empty', [row('empty', { binding: read('') })]), group('long', 'Long text', [row('long', { binding: { read: message('A long Widget title for testing wrapping 适用于测试换行的长中文控件标题') } })])]),
     'readonly-collapse': widget('readonly-collapse', 'Collapsible content', 'Expands read-only details below the header Cell.', true, ({ group, row, translate }) => [
         group('collapsed', 'Collapsed', [row()]),
@@ -186,13 +186,13 @@ export const widgetShowcases = {
             'Trailing badge',
             (
                 [
-                    ['neutral', 'Unknown'],
-                    ['success', 'Available'],
-                    ['error', 'Unavailable'],
+                    ['neutral', 'Unknown', 'Mobile session'],
+                    ['success', 'Available', 'Desktop session'],
+                    ['error', 'Unavailable', 'Web session'],
                 ] as const
-            ).map(([tone, label]) => row(tone, { label: message(label), binding: { read: () => ({ label: translate(label), tone }) } })),
+            ).map(([tone, label, subject]) => row(tone, { label: message(subject), binding: { read: () => ({ label: translate(label), tone }) } })),
         ),
-        group('inline', 'Inline badge', [row('warning', { badgePlacement: 'inline', binding: { read: () => ({ label: translate('Needs review'), tone: 'warning' }) } })]),
+        group('inline', 'Inline badge', [row('warning', { label: message('New device'), badgePlacement: 'inline', binding: { read: () => ({ label: translate('Needs review'), tone: 'warning' }) } })]),
     ]),
     tag: widget('tag', 'Tag', 'Shows one or more semantic Tags in the Cell note or beside the label.', false, ({ group, row, message, translate }) => [
         group('trailing', 'Trailing', [row()]),
@@ -216,7 +216,7 @@ export const widgetShowcases = {
         const { group, row, message, translate } = demo
         return [group('default', 'Default', [row(), row('with-editor-description', { label: message('Text with description'), editor: { description: message('Editor description') } })]), group('empty', 'Empty', [row('empty', { label: message('Empty text') }, { empty: true })]), group('validation', 'Validation', [row('validation', { editor: { maxLength: 16, validate: (value) => (value.trim().length < 2 ? translate('Enter at least two characters') : undefined) } })]), group('disabled', 'Disabled', [row('disabled', { disabled: true })]), group('readonly', 'Read-only', [row('readonly', {}, { readonly: true })]), group('retry', 'Failure and retry', [row('retry', { description: message('The local save fails once. Confirm again to retry the same draft.') }, { write: onceRejected(demo, 'Example write failed') })])]
     }),
-    textarea: widget('textarea', 'Textarea', 'Edits multiline text in a bottom sheet and shows its first line in the Cell.', true, ({ group, row, message }) => [group('default', 'Default', [row()]), group('empty', 'Empty', [row('empty', { label: message('Empty textarea') }, { empty: true })]), group('limit', 'Character limit', [row('limit', { editor: { maxLength: 80 } })]), group('disabled', 'Disabled', [row('disabled', { disabled: true })]), group('readonly', 'Read-only', [row('readonly', {}, { readonly: true })])]),
+    textarea: widget('textarea', 'Textarea', 'Edits multiline text in a bottom sheet and shows its first nonempty line in the Cell.', true, ({ group, row, message }) => [group('default', 'Default', [row()]), group('empty', 'Empty', [row('empty', { label: message('Empty textarea') }, { empty: true })]), group('limit', 'Character limit', [row('limit', { editor: { maxLength: 80 } })]), group('disabled', 'Disabled', [row('disabled', { disabled: true })]), group('readonly', 'Read-only', [row('readonly', {}, { readonly: true })])]),
     password: widget('password', 'Password', 'Uses a masked Dialog input with explicit permission to reveal the draft.', true, ({ group, row, translate }) => [group('reveal', 'Reveal permitted', [row('', { binding: bind('demo-password'), editor: { allowReveal: true } })]), group('concealed', 'Reveal prohibited', [row('concealed', { binding: bind('demo-password') })]), group('validation', 'Validation', [row('validation', { editor: { validate: (value) => (value.length < 6 ? translate('Enter at least six characters') : undefined) } })]), group('disabled', 'Disabled', [row('disabled', { binding: bind('demo-password'), editor: { allowReveal: true }, disabled: true })]), group('readonly', 'Read-only', [row('readonly', { binding: bind('demo-password', { readonly: true }), editor: { allowReveal: true } })])]),
     number: widget('number', 'Number input', 'Validates numbers before committing the Dialog draft.', true, ({ group, row, message }) => [group('default', 'Default', [row()]), group('empty', 'Empty', [row('empty', { label: message('Empty number') }, { empty: true })]), group('validation', 'Bounds', [row('bounded', { min: 6, max: 10, binding: bind<number | null>(8), editor: { description: message('Enter a number from 6 to 10.') } })]), group('disabled', 'Disabled', [row('disabled', { disabled: true })]), group('readonly', 'Read-only', [row('readonly', {}, { readonly: true })])]),
     stepper: widget('stepper', 'Stepper', 'Changes a number with increment and decrement controls.', true, ({ group, row, message }) => [group('default', 'Default', [row()]), group('bounds', 'Boundary values', [row('minimum', { label: message('Minimum'), binding: bind(0) }), row('maximum', { label: message('Maximum'), binding: bind(10) })]), group('step', 'Step', [row('step', { step: 2, description: message('Each step changes the value by two.') })]), group('disabled', 'Disabled', [row('disabled', { disabled: true })])]),
@@ -256,7 +256,7 @@ export const widgetShowcases = {
             ]),
         ]
     }),
-    checkbox: widget('checkbox', 'Checkbox', 'Toggles a boolean with a square Checkbox.', true, ({ group, row, message }) => [group('default', 'Default', [row('checked', { label: message('Checked'), binding: bind(true) }), row('', { label: message('Unchecked') })]), group('description', 'With description', [row('described', { description: message('Example description') })]), group('disabled', 'Disabled', [row('disabled', { binding: bind(true), disabled: true })]), group('readonly', 'Read-only', [row('readonly', {}, { readonly: true })])]),
+    checkbox: widget('checkbox', 'Checkbox', 'Toggles a boolean with a square Checkbox.', true, ({ group, row, message }) => [group('default', 'Default', [row('checked', { label: message('Notify other devices'), binding: bind(true) }), row('', { label: message('Include desktop sessions') })]), group('description', 'With description', [row('described', { label: message('Include mobile sessions'), description: message('Example description') })]), group('disabled', 'Disabled', [row('disabled', { binding: bind(true), disabled: true })]), group('readonly', 'Read-only', [row('readonly', {}, { readonly: true })])]),
     'radio-group': widget('radio-group', 'Radio group', 'Chooses one circular option. Confirm saves the choice and Cancel restores it.', true, ({ group, row, message }) => [group('default', 'Default', [row()]), group('empty', 'Unselected', [row('unselected', { label: message('No radio option selected'), binding: bind<Scalar>('') })]), group('disabled', 'Disabled group', [row('disabled', { disabled: true })])]),
     'checkbox-group': widget('checkbox-group', 'Checkbox group', 'Stages multiple square Checkbox choices before confirmation.', true, ({ group, row, message }) => [group('default', 'Partial selection', [row()]), group('empty', 'Empty', [row('empty', {}, { empty: true })]), group('multiple', 'Multiple selection', [row('multiple', { label: message('Multiple choices'), binding: bind<Scalar[]>(['automatic', 'manual']) })]), group('disabled', 'Disabled group', [row('disabled', { disabled: true })])]),
     'action-sheet': widget('action-sheet', 'Action sheet', 'Selecting a sheet option commits its value immediately.', true, ({ group, row }) => [group('default', 'Selection', [row()]), group('disabled', 'Disabled', [row('disabled', { disabled: true })])]),
@@ -348,15 +348,15 @@ export const widgetShowcases = {
             'Status tones',
             (
                 [
-                    ['neutral', 'Unknown'],
-                    ['success', 'Available'],
-                    ['warning', 'Needs review'],
-                    ['error', 'Unavailable'],
+                    ['neutral', 'Unknown', 'Mobile invitation'],
+                    ['success', 'Available', 'Desktop invitation'],
+                    ['warning', 'Needs review', 'Team invitation'],
+                    ['error', 'Unavailable', 'Guest invitation'],
                 ] as const
-            ).map(([tone, label]) =>
+            ).map(([tone, label, subject]) =>
                 demo.row(tone === 'success' ? '' : tone, {
                     ...swipeOptions(demo, 'swipe-status', tone),
-                    label: demo.message(label),
+                    label: demo.message(subject),
                     binding: { read: () => ({ label: demo.translate(label), tone }) },
                 }),
             ),
@@ -450,7 +450,7 @@ export const fieldShowcases = {
     number: field('number', 'Number input', 'Validates the numeric Form value before saving.', () => [ordinary, { id: 'empty', title: 'Empty', value: null }, { id: 'bounds', title: 'Bounds', value: 8, field: { min: 6, max: 10 } }, disabled, readonly]),
     stepper: field('stepper', 'Stepper', 'Changes the numeric Form draft in fixed increments.', () => [ordinary, { id: 'bounds', title: 'Boundary values', value: 0, field: { min: 0, max: 10, step: 2 } }, disabled]),
     switch: field('switch', 'Switch', 'Toggles a boolean in the local Form draft.', () => [ordinary, { id: 'off', title: 'Off', value: false }, disabled, readonly]),
-    checkbox: field('checkbox', 'Checkbox', 'Adds or removes a boolean choice from the Form draft.', () => [ordinary, { id: 'checked', title: 'Checked', value: true }, disabled, readonly]),
+    checkbox: field('checkbox', 'Checkbox', 'Adds or removes a boolean choice from the Form draft.', () => [ordinary, { id: 'checked', title: 'Notify other devices', value: true }, disabled, readonly]),
     'radio-group': field('radio-group', 'Radio group', 'Selects one option in the Form draft.', () => [ordinary, { id: 'empty', title: 'Unselected', value: '' }, disabled]),
     'checkbox-group': field('checkbox-group', 'Checkbox group', 'Selects multiple options in the Form draft.', () => [ordinary, { id: 'empty', title: 'Empty', value: [] }, { id: 'multiple', title: 'Multiple selection', value: ['automatic', 'manual'] }, disabled]),
     picker: field('picker', 'Wheel picker', 'Confirms wheel selections into the Form draft.', ({ translate, message }) => [

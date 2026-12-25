@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { onMounted, onUpdated, ref, watch } from 'vue'
+import { computed, onMounted, onUpdated, ref, watch } from 'vue'
 import { Cell, Loading, Slider, type SliderValue } from 'tdesign-mobile-vue'
 import { t } from '@/i18n'
+import { sliderGestureValue, trackSliderGesture, type SliderGesture } from './slider-gesture'
 
 const props = withDefaults(defineProps<{
     title: string
@@ -17,9 +18,9 @@ const props = withDefaults(defineProps<{
 const emit = defineEmits<{ commit: [SliderValue]; preview: [SliderValue]; dragstart: []; dragend: [string] }>()
 const clone = (value: SliderValue) => (Array.isArray(value) ? [...value] : value)
 const preview = ref(clone(props.value))
-const range = Array.isArray(props.value)
+const range = computed(() => Array.isArray(props.value))
 const host = ref<HTMLElement>()
-let gesture: { x: number; y: number; initial: SliderValue; nativeThumb: number; endpoint?: number; direction?: 'x' | 'y' } | undefined
+let gesture: SliderGesture | undefined
 
 watch(
     () => props.value,
@@ -38,16 +39,7 @@ watch(() => props.busy, (busy) => {
 
 function change(value: SliderValue) {
     if (props.disabled || props.busy) return
-    let next = value
-    if (gesture && Array.isArray(gesture.initial) && Array.isArray(value) && Array.isArray(preview.value)) {
-        if (gesture.endpoint === undefined) return
-        // The library supplies the stepped value, but sorts the emitted pair when its thumb crosses
-        // the other one. Recover the moving value and retain the fixed endpoint for this gesture.
-        const untouched = preview.value[1 - gesture.nativeThumb]
-        const moved = value[0] === untouched ? value[1]! : value[0]!
-        const [lower, upper] = gesture.initial as [number, number]
-        next = gesture.endpoint === 0 ? [Math.min(moved, upper), upper] : [lower, Math.max(lower, moved)]
-    }
+    const next = gesture ? sliderGestureValue(gesture, value, preview.value) : value
     if (String(next) === String(preview.value)) return
     preview.value = clone(next)
     emit('preview', clone(next))
@@ -63,20 +55,7 @@ function start({ e }: { e: TouchEvent }) {
     emit('dragstart')
 }
 function move(event: TouchEvent) {
-    const touch = event.changedTouches[0]
-    if (!gesture || !touch) return
-    const x = Math.abs(touch.clientX - gesture.x)
-    const y = Math.abs(touch.clientY - gesture.y)
-    if (!gesture.direction && Math.max(x, y) >= 5) {
-        gesture.direction = x >= y ? 'x' : 'y'
-        if (gesture.direction === 'x') {
-            const initial = gesture.initial
-            gesture.endpoint = Array.isArray(initial) && initial[0] === initial[1] ? Number(touch.clientX > gesture.x) : gesture.nativeThumb
-        }
-    }
-    // The native thumb prevents vertical default on every touchmove. Let the
-    // browser scroll until a horizontal gesture has been established.
-    if (gesture.direction !== 'x') event.stopPropagation()
+    if (gesture) trackSliderGesture(gesture, event)
 }
 function end(_value: SliderValue, { e }: { e: TouchEvent }) {
     const current = gesture
@@ -100,10 +79,10 @@ function keyboard(event: KeyboardEvent) {
     event.preventDefault()
     const values = Array.isArray(preview.value) ? [...preview.value] : [preview.value]
     const min = index === 1 ? values[0]! : props.min
-    const max = range && index === 0 ? values[1]! : props.max
+    const max = range.value && index === 0 ? values[1]! : props.max
     const value = event.key === 'Home' ? min : event.key === 'End' ? max : values[index]! + (delta ?? 0) * props.step
     values[index] = Math.max(min, Math.min(max, value))
-    change(range ? values : values[0]!)
+    change(range.value ? values : values[0]!)
 }
 
 function nameThumbs() {
@@ -111,11 +90,11 @@ function nameThumbs() {
     host.value?.querySelectorAll<HTMLElement>('.t-slider__dot').forEach((thumb, index) => {
         const endpoint = index === 0 ? t('cdp.lowerBound') : t('cdp.upperBound')
         thumb.dataset.thumb = String(index)
-        thumb.tabIndex = 0
+        thumb.tabIndex = props.disabled ? -1 : 0
         thumb.setAttribute('role', 'slider')
-        thumb.setAttribute('aria-label', props.title + (range ? ' · ' + endpoint : ''))
+        thumb.setAttribute('aria-label', props.title + (range.value ? ' · ' + endpoint : ''))
         thumb.setAttribute('aria-valuemin', String(index === 1 ? values[0] : props.min))
-        thumb.setAttribute('aria-valuemax', String(range && index === 0 ? values[1] : props.max))
+        thumb.setAttribute('aria-valuemax', String(range.value && index === 0 ? values[1] : props.max))
         thumb.setAttribute('aria-valuenow', String(values[index]))
         thumb.setAttribute('aria-disabled', String(Boolean(props.disabled || props.busy)))
         thumb.setAttribute('aria-busy', String(Boolean(props.busy)))

@@ -1,0 +1,557 @@
+{
+  "observations": [
+    {
+      "id": "readonly",
+      "group": "information",
+      "path": "?section=control&control=readonly",
+      "cells": 4
+    },
+    {
+      "id": "readonly-multiline",
+      "group": "information",
+      "path": "?section=control&control=readonly-multiline",
+      "cells": 3
+    },
+    {
+      "id": "readonly-collapse",
+      "group": "information",
+      "path": "?section=control&control=readonly-collapse",
+      "cells": 3
+    },
+    {
+      "id": "copy-text",
+      "group": "information",
+      "path": "?section=control&control=copy-text",
+      "cells": 5
+    },
+    {
+      "id": "secret",
+      "group": "information",
+      "path": "?section=control&control=secret",
+      "cells": 3
+    },
+    {
+      "id": "status",
+      "group": "information",
+      "path": "?section=control&control=status",
+      "cells": 4
+    },
+    {
+      "id": "tag",
+      "group": "information",
+      "path": "?section=control&control=tag",
+      "cells": 2
+    },
+    {
+      "id": "avatar",
+      "group": "information",
+      "path": "?section=control&control=avatar",
+      "cells": 7
+    },
+    {
+      "id": "workflow-account-details",
+      "group": "information",
+      "path": "?section=workflow&scenario=account-details",
+      "cells": 3
+    },
+    {
+      "id": "text",
+      "group": "text-editors",
+      "path": "?section=control&control=text",
+      "cells": 7
+    },
+    {
+      "id": "textarea",
+      "group": "text-editors",
+      "path": "?section=control&control=textarea",
+      "cells": 5
+    },
+    {
+      "id": "password",
+      "group": "text-editors",
+      "path": "?section=control&control=password",
+      "cells": 5
+    },
+    {
+      "id": "number",
+      "group": "text-editors",
+      "path": "?section=control&control=number",
+      "cells": 5
+    },
+    {
+      "id": "workflow-edit-nickname",
+      "group": "text-editors",
+      "path": "?section=workflow&scenario=edit-nickname",
+      "cells": 2
+    },
+    {
+      "id": "workflow-registration-details",
+      "group": "text-editors",
+      "path": "?section=workflow&scenario=registration-details",
+      "cells": 3
+    },
+    {
+      "id": "workflow-edit-description",
+      "group": "text-editors",
+      "path": "?section=workflow&scenario=edit-description",
+      "cells": 2
+    },
+    {
+      "id": "stepper",
+      "group": "direct-controls",
+      "path": "?section=control&control=stepper",
+      "cells": 5
+    },
+    {
+      "id": "switch",
+      "group": "direct-controls",
+      "path": "?section=control&control=switch",
+      "cells": 10
+    },
+    {
+      "id": "checkbox",
+      "group": "direct-controls",
+      "path": "?section=control&control=checkbox",
+      "cells": 5
+    },
+    {
+      "id": "segmented",
+      "group": "direct-controls",
+      "path": "?section=control&control=segmented",
+      "cells": 4
+    },
+    {
+      "id": "slider",
+      "group": "direct-controls",
+      "path": "?section=control&control=slider",
+      "cells": 5
+    },
+    {
+      "id": "range-slider",
+      "group": "direct-controls",
+      "path": "?section=control&control=range-slider",
+      "cells": 4
+    },
+    {
+      "id": "rate",
+      "group": "direct-controls",
+      "path": "?section=control&control=rate",
+      "cells": 5
+    },
+    {
+      "id": "workflow-volume-preset",
+      "group": "direct-controls",
+      "path": "?section=workflow&scenario=volume-preset",
+      "cells": 3
+    },
+    {
+      "id": "workflow-notification-settings",
+      "group": "direct-controls",
+      "path": "?section=workflow&scenario=notification-settings",
+      "cells": 10
+    },
+    {
+      "id": "radio-group",
+      "group": "selectors",
+      "path": "?section=control&control=radio-group",
+      "cells": 3
+    },
+    {
+      "id": "checkbox-group",
+      "group": "selectors",
+      "path": "?section=control&control=checkbox-group",
+      "cells": 4
+    },
+    {
+      "id": "action-sheet",
+      "group": "selectors",
+      "path": "?section=control&control=action-sheet",
+      "cells": 2
+    },
+    {
+      "id": "picker",
+      "group": "selectors",
+      "path": "?section=control&control=picker",
+      "cells": 4
+    },
+    {
+      "id": "cascader",
+      "group": "selectors",
+      "path": "?section=control&control=cascader",
+      "cells": 4
+    },
+    {
+      "id": "tree-select",
+      "group": "selectors",
+      "path": "?section=control&control=tree-select",
+      "cells": 4
+    },
+    {
+      "id": "color-picker",
+      "group": "selectors",
+      "path": "?section=control&control=color-picker",
+      "cells": 3
+    },
+    {
+      "id": "workflow-alert-preferences",
+      "group": "selectors",
+      "path": "?section=workflow&scenario=alert-preferences",
+      "cells": 2
+    },
+    {
+      "id": "workflow-choose-recipients",
+      "group": "selectors",
+      "path": "?section=workflow&scenario=choose-recipients",
+      "cells": 4
+    },
+    {
+      "id": "calendar",
+      "group": "date-time",
+      "path": "?section=control&control=calendar",
+      "cells": 4
+    },
+    {
+      "id": "date-range",
+      "group": "date-time",
+      "path": "?section=control&control=date-range",
+      "cells": 4
+    },
+    {
+      "id": "date-picker",
+      "group": "date-time",
+      "path": "?section=control&control=date-picker",
+      "cells": 3
+    },
+    {
+      "id": "time-picker",
+      "group": "date-time",
+      "path": "?section=control&control=time-picker",
+      "cells": 3
+    },
+    {
+      "id": "datetime-picker",
+      "group": "date-time",
+      "path": "?section=control&control=datetime-picker",
+      "cells": 3
+    },
+    {
+      "id": "duration",
+      "group": "date-time",
+      "path": "?section=control&control=duration",
+      "cells": 3
+    },
+    {
+      "id": "file-picker",
+      "group": "file-media",
+      "path": "?section=control&control=file-picker",
+      "cells": 3
+    },
+    {
+      "id": "file-upload",
+      "group": "file-media",
+      "path": "?section=control&control=file-upload",
+      "cells": 4
+    },
+    {
+      "id": "image-upload",
+      "group": "file-media",
+      "path": "?section=control&control=image-upload",
+      "cells": 4
+    },
+    {
+      "id": "avatar-upload",
+      "group": "file-media",
+      "path": "?section=control&control=avatar-upload",
+      "cells": 3
+    },
+    {
+      "id": "navigation",
+      "group": "navigation-actions",
+      "path": "?section=control&control=navigation",
+      "cells": 2
+    },
+    {
+      "id": "external-link",
+      "group": "navigation-actions",
+      "path": "?section=control&control=external-link",
+      "cells": 3
+    },
+    {
+      "id": "action",
+      "group": "navigation-actions",
+      "path": "?section=control&control=action",
+      "cells": 4
+    },
+    {
+      "id": "action-menu",
+      "group": "navigation-actions",
+      "path": "?section=control&control=action-menu",
+      "cells": 2
+    },
+    {
+      "id": "confirm-action",
+      "group": "navigation-actions",
+      "path": "?section=control&control=confirm-action",
+      "cells": 2
+    },
+    {
+      "id": "danger-action",
+      "group": "navigation-actions",
+      "path": "?section=control&control=danger-action",
+      "cells": 2
+    },
+    {
+      "id": "download",
+      "group": "navigation-actions",
+      "path": "?section=control&control=download",
+      "cells": 3
+    },
+    {
+      "id": "share",
+      "group": "navigation-actions",
+      "path": "?section=control&control=share",
+      "cells": 2
+    },
+    {
+      "id": "swipe-navigation",
+      "group": "swipe",
+      "path": "?section=control&control=swipe-navigation",
+      "cells": 2
+    },
+    {
+      "id": "swipe-avatar",
+      "group": "swipe",
+      "path": "?section=control&control=swipe-avatar",
+      "cells": 2
+    },
+    {
+      "id": "swipe-status",
+      "group": "swipe",
+      "path": "?section=control&control=swipe-status",
+      "cells": 5
+    },
+    {
+      "id": "swipe-action",
+      "group": "swipe",
+      "path": "?section=control&control=swipe-action",
+      "cells": 2
+    },
+    {
+      "id": "workflow-manage-members",
+      "group": "swipe",
+      "path": "?section=workflow&scenario=manage-members",
+      "cells": 2
+    },
+    {
+      "id": "form-dialog",
+      "group": "forms",
+      "path": "?section=control&control=form-dialog",
+      "cells": 3
+    },
+    {
+      "id": "form-page",
+      "group": "forms",
+      "path": "?section=control&control=form-page",
+      "cells": 2
+    },
+    {
+      "id": "swipe-form-page",
+      "group": "forms",
+      "path": "?section=control&control=swipe-form-page",
+      "cells": 2
+    },
+    {
+      "id": "workflow-create-room",
+      "group": "forms",
+      "path": "?section=workflow&scenario=create-room",
+      "cells": 4
+    },
+    {
+      "id": "field-readonly",
+      "group": "fields",
+      "path": "?section=field&control=readonly",
+      "cells": 2
+    },
+    {
+      "id": "field-text",
+      "group": "fields",
+      "path": "?section=field&control=text",
+      "cells": 5
+    },
+    {
+      "id": "field-textarea",
+      "group": "fields",
+      "path": "?section=field&control=textarea",
+      "cells": 5
+    },
+    {
+      "id": "field-password",
+      "group": "fields",
+      "path": "?section=field&control=password",
+      "cells": 5
+    },
+    {
+      "id": "field-number",
+      "group": "fields",
+      "path": "?section=field&control=number",
+      "cells": 5
+    },
+    {
+      "id": "field-stepper",
+      "group": "fields",
+      "path": "?section=field&control=stepper",
+      "cells": 3
+    },
+    {
+      "id": "field-switch",
+      "group": "fields",
+      "path": "?section=field&control=switch",
+      "cells": 4
+    },
+    {
+      "id": "field-checkbox",
+      "group": "fields",
+      "path": "?section=field&control=checkbox",
+      "cells": 4
+    },
+    {
+      "id": "field-slider",
+      "group": "fields",
+      "path": "?section=field&control=slider",
+      "cells": 5
+    },
+    {
+      "id": "field-range-slider",
+      "group": "fields",
+      "path": "?section=field&control=range-slider",
+      "cells": 4
+    },
+    {
+      "id": "field-rate",
+      "group": "fields",
+      "path": "?section=field&control=rate",
+      "cells": 5
+    },
+    {
+      "id": "field-radio-group",
+      "group": "fields",
+      "path": "?section=field&control=radio-group",
+      "cells": 3
+    },
+    {
+      "id": "field-checkbox-group",
+      "group": "fields",
+      "path": "?section=field&control=checkbox-group",
+      "cells": 4
+    },
+    {
+      "id": "field-picker",
+      "group": "fields",
+      "path": "?section=field&control=picker",
+      "cells": 4
+    },
+    {
+      "id": "field-cascader",
+      "group": "fields",
+      "path": "?section=field&control=cascader",
+      "cells": 4
+    },
+    {
+      "id": "field-tree-select",
+      "group": "fields",
+      "path": "?section=field&control=tree-select",
+      "cells": 4
+    },
+    {
+      "id": "field-color-picker",
+      "group": "fields",
+      "path": "?section=field&control=color-picker",
+      "cells": 3
+    },
+    {
+      "id": "field-calendar",
+      "group": "fields",
+      "path": "?section=field&control=calendar",
+      "cells": 4
+    },
+    {
+      "id": "field-date-range",
+      "group": "fields",
+      "path": "?section=field&control=date-range",
+      "cells": 4
+    },
+    {
+      "id": "field-date-picker",
+      "group": "fields",
+      "path": "?section=field&control=date-picker",
+      "cells": 3
+    },
+    {
+      "id": "field-time-picker",
+      "group": "fields",
+      "path": "?section=field&control=time-picker",
+      "cells": 3
+    },
+    {
+      "id": "field-datetime-picker",
+      "group": "fields",
+      "path": "?section=field&control=datetime-picker",
+      "cells": 3
+    },
+    {
+      "id": "field-upload",
+      "group": "fields",
+      "path": "?section=field&control=upload",
+      "cells": 4
+    },
+    {
+      "id": "navbar",
+      "group": "shared",
+      "path": "?section=navbar",
+      "cells": 7
+    },
+    {
+      "id": "list",
+      "group": "shared",
+      "path": "?section=list",
+      "cells": 14
+    },
+    {
+      "id": "cell-layout",
+      "group": "shared",
+      "path": "?section=shared&scenario=cell-layout",
+      "cells": 7
+    },
+    {
+      "id": "accessibility",
+      "group": "shared",
+      "path": "?section=shared&scenario=accessibility",
+      "cells": 3
+    },
+    {
+      "id": "theme-locale",
+      "group": "shared",
+      "path": "?section=shared&scenario=theme-locale",
+      "cells": 5
+    },
+    {
+      "id": "skeleton-layout",
+      "group": "shared",
+      "path": "?section=shared&scenario=skeleton-layout",
+      "cells": 13
+    },
+    {
+      "id": "editing-binding",
+      "group": "shared",
+      "path": "?section=shared&scenario=editing-binding",
+      "cells": 5
+    },
+    {
+      "id": "operation-feedback",
+      "group": "shared",
+      "path": "?section=shared&scenario=operation-feedback",
+      "cells": 2
+    }
+  ],
+  "issues": []
+}

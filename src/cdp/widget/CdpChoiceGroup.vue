@@ -1,10 +1,22 @@
 <template>
     <div ref="root" class="cdp-choice-group" role="group" :aria-label="label">
         <CheckboxGroup v-if="props.multiple" :value="checkedKeys" :disabled="disabled" @change="choose">
-            <Checkbox v-for="option in options" :key="option.id" icon="rectangle" :label="resolveValue(option.label)" :disabled="disabled || resolveValue(option.disabled ?? false)" :value="encode(option.value)" role="checkbox" :aria-label="resolveValue(option.label)" :aria-checked="checkedKeys.includes(encode(option.value))" :aria-disabled="disabled || resolveValue(option.disabled ?? false)" :tabindex="disabled || resolveValue(option.disabled ?? false) ? -1 : 0" />
+            <CdpGroup>
+                <CdpCell v-for="(option, index) in options" :key="option.id" class="cdp-cell--untitled-field cdp-choice-group__option" :bordered="index < options.length - 1">
+                    <template #note>
+                        <Checkbox icon="rectangle" :label="resolveValue(option.label)" :disabled="disabled || resolveValue(option.disabled ?? false)" :value="encode(option.value)" role="checkbox" :aria-label="resolveValue(option.label)" :aria-checked="checkedKeys.includes(encode(option.value))" :aria-disabled="disabled || resolveValue(option.disabled ?? false)" :tabindex="disabled || resolveValue(option.disabled ?? false) ? -1 : 0" />
+                    </template>
+                </CdpCell>
+            </CdpGroup>
         </CheckboxGroup>
         <RadioGroup v-else :value="single" :disabled="disabled" @change="choose">
-            <Radio v-for="option in options" :key="option.id" icon="circle" :label="resolveValue(option.label)" :disabled="disabled || resolveValue(option.disabled ?? false)" :value="encode(option.value)" />
+            <CdpGroup>
+                <CdpCell v-for="(option, index) in options" :key="option.id" class="cdp-cell--untitled-field cdp-choice-group__option" :bordered="index < options.length - 1">
+                    <template #note>
+                        <Radio icon="circle" :label="resolveValue(option.label)" :disabled="disabled || resolveValue(option.disabled ?? false)" :value="encode(option.value)" />
+                    </template>
+                </CdpCell>
+            </CdpGroup>
         </RadioGroup>
     </div>
 </template>
@@ -15,6 +27,8 @@ import { Checkbox, CheckboxGroup, Radio, RadioGroup } from 'tdesign-mobile-vue'
 import { resolveValue, type Option, type Scalar } from '../core/values'
 import { encode, findOption } from './choices'
 import { isScalar, isSelection } from './models'
+import CdpCell from './CdpCell.vue'
+import CdpGroup from '../list/CdpGroup.vue'
 import { labelNativeRadios } from './native-events'
 
 const props = defineProps<{
@@ -59,5 +73,8 @@ onUpdated(describeRadios)
 .cdp-choice-group {
     max-height: 55vh;
     overflow-y: auto;
+}
+.cdp-choice-group__option {
+    padding: 0;
 }
 </style>

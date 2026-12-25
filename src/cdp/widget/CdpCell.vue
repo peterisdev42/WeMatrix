@@ -1,19 +1,19 @@
 <template>
-    <Cell class="cdp-cell" :class="{ 'cdp-cell--danger': danger, 'cdp-cell--center-avatar': centerAvatar, 'cdp-cell--trailing-tags': hasTags && tagPosition !== 'label' }" :title="href || labelTags || statusInline ? renderTitle : title" v-bind="descriptionProps" :note="(avatar && trailingAvatar) || (hasTags && tagPosition !== 'label') || (status && !statusInline) ? renderNote : note" :image="avatar && !trailingAvatar ? renderAvatar : undefined" :left-icon="icon ? renderLeftIcon : undefined" :right-icon="rightContent || busy || rightIcon ? renderRightIcon : undefined" align="middle" :hover="interactive && !disabled && !busy" :arrow="arrow && !rightContent && !rightIcon && interactive && !disabled && !busy" :bordered="bordered ?? true" :required="required" :role="interactive && !href ? 'button' : undefined" :tabindex="interactive && !disabled && !busy && !href ? 0 : undefined" :aria-disabled="disabled || busy ? true : undefined" :aria-busy="busy || undefined" @click="activate" @keydown="key">
+    <Cell class="cdp-cell" :class="{ 'cdp-cell--danger': danger, 'cdp-cell--center-avatar': centerAvatar, 'cdp-cell--trailing-tags': hasTags && tagPosition !== 'label' }" :title="href || labelTags || statusInline ? renderTitle : title" v-bind="descriptionProps" :note="(avatar && trailingAvatar) || (hasTags && tagPosition !== 'label') || (status && !statusInline) ? renderNote : note" :image="avatar && !trailingAvatar ? renderAvatar : undefined" :left-icon="icon ? renderLeftIcon : undefined" :right-icon="checked !== undefined || rightContent || busy || rightIcon ? renderRightIcon : undefined" align="middle" :hover="interactive && !disabled && !busy" :arrow="arrow && !rightContent && !rightIcon && interactive && !disabled && !busy" :bordered="bordered ?? true" :required="required" :role="checked !== undefined ? 'checkbox' : interactive && !href ? 'button' : undefined" :aria-checked="checked" :tabindex="interactive && !disabled && !busy && !href ? 0 : undefined" :aria-disabled="disabled || busy ? true : undefined" :aria-busy="busy || undefined" @click="activate" @keydown="key">
         <template v-if="slots.description" #description><slot name="description" /></template>
         <template v-if="slots.note" #note><slot name="note" /></template>
     </Cell>
 </template>
 
 <script setup lang="ts">
-import { Avatar, Badge, Cell, Loading, Tag } from 'tdesign-mobile-vue'
+import { Avatar, Badge, Cell, Checkbox, Loading, Tag } from 'tdesign-mobile-vue'
 import { computed, h, ref, watch } from 'vue'
 import type { TNode } from 'tdesign-mobile-vue/es/common'
 import { icons } from '@/icons'
 import type { CdpIconName } from '../core/values'
 import type { AvatarBadge, AvatarValue, StatusValue, TagValue } from './types'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
     title?: string
     href?: string
     external?: boolean
@@ -33,13 +33,14 @@ const props = defineProps<{
     rightContent?: TNode
     iconActionLabel?: string
     arrow?: boolean
+    checked?: boolean
     interactive?: boolean
     disabled?: boolean
     busy?: boolean
     danger?: boolean
     bordered?: boolean
     required?: boolean
-}>()
+}>(), { checked: undefined })
 const slots = defineSlots<{ description?: () => unknown; note?: () => unknown }>()
 const descriptionProps = computed(() => (typeof props.description === 'function' || props.description?.trim() ? { description: props.description } : {}))
 const trailingAvatar = computed(() => Boolean(props.avatar && (props.icon || props.avatarPosition === 'right')))
@@ -115,6 +116,9 @@ function renderLeftIcon() {
 }
 
 function renderRightIcon() {
+    if (props.checked !== undefined && !props.busy) {
+        return h(Checkbox, { checked: props.checked, disabled: props.disabled, icon: 'rectangle', borderless: true, inert: true, 'aria-hidden': 'true', class: 'cdp-cell__check-mark' })
+    }
     if (props.rightContent) return props.rightContent(h)
     const icon = props.busy ? h(Loading, { size: '18px', 'aria-hidden': 'true' }) : props.rightIcon && h(icons[props.rightIcon], { 'aria-hidden': 'true' })
     if (!props.iconActionLabel || !icon) return icon
@@ -142,7 +146,7 @@ function activate() {
 function key(event: KeyboardEvent) {
     if (event.target !== event.currentTarget || !props.interactive || (event.key !== 'Enter' && event.key !== ' ')) return
     event.preventDefault()
-    activate()
+    if (!event.repeat) activate()
 }
 </script>
 
@@ -211,11 +215,9 @@ function key(event: KeyboardEvent) {
 .cdp-cell--center-checkbox {
     --td-checkbox-vertical-padding: 0px;
 }
-.cdp-cell--center-checkbox :deep(.t-cell__title),
 .cdp-cell--single-line-note :deep(.t-cell__note) {
     min-width: 0;
 }
-.cdp-cell--center-checkbox :deep(.t-cell__title-text),
 .cdp-cell--single-line-note :deep(.t-cell__note) {
     display: block;
     overflow: hidden;
@@ -223,7 +225,8 @@ function key(event: KeyboardEvent) {
     white-space: nowrap;
 }
 .cdp-cell--single-line-note :deep(.t-cell__note) {
-    flex: 0 1 60%;
+    flex: 0 1 auto;
+    max-width: 60%;
     text-align: end;
 }
 .cdp-cell--center-avatar,
@@ -274,5 +277,45 @@ function key(event: KeyboardEvent) {
 .cdp-cell :deep(.cdp-cell__link:focus-visible) {
     outline: 2px solid var(--td-brand-color);
     outline-offset: -2px;
+}
+.cdp-cell :deep(.cdp-cell__check-mark) {
+    pointer-events: none;
+    --td-checkbox-horizontal-padding: 0px;
+    --td-checkbox-vertical-padding: 0px;
+}
+.cdp-cell--slider {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--td-spacer-2, 16px);
+    align-items: baseline;
+    position: relative;
+}
+.cdp-cell--slider :deep(.t-cell__left:empty) {
+    display: none;
+}
+.cdp-cell--slider :deep(.t-cell__title) {
+    display: contents;
+}
+.cdp-cell--slider :deep(.t-cell__description) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-width: 0;
+}
+.cdp-cell--slider :deep(.t-cell__note) {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: none;
+}
+.cdp-cell--slider :deep(.t-cell__right) {
+    position: absolute;
+    inset-inline-end: var(--td-cell-horizontal-padding, 16px);
+    inset-block-end: 4px;
+    pointer-events: none;
+}
+.cdp-cell--slider:has(.t-cell__left-icon) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.cdp-cell--slider:has(.t-cell__left-icon) :deep(.t-cell__note) {
+    grid-column: 3;
 }
 </style>

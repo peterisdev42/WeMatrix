@@ -363,6 +363,53 @@ describe('native editor compositions', () => {
     })
 })
 
+it('flushes a Stepper preview before leaving and retains the route when that write fails', async () => {
+    const value = ref(3)
+    const available = ref(true)
+    const write = vi.fn((next: number) => {
+        if (next === 5) return { ok: false as const, error: 'Write rejected' }
+        value.value = next
+        return { ok: true as const }
+    })
+    const fixture: WidgetConfig<'stepper'> = {
+        id: 'pending-stepper',
+        kind: 'stepper',
+        label: 'Preview rows',
+        binding: { read: () => value.value, write, available: () => available.value },
+    }
+    const router = createRouter({
+        history: createMemoryHistory(),
+        routes: [
+            { path: '/', component: defineComponent(() => () => h(CdpPage, { config: page([fixture]), adapters: adapters() })) },
+            { path: '/other', component: defineComponent(() => () => h('p', 'Destination')) },
+        ],
+    })
+    await router.push('/')
+    const root = mount(RouterView, { attachTo: document.body, global: { plugins: [router] } })
+    wraps.add(root)
+    expect(await router.push('/other')).toBeUndefined()
+    expect(write).not.toHaveBeenCalled()
+    await router.push('/')
+    const plus = root.get('.t-stepper__plus')
+    await plus.trigger('click')
+    expect(await router.push('/other')).toBeUndefined()
+    expect(write).toHaveBeenCalledExactlyOnceWith(4, expect.any(AbortSignal))
+    expect(value.value).toBe(4)
+
+    await router.push('/')
+    await root.get('.t-stepper__plus').trigger('click')
+    expect(isNavigationFailure(await router.push('/other'), NavigationFailureType.aborted)).toBe(true)
+    expect(router.currentRoute.value.path).toBe('/')
+    expect(root.get<HTMLInputElement>('.t-stepper input').element.value).toBe('4')
+    expect(write).toHaveBeenLastCalledWith(5, expect.any(AbortSignal))
+
+    await root.get('.t-stepper__minus').trigger('click')
+    available.value = false
+    await nextTick()
+    expect(await router.push('/other')).toBeUndefined()
+    expect(write).toHaveBeenCalledTimes(2)
+})
+
 it('keeps the dirty native Form on a canceled route change and discards it on approval', async () => {
     const dependencies = adapters()
     const config: PageConfig = {
@@ -611,12 +658,17 @@ it('copies a read-only value and hides a revealed secret when its entry becomes 
     const copy = wrapper.get('[data-testid=copy] .t-cell')
     await copy.trigger('keydown', { key: 'Tab' })
     expect(dependencies.browser.copy).not.toHaveBeenCalled()
-    await copy.trigger('keydown', { key: 'Enter' })
-    await copy.trigger('click')
-    expect(dependencies.browser.copy).not.toHaveBeenCalled()
-    await copy.get('button').trigger('click')
-    await flushPromises()
-    expect(dependencies.browser.copy).toHaveBeenCalledExactlyOnceWith('Example text')
+    for (const [index, action] of [
+        () => copy.trigger('keydown', { key: 'Enter' }),
+        () => copy.get('.t-cell__title').trigger('click'),
+        () => copy.get('.t-cell__note').trigger('click'),
+        () => copy.get('.t-cell__right-icon').trigger('click'),
+    ].entries()) {
+        await action()
+        await flushPromises()
+        expect(dependencies.browser.copy).toHaveBeenCalledTimes(index + 1)
+        expect(dependencies.browser.copy).toHaveBeenLastCalledWith('Example text')
+    }
     expect(wrapper.find('[data-testid=copy] [role=status]').exists()).toBe(false)
     expect(document.querySelector('.t-toast [role=status]')?.textContent).toBe('copied')
     const secret = () => wrapper.get('[data-testid=secret] .t-cell')
@@ -639,7 +691,7 @@ it('uses a Toast for copy failures and hides icons for unavailable actions', asy
     const enabled = ref(true)
     const wrapper = show(page([widgetFixture('copy-text', 'failing-copy'), { ...widgetFixture('copy-text', 'disabled-copy'), disabled: true }, { kind: 'copy-text', id: 'empty-copy', label: 'Empty copy', binding: { read: () => '' } }, { ...widgetFixture('secret', 'secret'), disabled: () => !enabled.value }, widgetFixture('secret', 'empty-secret', { empty: true })]), dependencies)
     const failedCopy = wrapper.get('[data-testid="failing-copy"]')
-    await failedCopy.get('button').trigger('click')
+    await failedCopy.get('.t-cell').trigger('click')
     await flushPromises()
     expect(document.body.querySelector('.t-toast [role=alert]')?.textContent).toBe('copyFailed')
     expect(failedCopy.find('[role=alert]').exists()).toBe(false)
@@ -731,12 +783,13 @@ it('switches native swipe panels, blocks tap-through and offers the same action 
     expect(dependencies.navigation.navigate).toHaveBeenCalledExactlyOnceWith({ name: 'widget-gallery' })
 })
 
-it('keeps the registered native SwipeCell when every action becomes unavailable', async () => {
+it('restores the plain Card Cell when every swipe action becomes unavailable', async () => {
     const available = ref(true)
     const fixture = widgetFixture('swipe-navigation', 'swipe-permission')
     const dependencies = adapters()
     const config: PageConfig = {
         ...page([fixture]),
+        blocks: [{ kind: 'group', id: 'records', title: 'Records', widgets: [fixture] }],
         actions: { 'fixture-action': { available: () => available.value, execute: () => ({ ok: true }) } },
     }
     const wrapper = show(config, dependencies)
@@ -744,7 +797,8 @@ it('keeps the registered native SwipeCell when every action becomes unavailable'
     expect(wrapper.find('[role=group]').exists()).toBe(true)
     available.value = false
     await flushPromises()
-    expect(wrapper.find('.t-swipe-cell .t-cell').exists()).toBe(true)
+    expect(wrapper.find('.t-swipe-cell').exists()).toBe(false)
+    expect(wrapper.get('.t-cell').element.closest('.t-cell-group--card')).toBeTruthy()
     expect(wrapper.find('[role=group]').exists()).toBe(false)
     expect(wrapper.find('.cdp-swipe-actions button').exists()).toBe(false)
     await wrapper.get('.t-cell').trigger('click')
@@ -1028,8 +1082,7 @@ it('runs active native action rows and routes via the browser and navigation ada
         await wrapper.get(`[data-testid="cdp-${kind}"] .t-cell`).trigger('click')
         await flushPromises()
     }
-    await wrapper.get('[data-testid="cdp-copy-text"] .t-cell button').trigger('click')
-    await flushPromises()
+    await clickRow('copy-text')
     expect(dependencies.browser.copy).toHaveBeenCalledWith('Example text')
     await clickRow('navigation')
     expect(dependencies.navigation.navigate).toHaveBeenCalledWith({ name: 'widget-gallery' })
@@ -1089,7 +1142,7 @@ it('keeps copy disabled when the browser adapter has no capability', async () =>
     available.value = true
     await nextTick()
     expect(row.find('.t-cell__right-icon').exists()).toBe(true)
-    await row.get('button').trigger('click')
+    await row.get('.t-cell__note').trigger('click')
     expect(dependencies.browser.copy).toHaveBeenCalledExactlyOnceWith('Example text')
 })
 

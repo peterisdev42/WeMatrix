@@ -75,7 +75,6 @@ it.each(cases)('blocks repeats for %s while pending, then reports failure and re
     }
     async function activate() {
         if (mechanism === 'swipe') await swipe('touchend')
-        else if (mechanism === 'copy') await row.get('button').trigger('click')
         else await row.trigger('click')
         await flushPromises()
         if (mechanism === 'swipe' || mechanism === 'dialog' || mechanism === 'sheet') actionButton().click()
@@ -115,7 +114,7 @@ it.each(cases)('blocks repeats for %s while pending, then reports failure and re
         expect(row.attributes('aria-busy')).toBe('true')
         await row.trigger('click')
         if (mechanism === 'dialog' || mechanism === 'sheet') actionButton().click()
-        if (mechanism === 'copy') await row.get('button').trigger('click')
+        if (mechanism === 'copy') await row.get('.t-cell__note').trigger('click')
         expect(execute).toHaveBeenCalledTimes(1)
         reply?.(false)
         await flushPromises()
