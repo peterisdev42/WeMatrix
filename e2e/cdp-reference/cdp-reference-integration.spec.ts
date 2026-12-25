@@ -31,7 +31,7 @@ async function inspectCards(page: Page) {
             const cardSurface = backdrop(cell, row.left + row.width / 2, middle, card.parentElement)
             if (cardSurface === transparent) violations.push('missing Card surface')
             const overlay = cell.closest('.t-dialog, .t-popup__content')
-            const popup = cell.closest('.cdp-selector--choices, .cdp-upload-editor, .reference-sheet')
+            const popup = cell.closest('.cdp-selector--choices, .cdp-upload-editor, .cdp-textarea-sheet__body, .reference-sheet')
             const content = popup ?? (!overlay && cell.closest('.reference-list, .cdp-content, .cdp-page'))
             if (content) {
                 const region = content.getBoundingClientRect()
@@ -177,6 +177,8 @@ test('B06 detects a full-width row, a pointer focus frame and a missing keyboard
     expect((await focusAppearance(field)).editorFrame).toBe(true)
     await focusFrame.evaluate((node) => node.remove())
     await page.getByRole('button', { name: '返回' }).focus()
+    await page.keyboard.press('Tab')
+    await expect(page.getByRole('button', { name: '注册', exact: true })).toBeFocused()
     await page.keyboard.press('Tab')
     await expect(field).toBeFocused()
     expect((await focusAppearance(field)).wrapperFocus).toBe(true)

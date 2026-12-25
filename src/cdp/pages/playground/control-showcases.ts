@@ -1,6 +1,8 @@
 import { ref, shallowRef } from 'vue'
 import { createFormFieldFixture, createFormFixture, fixtureOptions, type DateRange, type FormConfig, type FormFieldConfig, type FormFieldKind, type FormFieldValues, type ListBlock, type NavigationTarget, type PageAction, type Range, type Scalar, type TagValue, type TreeOption, type WidgetBinding, type WidgetConfig, type WidgetKind } from '@/cdp'
 import { widgetFixture, type FixtureBehavior } from './widget-fixtures'
+import { requestOutcome } from './workflows/adapter'
+import { initialBio } from './workflows/text'
 
 interface ShowcaseContext {
     message: (text: string) => () => string
@@ -119,6 +121,17 @@ function onceRejected(context: ShowcaseContext, id: string) {
     }
 }
 
+function editorRetry(context: ShowcaseContext, action: string) {
+    let failed = false
+    return async (signal: AbortSignal, value: unknown) => {
+        const request = AbortSignal.any([signal, context.lifetime])
+        const outcome = await requestOutcome(action, String(value), request, failed ? 'ok' : 'network', 900)
+        request.throwIfAborted()
+        failed = true
+        return outcome === 'ok' ? { ok: true as const } : { ok: false as const, error: context.translate('Example write failed') }
+    }
+}
+
 function mockAction(context: ShowcaseContext, id: string, available = true) {
     context.actions[id] = { available, execute: () => ({ ok: true }) }
     return id
@@ -210,12 +223,40 @@ export const widgetShowcases = {
             }),
         ]),
     ]),
-    avatar: widget('avatar', 'Avatar', 'Compares leading and trailing images and fallback initials.', false, ({ group, row, message }) => [group('image', 'Image', [row('image', { binding: read(avatar) }), row('right', { label: message('Avatar on the right'), avatarPosition: 'right', binding: read(avatar), allowPreview: true }), row('icon', { label: message('Avatar with a leading icon'), icon: 'user', binding: read(avatar) })]), group('fallback', 'Fallback', [row(), row('broken', { label: message('Broken local avatar image'), binding: read({ src: 'data:image/png;base64,AAAA', fallback: 'B' }) })]), group('badge', 'Avatar badge', [row('overflow', { label: message('Overflow count'), binding: read(avatar), badge: { placement: 'avatar', count: 125, maxCount: 99 } }), row('zero', { label: message('Zero count'), badge: { placement: 'avatar', count: 0, showZero: true } })])]),
+    avatar: widget('avatar', 'Avatar', 'Compares leading and trailing images and fallback initials.', false, ({ group, row, message }) => [group('image', 'Image', [row('image', { binding: read(avatar) }), row('right', { label: message('Avatar on the right'), avatarPosition: 'right', binding: read(avatar), allowPreview: true }), row('icon', { label: message('Avatar with a leading icon'), icon: 'user', binding: read(avatar) })]), group('fallback', 'Fallback', [row(), row('broken', { label: message('Broken local avatar image'), binding: read({ src: 'data:image/png;base64,AAAA', fallback: 'B' }) })]), group('badge', 'Avatar badge', [row('overflow', { label: message('Overflow count'), binding: read(avatar), badge: { placement: 'avatar', count: 100, maxCount: 99 } }), row('one', { label: message('One notification'), binding: read(avatar), badge: { placement: 'avatar', count: 1 } }), row('max', { label: message('Maximum count'), binding: read(avatar), badge: { placement: 'avatar', count: 99 } }), row('zero', { label: message('Zero count'), badge: { placement: 'avatar', count: 0, showZero: true } })])]),
     text: widget('text', 'Text input', 'Edits text in a native Dialog. Confirm applies the draft and Cancel discards it.', true, (demo) => {
         const { group, row, message, translate } = demo
-        return [group('default', 'Default', [row(), row('with-editor-description', { label: message('Text with description'), editor: { description: message('Editor description') } })]), group('empty', 'Empty', [row('empty', { label: message('Empty text') }, { empty: true })]), group('validation', 'Validation', [row('validation', { editor: { maxLength: 16, validate: (value) => (value.trim().length < 2 ? translate('Enter at least two characters') : undefined) } })]), group('disabled', 'Disabled', [row('disabled', { disabled: true })]), group('readonly', 'Read-only', [row('readonly', {}, { readonly: true })]), group('retry', 'Failure and retry', [row('retry', { description: message('The local save fails once. Confirm again to retry the same draft.') }, { write: onceRejected(demo, 'Example write failed') })])]
+        const label = message('Nickname')
+        const validate = (value: string) => !value.trim() ? translate('Enter a nickname') : Array.from(value.trim()).length > 32 ? translate('Use at most 32 characters for the nickname.') : undefined
+        return [
+            group('default', 'Default', [row('', { label }), row('with-editor-description', { label, editor: { description: message('Room members will see this nickname.'), validate } })]),
+            group('empty', 'Empty', [row('empty', { label }, { empty: true })]),
+            group('validation', 'Validation', [row('validation', { label, editor: { validate } })]),
+            group('disabled', 'Disabled', [row('disabled', { disabled: true })]),
+            group('readonly', 'Read-only', [row('readonly', {}, { readonly: true })]),
+            group('retry', 'Failure and retry', [row('retry', {
+                label,
+                description: message('The local save fails once. Confirm again to retry the same draft.'),
+                editor: { description: message('Room members will see this nickname.'), validate },
+            }, { write: editorRetry(demo, 'nickname') })]),
+        ]
     }),
-    textarea: widget('textarea', 'Textarea', 'Edits multiline text in a bottom sheet and shows its first nonempty line in the Cell.', true, ({ group, row, message }) => [group('default', 'Default', [row()]), group('empty', 'Empty', [row('empty', { label: message('Empty textarea') }, { empty: true })]), group('limit', 'Character limit', [row('limit', { editor: { maxLength: 80 } })]), group('disabled', 'Disabled', [row('disabled', { disabled: true })]), group('readonly', 'Read-only', [row('readonly', {}, { readonly: true })])]),
+    textarea: widget('textarea', 'Textarea', 'Edits multiline text in a bottom sheet and shows its first nonempty line in the Cell.', true, (demo) => {
+        const { group, row, message, translate } = demo
+        const label = message('Room description')
+        return [
+            group('default', 'Unlimited length', [row('', { label, binding: bind(initialBio()) })]),
+            group('empty', 'Empty', [row('empty', { label }, { empty: true })]),
+            group('limit', 'Character limit', [row('limit', { label, editor: { maxLength: 200 } })]),
+            group('retry', 'Failure and retry', [row('retry', {
+                label,
+                editor: { validate: (value) => value.trim() ? undefined : translate('Enter a room description') },
+                description: message('The local save fails once. Confirm again to retry the same draft.'),
+            }, { write: editorRetry(demo, 'bio') })]),
+            group('disabled', 'Disabled', [row('disabled', { disabled: true })]),
+            group('readonly', 'Read-only', [row('readonly', {}, { readonly: true })]),
+        ]
+    }),
     password: widget('password', 'Password', 'Uses a masked Dialog input with explicit permission to reveal the draft.', true, ({ group, row, translate }) => [group('reveal', 'Reveal permitted', [row('', { binding: bind('demo-password'), editor: { allowReveal: true } })]), group('concealed', 'Reveal prohibited', [row('concealed', { binding: bind('demo-password') })]), group('validation', 'Validation', [row('validation', { editor: { validate: (value) => (value.length < 6 ? translate('Enter at least six characters') : undefined) } })]), group('disabled', 'Disabled', [row('disabled', { binding: bind('demo-password'), editor: { allowReveal: true }, disabled: true })]), group('readonly', 'Read-only', [row('readonly', { binding: bind('demo-password', { readonly: true }), editor: { allowReveal: true } })])]),
     number: widget('number', 'Number input', 'Validates numbers before committing the Dialog draft.', true, ({ group, row, message }) => [group('default', 'Default', [row()]), group('empty', 'Empty', [row('empty', { label: message('Empty number') }, { empty: true })]), group('validation', 'Bounds', [row('bounded', { min: 6, max: 10, binding: bind<number | null>(8), editor: { description: message('Enter a number from 6 to 10.') } })]), group('disabled', 'Disabled', [row('disabled', { disabled: true })]), group('readonly', 'Read-only', [row('readonly', {}, { readonly: true })])]),
     stepper: widget('stepper', 'Stepper', 'Changes a number with increment and decrement controls.', true, ({ group, row, message }) => [group('default', 'Default', [row()]), group('bounds', 'Boundary values', [row('minimum', { label: message('Minimum'), binding: bind(0) }), row('maximum', { label: message('Maximum'), binding: bind(10) })]), group('step', 'Step', [row('step', { step: 2, description: message('Each step changes the value by two.') })]), group('disabled', 'Disabled', [row('disabled', { disabled: true })])]),
@@ -395,6 +436,7 @@ type FieldExample<K extends FormFieldKind> = {
     title: string
     value?: FormFieldValues[K]
     field?: Partial<Omit<FormFieldConfig<K>, 'kind' | 'name'>>
+    submit?: PageAction
 }
 
 function field<K extends FormFieldKind>(kind: K, title: string, description: string, examples: (context: ShowcaseContext) => readonly FieldExample<K>[]): Showcase<K> {
@@ -408,7 +450,7 @@ function field<K extends FormFieldKind>(kind: K, title: string, description: str
                 const id = 'field-' + kind + '-' + example.id
                 const initial = createFormFieldFixture(kind, context.translate)
                 const submitActionId = id + '-submit'
-                context.actions[submitActionId] = { kind: 'form', execute: () => ({ ok: true }) }
+                context.actions[submitActionId] = example.submit ?? { kind: 'form', execute: () => ({ ok: true }) }
                 const config = Object.assign({}, initial.field, example.field)
                 const form: FormConfig = {
                     id: id + '-form',
@@ -422,7 +464,7 @@ function field<K extends FormFieldKind>(kind: K, title: string, description: str
                     id,
                     title: context.message(example.title),
                     form,
-                    submitLabel: false,
+                    submitLabel: example.submit ? context.message('Save') : false,
                 }
             }),
     }
@@ -435,7 +477,20 @@ const required = (message: string) => [{ required: true, message }]
 
 export const fieldShowcases = {
     text: field('text', 'Text input', 'Edits a Form draft and validates it on save.', ({ translate }) => [ordinary, { id: 'validation', title: 'Required value', value: '', field: { rules: required(translate('Enter a name')), maxLength: 16 } }, disabled, readonly]),
-    textarea: field('textarea', 'Textarea', 'Applies the bottom sheet draft to the Form before saving.', ({ translate }) => [ordinary, { id: 'empty', title: 'Empty', value: '' }, { id: 'length', title: 'Character limit', field: { maxLength: 24, rules: required(translate('Enter some notes')) } }, disabled, readonly]),
+    textarea: field('textarea', 'Textarea', 'Applies the bottom sheet draft to the Form before saving.', (demo) => {
+        const submit = editorRetry(demo, 'room-profile')
+        return [
+            ordinary,
+            { id: 'empty', title: 'Empty', value: '' },
+            { id: 'length', title: 'Character limit', field: { maxLength: 200, rules: required(demo.translate('Enter some notes')) } },
+            {
+                id: 'retry', title: 'Failure and retry', value: initialBio(), field: { label: demo.message('Room description') },
+                submit: { kind: 'form', execute: (draft, { signal }) => submit(signal, Object.values(draft)[0]) },
+            },
+            disabled,
+            readonly,
+        ]
+    }),
     password: field('password', 'Password', 'Edits a masked Form draft with optional permission to reveal it.', ({ translate }) => [
         { id: 'reveal', title: 'Reveal permitted', value: 'demo-password', field: { allowReveal: true } },
         { id: 'concealed', title: 'Reveal prohibited', value: 'demo-password' },

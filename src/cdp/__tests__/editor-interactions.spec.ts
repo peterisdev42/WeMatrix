@@ -70,8 +70,35 @@ describe('direct native controls', () => {
         const card = element('.t-dialog .t-cell-group--card')
         expect(element('.t-dialog__header').textContent).toBe('Profile')
         expect(card.querySelector('.t-form__item .t-cell__title-text')).toBeNull()
-        expect(card.querySelector('.t-cell__description')?.textContent).toBe('Public name')
+        expect(element('.t-dialog .cdp-text-dialog__description').textContent).toBe('Public name')
         expect(card.querySelector('.t-cell__note input')?.getAttribute('aria-label')).toBe('Profile')
+    })
+
+    it('aborts a pending text write when the binding loses permission', async () => {
+        const allowed = ref(true)
+        let request: AbortSignal | undefined
+        const write = vi.fn((_value: string, signal: AbortSignal) => {
+            request = signal
+            return new Promise<{ ok: false; error: string }>((resolve) => {
+                signal.addEventListener('abort', () => resolve({ ok: false, error: 'Revoked' }), { once: true })
+            })
+        })
+        const { wrapper } = await open({
+            ...widgetFixture('text', 'permission'),
+            binding: { read: () => 'Committed', write, available: () => allowed.value },
+        })
+        const input = element('.t-dialog input') as HTMLInputElement
+        input.value = 'Uncommitted'
+        input.dispatchEvent(new InputEvent('input', { bubbles: true }))
+        await click('.t-dialog button', 'confirm')
+        expect(write).toHaveBeenCalledTimes(1)
+        allowed.value = false
+        await flushPromises()
+        expect(request?.aborted).toBe(true)
+        expect(document.querySelector('.t-dialog')).toBeNull()
+        expect(wrapper.find('.t-cell[tabindex="0"]').exists()).toBe(false)
+        expect(wrapper.text()).toContain('Committed')
+        expect(wrapper.text()).not.toContain('Uncommitted')
     })
 
     it('writes native Stepper and Checkbox changes as numbers and booleans', async () => {
@@ -323,7 +350,7 @@ describe('selector lifecycle and value round trips', () => {
         await open(fixture)
         expect(element('.t-picker').textContent).toContain(displayed)
         await key('.t-picker__confirm', 'Enter')
-        expect(write).toHaveBeenCalledExactlyOnceWith(expect.any(AbortSignal))
+        expect(write).toHaveBeenCalledExactlyOnceWith(expect.any(AbortSignal), initial)
         expect(fixture.binding.read()).toEqual(initial)
     })
 

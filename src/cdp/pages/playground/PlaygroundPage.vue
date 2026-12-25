@@ -170,6 +170,13 @@ const adapters: PageAdapters = {
     cardSpacing: 'native',
     swipeKeyboard: 'inline',
     navigation: {
+        canNavigate: (target) => {
+            try {
+                return navigation.router.resolve(target).matched.length > 0
+            } catch {
+                return false
+            }
+        },
         navigate: async (target) => {
             if (typeof target !== 'string' && target.name === 'widget-gallery') {
                 if (target.query?.section === 'navbar' && target.query.scenario) {

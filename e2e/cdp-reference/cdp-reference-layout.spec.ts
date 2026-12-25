@@ -15,15 +15,15 @@ for (const size of sizes) {
         const variant = size.width + '-zh-light'
         const dialog = await evidence(info, 'R02', variant)
         await goto(page, 'r02')
-        await page.getByRole('button', { name: /^昵称/ }).last().click()
-        await expect(page.getByRole('heading', { name: '修改昵称' })).toHaveCount(1)
+        await page.getByTestId('cdp-text-retry').getByRole('button').click()
+        await expect(page.getByRole('heading', { name: '昵称' })).toHaveCount(1)
         const input = page.getByRole('textbox', { name: '昵称', exact: true })
         await input.fill('很长的昵称'.repeat(10))
-        await input.blur()
+        await input.press('Enter')
         const alert = page.locator('.t-form__item-extra')
         await expect(alert).toContainText('昵称不能超过 32 个字符')
         await dialog.image(page, 'target')
-        const editor = await geometry(page.locator('.t-dialog.reference-dialog'), { dialog: ':self', input: 'input', error: '.t-form__item-extra' })
+        const editor = await geometry(page.getByRole('dialog', { name: '昵称' }), { dialog: ':self', input: 'input', error: '.t-form__item-extra' })
         expect(editor.dialog!.width).toBeLessThanOrEqual(size.width - 32)
         expect(editor.error!.x).toBeCloseTo(editor.input!.x, 0)
         expect(editor.error!.y).toBeGreaterThan(editor.input!.y + editor.input!.height)
@@ -100,15 +100,12 @@ for (const size of sizes) {
 
         const sheet = await evidence(info, 'R06', variant)
         await goto(page, 'r06')
-        await page
-            .getByRole('button', { name: /^房间简介/ })
-            .first()
-            .click()
+        await page.getByTestId('cdp-textarea-retry').getByRole('button').click()
         const textarea = page.getByRole('textbox', { name: '房间简介' })
         await textarea.fill('')
-        await textarea.blur()
-        await expect(alert).toHaveText('简介不能为空')
-        const sheetDimensions = await geometry(page.locator('.reference-sheet'), { editor: 'textarea', error: '.t-form__item-extra' })
+        await page.getByRole('button', { name: '确认', exact: true }).click()
+        await expect(alert).toHaveText('请输入房间简介')
+        const sheetDimensions = await geometry(page.locator('.cdp-textarea-sheet'), { editor: 'textarea', error: '.t-form__item-extra' })
         expect(sheetDimensions.editor!.x).toBeCloseTo(sheetDimensions.error!.x + sheetDimensions.error!.leftPadding, 0)
         await sheet.image(page, 'target')
         await sheet.report({ sheetDimensions })
@@ -131,17 +128,14 @@ test('English and dark theme with 200% text tokens', async ({ page }, info) => {
     })
     for (const sample of ['r01', 'r02', 'r03', 'r04', 'r05', 'r06', 'r07', 'r08', 'r09', 'r10']) {
         await goto(page, sample, '?lang=en&theme=dark')
-        const list = page.locator('.reference-list')
+        const list = page.locator(sample === 'r02' || sample === 'r06' ? '.cdp-list' : '.reference-list:visible')
         await expect(list).toBeVisible()
         await expect(page.locator('html')).toHaveAttribute('lang', 'en-US')
         await expect(page.locator('html')).toHaveAttribute('theme-mode', 'dark')
         await expect.poll(() => list.evaluate((element) => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(1)
         if (!['r01', 'r02', 'r04', 'r05'].includes(sample)) continue
         if (sample === 'r02')
-            await page
-                .getByRole('button', { name: /^Nickname/ })
-                .first()
-                .click()
+            await page.getByTestId('cdp-text').getByRole('button').click()
         if (sample === 'r05') await page.getByRole('button', { name: 'Create' }).click()
         if (sample === 'r05') {
             const nav = await geometry(page.locator('.t-navbar__content'), { title: '.t-navbar__center-title', action: '.t-navbar__right button' })
@@ -149,7 +143,7 @@ test('English and dark theme with 200% text tokens', async ({ page }, info) => {
         }
         const images = await evidence(info, sample.toUpperCase(), '390-en-dark-200')
         await images.image(page, 'target')
-        await images.report({ geometry: await geometry(page.locator('main'), { main: ':self', list: '.reference-list', title: '.t-cell__title-text', nav: '.reference-nav' }) })
+        await images.report({ geometry: await geometry(page.locator('main'), { main: ':self', list: '.reference-list, .cdp-list', title: '.t-cell__title-text', nav: '.reference-nav' }) })
     }
     expect(errors).toEqual([])
 })

@@ -189,6 +189,8 @@ export function playgroundLocation(section = '', id = '') {
 export function canonicalPlaygroundRoute(section: string, id: string): PlaygroundRoute {
     switch (section) {
         case 'workflow':
+            if (id === 'edit-nickname') return route('control', 'text')
+            if (id === 'edit-description') return route('control', 'textarea')
             return findWorkflow(id) ? route(section, id) : route()
         case 'widget':
         case 'control':

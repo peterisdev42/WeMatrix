@@ -9,6 +9,7 @@ function nameInput(root: HTMLElement, { value }: { value: NativeField }) {
     input.setAttribute('aria-label', value.label)
     if (value.inputId) input.id = value.inputId
     if (value.required) input.setAttribute('aria-required', 'true')
+    if (!value.errorId) return
     if (value.error && value.errorId) {
         input.setAttribute('aria-invalid', 'true')
         input.setAttribute('aria-describedby', value.errorId)
@@ -17,7 +18,7 @@ function nameInput(root: HTMLElement, { value }: { value: NativeField }) {
             const error = root.closest('.t-form__item')?.querySelector('.t-form__item-extra')
             if (error) {
                 error.id = value.errorId!
-                error.setAttribute('aria-live', 'polite')
+                error.setAttribute('role', 'alert')
             }
         })
     } else {

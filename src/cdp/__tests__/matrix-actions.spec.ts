@@ -111,7 +111,13 @@ it.each(cases)('blocks repeats for %s while pending, then reports failure and re
         expect(execute).not.toHaveBeenCalled()
         await activate()
         expect(execute).toHaveBeenCalledTimes(1)
-        expect(row.attributes('aria-busy')).toBe('true')
+        if (mechanism === 'dialog' || mechanism === 'sheet') {
+            expect(row.attributes('aria-busy')).toBeUndefined()
+            expect(row.find('.t-loading').exists()).toBe(false)
+            expect(actionButton().querySelector('.t-loading, .cdp-loading-icon')).not.toBeNull()
+        } else {
+            expect(row.attributes('aria-busy')).toBe('true')
+        }
         await row.trigger('click')
         if (mechanism === 'dialog' || mechanism === 'sheet') actionButton().click()
         if (mechanism === 'copy') await row.get('.t-cell__note').trigger('click')
@@ -131,7 +137,13 @@ it.each(cases)('blocks repeats for %s while pending, then reports failure and re
         expect(document.body.textContent?.includes(mechanism === 'copy' ? 'copied' : 'actionDone')).toBe(!['navigate', 'open'].includes(mechanism))
         await activate()
         expect(execute).toHaveBeenCalledTimes(3)
-        expect(row.attributes('aria-busy')).toBe('true')
+        if (mechanism === 'dialog' || mechanism === 'sheet') {
+            expect(row.attributes('aria-busy')).toBeUndefined()
+            expect(row.find('.t-loading').exists()).toBe(false)
+            expect(actionButton().querySelector('.t-loading, .cdp-loading-icon')).not.toBeNull()
+        } else {
+            expect(row.attributes('aria-busy')).toBe('true')
+        }
         wrapper.unmount()
         mounted = false
         const notifications = toast.mock.calls.length

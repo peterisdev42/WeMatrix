@@ -1,20 +1,20 @@
 <template>
     <div v-if="resolveValue(widget.visible ?? true)" ref="root" class="cdp-widget" :data-cdp-widget="widget.id" :data-testid="widget.id">
         <CdpCollapse v-if="widget.kind === 'readonly-collapse'" :widget="widget" />
-        <CdpSwipeCell v-else-if="swipe" :id="widget.id" :actions="swipe.actions" :equivalent="swipe.equivalent" :disabled="disabled" :busy="pending" @action="actionOption">
-            <CdpWidgetRow :widget="widget" :value="stepper?.preview.value ?? value" :interactive="!passive" :readonly="model.readonly.value" :disabled="disabled" :unavailable="unavailable" :pending="pending" :revealed="revealed" @activate="activate" @commit="commitControl" />
+        <CdpSwipeCell v-else-if="swipe" :id="widget.id" :actions="swipe.actions" :equivalent="swipe.equivalent" :disabled="disabled" :busy="rowPending" @action="actionOption">
+            <CdpWidgetRow :inert="open || Boolean(confirmation)" :widget="widget" :value="stepper?.preview.value ?? value" :interactive="!passive" :readonly="model.readonly.value" :disabled="disabled" :unavailable="unavailable" :pending="rowPending" :revealed="revealed" @activate="activate" @commit="commitControl" />
         </CdpSwipeCell>
-        <CdpWidgetRow v-else :widget="widget" :value="stepper?.preview.value ?? value" :interactive="!passive" :readonly="model.readonly.value" :disabled="disabled" :unavailable="unavailable" :pending="pending" :revealed="revealed" @activate="activate" @commit="commitControl" />
+        <CdpWidgetRow v-else :inert="open || Boolean(confirmation)" :widget="widget" :value="stepper?.preview.value ?? value" :interactive="!passive" :readonly="model.readonly.value" :disabled="disabled" :unavailable="unavailable" :pending="rowPending" :revealed="revealed" @activate="activate" @commit="commitControl" />
 
         <input v-if="widget.kind === 'file-picker'" ref="file" type="file" hidden :accept="widget.accept" @change="chooseFile" />
         <CdpTextDialog v-if="open && textEditor" :config="textEditor" :label="title" :value="value" :pending="pending" :error="error" @edit="model.reset" @commit="commit" @cancel="cancel" />
         <CdpSelector v-if="selector" :visible="open" :config="selector" :label="title" :value="value" :pending="pending" @commit="commit" @cancel="cancel" />
         <CdpUploadDialog v-if="open && upload" :config="upload" :label="title" :value="value" :error="error" :pending="pending" @commit="commit" @cancel="cancel" />
-        <CdpAccessibleDialog v-if="open && formDialog" plain dismiss-on-overlay :busy="formPending" :visible="true" :title="resolveValue(formDialog.title)" :cancel-btn="{ content: t('cdp.cancel'), variant: 'text', disabled: formPending }" :confirm-btn="{ content: t('cdp.confirm'), variant: 'text', loading: formPending }" @confirm="form?.submit()" @cancel="cancel">
+        <CdpAccessibleDialog v-if="open && formDialog" dismiss-on-overlay :busy="formPending" :visible="true" :title="resolveValue(formDialog.title)" :cancel-btn="{ content: t('cdp.cancel'), variant: 'text', disabled: formPending }" :confirm-btn="{ content: t('cdp.confirm'), variant: 'text', loading: formPending }" @confirm="form?.submit()" @cancel="cancel">
             <CdpForm ref="form" :config="formDialog" dialog @saved="close" />
         </CdpAccessibleDialog>
         <ActionSheet v-if="open && widget.kind === 'action-menu'" :visible="true" :description="title" :items="menuItems" :show-cancel="!pending" :cancel-text="t('cdp.cancel')" @selected="(_item, index) => actionOption(choices[index])" @cancel="cancel" @close="(event) => !isActionSheetSelection(event) && cancel()" />
-        <CdpAccessibleDialog v-if="confirmation" plain dismiss-on-overlay :busy="pending" :visible="true" :title="resolveValue(confirmation.config.title)" :content="error ? dialogError : resolveValue(confirmation.config.message)" :cancel-btn="{ content: t('cdp.cancel'), variant: 'text', disabled: pending }" :confirm-btn="{ content: resolveValue(confirmation.config.confirmLabel ?? t('cdp.confirm')), theme: confirmation.danger ? 'danger' : 'primary', variant: 'text', loading: pending, disabled: pending }" @confirm="confirmAction" @cancel="cancel" />
+        <CdpAccessibleDialog v-if="confirmation" dismiss-on-overlay :busy="pending" :visible="true" :title="resolveValue(confirmation.config.title)" :content="confirmationContent" :cancel-btn="{ content: t('cdp.cancel'), variant: 'text', disabled: pending }" :confirm-btn="{ content: resolveValue(confirmation.config.confirmLabel ?? t('cdp.confirm')), theme: confirmation.danger ? 'danger' : 'primary', variant: 'text', loading: pending, disabled: pending }" @confirm="confirmAction" @cancel="cancel" />
     </div>
 </template>
 
@@ -64,7 +64,19 @@ const open = ref(false)
 let opener: HTMLElement | undefined
 const confirmation = shallowRef<{ actionId: string; config: Confirmation; danger: boolean; option?: ActionOption }>()
 
-const passive = computed(() => (spec.value.renderer === 'control' && props.widget.kind !== 'checkbox') || ['readonly', 'readonly-multiline', 'readonly-collapse', 'status', 'swipe-status', 'tag', 'avatar'].includes(props.widget.kind))
+const rowPending = computed(() => pending.value && !open.value && !confirmation.value)
+watch(open, (visible, _, cleanup) => {
+    if (!visible || props.widget.kind !== 'textarea') return
+    runtime.formLayers.add(cancel)
+    cleanup(() => runtime.formLayers.delete(cancel))
+}, { flush: 'sync' })
+
+const accountCanNavigate = computed(() => {
+    const widget = props.widget
+    if (widget.kind !== 'navigation' || !widget.accountAvatar) return true
+    return Boolean(widget.target && (runtime.adapters.value.navigation.canNavigate?.(widget.target) ?? true))
+})
+const passive = computed(() => !accountCanNavigate.value || (spec.value.renderer === 'control' && props.widget.kind !== 'checkbox') || ['readonly', 'readonly-multiline', 'readonly-collapse', 'status', 'swipe-status', 'tag', 'avatar'].includes(props.widget.kind))
 const availableText = computed(() => typeof value.value === 'string' && value.value.length > 0)
 const unavailable = computed(() => {
     const widget = props.widget
@@ -95,7 +107,11 @@ const menuItems = computed(() =>
     })),
 )
 const error = computed(() => model.error.value || operation.error.value)
-const dialogError = () => h('span', { role: 'alert', class: 'cdp-text-dialog__error' }, error.value)
+const confirmationContent = () => {
+    if (!confirmation.value) return
+    const message = resolveValue(confirmation.value.config.message)
+    return error.value ? [message, h('div', { role: 'alert', class: 'cdp-dialog-operation-error' }, error.value)] : message
+}
 
 watch(
     () => resolveValue(props.widget.visible ?? true),
@@ -176,7 +192,7 @@ function actionOption(option: ActionOption | undefined) {
 }
 
 function activate() {
-    if (disabled.value || pending.value) return
+    if (disabled.value || pending.value || open.value || confirmation.value || !accountCanNavigate.value) return
     const widget = props.widget
     prepare()
     switch (widget.kind) {
@@ -202,9 +218,11 @@ function activate() {
         case 'swipe-avatar':
         case 'form-page':
         case 'swipe-form-page':
+            if (!widget.target) return
+            const target = widget.target
             void operation
                 .run(async () => {
-                    await runtime.adapters.value.navigation.navigate(widget.target)
+                    await runtime.adapters.value.navigation.navigate(target)
                     return { ok: true }
                 })
                 .then(toastOperationError)
@@ -323,5 +341,12 @@ function cancel() {
 /* TDesign hides its divider on the last Cell. Match that rule at the Widget boundary. */
 .cdp-widget:not(:last-child) :deep(.cdp-cell::after) {
     display: block;
+}
+</style>
+
+<style scoped>
+:global(.cdp-dialog-operation-error) {
+    color: var(--td-error-color);
+    margin-block-start: var(--td-spacer, 8px);
 }
 </style>

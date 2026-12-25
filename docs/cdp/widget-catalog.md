@@ -2,8 +2,8 @@
 
 Generated from the Widget Registry and FormField catalog. Run `npm run cdp:docs` to regenerate.
 
-Rows use the common Cell renderer or its SwipeCell wrapper. CollapsePanel provides the one native header Cell for `readonly-collapse`. Home account navigation alone can retain its Avatar.
-All Cell and SwipeCell rows use native card CellGroups and the group title prop. An Avatar goes on the right when a Cell has an icon. `avatarPosition` otherwise defaults to `left`. Tags default to trailing placement and support inline placement. The original `tagPosition` spelling remains supported. Status Badge uses trailing or inline placement, and Avatar supports an attached native Badge.
+Rows use the common Cell renderer or its SwipeCell wrapper. CollapsePanel provides the one native header Cell for `readonly-collapse`. Navigation with accountAvatar uses a leading Avatar and a full ID in description. Supply a target for SPA navigation or omit it for read-only display. Other navigation rows require a target.
+All Cell and SwipeCell rows use native card CellGroups and the group title prop. An Avatar goes on the right when a Cell has an icon. `avatarPosition` otherwise defaults to `left`. Tags default to trailing placement and support inline placement. The original `tagPosition` spelling remains supported. Trailing status shows a dot and text. Inline status shows a dot with an accessible name. Avatar shows a native count Badge only for positive counts.
 
 Each Widget requires `id`, `kind`, and one of `label` or `labelKey`. Common optional fields are `description`, `icon`, `visible`, `disabled`, and `disabledReason`. Registry groups describe production metadata. The [Card Cell Refactor SPEC](WeMatrix-CDP-TDesign-Mobile-Card-Cell-Refactor-SPEC.md) defines composition and the home directory. The [Control-Centric Static Showcase SPEC](CDP-Playground-Control-Centric-Static-Showcase-SPEC.md) defines static examples and evidence requirements. [Playground coverage](playground-coverage.md) records developer-facing state and evidence decisions outside the production Registry.
 
@@ -47,7 +47,7 @@ Each Widget requires `id`, `kind`, and one of `label` or `labelKey`. Common opti
 | file-upload | file-media | Cell → Popup + Upload + Buttons | File[0..1] | confirm | S1 | binding | accept, maxSizeBytes, title |
 | image-upload | file-media | Cell → Popup + Upload + ImageViewer + Buttons | File[] | confirm | S1 | binding | accept, maxSizeBytes, title, maxFiles |
 | avatar-upload | file-media | Cell + Avatar → Popup + Upload + Buttons | File \| null | confirm | S3 | binding, avatar | accept, maxSizeBytes, title, avatarPosition, allowPreview |
-| navigation | navigation-action | Cell(arrow) + Router adapter; Home account retains native Avatar | target | action | S6 | target | accountAvatar |
+| navigation | navigation-action | Cell + optional account Avatar and SPA arrow | target | action | S6 |  | target, accountAvatar |
 | external-link | navigation-action | Cell + external-link Icon | HTTP(S) URL | action | S6 | url |  |
 | action | navigation-action | Cell + action label | action ID | action | S1 | actionId | actionLabel |
 | action-menu | popup-input | Cell → ActionSheet | actions | select | S6 | actions |  |

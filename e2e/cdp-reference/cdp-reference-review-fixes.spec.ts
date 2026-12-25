@@ -132,18 +132,15 @@ test('P1-03 and P2-03 keep Sheet actions visible and identify the two save bound
     const errors = await setup(page)
     await goto(page, 'r06', '?lang=en&theme=dark')
     const capture = await evidence(info, 'R06', '320-en-dark-200')
-    const direct = button(page, /About.*Save in editor/)
-    const draft = button(page, /About.*Draft. Save on page/)
-    await expect(direct).toBeVisible()
-    await expect(draft).toBeVisible()
-    await capture.image(page, 'save-boundaries')
     const metrics = []
-    for (const [row, title, action] of [
-        [direct, 'Room description', 'Save'],
-        [draft, 'Edit description draft', 'Confirm'],
-    ] as const) {
+    for (const scope of ['widget', 'field']) {
+        if (scope === 'field') await page.goto('/setting/debug/widgets?section=field&control=textarea')
+        const row = scope === 'widget' ? page.getByTestId('cdp-textarea').getByRole('button') : page.locator('[data-cdp-block="field-textarea-retry"]').getByRole('button', { name: /^Room description/ })
+        await expect(row).toBeVisible()
+        await capture.image(page, scope + '-save-boundaries')
         await row.click()
-        const dialog = page.getByRole('dialog', { name: title })
+        const dialog = page.getByRole('dialog', { name: 'Room description' })
+        const action = 'Confirm'
         const editor = dialog.getByRole('textbox')
         await editor.fill('A long paragraph with line breaks.\n'.repeat(7))
         await waitForOverlayMotion(dialog)
@@ -160,7 +157,7 @@ test('P1-03 and P2-03 keep Sheet actions visible and identify the two save bound
         expect(sizes.confirm!.right).toBeLessThanOrEqual(320)
         expect(sizes.cancel!.x).toBeGreaterThanOrEqual(0)
         metrics.push({ action, scroll, ...sizes })
-        await capture.image(page, action.toLowerCase())
+        await capture.image(page, scope + '-editor')
         await dialog.getByRole('button', { name: 'Cancel' }).click()
     }
     expect(await writes(page)).toHaveLength(0)
@@ -215,22 +212,23 @@ test('P1-04 and P2-04 lock a submitted wheel value and keep sibling entry usable
 test('P2-01 and P2-02 keep the failed input reachable and connect labels to editing', async ({ page }, info) => {
     const errors = await setup(page)
     await goto(page, 'r02')
-    await button(page, /^昵称/).first().click()
+    await page.getByTestId('cdp-text-retry').getByRole('button').click()
     const input = page.getByRole('textbox', { name: '昵称' })
     await input.fill('需要复核的昵称')
-    await button(page, '确定').click()
+    await button(page, '确认').click()
     await waitForWrite(page, 'nickname', 1)
     await reply(page, 'nickname', 'network')
-    const toast = page.locator('.t-toast:visible')
-    await expect(toast).toBeVisible()
-    const toastRect = await box(toast)
+    const feedback = page.locator('.t-form__item-extra:visible')
+    await expect(feedback).toHaveText('示例写入失败')
+    const feedbackRect = await box(feedback)
     const editor = await box(input)
-    expect(toastRect.y + toastRect.height).toBeLessThanOrEqual(editor.y)
+    expect(feedbackRect.y).toBeGreaterThanOrEqual(editor.y + editor.height)
+    await expect(page.locator('.t-toast:visible')).toHaveCount(0)
     await input.tap()
     await expect(input).toBeFocused()
     const capture = await evidence(info, 'R02', 'review-fixes')
     await capture.image(page, 'error-clear-of-input')
-    await capture.report({ toastRect, editor, log: await events(page) })
+    await capture.report({ feedbackRect, editor, log: await events(page) })
 
     await goto(page, 'r03')
     await page.locator('label').filter({ hasText: '昵称' }).tap()

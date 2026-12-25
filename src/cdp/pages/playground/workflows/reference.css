@@ -59,14 +59,9 @@
     margin: 0;
     font: inherit;
 }
-.reference-dialog {
-    max-width: calc(100vw - 2 * var(--td-spacer-2, 16px));
-}
-.reference-dialog .t-cell-group--card,
 .reference-sheet .t-cell-group--card {
     margin-inline: 0;
 }
-.reference-dialog .t-cell,
 .reference-sheet .t-cell {
     text-align: start;
 }
@@ -149,10 +144,6 @@
     pointer-events: none;
 }
 
-.reference-dialog .reference-field {
-    --td-cell-horizontal-padding: 0px;
-    --td-cell-vertical-padding: var(--td-spacer, 8px);
-}
 .reference-sheet .bio-editor {
     width: 100%;
 }

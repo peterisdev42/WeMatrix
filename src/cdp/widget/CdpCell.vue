@@ -48,7 +48,7 @@ const props = withDefaults(defineProps<{
 const slots = defineSlots<{ description?: () => unknown; note?: () => unknown }>()
 const descriptionProps = computed(() => (typeof props.description === 'function' || props.description?.trim() ? { description: props.description } : {}))
 const trailingAvatar = computed(() => Boolean(props.avatar && (props.icon || props.avatarPosition === 'right')))
-const centerAvatar = computed(() => Boolean(props.avatar && !props.hasDescription))
+const centerAvatar = computed(() => Boolean(props.avatar && (!props.hasDescription || props.avatarSize)))
 const hasTags = computed(() => Boolean(props.tags?.length))
 const labelTags = computed(() => (hasTags.value && props.tagPosition === 'label' ? props.tags : undefined))
 
@@ -67,7 +67,7 @@ function renderTitle() {
                   props.title,
               )
             : h('span', props.title),
-        props.statusInline && renderStatus(),
+        props.statusInline && renderStatus(true),
         labelTags.value && h(CdpTags, { tags: labelTags.value, label: props.title }),
     ])
 }
@@ -130,9 +130,13 @@ function renderAvatar() {
 }
 
 const statusColors = { neutral: 'var(--td-text-color-secondary)', success: 'var(--td-success-color)', warning: 'var(--td-warning-color)', error: 'var(--td-error-color)' }
-function renderStatus() {
+function renderStatus(inline = false) {
     const status = props.status
-    if (status) return h('span', { class: 'cdp-cell__status' }, [h(Badge, { dot: true, color: statusColors[status.tone] }), h('span', { class: 'cdp-cell__status-text' }, status.label)])
+    if (!status) return
+    return h('span', { class: 'cdp-cell__status', role: inline ? 'img' : undefined, 'aria-label': inline ? status.label : undefined }, [
+        h(Badge, { dot: true, color: statusColors[status.tone], 'aria-hidden': 'true' }),
+        !inline && h('span', { class: 'cdp-cell__status-text' }, status.label),
+    ])
 }
 
 function renderNote() {
@@ -339,10 +343,24 @@ function key(event: KeyboardEvent) {
     border: 1px solid var(--td-component-border);
     border-radius: var(--td-radius-small, 3px);
 }
+/* An opener can still have TDesign's timed press feedback as its popup takes focus. */
+.cdp-cell[inert] {
+    --td-cell-hover-color: var(--td-cell-bg-color, var(--td-bg-color-container));
+}
+.cdp-cell:focus,
+.cdp-cell :deep(.cdp-cell__link:focus) {
+    outline: none;
+}
 .cdp-cell:focus-visible,
-.cdp-cell :deep(.cdp-cell__link:focus-visible) {
-    outline: 2px solid var(--td-brand-color);
-    outline-offset: -2px;
+.cdp-cell:has(.cdp-cell__link:focus-visible) {
+    background-color: var(--td-cell-hover-color, var(--td-bg-color-secondarycontainer));
+}
+.cdp-cell--secret {
+    align-items: center;
+}
+.cdp-cell--secret :deep(.cdp-cell__icon-action) {
+    align-self: stretch;
+    min-height: 0;
 }
 .cdp-cell :deep(.cdp-cell__check-mark) {
     pointer-events: none;

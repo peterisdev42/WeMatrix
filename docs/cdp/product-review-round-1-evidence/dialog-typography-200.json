@@ -1,0 +1,183 @@
+{
+  "test": "review 6 compares Dialog typography with TDesign at default and 200% text size",
+  "nativeStyle": {
+    "header": {
+      "fontSize": "36px",
+      "fontWeight": "600",
+      "lineHeight": "52px"
+    },
+    "body": {
+      "fontSize": "32px",
+      "fontWeight": "400",
+      "lineHeight": "48px"
+    },
+    "button": {
+      "fontSize": "32px",
+      "fontWeight": "600",
+      "lineHeight": "48px"
+    },
+    "input": {
+      "fontSize": "32px",
+      "fontWeight": "400",
+      "lineHeight": "48px"
+    }
+  },
+  "measurements": {
+    "text": {
+      "header": {
+        "fontSize": "36px",
+        "fontWeight": "600",
+        "lineHeight": "52px"
+      },
+      "body": {
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "48px"
+      },
+      "button": {
+        "fontSize": "32px",
+        "fontWeight": "600",
+        "lineHeight": "48px"
+      },
+      "input": {
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "48px"
+      }
+    },
+    "number": {
+      "header": {
+        "fontSize": "36px",
+        "fontWeight": "600",
+        "lineHeight": "52px"
+      },
+      "body": {
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "48px"
+      },
+      "button": {
+        "fontSize": "32px",
+        "fontWeight": "600",
+        "lineHeight": "48px"
+      },
+      "input": {
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "48px"
+      }
+    },
+    "password": {
+      "header": {
+        "fontSize": "36px",
+        "fontWeight": "600",
+        "lineHeight": "52px"
+      },
+      "body": {
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "48px"
+      },
+      "button": {
+        "fontSize": "32px",
+        "fontWeight": "600",
+        "lineHeight": "48px"
+      },
+      "input": {
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "48px"
+      }
+    },
+    "form-dialog": {
+      "header": {
+        "fontSize": "36px",
+        "fontWeight": "600",
+        "lineHeight": "52px"
+      },
+      "body": {
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "48px"
+      },
+      "button": {
+        "fontSize": "32px",
+        "fontWeight": "600",
+        "lineHeight": "48px"
+      },
+      "input": {
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "48px"
+      }
+    },
+    "confirm-action": {
+      "header": {
+        "fontSize": "36px",
+        "fontWeight": "600",
+        "lineHeight": "52px"
+      },
+      "body": {
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "48px"
+      },
+      "button": {
+        "fontSize": "32px",
+        "fontWeight": "600",
+        "lineHeight": "48px"
+      }
+    },
+    "danger-action": {
+      "header": {
+        "fontSize": "36px",
+        "fontWeight": "600",
+        "lineHeight": "52px"
+      },
+      "body": {
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "48px"
+      },
+      "button": {
+        "fontSize": "32px",
+        "fontWeight": "600",
+        "lineHeight": "48px"
+      }
+    },
+    "avatar": {
+      "header": {
+        "fontSize": "36px",
+        "fontWeight": "600",
+        "lineHeight": "52px"
+      },
+      "body": {
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "48px"
+      },
+      "button": {
+        "fontSize": "32px",
+        "fontWeight": "600",
+        "lineHeight": "48px"
+      }
+    },
+    "tag": {
+      "header": {
+        "fontSize": "36px",
+        "fontWeight": "600",
+        "lineHeight": "52px"
+      },
+      "body": {
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "48px"
+      },
+      "button": {
+        "fontSize": "32px",
+        "fontWeight": "600",
+        "lineHeight": "48px"
+      }
+    }
+  }
+}

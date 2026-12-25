@@ -5,7 +5,7 @@
             <header class="cdp-textarea-sheet__header">
                 <Button variant="text" :disabled="busy" :content="t('cdp.cancel')" @click="cancel" />
                 <h2>{{ title }}</h2>
-                <Button theme="primary" variant="text" :loading="busy" :disabled="busy" :content="t('cdp.confirm')" @click="emit('confirm')" />
+                <Button class="cdp-textarea-sheet__confirm" theme="primary" variant="text" :aria-label="t('cdp.confirm')" :aria-busy="busy || undefined" :loading="busy" :disabled="busy" :content="t('cdp.confirm')" @click="emit('confirm')" />
             </header>
             <div class="cdp-textarea-sheet__body">
                 <slot />
@@ -73,6 +73,8 @@ function cycleFocus(event: KeyboardEvent) {
     padding-bottom: 0;
 }
 .cdp-textarea-sheet {
+    container-type: inline-size;
+    font-size: var(--td-font-size-body-large);
     display: flex;
     flex-direction: column;
     height: calc(var(--app-viewport-height, 100dvh) * var(--cdp-sheet-height));
@@ -108,6 +110,37 @@ function cycleFocus(event: KeyboardEvent) {
     text-align: center;
     font: var(--td-font-title-medium);
 }
+.cdp-textarea-sheet__confirm {
+    display: inline-grid;
+    place-items: center;
+}
+.cdp-textarea-sheet__confirm :deep(.t-button__content),
+.cdp-textarea-sheet__confirm :deep(.t-loading) {
+    grid-area: 1 / 1;
+    margin: 0;
+}
+.cdp-textarea-sheet__confirm[aria-busy=true] :deep(.t-button__content) {
+    visibility: hidden;
+}
+@container (width < 14em) {
+    .cdp-textarea-sheet__header {
+        grid-template-columns: 1fr 1fr;
+    }
+    .cdp-textarea-sheet__header button:first-child {
+        grid-row: 1;
+        justify-self: start;
+    }
+    .cdp-textarea-sheet__confirm {
+        grid-row: 1;
+        grid-column: 2;
+        justify-self: end;
+    }
+    .cdp-textarea-sheet__header h2 {
+        grid-row: 2;
+        grid-column: 1 / -1;
+        padding-inline: var(--td-spacer-2, 16px);
+    }
+}
 .cdp-textarea-sheet__body {
     display: flex;
     flex: 1;
@@ -115,6 +148,7 @@ function cycleFocus(event: KeyboardEvent) {
     gap: var(--td-spacer, 8px);
     min-height: 0;
     overflow: auto;
+    background: var(--td-bg-color-page);
     padding: 16px 16px max(16px, var(--app-popup-safe-bottom, env(safe-area-inset-bottom, 0px)));
 }
 </style>

@@ -79,7 +79,7 @@ const actionEntries = {
     'file-upload': ['file-media', 'editor', 'Cell → Popup + Upload + Buttons', 'File[0..1]', 'confirm', 'S1', bound, file],
     'image-upload': ['file-media', 'editor', 'Cell → Popup + Upload + ImageViewer + Buttons', 'File[]', 'confirm', 'S1', bound, [...file, 'maxFiles']],
     'avatar-upload': ['file-media', 'editor', 'Cell + Avatar → Popup + Upload + Buttons', 'File | null', 'confirm', 'S3', [...bound, 'avatar'], [...file, 'avatarPosition', 'allowPreview']],
-    navigation: ['navigation-action', 'action', 'Cell(arrow) + Router adapter; Home account retains native Avatar', 'target', 'action', 'S6', target, ['accountAvatar']],
+    navigation: ['navigation-action', 'action', 'Cell + optional account Avatar and SPA arrow', 'target', 'action', 'S6', [], ['target', 'accountAvatar']],
     'external-link': ['navigation-action', 'action', 'Cell + external-link Icon', 'HTTP(S) URL', 'action', 'S6', ['url']],
     action: ['navigation-action', 'action', 'Cell + action label', 'action ID', 'action', 'S1', byAction, ['actionLabel']],
     'action-menu': ['popup-input', 'action', 'Cell → ActionSheet', 'actions', 'select', 'S6', ['actions']],

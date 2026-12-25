@@ -1,0 +1,63 @@
+{
+  "test": "review 1–4 compares native description, secret and Badge geometry",
+  "introCard": {
+    "x": 16,
+    "y": 64,
+    "width": 358,
+    "height": 54
+  },
+  "firstCard": {
+    "x": 16,
+    "y": 163,
+    "width": 358,
+    "height": 56
+  },
+  "navbar": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 48
+  },
+  "secretCenters": [
+    [
+      191,
+      191,
+      191
+    ],
+    [
+      191,
+      191,
+      191
+    ]
+  ],
+  "avatar": {
+    "avatar": {
+      "x": 32,
+      "right": 72,
+      "y": 121,
+      "width": 40,
+      "height": 40,
+      "scrollWidth": 40,
+      "clientWidth": 40,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "17px",
+      "lineHeight": "25.5px",
+      "color": "rgb(0, 82, 217)"
+    },
+    "label": {
+      "x": 84,
+      "right": 342,
+      "y": 129,
+      "width": 258,
+      "height": 24,
+      "scrollWidth": 258,
+      "clientWidth": 258,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    }
+  }
+}

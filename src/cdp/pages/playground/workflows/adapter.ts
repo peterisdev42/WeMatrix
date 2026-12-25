@@ -47,21 +47,7 @@ export function useRequest() {
         active = controller
         pending.value = true
         try {
-            const request = { id: ++serial, action, value: structuredClone(value) }
-            const driver = import.meta.env.MODE === 'cdp-test' && import.meta.env.DEV ? window.cdpReferenceDriver : undefined
-            const outcome = driver
-                ? await driver.request(request, controller.signal)
-                : await new Promise<Outcome>((resolve) => {
-                      const timeout = window.setTimeout(() => resolve(fallback), delay)
-                      controller.signal.addEventListener(
-                          'abort',
-                          () => {
-                              window.clearTimeout(timeout)
-                              resolve('aborted')
-                          },
-                          { once: true },
-                      )
-                  })
+            const outcome = await requestOutcome(action, value, controller.signal, fallback, delay)
             return controller.signal.aborted ? 'aborted' : outcome
         } catch {
             return controller.signal.aborted ? 'aborted' : 'network'
@@ -71,4 +57,22 @@ export function useRequest() {
         }
     }
     return { pending, send, abort }
+}
+
+export async function requestOutcome(action: string, value: Value, signal: AbortSignal, fallback: Outcome, delay: number): Promise<Outcome> {
+    if (signal.aborted) return 'aborted'
+    const request = { id: ++serial, action, value: structuredClone(value) }
+    const driver = import.meta.env.MODE === 'cdp-test' && import.meta.env.DEV ? window.cdpReferenceDriver : undefined
+    if (driver) return driver.request(request, signal)
+    return new Promise<Outcome>((resolve) => {
+        const timeout = window.setTimeout(() => {
+            signal.removeEventListener('abort', abort)
+            resolve(fallback)
+        }, delay)
+        function abort() {
+            window.clearTimeout(timeout)
+            resolve('aborted')
+        }
+        signal.addEventListener('abort', abort, { once: true })
+    })
 }

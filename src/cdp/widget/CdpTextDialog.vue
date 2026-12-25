@@ -1,14 +1,29 @@
 <template>
     <CdpSheet v-if="config.kind === 'textarea'" :title="title" :busy="busy" @opened="focus" @cancel="cancel" @confirm="commit">
-        <p v-if="feedback" :id="feedbackId" class="cdp-text-dialog__description" :class="{ 'cdp-text-dialog__error': validationError || error }" :role="validationError || error ? 'alert' : undefined">{{ feedback }}</p>
-        <CdpTextareaForm ref="sheetForm" :label="label" :value="draft" :maxlength="limit" :placeholder="resolveValue(config.editor?.placeholder ?? '')" :disabled="busy" @change="edit" @submit="commit" />
+        <p v-if="description" :id="descriptionId" class="cdp-text-dialog__description">{{ description }}</p>
+        <CdpTextareaForm ref="sheetForm" :label="label" :value="draft" :maxlength="limit" :description-id="description ? descriptionId : undefined" :error="fieldError" :placeholder="resolveValue(config.editor?.placeholder ?? '')" :disabled="busy" @change="edit" @submit="commit" />
     </CdpSheet>
-    <CdpAccessibleDialog v-else plain focus-editor :visible="true" :busy="busy" dismiss-on-overlay :title="title" :content="dialogContent" :cancel-btn="{ content: t('cdp.cancel'), variant: 'text', size: 'large', disabled: busy }" :confirm-btn="{ content: t('cdp.confirm'), variant: 'text', size: 'large', loading: busy, disabled: busy }" @cancel="cancel" @confirm="commit" />
+    <CdpAccessibleDialog v-else focus-editor :visible="true" :busy="busy" dismiss-on-overlay :title="title" :cancel-btn="{ content: t('cdp.cancel'), variant: 'text', disabled: busy }" :confirm-btn="{ content: t('cdp.confirm'), variant: 'text', loading: busy, disabled: busy }" @cancel="cancel" @confirm="commit">
+        <div ref="dialogRoot" class="cdp-text-dialog" @compositionstart="composing = true" @compositionend="composing = false" @keydown.enter="enter">
+            <p v-if="description" :id="descriptionId" class="cdp-text-dialog__description">{{ description }}</p>
+            <Form ref="form" :show-error-message="true" class="cdp-form-surface" :data="{ value: draft }" @submit="commit">
+                <CdpGroup class="cdp-text-dialog__card" :bordered="false">
+                    <FormItem class="cdp-dialog-field" name="value" :label-width="0" :rules="editorFeedbackRules">
+                        <CdpCell class="cdp-cell--field" :class="{ 'cdp-cell--untitled-field': title === label }" :title="title === label ? undefined : label" :bordered="false">
+                            <template #note>
+                                <CdpFieldInput :label="label" :kind="fieldKind" dialog :value="draft" :max-length="limit" :placeholder="resolveValue(config.editor?.placeholder ?? '')" :disabled="busy" :allow-reveal="config.kind === 'password' && config.editor?.allowReveal" autofocus @change="edit" />
+                            </template>
+                        </CdpCell>
+                    </FormItem>
+                </CdpGroup>
+            </Form>
+        </div>
+    </CdpAccessibleDialog>
 </template>
 
 <script setup lang="ts">
-import { computed, h, nextTick, onMounted, onScopeDispose, ref, shallowRef, useId, useTemplateRef, watchPostEffect } from 'vue'
-import { Form, FormItem } from 'tdesign-mobile-vue'
+import { computed, nextTick, onScopeDispose, ref, useId, useTemplateRef, watch } from 'vue'
+import { Form, FormItem, type FormInstanceFunctions } from 'tdesign-mobile-vue'
 import { resolveValue } from '../core/values'
 import { showToast } from '@/feedback'
 import { useRuntime } from '../runtime/context'
@@ -19,6 +34,7 @@ import CdpTextareaForm from './CdpTextareaForm.vue'
 import CdpCell from './CdpCell.vue'
 import CdpGroup from '../list/CdpGroup.vue'
 import CdpFieldInput from '../form/CdpFieldInput.vue'
+import { editorFeedbackRules, useEditorFeedback } from '../components/form-field-feedback'
 import type { WidgetConfig } from './types'
 
 export type TextWidget = WidgetConfig<'text' | 'textarea' | 'password' | 'number'>
@@ -27,114 +43,43 @@ const emit = defineEmits<{ commit: [value: string | number | null]; cancel: []; 
 const runtime = useRuntime()
 const t = (key: string) => runtime.adapters.value.translate(key)
 const title = computed(() => resolveValue(props.config.editor?.title ?? props.label))
-const description = computed(() => resolveValue(props.config.editor?.description ?? ''))
+const description = computed(() => resolveValue(props.config.editor?.description ?? '').trim())
 const initial = String(props.value ?? '')
 const draft = ref(initial)
 const validationError = ref<string>()
-const feedbackId = useId()
-const feedback = computed(() => validationError.value || props.error || description.value)
+const descriptionId = useId()
+const errorId = useId()
+const fieldError = computed(() => validationError.value || props.error)
 let active = true
 onScopeDispose(() => {
     active = false
 })
 const checking = ref(false)
+const composing = ref(false)
 const busy = computed(() => checking.value || props.pending)
 const limit = computed(() => props.config.editor?.maxLength || undefined)
-const formData = computed(() => ({ value: draft.value }))
 const sheetForm = useTemplateRef('sheetForm')
-const dialogRoot = shallowRef<HTMLElement>()
+const dialogRoot = useTemplateRef<HTMLElement>('dialogRoot')
+const form = useTemplateRef<FormInstanceFunctions>('form')
 const root = computed(() => (sheetForm.value?.$el as HTMLElement | undefined) ?? dialogRoot.value)
-watchPostEffect(() => {
-    const input = root.value?.querySelector('input, textarea')
-    const hasFeedback = Boolean(feedback.value)
-    const invalid = Boolean(validationError.value)
-    if (!input) return
-    if (hasFeedback) input.setAttribute('aria-describedby', feedbackId)
-    else input.removeAttribute('aria-describedby')
-    if (invalid) input.setAttribute('aria-invalid', 'true')
-    else input.removeAttribute('aria-invalid')
-})
+const fieldKind = computed(() => (props.config.kind === 'textarea' ? 'text' : props.config.kind))
 
-function dialogContent() {
-    const error = Boolean(validationError.value || props.error)
-    const message = validationError.value ? undefined : props.error
-    const kind = props.config.kind
-    return h(
-        'div',
-        {
-            class: 'cdp-text-dialog',
-            ref: (element) => {
-                dialogRoot.value = element instanceof HTMLElement ? element : undefined
-            },
-        },
-        [
-            message && h('p', { id: feedbackId, class: ['cdp-text-dialog__description', { 'cdp-text-dialog__error': error }], role: error ? 'alert' : undefined }, message),
-            h(
-                Form,
-                { class: 'cdp-form-surface', data: formData.value, onSubmit: commit },
-                {
-                    default: () =>
-                        h(
-                            CdpGroup,
-                            { class: 'cdp-text-dialog__card', bordered: false },
-                            {
-                                default: () =>
-                                    h(
-                                        FormItem,
-                                        {
-                                            name: 'value',
-                                            labelWidth: 0,
-                                            class: 'cdp-dialog-field',
-                                            help: validationError.value ? () => h('span', { role: 'alert', id: feedbackId, class: 'cdp-text-dialog__error' }, validationError.value) : undefined,
-                                        },
-                                        {
-                                            default: () =>
-                                                h(CdpCell, {
-                                                    bordered: false,
-                                                    title: title.value === props.label ? undefined : props.label,
-                                                    description: title.value !== props.label && description.value ? () => h('span', { id: error ? undefined : feedbackId }, description.value) : undefined,
-                                                    class: title.value === props.label ? 'cdp-cell--untitled-field' : 'cdp-cell--field',
-                                                    note: () => [
-                                                        title.value === props.label && description.value
-                                                            ? h('p', { class: 't-cell__description cdp-text-dialog__inline-help', id: error ? undefined : feedbackId }, description.value)
-                                                            : null,
-                                                        h(CdpFieldInput, {
-                                                            label: props.label,
-                                                            kind: kind === 'textarea' ? 'text' : kind,
-                                                            dialog: true,
-                                                            value: draft.value,
-                                                            maxLength: limit.value,
-                                                            placeholder: resolveValue(props.config.editor?.placeholder ?? ''),
-                                                            disabled: busy.value,
-                                                            revealLabel: t('cdp.showPassword'),
-                                                            allowReveal: props.config.kind === 'password' && props.config.editor?.allowReveal,
-                                                            autofocus: true,
-                                                            onChange: edit,
-                                                        }),
-                                                    ],
-                                                }),
-                                        },
-                                    ),
-                            },
-                        ),
-                },
-            ),
-        ],
-    )
-}
+useEditorFeedback(
+    form,
+    () => fieldError.value,
+    () => (description.value ? descriptionId : undefined),
+    errorId,
+)
+watch(
+    () => props.error,
+    (error) => {
+        if (error) focus()
+    },
+)
 
 function focus() {
-    void nextTick(() => {
-        const input = root.value?.querySelector<HTMLElement>('input, textarea')
-        input?.setAttribute('aria-label', props.label)
-        input?.focus()
-    })
+    void nextTick(() => root.value?.querySelector<HTMLElement>('input, textarea')?.focus())
 }
-onMounted(() => {
-    if (props.config.kind !== 'textarea') focus()
-    const input = root.value?.querySelector('input, textarea')
-    input?.setAttribute('aria-label', props.label)
-})
 function cancel() {
     if (busy.value) return
     if (props.config.kind === 'textarea' && draft.value !== initial) showToast(t('cdp.draftDiscarded'), 'warning', 1400)
@@ -145,8 +90,13 @@ function edit(value: number | string) {
     validationError.value = undefined
     emit('edit')
 }
+function enter(event: KeyboardEvent) {
+    if (!(event.target instanceof HTMLInputElement)) return
+    event.preventDefault()
+    if (!event.isComposing && !event.repeat) void commit()
+}
 async function commit() {
-    if (busy.value) return
+    if (busy.value || composing.value || sheetForm.value?.composing) return
     const config = props.config
     const value = config.kind === 'number' ? numericDraft(draft.value) : draft.value
     const badInput = config.kind === 'number' && root.value?.querySelector('input')?.validity.badInput
@@ -169,26 +119,22 @@ async function commit() {
 </script>
 
 <style scoped>
-:global(.cdp-text-dialog) {
+.cdp-text-dialog {
     text-align: start;
 }
-:global(.cdp-text-dialog__card .t-cell-group--card) {
+.cdp-text-dialog__card :deep(.t-cell-group--card) {
     margin-inline: 0;
 }
-:global(.cdp-text-dialog__description) {
-    margin: 0;
-}
-:global(.cdp-text-dialog > .cdp-text-dialog__description) {
-    margin-bottom: var(--td-spacer, 8px);
-    padding-inline: var(--td-cell-horizontal-padding, 16px);
-    text-align: start;
-}
-:global(.cdp-text-dialog__error) {
-    color: var(--td-error-color);
-}
-:global(.cdp-text-dialog__inline-help) {
+.cdp-text-dialog__description {
     margin: 0 0 var(--td-spacer, 8px);
-    text-align: start;
+    overflow-wrap: anywhere;
+}
+.cdp-text-dialog .cdp-text-dialog__description {
+    margin-inline: var(--td-cell-horizontal-padding, 16px);
+}
+.cdp-text-dialog :deep(.t-form__item-tips) {
+    line-height: normal;
+    padding-inline: var(--td-cell-horizontal-padding, 16px);
     overflow-wrap: anywhere;
 }
 </style>

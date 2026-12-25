@@ -15,7 +15,7 @@ function readonly<T>(value: T) {
 const config = <K extends WidgetKind>(id: string, kind: K, label: string | (() => string)) => ({ id, kind, label })
 
 export interface FixtureBehavior {
-    write?: (signal: AbortSignal) => Promise<{ ok: true } | { ok: false; error: string }>
+    write?: (signal: AbortSignal, value: unknown) => Promise<{ ok: true } | { ok: false; error: string }>
     disabled?: boolean
     readonly?: boolean
     empty?: boolean
@@ -38,7 +38,7 @@ export function widgetFixtures(behavior: FixtureBehavior = {}) {
             available: !behavior.disabled,
             readonly: behavior.readonly,
             write: async (next, signal) => {
-                const status = await behavior.write?.(signal)
+                const status = await behavior.write?.(signal, next)
                 if (status && !status.ok) return status
                 if (signal.aborted) return { ok: false, error: translate('Canceled') }
                 value.value = next

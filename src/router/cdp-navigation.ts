@@ -11,6 +11,13 @@ export function useCdpAdapters(links = true): PageAdapters {
                 await navigation.router.push(target)
             },
             back: (fallback) => navigation.backTo(fallback ?? 'me'),
+            canNavigate: (target) => {
+                try {
+                    return navigation.router.resolve(target).matched.length > 0
+                } catch {
+                    return false
+                }
+            },
             href: links ? (target) => navigation.router.resolve(target).href : undefined,
         },
         translate: (key) => t(key),

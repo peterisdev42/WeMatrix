@@ -7,7 +7,6 @@ const props = defineProps<{
     visible: boolean
     title: string
     content?: TdDialogProps['content']
-    plain?: boolean
     focusEditor?: boolean
     dismissOnOverlay?: boolean
     cancelBtn?: TdDialogProps['cancelBtn']
@@ -23,6 +22,7 @@ const titleNode = () =>
         'h2',
         {
             id: headingId,
+            class: 'cdp-dialog-heading',
             ref: (element: unknown) => {
                 heading.value = element instanceof HTMLElement ? element : undefined
             },
@@ -65,7 +65,17 @@ watch(
 </script>
 
 <template>
-    <t-dialog :visible="visible" :class="plain ? undefined : 'reference-layer reference-dialog'" :title="titleNode" :content="content" :cancel-btn="cancelBtn" :confirm-btn="confirmBtn" :button-layout="buttonLayout" :close-on-overlay-click="dismissOnOverlay && !busy" destroy-on-close @overlay-click="dismissOnOverlay && !busy && emit('cancel')" @cancel="!busy && emit('cancel')" @confirm="!busy && emit('confirm')">
+    <t-dialog :visible="visible" class="cdp-accessible-dialog" :title="titleNode" :content="content" :cancel-btn="cancelBtn" :confirm-btn="confirmBtn" :button-layout="buttonLayout" :close-on-overlay-click="dismissOnOverlay && !busy" destroy-on-close @overlay-click="dismissOnOverlay && !busy && emit('cancel')" @cancel="!busy && emit('cancel')" @confirm="!busy && emit('confirm')">
         <template v-if="$slots.default" #default><slot /></template>
     </t-dialog>
 </template>
+
+<style scoped>
+:global(.cdp-accessible-dialog) {
+    max-width: calc(100vw - 2 * var(--td-spacer-2, 16px));
+}
+:global(.cdp-dialog-heading) {
+    margin: 0;
+    font: inherit;
+}
+</style>

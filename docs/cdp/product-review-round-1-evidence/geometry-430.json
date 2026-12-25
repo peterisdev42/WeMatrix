@@ -1,0 +1,223 @@
+{
+  "test": "review 5 and 8 measure Hero and actual textarea at 430px",
+  "account": {
+    "avatar": {
+      "x": 32,
+      "right": 84,
+      "y": 80,
+      "width": 52,
+      "height": 52,
+      "scrollWidth": 52,
+      "clientWidth": 52,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "21.5px",
+      "lineHeight": "32.25px",
+      "color": "rgb(0, 82, 217)"
+    },
+    "title": {
+      "x": 96,
+      "right": 358,
+      "y": 81,
+      "width": 262,
+      "height": 24,
+      "scrollWidth": 262,
+      "clientWidth": 262,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "description": {
+      "x": 96,
+      "right": 358,
+      "y": 109,
+      "width": 262,
+      "height": 22,
+      "scrollWidth": 262,
+      "clientWidth": 262,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.6)"
+    }
+  },
+  "readOnlyDimensions": {
+    "avatar": {
+      "x": 32,
+      "right": 84,
+      "y": 190,
+      "width": 52,
+      "height": 52,
+      "scrollWidth": 52,
+      "clientWidth": 52,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "21.5px",
+      "lineHeight": "32.25px",
+      "color": "rgb(0, 82, 217)"
+    },
+    "title": {
+      "x": 96,
+      "right": 382,
+      "y": 180,
+      "width": 286,
+      "height": 24,
+      "scrollWidth": 286,
+      "clientWidth": 286,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "description": {
+      "x": 96,
+      "right": 382,
+      "y": 208,
+      "width": 286,
+      "height": 44,
+      "scrollWidth": 286,
+      "clientWidth": 286,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.6)"
+    }
+  },
+  "home": {
+    "avatar": {
+      "x": 32,
+      "right": 84,
+      "y": 76,
+      "width": 52,
+      "height": 52,
+      "scrollWidth": 52,
+      "clientWidth": 52,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "21.5px",
+      "lineHeight": "32.25px",
+      "color": "rgb(0, 82, 217)"
+    },
+    "title": {
+      "x": 96,
+      "right": 358,
+      "y": 77,
+      "width": 262,
+      "height": 24,
+      "scrollWidth": 262,
+      "clientWidth": 262,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "description": {
+      "x": 96,
+      "right": 358,
+      "y": 105,
+      "width": 262,
+      "height": 22,
+      "scrollWidth": 262,
+      "clientWidth": 262,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.6)"
+    }
+  },
+  "collapsed": {
+    "editor": {
+      "x": 16,
+      "right": 414,
+      "y": 296,
+      "width": 398,
+      "height": 504,
+      "scrollWidth": 398,
+      "clientWidth": 398,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "area": {
+      "x": 16,
+      "right": 414,
+      "y": 296,
+      "width": 398,
+      "height": 532,
+      "scrollWidth": 398,
+      "clientWidth": 398,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.4)"
+    },
+    "count": {
+      "x": 16,
+      "right": 414,
+      "y": 800,
+      "width": 398,
+      "height": 28,
+      "scrollWidth": 398,
+      "clientWidth": 398,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "12px",
+      "lineHeight": "20px",
+      "color": "rgba(0, 0, 0, 0.4)"
+    }
+  },
+  "expanded": {
+    "editor": {
+      "x": 16,
+      "right": 414,
+      "y": 85,
+      "width": 398,
+      "height": 715,
+      "scrollWidth": 398,
+      "clientWidth": 398,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "area": {
+      "x": 16,
+      "right": 414,
+      "y": 85,
+      "width": 398,
+      "height": 743,
+      "scrollWidth": 398,
+      "clientWidth": 398,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.4)"
+    },
+    "count": {
+      "x": 16,
+      "right": 414,
+      "y": 800,
+      "width": 398,
+      "height": 28,
+      "scrollWidth": 398,
+      "clientWidth": 398,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "12px",
+      "lineHeight": "20px",
+      "color": "rgba(0, 0, 0, 0.4)"
+    }
+  }
+}

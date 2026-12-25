@@ -24,14 +24,14 @@ async function enlarge(page: Page) {
 }
 
 for (const variant of variants) {
-    test('A08 ten pages retain native titled groups and token spacing at ' + variant.id, async ({ page }, info) => {
+    test('A08 workflows and canonical editors retain native titled groups and token spacing at ' + variant.id, async ({ page }, info) => {
         const errors = await setup(page)
         await page.setViewportSize(variant)
         if (variant.id.endsWith('-200')) await enlarge(page)
         for (let number = 1; number <= 10; number++) {
             const sample = 'r' + String(number).padStart(2, '0')
             await goto(page, sample, variant.query)
-            const list = page.locator('.reference-list')
+            const list = page.locator(number === 2 || number === 6 ? '.cdp-list' : '.reference-list:visible')
             await expect(list.locator('.t-cell-group--card:visible').first()).toBeVisible()
             const metrics = await list.evaluate((element) => {
                 const cards = [...element.querySelectorAll('.t-cell-group--card')].filter((card) => card.getClientRects().length)
@@ -61,10 +61,10 @@ for (const variant of variants) {
                 expect(group.x).toBeCloseTo(16, 0)
                 expect(group.width).toBeCloseTo(variant.width - 32, 0)
             }
-            const summary = number === 6 && variant.id.endsWith('-200') ? await geometry(list.locator('.reference-value').first(), { note: '.t-cell__note', description: '.t-cell__description' }) : undefined
+            const summary = number === 6 && variant.id.endsWith('-200') ? await geometry(page.getByTestId('cdp-textarea'), { cell: '.t-cell', note: '.t-cell__note' }) : undefined
             if (summary) {
-                expect(summary.note!.width).toBeGreaterThan(100)
-                expect(summary.description!.width).toBeCloseTo(256, 0)
+                expect(summary.note!.width).toBeGreaterThan(80)
+                expect(summary.note!.right).toBeLessThan(summary.cell!.right)
             }
             const capture = await evidence(info, sample.toUpperCase(), 'phase4-' + variant.id)
             await capture.image(page, 'page')
@@ -127,6 +127,8 @@ test('A01 A06 A07 Input matches native typography, shows keyboard focus and spen
     for (const field of await fields.all()) expect(await typography(field)).toEqual(native)
     await expect(button(page, '返回')).toBeVisible()
     await button(page, '返回').focus()
+    await page.keyboard.press('Tab')
+    await expect(button(page, '注册')).toBeFocused()
     const focus = []
     for (const index of [0, 1, 2, 1, 0]) {
         await page.keyboard.press((index === 1 && focus.length >= 3) || (index === 0 && focus.length >= 3) ? 'Shift+Tab' : 'Tab')
@@ -165,21 +167,22 @@ test('A01 A06 A07 Input matches native typography, shows keyboard focus and spen
     expect(labels[2]!.input!.width).toBeGreaterThan(labels[3]!.input!.width)
     await capture.report({ native, focus, labels })
     await goto(page, 'r02')
-    const opener = button(page, /^昵称/).first()
+    const opener = page.getByTestId('cdp-text').getByRole('button')
     await opener.press('Enter')
     const dialog = page.getByRole('dialog')
     const nickname = dialog.getByRole('textbox')
     await expect(nickname).toBeFocused()
     expect(await focusAppearance(nickname)).toEqual({ focused: true, editorFrame: false, wrapperFocus: false })
     await page.keyboard.press('Shift+Tab')
-    await expect(dialog.getByRole('button', { name: '确定' })).toBeFocused()
+    await expect(dialog.getByRole('button', { name: '确认' })).toBeFocused()
     await page.keyboard.press('Tab')
     await expect(nickname).toBeFocused()
     const dialogCapture = await evidence(info, 'R02', 'phase4-keyboard')
     await dialogCapture.image(page, 'typing-focus')
+    const focusedTypography = await typography(nickname)
     await page.keyboard.press('Escape')
     await expect(opener).toBeFocused()
-    await dialogCapture.report({ field: await typography(page.locator('input').first()), log: await events(page) })
+    await dialogCapture.report({ field: focusedTypography, log: await events(page) })
     expect(errors).toEqual([])
 })
 
@@ -269,16 +272,14 @@ test('A02 large text network feedback stays readable above all four editing or c
         await goto(page, sample, stress)
         let action: string
         if (sample === 'r02') {
-            await button(page, /^Nickname/)
-                .first()
-                .tap()
+            await page.getByTestId('cdp-text-retry').getByRole('button').tap()
             await page.getByRole('textbox').fill('Recheck')
             await button(page, 'Confirm').tap()
             action = 'nickname'
         } else if (sample === 'r06') {
-            await button(page, /Save in editor/).tap()
+            await page.getByTestId('cdp-textarea-retry').getByRole('button').tap()
             await page.locator('textarea').fill('A long description that should remain readable after failure.\n'.repeat(4))
-            await page.getByRole('dialog').getByRole('button', { name: 'Save' }).tap()
+            await page.getByRole('dialog').getByRole('button', { name: 'Confirm' }).tap()
             action = 'bio'
         } else if (sample === 'r08') {
             await button(page, /^Interval/).tap()
@@ -323,13 +324,18 @@ test('A02 large text network feedback stays readable above all four editing or c
         }
         await requestCount(page, action, 1)
         await reply(page, action, 'network')
-        const toast = page.locator('.t-toast:visible')
-        await expect(toast).toHaveCount(1)
-        await expect(toast).toHaveText('Failed. Try again.')
-        const toastBox = await box(toast)
+        const fieldError = sample === 'r02' || sample === 'r06'
+        const feedback = page.locator(fieldError ? '.t-form__item-extra:visible' : '.t-toast:visible')
+        await expect(feedback).toHaveCount(1)
+        await expect(feedback).toHaveText(fieldError ? 'Example write failed' : 'Failed. Try again.')
+        const feedbackBox = await box(feedback)
         const dialogBox = await box(page.getByRole('dialog'))
-        expect(toastBox.y + toastBox.height).toBeLessThanOrEqual(dialogBox.y)
-        const words = await toast.locator('.t-toast__text').evaluate((element) => {
+        if (fieldError) {
+            const editor = await box(page.getByRole('textbox'))
+            expect(feedbackBox.y).toBeGreaterThanOrEqual(editor.y + editor.height)
+            await expect(page.locator('.t-toast:visible')).toHaveCount(0)
+        } else expect(feedbackBox.y + feedbackBox.height).toBeLessThanOrEqual(dialogBox.y)
+        const words = await (fieldError ? feedback : feedback.locator('.t-toast__text')).evaluate((element) => {
             const range = document.createRange()
             range.selectNodeContents(element)
             const box = element.getBoundingClientRect()
@@ -339,10 +345,8 @@ test('A02 large text network feedback stays readable above all four editing or c
         expect(words.every(({ left, right }) => left >= -1 && right >= -1)).toBe(true)
         const capture = await evidence(info, sample.toUpperCase(), 'phase4-error-200')
         await capture.image(page, 'failure')
-        await capture.report({ toastBox, dialogBox, words, log: await events(page) })
-        await button(page, sample === 'r06' ? 'Save' : sample === 'r10' ? 'Remove' : 'Confirm')
-            .last()
-            .tap()
+        await capture.report({ feedbackBox, dialogBox, words, log: await events(page) })
+        await button(page, sample === 'r10' ? 'Remove' : 'Confirm').last().tap()
         await requestCount(page, action, 2)
         await reply(page, action)
         await expect(page.getByRole('dialog')).toBeHidden()

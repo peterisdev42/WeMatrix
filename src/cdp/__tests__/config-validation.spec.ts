@@ -71,7 +71,7 @@ const rowCases = [
     [{ ...widgetFixture('avatar-upload', 'avatar'), avatar: { src: '/preview.svg' } }, 'missing fallback'],
     [{ ...widgetFixture('navigation', 'route'), target: '//invalid.example/' }, 'internal route'],
     [{ ...widgetFixture('navigation', 'route'), target: { name: 'setting', params: { category: false } } }, 'invalid route parameter'],
-    [{ ...widgetFixture('navigation', 'route'), accountAvatar: { fallback: 'A' } }, 'reserved for the Home account entry'],
+    [{ ...widgetFixture('navigation', 'route'), accountAvatar: { fallback: 42 } }, 'invalid value'],
     [{ ...widgetFixture('external-link', 'invalid'), url: 'broken-address' }, 'HTTP(S)'],
     [{ ...widgetFixture('external-link', 'invalid'), url: 'file:///test' }, 'HTTP(S)'],
 ] as const
@@ -130,15 +130,15 @@ describe('configuration diagnostics name the invalid native contract', () => {
         expect(() => assertPageConfig(config([{ ...validRemote, pagination: 'cursor', paginationTrigger: 'scroll' }]))).not.toThrow()
     })
 
-    it('accepts configured Home account avatars only for the account route', () => {
+    it('accepts account Avatars with valid SPA destinations or as read-only rows', () => {
         const avatar = () => ({ fallback: 'A', src: '/avatar.png' })
         const base = { ...widgetFixture('navigation', 'account'), accountAvatar: avatar }
-        const home = (target: unknown) => ({ ...row({ ...base, target }), id: 'settings-home' })
-        expect(() => assertPageConfig(home({ name: 'setting', params: { category: 'account' } }))).not.toThrow()
-        expect(() => assertPageConfig(home('/setting/account'))).toThrow('reserved for the Home account entry')
-        expect(() => assertPageConfig(home({ name: 'chat', params: { category: 'account' } }))).toThrow('reserved for the Home account entry')
-        expect(() => assertPageConfig(home({ name: 'setting' }))).toThrow('reserved for the Home account entry')
-        expect(() => assertPageConfig(home({ name: 'setting', params: { category: 'debug' } }))).toThrow('reserved for the Home account entry')
+        expect(() => assertPageConfig(row({ ...base, target: { name: 'setting', params: { category: 'account' } } }))).not.toThrow()
+        expect(() => assertPageConfig(row({ ...base, target: '/setting/account' }))).not.toThrow()
+        expect(() => assertPageConfig(row({ ...base, target: { name: 'profile' } }))).not.toThrow()
+        expect(() => assertPageConfig(row({ ...base, target: undefined }))).not.toThrow()
+        expect(() => assertPageConfig(row({ ...base, target: 'https://example.org' }))).toThrow()
+        expect(() => assertPageConfig(row({ ...base, target: undefined, accountAvatar: undefined }))).toThrow('missing target')
     })
 
     it('validates readable form drafts, individual field rules and standalone submission domains', () => {

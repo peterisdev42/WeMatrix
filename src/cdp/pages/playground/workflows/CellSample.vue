@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed, h, ref } from 'vue'
+import { useRoute } from 'vue-router'
+import { useNavigation } from '@/router/navigation'
 import { Avatar, Loading } from 'tdesign-mobile-vue'
 import { CopyIcon } from 'tdesign-icons-vue-next'
-import { CdpNavbarView } from '@/cdp'
+import { CdpNavbarView, CdpWorkflowWidget, type WidgetConfig } from '@/cdp'
 import { activate, useWorkflowBack } from './navigation'
 import { feedback, fixture, useRequest } from './adapter'
 import { matrixId, sampleTitles as createSampleTitles, t } from './text'
@@ -56,12 +58,31 @@ async function copy() {
     else feedback(t('无法复制 Matrix ID', 'Could not copy Matrix ID'))
 }
 const backToDirectory = useWorkflowBack()
+const route = useRoute()
+const navigation = useNavigation()
+const profile = computed(() => route.query.layer === 'profile')
+const accountHero = { id: 'account-hero', kind: 'navigation', label: 'Alice', description: '@alice:matrix.example.org', accountAvatar: { src: avatarUrl, fallback: 'A' }, target: { name: 'widget-gallery', query: { section: 'workflow', scenario: 'account-details', layer: 'profile' } } } satisfies WidgetConfig<'navigation'>
+const heroes: WidgetConfig<'navigation'>[] = [
+    accountHero,
+    { id: 'account-hero-readonly', kind: 'navigation', label: 'Alex', description: matrixId, accountAvatar: { src: avatarUrl, fallback: 'A' } },
+    { id: 'account-hero-fallback', kind: 'navigation', label: 'Morgan', description: '@morgan:matrix.example.org', accountAvatar: { src: 'data:image/png;base64,AAAA', fallback: 'M' } },
+]
+function back() {
+    if (profile.value) navigation.backToParent({ query: { ...route.query, layer: undefined } })
+    else backToDirectory()
+}
 </script>
 
 <template>
     <main class="reference-page">
-        <CdpNavbarView :back="backToDirectory" :title="sampleTitles[0]!" />
-        <t-list class="reference-list">
+        <CdpNavbarView :back="back" :title="profile ? t('个人资料', 'Profile') : sampleTitles[0]!" />
+        <t-list v-show="profile" class="reference-list">
+            <t-cell-group theme="card"><CdpWorkflowWidget :widget="{ ...accountHero, id: 'account-profile', target: undefined }" /></t-cell-group>
+        </t-list>
+        <t-list v-show="!profile" class="reference-list">
+            <t-cell-group v-for="hero in heroes" :key="hero.id" theme="card">
+                <CdpWorkflowWidget :widget="hero" />
+            </t-cell-group>
             <t-cell-group theme="card">
                 <t-cell class="reference-value" :title="t('账户 ID', 'Account ID')" :description="t('用于识别账户。', 'Account identifier')" :note="account || undefined" />
                 <t-cell class="reference-value" title="Matrix ID" :note="id || undefined" :right-icon="pending ? copyLoading : copyable ? copyIcon : undefined" :hover="copyable && !pending" :aria-busy="pending" :aria-disabled="copyable && pending" :role="copyable ? 'button' : undefined" :tabindex="copyable ? 0 : undefined" :aria-label="copyable ? t('复制 Matrix ID ', 'Copy Matrix ID ') + id : undefined" @click="copy" @keydown="copyable && activate($event)" />

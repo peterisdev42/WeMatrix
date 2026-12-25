@@ -302,7 +302,7 @@ function binding(input: unknown, path: string, writable: boolean) {
     fields(value, path, { read: callable, write: callable, available: toggle, readonly: toggle, error: text })
 }
 
-function widget(input: unknown, path: string, reference: Reference, knownKind?: WidgetKind, pageId?: string) {
+function widget(input: unknown, path: string, reference: Reference, knownKind?: WidgetKind) {
     const kind = record(input) ? input.kind : undefined
     if (!isWidgetKind(kind)) return issue(path, `unknown Widget kind ${String(kind)}`)
     if (knownKind !== undefined && kind !== knownKind) issue(path, `expected ${knownKind}, received ${kind}`)
@@ -328,11 +328,8 @@ function widget(input: unknown, path: string, reference: Reference, knownKind?: 
     if (config.confirmation !== undefined) confirmation(config.confirmation, `${path}.confirmation`)
     if (config.form !== undefined) form(config.form, `${path}.form`, reference, kind === 'form-dialog')
     if (config.avatar !== undefined) avatar(config.avatar, `${path}.avatar`)
+    if (kind === 'navigation' && config.target === undefined && config.accountAvatar === undefined) issue(path, 'missing target')
     if (config.accountAvatar !== undefined) {
-        const target = config.target
-        if (pageId !== 'settings-home' || !record(target) || target.name !== 'setting' || !record(target.params) || target.params.category !== 'account') {
-            issue(path, 'accountAvatar is reserved for the Home account entry')
-        }
         avatar(config.accountAvatar, `${path}.accountAvatar`)
     }
     if (config.url !== undefined && !safeExternal(config.url)) issue(`${path}.url`, 'expected an HTTP(S) URL')
@@ -401,7 +398,7 @@ export function assertPageConfig(input: unknown): asserts input is PageConfig {
     if (config.search !== undefined) {
         fields(shape(config.search, 'page.search', ['label'], ['placeholder']), 'page.search', { label, placeholder: text })
     }
-    const pageId = identity(config.id, 'page.id')
+    identity(config.id, 'page.id')
     const reference = actions(config.actions, 'page.actions')
     navbar(config.navbar, 'page.navbar', reference)
     const blockIds = new Set<string>()
@@ -421,7 +418,7 @@ export function assertPageConfig(input: unknown): asserts input is PageConfig {
                 fields(config, path, { title: label, description: text })
                 for (const item of array(config.widgets, `${path}.widgets`)) {
                     const widgetId = identity(record(item) ? item.id : undefined, `${path}.widgets.id`, widgetIds)
-                    widget(item, `${path}.${widgetId}`, reference, undefined, pageId)
+                    widget(item, `${path}.${widgetId}`, reference)
                 }
                 break
             }
@@ -446,5 +443,5 @@ export function assertPageConfig(input: unknown): asserts input is PageConfig {
 }
 
 export function assertRemoteWidget(input: unknown, kind: WidgetKind, page: PageConfig): asserts input is WidgetConfig {
-    widget(input, 'remote row', actions(page.actions, 'page.actions'), kind, page.id)
+    widget(input, 'remote row', actions(page.actions, 'page.actions'), kind)
 }

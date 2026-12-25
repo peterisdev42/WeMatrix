@@ -30,6 +30,8 @@ export function mountBrowserFixture(name: string, kind?: string) {
             reject = () => settle({ ok: false, error: 'Example write failed' })
         })
     const started = ref(0)
+    const reviewCount = ref(1)
+    const reviewDescription = ref('')
     const writes: unknown[] = []
     const calls = ref(0)
     const adapters: PageAdapters = {
@@ -120,6 +122,13 @@ export function mountBrowserFixture(name: string, kind?: string) {
                 }]
                 break
             }
+            case 'review-card':
+                rows = [{
+                    id: 'review-count', kind: 'avatar', label: 'Alice',
+                    binding: { read: () => ({ fallback: 'A' }) },
+                    badge: { placement: 'avatar', get count() { return reviewCount.value }, maxCount: 99, showZero: true },
+                }]
+                break
             case 'information-layout': {
                 const wrap = 'A long tag wraps at narrow viewports'
                 const tags = [wrap, wrap + ' 2', wrap + ' 3', wrap + ' 4'].map((label) => ({ label, theme: 'primary' as const }))
@@ -144,6 +153,7 @@ export function mountBrowserFixture(name: string, kind?: string) {
         }
         config = { ...base, actions, blocks: [{ kind: 'group', id: 'matrix-group', title: 'Native CDP fixtures', widgets: rows }] }
     }
+    if (name === 'review-card') config.description = () => reviewDescription.value
     createApp({ render: () => h(CdpPage, { config, adapters }) }).mount(root)
-    return { finish: () => finish?.(), reject: () => reject?.(), count: () => calls.value, started: () => started.value, writes: () => [...writes] }
+    return { finish: () => finish?.(), reject: () => reject?.(), count: () => calls.value, started: () => started.value, writes: () => [...writes], setCount: (value: number) => { reviewCount.value = value }, setDescription: (value: string) => { reviewDescription.value = value } }
 }

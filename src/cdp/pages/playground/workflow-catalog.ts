@@ -11,12 +11,10 @@ interface Workflow {
 // Each workflow has one address. Individual Widget and FormField examples
 // remain derived from their production catalogs.
 export const workflows = {
-    'account-details': { title: 'Account details', group: 'information', view: defineAsyncComponent(() => import('./workflows/CellSample.vue')) },
-    'edit-nickname': { title: 'Edit nickname', group: 'text-editors', view: defineAsyncComponent(() => import('./workflows/DialogSample.vue')), children: { layer: ['personal', 'room'] } },
-    'registration-details': { title: 'Registration details', group: 'text-editors', view: defineAsyncComponent(() => import('./workflows/InputSample.vue')) },
+    'account-details': { title: 'Account details', group: 'information', view: defineAsyncComponent(() => import('./workflows/CellSample.vue')), children: { layer: ['profile'] } },
+    'registration-details': { title: 'Registration details', group: 'forms', view: defineAsyncComponent(() => import('./workflows/InputSample.vue')) },
     'volume-preset': { title: 'Volume and alerts', group: 'direct-controls', view: defineAsyncComponent(() => import('./workflows/SliderSample.vue')), children: { edit: ['preset'] } },
     'create-room': { title: 'Create room', group: 'forms', view: defineAsyncComponent(() => import('./workflows/FormSample.vue')), children: { layer: ['interval', 'business'], room: ['created'] } },
-    'edit-description': { title: 'Edit room description', group: 'text-editors', view: defineAsyncComponent(() => import('./workflows/TextareaSample.vue')), children: { layer: ['standalone', 'draft'] } },
     'notification-settings': { title: 'Notification settings', group: 'direct-controls', view: defineAsyncComponent(() => import('./workflows/SwitchSample.vue')) },
     'alert-preferences': { title: 'Alert preferences', group: 'selectors', view: defineAsyncComponent(() => import('./workflows/PickerSample.vue')), children: { layer: ['level', 'interval'] } },
     'choose-recipients': { title: 'Notification recipients', group: 'selectors', view: defineAsyncComponent(() => import('./workflows/CheckboxSample.vue')), children: { choose: ['single', 'multi'], edit: ['devices'] } },

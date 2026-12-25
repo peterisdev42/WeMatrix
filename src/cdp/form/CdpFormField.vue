@@ -1,6 +1,6 @@
 <template>
     <FormItem ref="wrapper" class="cdp-form-field--cell" :class="{ 'cdp-dialog-field': dialog }" @keydown="nativeButtonKey" :for="id" :label-width="0" :required-mark="false" :name="field.name" :rules="field.rules ? [...field.rules] : undefined">
-        <CdpCell ref="entry" :id="opensEditor ? id : undefined" :class="{ 'cdp-cell--slider': slider, 'cdp-cell--field': textInput, 'cdp-cell--single-line-note': field.kind === 'textarea' }" :bordered="false" :title="title" :required="required" :description="description" :right-content="direct?.kind === 'switch' ? renderDirect : undefined" :checked="field.kind === 'checkbox' ? value === true : undefined" :note="cellNote" :aria-label="opensEditor ? title + ' ' + selectionNote : field.kind === 'checkbox' ? title : undefined" :interactive="(opensEditor || field.kind === 'checkbox') && !disabled" :arrow="opensEditor" :disabled="(opensEditor || field.kind === 'checkbox') && disabled" @activate="activateField">
+        <CdpCell ref="entry" :inert="open" :id="opensEditor ? id : undefined" :class="{ 'cdp-cell--slider': slider, 'cdp-cell--field': textInput, 'cdp-cell--single-line-note': field.kind === 'textarea' }" :bordered="false" :title="title" :required="required" :description="description" :right-content="direct?.kind === 'switch' ? renderDirect : undefined" :checked="field.kind === 'checkbox' ? value === true : undefined" :note="cellNote" :aria-label="opensEditor ? title + ' ' + selectionNote : field.kind === 'checkbox' ? title : undefined" :interactive="(opensEditor || field.kind === 'checkbox') && !disabled" :arrow="opensEditor" :disabled="(opensEditor || field.kind === 'checkbox') && disabled" @activate="activateField">
             <template v-if="direct && !trailingControl && direct.kind !== 'segmented'" #note>
                 <CdpDirectControl :config="direct" :value="value" :label="title" :disabled="disabled" @commit="fromControl" />
             </template>
@@ -9,8 +9,8 @@
                 <CdpUpload :value="isFiles(value) ? value : []" :label="title" :accept="field.accept" :max-files="field.maxFiles" :max-size-bytes="field.maxSizeBytes" :disabled="disabled" @change="set" />
             </template>
         </CdpCell>
-        <CdpSheet v-if="open && field.kind === 'textarea'" :title="title" @opened="focusMultiline" @confirm="finishSelection(multilineDraft)" @cancel="closeSelection">
-            <CdpTextareaForm ref="multilineForm" :label="title" :value="multilineDraft" :maxlength="field.maxLength || undefined" :placeholder="resolveValue(field.placeholder ?? '')" @change="multilineDraft = $event" @submit="finishSelection(multilineDraft)" />
+        <CdpSheet v-if="open && field.kind === 'textarea'" :title="title" @opened="focusMultiline" @confirm="confirmMultiline" @cancel="closeSelection">
+            <CdpTextareaForm ref="multilineForm" :label="title" :value="multilineDraft" :maxlength="field.maxLength || undefined" :placeholder="resolveValue(field.placeholder ?? '')" @change="multilineDraft = $event" @submit="confirmMultiline" />
         </CdpSheet>
         <CdpSelector v-else-if="open && selector" :config="selector" :value="value" :label="title" @cancel="closeSelection" @commit="finishSelection" />
     </FormItem>
@@ -43,6 +43,9 @@ const t = (key: string) => runtime.adapters.value.translate(key)
 const entry = useTemplateRef('entry')
 const multilineForm = useTemplateRef('multilineForm')
 const multilineDraft = ref('')
+function confirmMultiline() {
+    if (!multilineForm.value?.composing) finishSelection(multilineDraft.value)
+}
 function focusMultiline() {
     const root: unknown = multilineForm.value?.$el
     if (!(root instanceof HTMLElement)) return

@@ -82,7 +82,6 @@ watchPostEffect(() => {
     background: transparent;
     color: inherit;
     font: var(--td-font-body-large);
-    font-family: revert;
     text-align: end;
 }
 .cdp-field-input--password button {
@@ -97,7 +96,6 @@ watchPostEffect(() => {
 .cdp-field-input--dialog :deep(input) {
     min-block-size: 32px;
     margin: 0;
-    font: var(--td-font-body-large);
     text-align: start;
 }
 .cdp-field-input--dialog.cdp-field-input--password input {

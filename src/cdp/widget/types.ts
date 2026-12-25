@@ -68,7 +68,7 @@ interface WidgetOptions {
     'file-upload': TextOptions<File[]> & Omit<FileLimits, 'maxFiles'>
     'image-upload': TextOptions<File[]> & FileLimits
     'avatar-upload': TextOptions<File | null> & Omit<FileLimits, 'maxFiles'> & { avatar: ValueSource<AvatarValue>; allowPreview?: ValueSource<boolean> } & AvatarPosition
-    navigation: (Navigate & { accountAvatar?: never }) | { target: { name: 'setting'; params: { category: 'account' } }; accountAvatar: ValueSource<AvatarValue> }
+    navigation: (Navigate & { accountAvatar?: never }) | { target?: NavigationTarget; accountAvatar: ValueSource<AvatarValue> }
     'external-link': { url: ValueSource<string> }
     action: Action & { actionLabel?: LocalText }
     'action-menu': { actions: readonly ActionOption[] }

@@ -2,7 +2,10 @@
     <main ref="scroll" class="cdp-content" @scroll.passive="remember" @wheel.passive="stopRestoring" @touchstart.passive="stopRestoring" @pointerdown="stopRestoring" @keydown="stopRestoring" :aria-label="runtime.adapters.value.translate('cdp.contents')">
         <component :is="pullToRefresh ? PullDownRefresh : 'div'" class="cdp-list-container" v-bind="refreshOptions">
             <List class="cdp-list" :class="{ 'cdp-list--playground': runtime.adapters.value.cardSpacing === 'native' }" @scroll="onListScroll">
-                <p v-if="description" class="cdp-list__description">{{ resolveValue(description) }}</p>
+                <CdpGroup v-if="pageDescription" class="cdp-list__intro">
+                    <!-- TDesign 1.17.2 mounts Desc only when the title renderer returns a node. -->
+                    <Cell :title="emptyIntroTitle" :description="pageDescription" :bordered="false" />
+                </CdpGroup>
                 <template v-for="block in renderedBlocks" :key="block.id">
                     <CdpGroup v-if="block.kind === 'static'" :data-cdp-block="block.id">
                         <WidgetRenderer v-for="widget in block.widgets" :key="widget.id" :widget />
@@ -25,8 +28,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, inject, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
-import { Empty, List, PullDownRefresh } from 'tdesign-mobile-vue'
+import { computed, h, inject, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
+import { Cell, Empty, List, PullDownRefresh } from 'tdesign-mobile-vue'
 import { resolveValue, type LocalText } from '../core/values'
 import type { ListBlock } from './types'
 import { useRuntime } from '../runtime/context'
@@ -40,6 +43,8 @@ import CdpRemote from './CdpRemote.vue'
 
 const props = defineProps<{ blocks: readonly ListBlock[]; description?: LocalText; pullToRefresh?: boolean }>()
 const runtime = useRuntime()
+const emptyIntroTitle = () => h('span', { 'aria-hidden': 'true' })
+const pageDescription = computed(() => resolveValue(props.description ?? '').trim())
 const directory = inject(catalogExpansion, undefined)
 const renderedBlocks = computed(() => {
     const blocks: ListBlock[] = []
@@ -149,10 +154,18 @@ function saved() {
 .cdp-list__disclosure :deep(.t-collapse-panel__content) {
     padding: 0;
 }
-.cdp-list__description {
-    margin: 0 16px 16px;
-    color: var(--td-text-color-secondary);
-    font: var(--td-font-body-medium);
+.cdp-list:has(> .cdp-list__intro) {
+    padding-top: var(--td-spacer-2, 16px);
+}
+.cdp-list > .cdp-list__intro :deep(.t-cell__title) {
+    margin-inline-end: 0;
+}
+.cdp-list > .cdp-list__intro :deep(.t-cell__title-text) {
+    display: none;
+}
+.cdp-list > .cdp-list__intro :deep(.t-cell__description) {
+    margin-top: 0;
+    overflow-wrap: anywhere;
 }
 .cdp-list > :deep(.cdp-group),
 .cdp-list > :deep(.cdp-remote) {
@@ -168,5 +181,11 @@ function saved() {
 .cdp-list--playground > :deep(.cdp-group:has(> div > .t-cell-group__title)),
 .cdp-list--playground > :deep(.cdp-remote:has(.t-cell-group__title)) {
     margin-block-start: 0;
+}
+.cdp-list--playground > .cdp-list__intro {
+    margin-block: 0;
+}
+.cdp-list:not(.cdp-list--playground) > .cdp-list__intro:has(+ .cdp-group .t-cell-group__title) {
+    margin-bottom: 0;
 }
 </style>

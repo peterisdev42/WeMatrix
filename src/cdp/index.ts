@@ -16,6 +16,8 @@ export type { FixtureTranslate } from './form/fixtures'
 
 /** @internal Directory composition for the built-in Playground. */
 export { catalogExpansion } from './list/group-context'
+/** @internal Registered Widgets in the built-in Playground workflow slot. */
+export { default as CdpWorkflowWidget } from './widget/WidgetRenderer.vue'
 
 export { default as CdpAccessibleDialog } from './components/CdpAccessibleDialog.vue'
 export { default as CdpNavbarView } from './components/CdpNavbarView.vue'

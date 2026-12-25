@@ -553,8 +553,9 @@ it.each([
         if (confirmation) dialogButton('confirm').click()
         else await open()
         await flushPromises()
-        expect(cell.attributes('aria-busy')).toBe('true')
-        expect(cell.find('.t-loading').exists()).toBe(true)
+        expect(cell.attributes('aria-busy')).toBe(confirmation ? undefined : 'true')
+        expect(cell.find('.t-loading').exists()).toBe(!confirmation)
+        if (confirmation) expect(dialogButton('confirm').querySelector('.t-loading')).not.toBeNull()
     }
     try {
         session.controlled.value = true

@@ -36,7 +36,7 @@ file-picker|cell|choose-file|S1|Cell → HTML file input
 file-upload|cell|confirm|S1|Cell → Popup + Upload + Buttons
 image-upload|cell|confirm|S1|Cell → Popup + Upload + ImageViewer + Buttons
 avatar-upload|cell|confirm|S3|Cell + Avatar → Popup + Upload + Buttons
-navigation|cell|action|S6|Cell(arrow) + Router adapter; Home account retains native Avatar
+navigation|cell|action|S6|Cell + optional account Avatar and SPA arrow
 external-link|cell|action|S6|Cell + external-link Icon
 action|cell|action|S1|Cell + action label
 action-menu|cell|select|S6|Cell → ActionSheet

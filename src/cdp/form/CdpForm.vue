@@ -1,7 +1,6 @@
 <template>
-    <div ref="host" class="cdp-form" :class="{ 'cdp-form--dialog': dialog }" :data-cdp-form="config.id" :aria-busy="pending || undefined">
-        <p v-if="dialog && operation.error.value" class="cdp-text-dialog__description cdp-text-dialog__error" role="alert">{{ operation.error.value }}</p>
-        <p v-else-if="config.description" :class="{ 'cdp-text-dialog__description': dialog }">{{ resolveValue(config.description) }}</p>
+    <div ref="host" class="cdp-form" :class="{ 'cdp-form--dialog': dialog }" :data-cdp-form="config.id" :aria-busy="pending || undefined" @submit.capture="beginSubmit">
+        <p v-if="description">{{ description }}</p>
         <Form ref="form" class="cdp-form-surface" :id="config.id" :data="draft" :rules="rules" :disabled="pending" :show-error-message="true" scroll-to-first-error="smooth" @submit="handleSubmit">
             <CdpGroup class="cdp-form__card" :title="groupTitle" :bordered="false">
                 <CdpFormField v-for="field in fields" :key="field.name" :field="field" :value="draft[field.name]" :required="(field.rules?.length ? field.rules : rules[field.name])?.some((rule) => rule.required)" :dialog="dialog" :locked="pending || !runtime.actionAvailable(actionId)" @change="(value) => set(field.name, value)" />
@@ -10,12 +9,12 @@
                 <Button type="submit" size="small" variant="outline" :loading="pending" :disabled="pending || !runtime.actionAvailable(actionId)" :content="resolveValue(submitLabel)" />
             </div>
         </Form>
-        <p v-if="!dialog && operation.error.value" role="alert">{{ operation.error.value }}</p>
+        <p v-if="generalError" class="cdp-form__error" role="alert">{{ generalError }}</p>
     </div>
 </template>
 
 <script setup lang="ts">
-import { computed, onUnmounted, provide, shallowReactive, shallowRef, useTemplateRef } from 'vue'
+import { computed, nextTick, onUnmounted, provide, ref, shallowReactive, shallowRef, useTemplateRef } from 'vue'
 import { Button, Form } from 'tdesign-mobile-vue'
 import type { FormInstanceFunctions, FormRule, FormRules, FormValidateMessage, SubmitContext } from 'tdesign-mobile-vue/es/form/type'
 import type { FormConfig, FormData, FormFieldConfig, FormValue } from './types'
@@ -35,6 +34,8 @@ const form = useTemplateRef<FormInstanceFunctions<FormData>>('form')
 const host = useTemplateRef<HTMLElement>('host')
 const baseline = shallowRef({ ...(props.config.initial ?? props.config.read()) })
 const draft = shallowReactive<FormData>({ ...baseline.value })
+const description = computed(() => resolveValue(props.config.description ?? '').trim())
+const generalError = shallowRef('')
 const actionId = props.config.submitActionId
 const fields = computed(() =>
     props.config.fields.map((field) => {
@@ -70,19 +71,39 @@ function bindRules(name: string, rules: readonly FormRule[]): FormRule[] {
     })
 }
 const dirty = computed(() => Object.keys(draft).some((key) => draft[key] !== baseline.value[key]))
-const pending = operation.pending
+const validating = ref(false)
+const pending = computed(() => validating.value || operation.pending.value)
 
 function set(name: string, value: FormValue) {
     if (pending.value) return
     draft[name] = value
+    generalError.value = ''
 }
 function submit() {
     if (props.submitLabel !== false && !pending.value && runtime.actionAvailable(actionId)) form.value?.submit()
 }
+function beginSubmit(event: Event) {
+    if (props.submitLabel === false || pending.value || !runtime.actionAvailable(actionId)) {
+        event.preventDefault()
+        event.stopImmediatePropagation()
+        return
+    }
+    validating.value = true
+}
 async function handleSubmit(context: SubmitContext<FormData>) {
-    if (props.submitLabel === false || context.validateResult !== true || pending.value) return
+    validating.value = false
+    if (context.validateResult !== true) {
+        await nextTick()
+        host.value?.querySelector<HTMLElement>('.t-form__item:has(.t-form__item--error) :is(input:not(:disabled), [tabindex="0"])')?.focus({ preventScroll: true })
+        return
+    }
+    if (props.submitLabel === false || pending.value || !runtime.actionAvailable(actionId)) return
+    generalError.value = ''
     const result = await operation.run((signal) => runtime.form(actionId, { ...draft }, signal))
-    if (!result) return
+    if (!result) {
+        generalError.value = operation.error.value ?? ''
+        return
+    }
     if (result.ok) {
         baseline.value = { ...draft }
         emit('saved')
@@ -92,7 +113,10 @@ async function handleSubmit(context: SubmitContext<FormData>) {
             const message = result.fields[name]
             if (message) messages[name] = [{ type: 'error', message }]
         }
-        form.value?.setValidateMessage(messages)
+        if (Object.keys(messages).length) form.value?.setValidateMessage(messages)
+        if (!Object.values(result.fields).includes(result.error)) generalError.value = result.error
+    } else {
+        generalError.value = result.error
     }
 }
 const handle = { submit, dirty: () => dirty.value, pending: () => pending.value }
@@ -104,6 +128,9 @@ defineExpose({ submit, dirty, pending })
 </script>
 
 <style scoped>
+.cdp-form__error {
+    color: var(--td-error-color);
+}
 .cdp-form__submit {
     padding: 8px 16px 12px;
 }
@@ -112,6 +139,9 @@ defineExpose({ submit, dirty, pending })
 }
 .cdp-form--dialog .cdp-form__card :deep(.t-cell-group--card) {
     margin-inline: 0;
+}
+.cdp-form--dialog :deep(.t-form__item-tips) {
+    line-height: normal;
 }
 .cdp-form--dialog > p {
     margin: 0 0 var(--td-spacer, 8px);

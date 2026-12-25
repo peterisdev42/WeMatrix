@@ -266,7 +266,7 @@ test('uses a native Input Dialog and only saves a confirmed draft', async ({ pag
     await dialog.getByRole('button', { name: 'Confirm' }).click()
     await expect(row).toContainText('Saved edit')
     await page.getByTestId('cdp-text-with-editor-description').getByRole('button').click()
-    await expect(dialog.getByText('Editor description')).toBeVisible()
+    await expect(dialog.getByText('Room members will see this nickname.')).toBeVisible()
 })
 
 test('demonstrates Input cancel, invalid numbers and shared write failure with preserved drafts', async ({ page }) => {
@@ -299,7 +299,7 @@ test('demonstrates Input cancel, invalid numbers and shared write failure with p
     const invalidField = dialog.locator('form .t-cell-group--card .t-form__item')
     await expect(invalidField.getByRole('alert')).toHaveCount(1)
     await expect(invalidField.locator('.t-cell .t-input')).toBeVisible()
-    await expect(input).toHaveAccessibleDescription('Enter a valid number')
+    await expect(input).toHaveAccessibleDescription('Enter a number from 6 to 10. Enter a valid number')
     await expect(input).toBeFocused()
     await input.fill('9')
     await confirm.click()
@@ -314,7 +314,7 @@ test('demonstrates Input cancel, invalid numbers and shared write failure with p
     await confirm.click()
     await expect(dialog.getByRole('alert')).toHaveText('Example write failed')
     await expect(input).toHaveValue('Unsaved draft')
-    await expect(dialog.locator('[role=alert] + form .t-cell .t-input')).toBeVisible()
+    await expect(dialog.locator('.t-form__item:has(.t-form__item-extra) .t-cell .t-input')).toBeVisible()
     await expect(input).toHaveAccessibleDescription('Example write failed')
     await confirm.click()
     await expect(failed.locator('.t-cell__note')).toHaveText('Unsaved draft')
@@ -328,7 +328,7 @@ function nativeDialogStructure(dialog: Element) {
     return {
         inputs: dialog.querySelectorAll('.t-input input').length,
         type: field.type,
-        description: dialog.querySelector('.t-cell__description')?.textContent?.trim() ?? '',
+        description: dialog.querySelector('.cdp-text-dialog__description')?.textContent?.trim() ?? '',
         buttons: [...dialog.querySelectorAll('button')].map((button) => button.textContent?.trim()),
         top: styles.marginTop,
         rounding: styles.borderRadius,
@@ -340,7 +340,7 @@ test('renders a borderless FormInput Cell in the native Dialog with optional hel
     await open(page, 'widget', 'text')
     for (const [row, description] of [
         ['cdp-text', ''],
-        ['cdp-text-with-editor-description', 'Editor description'],
+        ['cdp-text-with-editor-description', 'Room members will see this nickname.'],
     ]) {
         await page.getByTestId(row).getByRole('button').click()
         const app = page.locator('.t-dialog:visible')
@@ -1424,9 +1424,9 @@ test('shows the configured textarea counter and previews the first nonempty line
     await open(page, 'widget', 'textarea')
     const row = page.getByTestId('cdp-textarea-limit')
     await row.getByRole('button').click()
-    const sheet = page.getByRole('dialog', { name: 'Textarea' })
-    await sheet.getByRole('textbox').fill('x'.repeat(70))
-    await expect(sheet.locator('.t-textarea__indicator')).toHaveText('70/80')
+    const sheet = page.getByRole('dialog', { name: 'Room description' })
+    await sheet.getByRole('textbox').fill('x'.repeat(150))
+    await expect(sheet.locator('.t-textarea__indicator')).toHaveText('150/200')
     const content = '\n   \nFirst line\nSecond line'
     await sheet.getByRole('textbox').fill(content)
     await sheet.getByRole('button', { name: 'Confirm', exact: true }).click()
@@ -1640,7 +1640,7 @@ test('opens the Textarea sheet at three quarters height and drags it to full hei
     await open(page, 'widget', 'textarea')
     const row = page.getByTestId('cdp-textarea-limit')
     await row.getByRole('button').click()
-    const sheet = page.getByRole('dialog', { name: 'Textarea', exact: true })
+    const sheet = page.getByRole('dialog', { name: 'Room description', exact: true })
     const measure = (element: Element) => element.getBoundingClientRect().height
     await expect.poll(() => sheet.evaluate(measure)).toBeCloseTo(844 * 0.75, 0)
     const handle = sheet.getByRole('button', { name: 'Expand editor' })
@@ -1654,7 +1654,7 @@ test('opens the Textarea sheet at three quarters height and drags it to full hei
     await page.mouse.up()
     await expect(sheet.getByRole('button', { name: 'Collapse editor' })).toHaveAttribute('aria-expanded', 'true')
     await expect.poll(() => sheet.evaluate(measure)).toBeCloseTo(844, 0)
-    await sheet.getByRole('textbox', { name: 'Textarea' }).fill('Two lines\nConfirmed edit')
+    await sheet.getByRole('textbox', { name: 'Room description' }).fill('Two lines\nConfirmed edit')
     await expect(row).not.toContainText('Confirmed edit')
     await sheet.getByRole('button', { name: 'Confirm', exact: true }).click()
     await expect(row.locator('.t-cell__note')).toHaveText('Two lines')
@@ -2276,7 +2276,9 @@ test('shows real modal write failure, keeps the draft and allows a fresh retry',
     await dialog.locator('input').fill('Preserved draft')
     await dialog.getByRole('button', { name: 'Confirm', exact: true }).click()
     await expect(dialog.getByRole('button', { name: 'Confirm', exact: true })).toBeDisabled()
-    await expect(row.locator('.t-cell')).toHaveAttribute('aria-busy', 'true')
+    await expect(row.locator('.t-cell')).toHaveJSProperty('inert', true)
+    await expect(row.locator('.t-loading')).toHaveCount(0)
+    await expect(dialog.locator('button .t-loading')).toHaveCount(1)
     await page.clock.runFor(2050)
     await expect(dialog.getByRole('alert')).toHaveText('Mock operation rejected')
     await expect(dialog.locator('input')).toHaveValue('Preserved draft')
@@ -2458,7 +2460,9 @@ test('rejects typed Upload selection, then shows actual pending failure and succ
     await file.setInputFiles(local)
     await dialog.getByRole('button', { name: 'Confirm', exact: true }).click()
     await expect(dialog.getByRole('button', { name: 'Confirm', exact: true })).toBeDisabled()
-    await expect(row.locator('.t-cell')).toHaveAttribute('aria-busy', 'true')
+    await expect(row.locator('.t-cell')).toHaveJSProperty('inert', true)
+    await expect(row.locator('.t-loading')).toHaveCount(0)
+    await expect(dialog.locator('button .t-loading')).toHaveCount(1)
     await page.clock.runFor(2100)
     await expect(dialog.getByRole('alert')).toHaveText('Mock operation rejected')
     await expect(dialog).toContainText('ready.txt')
@@ -2901,7 +2905,7 @@ test('uses one visible Cell caption and keeps accessible input names in CDP Dial
     const fieldLabels = 'label:not(:empty), .t-input__label:not(:empty)'
     await page.setViewportSize({ width: 390, height: 844 })
     for (const [kind, name] of [
-        ['text', 'Text'],
+        ['text', 'Nickname'],
         ['number', 'Number'],
         ['password', 'Password'],
     ] as const) {
@@ -3007,7 +3011,7 @@ test('aligns Dialog input dimensions across text, number, password and compact f
     const fields = dialog.locator('.cdp-field-input')
     const dimensions = await measure(fields)
     expect(dimensions.height).toBeGreaterThanOrEqual(32)
-    const help = dialog.getByText('Editor description')
+    const help = dialog.getByText('Room members will see this nickname.')
     const helpBox = (await help.boundingBox())!
     const inputBox = (await fields.boundingBox())!
     expect(inputBox.x).toBeCloseTo(helpBox.x, 0)
