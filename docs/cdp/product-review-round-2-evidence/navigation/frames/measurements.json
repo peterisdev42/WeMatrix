@@ -1,0 +1,40 @@
+{
+  "records": [
+    {
+      "direction": "forward",
+      "filename": "forward-during.png",
+      "transform": "matrix(1, 0, 0, 1, 330.23, 0)",
+      "position": 3,
+      "entry": "niqqpumbjvh-2"
+    },
+    {
+      "direction": "back",
+      "filename": "back-during.png",
+      "transform": "matrix(1, 0, 0, 1, -117, 0)",
+      "position": 2,
+      "entry": "niqqpumbjvh-1"
+    }
+  ],
+  "replacement": {
+    "entries": [
+      {
+        "kind": "replaceState",
+        "query": "?section=workflow&scenario=volume-preset&edit=preset",
+        "position": 3
+      },
+      {
+        "kind": "replaceState",
+        "query": "?section=workflow&scenario=volume-preset&edit=preset",
+        "position": 3,
+        "entry": "opv7251gaxi-1"
+      },
+      {
+        "kind": "replaceState",
+        "query": "?section=control&control=slider",
+        "position": 3,
+        "entry": "opv7251gaxi-1"
+      }
+    ],
+    "animated": 0
+  }
+}

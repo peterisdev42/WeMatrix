@@ -14,8 +14,8 @@
 
 <script setup lang="ts">
 import { computed, provide, ref, shallowRef, useTemplateRef, watch, watchPostEffect, onUnmounted } from 'vue'
-import { useRoute } from 'vue-router'
-import { catalogExpansion, CdpPage, CdpSegmentedBar, type PageAdapters } from '@/cdp'
+import type { RouteLocationNormalizedLoaded } from 'vue-router'
+import { catalogExpansion, CdpPage, CdpSegmentedBar, type PageAdapters, type PageConfig, type WidgetBinding, type WidgetConfig } from '@/cdp'
 import { locale, setLocale, t } from '@/i18n'
 import { showToast } from '@/feedback'
 import { useNavigation } from '@/router/navigation'
@@ -28,13 +28,45 @@ import { findWorkflow, workflowChildQuery } from './workflow-catalog'
 import './workflows/reference.css'
 import { readPreviewTheme, setPreviewTheme } from './theme-preview'
 
-const current = useRoute()
+const props = defineProps<{ route: RouteLocationNormalizedLoaded }>()
 const navigation = useNavigation()
 const swipeStateKey = 'cdp:swipe-disabled-command'
 const entry = navigation.getEntryState()
-const disabledCommand = current.query.section === 'control-actions' && entry?.get(swipeStateKey) === true
-entry?.delete(swipeStateKey)
-const identity = computed(() => current.fullPath)
+const savedValuesKey = 'cdp:committed-values'
+const savedValues = shallowRef(new Map((entry?.get(savedValuesKey) as Map<string, unknown> | undefined) ?? []))
+
+function restoreBinding<T>(binding: WidgetBinding<T>, id: string): WidgetBinding<T> {
+    if (!binding.write) return binding
+    const write = binding.write
+    return {
+        ...binding,
+        read: () => savedValues.value.has(id) ? savedValues.value.get(id) as T : binding.read(),
+        async write(value, signal) {
+            const result = await write(value, signal)
+            if (result.ok && !signal.aborted) {
+                savedValues.value = new Map(savedValues.value).set(id, value)
+                entry?.set(savedValuesKey, savedValues.value)
+            }
+            return result
+        },
+    }
+}
+
+function restoreCommitted(page: PageConfig) {
+    if (section.value !== 'control') return page
+    return {
+        ...page,
+        blocks: page.blocks.map((block) => {
+            if (block.kind !== 'group' && block.kind !== 'static') return block
+            return { ...block, widgets: block.widgets.map((widget): WidgetConfig => {
+                if (!('binding' in widget) || widget.kind === 'password' || !widget.binding.write) return widget
+                return { ...widget, binding: restoreBinding(widget.binding as WidgetBinding<unknown>, widget.id) } as WidgetConfig
+            }) }
+        }),
+    }
+}
+const disabledCommand = ref(props.route.query.section === 'control-actions' && (props.route.query.disabledCommand === 'yes' || entry?.get(swipeStateKey) === true))
+
 const generation = ref(0)
 const refresh = ref(0)
 const language = computed<'en' | 'zh'>({
@@ -60,6 +92,8 @@ function clearMockState() {
     lifetime.value.abort()
     lifetime.value = new AbortController()
     refresh.value = 0
+    entry?.delete(savedValuesKey)
+    savedValues.value = new Map()
 }
 
 function queryValue(value: unknown) {
@@ -75,20 +109,24 @@ function expand(id: string, open: boolean) {
     expanded.value = next
     sessionStorage.setItem(directoryStateKey, [...next].join(','))
 }
-const routeSection = computed(() => queryValue(current.query.section))
-const routeExample = computed(() => queryValue(current.query.control) || queryValue(current.query.scenario))
-const canonical = computed(() => canonicalPlaygroundRoute(routeSection.value, routeExample.value))
+const routeSection = computed(() => queryValue(props.route.query.section))
+const routeExample = computed(() => queryValue(props.route.query.control) || queryValue(props.route.query.scenario))
+const canonical = computed(() => canonicalPlaygroundRoute(routeSection.value, routeExample.value, { choose: queryValue(props.route.query.choose), edit: queryValue(props.route.query.edit) }))
 const workflow = computed(() => canonical.value.section === 'workflow' ? findWorkflow(canonical.value.scenario) : undefined)
 watch(
-    () => current.fullPath,
+    () => props.route.fullPath,
     () => {
-        if (current.name !== 'widget-gallery') return
+        if (props.route.name !== 'widget-gallery') return
         const group = legacyDirectoryGroup(routeSection.value, routeExample.value)
         if (group) expand(group, true)
         const { section, scenario } = canonical.value
+        if (section === 'control-actions' && props.route.query.disabledCommand === 'yes') {
+            disabledCommand.value = true
+            navigation.getEntryState()?.set(swipeStateKey, true)
+        }
         const target = playgroundLocation(section, scenario)
-        if (workflow.value) Object.assign(target.query, workflowChildQuery(workflow.value, current.query))
-        if (navigation.router.resolve(target).fullPath !== current.fullPath) void navigation.router.replace(target)
+        if (workflow.value) Object.assign(target.query, workflowChildQuery(workflow.value, props.route.query))
+        if (navigation.router.resolve(target).fullPath !== props.route.fullPath) void navigation.router.replace(target)
     },
     { immediate: true },
 )
@@ -97,22 +135,18 @@ watch(
     ([section, example], [previousSection, previousExample]) => {
         if (section === previousSection && example === previousExample) return
         clearMockState()
-        navbarPreview.value = false
-        navbarScenario.value = undefined
     },
 )
-const navbarPreview = ref(false)
-const section = computed(() => (navbarPreview.value ? 'navbar' : canonical.value.section))
-const navbarScenario = ref<string>()
+const section = computed(() => canonical.value.section)
 provide(catalogExpansion, {
     enabled: () => !section.value,
     expanded: (id) => expanded.value.has(id),
     change: expand,
 })
-const scenario = computed(() => navbarScenario.value ?? canonical.value.scenario)
-const example = computed(() => ({ key: current.fullPath + ':' + generation.value, section: section.value, scenario: scenario.value }))
+const scenario = computed(() => canonical.value.scenario)
+const example = computed(() => ({ key: generation.value, section: section.value, scenario: scenario.value }))
 const config = computed(() =>
-    playgroundPage(
+    restoreCommitted(playgroundPage(
         example.value.section,
         example.value.scenario,
         reset,
@@ -131,16 +165,16 @@ const config = computed(() =>
         {
             lifetime: lifetime.value.signal,
             session: stateSession.value,
-            disabledCommand,
+            disabledCommand: disabledCommand.value,
             origin: window.location.origin,
             navigate: (target) => adapters.navigation.navigate(target),
         },
-    ),
+    )),
 )
 const workflowConfig = computed(() => ({ id: canonical.value.scenario, navbar: { title: () => translatePlayground(workflow.value?.title ?? 'CDP Playground') }, blocks: [] }))
 const memberStatus = computed(() => section.value === 'control' && scenario.value === 'segmented')
-const memberView = ref<string | number>('available')
-const memberQueries = ref<Record<string, string>>({})
+const memberView = ref<string | number>((entry?.get('cdp:member-view') as string | undefined) ?? 'available')
+const memberQueries = ref<Record<string, string>>((entry?.get('cdp:member-queries') as Record<string, string> | undefined) ?? {})
 const memberQuery = computed({
     get: () => memberQueries.value[memberView.value] ?? '',
     set: (query: string) => { memberQueries.value[memberView.value] = query },
@@ -151,10 +185,8 @@ const memberOptions = computed(() => [
     { label: translatePlayground('Restricted'), value: 'restricted' },
 ])
 const memberConfig = computed(() => memberListPage(memberView.value, translatePlayground))
-watch(memberStatus, () => {
-    memberView.value = 'available'
-    memberQueries.value = {}
-})
+watch(memberView, (view) => entry?.set('cdp:member-view', view))
+watch(memberQueries, (queries) => entry?.set('cdp:member-queries', { ...queries }), { deep: true })
 const page = useTemplateRef('cdp')
 watchPostEffect(() => {
     if (example.value.section !== 'control' || example.value.scenario !== 'switch') return
@@ -178,63 +210,31 @@ const adapters: PageAdapters = {
             }
         },
         navigate: async (target) => {
-            if (typeof target !== 'string' && target.name === 'widget-gallery') {
-                if (target.query?.section === 'navbar' && target.query.scenario) {
-                    navbarPreview.value = routeSection.value !== 'navbar'
-                    navbarScenario.value = typeof target.query.scenario === 'string' ? target.query.scenario : ''
-                    return
-                }
-                if (target.query?.section === 'control-actions') {
-                    // Carry the originating row's availability to its keyboard action page.
-                    // The public URL identifies the control and can be opened independently.
-                    const entry = navigation.getEntryState()
-                    entry?.set(swipeStateKey, target.query.disabledCommand === 'yes')
-                    const failure = await navigation.router.replace(playgroundLocation('control-actions', queryValue(target.query.control)))
-                    if (failure) entry?.delete(swipeStateKey)
-                    return
-                }
-                if ((target.query?.section === 'list' || target.query?.section === 'workflow') && target.query.scenario) {
-                    await navigation.router.push(target)
-                    return
-                }
-            }
-            await navigation.router.replace(target)
+            await navigation.router.push(target)
         },
         back: async (fallback) => {
-            if (section.value === 'navbar' && scenario.value) {
-                navbarScenario.value = ''
-                return
-            }
-            if (navbarPreview.value) {
-                navbarPreview.value = false
-                navbarScenario.value = undefined
-                return
-            }
-            if (section.value === 'list' && scenario.value) {
-                navigation.backToParent(playgroundLocation('list'))
-            } else if (section.value) {
+            if (section.value) {
                 const parent = parentPlaygroundRoute(section.value, scenario.value)
                 if (!parent.section) {
                     const id = section.value === 'control' ? directoryCategories.find(({ kinds }) => kinds.some((kind) => kind === scenario.value))?.id : section.value === 'field' ? 'fields' : 'shared'
                     if (id) expand(id, true)
                 }
-                await navigation.router.replace(playgroundLocation(parent.section, parent.scenario))
+                navigation.backTo(playgroundLocation(parent.section, parent.scenario))
             } else {
                 navigation.backTo(fallback ?? { name: 'setting', params: { category: 'debug' } })
             }
         },
     },
     translate: (key) => t(key),
-    get scroll(): NonNullable<PageAdapters['scroll']> {
-        const key = 'cdp:' + (canonical.value.section ? identity.value : '/setting/debug/widgets')
-        const entry = navigation.getEntryState()
+    scroll: (() => {
+        const key = 'cdp:scroll'
         return {
             read: () => Number(entry?.get(key)) || 0,
             write: (_id, offset) => {
                 entry?.set(key, offset)
             },
         }
-    },
+    })(),
     browser: {
         copy: async (value) => {
             if (value === rejectedClipboardSample) throw new Error(translatePlayground('Example copy failed'))

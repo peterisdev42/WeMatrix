@@ -1,0 +1,51 @@
+{
+  "test": "R2-03 reset matches Back and R2-04 textarea has a continuous inset editing surface",
+  "measured": {
+    "wrapper": {
+      "x": 0,
+      "right": 390,
+      "y": 280,
+      "width": 390,
+      "height": 564,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "leftPadding": 16,
+      "rightPadding": 16,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.4)"
+    },
+    "input": {
+      "x": 16,
+      "right": 374,
+      "y": 296,
+      "width": 358,
+      "height": 504,
+      "scrollWidth": 358,
+      "clientWidth": 358,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "count": {
+      "x": 16,
+      "right": 374,
+      "y": 800,
+      "width": 358,
+      "height": 28,
+      "scrollWidth": 358,
+      "clientWidth": 358,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "12px",
+      "lineHeight": "20px",
+      "color": "rgba(0, 0, 0, 0.4)"
+    }
+  },
+  "surfaces": [
+    "rgb(255, 255, 255)",
+    "rgb(255, 255, 255)"
+  ]
+}

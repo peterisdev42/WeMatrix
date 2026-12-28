@@ -11,13 +11,11 @@ interface Workflow {
 // Each workflow has one address. Individual Widget and FormField examples
 // remain derived from their production catalogs.
 export const workflows = {
-    'account-details': { title: 'Account details', group: 'information', view: defineAsyncComponent(() => import('./workflows/CellSample.vue')), children: { layer: ['profile'] } },
+    'account-details': { title: 'Account Hero Cell', group: 'information', view: defineAsyncComponent(() => import('./workflows/CellSample.vue')), children: { layer: ['profile'] } },
     'registration-details': { title: 'Registration details', group: 'forms', view: defineAsyncComponent(() => import('./workflows/InputSample.vue')) },
-    'volume-preset': { title: 'Volume and alerts', group: 'direct-controls', view: defineAsyncComponent(() => import('./workflows/SliderSample.vue')), children: { edit: ['preset'] } },
     'create-room': { title: 'Create room', group: 'forms', view: defineAsyncComponent(() => import('./workflows/FormSample.vue')), children: { layer: ['interval', 'business'], room: ['created'] } },
-    'notification-settings': { title: 'Notification settings', group: 'direct-controls', view: defineAsyncComponent(() => import('./workflows/SwitchSample.vue')) },
-    'alert-preferences': { title: 'Alert preferences', group: 'selectors', view: defineAsyncComponent(() => import('./workflows/PickerSample.vue')), children: { layer: ['level', 'interval'] } },
-    'choose-recipients': { title: 'Notification recipients', group: 'selectors', view: defineAsyncComponent(() => import('./workflows/CheckboxSample.vue')), children: { choose: ['single', 'multi'], edit: ['devices'] } },
+    'single-selection': { title: 'Standalone single-select (RadioCell)', group: 'selectors', view: defineAsyncComponent(() => import('./workflows/SelectionSample.vue')) },
+    'multiple-selection': { title: 'Standalone multi-select (CheckboxCell)', group: 'selectors', view: defineAsyncComponent(() => import('./workflows/SelectionSample.vue')) },
     'manage-members': { title: 'Manage members', group: 'swipe', view: defineAsyncComponent(() => import('./workflows/SwipeSample.vue')), children: { member: ['alice', 'li'], layer: ['actions', 'remove'] } },
 } satisfies Record<string, Workflow>
 

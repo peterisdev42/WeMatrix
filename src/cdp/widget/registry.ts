@@ -28,7 +28,7 @@ const choices = [...bound, 'options'] as const
 const prompt = ['title'] as const
 const editor = ['editor'] as const
 const limits = ['min', 'max', 'step'] as const
-const dates = ['minDate', 'maxDate', 'title'] as const
+const dates = ['minDate', 'maxDate', 'switchMode', 'title'] as const
 const time = ['start', 'end', 'title'] as const
 const file = ['accept', 'maxSizeBytes', 'title'] as const
 const byAction = ['actionId'] as const
@@ -57,15 +57,15 @@ const selectionEntries = {
     checkbox: ['inline-control', 'control', 'Cell rightIcon + square Checkbox', 'boolean', 'change', 'S4', bound],
     'radio-group': ['popup-input', 'editor', 'Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons', 'scalar', 'confirm', 'S1', choices, prompt],
     'checkbox-group': ['popup-input', 'editor', 'Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons', 'scalar[]', 'confirm', 'S1', choices, prompt],
-    'action-sheet': ['popup-input', 'editor', 'Cell → ActionSheet', 'scalar', 'select', 'S1', choices, prompt],
+    'action-sheet': ['popup-input', 'editor', 'Cell → ActionSheet (immediate, no selection marker)', 'scalar', 'select', 'S1', choices, prompt],
     picker: ['popup-input', 'editor', 'Cell → Popup(bottom) + Picker', 'scalar[]', 'confirm', 'S1', [...bound, 'columns'], prompt],
     cascader: ['popup-input', 'editor', 'Cell → Cascader', 'scalar[]', 'confirm', 'S1', choices, prompt],
     'tree-select': ['popup-input', 'editor', 'Cell → Popup + TreeSelect + Buttons', 'scalar[]', 'confirm', 'S1', choices, prompt],
-    segmented: ['inline-control', 'control', 'Cell description + Segmented', 'scalar', 'change', 'S4', choices],
+    segmented: ['inline-control', 'control', 'Cell description + Segmented (legacy only)', 'scalar', 'change', 'S4', choices],
     slider: ['inline-control', 'control', 'Cell description + Slider; live note', 'number', 'drag-end', 'S4', bound, limits],
     'range-slider': ['inline-control', 'control', 'Cell description + Slider(range); live note', '[number, number]', 'drag-end', 'S4', bound, limits],
     rate: ['inline-control', 'control', 'Cell note + Rate', 'number', 'change', 'S4', bound, ['count', 'allowHalf']],
-    'color-picker': ['popup-input', 'editor', 'Cell → Popup + ColorPicker + Buttons', 'color string', 'confirm', 'S1', bound, [...prompt, 'swatchColors']],
+    'color-picker': ['popup-input', 'editor', 'Cell → Popup + ColorPicker(multiple) + Buttons', 'color string', 'confirm', 'S1', bound, [...prompt, 'swatchColors']],
     calendar: ['popup-input', 'editor', 'Cell → Calendar(single)', 'YYYY-MM-DD', 'confirm', 'S1', bound, dates],
     'date-range': ['popup-input', 'editor', 'Cell → Calendar(range)', 'DateRange', 'confirm', 'S1', bound, dates],
     'date-picker': ['popup-input', 'editor', 'Cell → Popup(bottom) + DateTimePicker(date)', 'YYYY-MM-DD', 'confirm', 'S1', bound, time],

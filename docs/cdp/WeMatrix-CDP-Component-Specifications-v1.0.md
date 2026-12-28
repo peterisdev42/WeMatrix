@@ -127,7 +127,7 @@
 
 保留。官方参考 [input](https://github.com/Tencent/tdesign-mobile-vue/blob/bac6d8fe1e401434279e20a3b624b702a11042ae/src/input/demos/base.vue) · [dialog](https://github.com/Tencent/tdesign-mobile-vue/blob/bac6d8fe1e401434279e20a3b624b702a11042ae/src/dialog/demos/input.vue)。原值类型 string，原提交点 confirm。
 
-- **组合**　摘要不展示密码或长度。Dialog 输入默认遮罩，显隐能力单独授权。
+- **组合**　摘要不展示密码或长度。Dialog 输入默认遮罩。可编辑字段允许揭示，显式禁止时移除眼睛。
 - **验证**　无权限时眼睛完全消失。切换显隐保留光标，关闭重开无旧明文。若原生强制显示眼睛，先复现再做最小适配。
 
 #### W12 · number · 人数上限
@@ -166,7 +166,7 @@
 
 收窄。官方参考 [radio](https://github.com/Tencent/tdesign-mobile-vue/blob/bac6d8fe1e401434279e20a3b624b702a11042ae/src/radio/demos/base.vue)。原值类型 scalar，原提交点 confirm。
 
-- **组合**　只用于需要同时比较说明的页内或弹层选项。普通单选改 ActionSheet。每个 RadioCell 一行，共卡。
+- **组合**　需要展示当前选项并在确认后保存时使用 RadioGroup。ActionSheet 用于即时生效的单项或命令。每个 RadioCell 一行，共卡。
 - **验证**　点行互斥，重复点当前项不清空。弹层取消还原，页内直接更新。独立页须右上确认。
 
 #### W17 · checkbox-group · 通知事件类型
@@ -208,7 +208,7 @@
 
 移出字段。官方参考 [segmented](https://github.com/Tencent/tdesign-mobile-vue/blob/bac6d8fe1e401434279e20a3b624b702a11042ae/src/segmented/demos/block.vue)。原值类型 scalar，原提交点 change。
 
-- **组合**　仅 Navbar 下方无标题 Card Cell 内切换视图。旧业务字段改 ActionSheet 或 Picker。
+- **组合**　只在 Navbar 下方的页面工具区切换视图，随后是可选 Search 和 Card List。旧业务字段仍可解析，新业务值按选择语义使用 RadioGroup、ActionSheet 或 Picker。
 - **验证**　切换刷新相应列表，无保存、无新历史。切回恢复必要状态，旧请求不能覆盖新页签。
 
 ### 数值与颜色
@@ -238,7 +238,7 @@
 
 保留。官方参考 [color-picker](https://github.com/Tencent/tdesign-mobile-vue/blob/bac6d8fe1e401434279e20a3b624b702a11042ae/src/color-picker/demos/use-popup.vue)。原值类型 color string，原提交点 confirm。
 
-- **组合**　入口色块配可读颜色值，底部弹层预览与确认，禁止只用色彩传意。
+- **组合**　入口色块配可读颜色值，底部呈现完整调色板与确认。固定色使用可选色块的 RadioGroup。
 - **验证**　改色取消回原值，确认合法格式。明暗模式中色块边界可辨，无效输入阻止提交。
 
 ### 日期时间
@@ -247,7 +247,7 @@
 
 保留。官方参考 [calendar](https://github.com/Tencent/tdesign-mobile-vue/blob/bac6d8fe1e401434279e20a3b624b702a11042ae/src/calendar/demos/base.vue)。原值类型 YYYY-MM-DD，原提交点 confirm。
 
-- **组合**　单日 Calendar，未选为空字符串，入口按本地日期显示。
+- **组合**　单日 Calendar，未选为空字符串。默认以原生月份导航浏览，入口按本地日期显示。
 - **验证**　最早、最晚、不可选日及空初值，取消不写。日期往返不因时区偏一天。
 
 #### W28 · date-range · 起止日期
@@ -434,7 +434,7 @@
 |---|---|---|---|
 | F01 · text | W09 | 左标题右 Input，含说明和无说明。不得再开编辑 Dialog | 粘贴长 URL，失焦缩略后重聚焦仍可编辑末尾。空串必填、超长、服务端重名均只在本字段报错 |
 | F02 · textarea | W10 | 单行摘要入口 → Sheet 内独立临时值，外层不嵌套 HTML form | 依次确认 B、编辑 C 后取消、外层提交，最终只收到 B。未打开 Sheet 时外层校验仍能定位入口 |
-| F03 · password | W11 | 直接遮罩输入，显隐能力默认关闭 | 同一表单两密码字段分别切换，光标稳定。两次不一致只在确认字段提示，退出清稿 |
+| F03 · password | W11 | 直接遮罩输入，默认提供可访问的显隐按钮，显式禁止时移除 | 同一表单两密码字段分别切换，光标稳定。两次不一致只在确认字段提示，退出清稿 |
 | F04 · number | W12 | 右侧数字输入，键盘类型跟随精度 | 测试空转必填错误，0 保留，非法值不可提交，最终 payload 为 number |
 | F05 · stepper | W13 | 右侧步进，初值来自表单 | 连续增减只改本地数字。输入未失焦就点保存仍提交最后合法值 |
 | F06 · switch | W14 | 右侧原生开关，只点开关 | 初始开与关、禁用、只读。提交过程中由外层 Button Loading，不给全部开关注入 loading |
@@ -462,7 +462,7 @@
 | 编号 | 组合与操作 | 通过条件 |
 |---|---|---|
 | P01 | 修改昵称 Dialog，有说明和无说明各一例。输入空值、修正、模拟拒绝、重试 | 一个可见标题，零重复 Label，输入有可读名称，错误只一处，失败保留稿值 |
-| P02 | 创建页横向 Input + 数字 + Switch + 右上创建 | 初始无错，操作后失焦校验，提交定位首错，修复即消失。有效提交 Button Loading，失败恢复可点击且不导航 |
+| P02 | 创建页横向 Input + 数字 + Switch + 右上创建 | 初始无错，输入变化防抖校验，失焦立即校验，提交定位首错，最新结果通过后清除。有效提交 Button Loading，失败恢复可点击且不导航 |
 | P03 | Sheet 编辑简介，普通页与 Form 各一例 | 普通页确认一次写入。表单仅外层保存才写。取消、遮罩、系统返回只丢当前副本 |
 | P04 | 顶部 Segmented + 独立 Search + 多个 List 块 | 查询隔离，延迟响应不串页，分页触底不重复，追加失败尾部重试。空列表、无结果和无权限有不同说明 |
 | P05 | 独立单选和多选页面，Navbar 确认 | RadioCell 或 CheckboxCell 整行选中。跨页筛选不丢已选。即使单选也不自动返回。取消零写入 |

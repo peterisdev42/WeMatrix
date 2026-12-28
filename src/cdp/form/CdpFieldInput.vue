@@ -1,8 +1,8 @@
 <template>
     <!-- TDesign 1.17.2 always inserts a pointer-only eye in password mode. -->
     <div v-keyboard-focus v-if="kind === 'password'" class="cdp-keyboard-focus cdp-field-input cdp-field-input--password" :class="{ 'cdp-field-input--dialog': dialog }">
-        <input :id="id" :name="name" :aria-label="label" :type="revealed && canReveal ? 'text' : 'password'" :value="value" :maxlength="maxLength" :placeholder="placeholder" :disabled="disabled" :readonly="readonly" :autofocus="autofocus" @input="passwordInput" @compositionend="passwordInput" />
-        <button v-if="canReveal" type="button" :aria-label="revealLabel ?? t('cdp.showPassword')" :aria-pressed="revealed" @click="revealed = !revealed">
+        <input :id="id" :name="name" :aria-label="label" :type="revealed && canReveal ? 'text' : 'password'" :value="value" :maxlength="maxLength" :placeholder="placeholder" :disabled="disabled" :readonly="readonly" :autofocus="autofocus" @input="passwordInput" @compositionend="passwordInput" @blur="emit('blur')" />
+        <button v-if="canReveal" type="button" :aria-label="revealed ? t('cdp.hidePassword') : revealLabel ?? t('cdp.showPassword')" :aria-pressed="revealed" @click="revealed = !revealed">
             <component :is="revealed ? icons['browse-off'] : icons.browse" aria-hidden="true" />
         </button>
     </div>
@@ -17,7 +17,7 @@ import { icons } from '@/icons'
 import { vKeyboardFocus } from '../components/keyboard-focus'
 import { t } from '@/i18n'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
     id?: string
     name?: string
     label: string
@@ -32,16 +32,21 @@ const props = defineProps<{
     revealLabel?: string
     autofocus?: boolean
     suffixIcon?: TdInputProps['suffixIcon']
-}>()
+}>(), { allowReveal: true })
 const emit = defineEmits<{ change: [value: string | number]; blur: [] }>()
 const revealed = ref(false)
-const canReveal = computed(() => !!props.allowReveal && !props.disabled && !props.readonly)
+const canReveal = computed(() => props.allowReveal !== false && !props.disabled && !props.readonly)
 watch(canReveal, (allowed) => {
     if (!allowed) revealed.value = false
 })
+let lastPasswordValue = String(props.value)
+watch(() => props.value, (value) => { lastPasswordValue = String(value) })
+
 function passwordInput(event: Event) {
     if (event instanceof InputEvent && (event.isComposing || event.inputType === 'insertCompositionText')) return
-    if (event.target instanceof HTMLInputElement) emit('change', event.target.value)
+    if (!(event.target instanceof HTMLInputElement) || event.target.value === lastPasswordValue) return
+    lastPasswordValue = event.target.value
+    emit('change', lastPasswordValue)
 }
 const native = ref<InstanceType<typeof Input>>()
 watchPostEffect(() => {

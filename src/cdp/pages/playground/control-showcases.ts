@@ -1,5 +1,5 @@
 import { ref, shallowRef } from 'vue'
-import { createFormFieldFixture, createFormFixture, fixtureOptions, type DateRange, type FormConfig, type FormFieldConfig, type FormFieldKind, type FormFieldValues, type ListBlock, type NavigationTarget, type PageAction, type Range, type Scalar, type TagValue, type TreeOption, type WidgetBinding, type WidgetConfig, type WidgetKind } from '@/cdp'
+import { createFormFieldFixture, createFormFixture, fixtureOptions, type DateRange, type FormConfig, type FormFieldConfig, type FormFieldKind, type FormFieldValues, type ListBlock, type NavigationTarget, type Option, type PageAction, type Range, type Scalar, type TagValue, type TreeOption, type WidgetBinding, type WidgetConfig, type WidgetKind } from '@/cdp'
 import { widgetFixture, type FixtureBehavior } from './widget-fixtures'
 import { requestOutcome } from './workflows/adapter'
 import { initialBio } from './workflows/text'
@@ -60,13 +60,30 @@ function bind<T>(initial: T, traits?: Pick<WidgetBinding<T>, 'readonly' | 'avail
     }
 }
 
+function requestBinding<T extends Scalar | readonly Scalar[]>(initial: T, context: ShowcaseContext, action: string, failFirst = false): WidgetBinding<T> {
+    const binding = bind(initial)
+    let attempts = 0
+    return {
+        read: binding.read,
+        async write(value, signal) {
+            const outcome = await requestOutcome(action, value, AbortSignal.any([signal, context.lifetime]), failFirst && attempts++ === 0 ? 'network' : 'ok', 500)
+            return outcome === 'ok' ? binding.write!(value, signal) : { ok: false, error: context.translate('Example write failed') }
+        },
+    }
+}
+
 const read = <T>(value: T) => ({ read: () => value })
 export const rejectedClipboardSample = 'cdp-clipboard-denied'
 const bounds = { min: 0, max: 100 }
 const calendarBounds = { minDate: new Date(2026, 11, 8), maxDate: new Date(2026, 11, 20) }
 const dateBounds = { start: '2026/12/08', end: '2026/12/20' }
 const datetimeBounds = { start: '2026/12/08 09:15', end: '2026/12/20 11:45' }
-const colorPresets = ['#0052d9', '#00a870', '#e34d59']
+const colorChoices = (message: ShowcaseContext['message']): Option[] => [
+    { id: 'blue', label: message('Blue'), value: '#0052d9', colorSwatch: '#0052d9' },
+    { id: 'green', label: message('Green'), value: '#00a870', colorSwatch: '#00a870' },
+    { id: 'red', label: message('Red'), value: '#e34d59', colorSwatch: '#e34d59' },
+]
+const hexColor = /^#[a-f0-9]{6}$/iu
 const textFiles = { accept: '.txt,text/plain', maxSizeBytes: 1024 }
 const imageFiles = { accept: 'image/*', maxSizeBytes: 100_000 }
 const avatar = { src: '/mock/sticker.png', fallback: 'A' }
@@ -229,9 +246,19 @@ export const widgetShowcases = {
         const label = message('Nickname')
         const validate = (value: string) => !value.trim() ? translate('Enter a nickname') : Array.from(value.trim()).length > 32 ? translate('Use at most 32 characters for the nickname.') : undefined
         return [
-            group('default', 'Default', [row('', { label }), row('with-editor-description', { label, editor: { description: message('Room members will see this nickname.'), validate } })]),
+            group('default', 'Default', [row('', { label })]),
+            group('editor-description', 'With editor description', [row('with-editor-description', { label, editor: { description: message('Room members will see this nickname.'), validate } })]),
             group('empty', 'Empty', [row('empty', { label }, { empty: true })]),
             group('validation', 'Validation', [row('validation', { label, editor: { validate } })]),
+            group('color-value', 'Hex color input', [row('color-value', {
+                label: message('Hex color'),
+                binding: bind('#0052d9'),
+                editor: {
+                    placeholder: '#0052d9',
+                    description: message('Enter a six-digit hex color.'),
+                    validate: (value) => hexColor.test(value) ? undefined : translate('Enter a six-digit hex color.'),
+                },
+            })]),
             group('disabled', 'Disabled', [row('disabled', { disabled: true })]),
             group('readonly', 'Read-only', [row('readonly', {}, { readonly: true })]),
             group('retry', 'Failure and retry', [row('retry', {
@@ -257,7 +284,7 @@ export const widgetShowcases = {
             group('readonly', 'Read-only', [row('readonly', {}, { readonly: true })]),
         ]
     }),
-    password: widget('password', 'Password', 'Uses a masked Dialog input with explicit permission to reveal the draft.', true, ({ group, row, translate }) => [group('reveal', 'Reveal permitted', [row('', { binding: bind('demo-password'), editor: { allowReveal: true } })]), group('concealed', 'Reveal prohibited', [row('concealed', { binding: bind('demo-password') })]), group('validation', 'Validation', [row('validation', { editor: { validate: (value) => (value.length < 6 ? translate('Enter at least six characters') : undefined) } })]), group('disabled', 'Disabled', [row('disabled', { binding: bind('demo-password'), editor: { allowReveal: true }, disabled: true })]), group('readonly', 'Read-only', [row('readonly', { binding: bind('demo-password', { readonly: true }), editor: { allowReveal: true } })])]),
+    password: widget('password', 'Password', 'Starts masked and lets users reveal the draft when permitted.', true, ({ group, row, translate }) => [group('reveal', 'Reveal permitted', [row('', { binding: bind('demo-password'), editor: { allowReveal: true } })]), group('concealed', 'Reveal prohibited', [row('concealed', { binding: bind('demo-password'), editor: { allowReveal: false } })]), group('validation', 'Validation', [row('validation', { editor: { validate: (value) => (value.length < 6 ? translate('Enter at least six characters') : undefined) } })]), group('disabled', 'Disabled', [row('disabled', { binding: bind('demo-password'), editor: { allowReveal: true }, disabled: true })]), group('readonly', 'Read-only', [row('readonly', { binding: bind('demo-password', { readonly: true }), editor: { allowReveal: true } })])]),
     number: widget('number', 'Number input', 'Validates numbers before committing the Dialog draft.', true, ({ group, row, message }) => [group('default', 'Default', [row()]), group('empty', 'Empty', [row('empty', { label: message('Empty number') }, { empty: true })]), group('validation', 'Bounds', [row('bounded', { min: 6, max: 10, binding: bind<number | null>(8), editor: { description: message('Enter a number from 6 to 10.') } })]), group('disabled', 'Disabled', [row('disabled', { disabled: true })]), group('readonly', 'Read-only', [row('readonly', {}, { readonly: true })])]),
     stepper: widget('stepper', 'Stepper', 'Changes a number with increment and decrement controls.', true, ({ group, row, message }) => [group('default', 'Default', [row()]), group('bounds', 'Boundary values', [row('minimum', { label: message('Minimum'), binding: bind(0) }), row('maximum', { label: message('Maximum'), binding: bind(10) })]), group('step', 'Step', [row('step', { step: 2, description: message('Each step changes the value by two.') })]), group('disabled', 'Disabled', [row('disabled', { disabled: true })])]),
     switch: widget('switch', 'Switch', 'Toggles a boolean value directly in the Cell.', true, ({ group, row, message, translate, lifetime }) => {
@@ -297,10 +324,12 @@ export const widgetShowcases = {
         ]
     }),
     checkbox: widget('checkbox', 'Checkbox', 'Toggles a boolean with a square Checkbox.', true, ({ group, row, message }) => [group('default', 'Default', [row('checked', { label: message('Notify other devices'), binding: bind(true) }), row('', { label: message('Include desktop sessions') })]), group('description', 'With description', [row('described', { label: message('Include mobile sessions'), description: message('Example description') })]), group('disabled', 'Disabled', [row('disabled', { binding: bind(true), disabled: true })]), group('readonly', 'Read-only', [row('readonly', {}, { readonly: true })])]),
-    'radio-group': widget('radio-group', 'Radio group', 'Chooses one circular option. Confirm saves the choice and Cancel restores it.', true, ({ group, row, message }) => [group('default', 'Default', [row()]), group('empty', 'Unselected', [row('unselected', { label: message('No radio option selected'), binding: bind<Scalar>('') })]), group('disabled', 'Disabled group', [row('disabled', { disabled: true })])]),
+    'radio-group': widget('radio-group', 'Radio group', 'Chooses one circular option. Confirm saves the choice and Cancel restores it.', true, ({ group, row, message }) => [group('default', 'Default', [row()]), group('empty', 'Unselected', [row('unselected', { label: message('No radio option selected'), binding: bind<Scalar>('') })]), group('colors', 'Limited colors', [row('colors', { label: message('Color presets'), options: colorChoices(message), binding: bind<Scalar>('#0052d9') })]), group('disabled', 'Disabled group', [row('disabled', { disabled: true })])]),
     'checkbox-group': widget('checkbox-group', 'Checkbox group', 'Stages multiple square Checkbox choices before confirmation.', true, ({ group, row, message }) => [group('default', 'Partial selection', [row()]), group('empty', 'Empty', [row('empty', {}, { empty: true })]), group('multiple', 'Multiple selection', [row('multiple', { label: message('Multiple choices'), binding: bind<Scalar[]>(['automatic', 'manual']) })]), group('disabled', 'Disabled group', [row('disabled', { disabled: true })])]),
-    'action-sheet': widget('action-sheet', 'Action sheet', 'Selecting a sheet option commits its value immediately.', true, ({ group, row }) => [group('default', 'Selection', [row()]), group('disabled', 'Disabled', [row('disabled', { disabled: true })])]),
-    picker: widget('picker', 'Wheel picker', 'Confirms a selection from one or more native wheel columns.', true, ({ group, row, message, translate }) => [
+    'action-sheet': widget('action-sheet', 'Action sheet', 'Selecting a sheet option commits its value immediately.', true, (demo) => [demo.group('default', 'Selection', [demo.row()]), demo.group('retry', 'Failure and retry', [demo.row('retry', { binding: requestBinding<Scalar>('automatic', demo, 'level', true) })]), demo.group('disabled', 'Disabled', [demo.row('disabled', { disabled: true })])]),
+    picker: widget('picker', 'Wheel picker', 'Confirms a selection from one or more native wheel columns.', true, (demo) => {
+        const { group, row, message, translate } = demo
+        return [
         group('default', 'Single column', [row()]),
         group('empty', 'Empty', [row('empty', { label: message('No picker option selected') }, { empty: true })]),
         group('multiple', 'Multiple columns', [
@@ -316,16 +345,30 @@ export const widgetShowcases = {
                 binding: bind<Scalar[]>(['automatic', 'high']),
             }),
         ]),
+        group('retry', 'Failure and retry', [row('retry', { binding: requestBinding<Scalar[]>(['automatic'], demo, 'interval', true) })]),
         group('disabled', 'Disabled', [row('disabled', { disabled: true })]),
-    ]),
+        ]
+    }),
     cascader: widget('cascader', 'Cascader', 'Chooses a path by browsing successive levels of options.', true, ({ group, row, message }) => [group('default', 'Selected path', [row('', { options: tree(message) })]), group('empty', 'Unselected', [row('empty', { options: tree(message) }, { empty: true })]), group('no-options', 'No choices available', [row('no-options', { options: [] }, { empty: true })]), group('disabled', 'Disabled', [row('disabled', { disabled: true })])]),
     'tree-select': widget('tree-select', 'Tree select', 'Selects and confirms a node in a tree.', true, ({ group, row, message }) => [group('default', 'Selected path', [row('', { options: tree(message) })]), group('empty', 'Unselected', [row('empty', { options: tree(message) }, { empty: true })]), group('no-options', 'No choices available', [row('no-options', { options: [] }, { empty: true })]), group('disabled', 'Disabled', [row('disabled', { disabled: true })])]),
     segmented: widget('segmented', 'Segmented control', 'Selects one value directly within the row.', true, ({ group, row }) => [group('default', 'Default', [row()]), group('disabled', 'Disabled', [row('disabled', { disabled: true })])]),
-    slider: widget('slider', 'Slider', 'Shows the live value while dragging and commits on release.', true, ({ group, row, message }) => [group('default', 'Default', [row()]), group('bounds', 'Boundary values', [row('minimum', { ...bounds, label: message('Minimum'), binding: bind(0) }), row('maximum', { ...bounds, label: message('Maximum'), binding: bind(100) })]), group('step', 'Step', [row('step', { ...bounds, step: 10 })]), group('disabled', 'Disabled', [row('disabled', { disabled: true })])]),
-    'range-slider': widget('range-slider', 'Range slider', 'Moves either endpoint and shows their ordered values while dragging.', true, ({ group, row }) => [group('default', 'Default', [row()]), group('bounds', 'Boundary values', [row('bounds', { ...bounds, binding: bind<Range>([0, 100]) })]), group('step', 'Step', [row('step', { ...bounds, step: 10 })]), group('disabled', 'Disabled', [row('disabled', { disabled: true })])]),
-    rate: widget('rate', 'Rating', 'Displays the selected rating as stars in the Cell note area.', true, ({ group, row, message }) => [group('default', 'Default', [row()]), group('empty', 'Empty', [row('empty', { label: message('No stars'), binding: bind(0) })]), group('half', 'Half steps', [row('half', { label: message('Half-star rating'), allowHalf: true, count: 4, binding: bind(2.5) })]), group('maximum', 'Maximum', [row('full', { label: message('Full rating'), binding: bind(5) })]), group('disabled', 'Disabled', [row('disabled', { disabled: true })])]),
-    'color-picker': widget('color-picker', 'Color picker', 'Chooses a custom color or a preset, then confirms the swatch.', true, ({ group, row, message }) => [group('custom', 'Custom color', [row('', { swatchColors: null })]), group('presets', 'Presets', [row('swatches', { label: message('Color presets'), swatchColors: colorPresets })]), group('disabled', 'Disabled', [row('disabled', { disabled: true })])]),
-    calendar: widget('calendar', 'Calendar', 'Selects one day in the native Calendar.', true, ({ group, row, message }) => [group('default', 'Selected date', [row()]), group('empty', 'Empty', [row('empty', { label: message('No date selected'), binding: bind('') })]), group('bounds', 'Date bounds', [row('bounds', calendarBounds)]), group('readonly', 'Read-only', [row('readonly', {}, { readonly: true })])]),
+    slider: widget('slider', 'Slider', 'Shows the live value while dragging and commits on release.', true, (demo) => [
+        demo.group('default', 'Default', [demo.row()]),
+        demo.group('bounds', 'Boundary values', [demo.row('minimum', { ...bounds, label: demo.message('Minimum'), binding: bind(0) }), demo.row('maximum', { ...bounds, label: demo.message('Maximum'), binding: bind(100) })]),
+        demo.group('step', 'Step', [demo.row('step', { ...bounds, step: 10 })]),
+        demo.group('retry', 'Failure and retry', [demo.row('retry', { binding: requestBinding<number>(20, demo, 'volume', true) })]),
+        demo.group('disabled', 'Disabled', [demo.row('disabled', { disabled: true })]),
+    ]),
+    'range-slider': widget('range-slider', 'Range slider', 'Moves either endpoint and shows their ordered values while dragging.', true, (demo) => [
+        demo.group('default', 'Default', [demo.row()]),
+        demo.group('bounds', 'Boundary values', [demo.row('bounds', { ...bounds, binding: bind<Range>([0, 100]) })]),
+        demo.group('step', 'Step', [demo.row('step', { ...bounds, step: 10 })]),
+        demo.group('retry', 'Failure and retry', [demo.row('retry', { binding: requestBinding<Range>([10, 90], demo, 'range', true) })]),
+        demo.group('disabled', 'Disabled', [demo.row('disabled', { disabled: true })]),
+    ]),
+    rate: widget('rate', 'Rating', 'Displays the selected rating as stars in the Cell note area.', true, ({ group, row, message }) => [group('default', 'Default', [row()]), group('empty', 'Empty', [row('empty', { label: message('No stars'), binding: bind(0) })]), group('half', 'Half steps', [row('half', { label: message('Half-star rating'), allowHalf: true, binding: bind(2.5) })]), group('maximum', 'Maximum', [row('full', { label: message('Full rating'), binding: bind(5) })]), group('disabled', 'Disabled', [row('disabled', { disabled: true })])]),
+    'color-picker': widget('color-picker', 'Color picker', 'Chooses a custom color or a preset, then confirms the swatch.', true, ({ group, row }) => [group('custom', 'Custom color', [row('', { swatchColors: null })]), group('presets', 'With system presets', [row('swatches')]), group('disabled', 'Disabled', [row('disabled', { disabled: true })])]),
+    calendar: widget('calendar', 'Calendar', 'Selects one day in the native Calendar.', true, ({ group, row, message }) => [group('default', 'Selected date', [row()]), group('across-years', 'Across years', [row('across-years', { switchMode: 'year-month', minDate: new Date(2025, 0, 1), maxDate: new Date(2027, 11, 31) })]), group('empty', 'Empty', [row('empty', { label: message('No date selected'), binding: bind('') })]), group('bounds', 'Date bounds', [row('bounds', calendarBounds)]), group('readonly', 'Read-only', [row('readonly', {}, { readonly: true })])]),
     'date-range': widget('date-range', 'Date range', 'Selects the start and end in one native Calendar.', true, ({ group, row, message }) => [group('default', 'Selected range', [row()]), group('empty', 'Empty', [row('empty', { label: message('No date range selected'), binding: bind<DateRange>({ start: '', end: '' }) })]), group('bounds', 'Date bounds', [row('bounds', calendarBounds)]), group('disabled', 'Disabled', [row('disabled', { disabled: true })])]),
     'date-picker': widget('date-picker', 'Date picker', 'Selects a date with a wheel picker.', true, ({ group, row }) => [group('default', 'Default', [row()]), group('bounds', 'Date bounds', [row('bounds', dateBounds)]), group('disabled', 'Disabled', [row('disabled', { disabled: true })])]),
     'time-picker': widget('time-picker', 'Time picker', 'Selects an hour and minute with a wheel picker.', true, ({ group, row }) => [group('default', 'Default', [row()]), group('bounds', 'Time bounds', [row('bounds', { start: '09:15', end: '11:45' })]), group('disabled', 'Disabled', [row('disabled', { disabled: true })])]),
@@ -476,7 +519,16 @@ const readonly = { id: 'readonly', title: 'Read-only', field: { readonly: true }
 const required = (message: string) => [{ required: true, message }]
 
 export const fieldShowcases = {
-    text: field('text', 'Text input', 'Edits a Form draft and validates it on save.', ({ translate }) => [ordinary, { id: 'validation', title: 'Required value', value: '', field: { rules: required(translate('Enter a name')), maxLength: 16 } }, disabled, readonly]),
+    text: field('text', 'Text input', 'Edits a Form draft and validates it on save.', ({ message, translate }) => [
+        ordinary,
+        { id: 'validation', title: 'Required value', value: '', field: { rules: required(translate('Enter a name')), maxLength: 16 } },
+        { id: 'color-value', title: 'Hex color input', value: '#0052d9', field: {
+            label: message('Hex color'),
+            placeholder: '#0052d9',
+            rules: [{ pattern: hexColor, message: translate('Enter a six-digit hex color.') }],
+        } },
+        disabled, readonly,
+    ]),
     textarea: field('textarea', 'Textarea', 'Applies the bottom sheet draft to the Form before saving.', (demo) => {
         const submit = editorRetry(demo, 'room-profile')
         return [
@@ -493,7 +545,7 @@ export const fieldShowcases = {
     }),
     password: field('password', 'Password', 'Edits a masked Form draft with optional permission to reveal it.', ({ translate }) => [
         { id: 'reveal', title: 'Reveal permitted', value: 'demo-password', field: { allowReveal: true } },
-        { id: 'concealed', title: 'Reveal prohibited', value: 'demo-password' },
+        { id: 'concealed', title: 'Reveal prohibited', value: 'demo-password', field: { allowReveal: false } },
         { id: 'validation', title: 'Required value', value: '', field: { rules: required(translate('Enter a password')) } },
         { ...disabled, value: 'demo-password', field: { disabled: true, allowReveal: true } },
         { ...readonly, value: 'demo-password', field: { readonly: true, allowReveal: true } },
@@ -502,7 +554,7 @@ export const fieldShowcases = {
     stepper: field('stepper', 'Stepper', 'Changes the numeric Form draft in fixed increments.', () => [ordinary, { id: 'bounds', title: 'Boundary values', value: 0, field: { min: 0, max: 10, step: 2 } }, disabled]),
     switch: field('switch', 'Switch', 'Toggles a boolean in the local Form draft.', () => [ordinary, { id: 'off', title: 'Off', value: false }, disabled, readonly]),
     checkbox: field('checkbox', 'Checkbox', 'Adds or removes a boolean choice from the Form draft.', () => [ordinary, { id: 'checked', title: 'Notify other devices', value: true }, disabled, readonly]),
-    'radio-group': field('radio-group', 'Radio group', 'Selects one option in the Form draft.', () => [ordinary, { id: 'empty', title: 'Unselected', value: '' }, disabled]),
+    'radio-group': field('radio-group', 'Radio group', 'Selects one option in the Form draft.', ({ message }) => [ordinary, { id: 'empty', title: 'Unselected', value: '' }, { id: 'colors', title: 'Limited colors', value: '#0052d9', field: { options: colorChoices(message) } }, disabled]),
     'checkbox-group': field('checkbox-group', 'Checkbox group', 'Selects multiple options in the Form draft.', () => [ordinary, { id: 'empty', title: 'Empty', value: [] }, { id: 'multiple', title: 'Multiple selection', value: ['automatic', 'manual'] }, disabled]),
     picker: field('picker', 'Wheel picker', 'Confirms wheel selections into the Form draft.', ({ translate, message }) => [
         ordinary,
@@ -530,7 +582,7 @@ export const fieldShowcases = {
     'date-picker': field('date-picker', 'Date picker', 'Stages a wheel-selected date before Form submission.', () => [ordinary, { id: 'bounds', title: 'Date bounds', field: dateBounds }, disabled]),
     'time-picker': field('time-picker', 'Time picker', 'Stages a wheel-selected time before Form submission.', () => [ordinary, { id: 'bounds', title: 'Time bounds', field: { start: '09:15', end: '11:45' } }, disabled]),
     'datetime-picker': field('datetime-picker', 'Date and time picker', 'Stages a date and time together before Form submission.', () => [ordinary, { id: 'bounds', title: 'Date and time bounds', field: datetimeBounds }, disabled]),
-    'color-picker': field('color-picker', 'Color picker', 'Confirms a color into the Form draft.', () => [{ id: 'custom', title: 'Custom color', field: { swatchColors: null } }, { id: 'presets', title: 'Presets', field: { swatchColors: colorPresets } }, disabled]),
+    'color-picker': field('color-picker', 'Color picker', 'Confirms a color into the Form draft.', () => [{ id: 'custom', title: 'Custom color', field: { swatchColors: null } }, { id: 'presets', title: 'With system presets' }, disabled]),
     slider: field('slider', 'Slider', 'Shows a live preview and updates the Form draft on release.', () => [ordinary, { id: 'min', title: 'Minimum', value: 0, field: bounds }, { id: 'max', title: 'Maximum', value: 100, field: bounds }, { id: 'step', title: 'Step', field: { ...bounds, step: 10 } }, disabled]),
     'range-slider': field('range-slider', 'Range slider', 'Keeps ordered endpoints in the Form draft.', () => [ordinary, { id: 'bounds', title: 'Boundary values', value: [0, 100], field: bounds }, { id: 'step', title: 'Step', field: { ...bounds, step: 10 } }, disabled]),
     rate: field('rate', 'Rating', 'Stages a star rating in the Form draft.', () => [ordinary, { id: 'empty', title: 'Empty', value: 0 }, { id: 'half', title: 'Half steps', value: 2.5, field: { allowHalf: true } }, { id: 'max', title: 'Maximum', value: 5 }, disabled]),

@@ -5,7 +5,7 @@ type FieldEntry = readonly [control: string, value: string, required?: readonly 
 const text = ['placeholder', 'maxLength'] as const
 const numeric = ['min', 'max', 'step'] as const
 const choices = ['options'] as const
-const calendar = ['minDate', 'maxDate'] as const
+const calendar = ['minDate', 'maxDate', 'switchMode'] as const
 const time = ['start', 'end'] as const
 const definitions = {
     text: ['form-input', 'Cell + Input', 'string', [], text],
@@ -29,7 +29,7 @@ const definitions = {
     slider: ['inline-control', 'Cell description + Slider; live note', 'number', [], numeric],
     'range-slider': ['inline-control', 'Cell description + Slider(range); live note', '[number, number]', [], numeric],
     rate: ['inline-control', 'Cell note + Rate', 'number', [], ['count', 'allowHalf']],
-    segmented: ['inline-control', 'Cell description + Segmented', 'scalar', choices],
+    segmented: ['inline-control', 'Cell description + Segmented (legacy only)', 'scalar', choices],
     upload: ['file-media', 'Cell + Upload(autoUpload=false)', 'File[]', [], ['accept', 'maxFiles', 'maxSizeBytes']],
     readonly: ['display', 'Cell + note', 'string'],
 } as const satisfies Record<FormFieldKind, readonly [CompositionPattern, ...FieldEntry]>

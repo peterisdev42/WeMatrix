@@ -115,7 +115,7 @@ export function formBlocks(scenario: string, config: PageConfig, context: DemoCo
                         initial: { allowed: 'sample-only', concealed: 'sample-only' },
                         fields: [
                             { kind: 'password', name: 'allowed', label: message('Password'), allowReveal: true },
-                            { kind: 'password', name: 'concealed', label: message('Password without reveal') },
+                            { kind: 'password', name: 'concealed', label: message('Password without reveal'), allowReveal: false },
                         ],
                     }),
                     'Password',

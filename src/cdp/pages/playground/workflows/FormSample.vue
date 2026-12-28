@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { h, reactive, ref, useTemplateRef } from 'vue'
+import { computed, h, reactive, ref, useTemplateRef } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { useNavigation } from '@/router/navigation'
+import WorkflowPageTransition from './WorkflowPageTransition.vue'
 import { Toast, type FormInstanceFunctions } from 'tdesign-mobile-vue'
 import DiscardDialog from './DiscardDialog.vue'
 import { CdpAccessibleDialog, CdpSwitchControl } from '@/cdp'
@@ -27,6 +29,8 @@ const { layer, open, close } = useLayer(() => pending.value)
 const route = useRoute()
 const router = useRouter()
 const created = ref('')
+const resultPage = computed(() => route.query.room === 'created' ? created.value : '')
+const navigation = useNavigation()
 let networkFailure = true
 const { asking, discard } = useDraftLeave(
     () => !created.value && JSON.stringify(initial) !== JSON.stringify(draft),
@@ -43,7 +47,8 @@ const backToDirectory = useWorkflowBack()
 function back() {
     if (layer.value) return close()
     if (pending.value) return
-    backToDirectory()
+    if (resultPage.value) navigation.backToParent({ query: { ...route.query, room: undefined } })
+    else backToDirectory()
 }
 
 function confirmInterval(value: string) {
@@ -52,7 +57,7 @@ function confirmInterval(value: string) {
 }
 
 async function submit() {
-    if (pending.value || created.value || layer.value || asking.value || nicknameInput.value?.composing()) return
+    if (pending.value || resultPage.value || layer.value || asking.value || nicknameInput.value?.composing() || limitInput.value?.composing()) return
     const nameValid = nickname.validate()
     const limitValid = limit.validate()
     if (!nameValid || !limitValid) {
@@ -76,16 +81,17 @@ async function submit() {
     } else if (result === 'ok') {
         created.value = payload.nickname
         record('create.navigate', payload.nickname)
-        await router.replace({ path: route.path, query: { ...route.query, room: 'created' } })
+        await router.push({ path: route.path, query: { ...route.query, room: 'created' } })
     }
 }
 </script>
 
 <template>
-    <main class="reference-page">
-        <CdpNavbarView :inert="Boolean(layer) || asking" :title="created || sampleTitles[4]!" :short-title="created ? undefined : t('创建房间', 'Room')" :action="created ? undefined : labels.create" :busy="pending" :back="back" @action="submit" />
+    <WorkflowPageTransition>
+    <main :key="resultPage ? 'result' : 'form'" class="reference-page">
+        <CdpNavbarView :inert="Boolean(layer) || asking" :title="resultPage || sampleTitles[4]!" :short-title="resultPage ? undefined : t('创建房间', 'Room')" :action="resultPage ? undefined : labels.create" :busy="pending" :back="back" @action="submit" />
         <t-list class="reference-list" :inert="Boolean(layer) || asking">
-            <t-cell-group v-if="created" theme="card">
+            <t-cell-group v-if="resultPage" theme="card">
                 <t-cell :title="t('房间已创建', 'Room created')" />
             </t-cell-group>
             <t-form class="cdp-form-surface" v-else ref="form" :data="draft" :label-width="0" show-error-message @submit="submit">
@@ -107,4 +113,5 @@ async function submit() {
         <CdpAccessibleDialog :visible="layer === 'business'" @confirm="close()" @cancel="close()" :title="t('暂时无法创建房间', 'Room creation unavailable')" :content="t('当前空间已达到房间数量上限。请联系空间管理员释放名额后再试。', 'This space has reached its room limit. Ask a space admin to free a slot before trying again.')" :confirm-btn="labels.confirm" />
         <DiscardDialog v-model="asking" @discard="discard" />
     </main>
+    </WorkflowPageTransition>
 </template>

@@ -3,7 +3,7 @@
     <CdpSwitchControl v-else-if="config.kind === 'switch'" :value="props.value === true" :disabled="disabled && !pending" :busy="pending" :label="label" @change="change" />
     <Checkbox v-else-if="config.kind === 'checkbox'" icon="rectangle" :checked="props.value === true" :disabled :aria-label="label" role="checkbox" :tabindex="disabled ? -1 : 0" :aria-disabled="disabled" :aria-checked="props.value === true" @keydown="toggle" @change="change" />
     <Segmented v-else-if="config.kind === 'segmented'" block :options="optionsNative" :value="encoded" :disabled :aria-label="label" :tabindex="disabled ? -1 : 0" @keydown="segmentKey" @change="choice($event.value)" />
-    <Rate v-else-if="config.kind === 'rate'" class="cdp-rate" placement="" :gap="config.allowHalf ? 0 : undefined" :value="ratePreview ?? value" :count="config.count" :allow-half="config.allowHalf" :disabled :aria-label="label" role="slider" :aria-valuenow="ratePreview ?? value" :aria-valuemin="0" :aria-valuemax="config.count ?? 5" :tabindex="disabled ? -1 : 0" @keydown="rateKey" @touchstart.capture="startRate" @touchmove.capture="moveRate" @touchend="endRate" @touchcancel="cancelRate" @change="rateChange" />
+    <Rate v-else-if="config.kind === 'rate'" class="cdp-rate" placement="" :gap="rateGap" :value="ratePreview ?? value" :count="config.count" :allow-half="config.allowHalf" :disabled :aria-label="label" role="slider" :aria-valuenow="ratePreview ?? value" :aria-valuemin="0" :aria-valuemax="config.count ?? 5" :tabindex="disabled ? -1 : 0" @keydown="rateKey" @click.capture="alignRatePointer" @touchstart.capture="startRate" @touchmove.capture="moveRate" @touchend="endRate" @touchcancel="cancelRate" @change="rateChange" />
     <CdpSliderTrack v-else :label="label" :value="sliderValue" :disabled="disabled && !pending" :busy="pending" v-bind="numeric" indexed-endpoints @preview="emit('preview', $event)" @commit="commitSlider" />
 </template>
 
@@ -88,7 +88,15 @@ function rateKey(event: KeyboardEvent) {
     change(next)
 }
 
+const rateGap = 8
 const ratePreview = shallowRef<number>()
+
+function alignRatePointer(point: MouseEvent | Touch) {
+    if (props.disabled || props.config.kind !== 'rate' || !props.config.allowHalf) return
+    // Rate 1.17.2 adds the entire gap before dividing by the star stride.
+    // Center that allowance so its half-step boundary crosses the visible midpoint.
+    Object.defineProperty(point, 'pageX', { configurable: true, value: point.pageX - rateGap / 2 })
+}
 let rateStart: { x: number; y: number; direction?: 'x' | 'y' } | undefined
 
 function startRate(event: TouchEvent) {
@@ -103,6 +111,7 @@ function moveRate(event: TouchEvent) {
     const y = Math.abs(touch.clientY - rateStart.y)
     if (!rateStart.direction && Math.max(x, y) >= 5) rateStart.direction = x >= y ? 'x' : 'y'
     if (rateStart.direction !== 'x') event.stopPropagation()
+    else alignRatePointer(touch)
 }
 
 function rateChange(next: number) {

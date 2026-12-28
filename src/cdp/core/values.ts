@@ -9,10 +9,10 @@ export type DateRange = { start: string; end: string }
 
 export type Caption = { label: LocalText; labelKey?: never } | { label?: never; labelKey: string }
 
-export type Option = { id: string; label: LocalText; value: Scalar; disabled?: ValueSource<boolean> }
+export type Option = { id: string; label: LocalText; value: Scalar; disabled?: ValueSource<boolean>; colorSwatch?: string }
 export type TreeOption = Option & { children?: readonly TreeOption[] }
 export type NumericLimits = { min?: number; max?: number; step?: number }
-export type CalendarLimits = { minDate?: Date; maxDate?: Date }
+export type CalendarLimits = { minDate?: Date; maxDate?: Date; switchMode?: 'month' | 'year-month' | 'none' }
 export type FileLimits = { accept?: string; maxFiles?: number; maxSizeBytes?: number }
 
 export type WriteResult = { ok: true } | { ok: false; error: string }

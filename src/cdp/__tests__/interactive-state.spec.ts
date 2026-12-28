@@ -1,3 +1,4 @@
+import { canSelect } from '../widget/choices'
 import { widgetFixture } from '../pages/playground/widget-fixtures'
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { computed, effectScope, ref, shallowRef } from 'vue'
@@ -55,7 +56,7 @@ it.each(unavailableKinds)('marks $kind unavailable and prevents pointer and keyb
         await flushPromises()
         const cell = wrapper.get('[data-testid="cdp-' + kind + '"] .t-cell')
         expect(cell.attributes('aria-disabled')).toBe('true')
-        expect(cell.text()).toMatch(/unavailable/i)
+        expect(cell.text()).toMatch(kind === 'action-menu' ? /noOptions/i : /unavailable/i)
         for (const target of [cell, ...cell.findAll('button, input, [tabindex]')]) {
             await target.trigger('click')
             await target.trigger('keydown', { key: 'Enter' })
@@ -322,7 +323,8 @@ function verifyReadonlyInput(attribute: string | undefined) {
 }
 
 function verifyNativeLock(item: VueWrapper<{ $props: { field: FormFieldConfig } }>, locked: boolean) {
-    const { kind } = item.vm.$props.field
+    const { field } = item.vm.$props
+    const { kind } = field
     if (kind === 'readonly') return
     const selectors = {
         text: 'input[name]',
@@ -341,7 +343,7 @@ function verifyNativeLock(item: VueWrapper<{ $props: { field: FormFieldConfig } 
     const targets = item.findAll(selector)
     expect(targets.length).toBeGreaterThan(0)
     const isLocked = (target: (typeof targets)[number]) => target.attributes('aria-disabled') === 'true' || target.attributes('tabindex') === '-1' || target.attributes('disabled') !== undefined || target.classes().some((name) => name.endsWith('--disabled')) || target.find('[disabled]').exists()
-    expect({ kind, matches: locked ? targets.every(isLocked) : targets.some((target) => !isLocked(target)) }).toEqual({ kind, matches: true })
+    expect({ kind, matches: locked || !canSelect(field) ? targets.every(isLocked) : targets.some((target) => !isLocked(target)) }).toEqual({ kind, matches: true })
 }
 
 it.each(['fields-input', 'fields-direct', 'fields-selectors', 'fields-file'])('drives actual disabled and readonly props across native FormItems in %s', async (group) => {

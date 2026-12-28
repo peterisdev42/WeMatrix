@@ -148,7 +148,7 @@ function cycleFocus(event: KeyboardEvent) {
     gap: var(--td-spacer, 8px);
     min-height: 0;
     overflow: auto;
-    background: var(--td-bg-color-page);
-    padding: 16px 16px max(16px, var(--app-popup-safe-bottom, env(safe-area-inset-bottom, 0px)));
+    background: var(--td-bg-color-container);
+    padding-block-end: var(--app-popup-safe-bottom, env(safe-area-inset-bottom, 0px));
 }
 </style>

@@ -1,0 +1,83 @@
+{
+  "test": "R2-09 and R2-10 use the shared top toolbar and the same star geometry for 0, 2.5 and 5",
+  "barRect": {
+    "x": 16,
+    "y": 64,
+    "width": 358,
+    "height": 32
+  },
+  "cardRect": {
+    "x": 16,
+    "y": 197,
+    "width": 358,
+    "height": 112
+  },
+  "measurements": [
+    [
+      {
+        "x": 206,
+        "width": 24
+      },
+      {
+        "x": 238,
+        "width": 24
+      },
+      {
+        "x": 270,
+        "width": 24
+      },
+      {
+        "x": 302,
+        "width": 24
+      },
+      {
+        "x": 334,
+        "width": 24
+      }
+    ],
+    [
+      {
+        "x": 206,
+        "width": 24
+      },
+      {
+        "x": 238,
+        "width": 24
+      },
+      {
+        "x": 270,
+        "width": 24
+      },
+      {
+        "x": 302,
+        "width": 24
+      },
+      {
+        "x": 334,
+        "width": 24
+      }
+    ],
+    [
+      {
+        "x": 206,
+        "width": 24
+      },
+      {
+        "x": 238,
+        "width": 24
+      },
+      {
+        "x": 270,
+        "width": 24
+      },
+      {
+        "x": 302,
+        "width": 24
+      },
+      {
+        "x": 334,
+        "width": 24
+      }
+    ]
+  ]
+}

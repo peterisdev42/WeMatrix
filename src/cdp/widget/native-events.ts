@@ -1,5 +1,5 @@
 const pickerOption = '.t-picker-item__item:not(.t-picker-item__item--disabled)'
-const nativeButtons = [pickerOption, '.t-picker__confirm', '.t-picker__cancel', '.t-cascader__step', '.t-calendar__dates-item:not(.t-calendar__dates-item--disabled)', '.t-tree-select__item:not(.t-tree-select__item--disabled)', '.t-tree-select .t-side-bar-item:not(.t-side-bar-item--disabled)', '.t-color-picker__swatches-item', '.t-upload__item--add', '.t-upload__delete-btn'].join(', ')
+const nativeButtons = [pickerOption, '.t-picker__confirm', '.t-picker__cancel', '.t-cascader__step', '.t-calendar__dates-item:not(.t-calendar__dates-item--disabled)', '.t-calendar-header__icon:not(.t-calendar-header__icon--disabled)', '.t-tree-select__item:not(.t-tree-select__item--disabled)', '.t-tree-select .t-side-bar-item:not(.t-side-bar-item--disabled)', '.t-color-picker__swatches-item', '.t-upload__item--add', '.t-upload__delete-btn'].join(', ')
 
 const choiceInput = '.t-radio__original'
 const groupCheckbox = '.t-checkbox-group .t-checkbox'
@@ -49,6 +49,12 @@ export function enhanceNativeButtons(panel: Element) {
         } else {
             day.removeAttribute('aria-disabled')
         }
+    }
+    for (const button of panel.querySelectorAll<HTMLElement>('.t-calendar-header__icon')) {
+        const disabled = button.classList.contains('t-calendar-header__icon--disabled')
+        button.setAttribute('role', 'button')
+        button.setAttribute('aria-disabled', String(disabled))
+        button.tabIndex = disabled ? -1 : 0
     }
     for (const element of panel.querySelectorAll<HTMLElement>(nativeButtons)) {
         const text = element.textContent?.trim() || element.querySelector<HTMLElement>('.t-color-picker__swatches-inner')?.style.backgroundColor

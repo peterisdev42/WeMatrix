@@ -186,9 +186,16 @@ export function playgroundLocation(section = '', id = '') {
     return { name: 'widget-gallery', query: { ...(section ? { section } : {}), ...(id ? { scenario: id } : {}) } }
 }
 
-export function canonicalPlaygroundRoute(section: string, id: string): PlaygroundRoute {
+export function canonicalPlaygroundRoute(section: string, id: string, child?: { choose?: string; edit?: string }): PlaygroundRoute {
     switch (section) {
         case 'workflow':
+            if (id === 'volume-preset') return route('control', 'slider')
+            if (id === 'notification-settings') return route('control', 'switch')
+            if (id === 'alert-preferences') return route('control', 'picker')
+            if (id === 'choose-recipients') {
+                if (child?.edit === 'devices') return route('field', 'checkbox')
+                return route('workflow', child?.choose === 'single' ? 'single-selection' : 'multiple-selection')
+            }
             if (id === 'edit-nickname') return route('control', 'text')
             if (id === 'edit-description') return route('control', 'textarea')
             return findWorkflow(id) ? route(section, id) : route()

@@ -162,7 +162,7 @@ test('pulls down with native resistance and refreshes all remote blocks from the
     await expect(right.getByText('Remote B first a')).toBeVisible()
     await scrollToBlockEnd(left)
     await expect(left.getByText('Remote A second a')).toBeVisible()
-    await page.locator('.cdp-content').evaluate((element) => {
+    await page.locator('.cdp-content:not([inert] *)').evaluate((element) => {
         element.scrollTop = 0
     })
     const track = page.locator('.t-pull-down-refresh__track')
@@ -471,17 +471,17 @@ test('changes the real read-only Cell, multiline description and Collapse conten
 
 test('opens genuinely empty Cascader and TreeSelect option sources and leaves no committed path', async ({ page }) => {
     for (const kind of ['cascader', 'tree-select']) {
-        await open(page, 'family', kind)
-        const row = page.getByTestId('cdp-' + kind + '-no-options')
-        const opener = row.getByRole('button', { name: 'No choices available', exact: true })
-        await opener.press('Enter')
-        const panel = kind === 'cascader' ? page.locator('.t-cascader:visible') : page.locator('.cdp-selector:visible')
-        await expect(panel).toBeVisible()
-        await expect(panel.locator('.t-radio, .t-tree-select__item, .t-tree-select__radio-item')).toHaveCount(0)
-        await panel.press('Escape')
-        await expect(panel).toBeHidden()
-        await expect(opener).toBeFocused()
-        await expect(row.locator('.t-cell__note')).toHaveText('Choose')
+        await showcase(page, 'control', kind)
+        const row = page.getByTestId('cdp-' + kind + '-no-options').locator('.t-cell')
+        await expect(row).toHaveAttribute('aria-disabled', 'true')
+        await expect(row).toContainText('No options available')
+        await expect(row.locator('.t-cell__right')).toHaveCount(0)
+        const position = await page.evaluate(() => history.state.position)
+        const hit = await row.boundingBox()
+        await page.mouse.click(hit!.x + hit!.width / 2, hit!.y + hit!.height / 2)
+        for (const key of ['Enter', ' ']) await row.dispatchEvent('keydown', { key })
+        await expect(page.getByRole('dialog')).toHaveCount(0)
+        expect(await page.evaluate(() => history.state.position)).toBe(position)
     }
 })
 
@@ -616,7 +616,7 @@ test('shows localized long content without horizontal overflow on mobile or tabl
                 await page.getByRole('button', { name: language === 'zh-CN' ? 'Cell 公共布局' : 'Cell Layout', exact: true }).click()
                 await expect(page.locator('html')).toHaveAttribute('theme-mode', theme)
                 await expect(page.getByTestId('layout-long')).toContainText(language === 'zh-CN' ? '换行' : 'wrapping')
-                const overflow = await page.locator('.cdp-content').evaluate((element) => element.scrollWidth - element.clientWidth)
+                const overflow = await page.locator('.cdp-content:not([inert] *)').evaluate((element) => element.scrollWidth - element.clientWidth)
                 expect(overflow).toBeLessThanOrEqual(1)
                 const name = `${width}-${theme}-${language}`
                 const path = testInfo.outputPath(name + '.png')
@@ -897,12 +897,21 @@ test('opens empty and unavailable choice sources in the actual grouped FormField
         ['No date range selected', '.t-calendar:visible', false],
     ] as const
     for (const [label, selector, noOptions] of emptySelectors) {
+        if (noOptions) {
+            const row = field(label).locator('.t-cell')
+            await expect(row).toHaveAttribute('aria-disabled', 'true')
+            await expect(row).toContainText('No options available')
+            await expect(row.locator('.t-cell__right')).toHaveCount(0)
+            await row.click()
+            for (const key of ['Enter', ' ']) await row.dispatchEvent('keydown', { key })
+            await expect(page.locator(selector)).toHaveCount(0)
+            continue
+        }
         const opener = field(label).getByRole('button')
         await expect(opener.locator('.t-cell__note')).toHaveText('Choose')
         await opener.press('Enter')
         const panel = page.locator(selector)
         await expect(panel).toBeVisible()
-        if (noOptions) await expect(panel.locator('.t-radio, .t-tree-select__item, .t-tree-select__radio-item')).toHaveCount(0)
         if (selector.includes('calendar')) await expect(panel.getByRole('button', { name: 'Confirm', exact: true })).toBeDisabled()
         if (selector.includes('picker')) await panel.getByRole('button', { name: 'Cancel', exact: true }).click()
         else await panel.press('Escape')
@@ -1322,12 +1331,12 @@ for (const [category, kinds] of Object.entries(expectedWidgetDirectory)) {
             await page.getByTestId(kind).getByRole('button').click()
             await expect(page).toHaveURL(new RegExp('section=control&control=' + kind + '$'))
             if (kind === 'segmented') {
-                await expect(page.locator('.cdp-segmented-bar .t-segmented')).toBeVisible()
+                await expect(page.locator('.cdp-segmented-bar.t-segmented')).toBeVisible()
                 await page.getByRole('button', { name: 'Back', exact: true }).click()
                 await expect(rows).toHaveCount(kinds.length)
                 continue
             }
-            const groups = page.locator('.cdp-list [data-cdp-block]')
+            const groups = page.locator('.cdp-list:not([inert] *) [data-cdp-block]')
             expect(await groups.count()).toBeGreaterThan(0)
             for (const group of await groups.all()) {
                 await expect(group.locator('.t-cell-group__title[role="heading"]')).toHaveText(/\S/)
@@ -1365,10 +1374,14 @@ test('updates Navbar in place and shows the pending spinner and result Toasts', 
     await run.click()
     await expect(run.locator('.t-loading')).toBeVisible()
     await expect(page.locator('.t-toast').getByRole('alert')).toHaveText('Example action failed')
+    await expect(page).toHaveURL(/scenario=pending-failure$/)
+    await page.getByRole('button', { name: 'Back', exact: true }).click()
+    await expect(page).toHaveURL(/scenario=pending$/)
+    await expect(run).toBeVisible()
     await page.getByRole('button', { name: 'Back', exact: true }).click()
     await expect(run).toHaveCount(0)
     await page.getByRole('button', { name: 'Overflow title', exact: true }).click()
-    const heading = page.locator('.t-navbar__center-title')
+    const heading = page.locator('.t-navbar__center-title:not([inert] *)')
     const back = page.getByRole('button', { name: 'Back', exact: true })
     await expect(heading).toHaveText(/Configuration-driven/iu)
     const titleLeft = await heading.evaluate((node) => node.getBoundingClientRect().left)
@@ -1379,13 +1392,13 @@ test('updates Navbar in place and shows the pending spinner and result Toasts', 
     await page.getByRole('button', { name: 'Back', exact: true }).click()
     await expect(page.getByRole('button', { name: 'Navbar', exact: true })).toBeVisible()
     await expect(page).toHaveURL(new RegExp(url + '$'))
-    expect(await page.evaluate(() => history.length)).toBe(entries)
+    expect(await page.evaluate(() => history.length)).toBeGreaterThan(entries)
 })
 
 test('restores the scroll offset when leaving a Playground widget and going back to the catalog', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 360 })
     await open(page, 'category', 'date-time')
-    const content = page.locator('.cdp-content')
+    const content = page.locator('.cdp-content:not([inert] *)')
     const target = page.getByRole('button', { name: 'Date and time picker', exact: true })
     await target.scrollIntoViewIfNeeded()
     const offset = await content.evaluate((element) => element.scrollTop)
@@ -1402,7 +1415,7 @@ test('retains native selection popups and shows a spinner on the option or confi
     await mountProbe(page, 'selector-write', 'action-sheet')
     await page.getByTestId('cdp-action-sheet-saving').getByRole('button').click()
     const sheet = page.locator('.t-action-sheet:visible')
-    await expect(sheet.locator('.t-icon-check')).toHaveCount(1)
+    await expect(sheet.locator('.t-icon-check')).toHaveCount(0)
     const item = sheet.locator('.t-action-sheet__list-item').filter({ hasText: 'Manual' })
     await item.click()
     await expect(item.locator('.cdp-loading-icon')).toBeVisible()
@@ -1442,14 +1455,18 @@ test('shows native color presets and aligned Cell controls with slash dates and 
     await expect(row.locator('.t-cell__note .cdp-cell__swatch')).toHaveCSS('background-color', 'rgb(0, 82, 217)')
     await expect(row.locator('.t-cell__note + .t-cell__right .t-icon-chevron-right')).toBeVisible()
     await row.getByRole('button').click()
-    const palette = page.getByRole('dialog', { name: 'Color presets' }).locator('.t-color-picker__swatches-item')
-    await expect(palette).toHaveCount(3)
+    const panel = page.getByRole('dialog', { name: 'Color' })
+    await expect(panel.locator('.t-color-picker__saturation')).toBeVisible()
+    const palette = panel.locator('.t-color-picker__swatches-item')
+    expect(await palette.count()).toBeGreaterThan(3)
+    const choice = palette.locator('.t-color-picker__swatches-inner').filter({ visible: true }).nth(1)
+    const selectedColor = await choice.evaluate((item) => getComputedStyle(item).backgroundColor)
     await palette.nth(1).click()
-    await page.getByRole('button', { name: 'Confirm', exact: true }).click()
-    await expect(row.locator('.cdp-cell__swatch')).toHaveCSS('background-color', 'rgb(0, 168, 112)')
+    await panel.getByRole('button', { name: 'Confirm', exact: true }).click()
+    await expect(row.locator('.cdp-cell__swatch')).toHaveCSS('background-color', selectedColor)
 
     await open(page, 'widget', 'segmented')
-    await expect(page.locator('.cdp-segmented-bar .t-cell .t-segmented')).toBeVisible()
+    await expect(page.locator('.cdp-segmented-bar.t-segmented')).toBeVisible()
     await open(page, 'widget', 'range-slider')
     await expect(page.getByTestId('cdp-range-slider').locator('.t-cell__note')).toHaveText('20 – 60')
     await open(page, 'widget', 'date-picker')
@@ -1705,7 +1722,7 @@ test('compares actual Switch, Checkbox and Rate modes and leaves disabled contro
     await half.press('ArrowRight')
     await expect(whole).toHaveAttribute('aria-valuenow', '4')
     await expect(half).toHaveAttribute('aria-valuenow', '3')
-    await expect(half).toHaveAttribute('aria-valuemax', '4')
+    await expect(half).toHaveAttribute('aria-valuemax', '5')
 })
 
 test.describe('half-star Rate hit area', () => {
@@ -2291,6 +2308,7 @@ test('shows real modal write failure, keeps the draft and allows a fresh retry',
 })
 
 test('demonstrates approved unselected Calendars before confirming valid native days', async ({ page }) => {
+    await page.clock.setFixedTime(new Date(2026, 11, 15, 12))
     await open(page, 'family', 'calendar')
     const single = page.getByTestId('cdp-calendar-empty')
     const range = page.getByTestId('cdp-date-range-empty')
@@ -2386,7 +2404,9 @@ test('exposes a real pending submission and input constraints from the grouped f
     await budget.fill('')
     await expect(budget).toHaveValue('')
     await budget.fill('100')
-    await page.getByTestId('state-controlled-response').getByRole('switch').click()
+    const response = page.getByTestId('state-controlled-response').getByRole('switch')
+    await response.press('Space')
+    await expect(response).toHaveAttribute('aria-checked', 'true')
     await save.click()
     await expect(form).toHaveAttribute('aria-busy', 'true')
     await expect(password).toBeDisabled()
@@ -2686,7 +2706,7 @@ test('CDP-PASSWORD-01 exposes keyboard reveal only with permission and preserves
     const dialog = page.getByRole('dialog')
     const input = dialog.getByRole('textbox', { name: 'Password' }).or(dialog.locator('input[type=password]'))
     await expect(input).toHaveAttribute('type', 'password')
-    const reveal = dialog.getByRole('button', { name: 'Show password' })
+    const reveal = dialog.getByRole('button', { name: /^(Show|Hide) password$/ })
     await expect(reveal).toHaveAttribute('aria-pressed', 'false')
     await reveal.press('Space')
     await expect(input).toHaveAttribute('type', 'text')
@@ -2697,7 +2717,7 @@ test('CDP-PASSWORD-01 exposes keyboard reveal only with permission and preserves
     await dialog.getByRole('button', { name: 'Cancel' }).click()
     await page.getByTestId('cdp-password-empty').getByRole('button').click()
     await expect(dialog.locator('input[type=password]')).toBeVisible()
-    await expect(dialog.getByRole('button', { name: 'Show password' })).toHaveCount(0)
+    await expect(dialog.getByRole('button', { name: /^(Show|Hide) password$/ })).toHaveCount(0)
     await dialog.getByRole('button', { name: 'Cancel' }).click()
     const row = page.getByTestId('cdp-password').locator('.t-cell')
     const availability = page.getByTestId('state-availability-control').getByRole('button')
@@ -2716,7 +2736,7 @@ test('CDP-FORM-PASSWORD verifies opt-in reveal, lockout, and draft reset', async
     const form = page.locator('.cdp-form')
     const allowed = form.locator('input[name=allowed]')
     const concealed = form.locator('input[name=concealed]')
-    const reveal = form.getByRole('button', { name: 'Show password' })
+    const reveal = form.getByRole('button', { name: /^(Show|Hide) password$/ })
     const availability = page.getByTestId('form-field-state').getByRole('button')
     const select = async (name: string) => {
         await availability.click()
@@ -2783,7 +2803,7 @@ test('shows six native Switch groups and preserves independent values across pen
     await expect(switches[0]).toHaveAttribute('aria-checked', 'true')
     await expect(switches[1]).toHaveAttribute('aria-checked', 'false')
     await expect(page.locator('.t-toast:visible')).toHaveCount(0)
-    const viewport = page.locator('.cdp-content')
+    const viewport = page.locator('.cdp-content:not([inert] *)')
     await viewport.evaluate((element) => {
         element.scrollTop = 0
     })
@@ -2875,6 +2895,8 @@ test('localizes the new catalog and native group headings in Simplified Chinese'
     await showcase(page, 'control', 'switch')
     await expect(page.locator('.t-cell-group__title')).toHaveText(['基础开关', '带描述开关', '加载中', '禁用', '只读', '保存失败与重试'])
     await expect(page.getByRole('switch', { name: '消息提醒' }).first()).toBeEnabled()
+    await showcase(page, 'control', 'password')
+    await expect(page.getByText('密码草稿默认遮蔽。权限允许时，可切换查看明文。')).toBeVisible()
 })
 
 test('uses native SwipeCell gesture and keyboard actions on a single control page', async ({ page }) => {

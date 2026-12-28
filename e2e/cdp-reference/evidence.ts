@@ -38,6 +38,7 @@ export async function goto(page: Page, path: string, query = '') {
     const slug = workflows[Number(sample.slice(1)) - 1]
     const target = slug ? playground + '?section=workflow&scenario=' + slug + (child ? '&' + child : '') : playground
     let response = await page.goto(target)
+    await page.getByPlaceholder('@demo', { exact: true }).or(page.locator('.cdp-page')).first().waitFor()
     if (new URL(page.url()).pathname === '/login') {
         await page.locator('input').nth(0).fill('https://matrix.example')
         await page.locator('input').nth(1).fill('@demo')
@@ -48,6 +49,10 @@ export async function goto(page: Page, path: string, query = '') {
     }
     return response
 }
+export function showcase(page: Page, control: string, section: 'control' | 'field' = 'control') {
+    return page.goto(playground + '?section=' + section + '&control=' + control)
+}
+
 export function events(page: Page) {
     return page.evaluate(() => (window.cdpReferenceDriver as unknown as Driver).log)
 }

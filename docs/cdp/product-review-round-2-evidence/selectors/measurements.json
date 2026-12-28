@@ -1,0 +1,7 @@
+{
+  "test": "R2-13 to R2-18 uses native choice semantics, a shared populated height, and a full color picker",
+  "heights": {
+    "cascader": 450,
+    "tree-select": 450
+  }
+}

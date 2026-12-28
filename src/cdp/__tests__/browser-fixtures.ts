@@ -1,7 +1,7 @@
 import { widgetFixture, widgetFixtureId } from '../pages/playground/widget-fixtures'
 import { createApp, h, ref } from 'vue'
 import { CdpPage, isWidgetKind, widgetRegistry } from '../index'
-import type { PageAdapters, PageConfig, RemoteBlock, WidgetConfig } from '../index'
+import type { FormConfig, Option, PageAdapters, PageConfig, RemoteBlock, Scalar, TreeOption, WidgetConfig } from '../index'
 import { t } from '@/i18n'
 
 export function mountBrowserFixture(name: string, kind?: string) {
@@ -32,6 +32,7 @@ export function mountBrowserFixture(name: string, kind?: string) {
     const started = ref(0)
     const reviewCount = ref(1)
     const reviewDescription = ref('')
+    const choicesMode = ref<'empty' | 'disabled' | 'ready'>('empty')
     const writes: unknown[] = []
     const calls = ref(0)
     const adapters: PageAdapters = {
@@ -53,7 +54,46 @@ export function mountBrowserFixture(name: string, kind?: string) {
         },
         translate: t,
     }
-    if (name === 'skeleton' && isWidgetKind(kind)) {
+    if (name === 'choice-availability') {
+        const available: Option = { id: 'a', label: 'Available option', value: 0, disabled: () => choicesMode.value === 'disabled' }
+        const options = () => choicesMode.value === 'empty' ? [] : [available]
+        const columns = () => [[available], options()]
+        const tree = (): TreeOption[] => [{ id: 'root', label: 'Root', value: 'root', children: options() }]
+        const store = <T>(initial: T) => {
+            const current = ref<T>(initial)
+            return {
+                read: () => current.value as T,
+                write(value: T) {
+                    writes.push(value)
+                    current.value = value
+                    return { ok: true as const }
+                },
+            }
+        }
+        const rows: WidgetConfig[] = [
+            { id: 'availability-radio', kind: 'radio-group', label: 'Radio', options, binding: store<Scalar>('') },
+            { id: 'availability-checkbox', kind: 'checkbox-group', label: 'Checkbox', options, binding: store<Scalar[]>([]) },
+            { id: 'availability-action-sheet', kind: 'action-sheet', label: 'Action sheet', options, binding: store<Scalar>('') },
+            { id: 'availability-picker', kind: 'picker', label: 'Picker', columns, binding: store<Scalar[]>([]) },
+            { id: 'availability-cascader', kind: 'cascader', label: 'Cascader', options: tree, binding: store<Scalar[]>([]) },
+            { id: 'availability-tree', kind: 'tree-select', label: 'Tree', options: tree, binding: store<Scalar[]>([]) },
+            { id: 'availability-menu', kind: 'action-menu', label: 'Commands', actions: [{ actionId: 'fixture-action', label: 'Run', disabled: () => choicesMode.value !== 'ready' }] },
+        ]
+        const form: FormConfig = {
+            id: 'availability-form',
+            title: 'Form',
+            fields: [
+                { kind: 'radio-group', name: 'radio', label: 'Form radio', options },
+                { kind: 'checkbox-group', name: 'checkbox', label: 'Form checkbox', options },
+                { kind: 'picker', name: 'picker', label: 'Form picker', columns },
+                { kind: 'cascader', name: 'cascader', label: 'Form cascader', options: tree },
+                { kind: 'tree-select', name: 'tree', label: 'Form tree', options: tree },
+            ],
+            initial: { radio: '', checkbox: [], picker: [], cascader: [], tree: [] },
+            submitActionId: 'fixture-submit',
+        }
+        config = { ...base, actions, blocks: [{ kind: 'group', id: 'availability-widgets', title: 'Widgets', widgets: rows }, { kind: 'form', id: form.id, form, submitLabel: false }] }
+    } else if (name === 'skeleton' && isWidgetKind(kind)) {
         const entry = widgetRegistry[kind]
         const description = entry.skeleton === 'S2' || entry.skeleton === 'S3' ? 'Example description' : undefined
         const block = {
@@ -155,5 +195,5 @@ export function mountBrowserFixture(name: string, kind?: string) {
     }
     if (name === 'review-card') config.description = () => reviewDescription.value
     createApp({ render: () => h(CdpPage, { config, adapters }) }).mount(root)
-    return { finish: () => finish?.(), reject: () => reject?.(), count: () => calls.value, started: () => started.value, writes: () => [...writes], setCount: (value: number) => { reviewCount.value = value }, setDescription: (value: string) => { reviewDescription.value = value } }
+    return { setAvailability: (value: typeof choicesMode.value) => { choicesMode.value = value }, finish: () => finish?.(), reject: () => reject?.(), count: () => calls.value, started: () => started.value, writes: () => [...writes], setCount: (value: number) => { reviewCount.value = value }, setDescription: (value: string) => { reviewDescription.value = value } }
 }

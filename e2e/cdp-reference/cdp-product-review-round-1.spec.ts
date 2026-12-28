@@ -142,12 +142,14 @@ for (const width of [320, 390, 430]) {
         const sheet = page.getByRole('dialog')
         const textarea = sheet.getByRole('textbox')
         const counter = sheet.locator('.t-textarea__indicator')
-        const sheetParts = { editor: 'textarea', area: '.t-textarea__wrapper', count: '.t-textarea__indicator' }
+        const sheetParts = { editor: 'textarea', area: '.t-textarea', count: '.t-textarea__indicator' }
         await textarea.fill('字'.repeat(150))
         await expect(counter).toHaveText('150/200')
         const collapsed = await geometry(sheet, sheetParts)
-        expect(collapsed.editor!.width).toBe(collapsed.area!.width)
-        expect(collapsed.editor!.height + collapsed.count!.height).toBeCloseTo(collapsed.area!.height, 0)
+        expect(collapsed.editor!.width).toBeCloseTo(collapsed.area!.width - collapsed.area!.leftPadding - collapsed.area!.rightPadding, 0)
+        expect(collapsed.editor!.x - collapsed.area!.x).toBeGreaterThanOrEqual(12)
+        expect(collapsed.area!.right - collapsed.editor!.right).toBeGreaterThanOrEqual(12)
+        expect(collapsed.area!.height - collapsed.editor!.height - collapsed.count!.height).toBeGreaterThanOrEqual(24)
         expect(collapsed.editor!.height).toBeGreaterThan(350)
         await capture.image(page, 'sheet-150')
         await textarea.press('End')

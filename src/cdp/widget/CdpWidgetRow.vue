@@ -50,7 +50,7 @@ import CdpDirectControl from './CdpDirectControl.vue'
 import type { EditorValue } from './models'
 import { useCellDescription } from '../list/group-context'
 
-const props = defineProps<{ widget: WidgetConfig; value: unknown; interactive: boolean; disabled: boolean; unavailable: boolean; readonly: boolean; pending: boolean; revealed: boolean }>()
+const props = defineProps<{ widget: WidgetConfig; value: unknown; interactive: boolean; disabled: boolean; unavailable: boolean; noOptions?: boolean; readonly: boolean; pending: boolean; revealed: boolean }>()
 const emit = defineEmits<{ activate: []; commit: [value: EditorValue] }>()
 const runtime = useRuntime()
 const t = (key: string) => runtime.adapters.value.translate(key)
@@ -153,6 +153,7 @@ const href = computed(() => {
     return undefined
 })
 const unavailable = computed(() => {
+    if (props.noOptions) return t('cdp.noOptions')
     if (!props.disabled) return ''
     const widget = props.widget
     if (widget.kind === 'share' && !runtime.adapters.value.browser.canShare()) return resolveValue(widget.unavailableReason)

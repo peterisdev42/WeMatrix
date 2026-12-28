@@ -1,6 +1,7 @@
 import { widgetFixture } from '../pages/playground/widget-fixtures'
 import { describe, expect, it } from 'vitest'
 import { assertPageConfig } from '../index'
+import { canSelect } from '../widget/choices'
 import { createFormFixture } from '../form/fixtures'
 
 function config(blocks: readonly unknown[], navbar: unknown = { title: 'Title' }) {
@@ -16,7 +17,6 @@ const row = (widget: unknown) => config([{ id: 'rows', kind: 'static', widgets: 
 const rowCases = [
     [{ ...widgetFixture('slider', 'slider'), min: 7, max: 3 }, 'min must not exceed max'],
     [{ ...widgetFixture('calendar', 'calendar'), minDate: new Date(2026, 11, 5), maxDate: new Date(2026, 11, 1) }, 'minDate must not exceed maxDate'],
-    [{ ...widgetFixture('picker', 'picker'), columns: [] }, 'at least one column'],
     [{ ...widgetFixture('picker', 'picker'), columns: [null] }, 'expected an array'],
     [
         {
@@ -44,7 +44,6 @@ const rowCases = [
     [{ ...widgetFixture('avatar', 'avatar'), avatarPosition: 'description' }, 'invalid value'],
     [{ ...widgetFixture('readonly', 'text'), tagPosition: 'label' }, 'tagPosition'],
     [{ ...widgetFixture('avatar', 'avatar'), tagPosition: 'right' }, 'tagPosition'],
-    [{ ...widgetFixture('duration', 'duration'), units: [] }, 'at least one unit'],
     [
         {
             ...widgetFixture('duration', 'duration'),
@@ -79,6 +78,18 @@ const rowCases = [
 describe('configuration diagnostics name the invalid native contract', () => {
     it.each(rowCases)('rejects %j with %s', (widget, error) => {
         expect(() => assertPageConfig(row(widget))).toThrow(error)
+    })
+
+    it('accepts empty constrained selector sources and disables their openers', () => {
+        const emptySelectors = [
+            { ...widgetFixture('picker', 'picker'), columns: [] },
+            { ...widgetFixture('duration', 'no-units'), units: [] },
+            { ...widgetFixture('duration', 'no-amounts'), amounts: [] },
+        ] as const
+        for (const selector of emptySelectors) {
+            expect(() => assertPageConfig(row(selector))).not.toThrow()
+            expect(canSelect(selector)).toBe(false)
+        }
     })
 
     it('rejects unmatched read and form rules and accepts shape-checked native rules', () => {

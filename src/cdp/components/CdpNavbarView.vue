@@ -45,6 +45,9 @@ const right = () => props.action ? h(CdpNavbarAction, { label: props.action, bus
     display: none;
 }
 @container (width < 14em) {
+    .reference-nav .t-navbar__content {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+    }
     .reference-nav .reference-nav-full {
         display: none;
     }

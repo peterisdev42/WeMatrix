@@ -2,10 +2,11 @@
 import { computed, h, nextTick, ref, watch } from 'vue'
 import { useNavigation } from '@/router/navigation'
 import { onBeforeRouteUpdate, useRoute, useRouter } from 'vue-router'
-import { Avatar, Button, Cell, SwipeCell, type ActionSheetTriggerSource } from 'tdesign-mobile-vue'
+import { Button, SwipeCell, type ActionSheetTriggerSource } from 'tdesign-mobile-vue'
 import { EllipsisIcon } from 'tdesign-icons-vue-next'
 import { CdpAccessibleDialog } from '@/cdp'
-import { CdpNavbarView } from '@/cdp'
+import { CdpNavbarView, CdpCell } from '@/cdp'
+import WorkflowPageTransition from './WorkflowPageTransition.vue'
 import { activate, useLayer, useWorkflowBack } from './navigation'
 import { feedback, fixture, record, useRequest } from './adapter'
 import { labels, people as createPeople, sampleTitles as createSampleTitles, t } from './text'
@@ -23,7 +24,7 @@ const router = useRouter()
 const navigation = useNavigation()
 const details = computed(() => members.value.find((member) => member.id === route.query.member))
 const { pending, send, abort } = useRequest()
-const memberRow = (id: string) => document.querySelector<HTMLElement>('[data-member="' + id + '"]')
+const memberRow = (id: string) => document.querySelector<HTMLElement>('.reference-page:not([inert]) [data-member="' + id + '"]')
 const { layer, open, close } = useLayer(
     () => pending.value,
     () => memberRow(subject.value) ?? document.querySelector<HTMLElement>('.reference-nav button'),
@@ -45,11 +46,11 @@ fixture<string[]>('member-permissions', (next) => {
         close(true)
     }
 })
-watch(details, (next, previous) => {
-    if (!next && previous && rowOpener)
-        void nextTick(() => {
-            document.querySelector<HTMLElement>('[data-member="' + rowOpener + '"]')?.focus({ preventScroll: true })
-        })
+watch(() => route.query.member, (next, previous) => {
+    if (!next && previous) void nextTick(() => {
+        const fallback = document.querySelector<HTMLElement>('.reference-page:not([inert]) .reference-nav button')
+        ;(memberRow(rowOpener) ?? fallback)?.focus({ preventScroll: true })
+    })
 })
 watch(layer, (current, previous) => {
     if (current || previous !== 'remove' || !returnAfterRemoval) return
@@ -112,23 +113,22 @@ function handleKeys(event: KeyboardEvent, id: string) {
     } else activate(event)
 }
 function cell(member: (typeof people)[number]) {
-    return h(Cell, {
+    return h(CdpCell, {
         key: member.id,
         title: member.label,
         description: member.description,
         arrow: true,
-        hover: true,
-        align: 'middle',
-        role: 'button',
-        tabindex: 0,
-        image: () => h(Avatar, { size: 'medium', shape: 'round' }, { default: () => member.label.slice(0, 1) }),
+        interactive: true,
+        avatar: { fallback: member.label.slice(0, 1) },
         onPointerdown: () => {
             dragEnded = -Infinity
         },
         'data-member': member.id,
         'aria-label': member.label + ' · ' + member.description,
-        onClick: () => row(member.id),
-        onKeydown: (event: KeyboardEvent) => handleKeys(event, member.id),
+        onActivate: () => row(member.id),
+        onKeydownCapture: (event: KeyboardEvent) => {
+            if (event.key.startsWith('Arrow') || event.key === 'Escape') handleKeys(event, member.id)
+        },
     })
 }
 function swipe(member: (typeof people)[number]) {
@@ -178,7 +178,8 @@ function back() {
 </script>
 
 <template>
-    <main class="reference-page" @pointerdown.capture="!($event.target as HTMLElement).closest('.t-swipe-cell') && (opened = '')">
+    <WorkflowPageTransition>
+    <main :key="details?.id ?? 'members'" class="reference-page" @pointerdown.capture="!($event.target as HTMLElement).closest('.t-swipe-cell') && (opened = '')">
         <CdpNavbarView :back="back" :inert="Boolean(layer)" :title="details?.label ?? sampleTitles[9]!" :short-title="details ? undefined : t('成员管理', 'Members')" />
         <t-list class="reference-list" :inert="Boolean(layer)" @scroll="opened = ''">
             <template v-if="details">
@@ -197,6 +198,7 @@ function back() {
         <t-action-sheet v-if="layer === 'actions'" visible class="reference-layer member-actions" :description="actionsTitle" :items="[{ label: removeText, color: 'var(--td-error-color)' }]" :cancel-text="labels.cancel" :popup-props="{ onOpened: focusActions }" @selected="chooseRemove" @cancel="close()" @close="closeActions" />
         <CdpAccessibleDialog class="member-confirmation" :visible="layer === 'remove'" :title="removeTitle" :busy="pending" button-layout="vertical" :content="t('该成员将失去访问此房间的权限。', 'This member will lose access to the room.')" :cancel-btn="{ content: labels.cancel, disabled: pending }" :confirm-btn="{ content: shortRemove, theme: 'danger', loading: pending }" @cancel="close()" @confirm="remove" />
     </main>
+    </WorkflowPageTransition>
 </template>
 
 <style>

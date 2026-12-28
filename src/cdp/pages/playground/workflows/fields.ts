@@ -1,5 +1,6 @@
 import { ref, type Ref } from 'vue'
 import type { FormInstanceFunctions } from 'tdesign-mobile-vue'
+import { useFieldValidation, validationMessage } from '@/cdp'
 import { labels, t } from './text'
 
 export { fieldRules, vFieldName } from '@/cdp'
@@ -20,27 +21,38 @@ export function limitError(value: string) {
 
 export function useFieldError(form: Ref<FormInstanceFunctions | null>, name: string, rule: () => string) {
     const error = ref('')
-    let edited = false
-
-    function set(message: string) {
+    let serverError = ''
+    function display(message: string) {
         error.value = message
-        // A native blur/change runs after our handlers. The submit-only rule
-        // keeps it from clearing this message, while the Form enables its renderer.
-        void form.value?.validate({ fields: [name], trigger: 'change', showErrorMessage: true })
-        form.value?.setValidateMessage({ [name]: message ? [{ type: 'error', message }] : [] })
-        return !message
-    }
-    function change() {
-        edited = true
-        if (error.value) set(rule())
-    }
-    function blur() {
-        if (edited) set(rule())
-    }
-    function reset() {
-        edited = false
-        set('')
+        const instance = form.value
+        if (message) {
+            // The initial native FormItem has its message renderer turned off.
+            // The submit-only rule remains untouched by this visibility update.
+            void instance?.validate({ fields: [name], trigger: 'change', showErrorMessage: true })
+            instance?.setValidateMessage({ [name]: [{ type: 'error', message }] })
+        }
+        else instance?.clearValidate([name])
     }
 
-    return { error, set, change, blur, reset, validate: () => set(rule()) }
+    const validation = useFieldValidation(rule, (message) => display(message || serverError), validationMessage)
+    return {
+        error,
+        set(message: string) {
+            serverError = message
+            display(message)
+        },
+        change: validation.change,
+        blur: validation.blur,
+        reset() {
+            validation.reset()
+            serverError = ''
+            display('')
+        },
+        validate() {
+            validation.invalidate()
+            const message = rule()
+            display(message || serverError)
+            return !message
+        },
+    }
 }

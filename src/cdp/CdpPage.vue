@@ -88,6 +88,10 @@ onScopeDispose(() => done(false))
     display: block;
     padding-inline: 0;
 }
+.cdp-page > .cdp-search {
+    width: auto;
+    margin: var(--td-spacer-2, 16px) var(--td-spacer-2, 16px) 0;
+}
 .cdp-page--search,
 .cdp-page--leading {
     grid-template-rows: auto auto minmax(0, 1fr);

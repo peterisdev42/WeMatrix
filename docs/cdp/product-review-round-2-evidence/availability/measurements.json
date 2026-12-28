@@ -1,0 +1,15 @@
+{
+  "test": "R2-17 disables dynamic Widget and Form choices at their entry and restores valid selection",
+  "entries": 12,
+  "unavailableModes": [
+    "empty",
+    "disabled"
+  ],
+  "writes": [
+    0
+  ],
+  "entry": {
+    "position": 2,
+    "entry": "67b8jfx5zoy-1"
+  }
+}

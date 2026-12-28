@@ -1,0 +1,61 @@
+{
+  "test": "R2-05 and R2-08 align the arrow on the first line and make the checkbox indicator part of one press target",
+  "parts": {
+    "label": {
+      "x": 32,
+      "right": 280.6875,
+      "y": 504,
+      "width": 248.6875,
+      "height": 24,
+      "scrollWidth": 249,
+      "clientWidth": 249,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "description": {
+      "x": 32,
+      "right": 280.6875,
+      "y": 532,
+      "width": 248.6875,
+      "height": 44,
+      "scrollWidth": 249,
+      "clientWidth": 249,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.6)"
+    },
+    "note": {
+      "x": 296.6875,
+      "right": 330,
+      "y": 504,
+      "width": 33.3125,
+      "height": 24,
+      "scrollWidth": 56,
+      "clientWidth": 33,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.4)"
+    },
+    "arrow": {
+      "x": 334,
+      "right": 358,
+      "y": 504,
+      "width": 24,
+      "height": 24,
+      "scrollWidth": 24,
+      "clientWidth": 24,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "24px",
+      "lineHeight": "36px",
+      "color": "rgba(0, 0, 0, 0.4)"
+    }
+  }
+}

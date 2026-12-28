@@ -26,6 +26,7 @@ export function fixtureTree(translate: FixtureTranslate) {
 }
 
 const date = '2026-12-11'
+export const fixtureCalendarMonths = { minDate: new Date(2026, 10, 1), maxDate: new Date(2027, 0, 31) }
 const name = <K extends string>(kind: K, label: string) => ({ name: kind, kind, label })
 
 const allFields = {
@@ -41,8 +42,8 @@ const allFields = {
     picker: { ...name('picker', 'Picker'), columns: [sampleOptions] },
     cascader: { ...name('cascader', 'Cascader'), options: sampleTree },
     'tree-select': { ...name('tree-select', 'Tree select'), options: sampleTree },
-    calendar: name('calendar', 'Calendar'),
-    'date-range': name('date-range', 'Date range'),
+    calendar: { ...name('calendar', 'Calendar'), ...fixtureCalendarMonths },
+    'date-range': { ...name('date-range', 'Date range'), ...fixtureCalendarMonths },
     'date-picker': name('date-picker', 'Date picker'),
     'time-picker': name('time-picker', 'Time picker'),
     'datetime-picker': name('datetime-picker', 'Date and time'),

@@ -1,12 +1,12 @@
 <template>
-    <Cell class="cdp-cell" :class="{ 'cdp-cell--danger': danger, 'cdp-cell--center-avatar': centerAvatar, 'cdp-cell--trailing-tags': hasTags && tagPosition !== 'label' }" :title="href || labelTags || statusInline ? renderTitle : title" v-bind="descriptionProps" :note="(avatar && trailingAvatar) || (hasTags && tagPosition !== 'label') || (status && !statusInline) ? renderNote : note" :image="avatar && !trailingAvatar ? renderAvatar : undefined" :left-icon="icon ? renderLeftIcon : undefined" :right-icon="checked !== undefined || rightContent || busy || rightIcon ? renderRightIcon : undefined" align="middle" :hover="interactive && !disabled && !busy" :arrow="arrow && !rightContent && !rightIcon && interactive && !disabled && !busy" :bordered="bordered ?? true" :required="required" :role="checked !== undefined ? 'checkbox' : interactive && !href ? 'button' : undefined" :aria-checked="checked" :tabindex="interactive && !disabled && !busy && !href ? 0 : undefined" :aria-disabled="(disabled && !avatarPreview) || busy ? true : undefined" :aria-busy="busy || undefined" @click="activate" @keydown="key">
+    <Cell class="cdp-cell" :class="{ 'cdp-cell--arrow': showArrow, 'cdp-cell--danger': danger, 'cdp-cell--center-avatar': centerAvatar, 'cdp-cell--trailing-tags': hasTags && tagPosition !== 'label' }" :title="href || labelTags || statusInline ? renderTitle : title" v-bind="descriptionProps" :note="(avatar && trailingAvatar) || (hasTags && tagPosition !== 'label') || (status && !statusInline) ? renderNote : note" :image="avatar && !trailingAvatar ? renderAvatar : undefined" :left-icon="icon ? renderLeftIcon : undefined" :right-icon="checked !== undefined || rightContent || busy || rightIcon ? renderRightIcon : undefined" :align="showArrow ? 'top' : 'middle'" :hover="interactive && !disabled && !busy" :arrow="showArrow" :bordered="bordered ?? true" :required="required" :role="checked !== undefined ? (radio ? 'radio' : 'checkbox') : interactive && !href ? 'button' : undefined" :aria-checked="checked" :tabindex="interactive && !disabled && !busy && !href ? 0 : undefined" :aria-disabled="(disabled && !avatarPreview) || busy ? true : undefined" :aria-busy="busy || undefined" @click="activate" @keydown="key">
         <template v-if="slots.description" #description><slot name="description" /></template>
         <template v-if="slots.note" #note><slot name="note" /></template>
     </Cell>
 </template>
 
 <script setup lang="ts">
-import { Avatar, Badge, Cell, Checkbox, Loading } from 'tdesign-mobile-vue'
+import { Avatar, Badge, Cell, Checkbox, Loading, Radio } from 'tdesign-mobile-vue'
 import { computed, h, ref, watch } from 'vue'
 import type { TNode } from 'tdesign-mobile-vue/es/common'
 import CdpAccessibleDialog from '../components/CdpAccessibleDialog.vue'
@@ -38,6 +38,7 @@ const props = withDefaults(defineProps<{
     iconActionLabel?: string
     arrow?: boolean
     checked?: boolean
+    radio?: boolean
     interactive?: boolean
     disabled?: boolean
     busy?: boolean
@@ -47,6 +48,7 @@ const props = withDefaults(defineProps<{
 }>(), { checked: undefined })
 const slots = defineSlots<{ description?: () => unknown; note?: () => unknown }>()
 const descriptionProps = computed(() => (typeof props.description === 'function' || props.description?.trim() ? { description: props.description } : {}))
+const showArrow = computed(() => props.arrow && !props.rightContent && !props.rightIcon && props.checked === undefined && props.interactive && !props.disabled && !props.busy)
 const trailingAvatar = computed(() => Boolean(props.avatar && (props.icon || props.avatarPosition === 'right')))
 const centerAvatar = computed(() => Boolean(props.avatar && (!props.hasDescription || props.avatarSize)))
 const hasTags = computed(() => Boolean(props.tags?.length))
@@ -151,7 +153,8 @@ function renderLeftIcon() {
 
 function renderRightIcon() {
     if (props.checked !== undefined && !props.busy) {
-        return h(Checkbox, { checked: props.checked, disabled: props.disabled, icon: 'rectangle', borderless: true, inert: true, 'aria-hidden': 'true', class: 'cdp-cell__check-mark' })
+        const indicator = { checked: props.checked, disabled: props.disabled, borderless: true, inert: true, 'aria-hidden': 'true', class: 'cdp-cell__check-mark' }
+        return props.radio ? h(Radio, { ...indicator, icon: 'circle' }) : h(Checkbox, { ...indicator, icon: 'rectangle' })
     }
     if (props.rightContent) return props.rightContent(h)
     const icon = props.busy ? h(Loading, { size: '18px', 'aria-hidden': 'true' }) : props.rightIcon && h(icons[props.rightIcon], { 'aria-hidden': 'true' })
@@ -211,6 +214,21 @@ function key(event: KeyboardEvent) {
     flex: 0 1 auto;
     max-width: 55%;
     text-align: end;
+}
+.cdp-cell--arrow:has(.t-cell__note) :deep(.t-cell__title:not(:has(.t-cell__description))) {
+    flex: 0 0 auto;
+    max-inline-size: 50%;
+}
+.cdp-cell--arrow :deep(.t-cell__note) {
+    margin-inline-start: auto;
+    align-self: flex-start;
+    line-height: var(--td-line-height-body-large, 24px);
+}
+.cdp-cell--arrow :deep(.t-cell__right) {
+    align-self: flex-start;
+    display: grid;
+    place-items: center;
+    min-block-size: var(--td-line-height-body-large, 24px);
 }
 .cdp-cell :deep(.t-cell__right) {
     flex-shrink: 0;
@@ -289,7 +307,7 @@ function key(event: KeyboardEvent) {
     max-width: 60%;
     text-align: end;
 }
-.cdp-cell--center-avatar,
+.cdp-cell--center-avatar:not(.cdp-cell--arrow),
 .cdp-cell--center-checkbox {
     align-items: center;
 }
@@ -364,6 +382,10 @@ function key(event: KeyboardEvent) {
 }
 .cdp-cell :deep(.cdp-cell__check-mark) {
     pointer-events: none;
+    --td-checkbox-bg-color: transparent;
+    --td-radio-bg-color: transparent;
+    --td-radio-vertical-padding: 0px;
+    --td-radio-horizontal-padding: 0px;
     --td-checkbox-horizontal-padding: 0px;
     --td-checkbox-vertical-padding: 0px;
 }

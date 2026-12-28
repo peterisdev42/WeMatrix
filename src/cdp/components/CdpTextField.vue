@@ -84,7 +84,7 @@ const renderInput = () =>
             class: 'reference-input',
             name: props.name,
             value: value.value,
-            kind: 'text',
+            kind: props.kind === 'password' ? 'password' : 'text',
             id: inputId,
             label: props.label,
             onChange: update,
@@ -103,7 +103,8 @@ const renderInput = () =>
         <t-form-item :name="name" :rules="rules" class="reference-field" :label-width="0" :required-mark="false">
             <t-cell :title="untitled ? undefined : fieldLabel" :description="description" :required="required && !untitled" :bordered="!last && !error" :note="kind ? undefined : renderInput" class="reference-input-cell">
                 <template v-if="kind" #default>
-                    <input v-model="value" :id="inputId" :name="name" :type="kind === 'password' ? 'password' : 'text'" :inputmode="kind === 'number' ? 'numeric' : undefined" :autocomplete="kind === 'password' ? 'new-password' : 'off'" v-field-name="{ label, error, errorId, inputId, required }" class="reference-input" :placeholder="placeholder" :readonly="readonly" @input="changed" @blur="blurred" />
+                    <component v-if="kind === 'password'" :is="renderInput" />
+                    <input v-else v-model="value" :id="inputId" :name="name" type="text" :inputmode="kind === 'number' ? 'numeric' : undefined" autocomplete="off" v-field-name="{ label, error, errorId, inputId, required }" class="reference-input" :placeholder="placeholder" :readonly="readonly" @input="!composing && changed()" @compositionend="changed" @blur="blurred" />
                 </template>
             </t-cell>
         </t-form-item>

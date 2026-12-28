@@ -21,7 +21,7 @@ export function useEditorFeedback(form: Ref<FormInstanceFunctions | null>, error
         const applyFeedback = async () => {
             if (message) {
                 // FormItem starts with feedback hidden until native validation enables it.
-                await instance.validate({ fields: ['value'], trigger: 'submit', showErrorMessage: true })
+                await instance.validate({ fields: ['value'], trigger: 'change', showErrorMessage: true })
                 if (!active) return
                 instance.setValidateMessage({ value: [{ type: 'error', message }] })
             } else {

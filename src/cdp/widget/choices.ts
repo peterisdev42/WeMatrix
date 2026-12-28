@@ -1,5 +1,7 @@
 import type { Option, Scalar, TreeOption } from '../core/values'
 import { resolveValue } from '../core/values'
+import type { WidgetConfig } from './types'
+import type { FormFieldConfig } from '../form/types'
 import { isScalar, isSelection } from './models'
 
 export function dateDisplay(value: string) {
@@ -19,7 +21,10 @@ export function findOption<T extends Option>(options: readonly T[], key: unknown
 }
 
 export function treeOptions(options: readonly TreeOption[]): Array<ReturnType<typeof present> & { children?: ReturnType<typeof treeOptions> }> {
-    return options.map((option) => ({ ...present(option), children: option.children && treeOptions(option.children) }))
+    return options.map((option) => {
+        const children = option.children && treeOptions(option.children)
+        return { ...present(option), children, disabled: !hasTreeChoice([option]) }
+    })
 }
 
 export function treePath(options: readonly TreeOption[], keys: readonly unknown[]): Scalar[] | undefined {
@@ -35,34 +40,79 @@ export function treePath(options: readonly TreeOption[], keys: readonly unknown[
 }
 
 export function choiceSummary(options: readonly Option[], value: unknown, unknown: string) {
-    const values = isSelection(value) ? value : isScalar(value) ? [value] : []
-    return values
-        .map((key) => {
-            const option = options.find((candidate) => candidate.value === key)
-            return option ? resolveValue(option.label) : unknown
-        })
-        .join(', ')
+    const single = isScalar(value)
+    const values = isSelection(value) ? value : single ? [value] : []
+    const labels: string[] = []
+    for (const key of values) {
+        const option = options.find((candidate) => candidate.value === key)
+        if (!option) return single && key === '' ? '' : unknown
+        labels.push(resolveValue(option.label))
+    }
+    return labels.join(', ')
 }
 
 export function pickerSummary(columns: readonly (readonly Option[])[], values: readonly Scalar[], unknown: string): string {
-    return values
-        .map((value, index) => {
-            const option = columns[index]?.find((candidate) => candidate.value === value)
-            return option ? resolveValue(option.label) : unknown
-        })
-        .join(' / ')
+    if (!values.length) return ''
+    if (values.length !== columns.length) return unknown
+    const labels: string[] = []
+    for (const [index, value] of values.entries()) {
+        const option = columns[index]?.find((candidate) => candidate.value === value)
+        if (!option) return unknown
+        labels.push(resolveValue(option.label))
+    }
+    return labels.join(' / ')
 }
 
 export function treeSummary(options: readonly TreeOption[], values: readonly Scalar[], unknown: string): string {
     let level = options
     const labels: string[] = []
     for (const value of values) {
-        const option = findOption(level, encode(value))
+        const option = level.find((candidate) => candidate.value === value)
         if (!option) return unknown
         labels.push(resolveValue(option.label))
         level = option.children ?? []
     }
     return labels.join(' / ')
+}
+
+export function optionEnabled(option: Pick<Option, 'disabled'>) {
+    return !resolveValue(option.disabled ?? false)
+}
+
+function hasTreeChoice(options: readonly TreeOption[]): boolean {
+    return options.some((option) => optionEnabled(option) && (!option.children || hasTreeChoice(option.children)))
+}
+
+export function canSelect(config: WidgetConfig | FormFieldConfig, actionAvailable?: (id: string) => boolean): boolean {
+    switch (config.kind) {
+        case 'action-menu':
+            return config.actions.some((option) => optionEnabled(option) && actionAvailable?.(option.actionId))
+        case 'action-sheet':
+        case 'radio-group':
+        case 'checkbox-group':
+        case 'segmented':
+            return resolveValue(config.options).some(optionEnabled)
+        case 'picker': {
+            const columns = resolveValue(config.columns)
+            return columns.length > 0 && columns.every((column) => column.some(optionEnabled))
+        }
+        case 'duration':
+            return config.amounts.length > 0 && config.units.length > 0
+        case 'cascader':
+        case 'tree-select':
+            return hasTreeChoice(resolveValue(config.options))
+        case 'calendar':
+        case 'date-range':
+            return (!config.minDate || Number.isFinite(config.minDate.getTime()))
+                && (!config.maxDate || Number.isFinite(config.maxDate.getTime()))
+                && (!config.minDate || !config.maxDate || config.minDate <= config.maxDate)
+        case 'date-picker':
+        case 'time-picker':
+        case 'datetime-picker':
+            return config.start === undefined || config.end === undefined || config.start <= config.end
+        default:
+            return true
+    }
 }
 
 export function numericDraft(value: string): number | null | undefined {

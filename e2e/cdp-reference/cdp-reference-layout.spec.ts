@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { events, evidence, geometry, goto, reply, setup, writes } from './evidence'
+import { events, evidence, geometry, goto, reply, setup, showcase, writes } from './evidence'
 
 test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, actionTimeout: 5000 })
 
@@ -35,13 +35,10 @@ for (const size of sizes) {
 
         const slider = await evidence(info, 'R04', variant)
         await goto(page, 'r04')
-        const sliderRows = page.locator('.reference-slider-cell')
-        const thumb = page.getByRole('slider', { name: '媒体音量' })
+        const sliderRow = page.getByTestId('cdp-slider-retry').locator('.cdp-cell')
+        const thumb = sliderRow.getByRole('slider')
         const metrics = { cell: ':self', rail: '.t-slider', bar: '.t-slider__bar' }
-        const original = await geometry(sliderRows.first(), metrics)
-        const lower = page.getByRole('slider', { name: /提醒范围.*下限/ })
-        const upper = page.getByRole('slider', { name: /提醒范围.*上限/ })
-        const range = await geometry(sliderRows.last(), metrics)
+        const original = await geometry(sliderRow, metrics)
         await thumb.press('Home')
         await expect.poll(async () => (await writes(page, 'volume')).length).toBe(1)
         await reply(page, 'volume')
@@ -52,11 +49,18 @@ for (const size of sizes) {
         }
         await expect(thumb).toHaveAttribute('aria-valuenow', '9')
         await slider.image(page, 'target-9')
-        const short = await geometry(sliderRows.first(), metrics)
+        const short = await geometry(sliderRow, metrics)
         await thumb.press('End')
         await expect.poll(async () => (await writes(page, 'volume')).length).toBe(11)
         await reply(page, 'volume')
         await expect(thumb).toHaveAttribute('aria-valuenow', '100')
+        await slider.image(page, 'target-100')
+        const long = await geometry(sliderRow, metrics)
+        await showcase(page, 'range-slider')
+        const rangeRow = page.getByTestId('cdp-range-slider-retry').locator('.cdp-cell')
+        const lower = rangeRow.getByRole('slider').first()
+        const upper = rangeRow.getByRole('slider').last()
+        const range = await geometry(rangeRow, metrics)
         await upper.press('End')
         await expect.poll(async () => (await writes(page, 'range')).length).toBe(1)
         await reply(page, 'range')
@@ -64,9 +68,7 @@ for (const size of sizes) {
         await expect.poll(async () => (await writes(page, 'range')).length).toBe(2)
         await reply(page, 'range')
         await expect(lower).toHaveAttribute('aria-valuenow', '0')
-        await slider.image(page, 'target-100')
-        const long = await geometry(sliderRows.first(), metrics)
-        const wideRange = await geometry(sliderRows.last(), metrics)
+        const wideRange = await geometry(rangeRow, metrics)
         for (const result of [original, short, long, range, wideRange]) {
             expect(Math.abs(result.rail!.x - result.cell!.x - result.cell!.leftPadding)).toBeLessThanOrEqual(1)
             expect(Math.abs(result.rail!.right - result.cell!.right + result.cell!.rightPadding)).toBeLessThanOrEqual(1)
@@ -128,7 +130,7 @@ test('English and dark theme with 200% text tokens', async ({ page }, info) => {
     })
     for (const sample of ['r01', 'r02', 'r03', 'r04', 'r05', 'r06', 'r07', 'r08', 'r09', 'r10']) {
         await goto(page, sample, '?lang=en&theme=dark')
-        const list = page.locator(sample === 'r02' || sample === 'r06' ? '.cdp-list' : '.reference-list:visible')
+        const list = page.locator(['r02', 'r04', 'r06', 'r07', 'r08'].includes(sample) ? '.cdp-list' : '.reference-list:visible')
         await expect(list).toBeVisible()
         await expect(page.locator('html')).toHaveAttribute('lang', 'en-US')
         await expect(page.locator('html')).toHaveAttribute('theme-mode', 'dark')

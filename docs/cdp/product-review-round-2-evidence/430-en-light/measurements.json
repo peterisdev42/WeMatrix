@@ -1,0 +1,27 @@
+{
+  "test": "R2 narrow viewport selector panel controls stay reachable at 430px",
+  "cascader": {
+    "x": 0,
+    "y": 482,
+    "width": 430,
+    "height": 450
+  },
+  "tree-select": {
+    "x": 0,
+    "y": 482,
+    "width": 430,
+    "height": 450
+  },
+  "color-picker": {
+    "x": 0,
+    "y": 446,
+    "width": 430,
+    "height": 486
+  },
+  "calendar": {
+    "x": 0,
+    "y": 356,
+    "width": 430,
+    "height": 576
+  }
+}

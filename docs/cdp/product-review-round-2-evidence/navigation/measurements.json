@@ -1,0 +1,35 @@
+{
+  "test": "R2-01 records forward, back and Forward motion, and replaces old bookmarks in place",
+  "settings": {
+    "position": 3,
+    "entry": "l77lfie61uk-1"
+  },
+  "debug": {
+    "position": 4,
+    "entry": "l77lfie61uk-2"
+  },
+  "directory": {
+    "position": 5,
+    "entry": "l77lfie61uk-3"
+  },
+  "forward": {
+    "position": 6,
+    "entry": "l77lfie61uk-4"
+  },
+  "pushFrame": {
+    "transform": "matrix(1, 0, 0, 1, 330.438, 0)",
+    "animation": "0.3s"
+  },
+  "popFrame": {
+    "transform": "matrix(1, 0, 0, 1, -99.0806, 0)",
+    "animation": "0.3s"
+  },
+  "forwardFrame": {
+    "transform": "matrix(1, 0, 0, 1, 330.036, 0)",
+    "animation": "0.3s"
+  },
+  "replacement": {
+    "position": 7,
+    "entry": "0hnd3uxg2y3b-1"
+  }
+}

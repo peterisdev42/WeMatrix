@@ -2,15 +2,17 @@
     <ActionSheet v-if="config.kind === 'action-sheet'" :visible="visible" :description="title" :items="sheetItems" :show-cancel="!pending" :cancel-text="t('cdp.cancel')" @selected="(_item, index) => selectSheet(index)" @cancel="cancel" @close="closeSheet" />
     <Cascader v-else-if="config.kind === 'cascader'" :visible="visible" :title="nativeTitle" :value="selection.at(-1)" :options="treeNative" @change="(_value, path) => cascadeChange(path)" @close="(trigger) => trigger !== 'finish' && cancel()" />
     <template v-else-if="config.kind === 'calendar' || config.kind === 'date-range'">
-        <Calendar v-if="visible" :visible="visible" :title="nativeTitle" :min-date="config.minDate" :max-date="config.maxDate" :type="config.kind === 'calendar' ? 'single' : 'range'" :value="date" :format="formatCalendarDay" :confirm-btn="{ content: t('cdp.confirm'), loading: pending, disabled: pending || (!date && !calendarHasSelection) }" @select="selectCalendarDay" @confirm="calendarConfirm" @close="(trigger) => trigger !== 'confirm-btn' && trigger !== 'auto-close' && cancel()" />
+        <Calendar v-if="visible" :visible="visible" :title="nativeTitle" :min-date="config.minDate" :max-date="config.maxDate" :switch-mode="config.switchMode ?? 'month'" :type="config.kind === 'calendar' ? 'single' : 'range'" :value="date" :format="formatCalendarDay" :confirm-btn="{ content: t('cdp.confirm'), loading: pending, disabled: pending || !calendarCanConfirm }" @select="selectCalendarDay" @confirm="calendarConfirm" @close="(trigger) => trigger !== 'confirm-btn' && trigger !== 'auto-close' && cancel()" />
     </template>
     <Popup v-else :visible="visible" placement="bottom" :close-on-overlay-click="!pending" @opened="focusPanel" @update:visible="(visible) => !visible && cancel()">
-        <section ref="content" class="cdp-selector" :class="{ 'cdp-selector--pending': pending, 'cdp-selector--choices': config.kind === 'radio-group' || config.kind === 'checkbox-group' }" role="dialog" aria-modal="true" :aria-label="title" :aria-busy="pending || undefined" tabindex="-1" @keydown="keyboard" @pointerup="pointerUp" @pointerdown="colorPointer" @pointermove="colorPointer" @pointercancel="colorPointer">
+        <section ref="content" class="cdp-selector" :class="{ 'cdp-selector--pending': pending, 'cdp-hierarchy-panel': config.kind === 'tree-select', 'cdp-selector--color': config.kind === 'color-picker', 'cdp-selector--choices': config.kind === 'radio-group' || config.kind === 'checkbox-group' }" role="dialog" aria-modal="true" :aria-label="title" :aria-busy="pending || undefined" tabindex="-1" @keydown="keyboard" @pointerup="pointerUp" @pointerdown="colorPointer" @pointermove="colorPointer" @pointercancel="colorPointer">
             <h2 v-if="withButtons">{{ title }}</h2>
             <Picker v-if="config.kind === 'picker' || config.kind === 'duration'" :title="title" :columns="wheelColumns" :value="wheelSelection" @pick="rememberPick" :cancel-btn="t('cdp.cancel')" :confirm-btn="t('cdp.confirm')" @confirm="pickerConfirm" @cancel="cancel" />
-            <TreeSelect v-else-if="config.kind === 'tree-select'" :options="treeNative" :value="selection" @change="treeChange" />
+            <TreeSelect v-else-if="config.kind === 'tree-select'" :options="treeNative" :value="selection" height="100%" @change="treeChange" />
+            <template v-else-if="config.kind === 'color-picker'">
             <ColorPicker
-                v-else-if="config.kind === 'color-picker'"
+                v-if="paletteReady"
+                type="multiple"
                 :value="typeof draft === 'string' ? draft : undefined"
                 :swatch-colors="config.swatchColors === null ? [] : config.swatchColors?.slice()"
                 @change="
@@ -19,22 +21,23 @@
                     }
                 "
             />
+            </template>
             <template v-else-if="config.kind === 'radio-group' || config.kind === 'checkbox-group'">
                 <CdpChoiceGroup v-if="visible" :multiple="config.kind === 'checkbox-group'" :label="title" :options="choiceOptions" :value="draft" :disabled="pending" @change="draft = $event" />
             </template>
             <CdpDateTime v-else :kind="config.kind" :value="typeof draft === 'string' ? draft : undefined" :title="title" :start="config.start" :end="config.end" :confirm-label="t('cdp.confirm')" :cancel-label="t('cdp.cancel')" @confirm="commit" @cancel="cancel" />
             <div v-if="withButtons" class="cdp-selector__buttons">
-                <Button size="large" variant="text" :disabled="pending" :content="t('cdp.cancel')" @click="cancel" />
-                <Button size="large" theme="primary" variant="text" :disabled="pending || !choiceValid" :loading="pending" :content="t('cdp.confirm')" @click="confirmSelection" />
+                <Button size="large" :disabled="pending" :content="t('cdp.cancel')" @click="cancel" />
+                <Button size="large" theme="primary" :disabled="pending || !choiceValid" :loading="pending" :content="t('cdp.confirm')" @click="confirmSelection" />
             </div>
         </section>
     </Popup>
 </template>
 
 <script setup lang="ts">
-import { computed, h, nextTick, onUpdated, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { computed, h, nextTick, onUpdated, onMounted, shallowRef, useTemplateRef, watch, watchPostEffect } from 'vue'
 import { ActionSheet, Button, Calendar, Cascader, ColorPicker, Picker, Popup, TreeSelect } from 'tdesign-mobile-vue'
-import { CheckIcon, LoadingIcon } from 'tdesign-icons-vue-next'
+import { LoadingIcon } from 'tdesign-icons-vue-next'
 import type { CalendarValue, TDate } from 'tdesign-mobile-vue/es/calendar/type'
 import type { TreeOptionData } from 'tdesign-mobile-vue/es/common'
 import type { TreeSelectValue } from 'tdesign-mobile-vue/es/tree-select/type'
@@ -58,13 +61,37 @@ const emit = defineEmits<{ commit: [value: EditorValue]; cancel: [] }>()
 const runtime = useRuntime()
 const t = (key: string) => runtime.adapters.value.translate(key)
 const draft = shallowRef<unknown>(props.value)
+const paletteReady = shallowRef(false)
+watch(() => props.visible && props.config.kind === 'color-picker', (show, _before, cleanup) => {
+    paletteReady.value = false
+    if (!show) return
+    let active = true
+    cleanup(() => { active = false })
+    // The native palette measures its slider and saturation dimensions at mount.
+    void nextTick(() => { if (active) paletteReady.value = true })
+}, { immediate: true })
 const sheetDraft = shallowRef<Scalar>()
 const calendarHasSelection = shallowRef(false)
 const calendarSelectedByUser = shallowRef(false)
+const calendarCanConfirm = computed(() => calendarSelectedByUser.value ? calendarHasSelection.value : Boolean(date.value))
 const title = computed(() => ('title' in props.config && props.config.title ? resolveValue(props.config.title) : props.label))
 const content = useTemplateRef<HTMLElement>('content')
 const nativePanel = shallowRef<HTMLElement | null>(null)
 const panel = computed(() => content.value ?? nativePanel.value)
+watchPostEffect((cleanup) => {
+    const element = content.value
+    if (!element || !paletteReady.value) return
+    // 1.17.2 hardcodes this heading and exposes no locale or TNode for it.
+    const caption = t('cdp.systemColorPresets')
+    const labelPresets = () => {
+        const title = element.querySelector('.t-color-picker__swatches-title')
+        if (title && title.textContent !== caption) title.textContent = caption
+    }
+    const observer = new MutationObserver(labelPresets)
+    observer.observe(element, { childList: true, characterData: true, subtree: true })
+    labelPresets()
+    cleanup(() => observer.disconnect())
+})
 function findNativePanel(node: unknown) {
     if (!(node instanceof HTMLElement)) return
     const locate = () => (node.isConnected ? node.closest<HTMLElement>('.t-calendar, .t-cascader') : null)
@@ -83,11 +110,13 @@ watch(
     [nativePanel, () => props.visible, title],
     ([element, visible, name], _old, onCleanup) => {
         if (!element || !visible) return
+        if (props.config.kind === 'cascader') element.classList.add('cdp-hierarchy-panel')
+        else element.classList.add('cdp-calendar-panel')
         element.setAttribute('role', 'dialog')
         element.setAttribute('aria-modal', 'true')
         element.setAttribute('aria-label', name)
         element.tabIndex = -1
-        enhanceNativeButtons(element)
+        enhance()
         element.addEventListener('keydown', keyboard)
         element.addEventListener('click', refreshAccessibility)
         const focusFrame = requestAnimationFrame(focusPanel)
@@ -122,8 +151,10 @@ const choiceOptions = computed(() => {
 const singleChoice = computed(() => (isScalar(draft.value) ? findOption(choiceOptions.value, encode(draft.value)) : undefined))
 const choiceValid = computed(() => {
     if (props.config.kind === 'radio-group') return Boolean(singleChoice.value)
-    if (props.config.kind === 'checkbox-group') return isSelection(draft.value)
+    if (props.config.kind === 'checkbox-group') return isSelection(draft.value) && draft.value.every((value) =>
+        findOption(choiceOptions.value, encode(value)) || (isSelection(props.value) && props.value.includes(value)))
     if (props.config.kind === 'tree-select') return Boolean(validTree.value)
+    if (props.config.kind === 'color-picker') return typeof draft.value === 'string' && Boolean(draft.value)
     return true
 })
 
@@ -131,7 +162,7 @@ const sheetItems = computed(() =>
     options.value.map((option) => ({
         label: resolveValue(option.label),
         disabled: props.pending || resolveValue(option.disabled ?? false),
-        suffixIcon: props.pending ? (option.value === sheetDraft.value ? () => h(LoadingIcon, { class: 'cdp-loading-icon', 'aria-hidden': 'true' }) : undefined) : option.value === props.value ? () => h(CheckIcon, { 'aria-hidden': 'true' }) : undefined,
+        suffixIcon: props.pending ? (option.value === sheetDraft.value ? () => h(LoadingIcon, { class: 'cdp-loading-icon', 'aria-hidden': 'true' }) : undefined) : undefined,
     })),
 )
 
@@ -236,13 +267,13 @@ function confirmSelection() {
             if (singleChoice.value) commit(singleChoice.value.value)
             break
         case 'checkbox-group':
-            if (isSelection(value)) commit(value)
+            if (choiceValid.value && isSelection(value)) commit(value)
             break
         case 'tree-select':
             if (validTree.value) commit(validTree.value)
             break
         case 'color-picker':
-            if (typeof value === 'string') commit(value)
+            if (typeof value === 'string' && value) commit(value)
             break
     }
 }
@@ -283,7 +314,7 @@ function formatCalendarDay(day: TDate): TDate {
 }
 
 function calendarConfirm(value: CalendarValue | undefined) {
-    if (!date.value && !calendarHasSelection.value) return
+    if (!calendarCanConfirm.value) return
     function canonicalDate(day?: Date | number) {
         if (day === undefined) return
         const date = new Date(day)
@@ -322,7 +353,16 @@ function keyboard(event: KeyboardEvent) {
 }
 
 function enhance() {
-    if (panel.value) enhanceNativeButtons(panel.value)
+    if (!panel.value) return
+    enhanceNativeButtons(panel.value)
+    const labels = props.config.kind === 'calendar' || props.config.kind === 'date-range'
+        ? props.config.switchMode === 'year-month'
+            ? ['previousYear', 'previousMonth', 'nextMonth', 'nextYear']
+            : ['previousMonth', 'nextMonth']
+        : []
+    for (const [index, button] of panel.value.querySelectorAll('.t-calendar-header__icon').entries()) {
+        if (labels[index]) button.setAttribute('aria-label', t('cdp.' + labels[index]))
+    }
 }
 function refreshAccessibility() {
     void nextTick(enhance)
@@ -337,7 +377,62 @@ onUpdated(enhance)
 
 <style scoped>
 .cdp-selector {
+    container-type: inline-size;
+    font-size: var(--td-font-size-body-large, 16px);
     padding-bottom: var(--safe-bottom, env(safe-area-inset-bottom));
+}
+:global(.cdp-hierarchy-panel) {
+    /* Native 1.17.2 TreeSelect's 336px body plus header and footer measured 450px. */
+    box-sizing: border-box;
+    height: min(450px, var(--app-viewport-height, 100dvh));
+    display: flex;
+    flex-direction: column;
+    --td-cascader-content-height: auto;
+}
+:global(.cdp-hierarchy-panel > .t-cascader__content),
+.cdp-hierarchy-panel > :deep(.t-tree-select) {
+    flex: 1 1 0;
+    min-height: 0;
+}
+.cdp-hierarchy-panel > :deep(.t-tree-select__column) {
+    overflow: auto;
+}
+.cdp-hierarchy-panel :deep(.t-side-bar-item),
+.cdp-hierarchy-panel :deep(.t-tree-select__item) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    height: auto;
+}
+.cdp-hierarchy-panel > h2,
+.cdp-hierarchy-panel > .cdp-selector__buttons {
+    flex: none;
+}
+.cdp-selector--color,
+:global(.cdp-calendar-panel) {
+    display: flex;
+    flex-direction: column;
+    max-height: var(--app-viewport-height, 100dvh);
+    box-sizing: border-box;
+}
+:global(.cdp-calendar-panel > :not(.t-calendar__months)) {
+    flex: none;
+}
+:global(.cdp-calendar-panel > .t-calendar__months) {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+.cdp-selector--color > h2,
+.cdp-selector--color > .cdp-selector__buttons {
+    flex: none;
+}
+.cdp-selector :deep(.t-color-picker__panel) {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    --td-color-picker-panel-width: 100%;
+    /* 1.17.2 renders a bare zero when the optional swatch list has no entries. */
+    font-size: 0;
 }
 .cdp-selector--choices {
     display: flow-root;
@@ -348,12 +443,12 @@ onUpdated(enhance)
 }
 .cdp-selector__buttons {
     display: flex;
-    justify-content: center;
-    padding: 12px 16px;
+    gap: var(--td-spacer, 8px);
+    padding: var(--td-spacer-1, 12px) var(--td-spacer-2, 16px);
 }
 .cdp-selector__buttons > * {
+    min-inline-size: 0;
     flex: 1 1 0;
-    max-width: 180px;
 }
 .cdp-selector--pending :deep(.t-picker__main) {
     pointer-events: none;
@@ -373,5 +468,35 @@ onUpdated(enhance)
     mask: var(--wematrix-loading-icon) center / contain no-repeat;
     animation: t-spin 1s linear infinite;
     content: '';
+}
+@container (width < 13em) {
+    .cdp-selector__buttons {
+        --td-button-large-padding-horizontal: var(--td-spacer, 8px);
+    }
+    .cdp-hierarchy-panel :deep(.t-tree-select) {
+        --td-tree-colum-width: clamp(103px, 42vw, 144px);
+        --td-side-bar-width: var(--td-tree-colum-width);
+    }
+    .cdp-selector--color :deep(.t-color-picker__format) {
+        display: block;
+    }
+    .cdp-selector--color :deep(.t-color-picker__format-item--first) {
+        margin-block-end: var(--td-spacer, 8px);
+    }
+    .cdp-selector :deep(.t-picker__toolbar) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        height: auto;
+        padding-block: var(--td-spacer, 8px);
+        row-gap: var(--td-spacer, 8px);
+    }
+    .cdp-selector :deep(.t-picker__title) {
+        grid-area: 1 / 1 / 2 / -1;
+        white-space: normal;
+        text-align: center;
+    }
+    .cdp-selector :deep(.t-picker__confirm) {
+        justify-self: end;
+    }
 }
 </style>

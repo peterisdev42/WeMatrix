@@ -9,8 +9,8 @@
                 <CdpUpload :value="isFiles(value) ? value : []" :label="title" :accept="field.accept" :max-files="field.maxFiles" :max-size-bytes="field.maxSizeBytes" :disabled="disabled" @change="set" />
             </template>
         </CdpCell>
-        <CdpSheet v-if="open && field.kind === 'textarea'" :title="title" @opened="focusMultiline" @confirm="confirmMultiline" @cancel="closeSelection">
-            <CdpTextareaForm ref="multilineForm" :label="title" :value="multilineDraft" :maxlength="field.maxLength || undefined" :placeholder="resolveValue(field.placeholder ?? '')" @change="multilineDraft = $event" @submit="confirmMultiline" />
+        <CdpSheet v-if="open && field.kind === 'textarea'" :title="title" :busy="checkingMultiline" @opened="focusMultiline" @confirm="confirmMultiline" @cancel="closeSelection">
+            <CdpTextareaForm ref="multilineForm" :label="title" :value="multilineDraft" :maxlength="field.maxLength || undefined" :placeholder="resolveValue(field.placeholder ?? '')" :error="multilineError" :rules="editRules" :disabled="checkingMultiline" @change="editMultiline" @blur="multilineValidation.blur" @submit="confirmMultiline" />
         </CdpSheet>
         <CdpSelector v-else-if="open && selector" :config="selector" :value="value" :label="title" @cancel="closeSelection" @commit="finishSelection" />
     </FormItem>
@@ -18,11 +18,12 @@
 
 <script setup lang="ts">
 import { computed, h, nextTick, onBeforeUnmount, onMounted, ref, useId, useTemplateRef, watch } from 'vue'
-import { FormItem } from 'tdesign-mobile-vue'
+import { useFieldValidation, validationMessage } from '../components/field-validation'
+import { FormItem, type FormRule } from 'tdesign-mobile-vue'
 import { resolveValue } from '../core/values'
 import type { FormFieldConfig, FormValue } from './types'
 import { useRuntime } from '../runtime/context'
-import { choiceSummary, dateDisplay, textareaSummary, numericDraft, pickerSummary, treeSummary } from '../widget/choices'
+import { canSelect, choiceSummary, dateDisplay, textareaSummary, numericDraft, pickerSummary, treeSummary } from '../widget/choices'
 import { isFiles, isNumber, isScalar, isSelection } from '../widget/models'
 import type { EditorValue } from '../widget/models'
 import CdpDirectControl from '../widget/CdpDirectControl.vue'
@@ -35,16 +36,40 @@ import CdpUpload from '../widget/CdpUpload.vue'
 import { nativeButtonKey } from '../widget/native-events'
 import { useCellDescription } from '../list/group-context'
 
-const props = defineProps<{ field: FormFieldConfig; value: FormValue | undefined; dialog?: boolean; locked: boolean; required?: boolean }>()
-const emit = defineEmits<{ change: [value: FormValue] }>()
+const props = defineProps<{ field: FormFieldConfig; value: FormValue | undefined; dialog?: boolean; locked: boolean; required?: boolean; editRules?: readonly FormRule[] }>()
+const emit = defineEmits<{ change: [value: FormValue]; blur: [] }>()
 const runtime = useRuntime()
 const id = useId()
 const t = (key: string) => runtime.adapters.value.translate(key)
 const entry = useTemplateRef('entry')
-const multilineForm = useTemplateRef('multilineForm')
+const multilineForm = useTemplateRef<{ composing: boolean; validate: () => Promise<string | undefined>; $el: HTMLElement }>('multilineForm')
 const multilineDraft = ref('')
-function confirmMultiline() {
-    if (!multilineForm.value?.composing) finishSelection(multilineDraft.value)
+const multilineError = ref<string>()
+const checkingMultiline = ref(false)
+const multilineValidation = useFieldValidation(
+    () => multilineForm.value?.validate(),
+    (error) => { multilineError.value = error },
+    validationMessage,
+)
+function editMultiline(value: string) {
+    multilineDraft.value = value
+    multilineValidation.change()
+}
+async function confirmMultiline() {
+    if (checkingMultiline.value || multilineForm.value?.composing) return
+    checkingMultiline.value = true
+    try {
+        const checked = await multilineValidation.flush()
+        if (!checked || !open.value) return
+        if (!checked.result) finishSelection(multilineDraft.value)
+        else {
+            checkingMultiline.value = false
+            await nextTick()
+            focusMultiline()
+        }
+    } finally {
+        checkingMultiline.value = false
+    }
 }
 function focusMultiline() {
     const root: unknown = multilineForm.value?.$el
@@ -70,7 +95,11 @@ function closeSelection() {
 }
 const open = ref(false)
 watch(open, (visible, _previous, cleanup) => {
-    if (!visible) return
+    if (!visible) {
+        multilineValidation.reset()
+        multilineError.value = undefined
+        return
+    }
     runtime.formLayers.add(closeSelection)
     cleanup(() => runtime.formLayers.delete(closeSelection))
 }, { flush: 'sync' })
@@ -102,11 +131,12 @@ const title = computed(() => runtime.title(props.field))
 const describe = useCellDescription(() => title.value)
 const uneditable = computed(() => props.locked || resolveValue(props.field.disabled ?? false))
 const readonly = computed(() => resolveValue(props.field.readonly ?? false))
-const disabled = computed(() => uneditable.value || readonly.value)
+const noOptions = computed(() => !canSelect(props.field))
+const disabled = computed(() => uneditable.value || readonly.value || noOptions.value)
 const helpId = id + '-help'
-const help = computed(() => describe(resolveValue(props.field.help ?? ''), readonly.value ? t('cdp.readOnly') : ''))
+const help = computed(() => describe(resolveValue(props.field.help ?? ''), readonly.value ? t('cdp.readOnly') : '', noOptions.value ? t('cdp.noOptions') : ''))
 watch(disabled, (locked) => {
-    if (locked) open.value = false
+    if (locked) closeSelection()
 })
 
 const textInput = computed(() => {
@@ -156,6 +186,7 @@ function renderInput() {
         disabled: uneditable.value,
         readonly: readonly.value,
         onChange: edit,
+        onBlur: () => emit('blur'),
     })
 }
 const direct = computed(() => {
@@ -209,12 +240,12 @@ const note = computed(() => {
     }
     if (field.kind === 'radio-group' || field.kind === 'checkbox-group') return choiceSummary(resolveValue(field.options), value, t('cdp.unknownValue'))
     if (isScalar(props.value)) return ['calendar', 'date-picker', 'datetime-picker'].includes(field.kind) ? dateDisplay(String(props.value)) : String(props.value)
-    if (props.value && 'start' in props.value && props.value.start && props.value.end) return dateDisplay(props.value.start) + ' – ' + dateDisplay(props.value.end)
+    if (props.value && typeof props.value === 'object' && 'start' in props.value && props.value.start && props.value.end) return dateDisplay(props.value.start) + ' – ' + dateDisplay(props.value.end)
     return ''
 })
 
 const opensEditor = computed(() => props.field.kind === 'textarea' || !!selector.value)
-const selectionNote = computed(() => note.value || t('cdp.choose'))
+const selectionNote = computed(() => note.value || (disabled.value ? '' : t('cdp.choose')))
 const cellNote = computed(() => {
     if (textInput.value) return renderInput
     if (slider.value) return sliderNote.value
@@ -239,7 +270,7 @@ function edit(value: string | number) {
         return
     }
     const next = numericDraft(String(value))
-    if (next !== undefined) set(next)
+    set(next ?? null)
 }
 </script>
 

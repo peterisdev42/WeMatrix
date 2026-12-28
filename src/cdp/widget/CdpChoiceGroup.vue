@@ -13,7 +13,7 @@
             <CdpGroup>
                 <CdpCell v-for="(option, index) in options" :key="option.id" class="cdp-cell--untitled-field cdp-choice-group__option" :bordered="index < options.length - 1">
                     <template #note>
-                        <Radio icon="circle" :label="resolveValue(option.label)" :disabled="disabled || resolveValue(option.disabled ?? false)" :value="encode(option.value)" />
+                        <Radio icon="circle" :label="() => renderLabel(option)" :disabled="disabled || resolveValue(option.disabled ?? false)" :value="encode(option.value)" />
                     </template>
                 </CdpCell>
             </CdpGroup>
@@ -22,7 +22,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, onUpdated, useTemplateRef } from 'vue'
+import { computed, h, onMounted, onUpdated, useTemplateRef } from 'vue'
 import { Checkbox, CheckboxGroup, Radio, RadioGroup } from 'tdesign-mobile-vue'
 import { resolveValue, type Option, type Scalar } from '../core/values'
 import { encode, findOption } from './choices'
@@ -41,6 +41,15 @@ const props = defineProps<{
 const emit = defineEmits<{ change: [value: Scalar | Scalar[]] }>()
 const single = computed(() => (isScalar(props.value) ? encode(props.value) : undefined))
 const checkedKeys = computed(() => (isSelection(props.value) ? props.value.map(encode) : []))
+
+function renderLabel(option: Option) {
+    const label = resolveValue(option.label)
+    if (!option.colorSwatch || !/^#(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})$/iu.test(option.colorSwatch)) return label
+    return h('span', { class: 'cdp-choice-label' }, [
+        h('span', { class: 'cdp-choice-swatch', style: { backgroundColor: option.colorSwatch }, 'aria-hidden': 'true' }),
+        label,
+    ])
+}
 
 function choose(next: unknown) {
     if (props.disabled) return
@@ -73,6 +82,18 @@ onUpdated(describeRadios)
 .cdp-choice-group {
     max-height: 55vh;
     overflow-y: auto;
+}
+.cdp-choice-group :deep(.cdp-choice-label) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--td-spacer, 8px);
+}
+.cdp-choice-group :deep(.cdp-choice-swatch) {
+    flex: none;
+    inline-size: 1em;
+    block-size: 1em;
+    border: 1px solid var(--td-component-border);
+    border-radius: var(--td-radius-small);
 }
 .cdp-choice-group__option {
     padding: 0;

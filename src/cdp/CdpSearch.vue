@@ -40,6 +40,8 @@ function activateClear(event: KeyboardEvent) {
 
 <style scoped>
 .cdp-search {
+    width: 100%;
+    --td-search-bg-color: var(--td-bg-color-container);
     --td-search-height: max(40px, calc(var(--td-line-height-body-large, 24px) + var(--td-spacer, 8px)));
 }
 </style>

@@ -28,17 +28,17 @@ Each Widget requires `id`, `kind`, and one of `label` or `labelKey`. Common opti
 | checkbox | inline-control | Cell rightIcon + square Checkbox | boolean | change | S4 | binding |  |
 | radio-group | popup-input | Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons | scalar | confirm | S1 | binding, options | title |
 | checkbox-group | popup-input | Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons | scalar[] | confirm | S1 | binding, options | title |
-| action-sheet | popup-input | Cell → ActionSheet | scalar | select | S1 | binding, options | title |
+| action-sheet | popup-input | Cell → ActionSheet (immediate, no selection marker) | scalar | select | S1 | binding, options | title |
 | picker | popup-input | Cell → Popup(bottom) + Picker | scalar[] | confirm | S1 | binding, columns | title |
 | cascader | popup-input | Cell → Cascader | scalar[] | confirm | S1 | binding, options | title |
 | tree-select | popup-input | Cell → Popup + TreeSelect + Buttons | scalar[] | confirm | S1 | binding, options | title |
-| segmented | inline-control | Cell description + Segmented | scalar | change | S4 | binding, options |  |
+| segmented | inline-control | Cell description + Segmented (legacy only) | scalar | change | S4 | binding, options |  |
 | slider | inline-control | Cell description + Slider; live note | number | drag-end | S4 | binding | min, max, step |
 | range-slider | inline-control | Cell description + Slider(range); live note | [number, number] | drag-end | S4 | binding | min, max, step |
 | rate | inline-control | Cell note + Rate | number | change | S4 | binding | count, allowHalf |
-| color-picker | popup-input | Cell → Popup + ColorPicker + Buttons | color string | confirm | S1 | binding | title, swatchColors |
-| calendar | popup-input | Cell → Calendar(single) | YYYY-MM-DD | confirm | S1 | binding | minDate, maxDate, title |
-| date-range | popup-input | Cell → Calendar(range) | DateRange | confirm | S1 | binding | minDate, maxDate, title |
+| color-picker | popup-input | Cell → Popup + ColorPicker(multiple) + Buttons | color string | confirm | S1 | binding | title, swatchColors |
+| calendar | popup-input | Cell → Calendar(single) | YYYY-MM-DD | confirm | S1 | binding | minDate, maxDate, switchMode, title |
+| date-range | popup-input | Cell → Calendar(range) | DateRange | confirm | S1 | binding | minDate, maxDate, switchMode, title |
 | date-picker | popup-input | Cell → Popup(bottom) + DateTimePicker(date) | YYYY-MM-DD | confirm | S1 | binding | start, end, title |
 | time-picker | popup-input | Cell → Popup(bottom) + DateTimePicker(time) | HH:mm | confirm | S1 | binding | start, end, title |
 | datetime-picker | popup-input | Cell → Popup(bottom) + DateTimePicker(datetime) | YYYY-MM-DD HH:mm | confirm | S1 | binding | start, end, title |
@@ -82,8 +82,8 @@ Text, number, and password editors use a single visible Cell title and expose th
 | picker | popup-input | FormItem + Cell(arrow) → Popup(bottom) + Picker | scalar[] | columns |  |
 | cascader | popup-input | FormItem + Cell(arrow) → Cascader | scalar[] | options |  |
 | tree-select | popup-input | FormItem + Cell(arrow) → Popup + TreeSelect + Buttons | scalar[] | options |  |
-| calendar | popup-input | FormItem + Cell(arrow) → Calendar(single) | YYYY-MM-DD |  | minDate, maxDate |
-| date-range | popup-input | FormItem + Cell(arrow) → Calendar(range) | DateRange |  | minDate, maxDate |
+| calendar | popup-input | FormItem + Cell(arrow) → Calendar(single) | YYYY-MM-DD |  | minDate, maxDate, switchMode |
+| date-range | popup-input | FormItem + Cell(arrow) → Calendar(range) | DateRange |  | minDate, maxDate, switchMode |
 | date-picker | popup-input | FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date) | YYYY-MM-DD |  | start, end |
 | time-picker | popup-input | FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time) | HH:mm |  | start, end |
 | datetime-picker | popup-input | FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime) | YYYY-MM-DD HH:mm |  | start, end |
@@ -91,13 +91,20 @@ Text, number, and password editors use a single visible Cell title and expose th
 | slider | inline-control | FormItem + Cell description + Slider; live note | number |  | min, max, step |
 | range-slider | inline-control | FormItem + Cell description + Slider(range); live note | [number, number] |  | min, max, step |
 | rate | inline-control | FormItem + Cell note + Rate | number |  | count, allowHalf |
-| segmented | inline-control | FormItem + Cell description + Segmented | scalar | options |  |
+| segmented | inline-control | FormItem + Cell description + Segmented (legacy only) | scalar | options |  |
 | upload | file-media | FormItem + Cell + Upload(autoUpload=false) | File[] |  | accept, maxFiles, maxSizeBytes |
 | readonly | display | FormItem + Cell + note | string |  |  |
 
+## Choice and input behavior
+
+The [second product review SPEC](WeMatrix-CDP-Product-Review-Round-2-SPEC.md) defines current navigation and editor behavior. Page-level Segmented is a toolbar; row and FormField Segmented remain legacy-compatible.
+ActionSheet executes a command or applies a scalar immediately, with no selected mark. Use RadioGroup for a visible checked state and explicit confirmation. A Radio option may supply a hex `colorSwatch`. ColorPicker always uses the complete palette; `swatchColors` controls supplemental presets.
+Openers with no selectable options are disabled. Empty choice drafts prompt for selection and stale saved values prompt for reselection. Disabled saved values keep their labels.
+Editable password fields default to masked with a keyboard-accessible eye unless `allowReveal: false` is configured. Validation waits for 300 ms after a change and flushes on blur or submit.
+
 ## Calendar initial values
 
-In both Widget and FormField, an empty string means no single date has been selected. A range with two empty string endpoints means no range has been selected. Confirmation commits only a valid canonical date or a complete ordered range.
+In both Widget and FormField, an empty string means no single date has been selected. A range with two empty string endpoints means no range has been selected. Confirmation commits only a valid canonical date or a complete ordered range. `switchMode` defaults to `month`; use `year-month` for year navigation or explicitly request `none` for the native scrolling panel.
 
 ## Limits
 

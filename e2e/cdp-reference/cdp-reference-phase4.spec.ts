@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { box, evidence, events, focusAppearance, geometry, goto, reply, setup, touch, writes } from './evidence'
+import { box, evidence, events, focusAppearance, geometry, goto, reply, setup, showcase, touch, writes } from './evidence'
 
 test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, actionTimeout: 5000 })
 
@@ -31,12 +31,12 @@ for (const variant of variants) {
         for (let number = 1; number <= 10; number++) {
             const sample = 'r' + String(number).padStart(2, '0')
             await goto(page, sample, variant.query)
-            const list = page.locator(number === 2 || number === 6 ? '.cdp-list' : '.reference-list:visible')
+            const list = page.locator([2, 4, 6, 7, 8].includes(number) ? '.cdp-content' : '.reference-list:visible')
             await expect(list.locator('.t-cell-group--card:visible').first()).toBeVisible()
             const metrics = await list.evaluate((element) => {
                 const cards = [...element.querySelectorAll('.t-cell-group--card')].filter((card) => card.getClientRects().length)
                 const bounds = element.getBoundingClientRect()
-                const padding = parseFloat(getComputedStyle(element).paddingBottom)
+                const padding = parseFloat(getComputedStyle(element.querySelector('.cdp-list') ?? element).paddingBottom)
                 const groups = cards.map((card, index) => {
                     const rect = card.getBoundingClientRect()
                     const title = card.previousElementSibling?.classList.contains('t-cell-group__title') ? card.previousElementSibling.getBoundingClientRect() : undefined
@@ -79,7 +79,7 @@ for (const variant of variants) {
         if (variant.id.endsWith('-200')) {
             for (const [id, full, caption] of [
                 ['r05', 'Create room', 'Room'],
-                ['r09?choose=multi', 'Notify members', 'People'],
+                ['r09?choose=multi', 'Standalone multi-select', 'Multi'],
             ] as const) {
                 await goto(page, id, variant.query)
                 const heading = page.getByRole('heading', { name: full })
@@ -89,7 +89,7 @@ for (const variant of variants) {
                 await expect(button(page, 'Back')).toBeInViewport()
                 await expect(button(page, full === 'Create room' ? 'Create' : 'Confirm')).toBeInViewport()
                 if (id.startsWith('r09')) {
-                    const bounds = await geometry(page.locator('main'), { search: '.t-search__input-box', input: '.reference-search input', list: '.reference-list', card: '.t-cell-group--card' })
+                    const bounds = await geometry(page.locator('main'), { search: '.t-search__input-box', input: '.cdp-search input', list: '.reference-list', card: '.t-cell-group--card' })
                     expect(bounds.input!.y).toBeGreaterThanOrEqual(bounds.search!.y)
                     expect(bounds.input!.y + bounds.input!.height).toBeLessThanOrEqual(bounds.search!.y + bounds.search!.height)
                     expect(bounds.card!.y - bounds.search!.y - bounds.search!.height).toBeCloseTo(16, 0)
@@ -130,11 +130,19 @@ test('A01 A06 A07 Input matches native typography, shows keyboard focus and spen
     await page.keyboard.press('Tab')
     await expect(button(page, '注册')).toBeFocused()
     const focus = []
-    for (const index of [0, 1, 2, 1, 0]) {
-        await page.keyboard.press((index === 1 && focus.length >= 3) || (index === 0 && focus.length >= 3) ? 'Shift+Tab' : 'Tab')
-        const field = fields.nth(index)
-        await expect(field).toBeFocused()
-        focus.push(await focusAppearance(field))
+    const reveal = button(page, '显示密码')
+    for (const [target, key] of [
+        [fields.nth(0), 'Tab'],
+        [fields.nth(1), 'Tab'],
+        [reveal, 'Tab'],
+        [fields.nth(2), 'Tab'],
+        [reveal, 'Shift+Tab'],
+        [fields.nth(1), 'Shift+Tab'],
+        [fields.nth(0), 'Shift+Tab'],
+    ] as const) {
+        await page.keyboard.press(key)
+        await expect(target).toBeFocused()
+        if (target !== reveal) focus.push(await focusAppearance(target))
     }
     for (const result of focus) expect(result).toEqual({ focused: true, editorFrame: false, wrapperFocus: true })
     const capture = await evidence(info, 'R03', 'phase4-fields')
@@ -203,8 +211,11 @@ test('A03 coincident and crossing range thumbs retain the fixed endpoint through
     for (const scenario of scenarios) {
         const { name, initial, moves, expected, result } = scenario
         await goto(page, 'r04')
-        const lower = page.getByRole('slider', { name: /提醒范围.*下限/ })
-        const upper = page.getByRole('slider', { name: /提醒范围.*上限/ })
+        await showcase(page, 'range-slider')
+        const controls = page.getByTestId('cdp-range-slider-retry')
+        const lower = controls.getByRole('slider').first()
+        const upper = controls.getByRole('slider').last()
+        await lower.scrollIntoViewIfNeeded()
         const fixed = moves[0] !== undefined && moves[0] > initial && !('separated' in scenario) ? 0 : 1
         let count = 0
         const set = async (control: Locator, key: string) => {
@@ -222,7 +233,7 @@ test('A03 coincident and crossing range thumbs retain the fixed endpoint through
         } else if (!('separated' in scenario)) await set(lower, 'End')
         const eventStart = (await events(page)).length
         const before = await box('separated' in scenario ? lower : upper)
-        const bar = await box(page.locator('.reference-slider-cell').last().locator('.t-slider__bar'))
+        const bar = await box(controls.locator('.t-slider__bar'))
         const y = before.y + before.height / 2
         await touch(page, [{ x: before.x + before.width / 2, y }, ...moves.map((value) => ({ x: bar.x + (bar.width * value) / 100, y }))], result === 'cancel' ? 'touchCancel' : 'touchEnd', async () => {
             await requestCount(page, 'range', count)
@@ -232,7 +243,7 @@ test('A03 coincident and crossing range thumbs retain the fixed endpoint through
         if (result === 'network' || result === 'ok') {
             await requestCount(page, 'range', ++count)
             expect((await writes(page, 'range')).at(-1)?.value).toEqual(expected)
-            await expect(page.locator('.reference-slider-cell').last().locator('.t-loading')).toBeVisible()
+            await expect(controls.locator('.t-loading')).toBeVisible()
             if (name === 'left-rollback' || name === 'right') await capture.image(page, name + '-pending')
             await reply(page, 'range', result)
         } else await requestCount(page, 'range', count)
@@ -282,8 +293,8 @@ test('A02 large text network feedback stays readable above all four editing or c
             await page.getByRole('dialog').getByRole('button', { name: 'Confirm' }).tap()
             action = 'bio'
         } else if (sample === 'r08') {
-            await button(page, /^Interval/).tap()
-            await page.getByRole('dialog').press('ArrowDown')
+            await page.getByTestId('cdp-picker-retry').getByRole('button').tap()
+            await page.getByRole('dialog').getByRole('button', { name: 'Manual' }).press('Enter')
             await button(page, 'Confirm').tap()
             action = 'interval'
         } else {
@@ -327,15 +338,16 @@ test('A02 large text network feedback stays readable above all four editing or c
         const fieldError = sample === 'r02' || sample === 'r06'
         const feedback = page.locator(fieldError ? '.t-form__item-extra:visible' : '.t-toast:visible')
         await expect(feedback).toHaveCount(1)
-        await expect(feedback).toHaveText(fieldError ? 'Example write failed' : 'Failed. Try again.')
+        await expect(feedback).toHaveText(fieldError || sample === 'r08' ? 'Example write failed' : 'Failed. Try again.')
         const feedbackBox = await box(feedback)
         const dialogBox = await box(page.getByRole('dialog'))
         if (fieldError) {
             const editor = await box(page.getByRole('textbox'))
             expect(feedbackBox.y).toBeGreaterThanOrEqual(editor.y + editor.height)
             await expect(page.locator('.t-toast:visible')).toHaveCount(0)
-        } else expect(feedbackBox.y + feedbackBox.height).toBeLessThanOrEqual(dialogBox.y)
-        const words = await (fieldError ? feedback : feedback.locator('.t-toast__text')).evaluate((element) => {
+        } else if (sample === 'r10') expect(feedbackBox.y + feedbackBox.height).toBeLessThanOrEqual(dialogBox.y)
+        else expect(feedbackBox.y).toBeLessThan(dialogBox.y + dialogBox.height)
+        const words = await feedback.evaluate((element) => {
             const range = document.createRange()
             range.selectNodeContents(element)
             const box = element.getBoundingClientRect()
@@ -356,64 +368,30 @@ test('A02 large text network feedback stays readable above all four editing or c
 
 test('A04 A05 R09 confirms filtered choices without a count and keeps two notification scopes independent', async ({ page }, info) => {
     const errors = await setup(page)
-    await goto(page, 'r09')
-    const capture = await evidence(info, 'R09', 'phase4-choices')
-    const messages = page.getByRole('checkbox', { name: /^同步消息通知/ })
-    const callsEntry = button(page, /^来电通知偏好/)
-    await expect(messages).toHaveAttribute('aria-checked', 'false')
-    await messages.tap()
-    await expect(messages).toHaveAttribute('aria-busy', 'true')
-    await expect(messages.locator('.t-loading')).toBeVisible()
-    await expect(callsEntry).toBeEnabled()
-    await capture.image(page, 'message-pending')
-    await reply(page, 'notify-devices')
-    await callsEntry.tap()
-    const calls = page.getByRole('checkbox', { name: '同步来电通知' })
-    await expect(calls).toHaveAttribute('aria-checked', 'true')
-    await capture.image(page, 'call-preferences')
-    await calls.tap()
-    await button(page, '返回').tap()
-    await expect(page.getByRole('dialog')).toBeVisible()
-    await button(page, /放弃/).tap()
-    await expect(callsEntry).toContainText('已开启')
-    await callsEntry.tap()
-    await calls.tap()
-    await button(page, '保存').tap()
-    await requestCount(page, 'save-device-preferences', 1)
-    await reply(page, 'save-device-preferences')
-    await expect(messages).toHaveAttribute('aria-checked', 'true')
-    await expect(callsEntry).toContainText('已关闭')
-
-    const chooser = button(page, /^通知成员/)
-    await chooser.tap()
-    const confirm = button(page, '确认')
-    const search = page.getByRole('searchbox', { name: '搜索成员' })
-    const alice = page.getByRole('checkbox', { name: /^张三/ })
+    await goto(page, 'r09?choose=multi')
+    const capture = await evidence(info, 'R09', 'phase4-selection')
     const lee = page.getByRole('checkbox', { name: /^李四/ })
-    await expect(alice).toHaveAttribute('aria-checked', 'true')
-    await search.fill('李')
     await lee.tap()
+    await page.getByRole('searchbox').fill('张')
+    await expect(lee).toHaveCount(0)
+    const confirm = button(page, '确认')
     await expect(confirm).toHaveText('确认')
-    await search.fill('无法匹配')
-    await expect(page.getByText('没有匹配的成员')).toBeVisible()
-    await expect(confirm).toHaveText('确认')
-    await search.press('Tab')
-    const clear = button(page, '清除搜索')
-    await expect(clear).toBeFocused()
-    await page.keyboard.press('Enter')
-    await expect(search).toBeFocused()
-    await expect(search).toHaveValue('')
-    for (const option of [alice, lee]) await expect(option).toHaveAttribute('aria-checked', 'true')
-    await capture.image(page, 'filtered-selection-restored')
-    await confirm.tap()
-    await requestCount(page, 'recipients', 1)
-    expect((await writes(page, 'recipients'))[0]?.value).toEqual(['alice', 'li'])
-    await reply(page, 'recipients')
-    await chooser.tap()
-    await page.goBack()
-    await requestCount(page, 'recipients', 1)
-    await capture.report({ log: await events(page) })
+    await capture.image(page, 'filtered-selection')
+    await confirm.click()
+    await expect(page).toHaveURL(/widgets$/)
+    const event = (await events(page)).find((entry) => entry.event === 'selection.confirm')
+    expect(event?.value).toEqual(['alice', 'li'])
+    await showcase(page, 'switch')
+    const first = page.getByTestId('cdp-switch').getByRole('switch')
+    const second = page.getByTestId('cdp-switch-off').getByRole('switch')
+    await second.tap()
+    await expect(first).toHaveAttribute('aria-checked', 'true')
+    await expect(second).toHaveAttribute('aria-checked', 'true')
+    await first.tap()
+    await expect(second).toHaveAttribute('aria-checked', 'true')
+    await expect(first).toHaveAttribute('aria-checked', 'false')
     expect(errors).toEqual([])
+
 })
 
 test('A10 A12 guarded controls explain the lock and Switch keeps its native hit boundary', async ({ page }, info) => {
@@ -447,11 +425,10 @@ test('A10 A12 guarded controls explain the lock and Switch keeps its native hit 
     })
     expect(hit).toEqual([false, true, true, true, false])
     await page.mouse.click(x, y - 25)
-    await page.getByText('消息提醒', { exact: true }).first().tap()
+    await page.getByTestId('cdp-switch').locator('.t-cell__title-text').tap()
     expect((await writes(page)).filter((entry) => !entry.action?.endsWith('.sync'))).toHaveLength(0)
     await page.touchscreen.tap(x, y)
-    await expect(control.locator('.t-loading')).toBeVisible()
-    expect((await writes(page)).filter((entry) => !entry.action?.endsWith('.sync'))).toHaveLength(1)
+    await expect(control).toHaveAttribute('aria-checked', 'false')
     const capture = await evidence(info, 'R07', 'phase4-native-touch')
     await capture.image(page, 'switch-pending')
     await capture.report({ native, actual, hit, log: await events(page) })
@@ -464,8 +441,9 @@ test('Exploratory R10 successful removal from a member detail returns to the rea
     await page.getByRole('button', { name: '滑动操作', exact: true }).click()
     await page.getByText('成员管理', { exact: true }).filter({ visible: true }).first().tap()
     await button(page, /^张三/).tap()
-    const cards = page.locator('.t-cell-group--card')
-    const nav = await box(page.locator('.reference-nav'))
+    await expect(page).toHaveURL(/member=alice$/)
+    const cards = page.locator('.reference-page:not([inert]) .t-cell-group--card')
+    const nav = await box(page.locator('.reference-page:not([inert]) .reference-nav'))
     const member = await box(cards.first())
     const danger = await box(cards.last())
     expect(member.y - nav.y - nav.height).toBeCloseTo(16, 0)

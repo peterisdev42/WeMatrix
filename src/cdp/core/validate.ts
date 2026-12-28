@@ -108,11 +108,11 @@ function options(input: unknown, path: string, tree: boolean) {
     const ids = new Set<string>()
     const values = new Set<unknown>()
     for (const item of array(input, path)) {
-        const config = shape(item, path, ['id', 'value', 'label'], tree ? ['disabled', 'children'] : ['disabled'])
+        const config = shape(item, path, ['id', 'value', 'label'], tree ? ['disabled', 'children', 'colorSwatch'] : ['disabled', 'colorSwatch'])
         identity(config.id, `${path}.id`, ids)
         if (values.has(config.value)) issue(path, 'duplicate option value')
         values.add(config.value)
-        fields(config, path, { value: scalar, label, disabled: toggle })
+        fields(config, path, { value: scalar, label, disabled: toggle, colorSwatch: (value) => typeof value === 'string' && /^#(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})$/iu.test(value) })
         if (config.children !== undefined) options(config.children, `${path}.children`, true)
     }
 }
@@ -120,7 +120,6 @@ function options(input: unknown, path: string, tree: boolean) {
 function columns(input: unknown, path: string) {
     if (callable(input)) return
     const values = array(input, path)
-    if (!values.length) issue(path, 'picker needs at least one column')
     values.forEach((column, index) => options(column, `${path}[${index}]`, false))
 }
 
@@ -128,7 +127,6 @@ function units(input: unknown, path: string) {
     const seen = new Set<string>()
     const multipliers = new Set<unknown>()
     const values = array(input, path)
-    if (!values.length) issue(path, 'duration needs at least one unit')
     for (const item of values) {
         const unit = shape(item, path, ['id', 'label', 'milliseconds'])
         identity(unit.id, `${path}.id`, seen)
@@ -147,6 +145,7 @@ const valueChecks = {
     defaultExpanded: boolean,
     avatarPosition: (value: unknown) => value === 'left' || value === 'right',
     allowReveal: boolean,
+    switchMode: (value: unknown) => value === 'month' || value === 'year-month' || value === 'none',
     allowPreview: toggle,
     placement: (value: unknown) => value === 'trailing' || value === 'inline',
     badgePlacement: (value: unknown) => value === 'trailing' || value === 'inline',
@@ -335,7 +334,7 @@ function widget(input: unknown, path: string, reference: Reference, knownKind?: 
     if (config.url !== undefined && !safeExternal(config.url)) issue(`${path}.url`, 'expected an HTTP(S) URL')
     if (config.amounts !== undefined) {
         const amounts = array(config.amounts, `${path}.amounts`)
-        if (!amounts.length || new Set(amounts).size !== amounts.length || !amounts.every((n) => number(n) && n >= 0)) {
+        if (new Set(amounts).size !== amounts.length || !amounts.every((n) => number(n) && n >= 0)) {
             issue(`${path}.amounts`, 'expected unique nonnegative amounts')
         }
     }

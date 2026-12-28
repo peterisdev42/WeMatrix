@@ -3,7 +3,7 @@ import { Toast } from 'tdesign-mobile-vue'
 import { labels } from './text'
 
 export type Outcome = 'ok' | 'network' | 'duplicate' | 'business' | 'aborted'
-type Value = string | boolean | number | readonly string[] | readonly number[] | Record<string, string | number | boolean>
+type Value = string | boolean | number | readonly (string | boolean | number)[] | Record<string, string | number | boolean>
 type Request = { id: number; action: string; value: Value }
 type TestDriver = {
     request: (request: Request, signal: AbortSignal) => Promise<Outcome>

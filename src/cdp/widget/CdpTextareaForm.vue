@@ -1,10 +1,10 @@
 <template>
     <Form ref="form" :show-error-message="true" class="cdp-form-surface cdp-textarea-sheet__form" :data="{ value }" @submit="!composing && emit('submit')">
         <CdpGroup class="cdp-textarea-sheet__card" :bordered="false">
-            <FormItem name="value" :label-width="0" :rules="editorFeedbackRules">
+            <FormItem name="value" :label-width="0" :rules="rules ? [...rules] : editorFeedbackRules">
                 <Cell :bordered="false">
                     <template #note>
-                        <Textarea ref="editor" v-field-name="{ label }" v-keyboard-focus autofocus class="cdp-textarea-sheet__input cdp-keyboard-focus" :value="value" :maxlength="maxlength" :indicator="Boolean(maxlength)" :allow-input-over-max="overLimit" :placeholder="placeholder" :disabled="disabled" :bordered="false" @beforeinput.capture="beforeInput" @paste.capture="paste" @compositionstart.capture="startComposition" @compositionend.capture="endComposition" @change="emit('change', String($event))" />
+                        <Textarea ref="editor" v-field-name="{ label }" v-keyboard-focus autofocus class="cdp-textarea-sheet__input cdp-keyboard-focus" :value="value" :maxlength="maxlength" :indicator="Boolean(maxlength)" :allow-input-over-max="overLimit" :placeholder="placeholder" :disabled="disabled" :bordered="false" @beforeinput.capture="beforeInput" @paste.capture="paste" @compositionstart.capture="startComposition" @compositionend.capture="endComposition" @blur="emit('blur')" @change="emit('change', String($event))" />
                     </template>
                 </Cell>
             </FormItem>
@@ -18,10 +18,10 @@ import { editorFeedbackRules, useEditorFeedback } from '../components/form-field
 import { vFieldName } from '../components/field-accessibility'
 import { vKeyboardFocus } from '../components/keyboard-focus'
 import CdpGroup from '../list/CdpGroup.vue'
-import { Cell, Form, FormItem, Textarea, type FormInstanceFunctions } from 'tdesign-mobile-vue'
+import { Cell, Form, FormItem, Textarea, type FormInstanceFunctions, type FormRule } from 'tdesign-mobile-vue'
 
-const props = defineProps<{ label: string; value: string; maxlength?: number; placeholder?: string; disabled?: boolean; descriptionId?: string; error?: string }>()
-const emit = defineEmits<{ change: [value: string]; submit: [] }>()
+const props = defineProps<{ label: string; value: string; maxlength?: number; placeholder?: string; disabled?: boolean; descriptionId?: string; error?: string; rules?: readonly FormRule[] }>()
+const emit = defineEmits<{ change: [value: string]; blur: []; submit: [] }>()
 const form = useTemplateRef<FormInstanceFunctions>('form')
 const editor = useTemplateRef<InstanceType<typeof Textarea>>('editor')
 onMounted(() => {
@@ -86,7 +86,15 @@ function endComposition(event: CompositionEvent) {
     }
 }
 
-defineExpose({ composing })
+async function validate(): Promise<string | undefined> {
+    if (!props.rules?.length) return
+    const result = await form.value?.validateOnly({ fields: ['value'] })
+    if (!result || result === true) return
+    const error = Array.isArray(result.value) ? result.value.find((rule) => rule.result !== true) : undefined
+    return error?.message
+}
+
+defineExpose({ composing, validate })
 </script>
 
 <style scoped>
@@ -114,7 +122,7 @@ defineExpose({ composing })
     padding: 0;
 }
 .cdp-textarea-sheet__form :deep(.t-form__item-tips) {
-    padding-block-end: var(--td-spacer, 8px);
+    padding: 0 var(--td-spacer-2, 16px) var(--td-spacer, 8px);
     overflow-wrap: anywhere;
 }
 .cdp-textarea-sheet__form :deep(.t-form__label) {
@@ -129,7 +137,8 @@ defineExpose({ composing })
     flex: 1;
     min-height: 0;
     min-width: 0;
-    --td-textarea-padding: 0px;
+    /* Form resets the native Textarea padding. Restore it inside the Sheet. */
+    padding: var(--td-textarea-padding, 16px);
 }
 /* TDesign 1.17.2 applies an inline one-row height with autosize disabled. */
 .cdp-textarea-sheet__input :deep(.t-textarea__wrapper-inner) {

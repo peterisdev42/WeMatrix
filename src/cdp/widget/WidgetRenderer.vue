@@ -2,12 +2,12 @@
     <div v-if="resolveValue(widget.visible ?? true)" ref="root" class="cdp-widget" :data-cdp-widget="widget.id" :data-testid="widget.id">
         <CdpCollapse v-if="widget.kind === 'readonly-collapse'" :widget="widget" />
         <CdpSwipeCell v-else-if="swipe" :id="widget.id" :actions="swipe.actions" :equivalent="swipe.equivalent" :disabled="disabled" :busy="rowPending" @action="actionOption">
-            <CdpWidgetRow :inert="open || Boolean(confirmation)" :widget="widget" :value="stepper?.preview.value ?? value" :interactive="!passive" :readonly="model.readonly.value" :disabled="disabled" :unavailable="unavailable" :pending="rowPending" :revealed="revealed" @activate="activate" @commit="commitControl" />
+            <CdpWidgetRow :inert="open || Boolean(confirmation)" :widget="widget" :value="stepper?.preview.value ?? value" :interactive="!passive" :readonly="model.readonly.value" :disabled="disabled" :unavailable="unavailable" :no-options="noOptions" :pending="rowPending" :revealed="revealed" @activate="activate" @commit="commitControl" />
         </CdpSwipeCell>
-        <CdpWidgetRow v-else :inert="open || Boolean(confirmation)" :widget="widget" :value="stepper?.preview.value ?? value" :interactive="!passive" :readonly="model.readonly.value" :disabled="disabled" :unavailable="unavailable" :pending="rowPending" :revealed="revealed" @activate="activate" @commit="commitControl" />
+        <CdpWidgetRow v-else :inert="open || Boolean(confirmation)" :widget="widget" :value="stepper?.preview.value ?? value" :interactive="!passive" :readonly="model.readonly.value" :disabled="disabled" :unavailable="unavailable" :no-options="noOptions" :pending="rowPending" :revealed="revealed" @activate="activate" @commit="commitControl" />
 
         <input v-if="widget.kind === 'file-picker'" ref="file" type="file" hidden :accept="widget.accept" @change="chooseFile" />
-        <CdpTextDialog v-if="open && textEditor" :config="textEditor" :label="title" :value="value" :pending="pending" :error="error" @edit="model.reset" @commit="commit" @cancel="cancel" />
+        <CdpTextDialog v-if="open && textEditor" :config="textEditor" :label="title" :value="value" :pending="pending" :error="error" @commit="commit" @cancel="cancel" />
         <CdpSelector v-if="selector" :visible="open" :config="selector" :label="title" :value="value" :pending="pending" @commit="commit" @cancel="cancel" />
         <CdpUploadDialog v-if="open && upload" :config="upload" :label="title" :value="value" :error="error" :pending="pending" @commit="commit" @cancel="cancel" />
         <CdpAccessibleDialog v-if="open && formDialog" dismiss-on-overlay :busy="formPending" :visible="true" :title="resolveValue(formDialog.title)" :cancel-btn="{ content: t('cdp.cancel'), variant: 'text', disabled: formPending }" :confirm-btn="{ content: t('cdp.confirm'), variant: 'text', loading: formPending }" @confirm="form?.submit()" @cancel="cancel">
@@ -36,6 +36,7 @@ import { useWidgetModel } from './models'
 import type { EditorValue } from './models'
 import CdpCollapse from './CdpCollapse.vue'
 import CdpForm from '../form/CdpForm.vue'
+import { canSelect } from './choices'
 import CdpSelector from './CdpSelector.vue'
 import CdpSwipeCell from './CdpSwipeCell.vue'
 import CdpTextDialog from './CdpTextDialog.vue'
@@ -82,9 +83,10 @@ const unavailable = computed(() => {
     const widget = props.widget
     return model.unavailable.value || (widget.kind === 'copy-text' && runtime.adapters.value.browser.canCopy?.() === false) || (widget.kind === 'share' && !runtime.adapters.value.browser.canShare()) || ('actionId' in widget && !runtime.actionAvailable(widget.actionId))
 })
+const noOptions = computed(() => !canSelect(props.widget, (id) => runtime.actionAvailable(id)))
 const disabled = computed(() => {
     const widget = props.widget
-    return model.disabled.value || unavailable.value || ((widget.kind === 'copy-text' || widget.kind === 'secret') && !availableText.value)
+    return noOptions.value || model.disabled.value || unavailable.value || ((widget.kind === 'copy-text' || widget.kind === 'secret') && !availableText.value)
 })
 const stepper = props.widget.kind === 'stepper' ? useStepperBatch({
     read: () => value.value,
@@ -273,7 +275,7 @@ async function commit(value: EditorValue) {
         if (props.widget.kind === 'textarea') showToast(t('cdp.saved'), 'success', 1400)
         close()
     } else if (model.error.value && !upload.value && !textEditor.value) {
-        showToast(model.error.value, 'error', 1800)
+        showToast(model.error.value, 'error', 2200, selector.value ? 'top' : 'middle')
     }
     return result?.ok === true
 }

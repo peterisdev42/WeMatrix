@@ -70,6 +70,14 @@ a:focus-visible,
     text-overflow: ellipsis;
     white-space: nowrap;
 }
+:is(.app-editor-feedback .t-toast, .t-toast.app-editor-feedback) {
+    top: calc(env(safe-area-inset-top, 0px) + var(--td-spacer, 8px));
+    pointer-events: none;
+}
+:is(.app-editor-feedback .t-toast, .t-toast.app-editor-feedback) :is(.t-toast__text--row, .t-toast__text--column) {
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
 h1,
 h2,
 h3 {

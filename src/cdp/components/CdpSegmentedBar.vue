@@ -1,22 +1,13 @@
 <script setup lang="ts">
-import { h, shallowRef, watchPostEffect } from 'vue'
-import { Cell, CellGroup, Segmented } from 'tdesign-mobile-vue'
+import { shallowRef, watchPostEffect } from 'vue'
+import { Segmented } from 'tdesign-mobile-vue'
 import type { SegmentedItem } from 'tdesign-mobile-vue/es/segmented/type'
 
 const props = defineProps<{ label: string; options: SegmentedItem[] }>()
 const value = defineModel<string | number>({ required: true })
 const controlRef = shallowRef<InstanceType<typeof Segmented> | null>(null)
 const tabs = () => Array.from(controlRef.value?.$el.querySelectorAll('.t-segmented__item') ?? []) as HTMLElement[]
-const control = () => h(Segmented, {
-    ref: (instance) => { controlRef.value = instance as InstanceType<typeof Segmented> | null },
-    role: 'tablist',
-    'aria-label': props.label,
-    options: props.options,
-    value: value.value,
-    block: true,
-    onChange: (event) => { value.value = event.value },
-    onKeydown: keyboard,
-})
+const available = () => props.options.filter((item) => !item.disabled)
 
 watchPostEffect(() => {
     for (const [index, item] of props.options.entries()) {
@@ -26,12 +17,13 @@ watchPostEffect(() => {
         tab.setAttribute('role', 'tab')
         tab.setAttribute('aria-selected', String(selected))
         tab.setAttribute('aria-disabled', String(Boolean(item.disabled)))
-        tab.tabIndex = selected && !item.disabled ? 0 : -1
+        const active = available().find((option) => option.value === value.value) ?? available()[0]
+        tab.tabIndex = active === item ? 0 : -1
     }
 })
 
 function keyboard(event: KeyboardEvent) {
-    const items = props.options.filter((item) => !item.disabled)
+    const items = available()
     const index = items.findIndex((item) => item.value === value.value)
     const next = event.key === 'Home' ? items[0]
         : event.key === 'End' ? items.at(-1)
@@ -46,19 +38,13 @@ function keyboard(event: KeyboardEvent) {
 </script>
 
 <template>
-    <CellGroup theme="card" class="cdp-segmented-bar">
-        <Cell :title="control" :bordered="false" />
-    </CellGroup>
+    <Segmented ref="controlRef" class="cdp-segmented-bar" role="tablist" :aria-label="label" :options="options" :value="value" :disabled="!available().length" block @change="value = $event.value" @keydown="keyboard" />
 </template>
 
 <style scoped>
 .cdp-segmented-bar {
-    margin-block-start: var(--td-spacer-2, 16px);
-}
-.cdp-segmented-bar :deep(.t-cell__title) {
-    min-width: 0;
-}
-.cdp-segmented-bar :deep(.t-segmented) {
+    width: auto;
+    margin: var(--td-spacer-2, 16px) var(--td-spacer-2, 16px) 0;
     overflow-x: auto;
     overscroll-behavior-inline: contain;
 }

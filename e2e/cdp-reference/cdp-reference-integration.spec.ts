@@ -33,7 +33,14 @@ async function inspectCards(page: Page) {
             const overlay = cell.closest('.t-dialog, .t-popup__content')
             const popup = cell.closest('.cdp-selector--choices, .cdp-upload-editor, .cdp-textarea-sheet__body, .reference-sheet')
             const content = popup ?? (!overlay && cell.closest('.reference-list, .cdp-content, .cdp-page'))
-            if (content) {
+            if (popup?.classList.contains('cdp-textarea-sheet__body')) {
+                const textarea = popup.querySelector('textarea')
+                if (textarea) {
+                    const editor = textarea.getBoundingClientRect()
+                    if (editor.left - bounds.left < 15 || bounds.right - editor.right < 15) violations.push('missing editor content inset')
+                    if (getComputedStyle(popup.querySelector('.t-textarea')!).backgroundColor !== getComputedStyle(popup).backgroundColor) violations.push('discontinuous Sheet surface')
+                }
+            } else if (content) {
                 const region = content.getBoundingClientRect()
                 if (bounds.left - region.left < 15 || region.right - bounds.right < 15) violations.push('missing Card side gutters')
                 const left = backdrop(card.parentElement, bounds.left - 2, middle)
@@ -96,6 +103,7 @@ for (const review of [
                 await expect(page.locator('.app-window > [inert]')).toHaveCount(0)
                 expect(routes.has(path), id + ' duplicate ' + path).toBe(false)
                 routes.add(path)
+                await expect(page.locator('.page-forward-leave-active')).toHaveCount(0)
                 const cells = await view.locator('.t-cell:visible').count()
                 observations.push({ id, group, path, cells })
                 for (const issue of await inspectCards(page)) issues.push({ id, ...issue })
@@ -136,11 +144,11 @@ test('B05 detects an opaque Form masking a correctly inset Card', async ({ page 
 test('B02–B04 keep automatic and touch focus borderless, with a keyboard cue in Search and Sheet', async ({ page }) => {
     const errors = await setup(page)
     await goto(page, 'r09?choose=multi')
-    const search = page.locator('.reference-search input')
+    const search = page.locator('.cdp-search input')
     await search.tap()
     expect(await focusAppearance(search)).toEqual({ focused: true, editorFrame: false, wrapperFocus: false })
     await search.fill('张')
-    const clear = page.locator('.reference-search .t-search__clear')
+    const clear = page.locator('.cdp-search .t-search__clear')
     await search.press('Tab')
     await expect(clear).toBeFocused()
     await clear.press('Shift+Tab')
