@@ -3,7 +3,7 @@
         <CdpPageHeader>
             <CdpNavbarView :title="title" :short-title="resolveValue(config.shortTitle ?? title)" :action="resolveValue(config.confirmLabel ?? t('cdp.confirm'))" :busy="operation.pending.value" :disabled="!canConfirm" :back="back" @action="confirm" />
             <template v-if="config.search" #search><CdpSearch v-model="query" :config="config.search" /></template>
-                    <template v-if="config.segmented" #tools><CdpConfiguredSegmented :config="config.segmented" /></template>
+            <template v-if="config.segmented" #tools><CdpConfiguredSegmented :config="config.segmented" /></template>
         </CdpPageHeader>
         <main class="cdp-selection-content">
             <List ref="list" :async-loading="footer" @load-more="remote.next">
@@ -13,8 +13,8 @@
                         <CdpCell v-for="option in options" :key="option.id" :title="resolveValue(option.label)" :description="resolveValue(option.description ?? '')" :avatar="option.avatar" :checked="picked.includes(option.value)" :radio="!multiple" :interactive="enabled(option)" :disabled="!enabled(option) || locked" :tabindex="!enabled(option) || locked ? undefined : multiple || option === tabStop ? 0 : -1" :data-choice="option.id" @activate="choose(option)" @keydown.capture="radioKey($event, option)" />
                     </div>
                 </CdpGroup>
-                <CdpListStatus v-if="remote.state.value === 'error' && !options.length" kind="error" :message="t('cdp.loadFailed')" :retry-label="t('cdp.retry')" @retry="remote.retry" />
-                <CdpListStatus v-else-if="remote.state.value === 'ready' && !options.length" kind="empty" :message="resolveValue(config.emptyMessage ?? t(query.trim() ? 'cdp.noMatchingResults' : 'cdp.noOptions'))" />
+                <CdpListStatus v-if="failedIntent && failedIntent !== 'next'" kind="error" :message="statusMessage" :pending="retryPending" :retry-label="t('cdp.retry')" @retry="remote.retry" />
+                <CdpListStatus v-else-if="remote.state.value === 'ready' && !options.length && !remote.canLoadMore.value" kind="empty" :message="resolveValue(config.emptyMessage ?? t(query.trim() ? 'cdp.noMatchingResults' : 'cdp.noOptions'))" />
             </List>
         </main>
     </section>
@@ -32,7 +32,7 @@ import CdpGroup from '../list/CdpGroup.vue'
 import CdpListStatus from '../list/CdpListStatus.vue'
 import CdpSkeleton from '../list/CdpSkeleton.vue'
 import { useNativeLoadMore } from '../list/native-load-more'
-import { useDataSource } from '../list/remote'
+import { failureMessage, useDataSource } from '../list/remote'
 import { useRuntime } from '../runtime/context'
 import { useOperation } from '../runtime/operation'
 import CdpCell from '../widget/CdpCell.vue'
@@ -63,18 +63,22 @@ const visibleEnabled = computed(() => options.value.filter(enabled))
 const tabStop = computed(() => visibleEnabled.value.find((option) => picked.value.includes(option.value)) ?? visibleEnabled.value[0])
 const locked = computed(() => saved.value || operation.pending.value || resolveValue(props.config.disabled ?? false))
 const known = shallowReactive(new Map<Scalar, SelectionOption>())
+watch(() => props.config.source, () => known.clear(), { flush: 'sync' })
 watch(options, (items) => items.forEach((item) => known.set(item.value, item)), { immediate: true })
 const canConfirm = computed(() => {
     if (locked.value || (!multiple.value && !picked.value.length)) return false
     const candidates = props.config.source ? [...known.values()] : local.value
     return candidates.some(enabled) && picked.value.every((value) => candidates.some((option) => option.value === value && enabled(option)) || (multiple.value && initial.includes(value)))
 })
+const failedIntent = remote.failedIntent
+const retryPending = computed(() => Boolean(failedIntent.value) && remote.state.value !== 'error')
+const statusMessage = computed(() => retryPending.value ? t('cdp.retrying') : failedIntent.value ? t(failureMessage[failedIntent.value]) : '')
 const footer = computed(() => {
+    if (failedIntent.value === 'next') {
+        return () => h(CdpListStatus, { kind: 'inline-error', scope: 'block', message: statusMessage.value, pending: retryPending.value, retryLabel: t('cdp.retry'), retryDescription: t('cdp.retryLoadMore'), onRetry: remote.retry })
+    }
     if (remote.state.value === 'paging' || remote.state.value === 'refresh') return 'loading'
     if (remote.canLoadMore.value) return 'load-more'
-    if (remote.state.value === 'error' && options.value.length) {
-        return () => h(CdpListStatus, { kind: 'page-error', message: t('cdp.loadMoreFailed'), retryLabel: t('cdp.retry'), retryDescription: t('cdp.retryLoadMore'), onRetry: remote.retry })
-    }
     return undefined
 })
 

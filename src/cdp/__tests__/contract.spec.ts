@@ -68,15 +68,26 @@ describe('CDP SPEC 1.1 registry', () => {
 describe('CDP fail-closed configuration', () => {
     const readonly = () => widgetFixture('readonly', 'label')
 
-    it.each(['choice', 'editor', 'custom', 'radio', 'multi', 'cascade', 'tree', 'datetime', 'toString', 'swipe-form-dialog'])('rejects unregistered Widget kind %s', (kind) => {
+    it.each(['segmented', 'choice', 'editor', 'custom', 'radio', 'multi', 'cascade', 'tree', 'datetime', 'toString', 'swipe-form-dialog'])('rejects unregistered Widget kind %s', (kind) => {
         expect(() => assertPageConfig(page([{ ...readonly(), kind }]))).toThrow(/unknown Widget kind/)
+    })
+
+    it.each([0, false, '0'] as const)('requires an explicit migration from a legacy segmented field with scalar %s', (value) => {
+        const field = { kind: 'segmented', name: 'mode', label: 'Mode', options: [{ id: 'current', label: 'Current', value }] }
+        const form = { id: 'legacy', title: 'Editor', submitActionId: 'fixture-submit', fields: [field], initial: { mode: value } }
+        const config = [{ kind: 'form', id: 'form', form }]
+        expect(() => assertPageConfig(page([], config))).toThrow(/unknown FormField kind segmented/)
+        expect(form.initial.mode).toBe(value)
+        const migrated = { ...form, fields: [{ ...field, kind: 'radio-group' }] }
+        expect(() => assertPageConfig(page([], [{ ...config[0], form: migrated }]))).not.toThrow()
+        expect(migrated.initial.mode).toBe(value)
     })
 
     it.each(['component', 'slot', 'slots', 'render', 'html', 'props', 'container', 'presentation', 'default'])('rejects presentation escape %s', (name) => {
         expect(() => assertPageConfig(page([{ ...readonly(), [name]: h('span') }]))).toThrow(/unknown property/)
     })
 
-    it.each(['switch', 'checkbox', 'slider', 'range-slider', 'segmented', 'picker', 'text', 'swipe-navigation'] as const)('rejects wrapping %s in an arbitrary SwipeCell', (kind) => {
+    it.each(['switch', 'checkbox', 'slider', 'range-slider', 'picker', 'text', 'swipe-navigation'] as const)('rejects wrapping %s in an arbitrary SwipeCell', (kind) => {
         const row = widgetFixture(kind, 'row')
         expect(() => assertPageConfig(page([{ ...row, container: 'swipe' }]))).toThrow(/unknown property container/)
     })

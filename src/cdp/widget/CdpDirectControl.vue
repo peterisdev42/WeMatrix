@@ -2,24 +2,21 @@
     <Stepper v-if="config.kind === 'stepper'" v-bind="numeric" :value="value" :disabled :aria-label="label" @change="step" />
     <CdpSwitchControl v-else-if="config.kind === 'switch'" :value="props.value === true" :disabled="disabled && !pending" :busy="pending" :label="label" @change="change" />
     <Checkbox v-else-if="config.kind === 'checkbox'" icon="rectangle" :checked="props.value === true" :disabled :aria-label="label" role="checkbox" :tabindex="disabled ? -1 : 0" :aria-disabled="disabled" :aria-checked="props.value === true" @keydown="toggle" @change="change" />
-    <Segmented v-else-if="config.kind === 'segmented'" block :options="optionsNative" :value="encoded" :disabled :aria-label="label" :tabindex="disabled ? -1 : 0" @keydown="segmentKey" @change="choice($event.value)" />
     <Rate v-else-if="config.kind === 'rate'" class="cdp-rate" placement="" :gap="rateGap" :value="ratePreview ?? value" :count="config.count" :allow-half="config.allowHalf" :disabled :aria-label="label" role="slider" :aria-valuenow="ratePreview ?? value" :aria-valuemin="0" :aria-valuemax="config.count ?? 5" :tabindex="disabled ? -1 : 0" @keydown="rateKey" @click.capture="alignRatePointer" @touchstart.capture="startRate" @touchmove.capture="moveRate" @touchend="endRate" @touchcancel="cancelRate" @change="rateChange" />
     <CdpSliderTrack v-else :label="label" :value="sliderValue" :disabled="disabled && !pending" :busy="pending" v-bind="numeric" indexed-endpoints @preview="emit('preview', $event)" @commit="commitSlider" />
 </template>
 
 <script setup lang="ts">
 import { computed, shallowRef } from 'vue'
-import { Checkbox, Rate, Segmented, Stepper } from 'tdesign-mobile-vue'
-import { resolveValue } from '../core/values'
+import { Checkbox, Rate, Stepper } from 'tdesign-mobile-vue'
 import type { WidgetConfig } from './types'
 import type { FormFieldConfig } from '../form/types'
 import CdpSliderTrack from '../components/CdpSliderTrack.vue'
 import CdpSwitchControl from '../components/CdpSwitchControl.vue'
-import { encode, findOption, present } from './choices'
 import { isNumber, isRange, isScalar } from './models'
 import type { EditorValue } from './models'
 
-type DirectKind = 'stepper' | 'switch' | 'checkbox' | 'slider' | 'range-slider' | 'rate' | 'segmented'
+type DirectKind = 'stepper' | 'switch' | 'checkbox' | 'slider' | 'range-slider' | 'rate'
 
 const props = defineProps<{
     config: WidgetConfig<DirectKind> | FormFieldConfig<DirectKind>
@@ -30,9 +27,6 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{ commit: [value: EditorValue]; preview: [value?: number | number[]] }>()
 
-const options = computed(() => (props.config.kind === 'segmented' ? resolveValue(props.config.options) : []))
-const optionsNative = computed(() => options.value.map(present))
-const encoded = computed(() => (isScalar(props.value) ? encode(props.value) : undefined))
 const value = computed(() => (isNumber(props.value) ? props.value : undefined))
 const numeric = computed(() => {
     const config = props.config
@@ -46,26 +40,10 @@ function change(next: unknown) {
     if (isScalar(next)) emit('commit', next)
 }
 
-function choice(key: unknown) {
-    const selected = findOption(options.value, key)
-    if (selected) change(selected.value)
-}
-
 function toggle(event: KeyboardEvent) {
     if (props.disabled || (event.key !== 'Enter' && event.key !== ' ')) return
     event.preventDefault()
     if (event.currentTarget instanceof HTMLElement) event.currentTarget.click()
-}
-
-function segmentKey(event: KeyboardEvent) {
-    if (props.disabled || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return
-    const enabled = options.value.filter((option) => !resolveValue(option.disabled ?? false))
-    const index = enabled.findIndex((option) => option.value === props.value)
-    const next = enabled[index + (event.key === 'ArrowLeft' ? -1 : 1)]
-    if (next) {
-        event.preventDefault()
-        change(next.value)
-    }
 }
 
 function step(next: string | number) {

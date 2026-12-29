@@ -90,7 +90,6 @@ export function canSelect(config: WidgetConfig | FormFieldConfig, actionAvailabl
         case 'action-sheet':
         case 'radio-group':
         case 'checkbox-group':
-        case 'segmented':
             return resolveValue(config.options).some(optionEnabled)
         case 'picker': {
             const columns = resolveValue(config.columns)

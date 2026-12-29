@@ -41,10 +41,6 @@ export function renderInventory({ widgetRegistry, formFieldCatalog, directoryCat
     const details = new Map()
     function inventory(scope, kinds, section, composition) {
         return kinds.map((kind) => {
-            if (kind === 'segmented') {
-                const note = scope === 'FormField' ? 'Both long-form demos include the registered compatibility field.' : 'Member status · device and guest results'
-                return row(scope, kind, scope === 'Widget' ? groups.get(kind) : 'Forms', composition(kind), '`?section=control&control=segmented`', note)
-            }
             const config = playgroundPage(section, kind)
             assertPageConfig(config)
             if (!config.blocks.length) throw new Error(`Missing showcase for ${scope}/${kind}`)
@@ -71,7 +67,7 @@ export function renderInventory({ widgetRegistry, formFieldCatalog, directoryCat
         '',
         `${widgets.length} Widgets and ${fields.length} FormFields. Every detail route is under \`/setting/debug/widgets\`.`,
         '',
-        'Directory sections expand in place on the Playground home page.',
+        'Directory sections expand in place on the Playground home page. The Segmented destination demonstrates the page toolbar. Former Segmented FormField bookmarks resolve there via replace.',
         '',
         ...[...categories.values()].map((title) => '- ' + title),
         '- Shared Foundations',
@@ -95,7 +91,7 @@ export function renderInventory({ widgetRegistry, formFieldCatalog, directoryCat
         '',
         '## Fixture inventory',
         '',
-        'Includes historical fixtures retained for regression. A linked assertion records a test to run. Review the round-three report for same-run outcomes.',
+        'Includes historical fixtures retained for regression. A linked assertion records a test to run. Review the product review reports for same-run outcomes.',
         '',
         '| Group | Title | Fixture IDs | Interaction or behavior | Reset |',
         '|---|---|---|---|---|',

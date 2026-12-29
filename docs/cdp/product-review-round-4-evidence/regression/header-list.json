@@ -1,0 +1,81 @@
+{
+  "test": "R3-03 to R3-05 keep search above tabs and scope empty and paging feedback",
+  "geometry": {
+    "navbar": {
+      "x": 0,
+      "right": 390,
+      "y": 0,
+      "width": 390,
+      "height": 48,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "surface": {
+      "x": 0,
+      "right": 390,
+      "y": 48,
+      "width": 390,
+      "height": 56,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "leftPadding": 16,
+      "rightPadding": 16,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "input": {
+      "x": 16,
+      "right": 374,
+      "y": 56,
+      "width": 358,
+      "height": 40,
+      "scrollWidth": 358,
+      "clientWidth": 358,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "tools": {
+      "x": 16,
+      "right": 374,
+      "y": 120,
+      "width": 358,
+      "height": 32,
+      "scrollWidth": 358,
+      "clientWidth": 358,
+      "leftPadding": 2,
+      "rightPadding": 2,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "card": {
+      "x": 16,
+      "right": 374,
+      "y": 213,
+      "width": 358,
+      "height": 336,
+      "scrollWidth": 358,
+      "clientWidth": 358,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    }
+  },
+  "before": {
+    "length": 4,
+    "position": 3,
+    "entry": "h9wi4bqkn4m-1",
+    "path": "http://127.0.0.1:5191/setting/debug/widgets?section=control&control=segmented"
+  }
+}

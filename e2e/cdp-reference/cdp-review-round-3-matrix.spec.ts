@@ -50,7 +50,7 @@ test('R3-Matrix list-group emptiness, hidden-group recovery, concurrent loading 
 
     await search.fill('fail')
     await expect(b.getByText('Record B')).toBeVisible()
-    await expect(a.getByRole('alert')).toContainText('Could not load content')
+    await expect(a.getByRole('alert')).toContainText('Could not load results for this query')
     await capture.image(page, 'other-group-failed')
     await a.getByRole('button', { name: 'Try again' }).click()
     await expect(a.getByText('Record A')).toBeVisible()

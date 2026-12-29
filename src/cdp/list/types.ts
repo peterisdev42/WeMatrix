@@ -28,9 +28,17 @@ export type RemoteBlock<K extends WidgetKind = WidgetKind> = {
         query?: ValueSource<string>
         refreshVersion?: ValueSource<number>
         group?: { title: LocalText; description?: LocalText; empty?: 'show' | 'hide' }
+        visible?: ValueSource<boolean>
+        empty?: 'show' | 'hide'
         emptyMessage?: LocalText
         skeleton: { count: number; layout: SkeletonLayout }
     } & ({ pagination: 'none'; paginationTrigger?: never } | { pagination: 'cursor'; paginationTrigger?: 'scroll' | 'manual' })
 }[K]
+
+// Status is scoped to the currently mounted source for a block ID.
+export interface RemoteBlockStatus {
+    source: RemoteBlock['source']
+    result: 'loading' | 'error' | 'rows' | 'more' | 'empty'
+}
 
 export type ListBlock = { kind: 'static'; id: string; widgets: readonly WidgetConfig[] } | { kind: 'group'; id: string; title: LocalText; description?: LocalText; widgets: readonly WidgetConfig[] } | RemoteBlock | { kind: 'form'; id: string; form: FormConfig; presentation?: 'page' | 'sheet'; title?: LocalText; submitLabel?: LocalText | false }

@@ -58,7 +58,6 @@ export const scenarioActionCases = {
 }
 
 export const scenarioEditorCases = [
-    ['segmented/segments', 'skips disabled Segmented choices and only saves available choices from keyboard or click'],
     ['tree-select/tree-path', 'confirms an intermediate TreeSelect path without changing it on cancel'],
     ['cascader/cascader-path', 'commits the selected Cascader leaf as its full path'],
 ] as const

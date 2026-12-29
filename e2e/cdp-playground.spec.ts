@@ -1,3 +1,4 @@
+import { formFieldCatalog } from '../src/cdp/form/catalog'
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import { evidence, openRegression } from './cdp-reference/evidence'
 
@@ -669,7 +670,6 @@ test('keeps the registered control and Collapse Skeleton heights equal to their 
         ['stepper', 3, 0],
         ['switch', 1, 0],
         ['checkbox', 1, 0],
-        ['segmented', 0, 0],
         ['slider', 1, 1],
         ['range-slider', 1, 2],
         ['rate', 5, 0],
@@ -691,7 +691,7 @@ test('keeps the registered control and Collapse Skeleton heights equal to their 
 test('operates each native selector from its FormItem before saving the standalone draft', async ({ page }) => {
     await open(page, 'form', 'fields-direct')
     const form = page.locator('.t-form')
-    await expect(form.locator('.t-form__item')).toHaveCount(11)
+    await expect(form.locator('.t-form__item')).toHaveCount(10)
     const slider = form.getByRole('slider', { name: 'Slider', exact: true })
     await slider.press('End')
     await expect(slider).toHaveAttribute('aria-valuenow', '100')
@@ -830,15 +830,7 @@ test('edits native boolean and choice FormItems and enforces disabled choices', 
     await expect(checkboxField).toBeHidden()
     await expect(checkboxEntry).toContainText('Manual, Automatic')
 
-    const segments = form.locator('.t-segmented')
-    await segments.press('ArrowLeft')
-    await expect(segments.locator('.t-segmented__item--active')).toHaveText('Automatic')
-    const blockedSegment = segments.locator('.t-segmented__item--disabled').filter({ hasText: 'Unavailable' })
-    await blockedSegment.scrollIntoViewIfNeeded()
-    const bounds = await blockedSegment.boundingBox()
-    if (!bounds) throw new Error('Missing disabled native segment')
-    await page.mouse.click(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2)
-    await expect(segments.locator('.t-segmented__item--active')).toHaveText('Automatic')
+    await expect(form.locator('.t-segmented')).toHaveCount(0)
     const rating = form.getByRole('slider', { name: 'Half-star rating', exact: true })
     await expect(rating).toHaveAttribute('aria-valuenow', '2.5')
     await rating.press('ArrowUp')
@@ -1225,7 +1217,7 @@ test('keeps native form cards when entering through a Cell or SwipeCell', async 
         await expect(page).toHaveURL(new RegExp(`section=control-form&control=${kind}$`))
         const form = page.locator('.t-form .t-cell-group--card')
         const rows = page.locator('.t-form .t-form__item')
-        await expect(rows).toHaveCount(fromSwipe ? 3 : 25)
+        await expect(rows).toHaveCount(fromSwipe ? 3 : Object.keys(formFieldCatalog).length + 1)
         await expect(page.locator('.t-cell .t-form')).toHaveCount(0)
         const titles = fromSwipe ? ['Name', 'Budget', 'Enabled'] : ['Name', 'Member limit', 'Enabled']
         for (const title of titles) {
@@ -1302,7 +1294,7 @@ test('hides a revealed demo secret after remounting its fixture', async ({ page 
 const expectedWidgetDirectory = {
     information: ['readonly', 'readonly-multiline', 'readonly-collapse', 'copy-text', 'secret', 'status', 'tag', 'avatar'],
     'text-editors': ['text', 'textarea', 'password', 'number'],
-    'direct-controls': ['stepper', 'switch', 'checkbox', 'segmented', 'slider', 'range-slider', 'rate'],
+    'direct-controls': ['stepper', 'switch', 'checkbox', 'slider', 'range-slider', 'rate', 'segmented'],
     selectors: ['radio-group', 'checkbox-group', 'action-sheet', 'picker', 'cascader', 'tree-select', 'color-picker'],
     'date-time': ['calendar', 'date-range', 'date-picker', 'time-picker', 'datetime-picker', 'duration'],
     'file-media': ['image-upload'],
@@ -1323,7 +1315,7 @@ for (const [category, kinds] of Object.entries(expectedWidgetDirectory)) {
             await expect(page).toHaveURL(new RegExp('section=control' + (category === 'forms' ? '-form' : '') + '&control=' + kind + '$'))
             if (category === 'forms') {
                 const form = page.locator('.t-form')
-                await expect(form.locator('.t-form__item')).toHaveCount(25)
+                await expect(form.locator('.t-form__item')).toHaveCount(Object.keys(formFieldCatalog).length + 1)
                 const dismiss = page.getByRole('button', { name: kind === 'form-sheet' ? 'Cancel' : 'Back', exact: true })
                 await dismiss.click()
                 await expect(rows).toHaveCount(kinds.length)
@@ -2424,7 +2416,7 @@ test('exposes a real pending submission and input constraints from the grouped f
 test('shows a configured custom validation error on every editable native FormItem', async ({ page }) => {
     for (const [group, editable] of [
         ['fields-input', 5],
-        ['fields-direct', 11],
+        ['fields-direct', 10],
         ['fields-selectors', 17],
         ['fields-file', 1],
     ] as const) {
@@ -2678,7 +2670,8 @@ test('CDP-SEARCH-01 uses native Search outside Cells and Forms with pageable, ab
     await results.getByRole('button', { name: 'Load more' }).press('Enter')
     await expect(results.getByText('Support')).toBeVisible()
     await query.fill('unknown')
-    await expect(results.getByText('Nothing to show')).toBeVisible()
+    await expect(results.locator('[data-cdp-status-scope=block]')).toHaveText('No matching results')
+    await expect(page.locator('.t-empty')).toHaveCount(0)
     await page.getByRole('button', { name: 'Clear search' }).press('Enter')
     await expect(query).toHaveValue('')
     await expect(results.getByText('Design')).toBeVisible()
@@ -2873,18 +2866,14 @@ test('folds FormField bookmarks into the two full form destinations without addi
     await expect(page).toHaveURL(/section=control&control=password$/)
     await page.goto(url + '?section=family&scenario=input')
     await expect(page).toHaveURL(/section=control&control=text$/)
-    const { formFieldCatalog } = await import('../src/cdp/form/catalog')
     for (const kind of Object.keys(formFieldCatalog)) {
         await page.goto(url + '?section=field&control=' + kind)
-        if (kind === 'segmented') await expect(page).toHaveURL(/section=control&control=segmented$/)
-        else {
-            await expect(page).toHaveURL(/section=control-form&control=form-page$/)
-            await expect(page.locator('.t-form__item')).toHaveCount(25)
-        }
+        await expect(page).toHaveURL(/section=control-form&control=form-page$/)
+        await expect(page.locator('.t-form__item')).toHaveCount(Object.keys(formFieldCatalog).length + 1)
     }
     await page.goto(url + '?section=control&control=form-dialog')
     await expect(page).toHaveURL(/section=control-form&control=form-sheet$/)
-    await expect(page.getByRole('dialog').locator('.t-form__item')).toHaveCount(25)
+    await expect(page.getByRole('dialog').locator('.t-form__item')).toHaveCount(Object.keys(formFieldCatalog).length + 1)
 })
 
 test('localizes the new catalog and native group headings in Simplified Chinese', async ({ page }) => {

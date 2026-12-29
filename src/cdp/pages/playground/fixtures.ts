@@ -4,6 +4,7 @@ import { workflows } from './workflow-catalog'
 import { widgetFixture } from './widget-fixtures'
 import { operationController } from './operation-controls'
 import { createStateSession, type StateSession } from './state-session'
+import { t } from '@/i18n'
 import { ref, type Ref } from 'vue'
 import { isFormFieldKind, isWidgetKind, widgetRegistry } from '@/cdp'
 import { commandKinds, directoryCategories, mediaKinds, listModes, navbarModes, parentPlaygroundRoute, playgroundLocation, sharedPages, widgetTitle } from './catalog'
@@ -70,7 +71,7 @@ function remote<K extends WidgetKind>(id: string, kind: K, scenario: RemoteScena
                         : Array.from({ length: rowCount }, (_, index) => {
                               const letter = String.fromCharCode(97 + index)
                               const fixture = widgetFixture(kind, `${id}-${cursor ?? 'first'}-${letter}`, { translate })
-                              const label = () => (kind === 'segmented' ? `${translate('Mode')} ${letter}` : `${/^[A-Z][1-6]$/u.test(id) ? id : translate(id.startsWith('skeleton-') ? 'Loaded row' : id)} ${translate(cursor ?? (updated ? 'refreshed' : 'first'))} ${letter}`)
+                              const label = () => `${/^[A-Z][1-6]$/u.test(id) ? id : translate(id.startsWith('skeleton-') ? 'Loaded row' : id)} ${translate(cursor ?? (updated ? 'refreshed' : 'first'))} ${letter}`
                               return { ...fixture, labelKey: undefined, label, icon: layout.icon ? ('user' as const) : undefined, description: layout.description ? () => translate('Example description') : undefined }
                           })
                 return { items, nextCursor: pagination !== 'none' && !cursor ? 'second' : null }
@@ -158,6 +159,8 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
                 blocks.push(operationController(context, session), {
                     kind: 'remote',
                     id: 'search-results',
+                    empty: 'show',
+                    emptyMessage: () => t('cdp.noMatchingResults'),
                     rowKind: 'readonly',
                     pagination: 'cursor',
                     paginationTrigger: 'manual',
@@ -410,6 +413,7 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
                         id,
                         message(title),
                         [...kinds.filter((kind) => !commandKinds.some((command) => command === kind) && !mediaKinds.some((media) => media === kind) && kind !== 'form-dialog' && kind !== 'form-page').map((kind) => navigation(kind, message(widgetTitle(kind)), 'control', kind)),
+                        ...(id === 'direct-controls' ? [navigation('segmented', message('Segmented control'), 'control', 'segmented')] : []),
                         ...(id === 'navigation-actions' ? [navigation('navigation', message('Navigation & Action Cells'), 'control', 'navigation')] : []),
                         ...(id === 'file-media' ? [navigation('image-upload', message('Files & Images'), 'control', 'image-upload')] : []),
                         ...(id === 'forms' ? [navigation('form-page', message('Form (page)'), 'control-form', 'form-page'), navigation('form-sheet', message('Form (Sheet)'), 'control-form', 'form-sheet')] : []), ...Object.entries(workflows).filter(([, workflow]) => workflow.group === id).map(([slug, workflow]) => navigation('workflow-' + slug, message(workflow.title), 'workflow', slug))],

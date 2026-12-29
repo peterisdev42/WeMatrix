@@ -68,7 +68,6 @@ export function widgetFixtures(behavior: FixtureBehavior = {}) {
         picker: (id) => ({ ...config(id, 'picker', label('Picker')), columns: [options], binding: editable<Scalar[]>(['automatic'], []) }),
         cascader: (id) => ({ ...config(id, 'cascader', label('Cascader')), options: tree, binding: editable<Scalar[]>(['team', 'design'], []) }),
         'tree-select': (id) => ({ ...config(id, 'tree-select', label('Tree select')), options: tree, binding: editable<Scalar[]>(['team', 'design'], []) }),
-        segmented: (id) => ({ ...config(id, 'segmented', label('Segmented')), options, binding: editable<Scalar>('manual') }),
         slider: (id) => ({ ...config(id, 'slider', label('Slider')), binding: editable(40) }),
         'range-slider': (id) => ({ ...config(id, 'range-slider', label('Range slider')), binding: editable<Range>([20, 60]) }),
         rate: (id) => ({ ...config(id, 'rate', label('Rating')), binding: editable(3) }),

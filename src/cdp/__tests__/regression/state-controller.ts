@@ -214,7 +214,6 @@ export function familyStateController(id: FamilyId, rows: readonly WidgetConfig[
             case 'range-slider':
                 return { ...widget, ...props, binding: binding(widget.binding, mock, modal) }
             case 'radio-group':
-            case 'segmented':
             case 'action-sheet':
                 return { ...widget, ...props, binding: binding(widget.binding, mock, modal) }
             case 'checkbox-group':

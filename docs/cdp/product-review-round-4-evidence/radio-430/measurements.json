@@ -1,0 +1,19 @@
+{
+  "test": "R4-01 migrated RadioGroup keeps typed values and separates child confirmation from the Form write",
+  "initialValue": 0,
+  "canceledWrites": [],
+  "savedValue": false,
+  "attempts": [
+    {
+      "mode": false,
+      "empty": "",
+      "guard": "ready"
+    },
+    {
+      "mode": false,
+      "empty": "",
+      "guard": "ready"
+    }
+  ],
+  "successfulWrites": 1
+}

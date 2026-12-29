@@ -1,0 +1,102 @@
+{
+  "test": "R4-02 selection keeps its draft across failed queries, pagination and stale responses",
+  "events": [
+    {
+      "id": 1,
+      "block": "selection",
+      "query": "",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 1,
+      "block": "selection",
+      "query": "",
+      "cursor": null,
+      "transition": "success"
+    },
+    {
+      "id": 2,
+      "block": "selection",
+      "query": "",
+      "cursor": "two",
+      "transition": "request"
+    },
+    {
+      "id": 2,
+      "block": "selection",
+      "query": "",
+      "cursor": "two",
+      "transition": "failure"
+    },
+    {
+      "id": 3,
+      "block": "selection",
+      "query": "old",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 3,
+      "block": "selection",
+      "query": "old",
+      "cursor": null,
+      "transition": "abort"
+    },
+    {
+      "id": 4,
+      "block": "selection",
+      "query": "current",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 3,
+      "block": "selection",
+      "query": "old",
+      "cursor": null,
+      "transition": "success"
+    },
+    {
+      "id": 4,
+      "block": "selection",
+      "query": "current",
+      "cursor": null,
+      "transition": "failure"
+    },
+    {
+      "id": 5,
+      "block": "selection",
+      "query": "current",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 5,
+      "block": "selection",
+      "query": "current",
+      "cursor": null,
+      "transition": "success"
+    },
+    {
+      "id": 6,
+      "block": "selection",
+      "query": "",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 6,
+      "block": "selection",
+      "query": "",
+      "cursor": null,
+      "transition": "success"
+    }
+  ],
+  "writes": [
+    [
+      "First",
+      "Second"
+    ]
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "test": "R4-02 pull refresh isolates partial failure and pagination retries reuse the cursor",
+  "events": [
+    {
+      "id": 1,
+      "block": "A",
+      "query": "",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 2,
+      "block": "B",
+      "query": "",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 1,
+      "block": "A",
+      "query": "",
+      "cursor": null,
+      "transition": "failure"
+    },
+    {
+      "id": 2,
+      "block": "B",
+      "query": "",
+      "cursor": null,
+      "transition": "success"
+    },
+    {
+      "id": 3,
+      "block": "A",
+      "query": "",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 3,
+      "block": "A",
+      "query": "",
+      "cursor": null,
+      "transition": "success"
+    },
+    {
+      "id": 4,
+      "block": "A",
+      "query": "",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 5,
+      "block": "B",
+      "query": "",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 4,
+      "block": "A",
+      "query": "",
+      "cursor": null,
+      "transition": "failure"
+    },
+    {
+      "id": 5,
+      "block": "B",
+      "query": "",
+      "cursor": null,
+      "transition": "success"
+    }
+  ]
+}

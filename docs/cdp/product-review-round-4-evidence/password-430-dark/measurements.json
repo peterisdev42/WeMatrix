@@ -1,0 +1,29 @@
+{
+  "test": "R4-04 320px dark enlarged and 430px inline passwords preserve hit area and validation",
+  "width": 430,
+  "enlargedTypography": false,
+  "target": {
+    "x": 354,
+    "y": 384,
+    "width": 44,
+    "height": 44
+  },
+  "cell": {
+    "x": 16,
+    "y": 378,
+    "width": 398,
+    "height": 56
+  },
+  "glyph": {
+    "x": 364,
+    "y": 394,
+    "width": 24,
+    "height": 24
+  },
+  "input": {
+    "x": 183.703125,
+    "y": 394,
+    "width": 162.296875,
+    "height": 24
+  }
+}

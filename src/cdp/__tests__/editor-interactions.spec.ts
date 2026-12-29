@@ -233,27 +233,29 @@ describe('direct native controls', () => {
         expect(write).toHaveBeenCalledTimes(3)
     })
 
-    it('skips disabled Segmented choices and only saves available choices from keyboard or click', async () => {
-        const fixture = widgetFixture('segmented', 'segment')
-        const widget: WidgetConfig<'segmented'> = {
-            ...fixture,
-            options: [
-                { id: 'manual', label: 'Manual', value: 'manual' },
-                { id: 'unavailable', label: 'Unavailable', value: 'unavailable', disabled: true },
-                { id: 'automatic', label: 'Automatic', value: 'automatic' },
-            ],
-        }
-        const wrapper = show(widget)
-        await wrapper.get('.t-segmented').trigger('keydown', { key: 'ArrowRight' })
-        await flushPromises()
-        expect(widget.binding.read()).toBe('automatic')
-        await wrapper.get('.t-segmented').trigger('keydown', { key: 'ArrowLeft' })
-        await flushPromises()
-        expect(widget.binding.read()).toBe('manual')
-        await click('.t-segmented__item', 'Unavailable')
-        expect(widget.binding.read()).toBe('manual')
-        await click('.t-segmented__item', 'Automatic')
-        expect(widget.binding.read()).toBe('automatic')
+    it('skips disabled page toolbar segments with keyboard and pointer input', async () => {
+        const selected = ref<string | number>(0)
+        const wrapper = show(widgetFixture('readonly'), {
+            segmented: {
+                label: 'View',
+                options: [
+                    { label: 'Manual', value: 0 },
+                    { label: 'Unavailable', value: 1, disabled: true },
+                    { label: 'Automatic', value: 2 },
+                ],
+                read: () => selected.value,
+                change: (value) => { selected.value = value },
+            },
+        })
+        const segment = (label: string) => wrapper.findAll('[role=tab]').find((tab) => tab.text() === label)!
+        await segment('Manual').trigger('keydown', { key: 'ArrowRight' })
+        expect(selected.value).toBe(2)
+        await segment('Automatic').trigger('keydown', { key: 'ArrowLeft' })
+        expect(selected.value).toBe(0)
+        await segment('Unavailable').trigger('click')
+        expect(selected.value).toBe(0)
+        await segment('Automatic').trigger('click')
+        expect(selected.value).toBe(2)
     })
 
     it('clamps both RangeSlider thumbs and respects Rate half steps', async () => {

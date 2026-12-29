@@ -18,7 +18,6 @@ export const specPlaygroundFamilies = {
         switch: ['switch'],
         checkbox: ['checkbox', 'checkbox-group'],
         radio: ['radio-group'],
-        segmented: ['segmented'],
         slider: ['slider', 'range-slider'],
         rate: ['rate'],
     },
@@ -53,7 +52,7 @@ export const specPlaygroundFamilies = {
 
 export const specPlaygroundFieldGroups = [
     ['text', 'password', 'number', 'textarea', 'stepper'],
-    ['switch', 'checkbox', 'radio-group', 'checkbox-group', 'segmented', 'slider', 'range-slider', 'rate'],
+    ['switch', 'checkbox', 'radio-group', 'checkbox-group', 'slider', 'range-slider', 'rate'],
     ['picker', 'cascader', 'tree-select', 'calendar', 'date-range', 'date-picker', 'time-picker', 'datetime-picker', 'color-picker'],
     ['upload', 'readonly'],
 ] as const satisfies readonly (readonly FormFieldKind[])[]

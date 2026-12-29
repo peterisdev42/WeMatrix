@@ -1,0 +1,15 @@
+{
+  "test": "R3-06 synchronizes palette, numeric parts and hex without saving partial values",
+  "before": {
+    "length": 4,
+    "position": 3,
+    "entry": "yfgcjeo959p-1",
+    "path": "http://127.0.0.1:5191/setting/debug/widgets?section=control&control=color-picker"
+  },
+  "after": {
+    "length": 4,
+    "position": 3,
+    "entry": "yfgcjeo959p-1",
+    "path": "http://127.0.0.1:5191/setting/debug/widgets?section=control&control=color-picker"
+  }
+}

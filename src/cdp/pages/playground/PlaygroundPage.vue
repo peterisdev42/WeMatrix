@@ -219,7 +219,7 @@ const adapters: PageAdapters = {
             if (section.value) {
                 const parent = parentPlaygroundRoute(section.value, scenario.value)
                 if (!parent.section) {
-                    const id = section.value === 'control' ? directoryCategories.find(({ kinds }) => kinds.some((kind) => kind === scenario.value))?.id : section.value === 'control-form' ? 'forms' : 'shared'
+                    const id = memberStatus.value ? 'direct-controls' : section.value === 'control' ? directoryCategories.find(({ kinds }) => kinds.some((kind) => kind === scenario.value))?.id : section.value === 'control-form' ? 'forms' : 'shared'
                     if (id) expand(id, true)
                 }
                 navigation.backTo(playgroundLocation(parent.section, parent.scenario))

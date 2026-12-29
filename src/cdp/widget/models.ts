@@ -62,7 +62,6 @@ export function useWidgetModel(widget: ComputedRef<WidgetConfig>, t: (key: strin
                     return typeof next === 'boolean' ? (config.binding.write?.(next, signal) ?? invalid) : invalid
                 case 'radio-group':
                 case 'action-sheet':
-                case 'segmented':
                     return isScalar(next) ? (config.binding.write?.(next, signal) ?? invalid) : invalid
                 case 'picker':
                 case 'cascader':

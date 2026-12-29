@@ -1,0 +1,178 @@
+{
+  "test": "R4-02 pull refresh isolates partial failure and pagination retries reuse the cursor",
+  "events": [
+    {
+      "id": 1,
+      "block": "A",
+      "query": "",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 2,
+      "block": "B",
+      "query": "",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 1,
+      "block": "A",
+      "query": "",
+      "cursor": null,
+      "transition": "failure"
+    },
+    {
+      "id": 2,
+      "block": "B",
+      "query": "",
+      "cursor": null,
+      "transition": "success"
+    },
+    {
+      "id": 3,
+      "block": "A",
+      "query": "",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 3,
+      "block": "A",
+      "query": "",
+      "cursor": null,
+      "transition": "success"
+    },
+    {
+      "id": 4,
+      "block": "A",
+      "query": "",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 5,
+      "block": "B",
+      "query": "",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 4,
+      "block": "A",
+      "query": "",
+      "cursor": null,
+      "transition": "failure"
+    },
+    {
+      "id": 5,
+      "block": "B",
+      "query": "",
+      "cursor": null,
+      "transition": "success"
+    },
+    {
+      "id": 6,
+      "block": "A",
+      "query": "",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 6,
+      "block": "A",
+      "query": "",
+      "cursor": null,
+      "transition": "success"
+    },
+    {
+      "id": 7,
+      "block": "A",
+      "query": "",
+      "cursor": "fresh-2",
+      "transition": "request"
+    },
+    {
+      "id": 7,
+      "block": "A",
+      "query": "",
+      "cursor": "fresh-2",
+      "transition": "success"
+    },
+    {
+      "id": 8,
+      "block": "A",
+      "query": "",
+      "cursor": "fresh-3",
+      "transition": "request"
+    },
+    {
+      "id": 8,
+      "block": "A",
+      "query": "",
+      "cursor": "fresh-3",
+      "transition": "failure"
+    },
+    {
+      "id": 9,
+      "block": "A",
+      "query": "",
+      "cursor": "fresh-3",
+      "transition": "request"
+    },
+    {
+      "id": 9,
+      "block": "A",
+      "query": "",
+      "cursor": "fresh-3",
+      "transition": "failure"
+    },
+    {
+      "id": 10,
+      "block": "A",
+      "query": "",
+      "cursor": "fresh-3",
+      "transition": "request"
+    },
+    {
+      "id": 10,
+      "block": "A",
+      "query": "",
+      "cursor": "fresh-3",
+      "transition": "success"
+    }
+  ],
+  "firstRetry": {
+    "id": 3,
+    "block": "A",
+    "query": "",
+    "cursor": null,
+    "transition": "request"
+  },
+  "refresh": [
+    {
+      "id": 4,
+      "block": "A",
+      "query": "",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 5,
+      "block": "B",
+      "query": "",
+      "cursor": null,
+      "transition": "request"
+    }
+  ],
+  "retriedRefresh": {
+    "id": 6,
+    "block": "A",
+    "query": "",
+    "cursor": null,
+    "transition": "request"
+  },
+  "failureScrollTop": 182,
+  "finalRows": 16,
+  "retryPending": "Browser verified native disabled state and duplicate click"
+}

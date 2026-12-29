@@ -61,7 +61,6 @@ const selectionEntries = {
     picker: ['popup-input', 'editor', 'Cell → Popup(bottom) + Picker', 'scalar[]', 'confirm', 'S1', [...bound, 'columns'], prompt],
     cascader: ['popup-input', 'editor', 'Cell → Cascader', 'scalar[]', 'confirm', 'S1', choices, prompt],
     'tree-select': ['popup-input', 'editor', 'Cell → Popup + TreeSelect + Buttons', 'scalar[]', 'confirm', 'S1', choices, prompt],
-    segmented: ['inline-control', 'control', 'Cell description + Segmented (legacy only)', 'scalar', 'change', 'S4', choices],
     slider: ['inline-control', 'control', 'Cell description + Slider; live note', 'number', 'drag-end', 'S4', bound, limits],
     'range-slider': ['inline-control', 'control', 'Cell description + Slider(range); live note', '[number, number]', 'drag-end', 'S4', bound, limits],
     rate: ['inline-control', 'control', 'Cell note + Rate', 'number', 'change', 'S4', bound, ['count', 'allowHalf']],

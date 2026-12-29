@@ -1,0 +1,365 @@
+{
+  "test": "R4-03 untitled, titled and page Empty scopes follow live block results",
+  "samples": [
+    {
+      "name": "remote-and-hidden-untitled",
+      "blocks": [
+        {
+          "id": "A",
+          "height": 56,
+          "rows": 1
+        }
+      ],
+      "feedback": []
+    },
+    {
+      "name": "static-and-hidden-untitled",
+      "blocks": [
+        {
+          "id": "static",
+          "height": 56,
+          "rows": 1
+        }
+      ],
+      "feedback": []
+    },
+    {
+      "name": "explicit-untitled",
+      "blocks": [
+        {
+          "id": "A",
+          "height": 56,
+          "rows": 1
+        },
+        {
+          "id": "B",
+          "height": 38,
+          "rows": 0
+        }
+      ],
+      "feedback": [
+        {
+          "scope": "block",
+          "height": 38,
+          "text": "No guest records"
+        }
+      ]
+    },
+    {
+      "name": "explicit-untitled-320-dark",
+      "blocks": [
+        {
+          "id": "A",
+          "height": 56,
+          "rows": 1
+        },
+        {
+          "id": "B",
+          "height": 38,
+          "rows": 0
+        }
+      ],
+      "feedback": [
+        {
+          "scope": "block",
+          "height": 38,
+          "text": "No guest records"
+        }
+      ]
+    },
+    {
+      "name": "titled-keep",
+      "blocks": [
+        {
+          "id": "A",
+          "height": 56,
+          "rows": 1
+        },
+        {
+          "id": "B",
+          "height": 83,
+          "rows": 0
+        }
+      ],
+      "feedback": [
+        {
+          "scope": "block",
+          "height": 38,
+          "text": "No guest records"
+        }
+      ]
+    },
+    {
+      "name": "empty-and-loading",
+      "blocks": [
+        {
+          "id": "B",
+          "height": 168,
+          "rows": 0
+        }
+      ],
+      "feedback": []
+    },
+    {
+      "name": "both-empty-430",
+      "blocks": [],
+      "feedback": [
+        {
+          "scope": "page",
+          "height": 182,
+          "text": "Nothing to show"
+        }
+      ]
+    },
+    {
+      "name": "both-failed",
+      "blocks": [
+        {
+          "id": "A",
+          "height": 48,
+          "rows": 0
+        },
+        {
+          "id": "B",
+          "height": 48,
+          "rows": 0
+        }
+      ],
+      "feedback": [
+        {
+          "scope": "block",
+          "height": 48,
+          "text": "Could not load results for this queryTry again"
+        },
+        {
+          "scope": "block",
+          "height": 48,
+          "text": "Could not load results for this queryTry again"
+        }
+      ]
+    },
+    {
+      "name": "empty-and-error",
+      "blocks": [
+        {
+          "id": "B",
+          "height": 48,
+          "rows": 0
+        }
+      ],
+      "feedback": [
+        {
+          "scope": "block",
+          "height": 48,
+          "text": "Could not load results for this queryTry again"
+        }
+      ]
+    },
+    {
+      "name": "filtered-page-recovers",
+      "blocks": [
+        {
+          "id": "B",
+          "height": 56,
+          "rows": 1
+        }
+      ],
+      "feedback": []
+    },
+    {
+      "name": "description-with-empty-results",
+      "blocks": [],
+      "feedback": [
+        {
+          "scope": "page",
+          "height": 182,
+          "text": "Nothing to show"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "block": "A",
+      "query": "",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 2,
+      "block": "B",
+      "query": "",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 1,
+      "block": "A",
+      "query": "",
+      "cursor": null,
+      "transition": "success"
+    },
+    {
+      "id": 2,
+      "block": "B",
+      "query": "",
+      "cursor": null,
+      "transition": "success"
+    },
+    {
+      "id": 3,
+      "block": "A",
+      "query": "",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 3,
+      "block": "A",
+      "query": "",
+      "cursor": null,
+      "transition": "success"
+    },
+    {
+      "id": 4,
+      "block": "A",
+      "query": "both empty",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 5,
+      "block": "B",
+      "query": "both empty",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 4,
+      "block": "A",
+      "query": "both empty",
+      "cursor": null,
+      "transition": "success"
+    },
+    {
+      "id": 5,
+      "block": "B",
+      "query": "both empty",
+      "cursor": null,
+      "transition": "success"
+    },
+    {
+      "id": 6,
+      "block": "A",
+      "query": "both fail",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 7,
+      "block": "B",
+      "query": "both fail",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 6,
+      "block": "A",
+      "query": "both fail",
+      "cursor": null,
+      "transition": "failure"
+    },
+    {
+      "id": 7,
+      "block": "B",
+      "query": "both fail",
+      "cursor": null,
+      "transition": "failure"
+    },
+    {
+      "id": 8,
+      "block": "A",
+      "query": "both fail",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 8,
+      "block": "A",
+      "query": "both fail",
+      "cursor": null,
+      "transition": "success"
+    },
+    {
+      "id": 9,
+      "block": "B",
+      "query": "both fail",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 9,
+      "block": "B",
+      "query": "both fail",
+      "cursor": null,
+      "transition": "abort"
+    },
+    {
+      "id": 9,
+      "block": "B",
+      "query": "both fail",
+      "cursor": null,
+      "transition": "success"
+    },
+    {
+      "id": 10,
+      "block": "B",
+      "query": "both fail",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 10,
+      "block": "B",
+      "query": "both fail",
+      "cursor": null,
+      "transition": "abort"
+    },
+    {
+      "id": 11,
+      "block": "C",
+      "query": "both fail",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 10,
+      "block": "B",
+      "query": "both fail",
+      "cursor": null,
+      "transition": "failure"
+    },
+    {
+      "id": 11,
+      "block": "C",
+      "query": "both fail",
+      "cursor": null,
+      "transition": "success"
+    },
+    {
+      "id": 12,
+      "block": "C",
+      "query": "both fail",
+      "cursor": "continue",
+      "transition": "request"
+    },
+    {
+      "id": 12,
+      "block": "C",
+      "query": "both fail",
+      "cursor": "continue",
+      "transition": "success"
+    }
+  ]
+}

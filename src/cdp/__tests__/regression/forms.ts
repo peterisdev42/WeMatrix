@@ -6,7 +6,7 @@ import type { DemoContext } from './family-demos'
 
 export const formFieldGroups = [
     { id: 'fields-input', title: 'Input fields', kinds: ['text', 'password', 'number', 'textarea', 'stepper'] },
-    { id: 'fields-direct', title: 'Direct controls', kinds: ['switch', 'checkbox', 'radio-group', 'checkbox-group', 'segmented', 'slider', 'range-slider', 'rate'] },
+    { id: 'fields-direct', title: 'Direct controls', kinds: ['switch', 'checkbox', 'radio-group', 'checkbox-group', 'slider', 'range-slider', 'rate'] },
     { id: 'fields-selectors', title: 'Selector fields', kinds: ['picker', 'cascader', 'tree-select', 'calendar', 'date-range', 'date-picker', 'time-picker', 'datetime-picker', 'color-picker'] },
     { id: 'fields-file', title: 'File and read-only fields', kinds: ['upload', 'readonly'] },
 ] as const satisfies readonly { id: string; title: string; kinds: readonly FormFieldKind[] }[]

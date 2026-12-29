@@ -1,0 +1,57 @@
+{
+  "test": "R4-03 untitled, titled and page Empty scopes follow live block results",
+  "samples": [
+    {
+      "name": "untitled-empty-at-page-size",
+      "blocks": [
+        {
+          "id": "A",
+          "height": 56,
+          "rows": 1
+        },
+        {
+          "id": "B",
+          "height": 182,
+          "rows": 0
+        }
+      ],
+      "feedback": [
+        {
+          "scope": null,
+          "height": 182,
+          "text": "Nothing to show"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "block": "A",
+      "query": "",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 2,
+      "block": "B",
+      "query": "",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 1,
+      "block": "A",
+      "query": "",
+      "cursor": null,
+      "transition": "success"
+    },
+    {
+      "id": 2,
+      "block": "B",
+      "query": "",
+      "cursor": null,
+      "transition": "success"
+    }
+  ]
+}

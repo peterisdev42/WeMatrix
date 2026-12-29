@@ -244,7 +244,6 @@ function fieldValue(kind: string, value: unknown): boolean {
         case 'switch':
         case 'checkbox':
             return boolean(value)
-        case 'segmented':
         case 'radio-group':
             return scalar(value)
         case 'cascader':
@@ -390,7 +389,7 @@ function navbar(input: unknown, path: string, reference: Reference) {
 }
 
 function remote(input: unknown, path: string) {
-    const config = shape(input, path, ['kind', 'id', 'rowKind', 'source', 'pagination', 'skeleton'], ['query', 'refreshVersion', 'group', 'paginationTrigger', 'emptyMessage'])
+    const config = shape(input, path, ['kind', 'id', 'rowKind', 'source', 'pagination', 'skeleton'], ['query', 'refreshVersion', 'group', 'paginationTrigger', 'emptyMessage', 'empty', 'visible'])
     const kind = config.rowKind
     if (!isWidgetKind(kind)) return issue(path, 'unknown remote row kind')
     fields(config, path, { pagination: (value) => value === 'cursor' || value === 'none', query: text, emptyMessage: text, refreshVersion: source(number) })
@@ -398,6 +397,8 @@ function remote(input: unknown, path: string) {
         fields(config, path, { paginationTrigger: (value) => config.pagination === 'cursor' && (value === 'scroll' || value === 'manual') })
     }
     fields(shape(config.source, `${path}.source`, ['load']), path, { load: callable })
+    fields(config, path, { visible: toggle, empty: (value) => value === 'show' || value === 'hide' })
+    if (config.empty === 'show' && config.emptyMessage === undefined) issue(path, 'empty: show requires emptyMessage')
     if (config.group !== undefined) fields(shape(config.group, `${path}.group`, ['title'], ['description', 'empty']), path, { title: label, description: text, empty: (value) => value === 'show' || value === 'hide' })
     const skeleton = shape(config.skeleton, `${path}.skeleton`, ['count', 'layout'])
     fields(skeleton, path, { count: positiveInt })

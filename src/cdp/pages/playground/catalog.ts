@@ -31,7 +31,6 @@ export const demoCatalog = [
             { id: 'switch', title: 'Switch', kinds: ['switch'] },
             { id: 'checkbox', title: 'Checkbox', kinds: ['checkbox', 'checkbox-group'] },
             { id: 'radio', title: 'Radio group', kinds: ['radio-group'] },
-            { id: 'segmented', title: 'Segmented control', kinds: ['segmented'] },
             { id: 'slider', title: 'Slider', kinds: ['slider', 'range-slider'] },
             { id: 'rate', title: 'Rating', kinds: ['rate'] },
         ],
@@ -126,7 +125,7 @@ export const directoryCategories = directoryGroups.map(([id, title]) => ({
 export const directoryFields = directoryCategories.flatMap<FormFieldKind>(({ id, kinds }) => {
     if (id === 'information') return ['readonly']
     if (id === 'file-media') return ['upload']
-    return kinds.filter((kind): kind is Exclude<FormFieldKind, 'upload' | 'readonly'> => kind !== 'readonly' && kind !== 'segmented' && isFormFieldKind(kind))
+    return kinds.filter((kind): kind is Exclude<FormFieldKind, 'upload' | 'readonly'> => kind !== 'readonly' && isFormFieldKind(kind))
 })
 
 export function legacyDirectoryGroup(section: string, id: string) {
@@ -207,9 +206,11 @@ export function canonicalPlaygroundRoute(section: string, id: string, child?: { 
             return findWorkflow(id) ? route(section, id) : route()
         case 'widget':
         case 'control':
+            if (id === 'segmented') return route('control', 'segmented')
             if (id === 'form-page' || id === 'form-dialog') return route('control-form', id === 'form-dialog' ? 'form-sheet' : 'form-page')
             return isWidgetKind(id) ? route('control', canonicalControl(id)) : route()
         case 'family': {
+            if (id === 'segmented') return route('control', 'segmented')
             const match = findFamily(id)
             const kind = isWidgetKind(id) && match?.family.kinds.some((candidate) => candidate === id) ? id : match?.family.kinds[0]
             return kind ? canonicalPlaygroundRoute('control', kind) : route()

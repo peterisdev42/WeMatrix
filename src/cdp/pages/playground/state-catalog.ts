@@ -26,7 +26,6 @@ export const widgetStates = {
     checkbox: { applicable: ['enabled', 'disabled', 'readonly', 'unavailable', 'pending', 'success', 'error', 'retry', 'aborted', 'checked', 'unchecked', 'idle', 'duplicate-action', 'stale'], async: 'binding' },
     'checkbox-group': { applicable: ['enabled', 'disabled', 'readonly', 'unavailable', 'pending', 'success', 'error', 'retry', 'aborted', 'empty', 'populated', 'canceled', 'partial', 'disabled-option', 'idle', 'duplicate-action', 'stale'], async: 'binding' },
     'radio-group': { applicable: ['enabled', 'disabled', 'readonly', 'unavailable', 'pending', 'success', 'error', 'retry', 'aborted', 'empty', 'populated', 'canceled', 'disabled-option', 'idle', 'duplicate-action', 'stale'], async: 'binding' },
-    segmented: { applicable: ['enabled', 'disabled', 'readonly', 'unavailable', 'populated', 'disabled-option'] },
     slider: { applicable: ['enabled', 'disabled', 'readonly', 'unavailable', 'minimum', 'maximum', 'step', 'drag'] },
     'range-slider': { applicable: ['enabled', 'disabled', 'readonly', 'unavailable', 'minimum', 'maximum', 'step', 'drag', 'ordered'] },
     rate: { applicable: ['enabled', 'disabled', 'readonly', 'unavailable', 'empty', 'populated', 'half', 'maximum'] },
@@ -84,7 +83,6 @@ export const fieldStates = {
     slider: { applicable: ['enabled', 'disabled', 'readonly', 'pristine', 'dirty', 'invalid', 'submission-lock', 'minimum', 'maximum', 'step', 'drag', 'reset'] },
     'range-slider': { applicable: ['enabled', 'disabled', 'readonly', 'pristine', 'dirty', 'invalid', 'submission-lock', 'minimum', 'maximum', 'step', 'drag', 'ordered', 'reset'] },
     rate: { applicable: ['enabled', 'disabled', 'readonly', 'pristine', 'dirty', 'invalid', 'submission-lock', 'empty', 'populated', 'half', 'maximum', 'reset'] },
-    segmented: { applicable: ['enabled', 'disabled', 'readonly', 'pristine', 'dirty', 'invalid', 'submission-lock', 'populated', 'disabled-option', 'reset'] },
     upload: { applicable: ['enabled', 'disabled', 'readonly', 'pristine', 'dirty', 'invalid', 'submission-lock', 'empty', 'populated', 'multiple', 'invalid-type', 'invalid-size', 'invalid-count', 'remove', 'reset'] },
     readonly: { applicable: ['empty', 'populated', 'readonly'] },
 } as const satisfies Record<FormFieldKind, ControlStates>

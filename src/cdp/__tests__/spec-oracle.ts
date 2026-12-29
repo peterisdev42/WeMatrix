@@ -21,7 +21,6 @@ action-sheet|cell|select|S1|Cell → ActionSheet (immediate, no selection marker
 picker|cell|confirm|S1|Cell → Popup(bottom) + Picker
 cascader|cell|confirm|S1|Cell → Cascader
 tree-select|cell|confirm|S1|Cell → Popup + TreeSelect + Buttons
-segmented|cell|change|S4|Cell description + Segmented (legacy only)
 slider|cell|drag-end|S4|Cell description + Slider; live note
 range-slider|cell|drag-end|S4|Cell description + Slider(range); live note
 rate|cell|change|S4|Cell note + Rate
@@ -75,7 +74,6 @@ color-picker|Cell → Popup + palette/RGBA/HEX + Buttons
 slider|Cell description + Slider; live note
 range-slider|Cell description + Slider(range); live note
 rate|Cell note + Rate
-segmented|Cell description + Segmented (legacy only)
 upload|Cell → chooser or Popup + Upload(autoUpload=false)
 readonly|Cell + note
 `

@@ -52,10 +52,6 @@ const desc = computed<SkeletonRowCol>(() => {
     const mediumLine = 'var(--td-line-height-body-medium, 22px)'
     if (template === 'S5') return Array.from({ length: lines ?? 2 }, () => bar('100%', mediumLine))
     const rows: SkeletonRowCol = (description ?? (template === 'S2' || template === 'S3')) ? [bar('80%', mediumLine)] : []
-    if (props.rowKind === 'segmented') {
-        const height = 'calc(var(--td-line-height-body-medium, 22px) + var(--td-spacer-1, 12px) / 2 + var(--td-spacer, 8px) / 2)'
-        rows.push(Array.from({ length: 3 }, () => bar('32%', height)))
-    }
     if (track.value) {
         const knob = dot('var(--td-slider-dot-size, 20px)')
         const rail = bar('100%', 'var(--td-slider-bar-height, 4px)')
@@ -66,7 +62,7 @@ const desc = computed<SkeletonRowCol>(() => {
 const note = computed<SkeletonRowCol>(() => {
     const { rowKind, layout } = props
     if (track.value) return [bar(rowKind === 'range-slider' ? '48px' : '22px', '14px')]
-    if (layout.template === 'S5' || layout.template === 'S6' || rowKind === 'segmented' || withoutNotes.has(rowKind)) return []
+    if (layout.template === 'S5' || layout.template === 'S6' || withoutNotes.has(rowKind)) return []
     return controls[rowKind] ?? [bar('48px', '14px')]
 })
 const avatar = [dot('40px')]

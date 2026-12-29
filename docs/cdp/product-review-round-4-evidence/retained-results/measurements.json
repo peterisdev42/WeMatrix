@@ -1,0 +1,100 @@
+{
+  "test": "R4-02 retains a scrolled refresh anchor and marks kept query results stale",
+  "events": [
+    {
+      "id": 1,
+      "block": "A",
+      "query": "",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 2,
+      "block": "B",
+      "query": "",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 1,
+      "block": "A",
+      "query": "",
+      "cursor": null,
+      "transition": "success"
+    },
+    {
+      "id": 2,
+      "block": "B",
+      "query": "",
+      "cursor": null,
+      "transition": "success"
+    },
+    {
+      "id": 3,
+      "block": "A",
+      "query": "",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 3,
+      "block": "A",
+      "query": "",
+      "cursor": null,
+      "transition": "failure"
+    },
+    {
+      "id": 4,
+      "block": "A",
+      "query": "",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 4,
+      "block": "A",
+      "query": "",
+      "cursor": null,
+      "transition": "success"
+    },
+    {
+      "id": 5,
+      "block": "A",
+      "query": "new filter",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 5,
+      "block": "A",
+      "query": "new filter",
+      "cursor": null,
+      "transition": "failure"
+    },
+    {
+      "id": 6,
+      "block": "A",
+      "query": "new filter",
+      "cursor": null,
+      "transition": "request"
+    },
+    {
+      "id": 6,
+      "block": "A",
+      "query": "new filter",
+      "cursor": null,
+      "transition": "success"
+    }
+  ],
+  "anchor": {
+    "id": "Previous result 8",
+    "y": 102,
+    "scrollTop": 410
+  },
+  "afterFailure": {
+    "x": 16,
+    "y": 102,
+    "width": 358,
+    "height": 56
+  }
+}

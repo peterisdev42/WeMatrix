@@ -29,7 +29,6 @@ const definitions = {
     slider: ['inline-control', 'Cell description + Slider; live note', 'number', [], numeric],
     'range-slider': ['inline-control', 'Cell description + Slider(range); live note', '[number, number]', [], numeric],
     rate: ['inline-control', 'Cell note + Rate', 'number', [], ['count', 'allowHalf']],
-    segmented: ['inline-control', 'Cell description + Segmented (legacy only)', 'scalar', choices],
     upload: ['file-media', 'Cell → chooser or Popup + Upload(autoUpload=false)', 'File[]', [], ['accept', 'maxFiles', 'maxSizeBytes']],
     readonly: ['display', 'Cell + note', 'string'],
 } as const satisfies Record<FormFieldKind, readonly [CompositionPattern, ...FieldEntry]>

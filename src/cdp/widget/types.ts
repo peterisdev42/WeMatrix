@@ -50,7 +50,6 @@ interface WidgetOptions {
     picker: TextOptions<Scalar[]> & { columns: ValueSource<readonly (readonly Option[])[]> }
     cascader: Tree
     'tree-select': Tree
-    segmented: Value<Scalar> & { options: ValueSource<readonly Option[]> }
     slider: Value<number> & NumericLimits
     'range-slider': Value<Range> & NumericLimits
     rate: Value<number> & { count?: number; allowHalf?: boolean }

@@ -335,7 +335,6 @@ function verifyNativeLock(item: VueWrapper<{ $props: { field: FormFieldConfig } 
         slider: '[role=slider]',
         'range-slider': '[role=slider]',
         rate: '.t-rate',
-        segmented: '.t-segmented',
         stepper: '.t-stepper input',
         upload: '.t-cell',
     } as const

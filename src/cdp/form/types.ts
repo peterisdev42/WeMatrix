@@ -23,7 +23,6 @@ export interface FormFieldValues {
     slider: number
     'range-slider': Range
     rate: number
-    segmented: Scalar
     upload: File[]
     readonly: string
 }
@@ -55,7 +54,6 @@ interface FormFieldOptions {
     slider: NumericLimits
     'range-slider': NumericLimits
     rate: { count?: number; allowHalf?: boolean }
-    segmented: Options
     upload: FileLimits
     readonly: object
 }

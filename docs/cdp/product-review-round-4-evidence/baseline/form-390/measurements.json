@@ -1,0 +1,779 @@
+{
+  "test": "R4-01 and R4-04 shared page and Sheet Form schema, password geometry and actual hit area",
+  "measurements": [
+    {
+      "presentation": "page",
+      "fields": 25,
+      "segments": 1,
+      "fieldData": [
+        {
+          "name": "text",
+          "item": {
+            "x": 16,
+            "y": 210,
+            "width": 358,
+            "height": 56,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          },
+          "cell": {
+            "x": 16,
+            "y": 210,
+            "width": 358,
+            "height": 56,
+            "paddingTop": "16px",
+            "paddingBottom": "16px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          },
+          "label": {
+            "x": 32,
+            "y": 226,
+            "width": 43.75,
+            "height": 24,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          },
+          "input": {
+            "x": 91.75,
+            "y": 226,
+            "width": 266.25,
+            "height": 24,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          }
+        },
+        {
+          "name": "password",
+          "item": {
+            "x": 16,
+            "y": 322,
+            "width": 358,
+            "height": 76,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          },
+          "cell": {
+            "x": 16,
+            "y": 322,
+            "width": 358,
+            "height": 76,
+            "paddingTop": "16px",
+            "paddingBottom": "16px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          },
+          "label": {
+            "x": 32,
+            "y": 348,
+            "width": 32,
+            "height": 24,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          },
+          "input": {
+            "x": 80,
+            "y": 348,
+            "width": 226,
+            "height": 24,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          },
+          "eye": {
+            "x": 314,
+            "y": 338,
+            "width": 44,
+            "height": 44,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.4)"
+          },
+          "glyph": {
+            "x": 324,
+            "y": 348,
+            "width": 24,
+            "height": 24,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.4)"
+          }
+        },
+        {
+          "name": "confirmation",
+          "item": {
+            "x": 16,
+            "y": 398,
+            "width": 358,
+            "height": 76,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          },
+          "cell": {
+            "x": 16,
+            "y": 398,
+            "width": 358,
+            "height": 76,
+            "paddingTop": "16px",
+            "paddingBottom": "16px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          },
+          "label": {
+            "x": 32,
+            "y": 424,
+            "width": 64,
+            "height": 24,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          },
+          "input": {
+            "x": 112,
+            "y": 424,
+            "width": 194,
+            "height": 24,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          },
+          "eye": {
+            "x": 314,
+            "y": 414,
+            "width": 44,
+            "height": 44,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.4)"
+          },
+          "glyph": {
+            "x": 324,
+            "y": 424,
+            "width": 24,
+            "height": 24,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.4)"
+          }
+        },
+        {
+          "name": "number",
+          "item": {
+            "x": 16,
+            "y": 474,
+            "width": 358,
+            "height": 82,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          },
+          "cell": {
+            "x": 16,
+            "y": 474,
+            "width": 358,
+            "height": 82,
+            "paddingTop": "16px",
+            "paddingBottom": "16px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          },
+          "label": {
+            "x": 32,
+            "y": 490,
+            "width": 97.0625,
+            "height": 50,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          },
+          "input": {
+            "x": 145.0625,
+            "y": 503,
+            "width": 212.9375,
+            "height": 24,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          }
+        }
+      ],
+      "hit": {
+        "x": 314,
+        "y": 48,
+        "width": 44,
+        "height": 44
+      },
+      "cell": {
+        "x": 16,
+        "y": 32,
+        "width": 358,
+        "height": 76
+      },
+      "textInput": {
+        "x": 80,
+        "y": 58,
+        "width": 226,
+        "height": 24
+      },
+      "points": [
+        [
+          2,
+          2
+        ],
+        [
+          42,
+          2
+        ],
+        [
+          2,
+          42
+        ],
+        [
+          42,
+          42
+        ]
+      ]
+    },
+    {
+      "presentation": "sheet",
+      "fields": 25,
+      "segments": 1,
+      "fieldData": [
+        {
+          "name": "text",
+          "item": {
+            "x": 16,
+            "y": 231,
+            "width": 358,
+            "height": 56,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          },
+          "cell": {
+            "x": 16,
+            "y": 231,
+            "width": 358,
+            "height": 56,
+            "paddingTop": "16px",
+            "paddingBottom": "16px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          },
+          "label": {
+            "x": 32,
+            "y": 247,
+            "width": 43.75,
+            "height": 24,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          },
+          "input": {
+            "x": 91.75,
+            "y": 247,
+            "width": 266.25,
+            "height": 24,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          }
+        },
+        {
+          "name": "password",
+          "item": {
+            "x": 16,
+            "y": 343,
+            "width": 358,
+            "height": 76,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          },
+          "cell": {
+            "x": 16,
+            "y": 343,
+            "width": 358,
+            "height": 76,
+            "paddingTop": "16px",
+            "paddingBottom": "16px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          },
+          "label": {
+            "x": 32,
+            "y": 369,
+            "width": 32,
+            "height": 24,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          },
+          "input": {
+            "x": 80,
+            "y": 369,
+            "width": 226,
+            "height": 24,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          },
+          "eye": {
+            "x": 314,
+            "y": 359,
+            "width": 44,
+            "height": 44,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.4)"
+          },
+          "glyph": {
+            "x": 324,
+            "y": 369,
+            "width": 24,
+            "height": 24,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.4)"
+          }
+        },
+        {
+          "name": "confirmation",
+          "item": {
+            "x": 16,
+            "y": 419,
+            "width": 358,
+            "height": 76,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          },
+          "cell": {
+            "x": 16,
+            "y": 419,
+            "width": 358,
+            "height": 76,
+            "paddingTop": "16px",
+            "paddingBottom": "16px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          },
+          "label": {
+            "x": 32,
+            "y": 445,
+            "width": 64,
+            "height": 24,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          },
+          "input": {
+            "x": 112,
+            "y": 445,
+            "width": 194,
+            "height": 24,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          },
+          "eye": {
+            "x": 314,
+            "y": 435,
+            "width": 44,
+            "height": 44,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.4)"
+          },
+          "glyph": {
+            "x": 324,
+            "y": 445,
+            "width": 24,
+            "height": 24,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.4)"
+          }
+        },
+        {
+          "name": "number",
+          "item": {
+            "x": 16,
+            "y": 495,
+            "width": 358,
+            "height": 82,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          },
+          "cell": {
+            "x": 16,
+            "y": 495,
+            "width": 358,
+            "height": 82,
+            "paddingTop": "16px",
+            "paddingBottom": "16px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          },
+          "label": {
+            "x": 32,
+            "y": 511,
+            "width": 97.0625,
+            "height": 50,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          },
+          "input": {
+            "x": 145.0625,
+            "y": 524,
+            "width": 212.9375,
+            "height": 24,
+            "paddingTop": "0px",
+            "paddingBottom": "0px",
+            "lineHeight": "24px",
+            "color": "rgba(0, 0, 0, 0.9)"
+          }
+        }
+      ],
+      "hit": {
+        "x": 314,
+        "y": 69,
+        "width": 44,
+        "height": 44
+      },
+      "cell": {
+        "x": 16,
+        "y": 53,
+        "width": 358,
+        "height": 76
+      },
+      "textInput": {
+        "x": 80,
+        "y": 79,
+        "width": 226,
+        "height": 24
+      },
+      "points": [
+        [
+          2,
+          2
+        ],
+        [
+          42,
+          2
+        ],
+        [
+          2,
+          42
+        ],
+        [
+          42,
+          42
+        ]
+      ]
+    }
+  ],
+  "fieldKinds": [
+    "text",
+    "textarea",
+    "password",
+    "number",
+    "stepper",
+    "switch",
+    "checkbox",
+    "radio-group",
+    "checkbox-group",
+    "picker",
+    "cascader",
+    "tree-select",
+    "calendar",
+    "date-range",
+    "date-picker",
+    "time-picker",
+    "datetime-picker",
+    "color-picker",
+    "slider",
+    "range-slider",
+    "rate",
+    "segmented",
+    "upload",
+    "readonly"
+  ],
+  "native": {
+    "input": {
+      "x": 0,
+      "right": 390,
+      "y": 88,
+      "width": 390,
+      "height": 56,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "leftPadding": 16,
+      "rightPadding": 16,
+      "font": "16px",
+      "lineHeight": "normal",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "eye": {
+      "x": 350,
+      "right": 374,
+      "y": 104,
+      "width": 24,
+      "height": 24,
+      "scrollWidth": 24,
+      "clientWidth": 24,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "24px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.4)"
+    }
+  },
+  "dialogMetrics": {
+    "row": {
+      "x": 63.5,
+      "right": 326.5,
+      "y": 377,
+      "width": 263,
+      "height": 60,
+      "scrollWidth": 263,
+      "clientWidth": 263,
+      "leftPadding": 16,
+      "rightPadding": 16,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.6)"
+    },
+    "input": {
+      "x": 79.5,
+      "right": 258.5,
+      "y": 391,
+      "width": 179,
+      "height": 32,
+      "scrollWidth": 179,
+      "clientWidth": 179,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "eyeButton": {
+      "x": 266.5,
+      "right": 310.5,
+      "y": 385,
+      "width": 44,
+      "height": 44,
+      "scrollWidth": 44,
+      "clientWidth": 44,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.4)"
+    },
+    "glyph": {
+      "x": 276.5,
+      "right": 300.5,
+      "y": 395,
+      "width": 24,
+      "height": 24,
+      "scrollWidth": 24,
+      "clientWidth": 24,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "24px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.4)"
+    }
+  },
+  "plainMetrics": {
+    "text": {
+      "row": {
+        "x": 16,
+        "right": 374,
+        "y": 64,
+        "width": 358,
+        "height": 56,
+        "scrollWidth": 358,
+        "clientWidth": 358,
+        "leftPadding": 16,
+        "rightPadding": 16,
+        "font": "16px",
+        "lineHeight": "24px",
+        "color": "rgba(0, 0, 0, 0.9)"
+      },
+      "input": {
+        "x": 91.015625,
+        "right": 358,
+        "y": 80,
+        "width": 266.984375,
+        "height": 24,
+        "scrollWidth": 267,
+        "clientWidth": 267,
+        "leftPadding": 0,
+        "rightPadding": 0,
+        "font": "16px",
+        "lineHeight": "24px",
+        "color": "rgba(0, 0, 0, 0.9)"
+      }
+    },
+    "password": {
+      "row": {
+        "x": 16,
+        "right": 374,
+        "y": 120,
+        "width": 358,
+        "height": 76,
+        "scrollWidth": 358,
+        "clientWidth": 358,
+        "leftPadding": 16,
+        "rightPadding": 16,
+        "font": "16px",
+        "lineHeight": "24px",
+        "color": "rgba(0, 0, 0, 0.9)"
+      },
+      "input": {
+        "x": 120.0625,
+        "right": 306,
+        "y": 146,
+        "width": 185.9375,
+        "height": 24,
+        "scrollWidth": 186,
+        "clientWidth": 186,
+        "leftPadding": 0,
+        "rightPadding": 0,
+        "font": "16px",
+        "lineHeight": "24px",
+        "color": "rgba(0, 0, 0, 0.9)"
+      },
+      "target": {
+        "x": 314,
+        "right": 358,
+        "y": 136,
+        "width": 44,
+        "height": 44,
+        "scrollWidth": 44,
+        "clientWidth": 44,
+        "leftPadding": 0,
+        "rightPadding": 0,
+        "font": "16px",
+        "lineHeight": "24px",
+        "color": "rgba(0, 0, 0, 0.4)"
+      },
+      "icon": {
+        "x": 324,
+        "right": 348,
+        "y": 146,
+        "width": 24,
+        "height": 24,
+        "scrollWidth": 24,
+        "clientWidth": 24,
+        "leftPadding": 0,
+        "rightPadding": 0,
+        "font": "24px",
+        "lineHeight": "24px",
+        "color": "rgba(0, 0, 0, 0.4)"
+      }
+    },
+    "locked": {
+      "row": {
+        "x": 16,
+        "right": 374,
+        "y": 196,
+        "width": 358,
+        "height": 56,
+        "scrollWidth": 358,
+        "clientWidth": 358,
+        "leftPadding": 16,
+        "rightPadding": 16,
+        "font": "16px",
+        "lineHeight": "24px",
+        "color": "rgba(0, 0, 0, 0.9)"
+      },
+      "input": {
+        "x": 175.90625,
+        "right": 358,
+        "y": 212,
+        "width": 182.09375,
+        "height": 24,
+        "scrollWidth": 182,
+        "clientWidth": 182,
+        "leftPadding": 0,
+        "rightPadding": 0,
+        "font": "16px",
+        "lineHeight": "24px",
+        "color": "rgba(0, 0, 0, 0.9)"
+      }
+    },
+    "number": {
+      "row": {
+        "x": 16,
+        "right": 374,
+        "y": 252,
+        "width": 358,
+        "height": 56,
+        "scrollWidth": 358,
+        "clientWidth": 358,
+        "leftPadding": 16,
+        "rightPadding": 16,
+        "font": "16px",
+        "lineHeight": "24px",
+        "color": "rgba(0, 0, 0, 0.9)"
+      },
+      "input": {
+        "x": 92.609375,
+        "right": 358,
+        "y": 268,
+        "width": 265.390625,
+        "height": 24,
+        "scrollWidth": 265,
+        "clientWidth": 265,
+        "leftPadding": 0,
+        "rightPadding": 0,
+        "font": "16px",
+        "lineHeight": "24px",
+        "color": "rgba(0, 0, 0, 0.9)"
+      }
+    }
+  }
+}

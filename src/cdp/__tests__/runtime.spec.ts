@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { effectScope, nextTick, shallowRef } from 'vue'
 import { flushPromises } from '@vue/test-utils'
 import type { DataSource, PageConfig, RemoteBlock, WidgetConfig } from '../index'
-import { useRemote } from '../list/remote'
+import { useDataSource, useRemote } from '../list/remote'
 import { useOperation } from '../runtime/operation'
 
 function deferred<T>() {
@@ -121,6 +121,54 @@ describe('CDP remote requests', () => {
         leaving.resolve(response(['discarded']))
         await flushPromises()
         expect(model.rows.value[0]?.id).toBe('new')
+    })
+
+    it('blocks pagination after refresh failure and retries with the same query and a null cursor', async () => {
+        const load = vi.fn<DataSource<WidgetConfig<'readonly'>>['load']>()
+            .mockResolvedValueOnce(response(['old'], 'old-cursor'))
+            .mockRejectedValueOnce(new Error('Offline'))
+            .mockResolvedValueOnce(response(['updated'], 'new-cursor'))
+        const { model } = start(load)
+        await flushPromises()
+        await model.refresh()
+        expect(model.failedIntent.value).toBe('refresh')
+        expect(model.paginationFailed.value).toBe(false)
+        expect(model.rows.value.map(({ id }) => id)).toEqual(['old'])
+        await model.next()
+        expect(load).toHaveBeenCalledTimes(2)
+        await model.retry()
+        expect(load.mock.calls.map(([request]) => [request.query, request.cursor])).toEqual([['', null], ['', null], ['', null]])
+        expect(model.rows.value.map(({ id }) => id)).toEqual(['updated'])
+        expect(model.canLoadMore.value).toBe(true)
+    })
+
+    it('marks preserved query rows stale, cancels their retry on source replacement and ignores a late rejection', async () => {
+        const late = deferred<ReturnType<typeof response>>()
+        const load = vi.fn<DataSource<WidgetConfig<'readonly'>>['load']>()
+            .mockResolvedValueOnce(response(['old'], 'old-cursor'))
+            .mockRejectedValueOnce(new Error('Query fault'))
+            .mockReturnValueOnce(late.promise)
+        const query = shallowRef('')
+        const source = shallowRef({ load })
+        const scope = effectScope()
+        scopes.add(scope)
+        const model = scope.run(() => useDataSource(() => ({ source: source.value, pagination: true }), () => query.value))!
+        await flushPromises()
+        query.value = 'different'
+        await flushPromises()
+        expect(model.failedIntent.value).toBe('query')
+        expect(model.staleRows.value).toBe(true)
+        expect(model.canLoadMore.value).toBe(false)
+        void model.retry()
+        expect(load.mock.calls[2]?.[0]).toMatchObject({ query: 'different', cursor: null })
+        source.value = { load: vi.fn(async () => response(['replacement'])) }
+        await flushPromises()
+        expect(load.mock.calls[2]?.[0].signal.aborted).toBe(true)
+        late.reject(new Error('Old source'))
+        await flushPromises()
+        expect(model.failedIntent.value).toBeUndefined()
+        expect(model.staleRows.value).toBe(false)
+        expect(model.rows.value.map(({ id }) => id)).toEqual(['replacement'])
     })
 
     it('renders the resolved empty result with no cursor for a nonpaged source', async () => {

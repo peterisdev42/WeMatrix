@@ -5,7 +5,7 @@ const sections = {
     Information: ['readonly'],
     'Text editors': ['text', 'password', 'number', 'textarea'],
     'Direct controls': ['stepper', 'switch', 'checkbox', 'slider', 'range-slider', 'rate'],
-    Selectors: ['radio-group', 'checkbox-group', 'picker', 'cascader', 'tree-select', 'color-picker', 'segmented'],
+    Selectors: ['radio-group', 'checkbox-group', 'picker', 'cascader', 'tree-select', 'color-picker'],
     'Date and time': ['calendar', 'date-range', 'date-picker', 'time-picker', 'datetime-picker'],
     'File & Media': ['upload'],
 } satisfies Record<string, readonly FormFieldKind[]>

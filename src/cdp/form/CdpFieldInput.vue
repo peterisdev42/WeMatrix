@@ -76,7 +76,11 @@ watchPostEffect(() => {
 .cdp-field-input--password {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--td-spacer, 8px);
+    --cdp-password-target: var(--cdp-field-touch-target, 44px);
+}
+.cdp-field-input--password:not(.cdp-field-input--dialog) {
+    min-block-size: var(--cdp-password-target);
 }
 .cdp-field-input--password input {
     flex: 1;
@@ -92,8 +96,8 @@ watchPostEffect(() => {
 }
 .cdp-field-input--password .cdp-password-eye {
     flex: none;
-    min-width: 44px;
-    min-height: 44px;
+    min-inline-size: var(--cdp-password-target);
+    min-block-size: var(--cdp-password-target);
     padding: 0;
     color: var(--td-input-suffix-icon-color, var(--td-text-color-placeholder));
     --td-button-medium-icon-size: 24px;

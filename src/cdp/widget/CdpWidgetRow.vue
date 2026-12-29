@@ -65,7 +65,6 @@ const direct = computed(() => {
         case 'slider':
         case 'range-slider':
         case 'rate':
-        case 'segmented':
             return props.widget
         default:
             return undefined
@@ -85,7 +84,6 @@ watch(
     },
 )
 const accountHero = computed(() => props.widget.kind === 'navigation' && Boolean(props.widget.accountAvatar))
-const belowTitle = computed(() => slider.value || direct.value?.kind === 'segmented')
 const avatar = computed<AvatarValue | undefined>(() => {
     const widget = props.widget
     if (widget.kind === 'avatar') return widget.binding.read()
@@ -218,13 +216,13 @@ function renderControl() {
     )
 }
 const body = computed(() => {
-    if (belowTitle.value) return () => [rowDescription.value && h('span', rowDescription.value), renderControl()]
+    if (slider.value) return () => [rowDescription.value && h('span', rowDescription.value), renderControl()]
     if (props.widget.kind === 'readonly-multiline') return [rowDescription.value, props.value].filter(Boolean).join('\n')
     return rowDescription.value
 })
 const placeholder = computed(() => props.widget.kind !== 'action-menu' && !note.value && !props.disabled && !props.readonly && props.interactive && widgetRegistry[props.widget.kind].pattern === 'popup-input')
 const noteContent = computed(() => {
-    if (direct.value && !belowTitle.value && !trailingControl.value) return renderControl
+    if (direct.value && !slider.value && !trailingControl.value) return renderControl
     if (slider.value) {
         const value = sliderPreview.value ?? props.value
         return isRange(value) ? value.join(' – ') : isNumber(value) ? String(value) : ''

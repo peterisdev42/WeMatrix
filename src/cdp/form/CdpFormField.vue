@@ -1,7 +1,7 @@
 <template>
     <FormItem ref="wrapper" class="cdp-form-field--cell" @keydown="nativeButtonKey" :for="id" :label-width="0" :required-mark="false" :name="field.name" :rules="field.rules ? [...field.rules] : undefined">
-        <CdpCell ref="entry" :inert="open" :id="opensEditor ? id : undefined" :class="{ 'cdp-cell--slider': slider, 'cdp-cell--field': textInput, 'cdp-cell--single-line-note': field.kind === 'textarea' }" :bordered="false" :title="title" :required="required" :description="description" :right-content="direct?.kind === 'switch' ? renderDirect : undefined" :checked="field.kind === 'checkbox' ? value === true : undefined" :note="cellNote" :aria-label="opensEditor ? title + ' ' + selectionNote : field.kind === 'checkbox' ? title : undefined" :interactive="(opensEditor || field.kind === 'checkbox') && !disabled" :arrow="opensEditor" :disabled="(opensEditor || field.kind === 'checkbox') && disabled" @activate="activateField">
-            <template v-if="direct && !trailingControl && direct.kind !== 'segmented'" #note>
+        <CdpCell ref="entry" :inert="open" :id="opensEditor ? id : undefined" :class="{ 'cdp-cell--slider': slider, 'cdp-cell--field': textInput, 'cdp-cell--password-field': field.kind === 'password', 'cdp-cell--single-line-note': field.kind === 'textarea' }" :bordered="false" :title="title" :required="required" :description="description" :right-content="direct?.kind === 'switch' ? renderDirect : undefined" :checked="field.kind === 'checkbox' ? value === true : undefined" :note="cellNote" :aria-label="opensEditor ? title + ' ' + selectionNote : field.kind === 'checkbox' ? title : undefined" :interactive="(opensEditor || field.kind === 'checkbox') && !disabled" :arrow="opensEditor" :disabled="(opensEditor || field.kind === 'checkbox') && disabled" @activate="activateField">
+            <template v-if="direct && !trailingControl" #note>
                 <CdpDirectControl :config="direct" :value="value" :label="title" :disabled="disabled" @commit="fromControl" />
             </template>
         </CdpCell>
@@ -199,7 +199,6 @@ const direct = computed(() => {
         case 'checkbox':
         case 'stepper':
         case 'rate':
-        case 'segmented':
             return props.field
         default:
             return undefined
@@ -211,7 +210,6 @@ function renderDirect() {
 }
 const description = computed(() => {
     if (slider.value) return () => [help.value && h('span', help.value), renderSlider()]
-    if (direct.value?.kind === 'segmented') return () => [help.value && h('span', help.value), renderDirect()]
     return help.value
 })
 const selector = computed(() => {
@@ -299,7 +297,24 @@ function edit(value: string | number) {
 .cdp-form-field--cell :deep(.cdp-cell) {
     padding: var(--td-cell-vertical-padding, 16px) var(--td-cell-horizontal-padding, 16px);
 }
-.cdp-form-field--cell:has(.t-form__item-tips) :deep(.cdp-cell) {
+/* Fit the accessible password control on the same track as a native Input line. */
+.cdp-form-field--cell :deep(.cdp-cell--password-field) {
+    --cdp-field-touch-target: 44px;
+    --cdp-password-padding: max(
+        0px,
+        calc(var(--td-cell-vertical-padding, 16px) - (var(--cdp-field-touch-target) - var(--td-line-height-body-large, 24px)) / 2)
+    );
+    padding-block: var(--cdp-password-padding);
+}
+.cdp-form-field--cell :deep(.cdp-cell--password-field .t-cell__note) {
+    /* Reserve an editable text track when large labels would consume the note. */
+    flex-basis: min(50%, calc(var(--cdp-field-touch-target) + var(--td-spacer, 8px) + 64px));
+    flex-shrink: 0;
+}
+.cdp-form-field--cell :deep(.cdp-cell--password-field .t-cell__title-text) {
+    white-space: normal;
+}
+.cdp-form-field--cell:has(.t-form__item-tips) :deep(.cdp-cell:not(.cdp-cell--password-field)) {
     padding-bottom: var(--td-spacer, 8px);
 }
 .cdp-form-field--cell :deep(.t-form__item-tips) {

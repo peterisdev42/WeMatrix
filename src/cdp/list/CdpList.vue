@@ -18,21 +18,21 @@
                     <CdpGroup v-else-if="block.kind === 'group'" :data-cdp-block="block.id" :title="block.title" :description="block.description">
                         <WidgetRenderer v-for="widget in block.widgets" :key="widget.id" :widget />
                     </CdpGroup>
-                    <CdpRemote v-else-if="block.kind === 'remote'" ref="remotes" :block :page-empty="pageEmpty" @empty="emptyRemotes.set(block.id, $event)" />
+                    <CdpRemote v-else-if="block.kind === 'remote'" ref="remotes" :block :page-empty="pageEmpty" :scope="renderedBlocks.length === 1 ? 'page' : 'block'" @status="setRemoteStatus(block.id, $event)" />
                     <CdpFormSheet v-else-if="block.kind === 'form' && block.presentation === 'sheet'" :config="block.form" standalone @close="saved" />
                     <CdpForm v-else-if="block.kind === 'form'" :data-cdp-block="block.id" :config="block.form" :group-title="block.title" :submit-label="block.submitLabel" @saved="block.submitLabel === undefined && saved()" />
                 </template>
-                <CdpListStatus v-if="pageEmpty" kind="empty" :message="runtime.adapters.value.remoteEmptyMessage?.(runtime.searchQuery.value) ?? t('cdp.empty')" />
+                <CdpListStatus v-if="pageEmpty" kind="empty" :message="pageEmptyMessage" />
             </List>
         </component>
     </main>
 </template>
 
 <script setup lang="ts">
-import { computed, h, inject, onBeforeUnmount, onMounted, reactive, ref, useTemplateRef } from 'vue'
+import { computed, h, inject, onBeforeUnmount, onMounted, shallowReactive, ref, useTemplateRef } from 'vue'
 import { Cell, List, PullDownRefresh } from 'tdesign-mobile-vue'
 import { resolveValue, type LocalText } from '../core/values'
-import type { ListBlock } from './types'
+import type { ListBlock, RemoteBlockStatus } from './types'
 import { useRuntime } from '../runtime/context'
 import { provideSwipeGroup } from '../widget/swipe-context'
 import WidgetRenderer from '../widget/WidgetRenderer.vue'
@@ -52,6 +52,7 @@ const directory = inject(catalogExpansion, undefined)
 const renderedBlocks = computed(() => {
     const blocks: ListBlock[] = []
     for (const block of props.blocks) {
+        if (block.kind === 'remote' && !resolveValue(block.visible ?? true)) continue
         if (block.kind !== 'static' && block.kind !== 'group') {
             blocks.push(block)
             continue
@@ -67,8 +68,25 @@ const renderedBlocks = computed(() => {
     return blocks.filter((block) => (block.kind !== 'static' && block.kind !== 'group') || block.widgets.length)
 })
 
-const emptyRemotes = reactive(new Map<string, boolean>())
-const pageEmpty = computed(() => renderedBlocks.value.every((block) => block.kind === 'remote' && emptyRemotes.get(block.id) === true))
+const remoteStatus = shallowReactive(new Map<string, RemoteBlockStatus>())
+function setRemoteStatus(id: string, status?: RemoteBlockStatus) {
+    if (status) remoteStatus.set(id, status)
+    else remoteStatus.delete(id)
+}
+const pageEmpty = computed(() => {
+    const blocks = renderedBlocks.value
+    if (!blocks.length) return !pageDescription.value && !props.blocks.some((block) => block.kind === 'remote')
+    return blocks.every((block) => {
+        if (block.kind !== 'remote') return false
+        const status = remoteStatus.get(block.id)
+        return status?.source === block.source && status.result === 'empty'
+    })
+})
+const pageEmptyMessage = computed(() => {
+    const [block, other] = renderedBlocks.value
+    return resolveValue((!other && block?.kind === 'remote' ? block.emptyMessage : undefined) ??
+        runtime.adapters.value.remoteEmptyMessage?.(runtime.searchQuery.value) ?? t('cdp.empty'))
+})
 
 const t = (key: string) => runtime.adapters.value.translate(key)
 const activeSwipe = provideSwipeGroup()

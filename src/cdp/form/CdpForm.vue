@@ -19,6 +19,7 @@ import type { FormInstanceFunctions, FormRule, FormRules, FormValidateMessage, S
 import type { FormConfig, FormData, FormFieldConfig, FormValue } from './types'
 import CdpGroup from '../list/CdpGroup.vue'
 import { resolveValue, type LocalText } from '../core/values'
+import { optionEnabled } from '../widget/choices'
 import { useRuntime } from '../runtime/context'
 import { useOperation } from '../runtime/operation'
 import { useFieldValidation, validationMessage } from '../components/field-validation'
@@ -50,10 +51,22 @@ const groups = computed(() => {
 })
 const rules = computed<FormRules<FormData>>(() => Object.fromEntries(Object.entries(props.config.rules ?? {}).flatMap(([name, rules]) => (rules ? [[name, bindRules(name, rules)]] : []))))
 
+// Keep a saved value even when it is now unavailable. A changed draft
+// still needs a legal option and edit permission at the time of submission.
+function canSubmitChoice(field: FormFieldConfig, value: unknown) {
+    if (field.kind !== 'radio-group' || value === baseline.value[field.name]) return true
+    return !resolveValue(field.disabled ?? false) && !resolveValue(field.readonly ?? false) &&
+        resolveValue(field.options).some((option) => option.value === value && optionEnabled(option))
+}
+
 function rulesForField(field: FormFieldConfig): readonly FormRule[] | undefined {
-    if (field.kind !== 'number') return field.rules
+    if (field.kind !== 'number' && field.kind !== 'radio-group') return field.rules
     // A nonempty FormItem rule list takes precedence over the Form rules.
     const configured = field.rules?.length ? field.rules : (props.config.rules?.[field.name] ?? [])
+    if (field.kind === 'radio-group') return [...configured, {
+        validator: (value: unknown) => canSubmitChoice(field, value),
+        message: runtime.adapters.value.translate('cdp.invalidValue'),
+    }]
     const min = field.min ?? -Infinity
     const max = field.max ?? Infinity
     return [
@@ -143,6 +156,11 @@ async function handleSubmit(context: SubmitContext<FormData>) {
         return
     }
     if (props.submitLabel === false || pending.value || !runtime.actionAvailable(actionId)) return
+    const invalidChoice = props.config.fields.find((field) => !canSubmitChoice(field, draft[field.name]))
+    if (invalidChoice) {
+        form.value?.setValidateMessage({ [invalidChoice.name]: [{ type: 'error', message: runtime.adapters.value.translate('cdp.invalidValue') }] })
+        return
+    }
     const result = await operation.run((signal) => runtime.form(actionId, { ...draft }, signal))
     if (!result) {
         runtime.reportFailure(operation.failure.value)

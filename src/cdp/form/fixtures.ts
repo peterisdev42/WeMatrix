@@ -51,7 +51,6 @@ const allFields = {
     slider: name('slider', 'Slider'),
     'range-slider': name('range-slider', 'Range slider'),
     rate: name('rate', 'Rating'),
-    segmented: { ...name('segmented', 'Segmented'), options: sampleOptions },
     upload: name('upload', 'Upload'),
     readonly: name('readonly', 'Read-only detail'),
 } satisfies { [K in FormFieldKind]: FormFieldConfig<K> }
@@ -78,7 +77,6 @@ const values: FormFieldValues = {
     slider: 40,
     'range-slider': [20, 60],
     rate: 3,
-    segmented: 'manual',
     upload: [],
     readonly: 'Visible but not editable',
 }
@@ -89,7 +87,6 @@ function localizeField(field: FormFieldConfig, translate: FixtureTranslate): For
     switch (field.kind) {
         case 'radio-group':
         case 'checkbox-group':
-        case 'segmented':
             return { ...field, ...caption, options: fixtureOptions(translate) }
         case 'picker':
             return { ...field, ...caption, columns: [fixtureOptions(translate)] }
