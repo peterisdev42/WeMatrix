@@ -10,3 +10,8 @@ declare module 'virtual:wematrix-licensing' {
         version: string
     }
 }
+
+// The locked TDesign package ships the runtime as .mjs and its declarations without that extension.
+declare module 'tdesign-mobile-vue/es/_common/js/color-picker/color.mjs' {
+    export { Color } from 'tdesign-mobile-vue/es/_common/js/color-picker/color'
+}

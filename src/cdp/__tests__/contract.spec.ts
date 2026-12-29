@@ -110,7 +110,7 @@ describe('CDP fail-closed configuration', () => {
         expect(() => assertPageConfig(root({ ...initial, fields: [{ kind: 'text', name: 'text', label: 'Text', component: 'Cell' }] }))).toThrow(/unknown property component/)
         expect(() => assertPageConfig(root({ ...initial, initial: { ...initial.initial, text: 10 } }))).toThrow(/value does not match/)
         expect(() => assertPageConfig(root({ ...initial, submitActionId: 'fixture-action' }))).toThrow(/invalid action/)
-        expect(() => assertPageConfig(page([{ ...widgetFixture('form-dialog', 'dialog'), form: createFormFixture('complex') }]))).toThrow(/field count/)
+        expect(() => assertPageConfig(page([{ ...widgetFixture('form-dialog', 'dialog'), form: createFormFixture('complex') }]))).not.toThrow()
         expect(() => assertPageConfig(root({ ...initial, rules: { text: [{ bypass: true }] } }))).toThrow(/unknown property bypass/)
     })
 

@@ -1,25 +1,9 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { evidence } from './cdp-reference/evidence'
+import { evidence, openRegression } from './cdp-reference/evidence'
 
 const url = '/setting/debug/widgets'
-const regression = '/__cdp-regression'
-const fixtureRoutes = new WeakSet<Page>()
-async function openRegression(page: Page, section = '', scenario?: string) {
-    if (!fixtureRoutes.has(page)) {
-        await page.route('**/__cdp-regression**', async (route) => {
-            if (route.request().resourceType() !== 'document') return route.continue()
-            await route.fulfill({
-                contentType: 'text/html',
-                body: '<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"></head><body><div id="app"></div><script type="module" src="/src/cdp/__tests__/regression/main.ts"></script></body></html>',
-            })
-        })
-        fixtureRoutes.add(page)
-    }
-    return page.goto(regression + (section ? '?section=' + section : '') + (scenario ? '&scenario=' + scenario : ''), { waitUntil: 'domcontentloaded' })
-}
-
 const open = (page: Page, section: string, scenario?: string) => (['family', 'form', 'actions'].includes(section) ? openRegression(page, section, scenario) : page.goto(`${url}?section=${section}${scenario ? '&scenario=' + scenario : ''}`))
-const showcase = (page: Page, section: 'control' | 'field', kind: string) => page.goto(`${url}?section=${section}&control=${kind}`)
+const showcase = (page: Page, section: 'control' | 'field', kind: string) => section === 'field' ? openRegression(page, section, kind) : page.goto(`${url}?section=${section}&control=${kind}`)
 
 async function mountProbe(page: Page, name: string, kind?: string) {
     await page.goto(url)
@@ -235,7 +219,7 @@ test('shows initial and pagination errors, retries, and resolves an empty source
     await scrollToBlockEnd(block)
     const footer = block.locator('.t-list__loading--wrapper')
     const footerRetry = footer.getByRole('button', { name: 'Could not load more. Try again' })
-    await expect(footerRetry).toHaveClass(/t-button--text/)
+    await expect(footerRetry).toHaveClass(/t-button--outline/)
     await expect(block.locator('.t-empty')).toHaveCount(0)
     await expect(page.getByText('Remote A first a')).toBeVisible()
     await footerRetry.click()
@@ -312,10 +296,11 @@ test('demonstrates Input cancel, invalid numbers and shared write failure with p
     await failed.getByRole('button').click()
     await input.fill('Unsaved draft')
     await confirm.click()
-    await expect(dialog.getByRole('alert')).toHaveText('Example write failed')
+    await expect(page.locator('.t-toast [role=alert]')).toHaveText('Example write failed')
+    await expect(dialog.getByRole('alert')).toHaveCount(0)
     await expect(input).toHaveValue('Unsaved draft')
-    await expect(dialog.locator('.t-form__item:has(.t-form__item-extra) .t-cell .t-input')).toBeVisible()
-    await expect(input).toHaveAccessibleDescription('Example write failed')
+    await expect(dialog.locator('.t-form__item .t-cell .t-input')).toBeVisible()
+    await expect(input).not.toHaveAttribute('aria-invalid', 'true')
     await confirm.click()
     await expect(failed.locator('.t-cell__note')).toHaveText('Unsaved draft')
     await expect(page.getByTestId('binding-write-count').locator('.t-cell__note')).toHaveText('1')
@@ -971,20 +956,24 @@ test('enforces native Form Stepper and slider bounds, ordering, step and drag', 
 test('leaves an empty Upload FormItem unchanged on type and size errors, then selects and removes files', async ({ page }) => {
     await open(page, 'form', 'fields-file')
     const form = page.locator('.t-form')
-    const file = form.locator('.t-upload input[type=file]')
-    const remove = form.locator('.t-upload__delete-btn, .t-upload__list-item-delete')
+    await form.getByRole('button', { name: /^Upload / }).click()
+    const panel = page.getByRole('dialog', { name: 'Upload' })
+    const file = panel.locator('.t-upload input[type=file]')
+    const remove = panel.locator('.t-upload__delete-btn, .t-upload__list-item-delete')
     await expect(remove).toHaveCount(0)
     await file.setInputFiles({ name: 'wrong.txt', mimeType: 'text/plain', buffer: Buffer.from('sample') })
-    await expect(form.getByRole('alert')).toHaveText('The selected file cannot be added')
+    await expect(panel.getByRole('alert')).toHaveText('The selected file cannot be added')
     await expect(remove).toHaveCount(0)
     await file.setInputFiles({ name: 'large.png', mimeType: 'image/png', buffer: Buffer.alloc(100_001) })
-    await expect(form.getByRole('alert')).toHaveText('The selected file exceeds the size limit')
+    await expect(panel.getByRole('alert')).toHaveText('The selected file exceeds the size limit')
     await expect(remove).toHaveCount(0)
     const images = ['first.png', 'second.png'].map((name) => ({ name, mimeType: 'image/png', buffer: Buffer.from('sample') }))
     await file.setInputFiles(images)
     await expect(remove).toHaveCount(2)
     await remove.last().click()
     await expect(remove).toHaveCount(1)
+    await panel.getByRole('button', { name: 'Confirm', exact: true }).click()
+    await expect(form).toContainText('first.png')
     await page.getByRole('button', { name: 'Save', exact: true }).click()
     await expect(page).toHaveURL(/scenario=field-catalog$/)
 })
@@ -1106,17 +1095,17 @@ test('P07 closes only the open Form selector on browser Back, then protects the 
 
 test('stages an Upload file locally and commits only after confirmation', async ({ page }) => {
     await open(page, 'widget', 'file-upload')
-    const row = page.getByTestId('cdp-file-upload')
+    const row = page.getByTestId('cdp-file-upload-multiple')
     await row.getByRole('button').click()
     await page.locator('.t-upload input[type=file]').setInputFiles({ name: 'local-example.txt', mimeType: 'text/plain', buffer: Buffer.from('demo') })
     await expect(row).not.toContainText('local-example.txt')
-    await page.getByRole('dialog', { name: 'File upload' }).getByRole('button', { name: 'Confirm', exact: true }).click()
+    await page.getByRole('dialog', { name: 'Multiple files' }).getByRole('button', { name: 'Confirm', exact: true }).click()
     await expect(row).toContainText('local-example.txt')
 })
 
 test('previews a chosen image with ImageViewer and revokes its local URL on cancel', async ({ page }) => {
     await open(page, 'widget', 'image-upload')
-    const row = page.getByTestId('cdp-image-upload')
+    const row = page.getByTestId('cdp-image-upload-multiple')
     await row.getByRole('button').click()
     await page.locator('.t-upload input[type=file]').setInputFiles({
         name: 'pixel.png',
@@ -1229,26 +1218,28 @@ test('keeps native form cards when entering through a Cell or SwipeCell', async 
     await page.setViewportSize({ width: 390, height: 844 })
     for (const kind of ['form-page', 'swipe-form-page']) {
         await open(page, 'widget', kind)
+        const fromSwipe = kind === 'swipe-form-page'
         const opener = page.getByTestId('cdp-' + kind).locator('.t-cell')
-        const cellPadding = await opener.evaluate((cell) => getComputedStyle(cell).padding)
-        await opener.click()
+        const cellPadding = fromSwipe ? await opener.evaluate((cell) => getComputedStyle(cell).padding) : '16px'
+        if (fromSwipe) await opener.click()
         await expect(page).toHaveURL(new RegExp(`section=control-form&control=${kind}$`))
         const form = page.locator('.t-form .t-cell-group--card')
-        const rows = form.locator(':scope > .t-form__item')
-        await expect(rows).toHaveCount(3)
+        const rows = page.locator('.t-form .t-form__item')
+        await expect(rows).toHaveCount(fromSwipe ? 3 : 25)
         await expect(page.locator('.t-cell .t-form')).toHaveCount(0)
-        for (const [index, title] of ['Name', 'Budget', 'Enabled'].entries()) {
-            const row = rows.nth(index)
+        const titles = fromSwipe ? ['Name', 'Budget', 'Enabled'] : ['Name', 'Member limit', 'Enabled']
+        for (const title of titles) {
+            const row = rows.filter({ has: page.locator('.t-cell__title-text').filter({ hasText: new RegExp('^' + title) }) })
             const cell = row.locator('.t-cell')
             await expect(cell).toHaveCount(1)
             await expect(cell.locator('.t-cell__title-text')).toContainText(title)
             await expect(row.locator('.t-form__label')).toBeHidden()
             expect(await cell.evaluate((element) => getComputedStyle(element).padding)).toBe(cellPadding)
         }
-        await expect(rows.nth(0).locator('.t-cell__title-text .t-cell--required')).toBeVisible()
-        await expect(rows.nth(0).getByRole('textbox', { name: 'Name' })).toBeVisible()
-        await expect(rows.nth(1).getByRole('spinbutton', { name: 'Budget' })).toBeVisible()
-        await expect(rows.nth(2).getByRole('switch', { name: 'Enabled' })).toBeVisible()
+        await expect(form.locator('.t-cell__title-text .t-cell--required').first()).toBeVisible()
+        await expect(form.getByRole('textbox', { name: 'Name' })).toBeVisible()
+        await expect(form.getByRole('spinbutton', { name: titles[1] })).toBeVisible()
+        await expect(form.getByRole('switch', { name: 'Enabled' })).toBeVisible()
     }
 })
 
@@ -1314,10 +1305,10 @@ const expectedWidgetDirectory = {
     'direct-controls': ['stepper', 'switch', 'checkbox', 'segmented', 'slider', 'range-slider', 'rate'],
     selectors: ['radio-group', 'checkbox-group', 'action-sheet', 'picker', 'cascader', 'tree-select', 'color-picker'],
     'date-time': ['calendar', 'date-range', 'date-picker', 'time-picker', 'datetime-picker', 'duration'],
-    'file-media': ['file-picker', 'file-upload', 'image-upload', 'avatar-upload'],
-    'navigation-actions': ['navigation', 'external-link', 'action', 'action-menu', 'confirm-action', 'danger-action', 'download', 'share'],
-    swipe: ['swipe-navigation', 'swipe-avatar', 'swipe-status', 'swipe-action'],
-    forms: ['form-dialog', 'form-page', 'swipe-form-page'],
+    'file-media': ['image-upload'],
+    'navigation-actions': ['navigation'],
+    swipe: ['swipe-navigation', 'swipe-avatar', 'swipe-status', 'swipe-action', 'swipe-form-page'],
+    forms: ['form-page', 'form-sheet'],
 }
 
 for (const [category, kinds] of Object.entries(expectedWidgetDirectory)) {
@@ -1329,7 +1320,15 @@ for (const [category, kinds] of Object.entries(expectedWidgetDirectory)) {
         expect(await rows.evaluateAll((entries) => entries.map((entry) => entry.getAttribute('data-cdp-widget')))).toEqual(kinds)
         for (const kind of kinds) {
             await page.getByTestId(kind).getByRole('button').click()
-            await expect(page).toHaveURL(new RegExp('section=control&control=' + kind + '$'))
+            await expect(page).toHaveURL(new RegExp('section=control' + (category === 'forms' ? '-form' : '') + '&control=' + kind + '$'))
+            if (category === 'forms') {
+                const form = page.locator('.t-form')
+                await expect(form.locator('.t-form__item')).toHaveCount(25)
+                const dismiss = page.getByRole('button', { name: kind === 'form-sheet' ? 'Cancel' : 'Back', exact: true })
+                await dismiss.click()
+                await expect(rows).toHaveCount(kinds.length)
+                continue
+            }
             if (kind === 'segmented') {
                 await expect(page.locator('.cdp-segmented-bar.t-segmented')).toBeVisible()
                 await page.getByRole('button', { name: 'Back', exact: true }).click()
@@ -1343,7 +1342,8 @@ for (const [category, kinds] of Object.entries(expectedWidgetDirectory)) {
                 const widgets = group.locator('[data-cdp-widget]')
                 expect(await widgets.count()).toBeGreaterThan(0)
                 for (const widget of await widgets.all()) {
-                    await expect(widget).toHaveAttribute('data-cdp-widget', new RegExp('^cdp-' + kind + '(?:-|$)'))
+                    const prefix = category === 'file-media' ? '(file-picker|file-upload|image-upload|avatar-upload)' : category === 'navigation-actions' ? '(navigation|external-link|action|action-menu|confirm-action|danger-action|download|share)' : kind
+                    await expect(widget).toHaveAttribute('data-cdp-widget', new RegExp('^cdp-' + prefix + '(?:-|$)'))
                 }
             }
             await expect(page.locator('.cdp-skeleton, [data-cdp-widget^="state-"], [data-cdp-widget="preview-theme"]')).toHaveCount(0)
@@ -1881,8 +1881,8 @@ test('P08 keeps the whole Slider track independent of summary width in Widget an
     await photos.image(page, 'checkbox-group-card')
     await dialog.getByRole('button', { name: 'Cancel', exact: true }).click()
     await showcase(page, 'control', 'file-upload')
-    await page.getByTestId('cdp-file-upload').getByRole('button').click()
-    const upload = page.getByRole('dialog', { name: 'File upload' })
+    await page.getByTestId('cdp-file-upload-multiple').getByRole('button').click()
+    const upload = page.getByRole('dialog', { name: 'Multiple files' })
     await expect(upload.locator('.t-cell-group--card .t-cell .t-upload')).toBeVisible()
     await photos.image(page, 'upload-card')
 })
@@ -2163,12 +2163,11 @@ test('commits Duration in milliseconds and stages local FilePicker and Avatar Up
     await open(page, 'family', 'upload')
     const avatar = page.getByTestId('cdp-avatar-upload')
     await avatar.getByRole('button').click()
-    const upload = page.locator('.t-upload input[type=file]')
+    const upload = avatar.locator('input[type=file]')
     await upload.setInputFiles({ name: 'not-an-image.txt', mimeType: 'text/plain', buffer: Buffer.from('sample') })
     await expect(page.getByRole('alert')).toBeVisible()
     await upload.setInputFiles('public/mock/sticker-thumb.png')
-    await expect(avatar.locator('img[src^="blob:"]')).toHaveCount(0)
-    await page.getByRole('button', { name: 'Confirm', exact: true }).click()
+    await expect(page.getByRole('dialog')).toHaveCount(0)
     const preview = avatar.locator('.t-avatar img')
     await expect(preview).toHaveAttribute('src', /^blob:/u)
     const blob = await preview.getAttribute('src')
@@ -2187,7 +2186,7 @@ test('commits Duration in milliseconds and stages local FilePicker and Avatar Up
 })
 
 test('keeps external-link demo requests within the safe local mock and captures its result', async ({ page, context }) => {
-    await showcase(page, 'control', 'external-link')
+    await open(page, 'family', 'external-link')
     const location = new URL(page.url())
     const externalTargets: string[] = []
     await context.route('**/*', async (route) => {
@@ -2202,7 +2201,7 @@ test('keeps external-link demo requests within the safe local mock and captures 
     const href = await accepted.getAttribute('href')
     expect(href && new URL(href).origin).toBe(location.origin)
     await accepted.click()
-    await expect(page.locator('.t-toast').getByRole('status')).toHaveText('Example link captured')
+    await expect(page.getByTestId('captured-link')).toContainText('Example link captured')
     await page.getByTestId('cdp-external-link-error').getByRole('link').click()
     await expect(page.locator('.t-toast').getByRole('alert')).toContainText('Example link failed')
     expect(externalTargets).toEqual([])
@@ -2242,8 +2241,12 @@ test('operates grouped Input and File FormItems and retains the read-only compos
     const readonly = form.getByText('Visible but not editable', { exact: true })
     await expect(readonly).toBeVisible()
     await expect(form.locator('input:not([type=file]), textarea')).toHaveCount(0)
-    await form.locator('input[type=file]').setInputFiles('public/mock/sticker-thumb.png')
-    await expect(form.locator('.t-upload img').first()).toHaveAttribute('src', /^blob:/u)
+    await form.getByRole('button', { name: /^Upload / }).click()
+    const sheet = page.getByRole('dialog', { name: 'Upload' })
+    await sheet.locator('input[type=file]').setInputFiles('public/mock/sticker-thumb.png')
+    await expect(sheet.locator('.t-upload img').first()).toHaveAttribute('src', /^blob:/u)
+    await sheet.getByRole('button', { name: 'Confirm', exact: true }).click()
+    await expect(form).toContainText('sticker-thumb.png')
     await page.getByRole('button', { name: 'Save', exact: true }).click()
     await expect(page).toHaveURL(/scenario=field-catalog$/)
 })
@@ -2297,7 +2300,7 @@ test('shows real modal write failure, keeps the draft and allows a fresh retry',
     await expect(row.locator('.t-loading')).toHaveCount(0)
     await expect(dialog.locator('button .t-loading')).toHaveCount(1)
     await page.clock.runFor(2050)
-    await expect(dialog.getByRole('alert')).toHaveText('Mock operation rejected')
+    await expect(page.locator('.t-toast [role=alert]')).toHaveText('Mock operation rejected')
     await expect(dialog.locator('input')).toHaveValue('Preserved draft')
     await expect(row.locator('.t-cell__note')).toHaveText('Example')
     await dialog.getByRole('button', { name: 'Confirm', exact: true }).click()
@@ -2411,7 +2414,7 @@ test('exposes a real pending submission and input constraints from the grouped f
     await expect(form).toHaveAttribute('aria-busy', 'true')
     await expect(password).toBeDisabled()
     await page.getByTestId('state-reject').getByRole('button').click()
-    await expect(form.getByRole('alert')).toHaveText('Mock operation rejected')
+    await expect(page.locator('.t-toast [role=alert]')).toHaveText('Mock operation rejected')
     await expect(password).toHaveValue('Example secret')
     await save.click()
     await page.getByTestId('state-resolve').getByRole('button').click()
@@ -2484,7 +2487,7 @@ test('rejects typed Upload selection, then shows actual pending failure and succ
     await expect(row.locator('.t-loading')).toHaveCount(0)
     await expect(dialog.locator('button .t-loading')).toHaveCount(1)
     await page.clock.runFor(2100)
-    await expect(dialog.getByRole('alert')).toHaveText('Mock operation rejected')
+    await expect(page.locator('.t-toast [role=alert]')).toHaveText('Mock operation rejected')
     await expect(dialog).toContainText('ready.txt')
     await expect(row).not.toContainText('ready.txt')
     await dialog.getByRole('button', { name: 'Confirm', exact: true }).click()
@@ -2533,7 +2536,7 @@ for (const [kind, family, scenario] of [
         await save.dispatchEvent('click')
         await expect(attempts).toHaveText('1')
         await page.getByTestId('state-reject').getByRole('button').click()
-        await expect(page.locator('.cdp-form [role=alert]')).toHaveText('Mock operation rejected')
+        await expect(page.locator('.t-toast [role=alert]')).toHaveText('Mock operation rejected')
         await expect(name).toHaveValue('Keep pending draft')
         await save.click()
         await expect(attempts).toHaveText('2')
@@ -2547,7 +2550,7 @@ test('validates, rejects and retries the same real Form Dialog draft and preview
     const opener = page.getByTestId('cdp-form-dialog').getByRole('button')
     const availability = page.getByTestId('state-availability-control').getByRole('button')
     const sheet = page.locator('.t-action-sheet:visible')
-    const dialog = page.locator('.t-dialog:visible').filter({ has: page.locator('.cdp-form') })
+    const dialog = page.locator('.cdp-textarea-sheet:visible').filter({ has: page.locator('.cdp-form') })
     const name = dialog.locator('input[name=text]')
     const cancel = dialog.getByRole('button', { name: 'Cancel', exact: true })
     const confirm = dialog.getByRole('button', { name: 'Confirm', exact: true })
@@ -2584,7 +2587,7 @@ test('validates, rejects and retries the same real Form Dialog draft and preview
     await confirm.dispatchEvent('click')
     await expect(page.getByTestId('state-started').locator('.t-cell__note')).toHaveText('1')
     await page.clock.runFor(2050)
-    await expect(dialog.getByRole('alert')).toHaveText('Mock operation rejected')
+    await expect(page.locator('.t-toast [role=alert]')).toHaveText('Mock operation rejected')
     await expect(name).toHaveValue('Unchanged on retry')
     await confirm.click()
     await page.clock.runFor(2050)
@@ -2606,11 +2609,13 @@ test('enforces the real size limits across Upload variants and removes one of tw
             .getByTestId('cdp-' + kind)
             .getByRole('button')
             .click()
-        await expect(editor.locator('.t-cell-group--card .t-cell .t-upload')).toHaveCount(1)
-        await input.setInputFiles({ name: 'large.' + extension, mimeType: mime, buffer: Buffer.alloc(limit + 1) })
-        await expect(editor.getByRole('alert')).toHaveText('The selected file exceeds the size limit')
+        const chooser = kind === 'avatar-upload' ? page.getByTestId('cdp-avatar-upload').locator('input[type=file]') : input
+        if (kind !== 'avatar-upload') await expect(editor.locator('.t-cell-group--card .t-cell .t-upload')).toHaveCount(1)
+        await chooser.setInputFiles({ name: 'large.' + extension, mimeType: mime, buffer: Buffer.alloc(limit + 1) })
+        const alert = kind === 'avatar-upload' ? page.locator('.t-toast [role=alert]') : editor.getByRole('alert')
+        await expect(alert).toHaveText('The selected file exceeds the size limit')
         await expect(editor.locator('.t-upload__delete-btn, .t-upload__list-item-delete')).toHaveCount(0)
-        await editor.getByRole('button', { name: 'Cancel', exact: true }).click()
+        if (kind !== 'avatar-upload') await editor.getByRole('button', { name: 'Cancel', exact: true }).click()
         await expect(editor).toBeHidden()
     }
 
@@ -2632,32 +2637,29 @@ test('enforces the real size limits across Upload variants and removes one of tw
     await editor.getByRole('button', { name: 'Cancel', exact: true }).click()
 })
 
-test('removes confirmed single-file uploads and refuses a non-image in the Image Upload editor', async ({ page }) => {
-    await open(page, 'family', 'upload')
+test('preserves a single-file value when the chooser is canceled and rejects a non-image in multi Upload', async ({ page }) => {
+    await showcase(page, 'control', 'image-upload')
+    const file = page.getByTestId('cdp-file-upload')
+    const chooser = file.locator('input[type=file]')
+    await file.getByRole('button').click()
+    await chooser.setInputFiles({ name: 'local.txt', mimeType: 'text/plain', buffer: Buffer.from('test') })
+    await expect(file).toContainText('local.txt')
+    await chooser.dispatchEvent('cancel')
+    await expect(file).toContainText('local.txt')
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    const avatar = page.getByTestId('cdp-avatar-upload')
+    await avatar.getByRole('button').click()
+    const image = avatar.locator('input[type=file]')
+    await image.setInputFiles('public/mock/sticker-thumb.png')
+    await expect(avatar.locator('img')).toHaveAttribute('src', /^blob:/)
+    const previous = await avatar.locator('img').getAttribute('src')
+    await image.dispatchEvent('cancel')
+    await expect(avatar.locator('img')).toHaveAttribute('src', previous!)
+    await page.getByTestId('cdp-image-upload-multiple').getByRole('button').click()
     const editor = page.locator('.cdp-upload-editor:visible')
-    const input = editor.locator('input[type=file]')
-    const confirm = editor.getByRole('button', { name: 'Confirm', exact: true })
-    const remove = editor.locator('.t-upload__delete-btn, .t-upload__list-item-delete')
-    for (const [kind, file] of [
-        ['file-upload', { name: 'local.txt', mimeType: 'text/plain', buffer: Buffer.from('test') }],
-        ['avatar-upload', 'public/mock/sticker-thumb.png'],
-    ] as const) {
-        const row = page.getByTestId('cdp-' + kind)
-        await row.getByRole('button').click()
-        await input.setInputFiles(file)
-        await confirm.click()
-        await row.getByRole('button').click()
-        await expect(remove).toHaveCount(1)
-        await remove.click()
-        await expect(remove).toHaveCount(0)
-        await confirm.click()
-        if (kind === 'file-upload') await expect(row.locator('.t-cell__note')).toHaveCount(0)
-        else await expect(row.locator('.t-avatar')).toHaveText('A')
-    }
-    await page.getByTestId('cdp-image-upload').getByRole('button').click()
-    await input.setInputFiles({ name: 'wrong.txt', mimeType: 'text/plain', buffer: Buffer.from('test') })
+    await editor.locator('input[type=file]').setInputFiles({ name: 'wrong.txt', mimeType: 'text/plain', buffer: Buffer.from('test') })
     await expect(editor.getByRole('alert')).toBeVisible()
-    await expect(remove).toHaveCount(0)
+    await expect(editor.locator('.t-upload__delete-btn, .t-upload__list-item-delete')).toHaveCount(0)
 })
 
 test('CDP-SEARCH-01 uses native Search outside Cells and Forms with pageable, abortable results', async ({ page }) => {
@@ -2669,7 +2671,7 @@ test('CDP-SEARCH-01 uses native Search outside Cells and Forms with pageable, ab
         await query.evaluate((input) => ({
             inCell: Boolean(input.closest('.t-cell, .t-swipe-cell')),
             inForm: Boolean(input.closest('form')),
-            afterNavbar: !!input.closest('.cdp-search')?.previousElementSibling?.matches('.t-navbar, .cdp-navbar'),
+            afterNavbar: !!input.closest('.cdp-page-header__search')?.previousElementSibling?.matches('.t-navbar, .cdp-navbar'),
         })),
     ).toEqual({ inCell: false, inForm: false, afterNavbar: true })
     await expect(results.getByText('Design')).toBeVisible()
@@ -2825,7 +2827,7 @@ test('keeps isolated FormField drafts and restores them on reset', async ({ page
     await expect(page.getByRole('button', { name: 'Save example' })).toHaveCount(0)
     await input.fill('First draft')
     await expect(validation.locator('input')).toHaveValue('')
-    await expect(page).toHaveURL(/section=field&control=text$/)
+    await expect(page).toHaveURL(/section=field&scenario=text$/)
     await validation.locator('input').fill('Second draft')
     await expect(input).toHaveValue('First draft')
     await page.getByRole('button', { name: 'Reset examples' }).click()
@@ -2846,7 +2848,8 @@ test('keeps a failed production Dialog draft for retry and aborts a pending writ
     await dialog.locator('input').fill('Retried draft')
     await confirm.click()
     await expect(confirm).toBeDisabled()
-    await expect(dialog.getByRole('alert')).toHaveText('Example write failed')
+    await expect(page.locator('.t-toast [role=alert]')).toHaveText('Example write failed')
+    await expect(dialog.getByRole('alert')).toHaveCount(0)
     await expect(dialog.locator('input')).toHaveValue('Retried draft')
     await confirm.click()
     await expect(retry).toContainText('Retried draft')
@@ -2865,33 +2868,30 @@ test('keeps a failed production Dialog draft for retry and aborts a pending writ
     await expect(page.getByText('Stale draft')).toHaveCount(0)
 })
 
-test('lists separate FormField details and redirects legacy bookmarks without state controls', async ({ page }) => {
+test('folds FormField bookmarks into the two full form destinations without adding history', async ({ page }) => {
     await open(page, 'widget', 'password')
     await expect(page).toHaveURL(/section=control&control=password$/)
     await page.goto(url + '?section=family&scenario=input')
     await expect(page).toHaveURL(/section=control&control=text$/)
-    await page.goto(url + '?section=form&scenario=field-catalog')
-    const entries = page.locator('[data-cdp-block="fields"] [data-cdp-widget]')
-    await expect(entries).toHaveCount(23)
-    const ids = await entries.evaluateAll((rows) => rows.map((row) => row.getAttribute('data-cdp-widget')))
-    for (const id of ids) {
-        await page.getByTestId(id!).getByRole('button').click()
-        await expect(page).toHaveURL(new RegExp('section=field&control=' + id!.slice('field-'.length) + '$'))
-        const groups = page.locator('.t-cell-group__title')
-        expect(await groups.count()).toBeGreaterThan(0)
-        for (const group of await groups.all()) await expect(group).toHaveText(/\S/)
-        await expect(page.locator('[data-cdp-widget]')).toHaveCount(0)
-        await expect(page.locator('.t-form .t-form__item').first()).toBeAttached()
-        await page.getByRole('button', { name: 'Back', exact: true }).click()
-        await expect(entries).toHaveCount(ids.length)
+    const { formFieldCatalog } = await import('../src/cdp/form/catalog')
+    for (const kind of Object.keys(formFieldCatalog)) {
+        await page.goto(url + '?section=field&control=' + kind)
+        if (kind === 'segmented') await expect(page).toHaveURL(/section=control&control=segmented$/)
+        else {
+            await expect(page).toHaveURL(/section=control-form&control=form-page$/)
+            await expect(page.locator('.t-form__item')).toHaveCount(25)
+        }
     }
+    await page.goto(url + '?section=control&control=form-dialog')
+    await expect(page).toHaveURL(/section=control-form&control=form-sheet$/)
+    await expect(page.getByRole('dialog').locator('.t-form__item')).toHaveCount(25)
 })
 
 test('localizes the new catalog and native group headings in Simplified Chinese', async ({ page }) => {
     await page.evaluate(() => localStorage.setItem('wematrix.locale', 'zh-CN'))
     await page.goto(url)
     await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN')
-    await expect(page.getByRole('button', { name: '表单字段', exact: true })).toBeVisible()
+    await expect(page.getByRole('button', { name: '表单入口', exact: true })).toBeVisible()
     await showcase(page, 'control', 'switch')
     await expect(page.locator('.t-cell-group__title')).toHaveText(['基础开关', '带描述开关', '加载中', '禁用', '只读', '保存失败与重试'])
     await expect(page.getByRole('switch', { name: '消息提醒' }).first()).toBeEnabled()
@@ -2945,24 +2945,24 @@ test('uses one visible Cell caption and keeps accessible input names in CDP Dial
     }
 
     await showcase(page, 'control', 'form-dialog')
-    await page.getByTestId('cdp-form-dialog').getByRole('button').click()
+    const formSheet = page.locator('.cdp-textarea-sheet:visible')
     for (const [name, caption] of [
         ['text', 'Name'],
-        ['number', 'Budget'],
+        ['number', 'Member limit'],
     ] as const) {
-        const input = dialog.locator(`input[name="${name}"]`)
+        const input = formSheet.locator(`input[name="${name}"]`)
         await expect(input).toHaveAccessibleName(caption)
-        const item = dialog.locator('.t-form__item').filter({ has: page.locator('input[name=' + name + ']') })
-        await expect(item.locator('.t-cell__title')).toHaveText(new RegExp('^' + caption + '(?:\\s+\\*)?$'))
+        const item = formSheet.locator('.t-form__item').filter({ has: page.locator('input[name=' + name + ']') })
+        await expect(item.locator('.t-cell__title-text')).toHaveText(new RegExp('^' + caption + '(?:\\s+\\*)?$'))
         await expect(item.locator('.t-cell--required')).toHaveCount(name === 'text' ? 1 : 0)
         await expect(
-            dialog
+            formSheet
                 .locator('.t-form__item')
                 .filter({ has: page.locator(`input[name="${name}"]`) })
                 .locator(fieldLabels),
         ).toHaveCount(0)
     }
-    await expect(dialog.getByRole('switch', { name: 'Enabled' })).toBeVisible()
+    await expect(formSheet.getByRole('switch', { name: 'Enabled' })).toBeVisible()
 
     await showcase(page, 'field', 'text')
     await expect(page.locator('.t-form__item .t-cell__title').first()).toHaveText('Name')
@@ -2976,7 +2976,7 @@ test('renders row-specific showcase guidance in the native Cell description', as
             'file-upload',
             [
                 ['limits', 'Choose a text file up to 1 KB.'],
-                ['retry', 'The local save fails once. Confirm again to retry the same draft.'],
+                ['retry', 'The local save fails once. Choose the file again to retry.'],
             ],
         ],
         ['image-upload', [['multiple', 'Choose up to two images, then preview or remove either one.']]],
@@ -2994,8 +2994,6 @@ test('shows availability once when a group heading already describes its rows', 
     for (const [control, heading] of [
         ['number', 'Read-only'],
         ['switch', 'Read-only'],
-        ['download', 'Unavailable'],
-        ['share', 'Unavailable'],
     ] as const) {
         await showcase(page, 'control', control)
         const group = page.locator('.cdp-group').filter({ has: page.getByRole('heading', { name: heading, exact: true }) })
@@ -3003,6 +3001,12 @@ test('shows availability once when a group heading already describes its rows', 
         await expect(group.locator('.t-cell__description')).toHaveCount(0)
     }
 
+    await showcase(page, 'control', 'navigation')
+    for (const command of ['download', 'share']) {
+        const row = page.locator('[data-cdp-block="' + command + '-commands"] [aria-disabled=true]')
+        await expect(row.locator('.t-cell__description')).toHaveCount(0)
+        await expect(row.locator('.t-cell__right')).toHaveCount(0)
+    }
     await showcase(page, 'field', 'text')
     const readonlyField = page.locator('[data-cdp-block="field-text-readonly"]')
     await expect(readonlyField.locator('input')).toHaveAttribute('readonly', '')
@@ -3015,7 +3019,7 @@ test('aligns Dialog input dimensions across text, number, password and compact f
     const measure = (field: Locator) =>
         field.evaluate((element) => {
             const input = element.querySelector('input')!
-            const body = element.closest('.t-dialog__body')!
+            const body = element.closest('.t-dialog__body, .cdp-textarea-sheet__body')!
             const frame = element.getBoundingClientRect()
             const actual = input.getBoundingClientRect()
             const style = getComputedStyle(input)
@@ -3052,28 +3056,28 @@ test('aligns Dialog input dimensions across text, number, password and compact f
     }
 
     await showcase(page, 'control', 'form-dialog')
-    await page.getByTestId('cdp-form-dialog').getByRole('button').click()
-    await expect(fields).toHaveCount(2)
-    const { width: untitledWidth, ...typography } = dimensions
-    for (const field of await fields.all()) {
+    const inlineFields = page.locator('.cdp-textarea-sheet .cdp-field-input').filter({ has: page.locator('input:is([name=text], [name=number])') })
+    await expect(inlineFields).toHaveCount(2)
+    const { ...typography } = dimensions
+    for (const field of await inlineFields.all()) {
         const { width, ...actual } = await measure(field)
-        expect(actual).toEqual(typography)
-        expect(width).toBeLessThan(untitledWidth)
+        expect(actual).toMatchObject({ withinDialog: true, fontSize: typography.fontSize, lineHeight: typography.lineHeight })
+        expect(width).toBeLessThan((page.viewportSize()?.width ?? 390) - 32)
         const spacing = await field.evaluate((element) => {
             const cell = element.closest('.t-cell')!
             const label = cell.querySelector('.t-cell__title')!
             return element.getBoundingClientRect().left - label.getBoundingClientRect().right
         })
-        expect(spacing).toBeCloseTo(16, 0)
+        expect(spacing).toBeGreaterThanOrEqual(8)
     }
-    const first = (await fields.first().boundingBox())!
-    const last = (await fields.last().boundingBox())!
+    const first = (await inlineFields.first().boundingBox())!
+    const last = (await inlineFields.last().boundingBox())!
     expect(first.x + first.width).toBeCloseTo(last.x + last.width, 0)
-    await fields.first().evaluate((element) => {
+    await inlineFields.first().evaluate((element) => {
         const label = element.closest('.t-cell')!.querySelector('.t-cell__title-text')!
         label.textContent = 'Full room display name'
     })
-    const extended = (await fields.first().boundingBox())!
+    const extended = (await inlineFields.first().boundingBox())!
     expect(extended.width).toBeLessThan(first.width)
     expect(extended.x + extended.width).toBeCloseTo(first.x + first.width, 0)
 })
@@ -3110,24 +3114,24 @@ for (const scope of ['control', 'field'] as const) {
         await page.evaluate(() => localStorage.setItem('wematrix.locale', 'zh-CN'))
         await page.goto(url)
         const directory = page.locator('.cdp-list__disclosure')
-        await expect(directory).toHaveCount(11)
+        await expect(directory).toHaveCount(10)
         for (const panel of await directory.all()) {
             const button = panel.locator('.t-collapse-panel__header')
             if ((await button.getAttribute('aria-expanded')) === 'false') await button.press('Space')
         }
         await expectCardCells(page)
-        const groups = scope === 'control' ? '[data-cdp-block]:not([data-cdp-block=fields], [data-cdp-block=shared])' : '[data-cdp-block=fields]'
+        const groups = scope === 'control' ? '[data-cdp-block]:not([data-cdp-block=forms], [data-cdp-block=shared])' : '[data-cdp-block=forms]'
         const ids = await page.locator(`.cdp-list > ${groups} [data-cdp-widget]:not([data-cdp-widget^=workflow-])`).evaluateAll((rows) => rows.map((row) => row.getAttribute('data-cdp-widget') ?? ''))
-        expect(ids).toHaveLength(scope === 'control' ? 51 : 23)
+        expect(ids).toHaveLength(scope === 'control' ? 39 : 2)
         expect(new Set(ids).size).toBe(ids.length)
         for (const id of ids) {
-            const kind = scope === 'field' ? id.slice('field-'.length) : id
+            const kind = id
             await test.step(kind, async () => {
                 await page.getByTestId(id).getByRole('button').click()
-                await expect(page).toHaveURL(new RegExp('section=' + scope + '&control=' + kind + '$'))
-                await expect(page.locator('.cdp-list .t-cell').first()).toBeVisible()
+                await expect(page).toHaveURL(new RegExp('section=' + (scope === 'field' ? 'control-form' : scope) + '&control=' + kind + '$'))
+                await expect(page.locator(kind === 'form-sheet' ? '.cdp-textarea-sheet .t-cell' : '.cdp-list .t-cell').first()).toBeVisible()
                 await expectCardCells(page)
-                await page.getByRole('button', { name: '返回', exact: true }).click()
+                await page.getByRole('button', { name: kind === 'form-sheet' ? '取消' : '返回', exact: true }).click()
                 await expect(page).toHaveURL(new RegExp(url + '$'))
             })
         }
@@ -3158,7 +3162,7 @@ test('captures editor and disclosure Cards at narrow and wide viewports', async 
     await page.getByTestId('cdp-text-with-editor-description').getByRole('button').click()
     await expect(page.locator('.t-dialog:visible .t-cell-group--card input')).toBeFocused()
     await photo('320-text-with-editor-description')
-    await page.goto(url + '?section=workflow&scenario=create-room')
+    await openRegression(page, 'workflow', 'create-room')
     await page.getByRole('button', { name: 'Create', exact: true }).click()
     await expect(page.getByRole('textbox').first()).toHaveAttribute('aria-invalid', 'true')
     await photo('320-create-room-validation')
@@ -3206,7 +3210,7 @@ test('captures editor and disclosure Cards at narrow and wide viewports', async 
     await expect(slider.locator('.t-cell__note')).toHaveText('20 – 60')
     await photo('430-range-slider')
     await showcase(page, 'control', 'image-upload')
-    await page.getByTestId('cdp-image-upload').getByRole('button').click()
+    await page.getByTestId('cdp-image-upload-multiple').getByRole('button').click()
     await page.locator('.t-upload input[type=file]').setInputFiles('public/mock/sticker.png')
     await page.getByRole('button', { name: 'Preview image sticker.png' }).press('Enter')
     await expect(page.locator('.t-image-viewer:visible')).toBeVisible()

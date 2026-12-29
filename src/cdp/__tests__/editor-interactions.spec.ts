@@ -481,7 +481,7 @@ describe('local files and editor confirmation', () => {
 
     it('keeps a file staged until the Upload Popup confirms and discards replacement on cancel', async () => {
         const write = vi.fn<(signal: AbortSignal) => Promise<{ ok: true }>>(async () => ({ ok: true }))
-        const widget = { ...widgetFixture('file-upload', 'upload', { write }), maxSizeBytes: 32 }
+        const widget = { ...widgetFixture('file-upload', 'upload', { write }), maxFiles: 2, maxSizeBytes: 32 }
         const { wrapper } = await open(widget)
         const local = new File(['first'], 'report.txt', { type: 'text/plain' })
         await choose('.t-upload input[type=file]', new File(['x'.repeat(33)], 'oversized.txt', { type: 'text/plain' }))
@@ -521,12 +521,11 @@ describe('local files and editor confirmation', () => {
         const write = vi.fn<(signal: AbortSignal) => Promise<{ ok: true }>>(async () => ({ ok: true }))
         const widget = widgetFixture('avatar-upload', 'avatar', { write })
         await open(widget)
-        await choose('.t-upload input[type=file]', new File(['plain text'], 'not-a-photo.txt', { type: 'text/plain' }))
-        expect(element('.cdp-upload-editor [role=alert]').textContent).toBe('imageRequired')
+        await choose('input[type=file]', new File(['plain text'], 'not-a-photo.txt', { type: 'text/plain' }))
+        expect(element('.t-toast [role=alert]').textContent).toBe('invalidFile')
+        expect(document.querySelector('.cdp-upload-editor')).toBeNull()
         expect(widget.binding.read()).toBeNull()
         expect(write).not.toHaveBeenCalled()
-        await click('.cdp-upload-editor button', 'cancel')
-        expect(widget.binding.read()).toBeNull()
     })
 
     it('reports the native Upload file-count rule on a FormItem and preserves the local draft', async () => {
@@ -551,8 +550,9 @@ describe('local files and editor confirmation', () => {
         }
         const wrapper = show(widgetFixture('readonly', 'initial'), config)
         const files = ['a', 'b', 'c'].map((name) => new File([name], name + '.txt', { type: 'text/plain' }))
+        await wrapper.get('.t-cell').trigger('click')
         await choose('.t-upload input[type=file]', ...files)
-        expect(wrapper.get('[role=alert]').text()).toBe('tooManyFiles')
+        expect(element('.cdp-upload-editor [role=alert]').textContent).toBe('tooManyFiles')
         expect(submit).not.toHaveBeenCalled()
     })
 })
@@ -569,9 +569,7 @@ const discardEditors = [
     ['time-picker', '.t-picker', '.t-picker__cancel'],
     ['datetime-picker', '.t-picker', '.t-picker__cancel'],
     ['duration', '.t-picker', '.t-picker__cancel'],
-    ['file-upload', '.cdp-upload-editor', '.cdp-upload-editor button'],
     ['image-upload', '.cdp-upload-editor', '.cdp-upload-editor button'],
-    ['avatar-upload', '.cdp-upload-editor', '.cdp-upload-editor button'],
 ] as const
 it.each(discardEditors)('cancels %s from the native editor before calling its writer', async (kind, panel, button) => {
     const write = vi.fn<() => Promise<{ ok: true }>>(async () => ({ ok: true }))

@@ -249,7 +249,7 @@ export function getFamilyDemos(id: FamilyId, context: DemoContext): DemoScenario
                     ),
                 }
             }
-            return [operate('file-upload', 'File upload', 'Stage one file locally and confirm or cancel.', { ...fixture('file-upload'), maxSizeBytes: 1024, accept: '.txt,text/plain' }), operate('image-upload', 'Image upload', 'Choose and preview up to two local images.', { ...fixture('image-upload'), maxFiles: 2, maxSizeBytes: 100_000 }), operate('avatar-upload', 'Avatar upload', 'Choose a small local image to replace the avatar.', avatarUpload('', 'left'), avatarUpload('-right', 'right'))]
+            return [operate('file-upload', 'File upload', 'Stage files locally and confirm or cancel.', { ...fixture('file-upload'), maxFiles: 2, maxSizeBytes: 1024, accept: '.txt,text/plain' }), operate('image-upload', 'Image upload', 'Choose and preview up to two local images.', { ...fixture('image-upload'), maxFiles: 2, maxSizeBytes: 100_000 }), operate('avatar-upload', 'Avatar upload', 'Choose a small local image to replace the avatar.', avatarUpload('', 'left'), avatarUpload('-right', 'right'))]
         }
         case 'navigation':
             return [operate('local-navigation', 'Navigation', 'Open a local destination and return.', { ...fixture('navigation'), accountAvatar: undefined, target: route('navigation-result') })]

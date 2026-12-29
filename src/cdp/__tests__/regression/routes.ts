@@ -1,4 +1,4 @@
-import { isWidgetKind } from '@/cdp'
+import { isFormFieldKind, isWidgetKind } from '@/cdp'
 import { categoryForKind, demoCatalog, familyByKind, findFamily, listModes, navbarModes, scenarioId, sharedPages } from '../../pages/playground/catalog'
 type CategoryId = (typeof demoCatalog)[number]['id']
 
@@ -15,6 +15,10 @@ export function canonicalPlaygroundRoute(section: string, scenario: string): Pla
             const family = isWidgetKind(scenario) ? familyByKind.get(scenario) : undefined
             return family ? route('family', family) : route('widgets')
         }
+        case 'field':
+            return isFormFieldKind(scenario) ? route(section, scenario) : route('widgets')
+        case 'workflow':
+            return ['registration-details', 'create-room'].includes(scenario) ? route(section, scenario) : route()
         case 'control':
             return isWidgetKind(scenario) ? route(section, scenario) : route('widgets')
         case 'family':

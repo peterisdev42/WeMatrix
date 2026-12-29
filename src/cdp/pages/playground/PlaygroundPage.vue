@@ -4,18 +4,14 @@
             <component :is="workflow.view" :key="canonical.scenario" />
         </template>
     </CdpPage>
-    <CdpPage v-else-if="memberStatus" v-model:search-query="memberQuery" :config="memberConfig" :adapters="memberAdapters">
-        <template #leading>
-            <CdpSegmentedBar v-model="memberView" :label="translatePlayground('Member status')" :options="memberOptions" />
-        </template>
-    </CdpPage>
-    <CdpPage v-else ref="cdp" :key="example.key" :config="config" :adapters="adapters" />
+    <CdpPage v-else-if="memberStatus" v-model:search-query="memberQuery" :config="memberConfig" :adapters="memberAdapters" />
+    <CdpPage v-else ref="cdp" :config="config" :adapters="adapters" />
 </template>
 
 <script setup lang="ts">
 import { computed, provide, ref, shallowRef, useTemplateRef, watch, watchPostEffect, onUnmounted } from 'vue'
 import type { RouteLocationNormalizedLoaded } from 'vue-router'
-import { catalogExpansion, CdpPage, CdpSegmentedBar, type PageAdapters, type PageConfig, type WidgetBinding, type WidgetConfig } from '@/cdp'
+import { catalogExpansion, CdpPage, type PageAdapters, type PageConfig, type WidgetBinding, type WidgetConfig } from '@/cdp'
 import { locale, setLocale, t } from '@/i18n'
 import { showToast } from '@/feedback'
 import { useNavigation } from '@/router/navigation'
@@ -67,7 +63,6 @@ function restoreCommitted(page: PageConfig) {
 }
 const disabledCommand = ref(props.route.query.section === 'control-actions' && (props.route.query.disabledCommand === 'yes' || entry?.get(swipeStateKey) === true))
 
-const generation = ref(0)
 const refresh = ref(0)
 const language = computed<'en' | 'zh'>({
     get: () => (locale.value === 'en-US' ? 'en' : 'zh'),
@@ -144,7 +139,7 @@ provide(catalogExpansion, {
     change: expand,
 })
 const scenario = computed(() => canonical.value.scenario)
-const example = computed(() => ({ key: generation.value, section: section.value, scenario: scenario.value }))
+const example = computed(() => ({ section: section.value, scenario: scenario.value }))
 const config = computed(() =>
     restoreCommitted(playgroundPage(
         example.value.section,
@@ -184,7 +179,15 @@ const memberOptions = computed(() => [
     { label: translatePlayground('Away'), value: 'away' },
     { label: translatePlayground('Restricted'), value: 'restricted' },
 ])
-const memberConfig = computed(() => memberListPage(memberView.value, translatePlayground))
+const memberConfig = computed<PageConfig>(() => ({
+    ...memberListPage(memberView.value, translatePlayground),
+    segmented: {
+        label: () => translatePlayground('Member status'),
+        options: () => memberOptions.value,
+        read: () => memberView.value,
+        change: (value) => { memberView.value = value },
+    },
+}))
 watch(memberView, (view) => entry?.set('cdp:member-view', view))
 watch(memberQueries, (queries) => entry?.set('cdp:member-queries', { ...queries }), { deep: true })
 const page = useTemplateRef('cdp')
@@ -195,8 +198,8 @@ watchPostEffect(() => {
     for (const control of root.querySelectorAll<HTMLElement>('[data-cdp-block="switch-pending"] [role="switch"]')) control.click()
 })
 function reset() {
+    page.value?.resetSearch()
     clearMockState()
-    generation.value++
 }
 const adapters: PageAdapters = {
     cardSpacing: 'native',
@@ -216,7 +219,7 @@ const adapters: PageAdapters = {
             if (section.value) {
                 const parent = parentPlaygroundRoute(section.value, scenario.value)
                 if (!parent.section) {
-                    const id = section.value === 'control' ? directoryCategories.find(({ kinds }) => kinds.some((kind) => kind === scenario.value))?.id : section.value === 'field' ? 'fields' : 'shared'
+                    const id = section.value === 'control' ? directoryCategories.find(({ kinds }) => kinds.some((kind) => kind === scenario.value))?.id : section.value === 'control-form' ? 'forms' : 'shared'
                     if (id) expand(id, true)
                 }
                 navigation.backTo(playgroundLocation(parent.section, parent.scenario))

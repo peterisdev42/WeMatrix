@@ -1,0 +1,19 @@
+{
+  "test": "R3-01 preserves a multiline draft and retries after a single overlay Toast",
+  "requests": [
+    {
+      "event": "request",
+      "id": 1,
+      "action": "bio",
+      "value": "Synthetic first line\nSynthetic second line",
+      "focus": "TextareaEdits multiline text i"
+    },
+    {
+      "event": "request",
+      "id": 2,
+      "action": "bio",
+      "value": "Synthetic first line\nSynthetic second line",
+      "focus": "TextareaEdits multiline text i"
+    }
+  ]
+}

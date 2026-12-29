@@ -1,10 +1,12 @@
+import { record } from './workflows/adapter'
+import { fullFormDemo, submitFormDemo } from './form-demo'
 import { workflows } from './workflow-catalog'
 import { widgetFixture } from './widget-fixtures'
 import { operationController } from './operation-controls'
 import { createStateSession, type StateSession } from './state-session'
 import { ref, type Ref } from 'vue'
 import { isFormFieldKind, isWidgetKind, widgetRegistry } from '@/cdp'
-import { directoryCategories, directoryFields, listModes, navbarModes, parentPlaygroundRoute, playgroundLocation, sharedPages, widgetTitle } from './catalog'
+import { commandKinds, directoryCategories, mediaKinds, listModes, navbarModes, parentPlaygroundRoute, playgroundLocation, sharedPages, widgetTitle } from './catalog'
 import { controlDestination, fieldShowcases, widgetShowcases } from './control-showcases'
 import type { ListBlock, LocalText, NavigationTarget, PageAction, PageConfig, RemoteBlock, Scalar, SkeletonLayout, WidgetBinding, WidgetConfig, WidgetKind } from '@/cdp'
 
@@ -217,10 +219,58 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
                 }
                 config.navbar.right = { kind: 'icon', icon: 'rollback', ariaLabel: message('Reset examples'), actionId: 'reset' }
             }
-            blocks.push(...showcase.blocks(context))
+            if (section === 'control' && scenario === 'navigation') {
+                config.navbar.title = message('Navigation & Action Cells')
+                config.description = undefined
+                actions['example-download'] = { execute: () => {
+                    const link = document.createElement('a')
+                    link.href = 'data:text/plain;charset=utf-8,WeMatrix%20CDP%20example'
+                    link.download = 'wematrix-example.txt'
+                    link.click()
+                    record('download.example')
+                    return success
+                } }
+                actions['example-share'] = { execute: () => {
+                    record('share.example', 'WeMatrix CDP')
+                    return success
+                } }
+                for (const kind of commandKinds) {
+                    const showcase = widgetShowcases[kind]
+                    const examples = showcase.blocks(context).flatMap((block) => 'widgets' in block ? block.widgets : [])
+                    const enabled = examples[0]
+                    if (!enabled) continue
+                    const command = kind === 'action' ? examples.find(({ id }) => id === 'cdp-action-retry') ?? enabled : enabled
+                    const row = kind === 'download' || kind === 'share'
+                        ? { ...enabled, actionId: 'example-' + kind } as WidgetConfig
+                        : { ...command, id: enabled.id }
+                    blocks.push(group(kind + '-commands', message(showcase.title), [
+                        row,
+                        { ...enabled, id: enabled.id + '-disabled', labelKey: undefined, label: message('Disabled'), disabled: true },
+                    ]))
+                }
+            } else if (section === 'control' && scenario === 'image-upload') {
+                config.navbar.title = message('Files & Images')
+                config.description = undefined
+                const samples = mediaKinds.flatMap((kind) => widgetShowcases[kind].blocks(context).flatMap((block) => 'widgets' in block ? block.widgets : []))
+                const multiple = (widget: WidgetConfig) => (widget.kind === 'image-upload' || widget.kind === 'file-upload') && (widget.maxFiles ?? 1) > 1
+                blocks.push(
+                    group('single-file-selection', message('Single file or image'), samples.filter((widget) => !multiple(widget))),
+                    group('multiple-file-selection', message('Multiple files or images'), samples.filter(multiple)),
+                )
+            } else blocks.push(...showcase.blocks(context))
             break
         }
         case 'control-form':
+            if (scenario === 'form-page' || scenario === 'form-sheet') {
+                const form = fullFormDemo(translate)
+                const sheet = scenario === 'form-sheet'
+                config.navbar.title = message(sheet ? 'Form (Sheet)' : 'Form (page)')
+                if (!sheet) config.navbar.right = { kind: 'text', label: message('Save'), actionId: form.submitActionId }
+                actions[form.submitActionId] = { kind: 'form', execute: (draft, { signal }) => submitFormDemo(draft, signal, translate) }
+                blocks.push({ id: 'form-demo', kind: 'form', form, presentation: sheet ? 'sheet' : 'page' })
+                break
+            }
+            // The retained swipe variation uses the existing management form fixture.
         case 'control-actions':
         case 'control-result': {
             if (!isWidgetKind(scenario)) break
@@ -359,16 +409,14 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
                     group(
                         id,
                         message(title),
-                        [...kinds.map((kind) => navigation(kind, message(widgetTitle(kind)), 'control', kind)), ...Object.entries(workflows).filter(([, workflow]) => workflow.group === id).map(([slug, workflow]) => navigation('workflow-' + slug, message(workflow.title), 'workflow', slug))],
+                        [...kinds.filter((kind) => !commandKinds.some((command) => command === kind) && !mediaKinds.some((media) => media === kind) && kind !== 'form-dialog' && kind !== 'form-page').map((kind) => navigation(kind, message(widgetTitle(kind)), 'control', kind)),
+                        ...(id === 'navigation-actions' ? [navigation('navigation', message('Navigation & Action Cells'), 'control', 'navigation')] : []),
+                        ...(id === 'file-media' ? [navigation('image-upload', message('Files & Images'), 'control', 'image-upload')] : []),
+                        ...(id === 'forms' ? [navigation('form-page', message('Form (page)'), 'control-form', 'form-page'), navigation('form-sheet', message('Form (Sheet)'), 'control-form', 'form-sheet')] : []), ...Object.entries(workflows).filter(([, workflow]) => workflow.group === id).map(([slug, workflow]) => navigation('workflow-' + slug, message(workflow.title), 'workflow', slug))],
                     ),
                 )
             }
             blocks.push(
-                group(
-                    'fields',
-                    message('Form Fields'),
-                    directoryFields.map((kind) => navigation('field-' + kind, message(fieldShowcases[kind].title), 'field', kind)),
-                ),
                 group('shared', message('Shared Foundations'), [navigation('navbar', message('Navbar'), 'navbar'), navigation('list', message('List'), 'list'), ...sharedPages.map(({ id, title }) => navigation(id, message(title), 'shared', id))]),
             )
     }

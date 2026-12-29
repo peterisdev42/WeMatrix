@@ -50,7 +50,7 @@ watchEffect(() => {
 
 function pageKey(route: RouteLocationNormalizedLoaded) {
     // Query-only child views (including overlays) stay inside the same draft.
-    if (route.name === 'widget-gallery' && route.query.section === 'workflow') return route.path + ':' + String(route.query.scenario)
+    if (route.name === 'widget-gallery') return route.query.section === 'workflow' ? route.path + ':' + String(route.query.scenario) : route.path + ':' + route.meta.historyEntryId
     return `${route.meta.historyEntryId}:${route.fullPath}`
 }
 

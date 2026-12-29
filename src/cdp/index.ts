@@ -1,7 +1,7 @@
 export { default as CdpPage } from './CdpPage.vue'
 
-export type { PageAdapters, PageConfig } from './core/page'
-export type { CdpIconName, DateRange, LocalText, Option, Range, RowState, Scalar, TreeOption, ValueSource, WidgetBinding, WriteResult } from './core/values'
+export type { PageAdapters, PageConfig, SegmentedToolbarConfig } from './core/page'
+export type { CdpIconName, DateRange, LocalText, Option, Range, RowState, Scalar, TreeOption, ValueSource, WidgetBinding, WriteFailure, WriteResult } from './core/values'
 export type { FormConfig, FormData, FormFieldConfig, FormFieldKind, FormFieldValues, FormValue } from './form/types'
 export type { DataSource, ListBlock, RemoteBlock, SkeletonLayout, SkeletonTemplate } from './list/types'
 export type { NavbarConfig } from './navbar/types'
@@ -33,3 +33,6 @@ export { default as CdpSearch } from './CdpSearch.vue'
 export { default as CdpCell } from './widget/CdpCell.vue'
 export { optionEnabled } from './widget/choices'
 export { useFieldValidation, validationMessage } from './components/field-validation'
+
+export { default as CdpSelectionPage } from './selection/CdpSelectionPage.vue'
+export type { SelectionOption, SelectionPageConfig } from './selection/types'

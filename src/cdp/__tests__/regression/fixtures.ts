@@ -92,6 +92,11 @@ export function playgroundPage(
     }
     const blocks: ListBlock[] = []
     switch (section) {
+        case '':
+            blocks.push(group('retired-workflows', message('Workflow fixtures'), [
+                navigation('create-room-fixture', message('Create room'), 'workflow', 'create-room'),
+            ]))
+            break
         case 'category': {
             const category = demoCatalog.find(({ id }) => id === scenario)
             if (!category) break

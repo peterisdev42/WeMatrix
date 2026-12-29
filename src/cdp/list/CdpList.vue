@@ -1,7 +1,7 @@
 <template>
     <main ref="scroll" class="cdp-content" @scroll.passive="remember" @wheel.passive="stopRestoring" @touchstart.passive="stopRestoring" @pointerdown="stopRestoring" @keydown="stopRestoring" :aria-label="runtime.adapters.value.translate('cdp.contents')">
         <component :is="pullToRefresh ? PullDownRefresh : 'div'" class="cdp-list-container" v-bind="refreshOptions">
-            <List class="cdp-list" :class="{ 'cdp-list--playground': runtime.adapters.value.cardSpacing === 'native' }" @scroll="onListScroll">
+            <List class="cdp-list" @scroll="onListScroll">
                 <CdpGroup v-if="pageDescription" class="cdp-list__intro">
                     <!-- TDesign 1.17.2 mounts Desc only when the title renderer returns a node. -->
                     <Cell :title="emptyIntroTitle" :description="pageDescription" :bordered="false" />
@@ -18,28 +18,31 @@
                     <CdpGroup v-else-if="block.kind === 'group'" :data-cdp-block="block.id" :title="block.title" :description="block.description">
                         <WidgetRenderer v-for="widget in block.widgets" :key="widget.id" :widget />
                     </CdpGroup>
-                    <CdpRemote v-else-if="block.kind === 'remote'" ref="remotes" :block />
+                    <CdpRemote v-else-if="block.kind === 'remote'" ref="remotes" :block :page-empty="pageEmpty" @empty="emptyRemotes.set(block.id, $event)" />
+                    <CdpFormSheet v-else-if="block.kind === 'form' && block.presentation === 'sheet'" :config="block.form" standalone @close="saved" />
                     <CdpForm v-else-if="block.kind === 'form'" :data-cdp-block="block.id" :config="block.form" :group-title="block.title" :submit-label="block.submitLabel" @saved="block.submitLabel === undefined && saved()" />
                 </template>
-                <Empty v-if="!renderedBlocks.length" :description="runtime.adapters.value.translate('cdp.empty')" />
+                <CdpListStatus v-if="pageEmpty" kind="empty" :message="runtime.adapters.value.remoteEmptyMessage?.(runtime.searchQuery.value) ?? t('cdp.empty')" />
             </List>
         </component>
     </main>
 </template>
 
 <script setup lang="ts">
-import { computed, h, inject, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
-import { Cell, Empty, List, PullDownRefresh } from 'tdesign-mobile-vue'
+import { computed, h, inject, onBeforeUnmount, onMounted, reactive, ref, useTemplateRef } from 'vue'
+import { Cell, List, PullDownRefresh } from 'tdesign-mobile-vue'
 import { resolveValue, type LocalText } from '../core/values'
 import type { ListBlock } from './types'
 import { useRuntime } from '../runtime/context'
 import { provideSwipeGroup } from '../widget/swipe-context'
 import WidgetRenderer from '../widget/WidgetRenderer.vue'
 import CdpForm from '../form/CdpForm.vue'
+import CdpFormSheet from '../form/CdpFormSheet.vue'
 import CdpGroup from './CdpGroup.vue'
 import CdpDisclosure from '../widget/CdpDisclosure.vue'
 import { catalogExpansion } from './group-context'
 import CdpRemote from './CdpRemote.vue'
+import CdpListStatus from './CdpListStatus.vue'
 
 const props = defineProps<{ blocks: readonly ListBlock[]; description?: LocalText; pullToRefresh?: boolean }>()
 const runtime = useRuntime()
@@ -63,6 +66,9 @@ const renderedBlocks = computed(() => {
     }
     return blocks.filter((block) => (block.kind !== 'static' && block.kind !== 'group') || block.widgets.length)
 })
+
+const emptyRemotes = reactive(new Map<string, boolean>())
+const pageEmpty = computed(() => renderedBlocks.value.every((block) => block.kind === 'remote' && emptyRemotes.get(block.id) === true))
 
 const t = (key: string) => runtime.adapters.value.translate(key)
 const activeSwipe = provideSwipeGroup()
@@ -149,13 +155,10 @@ function saved() {
 }
 .cdp-list {
     min-height: 100%;
-    padding: 12px 0;
+    padding: var(--td-spacer-2, 16px) 0;
 }
 .cdp-list__disclosure :deep(.t-collapse-panel__content) {
     padding: 0;
-}
-.cdp-list:has(> .cdp-list__intro) {
-    padding-top: var(--td-spacer-2, 16px);
 }
 .cdp-list > .cdp-list__intro :deep(.t-cell__title) {
     margin-inline-end: 0;
@@ -167,25 +170,10 @@ function saved() {
     margin-top: 0;
     overflow-wrap: anywhere;
 }
-.cdp-list > :deep(.cdp-group),
-.cdp-list > :deep(.cdp-remote) {
-    margin-bottom: 12px;
+.cdp-list > :deep(:is(.cdp-group, .cdp-remote, .cdp-form) + :is(.cdp-group, .cdp-remote, .cdp-form)) {
+    margin-block-start: var(--td-spacer-2, 16px);
 }
-.cdp-list--playground {
-    padding: 0 0 var(--td-spacer-2, 16px);
-}
-.cdp-list--playground > :deep(.cdp-group),
-.cdp-list--playground > :deep(.cdp-remote) {
-    margin-block: var(--td-spacer-2, 16px) 0;
-}
-.cdp-list--playground > :deep(.cdp-group:has(> div > .t-cell-group__title)),
-.cdp-list--playground > :deep(.cdp-remote:has(.t-cell-group__title)) {
+.cdp-list > :deep(:is(.cdp-group, .cdp-remote, .cdp-form):has(.t-cell-group__title)) {
     margin-block-start: 0;
-}
-.cdp-list--playground > .cdp-list__intro {
-    margin-block: 0;
-}
-.cdp-list:not(.cdp-list--playground) > .cdp-list__intro:has(+ .cdp-group .t-cell-group__title) {
-    margin-bottom: 0;
 }
 </style>

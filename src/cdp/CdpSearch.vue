@@ -1,5 +1,5 @@
 <template>
-    <Search ref="native" v-keyboard-focus class="cdp-search cdp-keyboard-focus" v-model="query" :placeholder="resolveValue(config.placeholder ?? config.label)" clearable clear-trigger="always" @keydown="activateClear" @clear="focusSearch" />
+    <Search ref="native" v-keyboard-focus class="cdp-search cdp-keyboard-focus" v-model="query" :placeholder="resolveValue(config.placeholder ?? config.label)" :clearable="config.clearable ?? true" clear-trigger="always" @change="config.onChange?.($event)" @submit="config.onSubmit?.(query)" @keydown="activateClear" @clear="focusSearch" />
 </template>
 
 <script setup lang="ts">
@@ -41,7 +41,6 @@ function activateClear(event: KeyboardEvent) {
 <style scoped>
 .cdp-search {
     width: 100%;
-    --td-search-bg-color: var(--td-bg-color-container);
     --td-search-height: max(40px, calc(var(--td-line-height-body-large, 24px) + var(--td-spacer, 8px)));
 }
 </style>

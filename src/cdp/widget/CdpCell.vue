@@ -1,5 +1,5 @@
 <template>
-    <Cell class="cdp-cell" :class="{ 'cdp-cell--arrow': showArrow, 'cdp-cell--danger': danger, 'cdp-cell--center-avatar': centerAvatar, 'cdp-cell--trailing-tags': hasTags && tagPosition !== 'label' }" :title="href || labelTags || statusInline ? renderTitle : title" v-bind="descriptionProps" :note="(avatar && trailingAvatar) || (hasTags && tagPosition !== 'label') || (status && !statusInline) ? renderNote : note" :image="avatar && !trailingAvatar ? renderAvatar : undefined" :left-icon="icon ? renderLeftIcon : undefined" :right-icon="checked !== undefined || rightContent || busy || rightIcon ? renderRightIcon : undefined" :align="showArrow ? 'top' : 'middle'" :hover="interactive && !disabled && !busy" :arrow="showArrow" :bordered="bordered ?? true" :required="required" :role="checked !== undefined ? (radio ? 'radio' : 'checkbox') : interactive && !href ? 'button' : undefined" :aria-checked="checked" :tabindex="interactive && !disabled && !busy && !href ? 0 : undefined" :aria-disabled="(disabled && !avatarPreview) || busy ? true : undefined" :aria-busy="busy || undefined" @click="activate" @keydown="key">
+    <Cell class="cdp-cell" :class="{ 'cdp-cell--arrow': showArrow, 'cdp-cell--danger': danger, 'cdp-cell--center-avatar': centerAvatar, 'cdp-cell--trailing-tags': hasTags && tagPosition !== 'label' }" :title="href || labelTags || statusInline ? renderTitle : title" v-bind="descriptionProps" :note="(avatar && trailingAvatar) || (hasTags && tagPosition !== 'label') || (status && !statusInline) ? renderNote : note" :image="avatar && !trailingAvatar ? renderAvatar : undefined" :left-icon="icon ? renderLeftIcon : undefined" :right-icon="checked !== undefined || rightContent || busy || rightIcon ? renderRightIcon : undefined" align="middle" :hover="interactive && !disabled && !busy" :arrow="showArrow" :bordered="bordered ?? true" :required="required" :role="checked !== undefined ? (radio ? 'radio' : 'checkbox') : interactive && !href ? 'button' : undefined" :aria-checked="checked" :tabindex="interactive && !disabled && !busy && !href ? 0 : undefined" :aria-disabled="(disabled && !avatarPreview) || busy ? true : undefined" :aria-busy="busy || undefined" @click="activate" @keydown="key">
         <template v-if="slots.description" #description><slot name="description" /></template>
         <template v-if="slots.note" #note><slot name="note" /></template>
     </Cell>
@@ -188,6 +188,9 @@ function key(event: KeyboardEvent) {
 </script>
 
 <style scoped>
+.cdp-cell {
+    align-items: center;
+}
 .cdp-cell :deep(.t-cell__description),
 .cdp-cell :deep(.t-cell__note),
 .cdp-cell :deep(.t-cell__title-text) {
@@ -221,14 +224,20 @@ function key(event: KeyboardEvent) {
 }
 .cdp-cell--arrow :deep(.t-cell__note) {
     margin-inline-start: auto;
+}
+.cdp-cell--arrow:has(.t-cell__description) :deep(.t-cell__note:not(:has(.t-avatar))) {
+    margin-inline-start: auto;
     align-self: flex-start;
     line-height: var(--td-line-height-body-large, 24px);
 }
-.cdp-cell--arrow :deep(.t-cell__right) {
+.cdp-cell--arrow:has(.t-cell__description) :deep(.t-cell__right) {
     align-self: flex-start;
     display: grid;
     place-items: center;
     min-block-size: var(--td-line-height-body-large, 24px);
+}
+.cdp-cell--arrow:has(.t-cell__description) :deep(.t-cell__title) {
+    align-self: flex-start;
 }
 .cdp-cell :deep(.t-cell__right) {
     flex-shrink: 0;
@@ -307,7 +316,7 @@ function key(event: KeyboardEvent) {
     max-width: 60%;
     text-align: end;
 }
-.cdp-cell--center-avatar:not(.cdp-cell--arrow),
+.cdp-cell--center-avatar,
 .cdp-cell--center-checkbox {
     align-items: center;
 }

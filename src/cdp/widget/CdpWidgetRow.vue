@@ -119,6 +119,7 @@ const tags = computed(() => {
     return 'label' in value ? [value] : value
 })
 const noteIcon = computed(() => {
+    if (props.disabled) return undefined
     switch (props.widget.kind) {
         case 'copy-text':
             return props.disabled ? undefined : 'file-copy'
@@ -126,6 +127,12 @@ const noteIcon = computed(() => {
             return props.disabled ? undefined : props.revealed ? 'browse-off' : 'browse'
         case 'external-link':
             return 'link'
+        case 'action-menu':
+            return 'ellipsis'
+        case 'confirm-action':
+            return 'check-rectangle'
+        case 'danger-action':
+            return 'delete'
         case 'download':
             return 'download'
         case 'share':
@@ -136,7 +143,7 @@ const noteIcon = computed(() => {
 })
 const arrow = computed(() => {
     const kind = props.widget.kind
-    return ['navigation', 'swipe-navigation', 'swipe-avatar', 'form-dialog', 'form-page', 'swipe-form-page', 'action-menu'].includes(kind) || (!direct.value && 'binding' in props.widget && props.interactive && !['copy-text', 'secret'].includes(kind))
+    return ['navigation', 'swipe-navigation', 'swipe-avatar', 'form-dialog', 'form-page', 'swipe-form-page'].includes(kind) || (!direct.value && 'binding' in props.widget && props.interactive && !['copy-text', 'secret'].includes(kind))
 })
 const href = computed(() => {
     const widget = props.widget
@@ -215,7 +222,7 @@ const body = computed(() => {
     if (props.widget.kind === 'readonly-multiline') return [rowDescription.value, props.value].filter(Boolean).join('\n')
     return rowDescription.value
 })
-const placeholder = computed(() => !note.value && !props.disabled && !props.readonly && props.interactive && widgetRegistry[props.widget.kind].pattern === 'popup-input')
+const placeholder = computed(() => props.widget.kind !== 'action-menu' && !note.value && !props.disabled && !props.readonly && props.interactive && widgetRegistry[props.widget.kind].pattern === 'popup-input')
 const noteContent = computed(() => {
     if (direct.value && !belowTitle.value && !trailingControl.value) return renderControl
     if (slider.value) {

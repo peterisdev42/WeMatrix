@@ -84,5 +84,5 @@ export function useWidgetModel(widget: ComputedRef<WidgetConfig>, t: (key: strin
             }
         })
     }
-    return { value, error, pending: op.pending, disabled, unavailable, readonly, commit, reset: op.cancel }
+    return { value, error, failure: op.failure, pending: op.pending, disabled, unavailable, readonly, commit, reset: op.cancel }
 }

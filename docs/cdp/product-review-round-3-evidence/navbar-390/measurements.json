@@ -1,0 +1,104 @@
+{
+  "test": "R3-00A and R3-00B center both native Navbar actions and reset in place at 390px",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "navbar": {
+    "x": 0,
+    "right": 390,
+    "y": 0,
+    "width": 390,
+    "height": 48,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "leftPadding": 0,
+    "rightPadding": 0,
+    "font": "16px",
+    "lineHeight": "24px",
+    "color": "rgba(0, 0, 0, 0.9)"
+  },
+  "back": {
+    "x": 12,
+    "right": 56,
+    "y": 2,
+    "width": 44,
+    "height": 44,
+    "scrollWidth": 44,
+    "clientWidth": 44,
+    "leftPadding": 0,
+    "rightPadding": 0,
+    "font": "16px",
+    "lineHeight": "24px",
+    "color": "rgba(0, 0, 0, 0.9)"
+  },
+  "reset": {
+    "x": 334,
+    "right": 378,
+    "y": 2,
+    "width": 44,
+    "height": 44,
+    "scrollWidth": 44,
+    "clientWidth": 44,
+    "leftPadding": 0,
+    "rightPadding": 0,
+    "font": "16px",
+    "lineHeight": "24px",
+    "color": "rgba(0, 0, 0, 0.9)"
+  },
+  "leftIcon": {
+    "x": 24,
+    "right": 44,
+    "y": 14,
+    "width": 20,
+    "height": 20,
+    "scrollWidth": 20,
+    "clientWidth": 20,
+    "leftPadding": 0,
+    "rightPadding": 0,
+    "font": "20px",
+    "lineHeight": "24px",
+    "color": "rgba(0, 0, 0, 0.9)"
+  },
+  "rightIcon": {
+    "x": 346,
+    "right": 366,
+    "y": 14,
+    "width": 20,
+    "height": 20,
+    "scrollWidth": 20,
+    "clientWidth": 20,
+    "leftPadding": 0,
+    "rightPadding": 0,
+    "font": "20px",
+    "lineHeight": "24px",
+    "color": "rgba(0, 0, 0, 0.9)"
+  },
+  "title": {
+    "x": 157.5,
+    "right": 232.5,
+    "y": 11,
+    "width": 75,
+    "height": 26,
+    "scrollWidth": 75,
+    "clientWidth": 75,
+    "leftPadding": 0,
+    "rightPadding": 0,
+    "font": "18px",
+    "lineHeight": "26px",
+    "color": "rgba(0, 0, 0, 0.9)"
+  },
+  "before": {
+    "length": 4,
+    "position": 3,
+    "entry": "qml5ttvtij-1",
+    "path": "http://127.0.0.1:5193/setting/debug/widgets?section=control&control=textarea"
+  },
+  "after": {
+    "length": 4,
+    "position": 3,
+    "entry": "qml5ttvtij-1",
+    "path": "http://127.0.0.1:5193/setting/debug/widgets?section=control&control=textarea"
+  },
+  "transitions": 0
+}

@@ -1,9 +1,11 @@
 <template>
-    <CdpPage :key="example.key" :config="config" :adapters="adapters" />
+    <CdpPage :key="workflow ? scenario : example.key" :config="config" :adapters="adapters">
+        <template v-if="workflow" #workflow><component :is="workflow" /></template>
+    </CdpPage>
 </template>
 
 <script setup lang="ts">
-import { computed, onUnmounted, ref, shallowRef, watch } from 'vue'
+import { computed, defineAsyncComponent, onUnmounted, ref, shallowRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { CdpPage, type PageAdapters } from '@/cdp'
 import { locale, setLocale, t } from '@/i18n'
@@ -11,6 +13,7 @@ import { useNavigation } from '@/router/navigation'
 import { playgroundLocation, playgroundPage } from './fixtures'
 import { canonicalPlaygroundRoute, parentPlaygroundRoute } from './routes'
 import { createStateSession } from '../../pages/playground/state-session'
+import '../../pages/playground/workflows/reference.css'
 import { readPreviewTheme, setPreviewTheme } from '../../pages/playground/theme-preview'
 
 const current = useRoute()
@@ -68,6 +71,11 @@ const section = computed(() => (navbarPreview.value ? 'navbar' : canonical.value
 const navbarScenario = ref<string>()
 const scenario = computed(() => navbarScenario.value ?? canonical.value.scenario)
 const example = computed(() => ({ key: current.fullPath + ':' + generation.value, section: section.value, scenario: scenario.value }))
+const regressionWorkflows = {
+    'registration-details': defineAsyncComponent(() => import('../../pages/playground/workflows/InputSample.vue')),
+    'create-room': defineAsyncComponent(() => import('../../pages/playground/workflows/FormSample.vue')),
+}
+const workflow = computed(() => section.value === 'workflow' ? regressionWorkflows[scenario.value as keyof typeof regressionWorkflows] : undefined)
 const config = computed(() =>
     playgroundPage(
         example.value.section,
@@ -124,7 +132,7 @@ const adapters: PageAdapters = {
                     navbarScenario.value = typeof target.query.scenario === 'string' ? target.query.scenario : ''
                     return
                 }
-                if (target.query?.section === 'list' || (target.query?.section === 'form' && scenario.value === 'field-catalog')) {
+                if (target.query?.section === 'workflow' || target.query?.section === 'list' || (target.query?.section === 'form' && scenario.value === 'field-catalog')) {
                     await navigation.router.push(target)
                     return
                 }

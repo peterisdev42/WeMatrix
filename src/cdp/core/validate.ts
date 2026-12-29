@@ -169,6 +169,8 @@ const valueChecks = {
     readonly: toggle,
     placeholder: text,
     maxLength: positiveInt,
+    enableAlpha: boolean,
+    format: (value: unknown) => ['HEX', 'HEX8', 'RGB', 'RGBA', 'HSL', 'HSLA', 'HSV', 'HSVA', 'CMYK', 'CSS'].includes(String(value)),
     swatchColors: (value: unknown) => value === null || (Array.isArray(value) && value.every((color) => typeof color === 'string' && color.trim().length > 0)),
 }
 
@@ -259,21 +261,28 @@ function fieldValue(kind: string, value: unknown): boolean {
     }
 }
 
-function form(input: unknown, path: string, reference: Reference, dialog = false) {
-    const config = shape(input, path, ['id', 'fields', 'submitActionId', 'title'], ['initial', 'read', 'rules', 'description'])
+function form(input: unknown, path: string, reference: Reference) {
+    const config = shape(input, path, ['id', 'fields', 'submitActionId', 'title'], ['initial', 'read', 'rules', 'description', 'groups'])
     identity(config.id, `${path}.id`)
     fields(config, path, { title: label, description: text, initial: record, read: callable, rules: record })
     if ((config.initial === undefined) === (config.read === undefined)) issue(path, 'expected exactly one of initial or read')
     actionId(config.submitActionId, `${path}.submitActionId`, reference, true)
     const names = new Map<string, string>()
     const inputs = array(config.fields, `${path}.fields`)
-    if (!inputs.length || (dialog && inputs.length > 3)) issue(path, 'invalid field count')
+    if (!inputs.length) issue(path, 'invalid field count')
+    const groups = new Set<string>()
+    if (config.groups !== undefined) {
+        for (const input of array(config.groups, path + '.groups')) {
+            const group = shape(input, path + '.groups', ['id', 'title'])
+            identity(group.id, path + '.groups.id', groups)
+            fields(group, path + '.groups', { title: label })
+        }
+    }
     for (const input of inputs) {
         const kind = record(input) ? input.kind : undefined
         if (!isFormFieldKind(kind)) return issue(path, `unknown FormField kind ${String(kind)}`)
-        if (dialog && !['text', 'number', 'password', 'switch', 'checkbox', 'radio-group'].includes(kind)) issue(path, 'field requires an independent form page')
         const [, , required = [], optional = []] = formFieldCatalog[kind]
-        const field = shape(input, path, ['kind', 'name', ...required], ['label', 'labelKey', 'help', 'rules', 'disabled', 'readonly', ...optional])
+        const field = shape(input, path, ['kind', 'name', ...required], ['label', 'labelKey', 'help', 'rules', 'disabled', 'readonly', 'group', 'dependsOn', ...optional])
         const name = identity(field.name, `${path}.fields.name`)
         if (names.has(name)) issue(path, `duplicate field ${name}`)
         names.set(name, kind)
@@ -282,6 +291,12 @@ function form(input: unknown, path: string, reference: Reference, dialog = false
         fields(field, fieldPath, kind === 'textarea' ? { ...valueChecks, maxLength: (value) => positiveInt(value) || value === 0 } : valueChecks)
         collection(field, fieldPath, kind)
         if (field.rules !== undefined) nativeRules(field.rules, `${fieldPath}.rules`)
+        if (field.group !== undefined && !groups.has(String(field.group))) issue(fieldPath, 'unknown field group')
+        if (field.dependsOn !== undefined) {
+            const dependencies = array(field.dependsOn, fieldPath + '.dependsOn')
+            const availableNames = new Set(inputs.flatMap((candidate) => record(candidate) ? [candidate.name] : []))
+            if (dependencies.some((dependency) => dependency === name || !availableNames.has(dependency))) issue(fieldPath, 'invalid field dependency')
+        }
     }
     if (record(config.initial)) {
         const initial = shape(config.initial, `${path}.initial`, [...names.keys()])
@@ -325,7 +340,7 @@ function widget(input: unknown, path: string, reference: Reference, knownKind?: 
     if (config.target !== undefined) route(config.target, `${path}.target`)
     if (config.equivalent !== undefined) route(config.equivalent, `${path}.equivalent`)
     if (config.confirmation !== undefined) confirmation(config.confirmation, `${path}.confirmation`)
-    if (config.form !== undefined) form(config.form, `${path}.form`, reference, kind === 'form-dialog')
+    if (config.form !== undefined) form(config.form, `${path}.form`, reference)
     if (config.avatar !== undefined) avatar(config.avatar, `${path}.avatar`)
     if (kind === 'navigation' && config.target === undefined && config.accountAvatar === undefined) issue(path, 'missing target')
     if (config.accountAvatar !== undefined) {
@@ -375,15 +390,15 @@ function navbar(input: unknown, path: string, reference: Reference) {
 }
 
 function remote(input: unknown, path: string) {
-    const config = shape(input, path, ['kind', 'id', 'rowKind', 'source', 'pagination', 'skeleton'], ['query', 'refreshVersion', 'group', 'paginationTrigger'])
+    const config = shape(input, path, ['kind', 'id', 'rowKind', 'source', 'pagination', 'skeleton'], ['query', 'refreshVersion', 'group', 'paginationTrigger', 'emptyMessage'])
     const kind = config.rowKind
     if (!isWidgetKind(kind)) return issue(path, 'unknown remote row kind')
-    fields(config, path, { pagination: (value) => value === 'cursor' || value === 'none', query: text, refreshVersion: source(number) })
+    fields(config, path, { pagination: (value) => value === 'cursor' || value === 'none', query: text, emptyMessage: text, refreshVersion: source(number) })
     if (config.paginationTrigger !== undefined) {
         fields(config, path, { paginationTrigger: (value) => config.pagination === 'cursor' && (value === 'scroll' || value === 'manual') })
     }
     fields(shape(config.source, `${path}.source`, ['load']), path, { load: callable })
-    if (config.group !== undefined) fields(shape(config.group, `${path}.group`, ['title'], ['description']), path, { title: label, description: text })
+    if (config.group !== undefined) fields(shape(config.group, `${path}.group`, ['title'], ['description', 'empty']), path, { title: label, description: text, empty: (value) => value === 'show' || value === 'hide' })
     const skeleton = shape(config.skeleton, `${path}.skeleton`, ['count', 'layout'])
     fields(skeleton, path, { count: positiveInt })
     const layout = shape(skeleton.layout, `${path}.skeleton.layout`, ['template'], ['description', 'icon', 'avatar', 'avatarPosition', 'lines'])
@@ -392,10 +407,20 @@ function remote(input: unknown, path: string) {
 }
 
 export function assertPageConfig(input: unknown): asserts input is PageConfig {
-    const config = shape(input, 'page', ['id', 'navbar', 'blocks'], ['actions', 'pullToRefresh', 'search', 'description'])
+    const config = shape(input, 'page', ['id', 'navbar', 'blocks'], ['actions', 'pullToRefresh', 'search', 'segmented', 'description'])
     fields(config, 'page', { pullToRefresh: boolean, description: text })
     if (config.search !== undefined) {
-        fields(shape(config.search, 'page.search', ['label'], ['placeholder']), 'page.search', { label, placeholder: text })
+        fields(shape(config.search, 'page.search', ['label'], ['placeholder', 'clearable', 'onChange', 'onSubmit']), 'page.search', { label, placeholder: text, clearable: boolean, onChange: callable, onSubmit: callable })
+    }
+    if (config.segmented !== undefined) {
+        const segmented = shape(config.segmented, 'page.segmented', ['label', 'options', 'read', 'change'])
+        fields(segmented, 'page.segmented', { label, options: (value) => Array.isArray(value) || callable(value), read: callable, change: callable })
+        if (Array.isArray(segmented.options)) {
+            for (const input of segmented.options) {
+                const option = shape(input, 'page.segmented.options', ['value', 'label'], ['disabled'])
+                fields(option, 'page.segmented.options', { value: (value) => typeof value === 'string' || number(value), label, disabled: toggle })
+            }
+        }
     }
     identity(config.id, 'page.id')
     const reference = actions(config.actions, 'page.actions')
@@ -425,9 +450,9 @@ export function assertPageConfig(input: unknown): asserts input is PageConfig {
                 remote(input, path)
                 break
             case 'form': {
-                const block = shape(input, path, ['id', 'kind', 'form'], ['title', 'submitLabel'])
-                fields(block, path, { title: label, submitLabel: (value) => value === false || label(value) })
-                if (block.submitLabel === undefined && ++navbarForms > 1) return issue(path, 'expected one form submission domain')
+                const block = shape(input, path, ['id', 'kind', 'form'], ['title', 'submitLabel', 'presentation'])
+                fields(block, path, { title: label, presentation: (value) => value === 'page' || value === 'sheet', submitLabel: (value) => value === false || label(value) })
+                if (block.presentation !== 'sheet' && block.submitLabel === undefined && ++navbarForms > 1) return issue(path, 'expected one form submission domain')
                 form(block.form, `${path}.form`, reference)
                 if (record(block.form)) {
                     identity(block.form.id, `${path}.form.id`, formIds)

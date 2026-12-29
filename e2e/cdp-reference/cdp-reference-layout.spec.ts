@@ -130,7 +130,7 @@ test('English and dark theme with 200% text tokens', async ({ page }, info) => {
     })
     for (const sample of ['r01', 'r02', 'r03', 'r04', 'r05', 'r06', 'r07', 'r08', 'r09', 'r10']) {
         await goto(page, sample, '?lang=en&theme=dark')
-        const list = page.locator(['r02', 'r04', 'r06', 'r07', 'r08'].includes(sample) ? '.cdp-list' : '.reference-list:visible')
+        const list = page.locator(['r02', 'r04', 'r06', 'r07', 'r08'].includes(sample) ? '.cdp-list' : sample === 'r09' ? '.cdp-selection-content' : '.reference-list:visible')
         await expect(list).toBeVisible()
         await expect(page.locator('html')).toHaveAttribute('lang', 'en-US')
         await expect(page.locator('html')).toHaveAttribute('theme-mode', 'dark')

@@ -1,5 +1,11 @@
 {
     "cdp": {
+        "colorMode": "Color editing mode",
+        "colorPalette": "Palette",
+        "colorPreview": "Color preview",
+        "colorHex": "Enter six hexadecimal digits",
+        "colorHexAlpha": "Enter six or eight hexadecimal digits (last two are alpha)",
+        "actionFailed": "Operation failed",
         "saving": "Saving",
         "upperBound": "Upper bound",
         "lowerBound": "Lower bound",
@@ -23,6 +29,7 @@
         "expandEditor": "Expand editor",
         "collapseEditor": "Collapse editor",
         "loadFailed": "Could not load content",
+        "loadMoreFailed": "Could not load more",
         "retryLoadMore": "Could not load more. Try again",
         "pullRefresh": "Pull down to refresh",
         "releaseRefresh": "Release to refresh",

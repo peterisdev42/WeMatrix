@@ -167,7 +167,7 @@ describe('configuration diagnostics name the invalid native contract', () => {
         expect(() => assertPageConfig(config([block({ ...fixture, rules: { missing: [] } })]))).toThrow('rules reference unknown field')
         expect(() => assertPageConfig(config([block(readable), block(readable, 'alternate')]))).toThrow('one form submission domain')
         const dialog = widgetFixture('form-dialog', 'dialog')
-        expect(() => assertPageConfig(row({ ...dialog, form: { ...readable, fields: [{ kind: 'textarea', name: 'email', label: 'Email' }] } }))).toThrow('requires an independent form page')
+        expect(() => assertPageConfig(row({ ...dialog, form: { ...readable, fields: [{ kind: 'textarea', name: 'email', label: 'Email' }] } }))).not.toThrow()
     })
 
     it('rejects malformed blocks and routes before dispatching a component', () => {

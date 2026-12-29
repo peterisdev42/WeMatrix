@@ -36,7 +36,7 @@ Each Widget requires `id`, `kind`, and one of `label` or `labelKey`. Common opti
 | slider | inline-control | Cell description + Slider; live note | number | drag-end | S4 | binding | min, max, step |
 | range-slider | inline-control | Cell description + Slider(range); live note | [number, number] | drag-end | S4 | binding | min, max, step |
 | rate | inline-control | Cell note + Rate | number | change | S4 | binding | count, allowHalf |
-| color-picker | popup-input | Cell → Popup + ColorPicker(multiple) + Buttons | color string | confirm | S1 | binding | title, swatchColors |
+| color-picker | popup-input | Cell → Popup + palette/RGBA/HEX + Buttons | color string | confirm | S1 | binding | title, swatchColors, enableAlpha, format |
 | calendar | popup-input | Cell → Calendar(single) | YYYY-MM-DD | confirm | S1 | binding | minDate, maxDate, switchMode, title |
 | date-range | popup-input | Cell → Calendar(range) | DateRange | confirm | S1 | binding | minDate, maxDate, switchMode, title |
 | date-picker | popup-input | Cell → Popup(bottom) + DateTimePicker(date) | YYYY-MM-DD | confirm | S1 | binding | start, end, title |
@@ -44,9 +44,9 @@ Each Widget requires `id`, `kind`, and one of `label` or `labelKey`. Common opti
 | datetime-picker | popup-input | Cell → Popup(bottom) + DateTimePicker(datetime) | YYYY-MM-DD HH:mm | confirm | S1 | binding | start, end, title |
 | duration | popup-input | Cell → Popup(bottom) + Picker(amount and unit) | milliseconds \| null | confirm | S1 | binding, amounts, units | title |
 | file-picker | file-media | Cell → HTML file input | File \| null | choose-file | S1 | binding | accept |
-| file-upload | file-media | Cell → Popup + Upload + Buttons | File[0..1] | confirm | S1 | binding | accept, maxSizeBytes, title |
-| image-upload | file-media | Cell → Popup + Upload + ImageViewer + Buttons | File[] | confirm | S1 | binding | accept, maxSizeBytes, title, maxFiles |
-| avatar-upload | file-media | Cell + Avatar → Popup + Upload + Buttons | File \| null | confirm | S3 | binding, avatar | accept, maxSizeBytes, title, avatarPosition, allowPreview |
+| file-upload | file-media | Cell → chooser or Popup + Upload | File[] | confirm | S1 | binding | accept, maxSizeBytes, title, maxFiles |
+| image-upload | file-media | Cell → chooser or Popup + Upload + ImageViewer | File[] | confirm | S1 | binding | accept, maxSizeBytes, title, maxFiles |
+| avatar-upload | file-media | Cell + Avatar → chooser | File \| null | choose-file | S3 | binding, avatar | accept, maxSizeBytes, title, avatarPosition, allowPreview |
 | navigation | navigation-action | Cell + optional account Avatar and SPA arrow | target | action | S6 |  | target, accountAvatar |
 | external-link | navigation-action | Cell + external-link Icon | HTTP(S) URL | action | S6 | url |  |
 | action | navigation-action | Cell + action label | action ID | action | S1 | actionId | actionLabel |
@@ -59,13 +59,13 @@ Each Widget requires `id`, `kind`, and one of `label` or `labelKey`. Common opti
 | swipe-avatar | swipe-cell | SwipeCell + Cell(arrow) + Avatar + right Buttons | avatar + target + actions | action | S3 | target, actions, equivalent, avatar | avatarPosition |
 | swipe-status | swipe-cell | SwipeCell + status Cell + right Buttons | StatusValue + actions | action | S1 | binding, actions, equivalent |  |
 | swipe-action | swipe-cell | SwipeCell + action Cell + right Buttons | action ID + actions | action | S1 | actionId, actions, equivalent | actionLabel |
-| form-dialog | form-entry | Cell → Dialog + Form + FormItem | FormConfig | form-submit | S6 | form |  |
+| form-dialog | form-entry | Cell → Sheet + Form + FormItem | FormConfig | form-submit | S6 | form |  |
 | form-page | form-entry | Cell → CDP page + Form + FormItem | FormConfig + target | form-submit | S6 | form, target |  |
 | swipe-form-page | swipe-cell | SwipeCell + form-page Cell + right Buttons | FormConfig + actions | form-submit | S6 | form, target, actions, equivalent |  |
 
 ## Form fields
 
-Each field uses native FormItem and requires `name`, `kind`, and one of `label` or `labelKey`. Common optional fields are `help`, `rules`, `disabled`, and `readonly`. Fields render in Cell and update the form draft. A Form submits the draft through its action.
+Each field uses native FormItem and requires `name`, `kind`, and one of `label` or `labelKey`. Common optional fields are `help`, `rules`, `group`, `dependsOn`, `disabled`, and `readonly`. Fields render in Cell and update the form draft. A Form submits the draft through its action.
 Text, number, and password editors use a single visible Cell title and expose the caption as the input’s accessible name. Switches and standalone checkboxes use the native rightIcon slot.
 
 | Kind | Pattern | FormItem composition | Value | Required | Optional |
@@ -87,20 +87,23 @@ Text, number, and password editors use a single visible Cell title and expose th
 | date-picker | popup-input | FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date) | YYYY-MM-DD |  | start, end |
 | time-picker | popup-input | FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time) | HH:mm |  | start, end |
 | datetime-picker | popup-input | FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime) | YYYY-MM-DD HH:mm |  | start, end |
-| color-picker | popup-input | FormItem + Cell(arrow) → Popup + ColorPicker + Buttons | color string |  | swatchColors |
+| color-picker | popup-input | FormItem + Cell → Popup + palette/RGBA/HEX + Buttons | color string |  | swatchColors, enableAlpha, format |
 | slider | inline-control | FormItem + Cell description + Slider; live note | number |  | min, max, step |
 | range-slider | inline-control | FormItem + Cell description + Slider(range); live note | [number, number] |  | min, max, step |
 | rate | inline-control | FormItem + Cell note + Rate | number |  | count, allowHalf |
 | segmented | inline-control | FormItem + Cell description + Segmented (legacy only) | scalar | options |  |
-| upload | file-media | FormItem + Cell + Upload(autoUpload=false) | File[] |  | accept, maxFiles, maxSizeBytes |
+| upload | file-media | FormItem + Cell → chooser or Popup + Upload(autoUpload=false) | File[] |  | accept, maxFiles, maxSizeBytes |
 | readonly | display | FormItem + Cell + note | string |  |  |
 
 ## Choice and input behavior
 
-The [second product review SPEC](WeMatrix-CDP-Product-Review-Round-2-SPEC.md) defines current navigation and editor behavior. Page-level Segmented is a toolbar; row and FormField Segmented remain legacy-compatible.
-ActionSheet executes a command or applies a scalar immediately, with no selected mark. Use RadioGroup for a visible checked state and explicit confirmation. A Radio option may supply a hex `colorSwatch`. ColorPicker always uses the complete palette; `swatchColors` controls supplemental presets.
+The [third product review SPEC](WeMatrix-CDP-Product-Review-Round-3-SPEC.md) defines current navigation, editor and directory behavior. Search belongs immediately below Navbar and above the optional Segmented. Color editing also uses Segmented to switch modes. Existing row and FormField Segmented remain compatible.
+ActionSheet executes a command or applies a scalar immediately, with no selected mark. Use RadioGroup for a visible checked state and explicit confirmation. A Radio option may supply a hex `colorSwatch`. ColorPicker shares one draft across the full palette, numeric channels and HEX. Configure `enableAlpha`, `format` and supplemental `swatchColors`.
 Openers with no selectable options are disabled. Empty choice drafts prompt for selection and stale saved values prompt for reselection. Disabled saved values keep their labels.
 Editable password fields default to masked with a keyboard-accessible eye unless `allowReveal: false` is configured. Validation waits for 300 ms after a change and flushes on blur or submit.
+
+Single media fields open a system chooser. Multiple media fields stage a local Upload queue. Form upload confirmation updates the draft.
+Use the shared form on a page or an expandable Sheet. The original `form-dialog` kind opens the Sheet. Generic write failures use Toast, field rejections remain attached to the field, and detailed business failures open Dialog.
 
 ## Calendar initial values
 

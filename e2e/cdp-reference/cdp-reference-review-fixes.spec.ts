@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { box, evidence, events, fixture, geometry, goto, reply, setup, showcase, writes } from './evidence'
+import { box, evidence, events, fixture, geometry, goto, openRegression, reply, setup, showcase, writes } from './evidence'
 
 test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, actionTimeout: 5000 })
 
@@ -137,7 +137,7 @@ test('P1-03 and P2-03 keep Sheet actions visible and identify the two save bound
     const capture = await evidence(info, 'R06', '320-en-dark-200')
     const metrics = []
     for (const scope of ['widget', 'field']) {
-        if (scope === 'field') await page.goto('/setting/debug/widgets?section=field&control=textarea')
+        if (scope === 'field') await openRegression(page, 'field', 'textarea')
         const row = scope === 'widget' ? page.getByTestId('cdp-textarea').getByRole('button') : page.locator('[data-cdp-block="field-textarea-retry"]').getByRole('button', { name: /^Room description/ })
         await expect(row).toBeVisible()
         await capture.image(page, scope + '-save-boundaries')
@@ -207,12 +207,12 @@ test('P2-01 and P2-02 keep the failed input reachable and connect labels to edit
     await button(page, '确认').click()
     await waitForWrite(page, 'nickname', 1)
     await reply(page, 'nickname', 'network')
-    const feedback = page.locator('.t-form__item-extra:visible')
+    const feedback = page.locator('.t-toast:visible')
     await expect(feedback).toHaveText('示例写入失败')
     const feedbackRect = await box(feedback)
     const editor = await box(input)
-    expect(feedbackRect.y).toBeGreaterThanOrEqual(editor.y + editor.height)
-    await expect(page.locator('.t-toast:visible')).toHaveCount(0)
+    expect(feedbackRect.y + feedbackRect.height).toBeLessThanOrEqual(editor.y)
+    await expect(page.locator('.t-form__item-extra:visible')).toHaveCount(0)
     await input.tap()
     await expect(input).toBeFocused()
     const capture = await evidence(info, 'R02', 'review-fixes')

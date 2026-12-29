@@ -27,9 +27,10 @@ export type RemoteBlock<K extends WidgetKind = WidgetKind> = {
         source: DataSource<WidgetConfig<Kind>>
         query?: ValueSource<string>
         refreshVersion?: ValueSource<number>
-        group?: { title: LocalText; description?: LocalText }
+        group?: { title: LocalText; description?: LocalText; empty?: 'show' | 'hide' }
+        emptyMessage?: LocalText
         skeleton: { count: number; layout: SkeletonLayout }
     } & ({ pagination: 'none'; paginationTrigger?: never } | { pagination: 'cursor'; paginationTrigger?: 'scroll' | 'manual' })
 }[K]
 
-export type ListBlock = { kind: 'static'; id: string; widgets: readonly WidgetConfig[] } | { kind: 'group'; id: string; title: LocalText; description?: LocalText; widgets: readonly WidgetConfig[] } | RemoteBlock | { kind: 'form'; id: string; form: FormConfig; title?: LocalText; submitLabel?: LocalText | false }
+export type ListBlock = { kind: 'static'; id: string; widgets: readonly WidgetConfig[] } | { kind: 'group'; id: string; title: LocalText; description?: LocalText; widgets: readonly WidgetConfig[] } | RemoteBlock | { kind: 'form'; id: string; form: FormConfig; presentation?: 'page' | 'sheet'; title?: LocalText; submitLabel?: LocalText | false }

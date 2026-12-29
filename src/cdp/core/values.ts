@@ -13,9 +13,11 @@ export type Option = { id: string; label: LocalText; value: Scalar; disabled?: V
 export type TreeOption = Option & { children?: readonly TreeOption[] }
 export type NumericLimits = { min?: number; max?: number; step?: number }
 export type CalendarLimits = { minDate?: Date; maxDate?: Date; switchMode?: 'month' | 'year-month' | 'none' }
+export type ColorOptions = { swatchColors?: readonly string[] | null; enableAlpha?: boolean; format?: 'HEX' | 'HEX8' | 'RGB' | 'RGBA' | 'HSL' | 'HSLA' | 'HSV' | 'HSVA' | 'CMYK' | 'CSS' }
 export type FileLimits = { accept?: string; maxFiles?: number; maxSizeBytes?: number }
 
-export type WriteResult = { ok: true } | { ok: false; error: string }
+export type WriteFailure = { ok: false; error: string; kind?: 'toast' | 'field' | 'business' }
+export type WriteResult = { ok: true } | WriteFailure
 export type RowState = 'idle' | 'loading' | 'saving' | 'error' | 'disabled' | 'readonly'
 
 export interface WidgetBinding<T> {

@@ -1,0 +1,59 @@
+{
+  "test": "round 3 baseline reset preserves history but replaces the page and shifts the icon",
+  "geometryBefore": {
+    "navbar": {
+      "x": 0,
+      "right": 390,
+      "y": 0,
+      "width": 390,
+      "height": 48,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "leftIcon": {
+      "x": 12,
+      "right": 36,
+      "y": 12,
+      "width": 24,
+      "height": 24,
+      "scrollWidth": 24,
+      "clientWidth": 24,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "24px",
+      "lineHeight": "36px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "rightIcon": {
+      "x": 346,
+      "right": 366,
+      "y": 20,
+      "width": 20,
+      "height": 20,
+      "scrollWidth": 20,
+      "clientWidth": 20,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "20px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    }
+  },
+  "historyBefore": {
+    "length": 4,
+    "position": 3,
+    "entry": "mliic1ybr8-1"
+  },
+  "historyAfter": {
+    "length": 4,
+    "position": 3,
+    "entry": "mliic1ybr8-1"
+  },
+  "oldRootConnected": false,
+  "transitionEvents": 0
+}

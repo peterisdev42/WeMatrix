@@ -1,0 +1,165 @@
+{
+  "test": "R3-09 and R3-A keep both avatar positions centered and the tree labels usable",
+  "samples": [
+    {
+      "row": {
+        "x": 16,
+        "right": 374,
+        "y": 163,
+        "width": 358,
+        "height": 72,
+        "scrollWidth": 358,
+        "clientWidth": 358,
+        "leftPadding": 16,
+        "rightPadding": 16,
+        "font": "16px",
+        "lineHeight": "24px",
+        "color": "rgba(0, 0, 0, 0.9)"
+      },
+      "label": {
+        "x": 84,
+        "right": 318,
+        "y": 187,
+        "width": 234,
+        "height": 24,
+        "scrollWidth": 234,
+        "clientWidth": 234,
+        "leftPadding": 0,
+        "rightPadding": 0,
+        "font": "16px",
+        "lineHeight": "24px",
+        "color": "rgba(0, 0, 0, 0.9)"
+      },
+      "arrow": {
+        "x": 334,
+        "right": 358,
+        "y": 179,
+        "width": 24,
+        "height": 40,
+        "scrollWidth": 24,
+        "clientWidth": 24,
+        "leftPadding": 0,
+        "rightPadding": 0,
+        "font": "16px",
+        "lineHeight": "24px",
+        "color": "rgba(0, 0, 0, 0.9)"
+      },
+      "avatar": {
+        "x": 32,
+        "right": 72,
+        "y": 179,
+        "width": 40,
+        "height": 40,
+        "scrollWidth": 40,
+        "clientWidth": 40,
+        "leftPadding": 0,
+        "rightPadding": 0,
+        "font": "17px",
+        "lineHeight": "25.5px",
+        "color": "rgb(0, 82, 217)"
+      }
+    },
+    {
+      "row": {
+        "x": 16,
+        "right": 374,
+        "y": 280,
+        "width": 358,
+        "height": 72,
+        "scrollWidth": 358,
+        "clientWidth": 358,
+        "leftPadding": 16,
+        "rightPadding": 16,
+        "font": "16px",
+        "lineHeight": "24px",
+        "color": "rgba(0, 0, 0, 0.9)"
+      },
+      "label": {
+        "x": 32,
+        "right": 127.9375,
+        "y": 304,
+        "width": 95.9375,
+        "height": 24,
+        "scrollWidth": 96,
+        "clientWidth": 96,
+        "leftPadding": 0,
+        "rightPadding": 0,
+        "font": "16px",
+        "lineHeight": "24px",
+        "color": "rgba(0, 0, 0, 0.9)"
+      },
+      "arrow": {
+        "x": 334,
+        "right": 358,
+        "y": 296,
+        "width": 24,
+        "height": 40,
+        "scrollWidth": 24,
+        "clientWidth": 24,
+        "leftPadding": 0,
+        "rightPadding": 0,
+        "font": "16px",
+        "lineHeight": "24px",
+        "color": "rgba(0, 0, 0, 0.9)"
+      },
+      "avatar": {
+        "x": 290,
+        "right": 330,
+        "y": 296,
+        "width": 40,
+        "height": 40,
+        "scrollWidth": 40,
+        "clientWidth": 40,
+        "leftPadding": 0,
+        "rightPadding": 0,
+        "font": "17px",
+        "lineHeight": "22px",
+        "color": "rgb(0, 82, 217)"
+      }
+    }
+  ],
+  "tree": {
+    "left": {
+      "x": 0,
+      "right": 116,
+      "y": 284,
+      "width": 116,
+      "height": 324,
+      "scrollWidth": 116,
+      "clientWidth": 116,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "right": {
+      "x": 116,
+      "right": 320,
+      "y": 284,
+      "width": 204,
+      "height": 324,
+      "scrollWidth": 204,
+      "clientWidth": 204,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "panel": {
+      "x": 0,
+      "right": 320,
+      "y": 230,
+      "width": 320,
+      "height": 450,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    }
+  }
+}

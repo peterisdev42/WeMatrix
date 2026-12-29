@@ -1,7 +1,8 @@
-import { computed, inject, provide, ref, shallowReactive } from 'vue'
+import { computed, inject, provide, ref, shallowReactive, shallowRef } from 'vue'
 import type { InjectionKey, Ref } from 'vue'
 import type { PageAdapters, PageConfig } from '../core/page'
-import type { Caption } from '../core/values'
+import { showToast } from '@/feedback'
+import type { Caption, WriteFailure } from '../core/values'
 import { resolveValue } from '../core/values'
 import type { FormWriteResult } from './actions'
 import type { FormData } from '../form/types'
@@ -16,8 +17,15 @@ const runtimeKey: InjectionKey<ReturnType<typeof provideRuntime>> = Symbol('CDP 
 
 export function provideRuntime(config: Readonly<Ref<PageConfig>>, adapters: Readonly<Ref<PageAdapters>>) {
     const forms = shallowReactive(new Map<string, FormHandle>())
-    const formLayers = new Set<() => void>()
+    const formLayers = shallowReactive(new Set<() => void>())
+    const writeDialog = shallowRef<string>()
     const runtime = {
+        writeDialog,
+        reportFailure(failure: WriteFailure | undefined, fieldHandled = false) {
+            if (!failure || (failure.kind === 'field' && fieldHandled)) return
+            if (failure.kind === 'business') writeDialog.value = failure.error
+            else showToast(failure.error, 'error', undefined, 'top')
+        },
         formLayers,
         closeFormLayer() {
             const close = [...formLayers].at(-1)

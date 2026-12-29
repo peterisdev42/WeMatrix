@@ -1,0 +1,51 @@
+{
+  "test": "R3 visual audit captures Chinese 390px and enlarged dark English layouts",
+  "viewport": {
+    "width": 320,
+    "height": 630
+  },
+  "controls": {
+    "panel": {
+      "x": 0,
+      "right": 320,
+      "y": 36,
+      "width": 320,
+      "height": 594,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "32px",
+      "lineHeight": "48px",
+      "color": "rgba(255, 255, 255, 0.9)"
+    },
+    "modes": {
+      "x": 16,
+      "right": 304,
+      "y": 120,
+      "width": 288,
+      "height": 54,
+      "scrollWidth": 288,
+      "clientWidth": 288,
+      "leftPadding": 2,
+      "rightPadding": 2,
+      "font": "32px",
+      "lineHeight": "48px",
+      "color": "rgba(255, 255, 255, 0.9)"
+    },
+    "confirm": {
+      "x": 164,
+      "right": 304,
+      "y": 570,
+      "width": 140,
+      "height": 48,
+      "scrollWidth": 140,
+      "clientWidth": 140,
+      "leftPadding": 8,
+      "rightPadding": 8,
+      "font": "32px",
+      "lineHeight": "48px",
+      "color": "rgba(255, 255, 255, 0.9)"
+    }
+  }
+}

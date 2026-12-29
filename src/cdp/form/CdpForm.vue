@@ -1,33 +1,30 @@
 <template>
-    <div ref="host" class="cdp-form" @compositionstart="composing = true" @compositionend="composing = false" :class="{ 'cdp-form--dialog': dialog }" :data-cdp-form="config.id" :aria-busy="pending || undefined" @submit.capture="beginSubmit">
+    <div ref="host" class="cdp-form" @compositionstart="composing = true" @compositionend="composing = false" :data-cdp-form="config.id" :aria-busy="pending || undefined" @submit.capture="beginSubmit">
         <p v-if="description">{{ description }}</p>
         <Form ref="form" class="cdp-form-surface" :id="config.id" :data="draft" :rules="rules" :disabled="pending" :show-error-message="true" scroll-to-first-error="smooth" @submit="handleSubmit">
-            <CdpGroup class="cdp-form__card" :title="groupTitle" :bordered="false">
-                <CdpFormField v-for="field in fields" :key="field.name" :field="field" :value="draft[field.name]" :required="(field.rules?.length ? field.rules : rules[field.name])?.some((rule) => rule.required)" :dialog="dialog" :edit-rules="field.kind === 'textarea' ? textareaRules(field.name) : undefined" :locked="pending || !runtime.actionAvailable(actionId)" @change="(value) => set(field.name, value)" @blur="validation.get(field.name)?.blur()" />
+            <CdpGroup v-for="group in groups" :key="group.id" class="cdp-form__card" :title="group.title" :bordered="false">
+                <CdpFormField v-for="field in group.fields" :key="field.name" :field="field" :value="draft[field.name]" :required="(field.rules?.length ? field.rules : rules[field.name])?.some((rule) => rule.required)" :edit-rules="field.kind === 'textarea' ? textareaRules(field.name) : undefined" :locked="pending || !runtime.actionAvailable(actionId)" @change="(value) => set(field.name, value)" @blur="validation.get(field.name)?.blur()" />
             </CdpGroup>
             <div v-if="submitLabel" class="cdp-form__submit">
                 <Button type="submit" size="small" variant="outline" :loading="pending" :disabled="pending || !runtime.actionAvailable(actionId)" :content="resolveValue(submitLabel)" />
             </div>
         </Form>
-        <p v-if="generalError" class="cdp-form__error" role="alert">{{ generalError }}</p>
     </div>
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onUnmounted, provide, ref, shallowReactive, shallowRef, useTemplateRef } from 'vue'
+import { computed, nextTick, onUnmounted, ref, shallowReactive, shallowRef, useTemplateRef } from 'vue'
 import { Button, Form } from 'tdesign-mobile-vue'
 import type { FormInstanceFunctions, FormRule, FormRules, FormValidateMessage, SubmitContext } from 'tdesign-mobile-vue/es/form/type'
 import type { FormConfig, FormData, FormFieldConfig, FormValue } from './types'
 import CdpGroup from '../list/CdpGroup.vue'
-import { cellGroupTitle } from '../list/group-context'
 import { resolveValue, type LocalText } from '../core/values'
 import { useRuntime } from '../runtime/context'
 import { useOperation } from '../runtime/operation'
 import { useFieldValidation, validationMessage } from '../components/field-validation'
 import CdpFormField from './CdpFormField.vue'
 
-const props = withDefaults(defineProps<{ config: FormConfig; dialog?: boolean; groupTitle?: LocalText; submitLabel?: LocalText | false }>(), { submitLabel: undefined })
-if (props.dialog) provide(cellGroupTitle, () => '')
+const props = withDefaults(defineProps<{ config: FormConfig; embedded?: boolean; groupTitle?: LocalText; submitLabel?: LocalText | false }>(), { submitLabel: undefined })
 const emit = defineEmits<{ saved: [] }>()
 const runtime = useRuntime()
 const operation = useOperation()
@@ -36,7 +33,6 @@ const host = useTemplateRef<HTMLElement>('host')
 const baseline = shallowRef({ ...(props.config.initial ?? props.config.read()) })
 const draft = shallowReactive<FormData>({ ...baseline.value })
 const description = computed(() => resolveValue(props.config.description ?? '').trim())
-const generalError = shallowRef('')
 const actionId = props.config.submitActionId
 const fields = computed(() =>
     props.config.fields.map((field) => {
@@ -44,6 +40,14 @@ const fields = computed(() =>
         return rules ? { ...field, rules: bindRules(field.name, rules) } : field
     }),
 )
+const groups = computed(() => {
+    const configured = props.config.groups ?? []
+    const ids = new Set(configured.map(({ id }) => id))
+    return [
+        { id: undefined, title: props.groupTitle, fields: fields.value.filter((field) => !field.group || !ids.has(field.group)) },
+        ...configured.map((group) => ({ ...group, fields: fields.value.filter((field) => field.group === group.id) })),
+    ].filter((group) => group.fields.length)
+})
 const rules = computed<FormRules<FormData>>(() => Object.fromEntries(Object.entries(props.config.rules ?? {}).flatMap(([name, rules]) => (rules ? [[name, bindRules(name, rules)]] : []))))
 
 function rulesForField(field: FormFieldConfig): readonly FormRule[] | undefined {
@@ -87,6 +91,7 @@ const validating = ref(false)
 const pending = computed(() => validating.value || operation.pending.value)
 const serverErrors = new Map<string, string>()
 const edited = new Set<string>()
+const validated = new Set<string>()
 const validation = new Map(props.config.fields.map(({ name }) => [name, useFieldValidation(
     async () => {
         const result = await form.value?.validateOnly({ fields: [name] })
@@ -106,8 +111,9 @@ function set(name: string, value: FormValue) {
     if (pending.value) return
     draft[name] = value
     edited.add(name)
-    for (const field of edited) validation.get(field)?.change()
-    generalError.value = ''
+    for (const field of props.config.fields) {
+        if (edited.has(field.name) || (validated.has(field.name) && field.dependsOn?.includes(name))) validation.get(field.name)?.change()
+    }
 }
 function submit() {
     if (props.submitLabel !== false && !pending.value && runtime.actionAvailable(actionId)) form.value?.submit()
@@ -118,7 +124,10 @@ function beginSubmit(event: Event) {
         event.stopImmediatePropagation()
         return
     }
-    for (const field of validation.values()) field.invalidate()
+    for (const [name, field] of validation) {
+        field.invalidate()
+        validated.add(name)
+    }
     validating.value = true
 }
 async function handleSubmit(context: SubmitContext<FormData>) {
@@ -134,10 +143,9 @@ async function handleSubmit(context: SubmitContext<FormData>) {
         return
     }
     if (props.submitLabel === false || pending.value || !runtime.actionAvailable(actionId)) return
-    generalError.value = ''
     const result = await operation.run((signal) => runtime.form(actionId, { ...draft }, signal))
     if (!result) {
-        generalError.value = operation.error.value ?? ''
+        runtime.reportFailure(operation.failure.value)
         return
     }
     if (result.ok) {
@@ -154,38 +162,28 @@ async function handleSubmit(context: SubmitContext<FormData>) {
             }
         }
         if (Object.keys(messages).length) form.value?.setValidateMessage(messages)
-        if (!Object.values(result.fields).includes(result.error)) generalError.value = result.error
+        if (!Object.keys(messages).length) runtime.reportFailure(result)
+        else if (result.kind === 'business') runtime.reportFailure(result)
     } else {
-        generalError.value = result.error
+        runtime.reportFailure(result)
     }
 }
 const handle = { submit, dirty: () => dirty.value, pending: () => pending.value }
-if (!props.dialog) runtime.forms.set(actionId, handle)
+if (!props.embedded) runtime.forms.set(actionId, handle)
 onUnmounted(() => {
     if (runtime.forms.get(actionId) === handle) runtime.forms.delete(actionId)
 })
-defineExpose({ submit, dirty, pending })
+function discard() {
+    Object.assign(draft, baseline.value)
+}
+defineExpose({ submit, dirty, pending, discard })
 </script>
 
 <style scoped>
-.cdp-form__error {
-    color: var(--td-error-color);
-}
 .cdp-form__submit {
     padding: 8px 16px 12px;
 }
 .cdp-form > p {
     padding: 0 16px;
-}
-.cdp-form--dialog .cdp-form__card :deep(.t-cell-group--card) {
-    margin-inline: 0;
-}
-.cdp-form--dialog :deep(.t-form__item-tips) {
-    line-height: normal;
-}
-.cdp-form--dialog > p {
-    margin: 0 0 var(--td-spacer, 8px);
-    padding-inline: var(--td-cell-horizontal-padding, 16px);
-    text-align: start;
 }
 </style>

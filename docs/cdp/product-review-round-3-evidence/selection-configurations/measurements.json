@@ -1,0 +1,35 @@
+{
+  "test": "R3-B reuses the selection renderer for remote device IDs and local file labels",
+  "remote": {
+    "log": [
+      {
+        "cursor": null,
+        "query": ""
+      },
+      {
+        "cursor": "1",
+        "query": ""
+      },
+      {
+        "cursor": "1",
+        "query": ""
+      },
+      {
+        "cursor": null,
+        "query": "Desk"
+      }
+    ],
+    "writes": [
+      [
+        101,
+        102
+      ]
+    ]
+  },
+  "local": {
+    "log": [],
+    "writes": [
+      "published"
+    ]
+  }
+}

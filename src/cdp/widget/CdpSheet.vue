@@ -1,6 +1,6 @@
 <template>
-    <Popup class="cdp-textarea-popup" :visible="true" placement="bottom" :close-on-overlay-click="!busy" @opened="emit('opened')" @close="cancel">
-        <section ref="sheetRoot" class="cdp-textarea-sheet" :style="{ '--cdp-sheet-height': height / 100 }" role="dialog" aria-modal="true" :aria-busy="busy || undefined" :aria-label="title" @keydown.esc.stop.prevent="cancel" @keydown.tab="cycleFocus">
+    <Popup class="cdp-textarea-popup" :visible="true" placement="bottom" :show-overlay="!suspended" :close-on-overlay-click="!busy && !suspended" @opened="emit('opened')" @close="cancel">
+        <section ref="sheetRoot" class="cdp-textarea-sheet" :class="{ 'cdp-sheet--form': formSheet, 'cdp-sheet--dragging': dragHeight !== undefined }" :inert="suspended" :style="{ '--cdp-sheet-height': height / 100 }" role="dialog" aria-modal="true" :aria-busy="busy || undefined" :aria-label="title" @keydown.esc.stop.prevent="cancel" @keydown.tab="cycleFocus">
             <button type="button" class="cdp-textarea-sheet__handle" :aria-label="t(expanded ? 'cdp.collapseEditor' : 'cdp.expandEditor')" :aria-expanded="expanded" @pointerdown="startDrag" @pointermove="moveDrag" @pointerup="endDrag" @pointercancel="cancelDrag" @click="toggleHeight" @keydown.up.prevent="expanded = true" @keydown.down.prevent="expanded = false" />
             <header class="cdp-textarea-sheet__header">
                 <Button variant="text" :disabled="busy" :content="t('cdp.cancel')" @click="cancel" />
@@ -20,18 +20,18 @@ import { Button, Popup } from 'tdesign-mobile-vue'
 import { useRuntime } from '../runtime/context'
 import { wrapOverlayFocus } from './native-events'
 
-const { title, busy = false } = defineProps<{ title: string; busy?: boolean }>()
+const { title, busy = false, initialHeight = 75, suspended = false } = defineProps<{ title: string; busy?: boolean; initialHeight?: number; suspended?: boolean; formSheet?: boolean }>()
 const emit = defineEmits<{ opened: []; cancel: []; confirm: [] }>()
 const runtime = useRuntime()
 const t = (key: string) => runtime.adapters.value.translate(key)
 const root = useTemplateRef<HTMLElement>('sheetRoot')
 const cancel = () => {
-    if (!busy) emit('cancel')
+    if (!busy && !suspended) emit('cancel')
 }
 
 const expanded = ref(false)
 const dragHeight = ref<number>()
-const height = computed(() => dragHeight.value ?? (expanded.value ? 100 : 75))
+const height = computed(() => dragHeight.value ?? (expanded.value ? 100 : initialHeight))
 let gesture: { id: number; y: number; height: number; viewport: number } | undefined
 let moved = false
 
@@ -46,7 +46,7 @@ function moveDrag(event: PointerEvent) {
     const delta = gesture.y - event.clientY
     if (Math.abs(delta) < 5 && !moved) return
     moved = true
-    dragHeight.value = Math.max(75, Math.min(100, gesture.height + (delta / gesture.viewport) * 100))
+    dragHeight.value = Math.max(initialHeight, Math.min(100, gesture.height + (delta / gesture.viewport) * 100))
 }
 function cancelDrag() {
     gesture = undefined
@@ -54,7 +54,7 @@ function cancelDrag() {
 }
 function endDrag(event: PointerEvent) {
     if (gesture?.id !== event.pointerId) return
-    if (dragHeight.value !== undefined) expanded.value = height.value >= 87.5
+    if (dragHeight.value !== undefined) expanded.value = height.value >= (100 + initialHeight) / 2
     cancelDrag()
 }
 function toggleHeight(event: MouseEvent) {
@@ -79,7 +79,16 @@ function cycleFocus(event: KeyboardEvent) {
     flex-direction: column;
     height: calc(var(--app-viewport-height, 100dvh) * var(--cdp-sheet-height));
     max-height: var(--app-viewport-height, 100dvh);
+    transition: height 180ms ease-out;
     --td-button-padding-horizontal: 12px;
+}
+.cdp-sheet--dragging {
+    transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    .cdp-textarea-sheet {
+        transition: none;
+    }
 }
 .cdp-textarea-sheet__handle {
     display: grid;
@@ -150,5 +159,9 @@ function cycleFocus(event: KeyboardEvent) {
     overflow: auto;
     background: var(--td-bg-color-container);
     padding-block-end: var(--app-popup-safe-bottom, env(safe-area-inset-bottom, 0px));
+}
+.cdp-sheet--form .cdp-textarea-sheet__body {
+    background: var(--td-bg-color-page);
+    padding-block-start: var(--td-spacer-2, 16px);
 }
 </style>

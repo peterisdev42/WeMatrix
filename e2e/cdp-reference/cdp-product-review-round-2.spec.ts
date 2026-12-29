@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { evidence, events, geometry, goto, playground, setup, writes } from './evidence'
+import { evidence, events, geometry, goto, playground, reply, setup, writes } from './evidence'
 
 test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 })
 
@@ -182,6 +182,8 @@ test('R2-20 standalone choice pages are searchable without losing selection and 
     await expect(page.getByRole('checkbox', { name: /Lee/ })).toHaveAttribute('aria-checked', 'true')
     await capture.image(page, 'multiple')
     await page.getByRole('button', { name: 'Confirm', exact: true }).click()
+    await expect.poll(() => writes(page, 'selection.confirm')).toHaveLength(1)
+    await reply(page, 'selection.confirm')
     await expect(page).toHaveURL(new RegExp(playground + '$'))
     expect(await position(page)).toEqual(parent)
     expect((await events(page)).find((entry) => entry.event === 'selection.confirm')?.value).toEqual(['alice', 'li'])

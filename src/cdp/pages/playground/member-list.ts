@@ -14,6 +14,7 @@ export function memberListPage(view: Scalar, translate: (text: string) => string
             kind: 'remote',
             rowKind: 'readonly',
             group: { title: () => translate(group) },
+            emptyMessage: () => translate(start ? 'No guest members' : 'No device members'),
             pagination: 'cursor',
             skeleton: { count: 2, layout: { template: 'S1' } },
             source: {

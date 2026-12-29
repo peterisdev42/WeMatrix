@@ -1,13 +1,21 @@
 <template>
-    <div class="cdp-page" :class="{ 'cdp-page--search': config.search, 'cdp-page--leading': $slots.leading, 'cdp-page--workflow': $slots.workflow }" :data-cdp-page="config.id">
+    <div class="cdp-page" :class="{ 'cdp-page--workflow': $slots.workflow }" :data-cdp-page="config.id">
         <Empty v-if="validation" role="alert" :description="validation" />
         <slot v-else-if="$slots.workflow" name="workflow" />
         <template v-else>
-            <CdpNavbar :config="config.navbar" />
-            <slot name="leading" />
-            <CdpSearch v-if="config.search" v-model="searchQuery" :config="config.search" />
+            <CdpPageHeader>
+                <CdpNavbar :config="config.navbar" />
+                <template v-if="config.search" #search>
+                    <CdpSearch v-model="searchQuery" :config="config.search" />
+                </template>
+                <template v-if="config.segmented || $slots.leading" #tools>
+                    <CdpConfiguredSegmented v-if="config.segmented" :config="config.segmented" />
+                    <slot v-else name="leading" />
+                </template>
+            </CdpPageHeader>
             <CdpList :blocks="config.blocks" :description="config.description" :pull-to-refresh="config.pullToRefresh" />
         </template>
+        <CdpAccessibleDialog v-if="runtime.writeDialog.value" :visible="true" :title="t('cdp.actionFailed')" :content="runtime.writeDialog.value" :confirm-btn="t('cdp.confirm')" dismiss-on-overlay @cancel="runtime.writeDialog.value = undefined" @confirm="runtime.writeDialog.value = undefined" />
         <Dialog v-if="request" :visible="true" :title="t('cdp.discardTitle')" :content="t('cdp.discardDescription')" :cancel-btn="t('cdp.keepEditing')" :confirm-btn="{ content: t('cdp.discard'), theme: 'danger' }" close-on-overlay-click @confirm="done(true)" @close="done(false)" />
     </div>
 </template>
@@ -19,7 +27,10 @@ import { Dialog, Empty } from 'tdesign-mobile-vue'
 import { matchedRouteKey, onBeforeRouteLeave, onBeforeRouteUpdate } from 'vue-router'
 import type { PageAdapters, PageConfig } from './core/page'
 import { assertPageConfig } from './core/validate'
+import CdpAccessibleDialog from './components/CdpAccessibleDialog.vue'
 import CdpSearch from './CdpSearch.vue'
+import CdpConfiguredSegmented from './components/CdpConfiguredSegmented.vue'
+import CdpPageHeader from './components/CdpPageHeader.vue'
 import CdpList from './list/CdpList.vue'
 import CdpNavbar from './navbar/CdpNavbar.vue'
 import { provideRuntime } from './runtime/context'
@@ -73,6 +84,7 @@ if (inject(matchedRouteKey, null)) {
     onBeforeRouteUpdate(guard)
 }
 onScopeDispose(() => done(false))
+defineExpose({ resetSearch: () => { searchQuery.value = '' } })
 </script>
 
 <style scoped>
@@ -87,16 +99,5 @@ onScopeDispose(() => done(false))
 .cdp-page--workflow {
     display: block;
     padding-inline: 0;
-}
-.cdp-page > .cdp-search {
-    width: auto;
-    margin: var(--td-spacer-2, 16px) var(--td-spacer-2, 16px) 0;
-}
-.cdp-page--search,
-.cdp-page--leading {
-    grid-template-rows: auto auto minmax(0, 1fr);
-}
-.cdp-page--search.cdp-page--leading {
-    grid-template-rows: auto auto auto minmax(0, 1fr);
 }
 </style>

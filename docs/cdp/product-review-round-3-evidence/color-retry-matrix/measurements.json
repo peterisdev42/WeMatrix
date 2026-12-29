@@ -1,0 +1,7 @@
+{
+  "test": "R3-Matrix color mode cancellation, write failure, exact retry and opaque configuration",
+  "writes": [
+    "#11223340",
+    "#11223340"
+  ]
+}

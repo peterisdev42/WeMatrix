@@ -95,7 +95,7 @@ describe('CDP real native components', () => {
     it('uses native arrows on navigation and editor entries while commands retain their own affordances', () => {
         const wrapper = show(page([widgetFixture('navigation'), widgetFixture('text'), widgetFixture('action-menu'), widgetFixture('action'), widgetFixture('confirm-action'), widgetFixture('danger-action'), widgetFixture('external-link'), widgetFixture('download')]))
         const withArrow = wrapper.findAll('[data-cdp-widget]').filter((row) => row.find('.t-cell__right .t-icon-chevron-right').exists())
-        expect(withArrow.map((row) => row.attributes('data-cdp-widget'))).toEqual(['cdp-navigation', 'cdp-text', 'cdp-action-menu'])
+        expect(withArrow.map((row) => row.attributes('data-cdp-widget'))).toEqual(['cdp-navigation', 'cdp-text'])
     })
 
     it('projects configured Avatars into the native trailing note and Tags after the native title', () => {
@@ -154,7 +154,7 @@ describe('CDP real native components', () => {
             actions: { edit: { execute } },
         }
         const wrapper = show(config, dependencies)
-        await wrapper.get('.t-navbar__left').trigger('keydown', { key: 'Enter' })
+        await wrapper.get('.t-navbar__left button').trigger('click')
         await wrapper.get('.t-navbar__right button').trigger('click')
         await flushPromises()
         expect(dependencies.navigation.back).toHaveBeenCalledTimes(1)
@@ -214,7 +214,8 @@ describe('CDP real native components', () => {
         await flushPromises()
         expect(write).toHaveBeenCalledTimes(1)
         expect(value.value).toBe('Original')
-        expect(document.querySelector('.t-dialog [role=alert]')?.textContent).toBe('Rejected by server')
+        expect(document.querySelector('.t-toast [role=alert]')?.textContent).toBe('Rejected by server')
+        expect(document.querySelector('.t-dialog [role=alert]')).toBeNull()
         expect(input.value).toBe('Rejected')
         input.value = 'Saved'
         input.dispatchEvent(new InputEvent('input', { bubbles: true }))
@@ -317,13 +318,13 @@ describe('native editor compositions', () => {
         ['time-picker', '.t-popup .t-date-time-picker'],
         ['datetime-picker', '.t-popup .t-date-time-picker'],
         ['duration', '.t-popup .t-picker'],
-        ['file-upload', '.t-popup .t-upload'],
+        ['file-upload', '.cdp-widget input[type=file]'],
         ['image-upload', '.t-popup .t-upload'],
-        ['avatar-upload', '.t-popup .t-upload'],
+        ['avatar-upload', '.cdp-widget input[type=file]'],
         ['action-menu', '.t-action-sheet'],
         ['confirm-action', '.t-dialog'],
         ['danger-action', '.t-dialog'],
-        ['form-dialog', '.t-dialog .t-form'],
+        ['form-dialog', '.cdp-textarea-sheet .t-form'],
     ] as const
 
     it.each(editors)('%s opens its registered TDesign control', async (kind, selector) => {
@@ -495,9 +496,14 @@ it('collects native text, number, group, picker, and upload values in a single F
     picker.click()
     await flushPromises()
     const local = new File(['local'], 'draft.txt', { type: 'text/plain' })
-    const fileInput = wrapper.get('input[type=file]').element
+    await wrapper.get('[role=button][aria-label^="Upload "]').trigger('click')
+    await flushPromises()
+    const fileInput = document.querySelector<HTMLInputElement>('.cdp-upload-editor input[type=file]')
+    if (!fileInput) throw new Error('Missing staged file chooser')
     Object.defineProperty(fileInput, 'files', { value: [local] })
-    await wrapper.get('input[type=file]').trigger('change')
+    fileInput.dispatchEvent(new Event('change', { bubbles: true }))
+    await flushPromises()
+    document.querySelector<HTMLButtonElement>('.cdp-upload-editor .cdp-panel-actions button:last-child')?.click()
     await flushPromises()
     expect(submit).not.toHaveBeenCalled()
     await wrapper.get('.t-navbar__right button').trigger('click')
@@ -570,7 +576,7 @@ it('validates a native Form and shows service field errors before letting the us
     await save.trigger('click')
     await flushPromises()
     expect(wrapper.text()).toContain('Already in use')
-    expect(wrapper.get('[role=alert]').text()).toBe('Rename failed')
+    expect(wrapper.find('[role=alert]').exists()).toBe(false)
     expect(input.element.value).toBe('Reserved name')
     await input.setValue('Available name')
     await save.trigger('click')
@@ -630,7 +636,7 @@ it('passes the current Form draft to field-level native validators', async () =>
     expect(submit).toHaveBeenCalledExactlyOnceWith({ text: 'Short', budget: 5 }, expect.anything())
 })
 
-it('submits a compact dialog Form locally and closes only after confirmed success', async () => {
+it('submits the legacy form-dialog config in a Sheet locally and closes only after confirmed success', async () => {
     const submit = vi.fn<(data: FormData) => { ok: true }>(() => ({ ok: true }))
     const widget = widgetFixture('form-dialog', 'compact')
     const dependencies = adapters()
@@ -639,16 +645,16 @@ it('submits a compact dialog Form locally and closes only after confirmed succes
     const cell = wrapper.get('.t-cell')
     await cell.trigger('click')
     await flushPromises()
-    expect(document.querySelectorAll('.t-dialog .t-form__item')).toHaveLength(3)
-    clickDialogButton('cancel')
+    expect(document.querySelectorAll('.cdp-textarea-sheet .t-form__item')).toHaveLength(3)
+    document.querySelector<HTMLButtonElement>('.cdp-textarea-sheet__header button:first-child')?.click()
     await flushPromises()
     expect(submit).not.toHaveBeenCalled()
     await cell.trigger('click')
     await flushPromises()
-    clickDialogButton('confirm')
+    document.querySelector<HTMLButtonElement>('.cdp-textarea-sheet__confirm')?.click()
     await flushPromises()
     expect(submit).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ text: 'Example', number: 5, switch: true }), expect.anything())
-    expect(document.querySelector('.t-dialog')).toBeNull()
+    expect(document.querySelector('.cdp-textarea-sheet')).toBeNull()
     expect(dependencies.navigation.back).not.toHaveBeenCalled()
 })
 
@@ -794,7 +800,7 @@ it('revokes an open avatar preview without unlocking the read-only editor', asyn
     }
     const wrapper = show(page([widget]))
     const avatar = wrapper.get('.cdp-avatar-preview__trigger')
-    expect(wrapper.findAll('button')).toHaveLength(1)
+    expect(wrapper.findAll('.cdp-widget button')).toHaveLength(1)
     await avatar.trigger('click')
     await flushPromises()
     expect(document.querySelector('.t-dialog img')?.getAttribute('src')).toBe('/mock/sticker.png')
@@ -897,6 +903,7 @@ it('keeps native Search outside Cards and resets the remote query from the clear
     await input.trigger('keydown', { key: 'Enter' })
     await input.setValue('Alex')
     await flushPromises()
+    await vi.waitFor(() => expect(requests).toEqual(['', 'Alex']))
     const clear = search.get('[aria-label=clearSearch]')
     expect(clear.attributes('tabindex')).toBe('0')
     await clear.trigger('keydown', { key: 'Tab' })
@@ -904,7 +911,7 @@ it('keeps native Search outside Cards and resets the remote query from the clear
     await clear.trigger('keydown', { key: ' ' })
     await flushPromises()
     expect(input.element.value).toBe('')
-    expect(requests).toEqual(['', 'Alex', ''])
+    await vi.waitFor(() => expect(requests).toEqual(['', 'Alex', '']))
 })
 
 it('renders a disclosure directory inside the shared List and opens its control without adding a Card', async () => {
@@ -1041,7 +1048,8 @@ it('keeps grouped Skeletons local to each native List and retries initial and la
     expect(loading.attributes('role')).toBe('button')
     await loading.trigger('keydown', { key: ' ' })
     await flushPromises()
-    expect(loading.get('button').text()).toBe('retryLoadMore')
+    expect(loading.get('button').text()).toBe('retry')
+    expect(loading.get('button').attributes('aria-label')).toBe('retryLoadMore')
     expect(wrapper.find('.t-empty').exists()).toBe(false)
     expect(wrapper.text()).toContain('Row first')
     await wrapper.get('[data-cdp-block="remote"] button').trigger('click')

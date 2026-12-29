@@ -15,7 +15,7 @@ function cell(value) {
 try {
     const { widgetRegistry } = await server.ssrLoadModule('/src/cdp/widget/registry.ts')
     const { formFieldCatalog, formFieldPattern } = await server.ssrLoadModule('/src/cdp/form/catalog.ts')
-    const { demoCatalog, directoryCategories } = await server.ssrLoadModule('/src/cdp/pages/playground/catalog.ts')
+    const { demoCatalog, directoryCategories, canonicalPlaygroundRoute } = await server.ssrLoadModule('/src/cdp/pages/playground/catalog.ts')
     const { assertPageConfig } = await server.ssrLoadModule('/src/cdp/core/validate.ts')
     const { playgroundPage } = await server.ssrLoadModule('/src/cdp/pages/playground/fixtures.ts')
     const metadata = await server.ssrLoadModule('/src/cdp/pages/playground/scenario-evidence.ts')
@@ -23,7 +23,7 @@ try {
     const { widgetStates, fieldStates, stateDecisions } = await server.ssrLoadModule('/src/cdp/pages/playground/state-catalog.ts')
     const regressionEvidence = await verifyScenarioEvidence(metadata)
     const renderPage = (section, scenario) => playgroundPage(section, scenario, () => {}, { value: 0 }, { value: 'en' }, { read: () => 'light' })
-    const inventory = renderInventory({ widgetRegistry, formFieldCatalog, directoryCategories, playgroundPage: renderPage, assertPageConfig })
+    const inventory = renderInventory({ widgetRegistry, formFieldCatalog, directoryCategories, playgroundPage: renderPage, assertPageConfig, canonicalPlaygroundRoute })
     const out = [
         '# CDP Widget Catalog',
         '',
@@ -45,7 +45,7 @@ try {
         '',
         '## Form fields',
         '',
-        'Each field uses native FormItem and requires `name`, `kind`, and one of `label` or `labelKey`. Common optional fields are `help`, `rules`, `disabled`, and `readonly`. Fields render in Cell and update the form draft. A Form submits the draft through its action.',
+        'Each field uses native FormItem and requires `name`, `kind`, and one of `label` or `labelKey`. Common optional fields are `help`, `rules`, `group`, `dependsOn`, `disabled`, and `readonly`. Fields render in Cell and update the form draft. A Form submits the draft through its action.',
         'Text, number, and password editors use a single visible Cell title and expose the caption as the input’s accessible name. Switches and standalone checkboxes use the native rightIcon slot.',
         '',
         '| Kind | Pattern | FormItem composition | Value | Required | Optional |',
@@ -56,10 +56,13 @@ try {
         '',
         '## Choice and input behavior',
         '',
-        'The [second product review SPEC](WeMatrix-CDP-Product-Review-Round-2-SPEC.md) defines current navigation and editor behavior. Page-level Segmented is a toolbar; row and FormField Segmented remain legacy-compatible.',
-        'ActionSheet executes a command or applies a scalar immediately, with no selected mark. Use RadioGroup for a visible checked state and explicit confirmation. A Radio option may supply a hex `colorSwatch`. ColorPicker always uses the complete palette; `swatchColors` controls supplemental presets.',
+        'The [third product review SPEC](WeMatrix-CDP-Product-Review-Round-3-SPEC.md) defines current navigation, editor and directory behavior. Search belongs immediately below Navbar and above the optional Segmented. Color editing also uses Segmented to switch modes. Existing row and FormField Segmented remain compatible.',
+        'ActionSheet executes a command or applies a scalar immediately, with no selected mark. Use RadioGroup for a visible checked state and explicit confirmation. A Radio option may supply a hex `colorSwatch`. ColorPicker shares one draft across the full palette, numeric channels and HEX. Configure `enableAlpha`, `format` and supplemental `swatchColors`.',
         'Openers with no selectable options are disabled. Empty choice drafts prompt for selection and stale saved values prompt for reselection. Disabled saved values keep their labels.',
         'Editable password fields default to masked with a keyboard-accessible eye unless `allowReveal: false` is configured. Validation waits for 300 ms after a change and flushes on blur or submit.',
+        '',
+        'Single media fields open a system chooser. Multiple media fields stage a local Upload queue. Form upload confirmation updates the draft.',
+        'Use the shared form on a page or an expandable Sheet. The original `form-dialog` kind opens the Sheet. Generic write failures use Toast, field rejections remain attached to the field, and detailed business failures open Dialog.',
         '',
         '## Calendar initial values',
         '',
@@ -79,6 +82,7 @@ try {
         return renderStateCoverage({
             scope, profiles, entries, groups, assertions, composition, stateDecisions, sources,
             extraProofs: () => [],
+            retiredFixture: (kind) => scope === 'Widget' && ['navigation', 'image-upload'].includes(kind),
             findScenario(id, kind) {
                 const group = inventory.details.get(id)
                 if (group?.kind === kind && group.scope === scope) return group

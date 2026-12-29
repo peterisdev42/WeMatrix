@@ -1,4 +1,4 @@
-import type { LocalText, ValueSource, WriteResult } from '../core/values'
+import type { LocalText, ValueSource, WriteFailure, WriteResult } from '../core/values'
 import type { FormData } from '../form/types'
 
 type RouteParam = string | number
@@ -11,7 +11,7 @@ export type NavigationTarget =
           hash?: string
       }
 
-export type FormWriteResult = { ok: true } | { ok: false; error: string; fields?: Readonly<Record<string, string>> }
+export type FormWriteResult = { ok: true } | (WriteFailure & { fields?: Readonly<Record<string, string>> })
 type ActionContext = { signal: AbortSignal }
 
 export type PageAction = { available?: ValueSource<boolean> } & ({ kind?: 'action'; execute: (context: ActionContext) => WriteResult | Promise<WriteResult> } | { kind: 'form'; execute: (draft: Readonly<FormData>, context: ActionContext) => FormWriteResult | Promise<FormWriteResult> })

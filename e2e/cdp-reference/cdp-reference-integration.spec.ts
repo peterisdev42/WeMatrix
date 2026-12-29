@@ -78,7 +78,7 @@ for (const review of [
         await expect(page).toHaveURL(new RegExp(playground + '$'))
         const directory = resolve(process.env.CDP_REFERENCE_EVIDENCE ?? 'artifacts/cdp-reference/evidence', 'directory', review.id)
         await mkdir(directory, { recursive: true })
-        await expect(page.locator('.cdp-list__disclosure')).toHaveCount(11)
+        await expect(page.locator('.cdp-list__disclosure')).toHaveCount(10)
         const groups = await page.locator('.cdp-list__disclosure').evaluateAll((items) => items.map((item) => item.closest('[data-cdp-block]')!.getAttribute('data-cdp-block')!))
         const routes = new Set<string>()
         const observations: { id: string; group: string; path: string; cells: number }[] = []
@@ -94,9 +94,12 @@ for (const review of [
                 await expect(page).not.toHaveURL(new RegExp(playground + '$'))
                 const path = new URL(page.url()).search
                 const flow = new URLSearchParams(path).get('section') === 'workflow'
-                const view = flow
-                    ? page.locator('.cdp-page[data-cdp-page="' + id.slice('workflow-'.length) + '"]:not([inert]) .reference-page')
-                    : page.locator('.cdp-page:not([inert]) main.cdp-content').last()
+                const sheet = id === 'form-sheet'
+                const view = sheet
+                    ? page.locator('.cdp-textarea-sheet:visible')
+                    : flow
+                        ? page.locator('.cdp-page[data-cdp-page="' + id.slice('workflow-'.length) + '"]:not([inert]) :is(.reference-page, .cdp-selection-page)')
+                        : page.locator('.cdp-page:not([inert]) main.cdp-content').last()
                 await expect(view).toBeVisible()
                 await expect(view.locator('.t-cell:visible').first()).toBeVisible()
                 await expect(page.locator('.cdp-list__disclosure:visible')).toHaveCount(0)
@@ -109,14 +112,14 @@ for (const review of [
                 for (const issue of await inspectCards(page)) issues.push({ id, ...issue })
                 if (id === 'segmented') await expect(page.locator('[data-cdp-block="device-members"] .cdp-widget').first()).toBeVisible()
                 await page.screenshot({ path: resolve(directory, id + '.png'), animations: 'disabled' })
-                const back = page.getByRole('button', { name: review.locale ? 'Back' : '返回', exact: true })
+                const back = page.getByRole('button', { name: sheet ? (review.locale ? 'Cancel' : '取消') : (review.locale ? 'Back' : '返回'), exact: true })
                 await back.click()
                 await expect(page).toHaveURL(new RegExp(playground + '$'))
             }
         }
         await writeFile(resolve(directory, 'measurements.json'), JSON.stringify({ observations, issues }, null, 2) + '\n')
-        expect(observations.filter(({ path }) => path.startsWith('?section=control&'))).toHaveLength(51)
-        expect(observations.filter(({ path }) => path.startsWith('?section=field&'))).toHaveLength(23)
+        expect(observations.filter(({ path }) => path.startsWith('?section=control&'))).toHaveLength(39)
+        expect(observations.filter(({ path }) => path.startsWith('?section=control-form&'))).toHaveLength(2)
         expect(issues).toEqual([])
         expect(errors).toEqual([])
     })

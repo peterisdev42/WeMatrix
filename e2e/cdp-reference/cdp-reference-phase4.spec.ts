@@ -31,7 +31,7 @@ for (const variant of variants) {
         for (let number = 1; number <= 10; number++) {
             const sample = 'r' + String(number).padStart(2, '0')
             await goto(page, sample, variant.query)
-            const list = page.locator([2, 4, 6, 7, 8].includes(number) ? '.cdp-content' : '.reference-list:visible')
+            const list = page.locator(number === 9 ? '.cdp-selection-content' : [2, 4, 6, 7, 8].includes(number) ? '.cdp-content' : '.reference-list:visible')
             await expect(list.locator('.t-cell-group--card:visible').first()).toBeVisible()
             const metrics = await list.evaluate((element) => {
                 const cards = [...element.querySelectorAll('.t-cell-group--card')].filter((card) => card.getClientRects().length)
@@ -56,8 +56,9 @@ for (const variant of variants) {
             expect(metrics.padding).toBeCloseTo(16, 0)
             expect(metrics.overflow).toBeLessThanOrEqual(1)
             if (metrics.scrolls) expect(metrics.bottomGap).toBeCloseTo(16, 0)
-            for (const group of metrics.groups) {
-                expect(group.gap).toBeCloseTo(group.titleHeight ? 0 : 16, 0)
+            for (const [index, group] of metrics.groups.entries()) {
+                const firstListGroup = index === 0 && [2, 4, 6, 7, 8].includes(number)
+                expect(group.gap).toBeCloseTo(group.titleHeight && !firstListGroup ? 0 : 16, 0)
                 expect(group.x).toBeCloseTo(16, 0)
                 expect(group.width).toBeCloseTo(variant.width - 32, 0)
             }
@@ -89,10 +90,10 @@ for (const variant of variants) {
                 await expect(button(page, 'Back')).toBeInViewport()
                 await expect(button(page, full === 'Create room' ? 'Create' : 'Confirm')).toBeInViewport()
                 if (id.startsWith('r09')) {
-                    const bounds = await geometry(page.locator('main'), { search: '.t-search__input-box', input: '.cdp-search input', list: '.reference-list', card: '.t-cell-group--card' })
+                    const bounds = await geometry(page.locator('.cdp-selection-page'), { search: '.t-search__input-box', input: '.cdp-search input', list: '.cdp-selection-content', card: '.t-cell-group--card' })
                     expect(bounds.input!.y).toBeGreaterThanOrEqual(bounds.search!.y)
                     expect(bounds.input!.y + bounds.input!.height).toBeLessThanOrEqual(bounds.search!.y + bounds.search!.height)
-                    expect(bounds.card!.y - bounds.search!.y - bounds.search!.height).toBeCloseTo(16, 0)
+                    expect(bounds.card!.y - bounds.search!.y - bounds.search!.height).toBeCloseTo(24, 0)
                     const capture = await evidence(info, 'R09', 'phase4-search-200')
                     await capture.image(page, 'search')
                     await capture.report(bounds)
@@ -335,17 +336,13 @@ test('A02 large text network feedback stays readable above all four editing or c
         }
         await requestCount(page, action, 1)
         await reply(page, action, 'network')
-        const fieldError = sample === 'r02' || sample === 'r06'
-        const feedback = page.locator(fieldError ? '.t-form__item-extra:visible' : '.t-toast:visible')
+        const feedback = page.locator('.t-toast:visible')
         await expect(feedback).toHaveCount(1)
-        await expect(feedback).toHaveText(fieldError || sample === 'r08' ? 'Example write failed' : 'Failed. Try again.')
+        await expect(feedback).toHaveText(sample === 'r10' ? 'Failed. Try again.' : 'Example write failed')
         const feedbackBox = await box(feedback)
         const dialogBox = await box(page.getByRole('dialog'))
-        if (fieldError) {
-            const editor = await box(page.getByRole('textbox'))
-            expect(feedbackBox.y).toBeGreaterThanOrEqual(editor.y + editor.height)
-            await expect(page.locator('.t-toast:visible')).toHaveCount(0)
-        } else if (sample === 'r10') expect(feedbackBox.y + feedbackBox.height).toBeLessThanOrEqual(dialogBox.y)
+        if (sample === 'r02' || sample === 'r06') await expect(page.locator('.t-form__item-extra:visible')).toHaveCount(0)
+        if (sample === 'r10') expect(feedbackBox.y + feedbackBox.height).toBeLessThanOrEqual(dialogBox.y)
         else expect(feedbackBox.y).toBeLessThan(dialogBox.y + dialogBox.height)
         const words = await feedback.evaluate((element) => {
             const range = document.createRange()
@@ -378,6 +375,8 @@ test('A04 A05 R09 confirms filtered choices without a count and keeps two notifi
     await expect(confirm).toHaveText('确认')
     await capture.image(page, 'filtered-selection')
     await confirm.click()
+    await requestCount(page, 'selection.confirm', 1)
+    await reply(page, 'selection.confirm')
     await expect(page).toHaveURL(/widgets$/)
     const event = (await events(page)).find((entry) => entry.event === 'selection.confirm')
     expect(event?.value).toEqual(['alice', 'li'])
@@ -487,7 +486,7 @@ test('A01 A06 A07 dark input styles match native and the long field error keeps 
     await goto(page, 'native/r03', darkEnglish)
     const native = await typography(page.locator('input').first())
     await goto(page, 'r03', darkEnglish)
-    for (const field of await page.locator('main input').all()) expect(await typography(field)).toEqual(native)
+    for (const field of await page.locator('main input').all()) expect(await typography(field), await field.getAttribute('name') ?? 'Native input').toEqual(native)
     const regular = await evidence(info, 'R03', 'phase4-english')
     await regular.image(page, 'regular')
     await regular.report({ native })

@@ -12,8 +12,6 @@ interface Workflow {
 // remain derived from their production catalogs.
 export const workflows = {
     'account-details': { title: 'Account Hero Cell', group: 'information', view: defineAsyncComponent(() => import('./workflows/CellSample.vue')), children: { layer: ['profile'] } },
-    'registration-details': { title: 'Registration details', group: 'forms', view: defineAsyncComponent(() => import('./workflows/InputSample.vue')) },
-    'create-room': { title: 'Create room', group: 'forms', view: defineAsyncComponent(() => import('./workflows/FormSample.vue')), children: { layer: ['interval', 'business'], room: ['created'] } },
     'single-selection': { title: 'Standalone single-select (RadioCell)', group: 'selectors', view: defineAsyncComponent(() => import('./workflows/SelectionSample.vue')) },
     'multiple-selection': { title: 'Standalone multi-select (CheckboxCell)', group: 'selectors', view: defineAsyncComponent(() => import('./workflows/SelectionSample.vue')) },
     'manage-members': { title: 'Manage members', group: 'swipe', view: defineAsyncComponent(() => import('./workflows/SwipeSample.vue')), children: { member: ['alice', 'li'], layer: ['actions', 'remove'] } },

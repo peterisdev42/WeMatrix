@@ -8,6 +8,6 @@ import NativeComparison from './NativeComparison.vue'
 const root = document.documentElement
 root.setAttribute('theme-mode', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
 const sample = new URLSearchParams(location.search).get('sample') ?? ''
-if (/^r(?:0[1-9]|10)$/.test(sample)) {
+if (/^r(?:0[1-9]|1[01])$/.test(sample)) {
     createApp(() => h(NativeComparison, { sample })).use(i18n).mount('#app')
 }

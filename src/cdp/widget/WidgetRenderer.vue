@@ -6,13 +6,11 @@
         </CdpSwipeCell>
         <CdpWidgetRow v-else :inert="open || Boolean(confirmation)" :widget="widget" :value="stepper?.preview.value ?? value" :interactive="!passive" :readonly="model.readonly.value" :disabled="disabled" :unavailable="unavailable" :no-options="noOptions" :pending="rowPending" :revealed="revealed" @activate="activate" @commit="commitControl" />
 
-        <input v-if="widget.kind === 'file-picker'" ref="file" type="file" hidden :accept="widget.accept" @change="chooseFile" />
+        <CdpFileChooser v-if="singleChooser" ref="file" :accept="fileAccept" :max-size-bytes="upload?.maxSizeBytes" :disabled="disabled || model.readonly.value || pending" @choose="chooseFile" />
         <CdpTextDialog v-if="open && textEditor" :config="textEditor" :label="title" :value="value" :pending="pending" :error="error" @commit="commit" @cancel="cancel" />
         <CdpSelector v-if="selector" :visible="open" :config="selector" :label="title" :value="value" :pending="pending" @commit="commit" @cancel="cancel" />
-        <CdpUploadDialog v-if="open && upload" :config="upload" :label="title" :value="value" :error="error" :pending="pending" @commit="commit" @cancel="cancel" />
-        <CdpAccessibleDialog v-if="open && formDialog" dismiss-on-overlay :busy="formPending" :visible="true" :title="resolveValue(formDialog.title)" :cancel-btn="{ content: t('cdp.cancel'), variant: 'text', disabled: formPending }" :confirm-btn="{ content: t('cdp.confirm'), variant: 'text', loading: formPending }" @confirm="form?.submit()" @cancel="cancel">
-            <CdpForm ref="form" :config="formDialog" dialog @saved="close" />
-        </CdpAccessibleDialog>
+        <CdpUploadDialog v-if="open && upload && !singleChooser" :title="resolveValue(upload.title ?? title)" :value="files" :accept="fileAccept" :max-files="uploadMax" :max-size-bytes="upload.maxSizeBytes" :images-only="upload.kind === 'image-upload'" :preview="upload.kind === 'image-upload'" :pending="pending" @commit="commit" @cancel="cancel" />
+        <CdpFormSheet v-if="open && formDialog" :config="formDialog" @close="close" />
         <ActionSheet v-if="open && widget.kind === 'action-menu'" :visible="true" :description="title" :items="menuItems" :show-cancel="!pending" :cancel-text="t('cdp.cancel')" @selected="(_item, index) => actionOption(choices[index])" @cancel="cancel" @close="(event) => !isActionSheetSelection(event) && cancel()" />
         <CdpAccessibleDialog v-if="confirmation" dismiss-on-overlay :busy="pending" :visible="true" :title="resolveValue(confirmation.config.title)" :content="confirmationContent" :cancel-btn="{ content: t('cdp.cancel'), variant: 'text', disabled: pending }" :confirm-btn="{ content: resolveValue(confirmation.config.confirmLabel ?? t('cdp.confirm')), theme: confirmation.danger ? 'danger' : 'primary', variant: 'text', loading: pending, disabled: pending }" @confirm="confirmAction" @cancel="cancel" />
     </div>
@@ -32,10 +30,10 @@ import { useOperation } from '../runtime/operation'
 import type { ActionOption, Confirmation } from '../runtime/actions'
 import type { WidgetConfig } from './types'
 import { widgetRegistry } from './registry'
-import { useWidgetModel } from './models'
+import { bindingOf, isFiles, useWidgetModel } from './models'
 import type { EditorValue } from './models'
 import CdpCollapse from './CdpCollapse.vue'
-import CdpForm from '../form/CdpForm.vue'
+import CdpFormSheet from '../form/CdpFormSheet.vue'
 import { canSelect } from './choices'
 import CdpSelector from './CdpSelector.vue'
 import CdpSwipeCell from './CdpSwipeCell.vue'
@@ -43,7 +41,7 @@ import CdpTextDialog from './CdpTextDialog.vue'
 import CdpUploadDialog from './CdpUploadDialog.vue'
 import CdpWidgetRow from './CdpWidgetRow.vue'
 import { isActionSheetSelection } from './native-events'
-import { acceptsFile } from './file-accept'
+import CdpFileChooser from './CdpFileChooser.vue'
 
 const props = defineProps<{ widget: WidgetConfig }>()
 const runtime = useRuntime()
@@ -51,8 +49,7 @@ const t = (key: string) => runtime.adapters.value.translate(key)
 const title = computed(() => runtime.title(props.widget))
 const spec = computed(() => widgetRegistry[props.widget.kind])
 const root = useTemplateRef<HTMLElement>('root')
-const form = useTemplateRef<{ submit: () => void; pending: boolean }>('form')
-const file = useTemplateRef<HTMLInputElement>('file')
+const file = useTemplateRef('file')
 const model = useWidgetModel(
     computed(() => props.widget),
     t,
@@ -67,7 +64,7 @@ const confirmation = shallowRef<{ actionId: string; config: Confirmation; danger
 
 const rowPending = computed(() => pending.value && !open.value && !confirmation.value)
 watch(open, (visible, _, cleanup) => {
-    if (!visible || props.widget.kind !== 'textarea') return
+    if (!visible || !['textarea', 'image-upload', 'file-upload'].includes(props.widget.kind)) return
     runtime.formLayers.add(cancel)
     cleanup(() => runtime.formLayers.delete(cancel))
 }, { flush: 'sync' })
@@ -108,11 +105,11 @@ const menuItems = computed(() =>
         suffixIcon: pending.value && item.actionId === activeChoice.value ? () => h(LoadingIcon, { class: 'cdp-loading-icon', 'aria-hidden': 'true' }) : undefined,
     })),
 )
-const error = computed(() => model.error.value || operation.error.value)
+const error = computed(() => model.failure.value?.kind === 'field' ? model.failure.value.error : resolveValue(bindingOf(props.widget)?.error))
 const confirmationContent = () => {
     if (!confirmation.value) return
     const message = resolveValue(confirmation.value.config.message)
-    return error.value ? [message, h('div', { role: 'alert', class: 'cdp-dialog-operation-error' }, error.value)] : message
+    return message
 }
 
 watch(
@@ -164,11 +161,11 @@ async function action(id: string) {
     if (result?.ok) {
         showToast(t('cdp.actionDone'), 'success', 1400)
         close()
-    } else if (!confirmation.value) toastOperationError()
+    } else toastOperationError()
 }
 
 function toastOperationError() {
-    if (operation.error.value) showToast(operation.error.value, 'error', 1800)
+    runtime.reportFailure(operation.failure.value)
 }
 
 function confirmAction() {
@@ -197,6 +194,10 @@ function activate() {
     if (disabled.value || pending.value || open.value || confirmation.value || !accountCanNavigate.value) return
     const widget = props.widget
     prepare()
+    if (singleChooser.value) {
+        if (!model.readonly.value) file.value?.open()
+        return
+    }
     switch (widget.kind) {
         case 'checkbox':
             if (!model.readonly.value) void commit(value.value !== true)
@@ -249,12 +250,6 @@ function activate() {
         case 'danger-action':
             confirmation.value = { actionId: widget.actionId, config: widget.confirmation, danger: widget.kind === 'danger-action' }
             return
-        case 'file-picker':
-            if (!model.readonly.value && file.value) {
-                file.value.value = ''
-                file.value.click()
-            }
-            return
         default:
             if (!model.readonly.value) {
                 model.reset()
@@ -274,21 +269,13 @@ async function commit(value: EditorValue) {
     if (result?.ok) {
         if (props.widget.kind === 'textarea') showToast(t('cdp.saved'), 'success', 1400)
         close()
-    } else if (model.error.value && !upload.value && !textEditor.value) {
-        showToast(model.error.value, 'error', 2200, selector.value ? 'top' : 'middle')
-    }
+    } else runtime.reportFailure(model.failure.value, Boolean(textEditor.value))
     return result?.ok === true
 }
 
-function chooseFile(event: Event) {
-    if (!(event.target instanceof HTMLInputElement)) return
-    const value = event.target.files?.[0]
-    if (!value || disabled.value || model.readonly.value || pending.value || props.widget.kind !== 'file-picker') return
-    if (!acceptsFile(value, props.widget.accept)) {
-        showToast(t('cdp.invalidFile'), 'error', 1800)
-        return
-    }
-    void commit(value)
+function chooseFile(value: File) {
+    if (disabled.value || model.readonly.value || pending.value) return
+    void commit(props.widget.kind === 'file-picker' || props.widget.kind === 'avatar-upload' ? value : [value])
 }
 
 const textEditor = computed(() => {
@@ -332,10 +319,13 @@ const upload = computed(() => {
             return undefined
     }
 })
+const uploadMax = computed(() => upload.value?.kind === 'avatar-upload' ? 1 : upload.value?.kind === 'file-upload' ? upload.value.maxFiles ?? 1 : upload.value?.maxFiles)
+const singleChooser = computed(() => props.widget.kind === 'file-picker' || uploadMax.value === 1)
+const fileAccept = computed(() => props.widget.kind === 'file-picker' ? props.widget.accept : upload.value?.accept ?? (upload.value && upload.value.kind !== 'file-upload' ? 'image/*' : undefined))
+const files = computed(() => isFiles(value.value) ? value.value : [])
 const formDialog = computed(() => (props.widget.kind === 'form-dialog' ? props.widget.form : undefined))
-const formPending = computed(() => Boolean(form.value?.pending))
 function cancel() {
-    if (!pending.value && !formPending.value) close()
+    if (!pending.value) close()
 }
 </script>
 
@@ -343,12 +333,5 @@ function cancel() {
 /* TDesign hides its divider on the last Cell. Match that rule at the Widget boundary. */
 .cdp-widget:not(:last-child) :deep(.cdp-cell::after) {
     display: block;
-}
-</style>
-
-<style scoped>
-:global(.cdp-dialog-operation-error) {
-    color: var(--td-error-color);
-    margin-block-start: var(--td-spacer, 8px);
 }
 </style>

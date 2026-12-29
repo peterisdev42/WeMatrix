@@ -10,33 +10,20 @@
             <Picker v-if="config.kind === 'picker' || config.kind === 'duration'" :title="title" :columns="wheelColumns" :value="wheelSelection" @pick="rememberPick" :cancel-btn="t('cdp.cancel')" :confirm-btn="t('cdp.confirm')" @confirm="pickerConfirm" @cancel="cancel" />
             <TreeSelect v-else-if="config.kind === 'tree-select'" :options="treeNative" :value="selection" height="100%" @change="treeChange" />
             <template v-else-if="config.kind === 'color-picker'">
-            <ColorPicker
-                v-if="paletteReady"
-                type="multiple"
-                :value="typeof draft === 'string' ? draft : undefined"
-                :swatch-colors="config.swatchColors === null ? [] : config.swatchColors?.slice()"
-                @change="
-                    (value) => {
-                        draft = value
-                    }
-                "
-            />
+                <CdpColorEditor v-if="paletteReady" ref="colorEditor" :value="draft" :format="config.format" :enable-alpha="config.enableAlpha" :swatches="config.swatchColors === null ? [] : config.swatchColors?.slice()" :disabled="pending" @change="draft = $event" />
             </template>
             <template v-else-if="config.kind === 'radio-group' || config.kind === 'checkbox-group'">
                 <CdpChoiceGroup v-if="visible" :multiple="config.kind === 'checkbox-group'" :label="title" :options="choiceOptions" :value="draft" :disabled="pending" @change="draft = $event" />
             </template>
             <CdpDateTime v-else :kind="config.kind" :value="typeof draft === 'string' ? draft : undefined" :title="title" :start="config.start" :end="config.end" :confirm-label="t('cdp.confirm')" :cancel-label="t('cdp.cancel')" @confirm="commit" @cancel="cancel" />
-            <div v-if="withButtons" class="cdp-selector__buttons">
-                <Button size="large" :disabled="pending" :content="t('cdp.cancel')" @click="cancel" />
-                <Button size="large" theme="primary" :disabled="pending || !choiceValid" :loading="pending" :content="t('cdp.confirm')" @click="confirmSelection" />
-            </div>
+            <CdpPanelActions v-if="withButtons" :busy="pending" :disabled="!choiceValid" @cancel="cancel" @confirm="confirmSelection" />
         </section>
     </Popup>
 </template>
 
 <script setup lang="ts">
 import { computed, h, nextTick, onUpdated, onMounted, shallowRef, useTemplateRef, watch, watchPostEffect } from 'vue'
-import { ActionSheet, Button, Calendar, Cascader, ColorPicker, Picker, Popup, TreeSelect } from 'tdesign-mobile-vue'
+import { ActionSheet, Calendar, Cascader, Picker, Popup, TreeSelect } from 'tdesign-mobile-vue'
 import { LoadingIcon } from 'tdesign-icons-vue-next'
 import type { CalendarValue, TDate } from 'tdesign-mobile-vue/es/calendar/type'
 import type { TreeOptionData } from 'tdesign-mobile-vue/es/common'
@@ -51,6 +38,8 @@ import type { EditorValue } from './models'
 import type { WidgetConfig } from './types'
 import CdpDateTime from './CdpDateTime'
 import CdpChoiceGroup from './CdpChoiceGroup.vue'
+import CdpColorEditor from './CdpColorEditor.vue'
+import CdpPanelActions from './CdpPanelActions.vue'
 import { enhanceNativeButtons, forwardNativePointer, isActionSheetSelection, nativeButtonKey, nativePickerPointer, wrapOverlayFocus } from './native-events'
 
 type Shared = 'radio-group' | 'checkbox-group' | 'picker' | 'tree-select' | 'cascader' | 'calendar' | 'date-range' | 'color-picker' | 'date-picker' | 'time-picker' | 'datetime-picker'
@@ -62,6 +51,7 @@ const runtime = useRuntime()
 const t = (key: string) => runtime.adapters.value.translate(key)
 const draft = shallowRef<unknown>(props.value)
 const paletteReady = shallowRef(false)
+const colorEditor = useTemplateRef('colorEditor')
 watch(() => props.visible && props.config.kind === 'color-picker', (show, _before, cleanup) => {
     paletteReady.value = false
     if (!show) return
@@ -154,7 +144,6 @@ const choiceValid = computed(() => {
     if (props.config.kind === 'checkbox-group') return isSelection(draft.value) && draft.value.every((value) =>
         findOption(choiceOptions.value, encode(value)) || (isSelection(props.value) && props.value.includes(value)))
     if (props.config.kind === 'tree-select') return Boolean(validTree.value)
-    if (props.config.kind === 'color-picker') return typeof draft.value === 'string' && Boolean(draft.value)
     return true
 })
 
@@ -273,7 +262,7 @@ function confirmSelection() {
             if (validTree.value) commit(validTree.value)
             break
         case 'color-picker':
-            if (typeof value === 'string' && value) commit(value)
+            if (colorEditor.value?.valid() && typeof value === 'string' && value) commit(value)
             break
     }
 }
@@ -394,17 +383,25 @@ onUpdated(enhance)
     flex: 1 1 0;
     min-height: 0;
 }
+.cdp-hierarchy-panel > :deep(.t-tree-select) {
+    --td-tree-colum-width: clamp(116px, 36cqi, 172px);
+    --td-side-bar-width: var(--td-tree-colum-width);
+}
 .cdp-hierarchy-panel > :deep(.t-tree-select__column) {
     overflow: auto;
 }
 .cdp-hierarchy-panel :deep(.t-side-bar-item),
 .cdp-hierarchy-panel :deep(.t-tree-select__item) {
     min-width: 0;
-    overflow-wrap: anywhere;
+    overflow-wrap: normal;
     height: auto;
 }
-.cdp-hierarchy-panel > h2,
-.cdp-hierarchy-panel > .cdp-selector__buttons {
+.cdp-hierarchy-panel :deep(.t-side-bar-item > div:last-child) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.cdp-hierarchy-panel > h2 {
     flex: none;
 }
 .cdp-selector--color,
@@ -422,8 +419,7 @@ onUpdated(enhance)
     min-height: 0;
     overflow-y: auto;
 }
-.cdp-selector--color > h2,
-.cdp-selector--color > .cdp-selector__buttons {
+.cdp-selector--color > h2 {
     flex: none;
 }
 .cdp-selector :deep(.t-color-picker__panel) {
@@ -440,15 +436,6 @@ onUpdated(enhance)
 }
 .cdp-selector h2 {
     margin: 12px 16px;
-}
-.cdp-selector__buttons {
-    display: flex;
-    gap: var(--td-spacer, 8px);
-    padding: var(--td-spacer-1, 12px) var(--td-spacer-2, 16px);
-}
-.cdp-selector__buttons > * {
-    min-inline-size: 0;
-    flex: 1 1 0;
 }
 .cdp-selector--pending :deep(.t-picker__main) {
     pointer-events: none;
@@ -470,13 +457,6 @@ onUpdated(enhance)
     content: '';
 }
 @container (width < 13em) {
-    .cdp-selector__buttons {
-        --td-button-large-padding-horizontal: var(--td-spacer, 8px);
-    }
-    .cdp-hierarchy-panel :deep(.t-tree-select) {
-        --td-tree-colum-width: clamp(103px, 42vw, 144px);
-        --td-side-bar-width: var(--td-tree-colum-width);
-    }
     .cdp-selector--color :deep(.t-color-picker__format) {
         display: block;
     }

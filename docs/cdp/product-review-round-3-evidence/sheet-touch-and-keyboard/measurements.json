@@ -1,0 +1,23 @@
+{
+  "test": "R3-Matrix touch and keyboard change the Form Sheet snap without writing",
+  "before": {
+    "x": 0,
+    "y": 422,
+    "width": 390,
+    "height": 422
+  },
+  "expanded": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844
+  },
+  "collapsed": {
+    "x": 0,
+    "y": 422,
+    "width": 390,
+    "height": 422
+  },
+  "requests": [],
+  "input": "Chromium emulated touch and keyboard"
+}

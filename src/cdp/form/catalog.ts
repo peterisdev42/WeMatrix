@@ -25,12 +25,12 @@ const definitions = {
     'date-picker': ['popup-input', 'Cell(arrow) → Popup(bottom) + DateTimePicker(date)', 'YYYY-MM-DD', [], time],
     'time-picker': ['popup-input', 'Cell(arrow) → Popup(bottom) + DateTimePicker(time)', 'HH:mm', [], time],
     'datetime-picker': ['popup-input', 'Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)', 'YYYY-MM-DD HH:mm', [], time],
-    'color-picker': ['popup-input', 'Cell(arrow) → Popup + ColorPicker + Buttons', 'color string', [], ['swatchColors']],
+    'color-picker': ['popup-input', 'Cell → Popup + palette/RGBA/HEX + Buttons', 'color string', [], ['swatchColors', 'enableAlpha', 'format']],
     slider: ['inline-control', 'Cell description + Slider; live note', 'number', [], numeric],
     'range-slider': ['inline-control', 'Cell description + Slider(range); live note', '[number, number]', [], numeric],
     rate: ['inline-control', 'Cell note + Rate', 'number', [], ['count', 'allowHalf']],
     segmented: ['inline-control', 'Cell description + Segmented (legacy only)', 'scalar', choices],
-    upload: ['file-media', 'Cell + Upload(autoUpload=false)', 'File[]', [], ['accept', 'maxFiles', 'maxSizeBytes']],
+    upload: ['file-media', 'Cell → chooser or Popup + Upload(autoUpload=false)', 'File[]', [], ['accept', 'maxFiles', 'maxSizeBytes']],
     readonly: ['display', 'Cell + note', 'string'],
 } as const satisfies Record<FormFieldKind, readonly [CompositionPattern, ...FieldEntry]>
 

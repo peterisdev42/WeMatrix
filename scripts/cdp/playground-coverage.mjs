@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 const text = (value) => String(value).replaceAll('|', '\\|')
 const row = (...cells) => '| ' + cells.map(text).join(' | ') + ' |'
 
-export async function renderStateCoverage({ scope, profiles, entries, groups, stateDecisions, assertions, extraProofs, findScenario, composition, sources }) {
+export async function renderStateCoverage({ scope, profiles, entries, groups, stateDecisions, assertions, extraProofs, findScenario, retiredFixture, composition, sources }) {
     const reports = []
     const seen = new Set()
     for (const { id: family, kinds } of groups) {
@@ -18,7 +18,10 @@ export async function renderStateCoverage({ scope, profiles, entries, groups, st
             const proofs = new Map()
             for (const proof of [...(assertions[kind] ?? []), ...extraProofs({ kind, family, profile })]) {
                 const scenario = findScenario(proof.scenario, kind)
-                if (!scenario) throw new Error(`Orphaned scenario ${proof.scenario} for ${scope} ${kind}`)
+                if (!scenario) {
+                    if (retiredFixture?.(kind)) continue
+                    throw new Error(`Orphaned scenario ${proof.scenario} for ${scope} ${kind}`)
+                }
                 const assertion = proof.assertion
                 if (!sources.has(assertion.file)) sources.set(assertion.file, await readFile(assertion.file, 'utf8'))
                 const source = sources.get(assertion.file)

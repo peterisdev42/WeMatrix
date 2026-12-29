@@ -25,7 +25,7 @@ segmented|cell|change|S4|Cell description + Segmented (legacy only)
 slider|cell|drag-end|S4|Cell description + Slider; live note
 range-slider|cell|drag-end|S4|Cell description + Slider(range); live note
 rate|cell|change|S4|Cell note + Rate
-color-picker|cell|confirm|S1|Cell → Popup + ColorPicker(multiple) + Buttons
+color-picker|cell|confirm|S1|Cell → Popup + palette/RGBA/HEX + Buttons
 calendar|cell|confirm|S1|Cell → Calendar(single)
 date-range|cell|confirm|S1|Cell → Calendar(range)
 date-picker|cell|confirm|S1|Cell → Popup(bottom) + DateTimePicker(date)
@@ -33,9 +33,9 @@ time-picker|cell|confirm|S1|Cell → Popup(bottom) + DateTimePicker(time)
 datetime-picker|cell|confirm|S1|Cell → Popup(bottom) + DateTimePicker(datetime)
 duration|cell|confirm|S1|Cell → Popup(bottom) + Picker(amount and unit)
 file-picker|cell|choose-file|S1|Cell → HTML file input
-file-upload|cell|confirm|S1|Cell → Popup + Upload + Buttons
-image-upload|cell|confirm|S1|Cell → Popup + Upload + ImageViewer + Buttons
-avatar-upload|cell|confirm|S3|Cell + Avatar → Popup + Upload + Buttons
+file-upload|cell|confirm|S1|Cell → chooser or Popup + Upload
+image-upload|cell|confirm|S1|Cell → chooser or Popup + Upload + ImageViewer
+avatar-upload|cell|choose-file|S3|Cell + Avatar → chooser
 navigation|cell|action|S6|Cell + optional account Avatar and SPA arrow
 external-link|cell|action|S6|Cell + external-link Icon
 action|cell|action|S1|Cell + action label
@@ -48,7 +48,7 @@ swipe-navigation|swipe|action|S6|SwipeCell + navigation Cell + right Buttons
 swipe-avatar|swipe|action|S3|SwipeCell + Cell(arrow) + Avatar + right Buttons
 swipe-status|swipe|action|S1|SwipeCell + status Cell + right Buttons
 swipe-action|swipe|action|S1|SwipeCell + action Cell + right Buttons
-form-dialog|cell|form-submit|S6|Cell → Dialog + Form + FormItem
+form-dialog|cell|form-submit|S6|Cell → Sheet + Form + FormItem
 form-page|cell|form-submit|S6|Cell → CDP page + Form + FormItem
 swipe-form-page|swipe|form-submit|S6|SwipeCell + form-page Cell + right Buttons
 `
@@ -71,12 +71,12 @@ date-range|Cell(arrow) → Calendar(range)
 date-picker|Cell(arrow) → Popup(bottom) + DateTimePicker(date)
 time-picker|Cell(arrow) → Popup(bottom) + DateTimePicker(time)
 datetime-picker|Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)
-color-picker|Cell(arrow) → Popup + ColorPicker + Buttons
+color-picker|Cell → Popup + palette/RGBA/HEX + Buttons
 slider|Cell description + Slider; live note
 range-slider|Cell description + Slider(range); live note
 rate|Cell note + Rate
 segmented|Cell description + Segmented (legacy only)
-upload|Cell + Upload(autoUpload=false)
+upload|Cell → chooser or Popup + Upload(autoUpload=false)
 readonly|Cell + note
 `
 

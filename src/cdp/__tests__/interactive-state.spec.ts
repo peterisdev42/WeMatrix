@@ -337,7 +337,7 @@ function verifyNativeLock(item: VueWrapper<{ $props: { field: FormFieldConfig } 
         rate: '.t-rate',
         segmented: '.t-segmented',
         stepper: '.t-stepper input',
-        upload: '.t-upload',
+        upload: '.t-cell',
     } as const
     const selector = Object.hasOwn(selectors, kind) ? selectors[kind as keyof typeof selectors] : '.t-cell'
     const targets = item.findAll(selector)
@@ -413,7 +413,7 @@ it.each(['fields-input', 'fields-direct', 'fields-selectors', 'fields-file'])('l
         expect(session.started.value).toBe(1)
         session.release(false)
         await flushPromises()
-        expect(form.get('[role=alert]').text()).toBe('Mock operation rejected')
+        expect(document.querySelector('.t-toast [role=alert]')?.textContent).toBe('Mock operation rejected')
         expect(form.vm.dirty).toBe(false)
         verifyLock(false)
         form.vm.submit()

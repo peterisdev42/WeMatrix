@@ -13,7 +13,7 @@ import avatarUrl from '@/cdp/pages/playground/workflows/avatar.svg'
 import { record } from '@/cdp/pages/playground/workflows/adapter'
 
 const { sample } = defineProps<{ sample: string }>()
-const title = computed(() => sampleTitles[Number(sample.slice(1)) - 1]!)
+const title = computed(() => sampleTitles[Number(sample.slice(1)) - 1] ?? 'Native Input and Cell')
 const visible = ref('')
 const data = reactive({ nickname: '', limit: 0, password: '', reminders: true, bio: initialBio })
 const nickname = ref(t('小林', 'Lin'))
@@ -34,7 +34,18 @@ const action = [{ text: t('移除成员', 'Remove member'), className: 'native-r
         <ReferenceNav :title="title" />
         <t-list class="reference-list native-comparison">
             <!-- Local reductions of upstream examples. Source paths and adaptations are in the review report. -->
-            <t-cell-group v-if="sample === 'r01'" theme="card">
+            <template v-if="sample === 'r11'">
+                <t-search placeholder="Find people" />
+                <t-input name="native-password" type="password" value="demo-password" />
+                <t-form :data="data">
+                    <t-cell-group theme="card">
+                        <t-form-item name="limit" :label-width="0">
+                            <t-cell title="Member limit" description="0 means unlimited." note="5" />
+                        </t-form-item>
+                    </t-cell-group>
+                </t-form>
+            </template>
+            <t-cell-group v-else-if="sample === 'r01'" theme="card">
                 <t-cell class="reference-value" :title="t('账户 ID', 'Account ID')" :description="t('用于识别当前账户。', 'Identifies this account.')" note="alice" />
                 <t-cell class="reference-value" title="Matrix ID" :note="matrixId" />
                 <t-cell :title="t('账户头像', 'Account avatar')" :note="avatar" align="middle" />

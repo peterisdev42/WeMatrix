@@ -16,6 +16,23 @@ const workflows = ['account-details', 'edit-nickname', 'registration-details', '
 const nativeRoutes = new WeakSet<Page>()
 export const playground = '/setting/debug/widgets'
 
+const regression = '/__cdp-regression'
+const fixtureRoutes = new WeakSet<Page>()
+export async function openRegression(page: Page, section = '', scenario?: string, child?: string) {
+    if (!fixtureRoutes.has(page)) {
+        await page.route('**/__cdp-regression**', async (route) => {
+            if (route.request().resourceType() !== 'document') return route.continue()
+            await route.fulfill({
+                contentType: 'text/html',
+                body: '<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"></head><body><div id="app"></div><script type="module" src="/src/cdp/__tests__/regression/main.ts"></script></body></html>',
+            })
+        })
+        fixtureRoutes.add(page)
+    }
+    return page.goto(regression + (section ? '?section=' + section : '') + (scenario ? '&scenario=' + scenario : '') + (child ? '&' + child : ''), { waitUntil: 'domcontentloaded' })
+}
+
+
 export async function goto(page: Page, path: string, query = '') {
     const preferences = new URLSearchParams(query)
     const language = preferences.get('lang') === 'en' ? 'en-US' : 'zh-CN'
@@ -37,7 +54,9 @@ export async function goto(page: Page, path: string, query = '') {
     const [sample = '', child] = path.split('?')
     const slug = workflows[Number(sample.slice(1)) - 1]
     const target = slug ? playground + '?section=workflow&scenario=' + slug + (child ? '&' + child : '') : playground
-    let response = await page.goto(target)
+    const oldWorkflow = slug === 'registration-details' || slug === 'create-room'
+    const open = () => oldWorkflow ? openRegression(page, 'workflow', slug, child) : page.goto(target)
+    let response = await open()
     await page.getByPlaceholder('@demo', { exact: true }).or(page.locator('.cdp-page')).first().waitFor()
     if (new URL(page.url()).pathname === '/login') {
         await page.locator('input').nth(0).fill('https://matrix.example')
@@ -45,12 +64,12 @@ export async function goto(page: Page, path: string, query = '') {
         await page.locator('input[type=password]').fill('sample')
         await page.getByRole('button', { name: /登录|sign in|log in/i }).click()
         await expect(page).toHaveURL(/\/message$/)
-        response = await page.goto(target)
+        response = await open()
     }
     return response
 }
 export function showcase(page: Page, control: string, section: 'control' | 'field' = 'control') {
-    return page.goto(playground + '?section=' + section + '&control=' + control)
+    return section === 'field' ? openRegression(page, 'field', control) : page.goto(playground + '?section=' + section + '&control=' + control)
 }
 
 export function events(page: Page) {

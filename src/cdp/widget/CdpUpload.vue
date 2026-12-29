@@ -87,6 +87,11 @@ watch(
     },
     { immediate: true },
 )
+watch(() => Boolean(current.value.length), (visible, _, cleanup) => {
+    if (!visible) return
+    runtime.formLayers.add(closePreview)
+    cleanup(() => runtime.formLayers.delete(closePreview))
+}, { flush: 'sync' })
 watch(() => props.preview, (enabled) => { if (!enabled) clear() })
 onUnmounted(() => {
     thumbnails.value.forEach((url) => URL.revokeObjectURL(url))

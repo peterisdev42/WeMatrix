@@ -1,5 +1,5 @@
 import type { FormRule } from 'tdesign-mobile-vue/es/form/type'
-import type { CalendarLimits, Caption, DateRange, FileLimits, LocalText, NumericLimits, Option, Range, Scalar, TreeOption, ValueSource } from '../core/values'
+import type { CalendarLimits, Caption, ColorOptions, DateRange, FileLimits, LocalText, NumericLimits, Option, Range, Scalar, TreeOption, ValueSource } from '../core/values'
 
 export interface FormFieldValues {
     text: string
@@ -51,7 +51,7 @@ interface FormFieldOptions {
     'date-picker': DateTimeLimits
     'time-picker': DateTimeLimits
     'datetime-picker': DateTimeLimits
-    'color-picker': { swatchColors?: readonly string[] | null }
+    'color-picker': ColorOptions
     slider: NumericLimits
     'range-slider': NumericLimits
     rate: { count?: number; allowHalf?: boolean }
@@ -70,6 +70,8 @@ export type FormFieldConfig<K extends FormFieldKind = FormFieldKind, N extends s
         name: N
         help?: LocalText
         rules?: readonly FormRule[]
+        dependsOn?: readonly string[]
+        group?: string
         disabled?: ValueSource<boolean>
         readonly?: ValueSource<boolean>
     } & FormFieldOptions[Kind]
@@ -88,6 +90,7 @@ export type FormConfig<T extends FormData = FormData> = {
         : {
               [N in keyof T & string]: FieldFor<T[N], N>
           }[keyof T & string])[]
+    groups?: readonly { id: string; title: LocalText }[]
     rules?: FormRules<T>
     submitActionId: string
     title: LocalText

@@ -157,6 +157,7 @@ for (const width of [320, 390, 430]) {
         await expect(counter).toHaveText('200/200')
         await expect(textarea).toHaveValue('字'.repeat(200))
         await sheet.getByRole('button', { name: '展开编辑器' }).click()
+        await expect.poll(async () => (await geometry(sheet, sheetParts)).editor!.height).toBeGreaterThan(collapsed.editor!.height)
         const expanded = await geometry(sheet, sheetParts)
         expect(expanded.editor!.height).toBeGreaterThan(collapsed.editor!.height)
         await capture.image(page, 'sheet-200-expanded')
@@ -195,10 +196,7 @@ for (const width of [320, 390, 430]) {
 test('review 10 submits registration once and retains the local draft on rejection', async ({ page }, info) => {
     const errors = await setup(page)
     const capture = await evidence(info, 'round-1-registration')
-    await goto(page, '')
-    const forms = page.locator('[data-cdp-block="forms"]').getByRole('button', { name: '表单入口', exact: true })
-    await forms.click()
-    await page.getByRole('button', { name: '注册资料', exact: true }).click()
+    await goto(page, 'r03')
     await expect(page).toHaveURL(/scenario=registration-details$/)
     const submit = page.locator('.t-navbar').getByRole('button', { name: '注册' })
     const name = page.getByRole('textbox', { name: '昵称', exact: true })
@@ -301,7 +299,6 @@ test('review 6 compares Dialog typography with TDesign at default and 200% text 
             ['text', 'cdp-text-with-editor-description', '[role=button]'],
             ['number', 'cdp-number-bounded', '[role=button]'],
             ['password', 'cdp-password', '[role=button]'],
-            ['form-dialog', 'cdp-form-dialog', '[role=button]'],
             ['confirm-action', 'cdp-confirm-action', '[role=button]'],
             ['danger-action', 'cdp-danger-action', '[role=button]'],
             ['avatar', 'cdp-avatar-right', '.cdp-avatar-preview__trigger'],

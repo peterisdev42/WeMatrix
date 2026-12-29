@@ -75,6 +75,12 @@ export const demoCatalog = [
 
 export type FamilyId = (typeof demoCatalog)[number]['families'][number]['id']
 
+export const commandKinds = ['navigation', 'external-link', 'action', 'action-menu', 'confirm-action', 'danger-action', 'download', 'share'] as const
+export const mediaKinds = ['file-picker', 'file-upload', 'image-upload', 'avatar-upload'] as const
+const commandKind = (kind: string) => commandKinds.some((value) => value === kind)
+const mediaKind = (kind: string) => mediaKinds.some((value) => value === kind)
+const canonicalControl = (kind: string) => commandKind(kind) ? 'navigation' : mediaKind(kind) ? 'image-upload' : kind
+
 const directoryGroups = [
     ['information', 'Information'],
     ['text-editors', 'Text editors'],
@@ -89,7 +95,6 @@ const directoryGroups = [
 
 function directoryGroup(kind: WidgetKind) {
     if (kind === 'action-menu') return 'navigation-actions'
-    if (kind === 'swipe-form-page') return 'forms'
     if (kind === 'duration' || kind === 'calendar' || kind.startsWith('date-') || kind.endsWith('time-picker')) return 'date-time'
     switch (widgetRegistry[kind].pattern) {
         case 'display':
@@ -125,7 +130,7 @@ export const directoryFields = directoryCategories.flatMap<FormFieldKind>(({ id,
 })
 
 export function legacyDirectoryGroup(section: string, id: string) {
-    if (section === 'fields' || (section === 'form' && canonicalPlaygroundRoute(section, id).section === '')) return 'fields'
+    if (section === 'fields' || (section === 'form' && (id === 'field-catalog' || canonicalPlaygroundRoute(section, id).section === ''))) return 'forms'
     if (section === 'shared' && !id) return 'shared'
     if (section === 'information') return 'information'
     if (section === 'input-selection') return 'text-editors'
@@ -189,11 +194,12 @@ export function playgroundLocation(section = '', id = '') {
 export function canonicalPlaygroundRoute(section: string, id: string, child?: { choose?: string; edit?: string }): PlaygroundRoute {
     switch (section) {
         case 'workflow':
+            if (id === 'registration-details' || id === 'create-room') return route('control-form', 'form-page')
             if (id === 'volume-preset') return route('control', 'slider')
             if (id === 'notification-settings') return route('control', 'switch')
             if (id === 'alert-preferences') return route('control', 'picker')
             if (id === 'choose-recipients') {
-                if (child?.edit === 'devices') return route('field', 'checkbox')
+                if (child?.edit === 'devices') return route('control-form', 'form-page')
                 return route('workflow', child?.choose === 'single' ? 'single-selection' : 'multiple-selection')
             }
             if (id === 'edit-nickname') return route('control', 'text')
@@ -201,11 +207,12 @@ export function canonicalPlaygroundRoute(section: string, id: string, child?: { 
             return findWorkflow(id) ? route(section, id) : route()
         case 'widget':
         case 'control':
-            return isWidgetKind(id) ? route('control', id) : route()
+            if (id === 'form-page' || id === 'form-dialog') return route('control-form', id === 'form-dialog' ? 'form-sheet' : 'form-page')
+            return isWidgetKind(id) ? route('control', canonicalControl(id)) : route()
         case 'family': {
             const match = findFamily(id)
             const kind = isWidgetKind(id) && match?.family.kinds.some((candidate) => candidate === id) ? id : match?.family.kinds[0]
-            return kind ? route('control', kind) : route()
+            return kind ? canonicalPlaygroundRoute('control', kind) : route()
         }
         case 'category':
         case 'information':
@@ -237,15 +244,20 @@ export function canonicalPlaygroundRoute(section: string, id: string, child?: { 
             }
         case 'field':
             if (id === 'segmented') return route('control', 'segmented')
-            return isFormFieldKind(id) ? route(section, id) : route()
+            return isFormFieldKind(id) ? route('control-form', 'form-page') : route()
         case 'fields':
             return route()
         case 'form':
             switch (id) {
                 case 'password-permission':
-                    return route('field', 'password')
+                    return route('control-form', 'form-page')
                 case 'dialog':
-                    return route('control', 'form-dialog')
+                    return route('control-form', 'form-sheet')
+                case 'field-catalog':
+                case 'fields-input':
+                case 'fields-direct':
+                case 'fields-selectors':
+                case 'fields-file':
                 case 'page':
                 case 'edit':
                     return route('control-form', 'form-page')
@@ -257,7 +269,7 @@ export function canonicalPlaygroundRoute(section: string, id: string, child?: { 
                 case 'server-error':
                 case 'submit-pending':
                 case 'validation-submit':
-                    return route('field', 'text')
+                    return route('control-form', 'form-page')
                 case 'cross-field':
                 case 'dirty-back':
                 case 'composition':
@@ -280,7 +292,7 @@ export function canonicalPlaygroundRoute(section: string, id: string, child?: { 
         case 'control-actions':
             return isWidgetKind(id) && widgetRegistry[id].container === 'swipe' ? route(section, id) : route()
         case 'control-form':
-            return id === 'form-page' || id === 'swipe-form-page' ? route(section, id) : route()
+            return id === 'form-page' || id === 'form-sheet' || id === 'swipe-form-page' ? route(section, id) : route()
         case 'control-result':
             return id === 'navigation' || id === 'swipe-navigation' || id === 'swipe-avatar' || id === 'swipe-action' ? route(section, id) : route()
         default:
@@ -292,8 +304,9 @@ export function parentPlaygroundRoute(section: string, id: string): PlaygroundRo
     switch (section) {
         case 'control-actions':
         case 'control-result':
-        case 'control-form':
             return route('control', id)
+        case 'control-form':
+            return id === 'swipe-form-page' ? route('control', id) : route()
         case 'shared':
             return route()
         case 'navbar':

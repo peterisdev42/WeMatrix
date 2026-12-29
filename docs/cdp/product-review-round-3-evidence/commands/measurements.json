@@ -1,0 +1,12 @@
+{
+  "test": "R3-08 renders one commands destination and exercises all enabled and disabled action rows",
+  "initial": {
+    "length": 4,
+    "position": 3,
+    "entry": "drqzfmepjrm-2",
+    "path": "http://127.0.0.1:5193/setting/debug/widgets?section=control&control=navigation"
+  },
+  "downloaded": "wematrix-example.txt",
+  "disabledRows": 8,
+  "groups": 8
+}

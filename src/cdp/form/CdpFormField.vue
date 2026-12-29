@@ -1,15 +1,13 @@
 <template>
-    <FormItem ref="wrapper" class="cdp-form-field--cell" :class="{ 'cdp-dialog-field': dialog }" @keydown="nativeButtonKey" :for="id" :label-width="0" :required-mark="false" :name="field.name" :rules="field.rules ? [...field.rules] : undefined">
+    <FormItem ref="wrapper" class="cdp-form-field--cell" @keydown="nativeButtonKey" :for="id" :label-width="0" :required-mark="false" :name="field.name" :rules="field.rules ? [...field.rules] : undefined">
         <CdpCell ref="entry" :inert="open" :id="opensEditor ? id : undefined" :class="{ 'cdp-cell--slider': slider, 'cdp-cell--field': textInput, 'cdp-cell--single-line-note': field.kind === 'textarea' }" :bordered="false" :title="title" :required="required" :description="description" :right-content="direct?.kind === 'switch' ? renderDirect : undefined" :checked="field.kind === 'checkbox' ? value === true : undefined" :note="cellNote" :aria-label="opensEditor ? title + ' ' + selectionNote : field.kind === 'checkbox' ? title : undefined" :interactive="(opensEditor || field.kind === 'checkbox') && !disabled" :arrow="opensEditor" :disabled="(opensEditor || field.kind === 'checkbox') && disabled" @activate="activateField">
             <template v-if="direct && !trailingControl && direct.kind !== 'segmented'" #note>
                 <CdpDirectControl :config="direct" :value="value" :label="title" :disabled="disabled" @commit="fromControl" />
             </template>
-            <template v-if="field.kind === 'upload'" #description>
-                <span v-if="help">{{ help }}</span>
-                <CdpUpload :value="isFiles(value) ? value : []" :label="title" :accept="field.accept" :max-files="field.maxFiles" :max-size-bytes="field.maxSizeBytes" :disabled="disabled" @change="set" />
-            </template>
         </CdpCell>
-        <CdpSheet v-if="open && field.kind === 'textarea'" :title="title" :busy="checkingMultiline" @opened="focusMultiline" @confirm="confirmMultiline" @cancel="closeSelection">
+        <CdpFileChooser v-if="field.kind === 'upload' && field.maxFiles === 1" ref="file" :accept="field.accept" :max-size-bytes="field.maxSizeBytes" :disabled="disabled" @choose="set([$event])" />
+        <CdpUploadDialog v-if="open && field.kind === 'upload'" :title="title" :value="files" :accept="field.accept" :max-files="field.maxFiles" :max-size-bytes="field.maxSizeBytes" :preview="Boolean(field.accept?.startsWith('image/'))" @commit="finishSelection" @cancel="closeSelection" />
+        <CdpSheet v-else-if="open && field.kind === 'textarea'" :title="title" :busy="checkingMultiline" @opened="focusMultiline" @confirm="confirmMultiline" @cancel="closeSelection">
             <CdpTextareaForm ref="multilineForm" :label="title" :value="multilineDraft" :maxlength="field.maxLength || undefined" :placeholder="resolveValue(field.placeholder ?? '')" :error="multilineError" :rules="editRules" :disabled="checkingMultiline" @change="editMultiline" @blur="multilineValidation.blur" @submit="confirmMultiline" />
         </CdpSheet>
         <CdpSelector v-else-if="open && selector" :config="selector" :value="value" :label="title" @cancel="closeSelection" @commit="finishSelection" />
@@ -32,16 +30,19 @@ import CdpCell from '../widget/CdpCell.vue'
 import CdpSheet from '../widget/CdpSheet.vue'
 import CdpTextareaForm from '../widget/CdpTextareaForm.vue'
 import CdpFieldInput from './CdpFieldInput.vue'
-import CdpUpload from '../widget/CdpUpload.vue'
+import CdpUploadDialog from '../widget/CdpUploadDialog.vue'
+import CdpFileChooser from '../widget/CdpFileChooser.vue'
 import { nativeButtonKey } from '../widget/native-events'
 import { useCellDescription } from '../list/group-context'
 
-const props = defineProps<{ field: FormFieldConfig; value: FormValue | undefined; dialog?: boolean; locked: boolean; required?: boolean; editRules?: readonly FormRule[] }>()
+const props = defineProps<{ field: FormFieldConfig; value: FormValue | undefined; locked: boolean; required?: boolean; editRules?: readonly FormRule[] }>()
 const emit = defineEmits<{ change: [value: FormValue]; blur: [] }>()
 const runtime = useRuntime()
 const id = useId()
 const t = (key: string) => runtime.adapters.value.translate(key)
 const entry = useTemplateRef('entry')
+const file = useTemplateRef('file')
+const files = computed(() => isFiles(props.value) ? props.value : [])
 const multilineForm = useTemplateRef<{ composing: boolean; validate: () => Promise<string | undefined>; $el: HTMLElement }>('multilineForm')
 const multilineDraft = ref('')
 const multilineError = ref<string>()
@@ -82,6 +83,10 @@ function focusMultiline() {
 function activateField() {
     if (props.field.kind === 'checkbox') {
         set(props.value !== true)
+        return
+    }
+    if (props.field.kind === 'upload' && props.field.maxFiles === 1) {
+        file.value?.open()
         return
     }
     multilineDraft.value = typeof props.value === 'string' ? props.value : ''
@@ -177,7 +182,6 @@ function renderInput() {
         label: title.value,
         name: field.name,
         kind: field.kind,
-        dialog: props.dialog,
         value: typeof value === 'string' || isNumber(value) ? value : '',
         maxLength: field.maxLength,
         placeholder: resolveValue(field.placeholder ?? ''),
@@ -206,7 +210,6 @@ function renderDirect() {
     if (direct.value) return h(CdpDirectControl, { config: direct.value, value: props.value, label: title.value, disabled: disabled.value, onCommit: fromControl })
 }
 const description = computed(() => {
-    if (props.field.kind === 'upload') return undefined
     if (slider.value) return () => [help.value && h('span', help.value), renderSlider()]
     if (direct.value?.kind === 'segmented') return () => [help.value && h('span', help.value), renderDirect()]
     return help.value
@@ -231,6 +234,7 @@ const selector = computed(() => {
 })
 const note = computed(() => {
     const { field, value } = props
+    if (field.kind === 'upload') return files.value.map(({ name }) => name).join(', ')
     if (field.kind === 'textarea') return typeof value === 'string' ? textareaSummary(value) : ''
     if (field.kind === 'picker' && isSelection(value)) {
         return pickerSummary(resolveValue(field.columns), value, runtime.adapters.value.translate('cdp.unknownValue'))
@@ -244,7 +248,7 @@ const note = computed(() => {
     return ''
 })
 
-const opensEditor = computed(() => props.field.kind === 'textarea' || !!selector.value)
+const opensEditor = computed(() => props.field.kind === 'textarea' || props.field.kind === 'upload' || !!selector.value)
 const selectionNote = computed(() => note.value || (disabled.value ? '' : t('cdp.choose')))
 const cellNote = computed(() => {
     if (textInput.value) return renderInput
@@ -277,6 +281,7 @@ function edit(value: string | number) {
 <style scoped>
 .t-form .cdp-form-field--cell {
     padding: 0;
+    background: var(--td-cell-bg-color, var(--td-bg-color-container));
 }
 .cdp-form-field--cell :deep(.t-form__label) {
     display: none;
@@ -291,13 +296,13 @@ function edit(value: string | number) {
     width: 100%;
 }
 /* TDesign Form resets Cell padding. The field Cell provides the page row spacing. */
-.cdp-form-field--cell:not(.cdp-dialog-field) :deep(.cdp-cell) {
+.cdp-form-field--cell :deep(.cdp-cell) {
     padding: var(--td-cell-vertical-padding, 16px) var(--td-cell-horizontal-padding, 16px);
 }
-.cdp-form-field--cell:not(.cdp-dialog-field):has(.t-form__item-tips) :deep(.cdp-cell) {
+.cdp-form-field--cell:has(.t-form__item-tips) :deep(.cdp-cell) {
     padding-bottom: var(--td-spacer, 8px);
 }
-.cdp-form-field--cell:not(.cdp-dialog-field) :deep(.t-form__item-tips) {
+.cdp-form-field--cell :deep(.t-form__item-tips) {
     padding-bottom: var(--td-spacer, 8px);
 }
 </style>

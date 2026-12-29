@@ -1,0 +1,70 @@
+{
+  "test": "R3-Matrix list-group emptiness, hidden-group recovery, concurrent loading and retry",
+  "requests": [
+    {
+      "group": "A",
+      "query": "",
+      "cursor": null
+    },
+    {
+      "group": "B",
+      "query": "",
+      "cursor": null
+    },
+    {
+      "group": "A",
+      "query": "A only",
+      "cursor": null
+    },
+    {
+      "group": "B",
+      "query": "A only",
+      "cursor": null
+    },
+    {
+      "group": "A",
+      "query": "B only",
+      "cursor": null
+    },
+    {
+      "group": "B",
+      "query": "B only",
+      "cursor": null
+    },
+    {
+      "group": "A",
+      "query": "none",
+      "cursor": null
+    },
+    {
+      "group": "B",
+      "query": "none",
+      "cursor": null
+    },
+    {
+      "group": "A",
+      "query": "hold",
+      "cursor": null
+    },
+    {
+      "group": "B",
+      "query": "hold",
+      "cursor": null
+    },
+    {
+      "group": "A",
+      "query": "fail",
+      "cursor": null
+    },
+    {
+      "group": "B",
+      "query": "fail",
+      "cursor": null
+    },
+    {
+      "group": "A",
+      "query": "fail",
+      "cursor": null
+    }
+  ]
+}

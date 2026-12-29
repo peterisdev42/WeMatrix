@@ -1,0 +1,135 @@
+{
+  "test": "R3-02 and R3-12 compare native input and label-description geometry",
+  "native": {
+    "eye": {
+      "x": 350,
+      "right": 374,
+      "y": 104,
+      "width": 24,
+      "height": 24,
+      "scrollWidth": 24,
+      "clientWidth": 24,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "24px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.4)"
+    },
+    "label": {
+      "x": 32,
+      "right": 244.25,
+      "y": 160,
+      "width": 212.25,
+      "height": 24,
+      "scrollWidth": 212,
+      "clientWidth": 212,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "description": {
+      "x": 32,
+      "right": 244.25,
+      "y": 188,
+      "width": 212.25,
+      "height": 22,
+      "scrollWidth": 212,
+      "clientWidth": 212,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.6)"
+    }
+  },
+  "dialog": {
+    "eye": {
+      "x": 276.5,
+      "right": 300.5,
+      "y": 395,
+      "width": 24,
+      "height": 24,
+      "scrollWidth": 24,
+      "clientWidth": 24,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "24px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.4)"
+    },
+    "target": {
+      "x": 266.5,
+      "right": 310.5,
+      "y": 385,
+      "width": 44,
+      "height": 44,
+      "scrollWidth": 44,
+      "clientWidth": 44,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.4)"
+    }
+  },
+  "inline": {
+    "eye": {
+      "x": 324,
+      "right": 348,
+      "y": 348,
+      "width": 24,
+      "height": 24,
+      "scrollWidth": 24,
+      "clientWidth": 24,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "24px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.4)"
+    },
+    "target": {
+      "x": 314,
+      "right": 358,
+      "y": 338,
+      "width": 44,
+      "height": 44,
+      "scrollWidth": 44,
+      "clientWidth": 44,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.4)"
+    },
+    "label": {
+      "x": 32,
+      "right": 154.921875,
+      "y": 490,
+      "width": 122.921875,
+      "height": 24,
+      "scrollWidth": 123,
+      "clientWidth": 123,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "description": {
+      "x": 32,
+      "right": 154.921875,
+      "y": 518,
+      "width": 122.921875,
+      "height": 22,
+      "scrollWidth": 123,
+      "clientWidth": 123,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "14px",
+      "lineHeight": "22px",
+      "color": "rgba(0, 0, 0, 0.6)"
+    }
+  }
+}

@@ -1,13 +1,10 @@
 <template>
-    <header ref="root" class="cdp-navbar">
-        <Navbar :left-arrow="config.back !== false" :title="resolveValue(config.title)" :title-max-length="config.titleMaxLength" :right="config.right ? rightNode : undefined" :fixed="false" @left-click="back" @right-click="action" />
-    </header>
+    <CdpNavbarView class="cdp-navbar" :title="resolveValue(config.title)" :title-max-length="config.titleMaxLength" :root="config.back === false" :back-label="t('cdp.back')" :back="back" :action="rightLabel" :action-icon="rightIcon" :busy="pendingRight" :disabled="disabled && !pendingRight" @action="action" />
 </template>
 
 <script setup lang="ts">
-import { computed, h, onMounted, onUnmounted, useTemplateRef, watch } from 'vue'
-import { Navbar } from 'tdesign-mobile-vue'
-import CdpNavbarAction from '../components/CdpNavbarAction.vue'
+import { computed, watch } from 'vue'
+import CdpNavbarView from '../components/CdpNavbarView.vue'
 import { showToast } from '@/feedback'
 import { icons } from '@/icons'
 import { resolveValue } from '../core/values'
@@ -17,36 +14,15 @@ import type { NavbarConfig } from './types'
 
 const props = defineProps<{ config: NavbarConfig }>()
 const runtime = useRuntime()
-const { pending, error, run, cancel } = useOperation()
-const root = useTemplateRef<HTMLElement>('root')
-const backLabel = computed(() => runtime.adapters.value.translate('cdp.back'))
-let backRegion: HTMLElement | null = null
+const t = (key: string) => runtime.adapters.value.translate(key)
+const { pending, failure, run, cancel } = useOperation()
 
 function back() {
     const config = props.config.back
     if (config !== false && !runtime.closeFormLayer()) void runtime.adapters.value.navigation.back(config?.fallback)
 }
 
-function key(event: KeyboardEvent) {
-    if (event.key !== 'Enter' && event.key !== ' ') return
-    event.preventDefault()
-    back()
-}
-
-onMounted(() => {
-    const heading = root.value?.querySelector('.t-navbar__center-title')
-    heading?.setAttribute('role', 'heading')
-    heading?.setAttribute('aria-level', '1')
-    if (props.config.back === false) return
-    backRegion = root.value?.querySelector('.t-navbar__left') ?? null
-    backRegion?.setAttribute('role', 'button')
-    backRegion?.setAttribute('tabindex', '0')
-    backRegion?.setAttribute('aria-label', backLabel.value)
-    backRegion?.addEventListener('keydown', key)
-})
-watch(backLabel, (name) => backRegion?.setAttribute('aria-label', name))
 watch(() => props.config.right, cancel)
-onUnmounted(() => backRegion?.removeEventListener('keydown', key))
 
 const pendingRight = computed(() => {
     const right = props.config.right
@@ -57,18 +33,11 @@ const disabled = computed(() => {
     return right === undefined || pendingRight.value || resolveValue(right.disabled ?? false) || !runtime.actionAvailable(right.actionId)
 })
 
-function rightNode() {
+const rightLabel = computed(() => {
     const right = props.config.right
-    if (!right) return null
-    const name = resolveValue(right.kind === 'icon' ? right.ariaLabel : right.label)
-    return h(CdpNavbarAction, {
-        class: 'cdp-navbar-button',
-        label: name,
-        icon: right.kind === 'icon' ? icons[right.icon] : undefined,
-        busy: pendingRight.value,
-        disabled: disabled.value && !pendingRight.value,
-    })
-}
+    return right && resolveValue(right.kind === 'icon' ? right.ariaLabel : right.label)
+})
+const rightIcon = computed(() => props.config.right?.kind === 'icon' ? icons[props.config.right.icon] : undefined)
 
 async function action() {
     const right = props.config.right
@@ -78,45 +47,7 @@ async function action() {
     else {
         const outcome = await run((signal) => runtime.action(right.actionId, signal))
         if (outcome?.ok) showToast(runtime.adapters.value.translate('cdp.actionDone'), 'success', 1400)
-        else if (error.value) showToast(error.value, 'error', 1800)
+        else runtime.reportFailure(failure.value)
     }
 }
 </script>
-
-<style scoped>
-.cdp-navbar :deep(.t-navbar__content) {
-    display: grid;
-    grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
-}
-.cdp-navbar :deep(.t-navbar__left),
-.cdp-navbar :deep(.t-navbar__right) {
-    position: static;
-    grid-row: 1;
-}
-.cdp-navbar :deep(.t-navbar__left) {
-    grid-column: 1;
-    justify-self: start;
-}
-.cdp-navbar :deep(.t-navbar__right) {
-    grid-column: 3;
-    justify-self: end;
-}
-.cdp-navbar :deep(.t-navbar__center),
-.cdp-navbar :deep(.t-navbar__center-title) {
-    min-width: 0;
-}
-.cdp-navbar :deep(.t-navbar__center) {
-    grid-column: 2;
-    grid-row: 1;
-}
-.cdp-navbar :deep(.t-navbar__center-title) {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-.cdp-navbar :deep(.cdp-navbar-button:focus-visible),
-.cdp-navbar :deep(.t-navbar__left:focus-visible) {
-    outline: 2px solid var(--td-brand-color);
-    outline-offset: -2px;
-}
-</style>

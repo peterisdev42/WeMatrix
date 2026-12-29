@@ -1,75 +1,67 @@
 <template>
-    <Popup :visible="true" placement="bottom" :close-on-overlay-click="!pending" @update:visible="(visible) => !visible && cancel()">
-        <section class="cdp-upload-editor" role="dialog" aria-modal="true" :aria-label="title" @keydown.esc.prevent="cancel">
+    <Popup :visible="true" placement="bottom" :close-on-overlay-click="!pending" @opened="focus" @close="cancel">
+        <section ref="panel" class="cdp-upload-editor" tabindex="-1" role="dialog" aria-modal="true" :aria-label="title" @keydown.esc.stop.prevent="cancel" @keydown.tab="cycleFocus">
             <h2>{{ title }}</h2>
-            <CdpGroup class="cdp-upload-editor__card">
-                <CdpCell class="cdp-cell--untitled-field" :bordered="false">
-                    <template #note>
-                        <CdpUpload
-                            :value="files"
-                            :accept="config.accept ?? (image ? 'image/*' : undefined)"
-                            :label="label"
-                            :images-only="image"
-                            :preview="config.kind === 'image-upload' || (config.kind === 'avatar-upload' && resolveValue(config.allowPreview ?? false))"
-                            :disabled="pending"
-                            :max-files="config.kind === 'image-upload' ? config.maxFiles : 1"
-                            :max-size-bytes="config.maxSizeBytes"
-                            @change="
-                                (value) => {
-                                    files = value
-                                }
-                            "
-                        />
-                    </template>
-                </CdpCell>
-            </CdpGroup>
-            <p v-if="error" role="alert">{{ error }}</p>
-            <div class="cdp-upload-editor__buttons">
-                <Button variant="outline" :disabled="pending" @click="cancel">{{ t('cdp.cancel') }}</Button>
-                <Button theme="primary" :disabled="pending" :loading="pending" @click="confirm">{{ t('cdp.confirm') }}</Button>
+            <div class="cdp-upload-editor__body">
+                <CdpGroup>
+                    <CdpCell class="cdp-cell--untitled-field" :bordered="false">
+                        <template #note>
+                            <CdpUpload :value="files" :accept="accept" :label="title" :images-only="imagesOnly" :preview="preview" :disabled="pending" :max-files="maxFiles" :max-size-bytes="maxSizeBytes" @change="files = $event" />
+                        </template>
+                    </CdpCell>
+                </CdpGroup>
             </div>
+            <CdpPanelActions :busy="pending" @cancel="cancel" @confirm="confirm" />
         </section>
     </Popup>
 </template>
 
 <script setup lang="ts">
-import { computed, shallowRef } from 'vue'
-import { Button, Popup } from 'tdesign-mobile-vue'
-import { resolveValue } from '../core/values'
-import { useRuntime } from '../runtime/context'
-import type { WidgetConfig } from './types'
+import { shallowRef, useTemplateRef } from 'vue'
+import { Popup } from 'tdesign-mobile-vue'
 import CdpCell from './CdpCell.vue'
 import CdpGroup from '../list/CdpGroup.vue'
 import CdpUpload from './CdpUpload.vue'
-import { isFiles } from './models'
+import CdpPanelActions from './CdpPanelActions.vue'
+import { wrapOverlayFocus } from './native-events'
 
-export type UploadWidget = WidgetConfig<'file-upload' | 'image-upload' | 'avatar-upload'>
-const props = defineProps<{ config: UploadWidget; label: string; value: unknown; error?: string; pending: boolean }>()
-const emit = defineEmits<{ commit: [value: File[] | File | null]; cancel: [] }>()
-const runtime = useRuntime()
-const t = (key: string) => runtime.adapters.value.translate(key)
-const files = shallowRef<File[]>(props.value instanceof File ? [props.value] : isFiles(props.value) ? [...props.value] : [])
-const title = computed(() => resolveValue(props.config.title ?? props.label))
-const image = computed(() => props.config.kind !== 'file-upload')
+const props = defineProps<{ title: string; value: readonly File[]; accept?: string; maxFiles?: number; maxSizeBytes?: number; imagesOnly?: boolean; preview?: boolean; pending?: boolean }>()
+const emit = defineEmits<{ commit: [File[]]; cancel: [] }>()
+const files = shallowRef([...props.value])
+const panel = useTemplateRef('panel')
+
 function cancel() {
     if (!props.pending) emit('cancel')
 }
 function confirm() {
-    if (!props.pending) emit('commit', props.config.kind === 'avatar-upload' ? (files.value[0] ?? null) : files.value)
+    if (!props.pending) emit('commit', files.value)
+}
+function focus() {
+    panel.value?.focus()
+}
+function cycleFocus(event: KeyboardEvent) {
+    if (panel.value) wrapOverlayFocus(event, panel.value)
 }
 </script>
 
 <style scoped>
 .cdp-upload-editor {
-    background: var(--td-bg-color-page);
-    padding: 16px 16px calc(16px + var(--safe-bottom, 0px));
-}
-.cdp-upload-editor__buttons {
     display: flex;
-    justify-content: end;
-    gap: 8px;
+    flex-direction: column;
+    max-height: var(--app-viewport-height, 100dvh);
+    padding-bottom: var(--app-popup-safe-bottom, env(safe-area-inset-bottom, 0px));
+    background: var(--td-bg-color-page);
 }
-.cdp-upload-editor__card :deep(.t-cell-group--card) {
-    margin-inline: 0;
+.cdp-upload-editor h2 {
+    margin: var(--td-spacer-1, 12px) var(--td-spacer-2, 16px);
+}
+.cdp-upload-editor__body {
+    overflow-y: auto;
+}
+.cdp-upload-editor__body :deep(.cdp-cell) {
+    padding: 0;
+}
+.cdp-upload-editor__body :deep(.t-upload) {
+    grid-template-columns: repeat(auto-fill, minmax(var(--td-upload-width, 80px), 1fr));
 }
 </style>

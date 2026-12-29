@@ -4,6 +4,8 @@
 
 **本文件定义预期结果。** W01–W51、F01–F24 覆盖历史注册项。P01–P08 补足跨控件组合。编号只进入规格、测试和证据，不显示给用户。下文给出的样例数据、测试容差与实现顺序是工程建议。布局、交互、权限与保存语义遵循设计系统。尚未建立实测视觉基准。
 
+本轮以[第三轮整改 SPEC](WeMatrix-CDP-Product-Review-Round-3-SPEC.md)为当前规则。
+
 ## 1. 固定依据与变更边界
 
 - WeMatrix [main 快照](https://github.com/peterisdev42/WeMatrix/commit/e8726118e6c97333d1d1670ae04ebdd1474095d1)。比对 [Widget](https://github.com/peterisdev42/WeMatrix/blob/e8726118e6c97333d1d1670ae04ebdd1474095d1/src/cdp/widget/registry.ts)、[FormField](https://github.com/peterisdev42/WeMatrix/blob/e8726118e6c97333d1d1670ae04ebdd1474095d1/src/cdp/form/catalog.ts)、[派生目录](https://github.com/peterisdev42/WeMatrix/blob/e8726118e6c97333d1d1670ae04ebdd1474095d1/docs/cdp/widget-catalog.md)、[设置配置](https://github.com/peterisdev42/WeMatrix/blob/e8726118e6c97333d1d1670ae04ebdd1474095d1/src/cdp/pages/settings/config.ts)。开始实现时重新比对，不得覆盖新增能力。
@@ -15,7 +17,7 @@
 
 ### 2.1 容器与宽度 · D01–D15、D40–D45
 
-页面为 Navbar、可选顶部 Segmented、独立 Search、主 List。所有业务行都在原生 theme="card" CellGroup 内，普通 Cell 或浏览场景的 SwipeCell 包 Cell。标题优先使用 CellGroup.title。Dialog 与 Sheet 编辑行在本层有自己的 Card。已有原生操作栏、滚轮和系统选择器不再套重复容器。
+页面为 Navbar、可选 Search、可选顶部 Segmented、主 List。Navbar 与 Search 共用全宽容器。所有业务行都在原生 theme="card" CellGroup 内，普通 Cell 或浏览场景的 SwipeCell 包 Cell。标题优先使用 CellGroup.title。Dialog 与 Sheet 编辑行在本层有自己的 Card。已有原生操作栏、滚轮和系统选择器不再套重复容器。
 
 **每个区域只有一个布局负责人。** CellGroup 管组间距和边界，Cell 管行内左右留白，FormItem 管校验，Input 管文字和光标。采用原生属性默认值，空数据不渲染空节点。真实内容只在一个位置声明。避免 FormItem 与 Cell 同时给输入加一层水平内边距。用同主题、同视口、同字号的原生行对照测量，不能只看 CSS 声明。
 
@@ -208,7 +210,7 @@
 
 移出字段。官方参考 [segmented](https://github.com/Tencent/tdesign-mobile-vue/blob/bac6d8fe1e401434279e20a3b624b702a11042ae/src/segmented/demos/block.vue)。原值类型 scalar，原提交点 change。
 
-- **组合**　只在 Navbar 下方的页面工具区切换视图，随后是可选 Search 和 Card List。旧业务字段仍可解析，新业务值按选择语义使用 RadioGroup、ActionSheet 或 Picker。
+- **组合**　在 Navbar 与可选 Search 下方切换页面视图，再进入 Card List。颜色 Sheet 中可切换编辑模式。旧业务字段仍可解析，新业务值按选择语义使用 RadioGroup、ActionSheet 或 Picker。
 - **验证**　切换刷新相应列表，无保存、无新历史。切回恢复必要状态，旧请求不能覆盖新页签。
 
 ### 数值与颜色
@@ -238,7 +240,7 @@
 
 保留。官方参考 [color-picker](https://github.com/Tencent/tdesign-mobile-vue/blob/bac6d8fe1e401434279e20a3b624b702a11042ae/src/color-picker/demos/use-popup.vue)。原值类型 color string，原提交点 confirm。
 
-- **组合**　入口色块配可读颜色值，底部呈现完整调色板与确认。固定色使用可选色块的 RadioGroup。
+- **组合**　入口色块配可读颜色值，底部呈现完整调色板、数值与 HEX 三种视图和同一组确认按钮。固定色使用可选色块的 RadioGroup。
 - **验证**　改色取消回原值，确认合法格式。明暗模式中色块边界可辨，无效输入阻止提交。
 
 ### 日期时间
@@ -298,21 +300,21 @@
 
 保留。官方参考 [upload](https://github.com/Tencent/tdesign-mobile-vue/blob/bac6d8fe1e401434279e20a3b624b702a11042ae/src/upload/demos/base.vue)。原值类型 File[0..1]，原提交点 confirm。
 
-- **组合**　摘要行进入上传弹层，Card Cell 内原生 Upload，手动确认，最多一个有效文件。
+- **组合**　单文件从整行打开系统选择器。多文件从整行打开 Sheet，原生 Upload 在 Card Cell 内维护队列，确认后提交。
 - **验证**　替换、移除、大小和类型拒绝、取消、失败重试。确认前无业务上传。
 
 #### W35 · image-upload · 上传图片
 
 保留。官方参考 [upload](https://github.com/Tencent/tdesign-mobile-vue/blob/bac6d8fe1e401434279e20a3b624b702a11042ae/src/upload/demos/base.vue) · [image-viewer](https://github.com/Tencent/tdesign-mobile-vue/blob/bac6d8fe1e401434279e20a3b624b702a11042ae/src/image-viewer/demos/base.vue)。原值类型 File[]，原提交点 confirm。
 
-- **组合**　入口显示数量，弹层内缩略图、预览与移除分开。确认后提交有效图片集。
+- **组合**　入口显示数量。单图通过系统选择器提交有效图片。多图 Sheet 内缩略图、预览与移除分开，确认后提交。
 - **验证**　上限、超限、删除中间图、预览返回只关预览、失败保留队列。卸载释放预览 URL。
 
 #### W36 · avatar-upload · 修改头像
 
 保留。官方参考 [upload](https://github.com/Tencent/tdesign-mobile-vue/blob/bac6d8fe1e401434279e20a3b624b702a11042ae/src/upload/demos/base.vue) · [avatar](https://github.com/Tencent/tdesign-mobile-vue/blob/bac6d8fe1e401434279e20a3b624b702a11042ae/src/avatar/demos/image-avatar.vue)。原值类型 File 或 null，原提交点 confirm。
 
-- **组合**　左标题、右头像与可编辑箭头。整行打开单图编辑，预览新图不覆盖旧头像。
+- **组合**　整行触发单图系统选择器。上传成功后更新头像，取消或失败保留旧头像。
 - **验证**　拒绝非法图、取消、确认失败、成功回显。无编辑权隐藏箭头，单独授权时才可预览。
 
 ### 导航与命令
@@ -405,11 +407,11 @@
 
 ### 复合表单
 
-#### W49 · form-dialog · 简短表单
+#### W49 · form-dialog · 表单 Sheet 兼容入口
 
 收窄。官方参考 [dialog](https://github.com/Tencent/tdesign-mobile-vue/blob/bac6d8fe1e401434279e20a3b624b702a11042ae/src/dialog/demos/input.vue) · [form](https://github.com/Tencent/tdesign-mobile-vue/blob/bac6d8fe1e401434279e20a3b624b702a11042ae/src/form/demos/base.vue)。原值类型 FormConfig，原提交点 form-submit。
 
-- **组合**　简短同一任务可用 Dialog，字段名各一次，复杂长表单转页面。单字段优先专用编辑器。
+- **组合**　旧配置打开默认半屏的 Form Sheet。拖动手柄或使用键盘在半屏和全屏之间切换。字段与独立表单页共用 FormItem 和原生 Card Cell。单字段使用专用编辑器。
 - **验证**　首错定位、取消清稿、拒绝保稿、重复提交去重，不连续套业务弹窗。
 
 #### W50 · form-page · 创建房间

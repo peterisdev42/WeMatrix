@@ -1,0 +1,62 @@
+{
+  "test": "R3-07 single chooser commits one file and multi Upload stages a queue",
+  "geometry": {
+    "header": {
+      "x": 16,
+      "right": 374,
+      "y": 618,
+      "width": 358,
+      "height": 30,
+      "scrollWidth": 358,
+      "clientWidth": 358,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "24px",
+      "lineHeight": "30px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "group": {
+      "x": 16,
+      "right": 374,
+      "y": 660,
+      "width": 358,
+      "height": 112,
+      "scrollWidth": 358,
+      "clientWidth": 358,
+      "leftPadding": 0,
+      "rightPadding": 0,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "first": {
+      "x": 16,
+      "right": 191,
+      "y": 784,
+      "width": 175,
+      "height": 48,
+      "scrollWidth": 175,
+      "clientWidth": 175,
+      "leftPadding": 20,
+      "rightPadding": 20,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgba(0, 0, 0, 0.9)"
+    },
+    "second": {
+      "x": 199,
+      "right": 374,
+      "y": 784,
+      "width": 175,
+      "height": 48,
+      "scrollWidth": 175,
+      "clientWidth": 175,
+      "leftPadding": 20,
+      "rightPadding": 20,
+      "font": "16px",
+      "lineHeight": "24px",
+      "color": "rgb(255, 255, 255)"
+    }
+  },
+  "chooserMultiple": false
+}

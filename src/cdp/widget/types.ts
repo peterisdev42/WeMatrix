@@ -1,4 +1,4 @@
-import type { CalendarLimits, Caption, CdpIconName, DateRange, FileLimits, LocalText, NumericLimits, Range, Scalar, TreeOption, Option, Validator, ValueSource, WidgetBinding } from '../core/values'
+import type { CalendarLimits, Caption, ColorOptions, CdpIconName, DateRange, FileLimits, LocalText, NumericLimits, Range, Scalar, TreeOption, Option, Validator, ValueSource, WidgetBinding } from '../core/values'
 import type { FormConfig } from '../form/types'
 import type { ActionOption, Confirmation, NavigationTarget } from '../runtime/actions'
 
@@ -54,7 +54,7 @@ interface WidgetOptions {
     slider: Value<number> & NumericLimits
     'range-slider': Value<Range> & NumericLimits
     rate: Value<number> & { count?: number; allowHalf?: boolean }
-    'color-picker': TextOptions<string> & { swatchColors?: readonly string[] | null }
+    'color-picker': TextOptions<string> & ColorOptions
     calendar: TextOptions<string> & CalendarLimits
     'date-range': TextOptions<DateRange> & CalendarLimits
     'date-picker': Time
@@ -65,7 +65,7 @@ interface WidgetOptions {
         units: readonly { id: string; label: LocalText; milliseconds: number }[]
     }
     'file-picker': Value<File | null> & Pick<FileLimits, 'accept'>
-    'file-upload': TextOptions<File[]> & Omit<FileLimits, 'maxFiles'>
+    'file-upload': TextOptions<File[]> & FileLimits
     'image-upload': TextOptions<File[]> & FileLimits
     'avatar-upload': TextOptions<File | null> & Omit<FileLimits, 'maxFiles'> & { avatar: ValueSource<AvatarValue>; allowPreview?: ValueSource<boolean> } & AvatarPosition
     navigation: (Navigate & { accountAvatar?: never }) | { target?: NavigationTarget; accountAvatar: ValueSource<AvatarValue> }
