@@ -1,0 +1,237 @@
+> wematrix@0.0.0 cdp:e2e
+> playwright test --config playwright.cdp.config.ts --workers=7 --output=/tmp/wematrix-r5-base-browser
+
+[WebServer] (node:82255) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 200 tests using 7 workers
+
+(node:82261) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:82257) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:82259) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:82260) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:82256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:82262) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:82258) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/200] [chromium] › e2e/cdp-playground.spec.ts:197:1 › loads another automatic page when the first page cannot scroll
+[2/200] [chromium] › e2e/cdp-playground.spec.ts:65:1 › retains the debug entry, inline directory, canonical links and Back
+[3/200] [chromium] › e2e/cdp-playground.spec.ts:142:1 › pulls down with native resistance and refreshes all remote blocks from the first page
+[4/200] [chromium] › e2e/cdp-playground.spec.ts:205:1 › shows initial and pagination errors, retries, and resolves an empty source
+[5/200] [chromium] › e2e/cdp-playground.spec.ts:103:1 › shows each control example statically under Cell Group Titles without a state selector
+[6/200] [chromium] › e2e/cdp-playground.spec.ts:177:1 › returns from List examples to the List menu and demonstrates native manual pagination separately
+[7/200] [chromium] › e2e/cdp-playground.spec.ts:121:1 › scrolls to load independent native lists
+[8/200] [chromium] › e2e/cdp-playground.spec.ts:240:1 › uses a native Input Dialog and only saves a confirmed draft
+[9/200] [chromium] › e2e/cdp-playground.spec.ts:257:1 › demonstrates Input cancel, invalid numbers and shared write failure with preserved drafts
+[10/200] [chromium] › e2e/cdp-playground.spec.ts:325:1 › renders a borderless FormInput Cell in the native Dialog with optional help
+[11/200] [chromium] › e2e/cdp-playground.spec.ts:350:1 › navigates accessible Navbar actions and validates a compact native form
+[12/200] [chromium] › e2e/cdp-playground.spec.ts:370:1 › uses native single and multicolumn pickers and three time modes
+[13/200] [chromium] › e2e/cdp-playground.spec.ts:395:1 › uses native Calendar and group options with the keyboard and restores row focus on dismiss
+[14/200] [chromium] › e2e/cdp-playground.spec.ts:432:1 › changes the real read-only Cell, multiline description and Collapse content from the family controller
+[15/200] [chromium] › e2e/cdp-playground.spec.ts:458:1 › opens genuinely empty Cascader and TreeSelect option sources and leaves no committed path
+[16/200] [chromium] › e2e/cdp-playground.spec.ts:474:1 › rejects disabled native wheel and tree options without replacing the committed selection
+[17/200] [chromium] › e2e/cdp-playground.spec.ts:503:1 › commits each native Slider and both RangeSlider handles once per release
+[18/200] [chromium] › e2e/cdp-playground.spec.ts:564:1 › keeps the SwipeCell closed geometry and supports a keyboard action menu
+[19/200] [chromium] › e2e/cdp-playground.spec.ts:589:1 › shows localized long content without horizontal overflow on mobile or tablet
+[20/200] [chromium] › e2e/cdp-playground.spec.ts:616:1 › matches six native Skeleton layouts to the loaded Cells without replacing the Navbar
+[21/200] [chromium] › e2e/cdp-playground.spec.ts:639:1 › uses known List row icon and avatar positions while loading and after loading
+[22/200] [chromium] › e2e/cdp-playground.spec.ts:662:1 › keeps the registered control and Collapse Skeleton heights equal to their loaded rows
+[23/200] [chromium] › e2e/cdp-playground.spec.ts:691:1 › operates each native selector from its FormItem before saving the standalone draft
+[24/200] [chromium] › e2e/cdp-playground.spec.ts:738:1 › validates a cross-field rule in native Form before leaving the page
+[25/200] [chromium] › e2e/cdp-playground.spec.ts:751:1 › changes each native Form selector and commits the resulting standalone draft
+[26/200] [chromium] › e2e/cdp-playground.spec.ts:794:1 › edits native boolean and choice FormItems and enforces disabled choices
+[27/200] [chromium] › e2e/cdp-playground.spec.ts:846:1 › opens empty and unavailable choice sources in the actual grouped FormFields without writing a default
+[28/200] [chromium] › e2e/cdp-playground.spec.ts:903:1 › enforces native Form Stepper and slider bounds, ordering, step and drag
+[29/200] [chromium] › e2e/cdp-playground.spec.ts:948:1 › leaves an empty Upload FormItem unchanged on type and size errors, then selects and removes files
+[30/200] [chromium] › e2e/cdp-playground.spec.ts:973:1 › respects native Form selector limits and cancels edited date, time and color drafts
+[31/200] [chromium] › e2e/cdp-playground.spec.ts:1049:1 › prompts before leaving dirty Form data and retains drafts on cancel
+[32/200] [chromium] › e2e/cdp-playground.spec.ts:1062:1 › P07 closes only the open Form selector on browser Back, then protects the changed outer draft
+[33/200] [chromium] › e2e/cdp-playground.spec.ts:1088:1 › stages an Upload file locally and commits only after confirmation
+[34/200] [chromium] › e2e/cdp-playground.spec.ts:1098:1 › previews a chosen image with ImageViewer and revokes its local URL on cancel
+[35/200] [chromium] › e2e/cdp-playground.spec.ts:1144:1 › displays real waiting, failed, and successful operations with a natural retry
+[36/200] [chromium] › e2e/cdp-playground.spec.ts:1166:1 › opens registered SwipeCell actions with touch and closes a canceled gesture
+[37/200] [chromium] › e2e/cdp-playground.spec.ts:1209:1 › keeps native form cards when entering through a Cell or SwipeCell
+[38/200] [chromium] › e2e/cdp-playground.spec.ts:1238:1 › requires confirmation for a dangerous swipe operation
+[39/200] [chromium] › e2e/cdp-playground.spec.ts:1256:1 › presents all four SwipeCell tones and opens equivalent keyboard actions for every registered swipe row
+[40/200] [chromium] › e2e/cdp-playground.spec.ts:1282:1 › hides a revealed demo secret after remounting its fixture
+[41/200] [chromium] › e2e/cdp-playground.spec.ts:1307:5 › opens every information control directly with native group titles and isolated rows
+[42/200] [chromium] › e2e/cdp-playground.spec.ts:1307:5 › opens every text-editors control directly with native group titles and isolated rows
+[43/200] [chromium] › e2e/cdp-playground.spec.ts:1307:5 › opens every direct-controls control directly with native group titles and isolated rows
+[44/200] [chromium] › e2e/cdp-playground.spec.ts:1307:5 › opens every selectors control directly with native group titles and isolated rows
+[45/200] [chromium] › e2e/cdp-playground.spec.ts:1307:5 › opens every date-time control directly with native group titles and isolated rows
+[46/200] [chromium] › e2e/cdp-playground.spec.ts:1307:5 › opens every file-media control directly with native group titles and isolated rows
+[47/200] [chromium] › e2e/cdp-playground.spec.ts:1307:5 › opens every navigation-actions control directly with native group titles and isolated rows
+[48/200] [chromium] › e2e/cdp-playground.spec.ts:1307:5 › opens every swipe control directly with native group titles and isolated rows
+[49/200] [chromium] › e2e/cdp-playground.spec.ts:1307:5 › opens every forms control directly with native group titles and isolated rows
+[50/200] [chromium] › e2e/cdp-playground.spec.ts:1347:1 › updates Navbar in place and shows the pending spinner and result Toasts
+[51/200] [chromium] › e2e/cdp-playground.spec.ts:1390:1 › restores the scroll offset when leaving a Playground widget and going back to the catalog
+[52/200] [chromium] › e2e/cdp-playground.spec.ts:1406:1 › retains native selection popups and shows a spinner on the option or confirmation during saving
+[53/200] [chromium] › e2e/cdp-playground.spec.ts:1428:1 › shows the configured textarea counter and previews the first nonempty line while preserving the full draft
+[54/200] [chromium] › e2e/cdp-playground.spec.ts:1444:1 › shows native color presets and aligned Cell controls with slash dates and numeric slider values
+[55/200] [chromium] › e2e/cdp-playground.spec.ts:1476:1 › uses the app locale for Playground captions, options, and native buttons
+[56/200] [chromium] › e2e/cdp-playground.spec.ts:1501:1 › puts settings and swipe rows in native cards and renders the native group title
+[57/200] [chromium] › e2e/cdp-playground.spec.ts:1513:1 › centers native Avatars in leading and trailing Cell positions
+[58/200] [chromium] › e2e/cdp-playground.spec.ts:1539:1 › fits native Tags on one line and opens complete details from the remaining count
+[59/200] [chromium] › e2e/cdp-playground.spec.ts:1563:1 › previews only an explicitly authorized avatar
+[60/200] [chromium] › e2e/cdp-playground.spec.ts:1583:1 › changes and resets the registered Status and Tag content from their family controls
+[61/200] [chromium] › e2e/cdp-playground.spec.ts:1619:1 › shows the secret action only for values that can be revealed
+[62/200] [chromium] › e2e/cdp-playground.spec.ts:1633:1 › preserves the empty copy row and only runs the adapter for actual content
+[63/200] [chromium] › e2e/cdp-playground.spec.ts:1647:1 › opens the Textarea sheet at three quarters height and drags it to full height before saving
+[64/200] [chromium] › e2e/cdp-playground.spec.ts:1673:1 › compares actual Switch, Checkbox and Rate modes and leaves disabled controls unchanged
+[65/200] [chromium] › e2e/cdp-playground.spec.ts:1723:5 › half-star Rate hit area › aligns both star layers and selects halves by the visual midpoint
+[66/200] [chromium] › e2e/cdp-playground.spec.ts:1751:1 › operates the registered Stepper, Slider and Rate between their real native bounds
+[67/200] [chromium] › e2e/cdp-playground.spec.ts:1790:1 › W13 previews a Stepper burst, rejects one final write and skips an unchanged burst
+[68/200] [chromium] › e2e/cdp-playground.spec.ts:1818:1 › P08 keeps the whole Slider track independent of summary width in Widget and Form Cards
+[69/200] [chromium] › e2e/cdp-playground.spec.ts:1882:1 › W19 leaves a removed wheel value uncommitted until the user chooses a valid option
+[70/200] [chromium] › e2e/cdp-playground.spec.ts:1899:1 › W15 switches the native Checkbox by its description and preserves the subject label
+[71/200] [chromium] › e2e/cdp-playground.spec.ts:1916:1 › selects an empty radio value and a partial checkbox group while rejecting their disabled options
+[72/200] [chromium] › e2e/cdp-playground.spec.ts:1947:1 › distinguishes ActionSheet selection from a command, and mock share from unavailable share
+[73/200] [chromium] › e2e/cdp-playground.spec.ts:1990:1 › observes range Calendar constraints and time-only natural bounds on the native pickers
+[74/200] [chromium] › e2e/cdp-playground.spec.ts:2048:1 › steps through compact validation, pending submission and a native Form block
+[75/200] [chromium] › e2e/cdp-playground.spec.ts:2070:1 › keeps preview theme across family navigation and restores it on exit
+[76/200] [chromium] › e2e/cdp-playground.spec.ts:2100:1 › captures desktop and mobile evidence for control details and shared views
+[77/200] [chromium] › e2e/cdp-playground.spec.ts:2124:1 › commits Duration in milliseconds and stages local FilePicker and Avatar Upload changes
+[78/200] [chromium] › e2e/cdp-playground.spec.ts:2180:1 › keeps external-link demo requests within the safe local mock and captures its result
+[79/200] [chromium] › e2e/cdp-playground.spec.ts:2203:1 › operates grouped Input and File FormItems and retains the read-only composition
+[80/200] [chromium] › e2e/cdp-playground.spec.ts:2246:1 › drives Switch pending, duplicate blocking, rollback and retry from its own family
+[81/200] [chromium] › e2e/cdp-playground.spec.ts:2279:1 › shows real modal write failure, keeps the draft and allows a fresh retry
+[82/200] [chromium] › e2e/cdp-playground.spec.ts:2305:1 › demonstrates approved unselected Calendars before confirming valid native days
+[83/200] [chromium] › e2e/cdp-playground.spec.ts:2326:1 › cancels unfinished Calendar selections, preserves no date and presents native disabled days
+[84/200] [chromium] › e2e/cdp-playground.spec.ts:2347:1 › keeps readonly Form text focusable and disabled Form text inactive
+[85/200] [chromium] › e2e/cdp-playground.spec.ts:2364:1 › exposes a real pending submission and input constraints from the grouped fields demo
+[86/200] [chromium] › e2e/cdp-playground.spec.ts:2416:1 › shows a configured custom validation error on every editable native FormItem
+[87/200] [chromium] › e2e/cdp-playground.spec.ts:2437:1 › shows native Avatar loading for a real image request and configured fallbacks on missing and broken sources
+[88/200] [chromium] › e2e/cdp-playground.spec.ts:2461:1 › rejects typed Upload selection, then shows actual pending failure and successful retry
+[89/200] [chromium] › e2e/cdp-playground.spec.ts:2494:5 › retains the native form-page draft through validation, a canceled Back and a rejected submit
+[90/200] [chromium] › e2e/cdp-playground.spec.ts:2494:5 › retains the native swipe-form-page draft through validation, a canceled Back and a rejected submit
+[91/200] [chromium] › e2e/cdp-playground.spec.ts:2540:1 › validates, rejects and retries the same real Form Dialog draft and previews unavailable field modes
+[92/200] [chromium] › e2e/cdp-playground.spec.ts:2591:1 › enforces the real size limits across Upload variants and removes one of two staged images
+[93/200] [chromium] › e2e/cdp-playground.spec.ts:2632:1 › preserves a single-file value when the chooser is canceled and rejects a non-image in multi Upload
+[94/200] [chromium] › e2e/cdp-playground.spec.ts:2657:1 › CDP-SEARCH-01 uses native Search outside Cells and Forms with pageable, abortable results
+[95/200] [chromium] › e2e/cdp-playground.spec.ts:2698:1 › CDP-PASSWORD-01 exposes keyboard reveal only with permission and preserves the draft
+[96/200] [chromium] › e2e/cdp-playground.spec.ts:2729:1 › CDP-FORM-PASSWORD verifies opt-in reveal, lockout, and draft reset
+[97/200] [chromium] › e2e/cdp-playground.spec.ts:2764:1 › shows six native Switch groups and preserves independent values across pending, failure and reset
+[98/200] [chromium] › e2e/cdp-playground.spec.ts:2813:1 › keeps isolated FormField drafts and restores them on reset
+[99/200] [chromium] › e2e/cdp-playground.spec.ts:2834:1 › keeps a failed production Dialog draft for retry and aborts a pending write on route change
+[100/200] [chromium] › e2e/cdp-playground.spec.ts:2864:1 › folds FormField bookmarks into the two full form destinations without adding history
+[101/200] [chromium] › e2e/cdp-playground.spec.ts:2879:1 › localizes the new catalog and native group headings in Simplified Chinese
+[102/200] [chromium] › e2e/cdp-playground.spec.ts:2891:1 › uses native SwipeCell gesture and keyboard actions on a single control page
+[103/200] [chromium] › e2e/cdp-playground.spec.ts:2914:1 › uses one visible Cell caption and keeps accessible input names in CDP Dialogs
+[104/200] [chromium] › e2e/cdp-playground.spec.ts:2960:1 › renders row-specific showcase guidance in the native Cell description
+[105/200] [chromium] › e2e/cdp-playground.spec.ts:2982:1 › shows availability once when a group heading already describes its rows
+[106/200] [chromium] › e2e/cdp-playground.spec.ts:3005:1 › aligns Dialog input dimensions across text, number, password and compact forms
+[107/200] [chromium] › e2e/cdp-playground.spec.ts:3100:5 › scans the native Card geometry of every control detail linked from the live directory
+[108/200] [chromium] › e2e/cdp-playground.spec.ts:3100:5 › scans the native Card geometry of every field detail linked from the live directory
+[109/200] [chromium] › e2e/cdp-playground.spec.ts:3130:1 › captures editor and disclosure Cards at narrow and wide viewports
+[110/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-1.spec.ts:13:1 › review 1–4 compares native description, secret and Badge geometry
+[111/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-1.spec.ts:102:5 › review 5 and 8 measure Hero and actual textarea at 320px
+[112/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-1.spec.ts:102:5 › review 5 and 8 measure Hero and actual textarea at 390px
+[113/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-1.spec.ts:102:5 › review 5 and 8 measure Hero and actual textarea at 430px
+[WebServer] 5:57:44 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+[WebServer]  > ../../../@vite/client:370:50
+[WebServer]
+
+[114/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-1.spec.ts:196:1 › review 10 submits registration once and retains the local draft on rejection
+[115/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-1.spec.ts:258:1 › review 6 compares Dialog typography with TDesign at default and 200% text size
+[116/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-1.spec.ts:329:1 › review 11 browser Back closes the textarea Sheet before leaving its canonical page
+[117/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-2.spec.ts:18:1 › R2-01 records forward, back and Forward motion, and replaces old bookmarks in place
+[118/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-2.spec.ts:66:1 › R2-03 reset matches Back and R2-04 textarea has a continuous inset editing surface
+[119/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-2.spec.ts:88:1 › R2-06 and R2-07 password reveal preserves continuous debounced feedback
+[120/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-2.spec.ts:117:1 › R2-13 to R2-18 uses native choice semantics, a shared populated height, and a full color picker
+[121/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-2.spec.ts:167:1 › R2-20 standalone choice pages are searchable without losing selection and use Navbar confirm
+[122/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-2.spec.ts:199:1 › R2-21 native month buttons navigate real grids and allow a cross-month range
+[123/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-2.spec.ts:241:1 › R2-05 and R2-08 align the arrow on the first line and make the checkbox indicator part of one press target
+[124/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-2.spec.ts:269:1 › R2-09 and R2-10 use the shared top toolbar and the same star geometry for 0, 2.5 and 5
+[125/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-2.spec.ts:308:1 › R2-17 disables dynamic Widget and Form choices at their entry and restores valid selection
+[126/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-2.spec.ts:357:5 › R2 narrow viewport selector panel controls stay reachable at 320px
+[127/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-2.spec.ts:357:5 › R2 narrow viewport selector panel controls stay reachable at 430px
+[128/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-3.spec.ts:19:5 › R3-00A and R3-00B center both native Navbar actions and reset in place at 320px
+[129/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-3.spec.ts:19:5 › R3-00A and R3-00B center both native Navbar actions and reset in place at 390px
+[130/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-3.spec.ts:19:5 › R3-00A and R3-00B center both native Navbar actions and reset in place at 430px
+[131/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-3.spec.ts:62:1 › R3-01 preserves a multiline draft and retries after a single overlay Toast
+[132/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-3.spec.ts:92:1 › R3-02 and R3-12 compare native input and label-description geometry
+[133/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-3.spec.ts:124:1 › R3-03 to R3-05 keep search above tabs and scope empty and paging feedback
+[WebServer] 5:58:05 PM [vite] (client) [console.warn] [intlify] Not found 'playground.the-local-save-fails-once-choose-the-file-again-to-retry' key in 'zh' locale messages.
+
+[134/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-3.spec.ts:163:1 › R3-06 synchronizes palette, numeric parts and hex without saving partial values
+[135/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-3.spec.ts:199:1 › R3-07 single chooser commits one file and multi Upload stages a queue
+[136/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-3.spec.ts:228:1 › R3-09 and R3-A keep both avatar positions centered and the tree labels usable
+[137/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-3.spec.ts:249:1 › R3-10, R3-11, R3-13 and R3-C preserve Form state across snap and revalidate an untouched dependency
+[138/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-3.spec.ts:308:1 › R3-B preserves standalone selection through search and a failed request
+[139/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-3.spec.ts:329:1 › R3-08 renders one commands destination and exercises all enabled and disabled action rows
+[140/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-3.spec.ts:383:1 › R3-B reuses the selection renderer for remote device IDs and local file labels
+[141/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-3.spec.ts:418:1 › R3 visual audit captures Chinese 390px and enlarged dark English layouts
+[142/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-4.spec.ts:52:1 › R4-01 and R4-04 shared page and Sheet Form schema, password geometry and actual hit area
+[143/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-4.spec.ts:172:1 › R4-02 pull refresh isolates partial failure and pagination retries reuse the cursor
+[144/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-4.spec.ts:246:1 › R4-03 untitled, titled and page Empty scopes follow live block results
+[145/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-4.spec.ts:346:1 › R4-02 selection keeps its draft across failed queries, pagination and stale responses
+[146/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-4.spec.ts:387:1 › R4-01 migrated RadioGroup keeps typed values and separates child confirmation from the Form write
+[147/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-4.spec.ts:460:1 › R4-04 320px dark enlarged and 430px inline passwords preserve hit area and validation
+[148/200] [chromium] › e2e/cdp-reference/cdp-product-review-round-4.spec.ts:508:1 › R4-02 retains a scrolled refresh anchor and marks kept query results stale
+[149/200] [chromium] › e2e/cdp-reference/cdp-reference-integration.spec.ts:59:5 › B05 audits every directory destination and captures its Cards at 390-zh-light
+[150/200] [chromium] › e2e/cdp-reference/cdp-reference-integration.spec.ts:59:5 › B05 audits every directory destination and captures its Cards at 320-en-dark-200
+[151/200] [chromium] › e2e/cdp-reference/cdp-reference-integration.spec.ts:128:1 › B05 detects an opaque Form masking a correctly inset Card
+[152/200] [chromium] › e2e/cdp-reference/cdp-reference-integration.spec.ts:147:1 › B02–B04 keep automatic and touch focus borderless, with a keyboard cue in Search and Sheet
+[153/200] [chromium] › e2e/cdp-reference/cdp-reference-integration.spec.ts:176:1 › B06 detects a full-width row, a pointer focus frame and a missing keyboard cue
+[154/200] [chromium] › e2e/cdp-reference/cdp-reference-integration.spec.ts:215:1 › P04 switches member views with isolated queries and retries a paginated Card
+[155/200] [chromium] › e2e/cdp-reference/cdp-reference-layout.spec.ts:12:5 › R02, R04, R05 and R06 geometry at 320px
+[156/200] [chromium] › e2e/cdp-reference/cdp-reference-layout.spec.ts:12:5 › R02, R04, R05 and R06 geometry at 430px
+[157/200] [chromium] › e2e/cdp-reference/cdp-reference-layout.spec.ts:118:1 › English and dark theme with 200% text tokens
+[158/200] [chromium] › e2e/cdp-reference/cdp-reference-phase4.spec.ts:27:5 › A08 workflows and canonical editors retain native titled groups and token spacing at 390-zh-light
+[159/200] [chromium] › e2e/cdp-reference/cdp-reference-phase4.spec.ts:27:5 › A08 workflows and canonical editors retain native titled groups and token spacing at 320-zh-light
+[160/200] [chromium] › e2e/cdp-reference/cdp-reference-phase4.spec.ts:27:5 › A08 workflows and canonical editors retain native titled groups and token spacing at 430-zh-dark
+[161/200] [chromium] › e2e/cdp-reference/cdp-reference-phase4.spec.ts:27:5 › A08 workflows and canonical editors retain native titled groups and token spacing at 320-en-dark-200
+[162/200] [chromium] › e2e/cdp-reference/cdp-reference-phase4.spec.ts:122:1 › A01 A06 A07 Input matches native typography, shows keyboard focus and spends space on actual labels
+[163/200] [chromium] › e2e/cdp-reference/cdp-reference-phase4.spec.ts:198:1 › A03 coincident and crossing range thumbs retain the fixed endpoint throughout touch gestures
+[164/200] [chromium] › e2e/cdp-reference/cdp-reference-phase4.spec.ts:278:1 › A02 large text network feedback stays readable above all four editing or confirmation surfaces
+[165/200] [chromium] › e2e/cdp-reference/cdp-reference-phase4.spec.ts:366:1 › A04 A05 R09 confirms filtered choices without a count and keeps two notification scopes independent
+[166/200] [chromium] › e2e/cdp-reference/cdp-reference-phase4.spec.ts:396:1 › A10 A12 guarded controls explain the lock and Switch keeps its native hit boundary
+[167/200] [chromium] › e2e/cdp-reference/cdp-reference-phase4.spec.ts:437:1 › Exploratory R10 successful removal from a member detail returns to the real list entry
+[168/200] [chromium] › e2e/cdp-reference/cdp-reference-phase4.spec.ts:483:1 › A01 A06 A07 dark input styles match native and the long field error keeps full words at 200 percent
+[169/200] [chromium] › e2e/cdp-reference/cdp-reference-review-fixes.spec.ts:37:1 › P1-01 preserves both committed slider values across preset navigation
+[170/200] [chromium] › e2e/cdp-reference/cdp-reference-review-fixes.spec.ts:68:1 › P1-02 isolates the create business dialog and restores the originating control
+[171/200] [chromium] › e2e/cdp-reference/cdp-reference-review-fixes.spec.ts:102:1 › P1-02 and P1-05 contain member confirmation, identify each member, and return focus
+[172/200] [chromium] › e2e/cdp-reference/cdp-reference-review-fixes.spec.ts:133:1 › P1-03 and P2-03 keep Sheet actions visible and identify the two save boundaries
+[173/200] [chromium] › e2e/cdp-reference/cdp-reference-review-fixes.spec.ts:171:1 › P1-04 and P2-04 lock a submitted wheel value and keep sibling entry usable
+[174/200] [chromium] › e2e/cdp-reference/cdp-reference-review-fixes.spec.ts:201:1 › P2-01 and P2-02 keep the failed input reachable and connect labels to editing
+[175/200] [chromium] › e2e/cdp-reference/cdp-reference-review-fixes.spec.ts:237:1 › P2-05 uses native radio geometry and saves false only from the form action
+[176/200] [chromium] › e2e/cdp-reference/cdp-reference-review-fixes.spec.ts:266:1 › P2-02/P2-04 show readable field captions and picker title at 320px with enlarged dark text
+[177/200] [chromium] › e2e/cdp-reference/cdp-reference-samples.spec.ts:19:1 › R01 card adjacency, copy by title, value and icon, empty value and revoked permission
+[178/200] [chromium] › e2e/cdp-reference/cdp-reference-samples.spec.ts:53:1 › R02 canonical nickname validates drafts and retries in the native FormItem
+[179/200] [chromium] › e2e/cdp-reference/cdp-reference-samples.spec.ts:131:1 › R03 horizontal input, retained long value and caret, clear, numeric zero and private password
+[180/200] [chromium] › e2e/cdp-reference/cdp-reference-samples.spec.ts:179:1 › R04 full width, native safety inset, drag ends, cancellation, endpoints and form draft
+[181/200] [chromium] › e2e/cdp-reference/cdp-reference-samples.spec.ts:270:1 › R05 create, field rejection, busy and duplicate click, business detail, retry and navigation
+[182/200] [chromium] › e2e/cdp-reference/cdp-reference-samples.spec.ts:338:1 › R05 browser Back closes Picker before showing dirty-page confirmation
+[183/200] [chromium] › e2e/cdp-reference/cdp-reference-samples.spec.ts:360:1 › R06 canonical textarea preserves both Widget and Form draft boundaries
+[184/200] [chromium] › e2e/cdp-reference/cdp-reference-samples.spec.ts:430:1 › R07 six groups and ten rows, real pending requests, description clicks and independent rollback
+[185/200] [chromium] › e2e/cdp-reference/cdp-reference-samples.spec.ts:458:1 › R08 ActionSheet selection and Picker confirmation write at different boundaries
+[186/200] [chromium] › e2e/cdp-reference/cdp-reference-samples.spec.ts:501:1 › R09 square whole-row checkbox, searchable multiple and circular single selection
+[187/200] [chromium] › e2e/cdp-reference/cdp-reference-samples.spec.ts:540:1 › R10 member swipe, one open row, keyboard, danger confirmation and revoke permissions
+[188/200] [chromium] › e2e/cdp-reference/cdp-reference-samples.spec.ts:615:1 › R02 canonical editor aborts pending work on route change
+[189/200] [chromium] › e2e/cdp-reference/cdp-reference-samples.spec.ts:632:1 › R04 and R10 vertical touch scroll closes gestures without a write
+[190/200] [chromium] › e2e/cdp-reference/cdp-reference-samples.spec.ts:666:1 › R04 touch reaches both single and range endpoints on the native track
+[191/200] [chromium] › e2e/cdp-reference/cdp-review-round-3-matrix.spec.ts:19:1 › R3-Matrix list-group emptiness, hidden-group recovery, concurrent loading and retry
+[192/200] [chromium] › e2e/cdp-reference/cdp-review-round-3-matrix.spec.ts:63:1 › R3-Matrix color mode cancellation, write failure, exact retry and opaque configuration
+[193/200] [chromium] › e2e/cdp-reference/cdp-review-round-3-matrix.spec.ts:97:1 › R3-Matrix touch and keyboard change the Form Sheet snap without writing
+[194/200] [chromium] › e2e/cdp-settings.spec.ts:12:1 › keeps Home avatar, account fields, nickname writes and confirmed sign-out
+[195/200] [chromium] › e2e/cdp-settings.spec.ts:37:1 › replaces the history entry between Home tabs and keeps their headers free of back arrows
+[196/200] [chromium] › e2e/cdp-settings.spec.ts:52:1 › only saves language after Picker confirmation and preserves a theme from ActionSheet
+[197/200] [chromium] › e2e/cdp-settings.spec.ts:73:1 › keeps privacy toggles, About licensing links, unknown category and debug entry
+[198/200] [chromium] › e2e/cdp-settings.spec.ts:96:1 › reaches the complete ordinary settings inventory through the named routes
+[199/200] [chromium] › e2e/cdp-settings.spec.ts:119:1 › changes the notification sound binding independently of notification delivery
+[200/200] [chromium] › e2e/cdp-settings.spec.ts:136:1 › blocks direct access to settings and Playground after sign-out
+  200 passed (3.0m)

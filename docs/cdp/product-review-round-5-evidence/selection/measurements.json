@@ -1,0 +1,86 @@
+{
+  "test": "R5-02 selection Card keeps its divider only before a visible sibling after filtering",
+  "multiple": [
+    {
+      "painted": true,
+      "display": "block",
+      "bottomColor": "rgb(232, 232, 232)",
+      "border": "1px",
+      "background": "rgba(0, 0, 0, 0)",
+      "left": "16px",
+      "height": 82,
+      "top": 120,
+      "bottom": 202
+    },
+    {
+      "painted": true,
+      "display": "block",
+      "bottomColor": "rgb(232, 232, 232)",
+      "border": "1px",
+      "background": "rgba(0, 0, 0, 0)",
+      "left": "16px",
+      "height": 82,
+      "top": 202,
+      "bottom": 284
+    },
+    {
+      "painted": false,
+      "display": "none",
+      "bottomColor": "rgb(232, 232, 232)",
+      "border": "1px",
+      "background": "rgba(0, 0, 0, 0)",
+      "left": "16px",
+      "height": 82,
+      "top": 284,
+      "bottom": 366
+    }
+  ],
+  "filtered": [
+    {
+      "painted": false,
+      "display": "none",
+      "bottomColor": "rgb(232, 232, 232)",
+      "border": "1px",
+      "background": "rgba(0, 0, 0, 0)",
+      "left": "16px",
+      "height": 82,
+      "top": 120,
+      "bottom": 202
+    }
+  ],
+  "restored": [
+    {
+      "painted": true,
+      "display": "block",
+      "bottomColor": "rgb(232, 232, 232)",
+      "border": "1px",
+      "background": "rgba(0, 0, 0, 0)",
+      "left": "16px",
+      "height": 82,
+      "top": 120,
+      "bottom": 202
+    },
+    {
+      "painted": true,
+      "display": "block",
+      "bottomColor": "rgb(232, 232, 232)",
+      "border": "1px",
+      "background": "rgba(0, 0, 0, 0)",
+      "left": "16px",
+      "height": 82,
+      "top": 202,
+      "bottom": 284
+    },
+    {
+      "painted": false,
+      "display": "none",
+      "bottomColor": "rgb(232, 232, 232)",
+      "border": "1px",
+      "background": "rgba(0, 0, 0, 0)",
+      "left": "16px",
+      "height": 82,
+      "top": 284,
+      "bottom": 366
+    }
+  ]
+}

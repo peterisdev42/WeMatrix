@@ -1,0 +1,16 @@
+> wematrix@0.0.0 test:e2e
+> playwright test e2e/vue.spec.ts --project=chromium --workers=2 --reporter=line --output=/tmp/wematrix-r5-app-browser --grep slides detail pages|animates the settings Action Sheet|restores settings scroll
+
+[WebServer] (node:62291) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 3 tests using 1 worker
+
+(node:62300) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/3] [chromium] › e2e/vue.spec.ts:710:1 › animates the settings Action Sheet when opening, cancelling and selecting
+[2/3] [chromium] › e2e/vue.spec.ts:976:1 › slides detail pages in opposite directions and switches tabs instantly
+[3/3] [chromium] › e2e/vue.spec.ts:1452:1 › restores settings scroll on browser back and forward
+  3 passed (8.0s)

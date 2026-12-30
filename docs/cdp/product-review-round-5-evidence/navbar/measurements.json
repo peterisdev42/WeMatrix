@@ -1,0 +1,330 @@
+{
+  "test": "R5-04 configures and runs the one live Navbar without changing its navigation entry",
+  "rootOffset": 484,
+  "restored": 484,
+  "current": {
+    "url": "http://127.0.0.1:5194/setting/debug/widgets?section=navbar",
+    "length": 4,
+    "entry": "lk5swou7rxa-2",
+    "position": 3,
+    "scroll": 0,
+    "page": "cdp-playground-navbar"
+  },
+  "observations": [
+    {
+      "step": "Text action",
+      "state": {
+        "url": "http://127.0.0.1:5194/setting/debug/widgets?section=navbar",
+        "length": 4,
+        "entry": "lk5swou7rxa-2",
+        "position": 3,
+        "scroll": 0,
+        "page": "cdp-playground-navbar"
+      },
+      "actionCount": 0
+    },
+    {
+      "step": "ok",
+      "state": {
+        "url": "http://127.0.0.1:5194/setting/debug/widgets?section=navbar",
+        "length": 4,
+        "entry": "lk5swou7rxa-2",
+        "position": 3,
+        "scroll": 0,
+        "page": "cdp-playground-navbar"
+      },
+      "actionCount": 1
+    },
+    {
+      "step": "Icon action",
+      "state": {
+        "url": "http://127.0.0.1:5194/setting/debug/widgets?section=navbar",
+        "length": 4,
+        "entry": "lk5swou7rxa-2",
+        "position": 3,
+        "scroll": 0,
+        "page": "cdp-playground-navbar"
+      },
+      "actionCount": 1
+    },
+    {
+      "step": "ok",
+      "state": {
+        "url": "http://127.0.0.1:5194/setting/debug/widgets?section=navbar",
+        "length": 4,
+        "entry": "lk5swou7rxa-2",
+        "position": 3,
+        "scroll": 0,
+        "page": "cdp-playground-navbar"
+      },
+      "actionCount": 2
+    },
+    {
+      "step": "Disabled",
+      "state": {
+        "url": "http://127.0.0.1:5194/setting/debug/widgets?section=navbar",
+        "length": 4,
+        "entry": "lk5swou7rxa-2",
+        "position": 3,
+        "scroll": 0,
+        "page": "cdp-playground-navbar"
+      },
+      "actionCount": 2
+    },
+    {
+      "step": "Pending",
+      "state": {
+        "url": "http://127.0.0.1:5194/setting/debug/widgets?section=navbar",
+        "length": 4,
+        "entry": "lk5swou7rxa-2",
+        "position": 3,
+        "scroll": 0,
+        "page": "cdp-playground-navbar"
+      },
+      "actionCount": 2
+    },
+    {
+      "step": "ok",
+      "state": {
+        "url": "http://127.0.0.1:5194/setting/debug/widgets?section=navbar",
+        "length": 4,
+        "entry": "lk5swou7rxa-2",
+        "position": 3,
+        "scroll": 0,
+        "page": "cdp-playground-navbar"
+      },
+      "actionCount": 3
+    },
+    {
+      "step": "Pending failure",
+      "state": {
+        "url": "http://127.0.0.1:5194/setting/debug/widgets?section=navbar",
+        "length": 4,
+        "entry": "lk5swou7rxa-2",
+        "position": 3,
+        "scroll": 0,
+        "page": "cdp-playground-navbar"
+      },
+      "actionCount": 3
+    },
+    {
+      "step": "network",
+      "state": {
+        "url": "http://127.0.0.1:5194/setting/debug/widgets?section=navbar",
+        "length": 4,
+        "entry": "lk5swou7rxa-2",
+        "position": 3,
+        "scroll": 0,
+        "page": "cdp-playground-navbar"
+      },
+      "actionCount": 4
+    },
+    {
+      "step": "ok",
+      "state": {
+        "url": "http://127.0.0.1:5194/setting/debug/widgets?section=navbar",
+        "length": 4,
+        "entry": "lk5swou7rxa-2",
+        "position": 3,
+        "scroll": 0,
+        "page": "cdp-playground-navbar"
+      },
+      "actionCount": 5
+    },
+    {
+      "step": "reset during pending",
+      "state": {
+        "url": "http://127.0.0.1:5194/setting/debug/widgets?section=navbar",
+        "length": 4,
+        "entry": "lk5swou7rxa-2",
+        "position": 3,
+        "scroll": 0,
+        "page": "cdp-playground-navbar"
+      },
+      "actionCount": 6
+    },
+    {
+      "step": "Overflow title",
+      "state": {
+        "url": "http://127.0.0.1:5194/setting/debug/widgets?section=navbar",
+        "length": 4,
+        "entry": "lk5swou7rxa-2",
+        "position": 3,
+        "scroll": 0,
+        "page": "cdp-playground-navbar"
+      },
+      "actionCount": 6
+    },
+    {
+      "step": "title edited",
+      "state": {
+        "url": "http://127.0.0.1:5194/setting/debug/widgets?section=navbar",
+        "length": 4,
+        "entry": "lk5swou7rxa-2",
+        "position": 3,
+        "scroll": 0,
+        "page": "cdp-playground-navbar"
+      },
+      "actionCount": 6
+    }
+  ],
+  "sizing": [
+    {
+      "width": 320,
+      "title": {
+        "x": 76,
+        "y": -2,
+        "width": 168,
+        "height": 52
+      },
+      "back": {
+        "x": 12,
+        "y": 2,
+        "width": 44,
+        "height": 44
+      },
+      "action": {
+        "x": 244.703125,
+        "y": 2,
+        "width": 63.296875,
+        "height": 44
+      }
+    },
+    {
+      "width": 390,
+      "title": {
+        "x": 88,
+        "y": -2,
+        "width": 214,
+        "height": 52
+      },
+      "back": {
+        "x": 12,
+        "y": 2,
+        "width": 44,
+        "height": 44
+      },
+      "action": {
+        "x": 302.46875,
+        "y": 2,
+        "width": 75.53125,
+        "height": 44
+      }
+    },
+    {
+      "width": 430,
+      "title": {
+        "x": 88,
+        "y": -2,
+        "width": 254,
+        "height": 52
+      },
+      "back": {
+        "x": 12,
+        "y": 2,
+        "width": 44,
+        "height": 44
+      },
+      "action": {
+        "x": 342.46875,
+        "y": 2,
+        "width": 75.53125,
+        "height": 44
+      }
+    }
+  ],
+  "events": [
+    {
+      "event": "request",
+      "id": 1,
+      "action": "navbar.run",
+      "value": "text-action",
+      "focus": "Run"
+    },
+    {
+      "event": "ok",
+      "id": 1,
+      "action": "navbar.run",
+      "focus": "Run"
+    },
+    {
+      "event": "request",
+      "id": 2,
+      "action": "navbar.run",
+      "value": "icon-action",
+      "focus": "Example icon action"
+    },
+    {
+      "event": "ok",
+      "id": 2,
+      "action": "navbar.run",
+      "focus": "Example icon action"
+    },
+    {
+      "event": "request",
+      "id": 3,
+      "action": "navbar.run",
+      "value": "pending",
+      "focus": "Run"
+    },
+    {
+      "event": "ok",
+      "id": 3,
+      "action": "navbar.run",
+      "focus": "Run"
+    },
+    {
+      "event": "request",
+      "id": 4,
+      "action": "navbar.run",
+      "value": "pending-failure",
+      "focus": "Run"
+    },
+    {
+      "event": "network",
+      "id": 4,
+      "action": "navbar.run",
+      "focus": "Run"
+    },
+    {
+      "event": "request",
+      "id": 5,
+      "action": "navbar.run",
+      "value": "pending-failure",
+      "focus": "Run"
+    },
+    {
+      "event": "ok",
+      "id": 5,
+      "action": "navbar.run",
+      "focus": "Run"
+    },
+    {
+      "event": "request",
+      "id": 6,
+      "action": "navbar.run",
+      "value": "pending-failure",
+      "focus": "Run"
+    },
+    {
+      "event": "aborted",
+      "id": 6,
+      "action": "navbar.run",
+      "focus": "Restore defaults"
+    },
+    {
+      "event": "request",
+      "id": 7,
+      "action": "navbar.run",
+      "value": "overflow-title",
+      "focus": "Run"
+    },
+    {
+      "event": "aborted",
+      "id": 7,
+      "action": "navbar.run",
+      "focus": "Back"
+    }
+  ],
+  "browserBack": "http://127.0.0.1:5194/setting/debug/widgets"
+}

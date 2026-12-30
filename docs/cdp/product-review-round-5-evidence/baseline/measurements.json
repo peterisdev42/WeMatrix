@@ -1,0 +1,945 @@
+{
+  "closed": [
+    {
+      "id": "information",
+      "y": 64,
+      "height": 56,
+      "borders": [
+        {
+          "class": "t-cell-group t-cell-group--card",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-collapse-panel t-collapse-panel--bottom",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-cell t-collapse-panel__title t-collapse-panel__header t-collapse-panel__header--bottom",
+          "after": [
+            "block",
+            "\"\"",
+            "1px",
+            "rgb(57, 57, 57)",
+            "0px",
+            "0px"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "text-editors",
+      "y": 136,
+      "height": 56,
+      "borders": [
+        {
+          "class": "t-cell-group t-cell-group--card",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-collapse-panel t-collapse-panel--bottom",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-cell t-collapse-panel__title t-collapse-panel__header t-collapse-panel__header--bottom",
+          "after": [
+            "block",
+            "\"\"",
+            "1px",
+            "rgb(57, 57, 57)",
+            "0px",
+            "0px"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "direct-controls",
+      "y": 208,
+      "height": 56,
+      "borders": [
+        {
+          "class": "t-cell-group t-cell-group--card",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-collapse-panel t-collapse-panel--bottom",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-cell t-collapse-panel__title t-collapse-panel__header t-collapse-panel__header--bottom",
+          "after": [
+            "block",
+            "\"\"",
+            "1px",
+            "rgb(57, 57, 57)",
+            "0px",
+            "0px"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selectors",
+      "y": 280,
+      "height": 56,
+      "borders": [
+        {
+          "class": "t-cell-group t-cell-group--card",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-collapse-panel t-collapse-panel--bottom",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-cell t-collapse-panel__title t-collapse-panel__header t-collapse-panel__header--bottom",
+          "after": [
+            "block",
+            "\"\"",
+            "1px",
+            "rgb(57, 57, 57)",
+            "0px",
+            "0px"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "date-time",
+      "y": 352,
+      "height": 56,
+      "borders": [
+        {
+          "class": "t-cell-group t-cell-group--card",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-collapse-panel t-collapse-panel--bottom",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-cell t-collapse-panel__title t-collapse-panel__header t-collapse-panel__header--bottom",
+          "after": [
+            "block",
+            "\"\"",
+            "1px",
+            "rgb(57, 57, 57)",
+            "0px",
+            "0px"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "file-media",
+      "y": 424,
+      "height": 56,
+      "borders": [
+        {
+          "class": "t-cell-group t-cell-group--card",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-collapse-panel t-collapse-panel--bottom",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-cell t-collapse-panel__title t-collapse-panel__header t-collapse-panel__header--bottom",
+          "after": [
+            "block",
+            "\"\"",
+            "1px",
+            "rgb(57, 57, 57)",
+            "0px",
+            "0px"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "navigation-actions",
+      "y": 496,
+      "height": 56,
+      "borders": [
+        {
+          "class": "t-cell-group t-cell-group--card",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-collapse-panel t-collapse-panel--bottom",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-cell t-collapse-panel__title t-collapse-panel__header t-collapse-panel__header--bottom",
+          "after": [
+            "block",
+            "\"\"",
+            "1px",
+            "rgb(57, 57, 57)",
+            "0px",
+            "0px"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swipe",
+      "y": 568,
+      "height": 56,
+      "borders": [
+        {
+          "class": "t-cell-group t-cell-group--card",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-collapse-panel t-collapse-panel--bottom",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-cell t-collapse-panel__title t-collapse-panel__header t-collapse-panel__header--bottom",
+          "after": [
+            "block",
+            "\"\"",
+            "1px",
+            "rgb(57, 57, 57)",
+            "0px",
+            "0px"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forms",
+      "y": 640,
+      "height": 56,
+      "borders": [
+        {
+          "class": "t-cell-group t-cell-group--card",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-collapse-panel t-collapse-panel--bottom",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-cell t-collapse-panel__title t-collapse-panel__header t-collapse-panel__header--bottom",
+          "after": [
+            "block",
+            "\"\"",
+            "1px",
+            "rgb(57, 57, 57)",
+            "0px",
+            "0px"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shared",
+      "y": 712,
+      "height": 56,
+      "borders": [
+        {
+          "class": "t-cell-group t-cell-group--card",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-collapse-panel t-collapse-panel--bottom",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-cell t-collapse-panel__title t-collapse-panel__header t-collapse-panel__header--bottom",
+          "after": [
+            "block",
+            "\"\"",
+            "1px",
+            "rgb(57, 57, 57)",
+            "0px",
+            "0px"
+          ]
+        }
+      ]
+    }
+  ],
+  "open": [
+    {
+      "id": "information",
+      "y": 64,
+      "height": 56,
+      "borders": [
+        {
+          "class": "t-cell-group t-cell-group--card",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-collapse-panel t-collapse-panel--bottom",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-cell t-collapse-panel__title t-collapse-panel__header t-collapse-panel__header--bottom",
+          "after": [
+            "block",
+            "\"\"",
+            "1px",
+            "rgb(57, 57, 57)",
+            "0px",
+            "0px"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "text-editors",
+      "y": 136,
+      "height": 56,
+      "borders": [
+        {
+          "class": "t-cell-group t-cell-group--card",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-collapse-panel t-collapse-panel--bottom",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-cell t-collapse-panel__title t-collapse-panel__header t-collapse-panel__header--bottom",
+          "after": [
+            "block",
+            "\"\"",
+            "1px",
+            "rgb(57, 57, 57)",
+            "0px",
+            "0px"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "direct-controls",
+      "y": 208,
+      "height": 56,
+      "borders": [
+        {
+          "class": "t-cell-group t-cell-group--card",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-collapse-panel t-collapse-panel--bottom",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-cell t-collapse-panel__title t-collapse-panel__header t-collapse-panel__header--bottom",
+          "after": [
+            "block",
+            "\"\"",
+            "1px",
+            "rgb(57, 57, 57)",
+            "0px",
+            "0px"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selectors",
+      "y": 280,
+      "height": 56,
+      "borders": [
+        {
+          "class": "t-cell-group t-cell-group--card",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-collapse-panel t-collapse-panel--bottom",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-cell t-collapse-panel__title t-collapse-panel__header t-collapse-panel__header--bottom",
+          "after": [
+            "block",
+            "\"\"",
+            "1px",
+            "rgb(57, 57, 57)",
+            "0px",
+            "0px"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "date-time",
+      "y": 352,
+      "height": 56,
+      "borders": [
+        {
+          "class": "t-cell-group t-cell-group--card",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-collapse-panel t-collapse-panel--bottom",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-cell t-collapse-panel__title t-collapse-panel__header t-collapse-panel__header--bottom",
+          "after": [
+            "block",
+            "\"\"",
+            "1px",
+            "rgb(57, 57, 57)",
+            "0px",
+            "0px"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "file-media",
+      "y": 424,
+      "height": 56,
+      "borders": [
+        {
+          "class": "t-cell-group t-cell-group--card",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-collapse-panel t-collapse-panel--bottom",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-cell t-collapse-panel__title t-collapse-panel__header t-collapse-panel__header--bottom",
+          "after": [
+            "block",
+            "\"\"",
+            "1px",
+            "rgb(57, 57, 57)",
+            "0px",
+            "0px"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "navigation-actions",
+      "y": 496,
+      "height": 56,
+      "borders": [
+        {
+          "class": "t-cell-group t-cell-group--card",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-collapse-panel t-collapse-panel--bottom",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-cell t-collapse-panel__title t-collapse-panel__header t-collapse-panel__header--bottom",
+          "after": [
+            "block",
+            "\"\"",
+            "1px",
+            "rgb(57, 57, 57)",
+            "0px",
+            "0px"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swipe",
+      "y": 568,
+      "height": 56,
+      "borders": [
+        {
+          "class": "t-cell-group t-cell-group--card",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-collapse-panel t-collapse-panel--bottom",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-cell t-collapse-panel__title t-collapse-panel__header t-collapse-panel__header--bottom",
+          "after": [
+            "block",
+            "\"\"",
+            "1px",
+            "rgb(57, 57, 57)",
+            "0px",
+            "0px"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forms",
+      "y": 640,
+      "height": 56,
+      "borders": [
+        {
+          "class": "t-cell-group t-cell-group--card",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-collapse-panel t-collapse-panel--bottom",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-cell t-collapse-panel__title t-collapse-panel__header t-collapse-panel__header--bottom",
+          "after": [
+            "block",
+            "\"\"",
+            "1px",
+            "rgb(57, 57, 57)",
+            "0px",
+            "0px"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shared",
+      "y": 712,
+      "height": 56,
+      "borders": [
+        {
+          "class": "t-cell-group t-cell-group--card",
+          "after": [
+            "inline",
+            "none",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "auto"
+          ]
+        },
+        {
+          "class": "t-collapse-panel t-collapse-panel--bottom t-collapse-panel--expanded",
+          "after": [
+            "block",
+            "\"\"",
+            "0px",
+            "rgba(255, 255, 255, 0.9)",
+            "0px",
+            "0px"
+          ]
+        },
+        {
+          "class": "t-cell t-collapse-panel__title t-collapse-panel__header t-collapse-panel__header--bottom t-collapse-panel__header--expanded",
+          "after": [
+            "block",
+            "\"\"",
+            "1px",
+            "rgb(57, 57, 57)",
+            "0px",
+            "0px"
+          ]
+        },
+        {
+          "class": "t-cell t-cell--borderless cdp-cell cdp-cell--arrow",
+          "after": [
+            "block",
+            "\" \"",
+            "1px",
+            "rgb(57, 57, 57)",
+            "0px",
+            "0px"
+          ]
+        },
+        {
+          "class": "t-cell t-cell--borderless cdp-cell cdp-cell--arrow",
+          "after": [
+            "block",
+            "\" \"",
+            "1px",
+            "rgb(57, 57, 57)",
+            "0px",
+            "0px"
+          ]
+        },
+        {
+          "class": "t-cell t-cell--borderless cdp-cell cdp-cell--arrow",
+          "after": [
+            "block",
+            "\" \"",
+            "1px",
+            "rgb(57, 57, 57)",
+            "0px",
+            "0px"
+          ]
+        },
+        {
+          "class": "t-cell t-cell--borderless cdp-cell cdp-cell--arrow",
+          "after": [
+            "block",
+            "\" \"",
+            "1px",
+            "rgb(57, 57, 57)",
+            "0px",
+            "0px"
+          ]
+        },
+        {
+          "class": "t-cell t-cell--borderless cdp-cell cdp-cell--arrow",
+          "after": [
+            "block",
+            "\" \"",
+            "1px",
+            "rgb(57, 57, 57)",
+            "0px",
+            "0px"
+          ]
+        },
+        {
+          "class": "t-cell t-cell--borderless cdp-cell cdp-cell--arrow",
+          "after": [
+            "block",
+            "\" \"",
+            "1px",
+            "rgb(57, 57, 57)",
+            "0px",
+            "0px"
+          ]
+        },
+        {
+          "class": "t-cell t-cell--borderless cdp-cell cdp-cell--arrow",
+          "after": [
+            "block",
+            "\" \"",
+            "1px",
+            "rgb(57, 57, 57)",
+            "0px",
+            "0px"
+          ]
+        },
+        {
+          "class": "t-cell t-cell--borderless cdp-cell cdp-cell--arrow",
+          "after": [
+            "none",
+            "\" \"",
+            "1px",
+            "rgb(57, 57, 57)",
+            "0px",
+            "0px"
+          ]
+        }
+      ]
+    }
+  ],
+  "entries": [
+    "Navbar",
+    "List",
+    "Cell Layout",
+    "Focus & Keyboard",
+    "Theme & Locale",
+    "Skeleton Layout",
+    "Editing & Binding",
+    "Operation Feedback"
+  ],
+  "initial": {
+    "url": "http://127.0.0.1:5176/setting/debug/widgets?section=navbar",
+    "history": 4
+  },
+  "nav": [
+    {
+      "id": "default",
+      "url": "http://127.0.0.1:5176/setting/debug/widgets?section=navbar&scenario=default",
+      "history": 5
+    },
+    {
+      "id": "text-action",
+      "url": "http://127.0.0.1:5176/setting/debug/widgets?section=navbar&scenario=text-action",
+      "history": 5
+    },
+    {
+      "id": "icon-action",
+      "url": "http://127.0.0.1:5176/setting/debug/widgets?section=navbar&scenario=icon-action",
+      "history": 5
+    },
+    {
+      "id": "disabled",
+      "url": "http://127.0.0.1:5176/setting/debug/widgets?section=navbar&scenario=disabled",
+      "history": 5
+    },
+    {
+      "id": "pending",
+      "url": "http://127.0.0.1:5176/setting/debug/widgets?section=navbar&scenario=pending",
+      "history": 5
+    },
+    {
+      "id": "pending-failure",
+      "url": "http://127.0.0.1:5176/setting/debug/widgets?section=navbar&scenario=pending-failure",
+      "history": 5
+    },
+    {
+      "id": "overflow-title",
+      "url": "http://127.0.0.1:5176/setting/debug/widgets?section=navbar&scenario=overflow-title",
+      "history": 5
+    }
+  ]
+}

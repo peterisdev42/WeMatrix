@@ -1,0 +1,229 @@
+{
+  "test": "R5-01 and R5-04 former addresses replace into their canonical destination once",
+  "observations": [
+    {
+      "section": "shared",
+      "id": "operation-feedback",
+      "canonical": "?section=control&control=navigation",
+      "replacements": [
+        "?section=control&control=navigation"
+      ]
+    },
+    {
+      "section": "runtime",
+      "id": "error",
+      "canonical": "?section=control&control=navigation",
+      "replacements": [
+        "?section=control&control=navigation"
+      ]
+    },
+    {
+      "section": "shared",
+      "id": "editing-binding",
+      "canonical": "?section=control&control=text",
+      "replacements": [
+        "?section=control&control=text"
+      ]
+    },
+    {
+      "section": "runtime",
+      "id": "binding",
+      "canonical": "?section=control&control=text",
+      "replacements": [
+        "?section=control&control=text"
+      ]
+    },
+    {
+      "section": "runtime",
+      "id": "commit",
+      "canonical": "?section=control&control=text",
+      "replacements": [
+        "?section=control&control=text"
+      ]
+    },
+    {
+      "section": "runtime",
+      "id": "cancel",
+      "canonical": "?section=control&control=text",
+      "replacements": [
+        "?section=control&control=text"
+      ]
+    },
+    {
+      "section": "runtime",
+      "id": "disabled",
+      "canonical": "?section=control&control=text",
+      "replacements": [
+        "?section=control&control=text"
+      ]
+    },
+    {
+      "section": "runtime",
+      "id": "readonly",
+      "canonical": "?section=control&control=text",
+      "replacements": [
+        "?section=control&control=text"
+      ]
+    },
+    {
+      "section": "shared",
+      "id": "theme-locale",
+      "canonical": "",
+      "replacements": [
+        ""
+      ]
+    },
+    {
+      "section": "runtime",
+      "id": "locale",
+      "canonical": "",
+      "replacements": [
+        ""
+      ]
+    },
+    {
+      "section": "shared",
+      "id": "accessibility",
+      "canonical": "?section=control&control=swipe-navigation",
+      "replacements": [
+        "?section=control&control=swipe-navigation"
+      ]
+    },
+    {
+      "section": "runtime",
+      "id": "keyboard",
+      "canonical": "?section=control&control=swipe-navigation",
+      "replacements": [
+        "?section=control&control=swipe-navigation"
+      ]
+    },
+    {
+      "section": "runtime",
+      "id": "swipe-gesture",
+      "canonical": "?section=control&control=swipe-navigation",
+      "replacements": [
+        "?section=control&control=swipe-navigation"
+      ]
+    },
+    {
+      "section": "shared",
+      "id": "cell-layout",
+      "canonical": "?section=control&control=readonly",
+      "replacements": [
+        "?section=control&control=readonly"
+      ]
+    },
+    {
+      "section": "runtime",
+      "id": "long-text",
+      "canonical": "?section=control&control=readonly",
+      "replacements": [
+        "?section=control&control=readonly"
+      ]
+    },
+    {
+      "section": "shared",
+      "id": "skeleton-layout",
+      "canonical": "?section=list&scenario=remote",
+      "replacements": [
+        "?section=list&scenario=remote"
+      ]
+    },
+    {
+      "section": "runtime",
+      "id": "skeleton-layout",
+      "canonical": "?section=list&scenario=remote",
+      "replacements": [
+        "?section=list&scenario=remote"
+      ]
+    },
+    {
+      "section": "list",
+      "id": "skeleton",
+      "canonical": "?section=list&scenario=remote",
+      "replacements": [
+        "?section=list&scenario=remote"
+      ]
+    },
+    {
+      "section": "list",
+      "id": "loading",
+      "canonical": "?section=list&scenario=remote",
+      "replacements": [
+        "?section=list&scenario=remote"
+      ]
+    },
+    {
+      "section": "shared",
+      "id": "",
+      "canonical": "",
+      "replacements": [
+        ""
+      ]
+    },
+    {
+      "section": "navbar",
+      "id": "default",
+      "canonical": "?section=navbar",
+      "replacements": [
+        "?section=navbar"
+      ]
+    },
+    {
+      "section": "navbar",
+      "id": "text-action",
+      "canonical": "?section=navbar",
+      "replacements": [
+        "?section=navbar"
+      ]
+    },
+    {
+      "section": "navbar",
+      "id": "icon-action",
+      "canonical": "?section=navbar",
+      "replacements": [
+        "?section=navbar"
+      ]
+    },
+    {
+      "section": "navbar",
+      "id": "disabled",
+      "canonical": "?section=navbar",
+      "replacements": [
+        "?section=navbar"
+      ]
+    },
+    {
+      "section": "navbar",
+      "id": "pending",
+      "canonical": "?section=navbar",
+      "replacements": [
+        "?section=navbar"
+      ]
+    },
+    {
+      "section": "navbar",
+      "id": "pending-failure",
+      "canonical": "?section=navbar",
+      "replacements": [
+        "?section=navbar"
+      ]
+    },
+    {
+      "section": "navbar",
+      "id": "overflow-title",
+      "canonical": "?section=navbar",
+      "replacements": [
+        "?section=navbar"
+      ]
+    },
+    {
+      "section": "navbar",
+      "id": "invalid",
+      "canonical": "?section=navbar",
+      "replacements": [
+        "?section=navbar"
+      ]
+    }
+  ]
+}

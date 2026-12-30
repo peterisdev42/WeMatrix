@@ -1,0 +1,6 @@
+{
+  "test": "R5-03 mixed List loads one source while its siblings remain usable and failure retries in place",
+  "cardReused": true,
+  "navbarReused": true,
+  "retry": "initial-error → retry → loaded"
+}

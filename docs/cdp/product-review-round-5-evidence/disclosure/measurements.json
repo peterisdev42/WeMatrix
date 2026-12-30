@@ -1,0 +1,58 @@
+{
+  "test": "R5-02 a Disclosure keeps the divider between actual siblings and removes the last edge",
+  "first": {
+    "painted": true,
+    "display": "block",
+    "bottomColor": "rgb(232, 232, 232)",
+    "border": "1px",
+    "background": "rgba(0, 0, 0, 0)",
+    "left": "16px",
+    "height": 56,
+    "top": 109,
+    "bottom": 165
+  },
+  "closedMiddle": {
+    "painted": true,
+    "display": "block",
+    "bottomColor": "rgb(232, 232, 232)",
+    "border": "1px",
+    "background": "rgba(0, 0, 0, 0)",
+    "left": "16px",
+    "height": 104,
+    "top": 165,
+    "bottom": 269
+  },
+  "tail": {
+    "painted": false,
+    "display": "none",
+    "bottomColor": "rgb(232, 232, 232)",
+    "border": "1px",
+    "background": "rgba(0, 0, 0, 0)",
+    "left": "16px",
+    "height": 56,
+    "top": 269,
+    "bottom": 325
+  },
+  "openMiddle": {
+    "painted": true,
+    "display": "block",
+    "bottomColor": "rgba(0, 0, 0, 0.9)",
+    "border": "0px",
+    "background": "rgb(232, 232, 232)",
+    "left": "16px",
+    "height": 104,
+    "top": 165,
+    "bottom": 269
+  },
+  "standalone": {
+    "painted": true,
+    "display": "block",
+    "bottomColor": "rgb(232, 232, 232)",
+    "border": "1px",
+    "background": "rgba(0, 0, 0, 0)",
+    "left": "16px",
+    "height": 104,
+    "top": 370,
+    "bottom": 474
+  }
+}
