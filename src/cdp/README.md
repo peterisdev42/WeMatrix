@@ -62,6 +62,8 @@ An untitled remote block hides itself when locally empty. Set `empty: 'show'` to
 
 The old CDP Widget and FormField `kind: 'segmented'` are rejected by `assertPageConfig`. For a former business-value field, change its kind to `radio-group` while preserving its options, scalar initial value, permissions, validation and parent commit configuration. The retired Playground row and field bookmarks both replace to the page toolbar demonstration.
 
+The Playground's Shared Foundations group contains Navbar and List. Navbar configuration edits its sole current Navbar, using ordinary Text and ActionSheet Cells for the title and mode. Former per-mode bookmarks use one replace. Applicable remote samples use the same Skeleton and Card path as production data and offer an in-place sample reload. Dividers separate adjacent visible rows, including a Disclosure followed by another row.
+
 ## Verification
 
 - `npm run cdp:check` checks type contracts and module dependencies.

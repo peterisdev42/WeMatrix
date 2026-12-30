@@ -22,7 +22,12 @@ function back() {
     if (config !== false && !runtime.closeFormLayer()) void runtime.adapters.value.navigation.back(config?.fallback)
 }
 
-watch(() => props.config.right, cancel)
+watch([
+    () => props.config.right?.actionId,
+    () => props.config.right?.kind,
+    () => props.config.right?.kind === 'icon' ? props.config.right.icon : undefined,
+    () => resolveValue(props.config.right?.disabled ?? false),
+], cancel, { flush: 'sync' })
 
 const pendingRight = computed(() => {
     const right = props.config.right
@@ -45,7 +50,12 @@ async function action() {
     const form = runtime.forms.get(right.actionId)
     if (form) form.submit()
     else {
-        const outcome = await run((signal) => runtime.action(right.actionId, signal))
+        let actionSignal: AbortSignal | undefined
+        const outcome = await run((signal) => {
+            actionSignal = signal
+            return runtime.action(right.actionId, signal)
+        })
+        if (actionSignal?.aborted) return
         if (outcome?.ok) showToast(runtime.adapters.value.translate('cdp.actionDone'), 'success', 1400)
         else runtime.reportFailure(failure.value)
     }

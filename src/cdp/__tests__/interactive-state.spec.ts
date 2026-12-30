@@ -35,7 +35,7 @@ it.each(unavailableKinds)('marks $kind unavailable and prevents pointer and keyb
     const lifetime = new AbortController()
     const session = createStateSession(lifetime.signal, (text) => text)
     session.controlled.value = true
-    const config = playgroundPage('family', family.id, () => undefined, ref(0), ref('en'), { read: () => 'light' }, undefined, {
+    const config = playgroundPage('family', family.id, () => undefined, ref(0), undefined, {
         lifetime: lifetime.signal,
         shareCapability: { read: () => true },
         externalLink: { href: () => 'http://localhost', read: () => '' },
@@ -226,7 +226,7 @@ it.each([
 ] as const)('connects the %s primary demo to its actual deferred write and rejection path', async (kind, family) => {
     const lifetime = new AbortController()
     const session = createStateSession(lifetime.signal, (text) => text)
-    const config = playgroundPage('family', family, () => undefined, ref(0), ref('en'), { read: () => 'light' }, undefined, {
+    const config = playgroundPage('family', family, () => undefined, ref(0), undefined, {
         lifetime: lifetime.signal,
         shareCapability: { read: () => true },
         externalLink: { href: () => 'http://localhost', read: () => '' },
@@ -284,7 +284,7 @@ it.each(
     if (!family) throw new Error('Missing family for ' + kind)
     const signal = new AbortController()
     const session = createStateSession(signal.signal, (text) => text)
-    const config = playgroundPage('family', family.id, () => undefined, ref(0), ref('en'), { read: () => 'light' }, undefined, {
+    const config = playgroundPage('family', family.id, () => undefined, ref(0), undefined, {
         lifetime: signal.signal,
         shareCapability: { read: () => true },
         externalLink: { href: () => 'http://localhost', read: () => '' },
@@ -346,7 +346,7 @@ function verifyNativeLock(item: VueWrapper<{ $props: { field: FormFieldConfig } 
 }
 
 it.each(['fields-input', 'fields-direct', 'fields-selectors', 'fields-file'])('drives actual disabled and readonly props across native FormItems in %s', async (group) => {
-    const config = playgroundPage('form', group, () => undefined, ref(0), ref('en'), { read: () => 'light' })
+    const config = playgroundPage('form', group, () => undefined, ref(0))
     assertPageConfig(config)
     const modeBlock = config.blocks.find((block) => block.kind === 'group' && block.id === 'field-availability')
     const block = config.blocks.find((block) => block.kind === 'form')
@@ -385,7 +385,7 @@ it.each(['fields-input', 'fields-direct', 'fields-selectors', 'fields-file'])('l
     const lifetime = new AbortController()
     const session = createStateSession(lifetime.signal, (text) => text)
     session.controlled.value = true
-    const config = playgroundPage('form', group, () => undefined, ref(0), ref('en'), { read: () => 'light' }, undefined, {
+    const config = playgroundPage('form', group, () => undefined, ref(0), undefined, {
         lifetime: lifetime.signal,
         shareCapability: { read: () => true },
         externalLink: { href: () => 'http://localhost', read: () => '' },
@@ -438,7 +438,7 @@ it.each([
     const lifetime = new AbortController()
     const session = createStateSession(lifetime.signal, (text) => text)
     session.controlled.value = true
-    const config = playgroundPage(section, scenario, () => undefined, ref(0), ref('en'), { read: () => 'light' }, undefined, {
+    const config = playgroundPage(section, scenario, () => undefined, ref(0), undefined, {
         lifetime: lifetime.signal,
         shareCapability: { read: () => true },
         externalLink: { href: () => 'http://localhost', read: () => '' },
@@ -466,7 +466,7 @@ it.each([
 })
 
 it('keeps display content outside editing and async state controls', async () => {
-    const config = playgroundPage('family', 'read-only', () => undefined, ref(0), ref('en'), { read: () => 'light' })
+    const config = playgroundPage('family', 'read-only', () => undefined, ref(0))
     const wrapper = mount(CdpPage, { props: { config, adapters } })
     try {
         const cell = wrapper.get('[data-cdp-widget="cdp-readonly"] .t-cell')
@@ -483,7 +483,7 @@ it('keeps display content outside editing and async state controls', async () =>
 })
 
 it('updates a local Slider without creating a pending operation', async () => {
-    const config = playgroundPage('family', 'slider', () => undefined, ref(0), ref('en'), { read: () => 'light' })
+    const config = playgroundPage('family', 'slider', () => undefined, ref(0))
     const wrapper = mount(CdpPage, { props: { config, adapters } })
     try {
         await flushPromises()
@@ -532,7 +532,7 @@ it.each([
 ])('runs the live $kind command through waiting, rejection, retry and abort', async ({ kind, family, confirmation }) => {
     const lifetime = new AbortController()
     const session = createStateSession(lifetime.signal, (text) => text)
-    const config = playgroundPage('family', family, () => undefined, ref(0), ref('en'), { read: () => 'light' }, undefined, {
+    const config = playgroundPage('family', family, () => undefined, ref(0), undefined, {
         lifetime: lifetime.signal,
         shareCapability: { read: () => true },
         externalLink: { href: () => 'http://localhost', read: () => '' },

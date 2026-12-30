@@ -330,8 +330,15 @@ function cancel() {
 </script>
 
 <style scoped>
-/* TDesign hides its divider on the last Cell. Match that rule at the Widget boundary. */
-.cdp-widget:not(:last-child) :deep(.cdp-cell::after) {
+/* Native Cell sees the inside of a renderer (including hidden chooser inputs).
+ * Adjacent mounted Widget roots define the outer Card's row boundary. */
+.cdp-widget:has(+ .cdp-widget) > :deep(.cdp-collapse) {
+    --cdp-disclosure-end-divider: block;
+}
+.cdp-widget:has(+ .cdp-widget) :deep(.cdp-cell:not(.t-cell--borderless)::after) {
     display: block;
+}
+.cdp-widget:not(:has(+ .cdp-widget)) :deep(.cdp-cell::after) {
+    display: none;
 }
 </style>

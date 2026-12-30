@@ -140,17 +140,8 @@ export function legacyDirectoryGroup(section: string, id: string) {
     }
 }
 
-export const sharedPages = [
-    { id: 'cell-layout', title: 'Cell Layout' },
-    { id: 'accessibility', title: 'Focus & Keyboard' },
-    { id: 'theme-locale', title: 'Theme & Locale' },
-    { id: 'skeleton-layout', title: 'Skeleton Layout' },
-    { id: 'editing-binding', title: 'Editing & Binding' },
-    { id: 'operation-feedback', title: 'Operation Feedback' },
-] as const
-
-export const navbarModes = ['Default', 'Text action', 'Icon action', 'Disabled', 'Pending', 'Pending failure', 'Overflow title'] as const
-export const listModes = ['Search', 'Static', 'Grouped', 'Remote', 'Paginated', 'Manual pagination', 'Mixed', 'Multiple data sources', 'Skeleton', 'Empty', 'Initial error', 'Pagination error', 'Retry', 'Refresh'] as const
+export const sharedFoundations = ['Navbar', 'List'] as const
+export const listModes = ['Search', 'Static', 'Grouped', 'Remote', 'Paginated', 'Manual pagination', 'Mixed', 'Multiple data sources', 'Empty', 'Initial error', 'Pagination error', 'Retry', 'Refresh'] as const
 
 export const scenarioId = (title: string) => title.toLowerCase().replaceAll(' ', '-')
 
@@ -224,22 +215,22 @@ export function canonicalPlaygroundRoute(section: string, id: string, child?: { 
         case 'runtime':
             switch (id) {
                 case 'locale':
-                    return route('shared', 'theme-locale')
+                    return route()
                 case 'long-text':
-                    return route('shared', 'cell-layout')
+                    return route('control', 'readonly')
                 case 'swipe-gesture':
                 case 'keyboard':
-                    return route('shared', 'accessibility')
+                    return route('control', 'swipe-navigation')
                 case 'skeleton-layout':
-                    return route('shared', id)
+                    return route('list', 'remote')
                 case 'error':
-                    return route('shared', 'operation-feedback')
+                    return route('control', 'navigation')
                 case 'binding':
                 case 'commit':
                 case 'cancel':
                 case 'disabled':
                 case 'readonly':
-                    return route('shared', 'editing-binding')
+                    return route('control', 'text')
                 default:
                     return route()
             }
@@ -280,11 +271,18 @@ export function canonicalPlaygroundRoute(section: string, id: string, child?: { 
                     return route()
             }
         case 'shared':
-            return sharedPages.some(({ id: shared }) => shared === id) ? route(section, id) : route()
+            switch (id) {
+                case 'operation-feedback': return route('control', 'navigation')
+                case 'editing-binding': return route('control', 'text')
+                case 'accessibility': return route('control', 'swipe-navigation')
+                case 'cell-layout': return route('control', 'readonly')
+                case 'skeleton-layout': return route('list', 'remote')
+                default: return route()
+            }
         case 'navbar':
-            return route(section, navbarModes.some((title) => scenarioId(title) === id) ? id : '')
+            return route(section)
         case 'list':
-            return route(section, id === 'loading' ? 'skeleton' : listModes.some((title) => scenarioId(title) === id) ? id : '')
+            return route(section, id === 'loading' || id === 'skeleton' ? 'remote' : listModes.some((title) => scenarioId(title) === id) ? id : '')
         case 'actions':
             return route('control-actions', 'swipe-navigation')
         case 'navigation-result':
@@ -308,9 +306,8 @@ export function parentPlaygroundRoute(section: string, id: string): PlaygroundRo
             return route('control', id)
         case 'control-form':
             return id === 'swipe-form-page' ? route('control', id) : route()
-        case 'shared':
-            return route()
         case 'navbar':
+            return route()
         case 'list':
             return id ? route(section) : route()
         default:

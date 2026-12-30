@@ -12,7 +12,7 @@
 import { computed, provide, ref, shallowRef, useTemplateRef, watch, watchPostEffect, onUnmounted } from 'vue'
 import type { RouteLocationNormalizedLoaded } from 'vue-router'
 import { catalogExpansion, CdpPage, type PageAdapters, type PageConfig, type WidgetBinding, type WidgetConfig } from '@/cdp'
-import { locale, setLocale, t } from '@/i18n'
+import { locale, t } from '@/i18n'
 import { showToast } from '@/feedback'
 import { useNavigation } from '@/router/navigation'
 import { memberListPage } from './member-list'
@@ -22,7 +22,7 @@ import { canonicalPlaygroundRoute, directoryCategories, legacyDirectoryGroup, pa
 import { createStateSession } from './state-session'
 import { findWorkflow, workflowChildQuery } from './workflow-catalog'
 import './workflows/reference.css'
-import { readPreviewTheme, setPreviewTheme } from './theme-preview'
+import { createNavbarDemo, navbarMode } from './navbar-demo'
 
 const props = defineProps<{ route: RouteLocationNormalizedLoaded }>()
 const navigation = useNavigation()
@@ -64,10 +64,6 @@ function restoreCommitted(page: PageConfig) {
 const disabledCommand = ref(props.route.query.section === 'control-actions' && (props.route.query.disabledCommand === 'yes' || entry?.get(swipeStateKey) === true))
 
 const refresh = ref(0)
-const language = computed<'en' | 'zh'>({
-    get: () => (locale.value === 'en-US' ? 'en' : 'zh'),
-    set: (value) => setLocale(value === 'en' ? 'en-US' : 'zh-CN'),
-})
 function translatePlayground(text: string) {
     const key =
         'playground.' +
@@ -78,7 +74,6 @@ function translatePlayground(text: string) {
     if (locale.value === 'en-US') return text
     return t(key, text)
 }
-const previewTheme = ref(readPreviewTheme())
 const lifetime = shallowRef(new AbortController())
 const stateSession = computed(() => createStateSession(lifetime.value.signal, translatePlayground))
 onUnmounted(() => lifetime.value.abort())
@@ -106,6 +101,10 @@ function expand(id: string, open: boolean) {
 }
 const routeSection = computed(() => queryValue(props.route.query.section))
 const routeExample = computed(() => queryValue(props.route.query.control) || queryValue(props.route.query.scenario))
+const navbar = createNavbarDemo(navbarMode(routeSection.value === 'navbar' ? routeExample.value : undefined), translatePlayground)
+watch([routeSection, routeExample], ([section, example], [previousSection]) => {
+    if (section === 'navbar' && (example || previousSection !== section)) navbar.select(navbarMode(example))
+})
 const canonical = computed(() => canonicalPlaygroundRoute(routeSection.value, routeExample.value, { choose: queryValue(props.route.query.choose), edit: queryValue(props.route.query.edit) }))
 const workflow = computed(() => canonical.value.section === 'workflow' ? findWorkflow(canonical.value.scenario) : undefined)
 watch(
@@ -146,18 +145,9 @@ const config = computed(() =>
         example.value.scenario,
         reset,
         refresh,
-        language,
-        {
-            read: () => previewTheme.value,
-            write: (theme) => {
-                if (theme !== 'light' && theme !== 'dark') return { ok: false, error: translatePlayground('Unknown preview theme') }
-                setPreviewTheme(navigation.router, theme)
-                previewTheme.value = theme
-                return { ok: true }
-            },
-        },
         translatePlayground,
         {
+            navbar: navbar.config,
             lifetime: lifetime.value.signal,
             session: stateSession.value,
             disabledCommand: disabledCommand.value,

@@ -65,6 +65,10 @@ export const scenarioEditorCases = [
 export const scenarioActionTitle = 'blocks repeats for %s while pending, then reports failure and recovers'
 
 export const sharedFoundationProofs = {
-    'shared/theme-locale': 'shows localized long content without horizontal overflow on mobile or tablet',
-    'shared/skeleton-layout': 'matches six native Skeleton layouts to the loaded Cells without replacing the Navbar',
+    'control/readonly': 'shows localized long content without horizontal overflow on mobile or tablet',
+    'control/loading': 'matches six native Skeleton layouts to the loaded Cells without replacing the Navbar',
+    'control/navigation': 'displays real waiting, failed, and successful operations with a natural retry',
+    'control/text': 'keeps a failed production Dialog draft for retry and aborts a pending write on route change',
+    'control/swipe-navigation': 'uses native SwipeCell gesture and keyboard actions on a single control page',
+    navbar: 'updates Navbar in place and shows the pending spinner and result Toasts',
 } as const

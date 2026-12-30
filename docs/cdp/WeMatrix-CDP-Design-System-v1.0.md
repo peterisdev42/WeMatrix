@@ -4,7 +4,7 @@
 适用范围包括设置、调试、创建与管理页面、独立选择页及其弹层。本文记录六轮产品决策。参考实现、实机验证、截图基准和迁移属于后续工作。
 
 
-第四轮 [整改 SPEC](WeMatrix-CDP-Product-Review-Round-4-SPEC.md) 修订分段位置、列表读失败与空状态、行内密码布局。第三轮 [整改 SPEC](WeMatrix-CDP-Product-Review-Round-3-SPEC.md) 定义当前产品评审的工具区、弹层、错误和目录规则。第二轮 [整改 SPEC](WeMatrix-CDP-Product-Review-Round-2-SPEC.md) 细化本规范。页面级 Segmented 与 Search 直接放在 Navbar 和 Card List 之间。真实子页面使用 SPA push/back，替换与弹层无页面动画。重复演示合并到统一控件目录，旧书签原地重定向。Navbar 图标统一使用原生中性色 Button。多行 Cell 的 Arrow 与 Label 首行对齐。
+第五轮 [整改 SPEC](WeMatrix-CDP-Product-Review-Round-5-SPEC.md) 修订目录、Card 分隔线、首载占位和 Navbar 演示。第四轮 [整改 SPEC](WeMatrix-CDP-Product-Review-Round-4-SPEC.md) 修订分段位置、列表读失败与空状态、行内密码布局。第三轮 [整改 SPEC](WeMatrix-CDP-Product-Review-Round-3-SPEC.md) 定义当前产品评审的工具区、弹层、错误和目录规则。第二轮 [整改 SPEC](WeMatrix-CDP-Product-Review-Round-2-SPEC.md) 细化本规范。页面级 Segmented 与 Search 直接放在 Navbar 和 Card List 之间。真实子页面使用 SPA push/back，替换与弹层无页面动画。重复演示合并到统一控件目录，旧书签原地重定向。Navbar 图标统一使用原生中性色 Button。多行 Cell 的 Arrow 与 Label 首行对齐。
 
 编辑时使用 300ms 尾缘防抖校验，失焦及确认立即校验，旧错误持续到新的验证结果。正常密码字段默认可切换明文，打开时默认遮蔽，可明确禁止揭示。选择器无合法选项时禁止打开。可选的空值提示「请选择」，历史值失效提示「请重新选择」。ActionSheet 立即提交，面板内无选择标记。RadioGroup 和 CheckboxGroup 通过原生按钮确认。自由选色使用完整 ColorPicker，有限色值用带色块的 Radio。Calendar 默认允许切换月份。
 
@@ -29,6 +29,7 @@ D01–D47 是决策索引。D16 仅作废止记录。各节的测试步骤和冲
 | 只读与 SwipeCell | 浏览型行可有独立辅助命令。字段被锁定不会自动获得滑动能力 |
 | 返回与未保存修改 | 先处理顶层弹层，再处理选择页临时值，最后处理显式提交页面的脏草稿 |
 | Navbar 禁用 slot 与提交 Loading | 用原生 right 属性承载内部 Button，核对安装版本签名。仅一个提交事件源 |
+| 独立的横切演示 | 共享基础组件目录只含 Navbar、List。主题语言通过应用设置验证，焦点、布局、绑定和反馈归实际控件。Skeleton 归实际数据块的初载。 |
 | 旧版每例一个保存按钮 | 正常展示只保留该场景真实的提交入口。测试用的保存、重试注入和覆盖统计移出 Demo |
 
 对旧 UI Composition、Static Showcase、Card Cell Refactor、State Model 等 SPEC，冲突条款按上表和本文替换。保留仍有效的请求隔离、权限、数据安全、测试证据和分页规则。迁移阶段同步更新 AGENTS、README、类型、目录生成器及测试，历史条款标明替代关系。废弃实现可删除，必须保留仍有效的业务能力和回归断言。本文没有修改仓库。
@@ -42,7 +43,7 @@ D01–D47 是决策索引。D16 仅作废止记录。各节的测试步骤和冲
 | D03 | 允许逐种控件独立实现。共享数据适配、权限、校验、反馈和导航，不强求统一 DOM |
 | D04 | 内部 API 无向后兼容负担，可替换旧类型、渲染器和过时测试。迁移时列出消费者和功能去向 |
 | D05 | 本文 Cell 包括普通 Cell 和 SwipeCell 包裹同一内容 Cell |
-| D06 | 所有 Cell 归属原生 CellGroup，theme 固定为 card。弹层内的 Cell 在弹层内成组 |
+| D06 | 所有 Cell 归属原生 CellGroup，theme 固定为 card。弹层内的 Cell 在弹层内成组。分隔线位于相邻可见行之间，末行及独立闭合折叠项无内部底线 |
 | D07 | 全部业务行控件置于 Cell 内。框架导航、独立 Search、弹层操作栏、原生选择器自身内部结构不伪装为业务行 |
 | D08 | 配置不得传入样式、原始组件、HTML、渲染函数、slot 或任意原生属性包 |
 
@@ -196,7 +197,7 @@ CSS 只处理必要的 Flex、宽度、对齐、换行、组合间距和已复�
 
 ## 8. Playground 与后续交付
 
-入口保留 /setting/debug/widgets。首页按功能原地展开，条目直接进入详情。详情按控件自然用法排列原生组标题和独立实例，展示基础、带说明、边界、不可操作、等待及失败恢复等适用差异。不要穷举无效组合。示例用“消息提醒”等稳定名称，避免用会随操作失真的“已开启”充当字段名。禁止状态选择器、测试编号、覆盖率、工程参数和额外 Save example。保留真实场景本身需要的确认、重试和提交。异步状态经可控业务适配器进入，真实组件和事件链不分叉。
+入口保留 /setting/debug/widgets。首页按功能原地展开，条目直接进入详情。详情按控件自然用法排列原生组标题和独立实例，展示基础、带说明、边界、不可操作、等待及失败恢复等适用差异。不要穷举无效组合。示例用“消息提醒”等稳定名称，避免用会随操作失真的“已开启”充当字段名。禁止状态选择器、测试编号、覆盖率、工程参数和额外 Save example。保留真实场景本身需要的确认、重试和提交。Navbar 示例允许通过正文配置 Cell 在同一页面修改标题与右动作。加载样例通过重新读取在原 Card 重放。异步状态经可控业务适配器进入，真实组件和事件链不分叉。
 
 ### 第二阶段每个合法组合的必填记录
 

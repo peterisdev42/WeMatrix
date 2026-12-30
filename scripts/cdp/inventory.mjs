@@ -27,6 +27,12 @@ export function renderInventory({ widgetRegistry, formFieldCatalog, directoryCat
             destinations.set(key, { group: title, title: text(widget.label) })
         }
     }
+    const shared = menu.blocks.find((block) => block.id === 'shared')
+    for (const widget of shared.widgets) {
+        const key = new URLSearchParams(widget.target.query).toString()
+        if (destinations.has(key)) throw new Error('Duplicate canonical directory destination ' + key)
+        destinations.set(key, { group: text(shared.title), title: text(widget.label) })
+    }
     if (groups.size !== widgets.length) throw new Error('Incomplete Widget catalog')
     const formQuery = 'section=control-form&control=form-page'
     const sheetQuery = 'section=control-form&control=form-sheet'
@@ -45,6 +51,8 @@ export function renderInventory({ widgetRegistry, formFieldCatalog, directoryCat
             assertPageConfig(config)
             if (!config.blocks.length) throw new Error(`Missing showcase for ${scope}/${kind}`)
             const examples = config.blocks.map((block) => {
+                if (block.kind === 'remote') return text(block.group?.title)
+                if (block.id === 'reload-sample') return text(block.title)
                 if (!(block.kind === (scope === 'Widget' ? 'group' : 'form')) || !text(block.title)) throw new Error(`Missing native Group Title for ${scope}/${kind}/${block.id}`)
                 const controls = block.widgets ?? block.form.fields
                 if (!controls.length) throw new Error(`Invalid controls in ${scope}/${kind}/${block.id}`)
@@ -61,6 +69,22 @@ export function renderInventory({ widgetRegistry, formFieldCatalog, directoryCat
             const destination = scope === 'FormField' ? `\`?${formQuery}\` · \`?${sheetQuery}\`` : `\`?${canonicalQuery}\``
             return row(scope, kind, category, composition(kind), destination, canonicalQuery === `section=${section}&control=${kind}` ? examples.join(' · ') : 'See canonical destination; previous fixtures remain in the historical inventory.')
         })
+    }
+    const reads = new Map()
+    const listReads = []
+    for (const [query] of destinations) {
+        const params = new URLSearchParams(query)
+        const section = params.get('section')
+        if (section !== 'control' && section !== 'list') continue
+        const config = section === 'list' ? playgroundPage('list', 'remote') : playgroundPage(section, params.get('control'))
+        for (const block of config.blocks.filter(({ kind }) => kind === 'remote')) {
+            const { template, ...layout } = block.skeleton.layout
+            const layoutNote = Object.entries(layout).filter(([, value]) => value).map(([name, value]) => value === true ? name : name + '=' + value).join(', ')
+            const destination = section === 'list' ? '?section=list&scenario=remote' : '?' + query
+            const example = row(block.rowKind, template + (layoutNote ? ' · ' + layoutNote : ''), `\`${destination}\``, `\`${block.id}\``, '[Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts)')
+            if (section === 'list') listReads.push(example)
+            else reads.set(block.rowKind, example)
+        }
     }
     const markdown = [
         '## Production inventory and static examples',
@@ -82,6 +106,15 @@ export function renderInventory({ widgetRegistry, formFieldCatalog, directoryCat
         '| Destination | Directory group | Query |',
         '|---|---|---|',
         ...[...destinations].map(([query, { group, title }]) => row(title, group, `\`?${query}\``)),
+        '',
+        '## Skeleton placement and replay',
+        '',
+        'Each listed remote Card uses the shared initial-read Skeleton and then renders real widgets. Reloading sample data repeats that read within the page. Local Forms use submit Loading.',
+        '',
+        '| Row kind | Layout | Destination | Remote block | Evidence |',
+        '|---|---|---|---|---|',
+        ...widgets.map((kind) => reads.get(kind) ?? row(kind, widgetRegistry[kind].skeleton, 'N/A in this showcase', 'Local draft, local chooser, synchronous command, or local options. The production Skeleton mapping remains available.', '')),
+        ...listReads,
         '',
         '## Playground workflows',
         '',

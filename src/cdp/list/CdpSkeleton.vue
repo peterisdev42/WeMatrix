@@ -1,6 +1,6 @@
 <template>
     <div class="cdp-skeleton" :class="'cdp-skeleton--' + rowKind" aria-busy="true" role="status" :aria-label="runtime.adapters.value.translate('cdp.loading')">
-        <Cell v-for="index in count" :key="index" :class="{ 'cdp-skeleton__center-avatar': hasAvatar && !desc.length }" :bordered="true" aria-hidden="true">
+        <Cell v-for="index in count" :key="index" :class="{ 'cdp-cell--slider': track, 'cdp-skeleton__center-avatar': hasAvatar && !desc.length }" :bordered="index < count" aria-hidden="true">
             <template v-if="layout.icon" #left-icon><Skeleton animation="gradient" :row-col="[bar('24px', '24px')]" /></template>
             <template v-if="hasAvatar && !rightAvatar" #image>
                 <Skeleton animation="gradient" :row-col="avatar" />
@@ -16,6 +16,7 @@
 </template>
 
 <script setup lang="ts">
+import '../widget/cell-slider.css'
 import { computed } from 'vue'
 import { Cell, Skeleton } from 'tdesign-mobile-vue'
 import type { SkeletonRowCol, SkeletonRowColObj } from 'tdesign-mobile-vue/es/skeleton/type'
@@ -79,11 +80,22 @@ const avatar = [dot('40px')]
     display: grid;
     align-content: center;
 }
+/* TDesign's Slider rail is inset by the native 16px track margin. */
 .cdp-skeleton__track :deep(.t-skeleton__row:last-child) {
-    align-items: center;
+    position: relative;
+    min-block-size: calc(var(--td-slider-bar-height, 4px) + 2 * var(--td-spacer, 8px));
+    margin-inline: var(--td-spacer-2, 16px);
 }
-.cdp-skeleton__track :deep(.t-skeleton--type-circle) {
-    flex-shrink: 0;
+.cdp-skeleton__track :deep(.t-skeleton__row:last-child .t-skeleton--type-circle) {
+    position: absolute;
+    inset-inline-start: 40%;
+    translate: -50%;
+}
+.cdp-skeleton--range-slider .cdp-skeleton__track :deep(.t-skeleton--type-circle:first-child) {
+    inset-inline-start: 20%;
+}
+.cdp-skeleton--range-slider .cdp-skeleton__track :deep(.t-skeleton--type-circle:last-child) {
+    inset-inline-start: 60%;
 }
 .cdp-skeleton__note :deep(.t-skeleton__row) {
     gap: 4px;

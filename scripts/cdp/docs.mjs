@@ -22,7 +22,7 @@ try {
     const { widgetShowcaseProofs, fieldShowcaseProofs } = await server.ssrLoadModule('/src/cdp/pages/playground/showcase-evidence.ts')
     const { widgetStates, fieldStates, stateDecisions } = await server.ssrLoadModule('/src/cdp/pages/playground/state-catalog.ts')
     const regressionEvidence = await verifyScenarioEvidence(metadata)
-    const renderPage = (section, scenario) => playgroundPage(section, scenario, () => {}, { value: 0 }, { value: 'en' }, { read: () => 'light' })
+    const renderPage = (section, scenario) => playgroundPage(section, scenario)
     const inventory = renderInventory({ widgetRegistry, formFieldCatalog, directoryCategories, playgroundPage: renderPage, assertPageConfig, canonicalPlaygroundRoute })
     const out = [
         '# CDP Widget Catalog',
@@ -30,7 +30,7 @@ try {
         'Generated from the Widget Registry and FormField catalog. Run `npm run cdp:docs` to regenerate.',
         '',
         'Rows use the common Cell renderer or its SwipeCell wrapper. CollapsePanel provides the one native header Cell for `readonly-collapse`. Navigation with accountAvatar uses a leading Avatar and a full ID in description. Supply a target for SPA navigation or omit it for read-only display. Other navigation rows require a target.',
-        'All Cell and SwipeCell rows use native card CellGroups and the group title prop. An Avatar goes on the right when a Cell has an icon. `avatarPosition` otherwise defaults to `left`. Tags default to trailing placement and support inline placement. The original `tagPosition` spelling remains supported. Trailing status shows a dot and text. Inline status shows a dot with an accessible name. Avatar shows a native count Badge only for positive counts.',
+        'All Cell and SwipeCell rows use native card CellGroups and the group title prop. Dividers separate adjacent visible rows. The last row in a Card has no internal bottom divider. An Avatar goes on the right when a Cell has an icon. `avatarPosition` otherwise defaults to `left`. Tags default to trailing placement and support inline placement. The original `tagPosition` spelling remains supported. Trailing status shows a dot and text. Inline status shows a dot with an accessible name. Avatar shows a native count Badge only for positive counts.',
         '',
         'Each Widget requires `id`, `kind`, and one of `label` or `labelKey`. Common optional fields are `description`, `icon`, `visible`, `disabled`, and `disabledReason`. Registry groups describe production metadata. The [Card Cell Refactor SPEC](WeMatrix-CDP-TDesign-Mobile-Card-Cell-Refactor-SPEC.md) defines composition and the home directory. The [Control-Centric Static Showcase SPEC](CDP-Playground-Control-Centric-Static-Showcase-SPEC.md) defines static examples and evidence requirements. [Playground coverage](playground-coverage.md) records developer-facing state and evidence decisions outside the production Registry.',
         '',
@@ -94,7 +94,7 @@ try {
     const interactive = renderCoverage([...widgets, ...fields])
     const foundations = [
         '## Shared foundation examples', '',
-        'Navbar, List, Cell layout, theme, locale, Skeleton, keyboard and operation feedback have shared showcase routes.', '',
+        'Shared Foundations contains Navbar and List. Theme, locale, focus, binding, layout and feedback are verified in their existing application or control contexts.', '',
         `${regressionEvidence.size} existing regression references cover shared and production behavior, including retired multi-control fixtures. Only assertions linked to a current detail group count toward its showcase evidence.`, '',
         ...Object.entries(metadata.sharedFoundationProofs).map(([scenario, title]) => `- \`${scenario}\` · [${title}](../../e2e/cdp-playground.spec.ts)`), '',
     ].join('\n')

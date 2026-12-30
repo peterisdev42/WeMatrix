@@ -8,13 +8,12 @@
 import { computed, defineAsyncComponent, onUnmounted, ref, shallowRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { CdpPage, type PageAdapters } from '@/cdp'
-import { locale, setLocale, t } from '@/i18n'
+import { locale, t } from '@/i18n'
 import { useNavigation } from '@/router/navigation'
 import { playgroundLocation, playgroundPage } from './fixtures'
 import { canonicalPlaygroundRoute, parentPlaygroundRoute } from './routes'
 import { createStateSession } from '../../pages/playground/state-session'
 import '../../pages/playground/workflows/reference.css'
-import { readPreviewTheme, setPreviewTheme } from '../../pages/playground/theme-preview'
 
 const current = useRoute()
 const navigation = useNavigation()
@@ -22,10 +21,6 @@ const entry = navigation.getEntryState()
 const scrollKey = 'cdp:' + current.fullPath
 const generation = ref(0)
 const refresh = ref(0)
-const language = computed<'en' | 'zh'>({
-    get: () => (locale.value === 'en-US' ? 'en' : 'zh'),
-    set: (value) => setLocale(value === 'en' ? 'en-US' : 'zh-CN'),
-})
 function translatePlayground(text: string) {
     const key =
         'playground.' +
@@ -36,7 +31,6 @@ function translatePlayground(text: string) {
     if (locale.value === 'en-US') return text
     return t(key, text)
 }
-const previewTheme = ref(readPreviewTheme())
 const lifetime = shallowRef(new AbortController())
 const stateSession = computed(() => createStateSession(lifetime.value.signal, translatePlayground))
 const shareSupported = ref(true)
@@ -66,10 +60,8 @@ watch(
     },
     { immediate: true },
 )
-const navbarPreview = ref(false)
-const section = computed(() => (navbarPreview.value ? 'navbar' : canonical.value.section))
-const navbarScenario = ref<string>()
-const scenario = computed(() => navbarScenario.value ?? canonical.value.scenario)
+const section = computed(() => canonical.value.section)
+const scenario = computed(() => canonical.value.scenario)
 const example = computed(() => ({ key: current.fullPath + ':' + generation.value, section: section.value, scenario: scenario.value }))
 const regressionWorkflows = {
     'registration-details': defineAsyncComponent(() => import('../../pages/playground/workflows/InputSample.vue')),
@@ -82,16 +74,6 @@ const config = computed(() =>
         example.value.scenario,
         reset,
         refresh,
-        language,
-        {
-            read: () => previewTheme.value,
-            write: (theme) => {
-                if (theme !== 'light' && theme !== 'dark') return { ok: false, error: translatePlayground('Unknown preview theme') }
-                setPreviewTheme(navigation.router, theme)
-                previewTheme.value = theme
-                return { ok: true }
-            },
-        },
         translatePlayground,
         {
             lifetime: lifetime.value.signal,
@@ -127,11 +109,6 @@ const adapters: PageAdapters = {
     navigation: {
         navigate: async (target) => {
             if (typeof target !== 'string' && target.name === 'widget-gallery') {
-                if (target.query?.section === 'navbar') {
-                    navbarPreview.value = routeSection.value !== 'navbar'
-                    navbarScenario.value = typeof target.query.scenario === 'string' ? target.query.scenario : ''
-                    return
-                }
                 if (target.query?.section === 'workflow' || target.query?.section === 'list' || (target.query?.section === 'form' && scenario.value === 'field-catalog')) {
                     await navigation.router.push(target)
                     return
@@ -141,15 +118,6 @@ const adapters: PageAdapters = {
             await navigation.router.replace(target)
         },
         back: async (fallback) => {
-            if (section.value === 'navbar' && scenario.value) {
-                navbarScenario.value = ''
-                return
-            }
-            if (navbarPreview.value) {
-                navbarPreview.value = false
-                navbarScenario.value = undefined
-                return
-            }
             if (section.value === 'list') {
                 navigation.backToParent(scenario.value ? playgroundLocation('list') : playgroundLocation())
             } else if (section.value) {

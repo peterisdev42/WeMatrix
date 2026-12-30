@@ -9,16 +9,20 @@ const props = defineProps<{ title: string; shortTitle?: string; action?: string;
 const emit = defineEmits<{ action: [] }>()
 const navbar = useTemplateRef('navbar')
 const sideWidth = ref<number>()
-watch([navbar, () => props.action, () => props.root], (_, __, cleanup) => {
+watch([navbar, () => props.title], () => {
     const root = navbar.value?.$el as HTMLElement | undefined
     const title = root?.querySelector('.t-navbar__center-title')
     title?.setAttribute('role', 'heading')
     title?.setAttribute('aria-level', '1')
+    title?.setAttribute('aria-label', props.title)
+}, { flush: 'post' })
+watch([navbar, () => props.action, () => props.root], (_, __, cleanup) => {
+    const root = navbar.value?.$el as HTMLElement | undefined
     const sides = [...(root?.querySelectorAll<HTMLElement>('.t-navbar__left > button, .t-navbar__right > button') ?? [])]
     const resize = () => {
         const outerWidths = sides.map((button) => {
             const style = getComputedStyle(button.parentElement!)
-            return button.offsetWidth + parseFloat(style.marginLeft) + parseFloat(style.marginRight)
+            return Math.ceil(button.getBoundingClientRect().width + parseFloat(style.marginLeft) + parseFloat(style.marginRight))
         })
         sideWidth.value = Math.max(0, ...outerWidths)
     }

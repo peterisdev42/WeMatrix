@@ -2,23 +2,22 @@ import { widgetFixture } from '../pages/playground/widget-fixtures'
 import { ref } from 'vue'
 import { expect, it } from 'vitest'
 import { assertPageConfig } from '../index'
-import type { ListBlock, WidgetBinding, Scalar } from '../index'
+import type { ListBlock } from '../index'
 import { playgroundPage } from './regression/fixtures'
 import { resolveValue } from '../core/values'
 import { specFields } from './spec-oracle'
 import { specPlaygroundFamilies, specPlaygroundFieldGroups, specPlaygroundSharedPages } from './playground-oracle'
 import { canonicalPlaygroundRoute, parentPlaygroundRoute } from './regression/routes'
-import { demoCatalog, sharedPages } from '../pages/playground/catalog'
+import { demoCatalog, canonicalPlaygroundRoute as productionRoute } from '../pages/playground/catalog'
+import { playgroundPage as productionPage } from '../pages/playground/fixtures'
 import { formFieldGroups } from './regression/forms'
 import { createFormFixture } from '../form/fixtures'
-
-const theme: WidgetBinding<Scalar> = { read: () => 'light', write: () => ({ ok: true }) }
 
 function widgets(blocks: readonly ListBlock[]) {
     return blocks.flatMap((block) => (block.kind === 'static' || block.kind === 'group' ? [...block.widgets] : []))
 }
 
-const page = (section: string, scenario = '') => playgroundPage(section, scenario, () => undefined, ref(0), ref('en'), theme)
+const page = (section: string, scenario = '') => playgroundPage(section, scenario, () => undefined, ref(0))
 
 it('uses the approved order and unique primary home for every Widget kind', () => {
     const topology = Object.fromEntries(demoCatalog.map(({ id, families }) => [id, Object.fromEntries(families.map((family) => [family.id, family.kinds]))]))
@@ -50,8 +49,16 @@ it.each(families)('renders valid native configurations and available primary kin
     expect(parentPlaygroundRoute('family', id)).toEqual({ section: 'category', scenario: category })
 })
 
-it('validates shared pages and reaches all 24 real FormField kinds within the approved groups', () => {
-    expect(sharedPages.filter(({ id }) => id !== 'accessibility').map(({ id }) => id)).toEqual(specPlaygroundSharedPages)
+it('keeps only the independent foundations and reaches every approved FormField', () => {
+    const directory = productionPage()
+    expect(widgets(directory.blocks.filter(({ id }) => id === 'shared')).map(({ id }) => id)).toEqual(specPlaygroundSharedPages)
+    expect(productionRoute('shared', 'cell-layout')).toEqual({ section: 'control', scenario: 'readonly' })
+    expect(productionRoute('runtime', 'error')).toEqual({ section: 'control', scenario: 'navigation' })
+    expect(productionRoute('shared', 'editing-binding')).toEqual({ section: 'control', scenario: 'text' })
+    expect(productionRoute('shared', 'accessibility')).toEqual({ section: 'control', scenario: 'swipe-navigation' })
+    expect(productionRoute('shared', 'theme-locale')).toEqual({ section: '', scenario: '' })
+    expect(productionRoute('list', 'skeleton')).toEqual({ section: 'list', scenario: 'remote' })
+    expect(productionRoute('navbar', 'pending')).toEqual({ section: 'navbar', scenario: '' })
     expect(formFieldGroups.map(({ kinds }) => kinds)).toEqual(specPlaygroundFieldGroups)
     const actual = new Set<string>()
     for (const { id } of formFieldGroups) {
@@ -62,7 +69,7 @@ it('validates shared pages and reaches all 24 real FormField kinds within the ap
         }
     }
     expect([...actual].sort()).toEqual(specFields.map(({ kind }) => kind).sort())
-    for (const id of specPlaygroundSharedPages) assertPageConfig(page('shared', id))
+    for (const id of specPlaygroundSharedPages) assertPageConfig(productionPage(id))
     for (const id of ['', 'composition', 'validation-submit', 'edit', 'swipe-edit', 'validation', 'cross-field', 'server-error', 'dirty-back', 'submit-pending']) assertPageConfig(page('form', id))
     for (const id of ['', 'widgets', 'actions', 'navigation-result', 'list', 'navbar']) assertPageConfig(page(id))
 })
@@ -73,7 +80,7 @@ it('replaces earlier category, runtime and field URLs and rejects unknown keys',
         expect(canonicalPlaygroundRoute(alias, '')).toEqual({ section: 'widgets', scenario: '' })
     }
     expect(canonicalPlaygroundRoute('runtime', 'keyboard')).toEqual({ section: 'family', scenario: 'swipe-cell' })
-    expect(canonicalPlaygroundRoute('runtime', 'locale')).toEqual({ section: 'shared', scenario: 'theme-locale' })
+    expect(productionRoute('runtime', 'locale')).toEqual({ section: '', scenario: '' })
     expect(canonicalPlaygroundRoute('form', 'all-formfields')).toEqual({ section: 'form', scenario: 'field-catalog' })
     expect(canonicalPlaygroundRoute('widget', 'missing')).toEqual({ section: 'widgets', scenario: '' })
     expect(canonicalPlaygroundRoute('family', 'missing')).toEqual({ section: 'widgets', scenario: '' })

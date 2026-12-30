@@ -188,7 +188,7 @@ function formExample(kind: 'form-dialog' | 'form-page' | 'swipe-form-page', cont
 }
 
 export const widgetShowcases = {
-    readonly: widget('readonly', 'Read-only text', 'Displays a value in the Cell note.', false, ({ group, row, message }) => [group('default', 'Default', [row()]), group('empty', 'Empty', [row('empty', { binding: read('') }), row('zero', { binding: read('0') })]), group('long', 'Long text', [row('long', { binding: read('@' + 'a'.repeat(64) + ':example.test') })])]),
+    readonly: widget('readonly', 'Read-only text', 'Displays a value in the Cell note.', false, ({ group, row, message }) => [group('default', 'Default', [row()]), group('empty', 'Empty', [row('empty', { binding: read('') }), row('zero', { binding: read('0') })]), group('long', 'Long text', [row('long', { label: message('A long Widget title for testing wrapping 适用于测试换行的长中文控件标题'), binding: read('@' + 'a'.repeat(64) + ':example.test') })])]),
     'readonly-multiline': widget('readonly-multiline', 'Multiline text', 'Displays multiple lines in the Cell description.', false, ({ group, row, message }) => [group('default', 'Default', [row()]), group('empty', 'Empty', [row('empty', { binding: read('') })]), group('long', 'Long text', [row('long', { binding: { read: message('A long Widget title for testing wrapping 适用于测试换行的长中文控件标题') } })])]),
     'readonly-collapse': widget('readonly-collapse', 'Collapsible content', 'Expands read-only details below the header Cell.', true, ({ group, row, translate }) => [
         group('collapsed', 'Collapsed', [row()]),

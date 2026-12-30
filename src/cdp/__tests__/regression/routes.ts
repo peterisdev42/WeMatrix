@@ -1,5 +1,5 @@
 import { isFormFieldKind, isWidgetKind } from '@/cdp'
-import { categoryForKind, demoCatalog, familyByKind, findFamily, listModes, navbarModes, scenarioId, sharedPages } from '../../pages/playground/catalog'
+import { categoryForKind, demoCatalog, familyByKind, findFamily, listModes, scenarioId } from '../../pages/playground/catalog'
 type CategoryId = (typeof demoCatalog)[number]['id']
 
 interface PlaygroundRoute {
@@ -34,27 +34,27 @@ export function canonicalPlaygroundRoute(section: string, scenario: string): Pla
         case 'runtime':
             switch (scenario) {
                 case 'locale':
-                    return route('shared', 'theme-locale')
+                    return route()
                 case 'long-text':
-                    return route('shared', 'cell-layout')
+                    return route('control', 'readonly')
                 case 'swipe-gesture':
                 case 'keyboard':
                     return route('family', 'swipe-cell')
                 case 'skeleton-layout':
-                    return route('shared', scenario)
+                    return route('list', 'remote')
                 case 'error':
-                    return route('shared', 'operation-feedback')
+                    return route('control', 'navigation')
                 case 'binding':
                 case 'commit':
                 case 'cancel':
                 case 'disabled':
                 case 'readonly':
-                    return route('shared', 'editing-binding')
+                    return route('control', 'text')
                 default:
-                    return route('shared')
+                    return route()
             }
         case 'shared':
-            return route(section, sharedPages.some(({ id }) => id === scenario) ? scenario : '')
+            return route()
         case 'form':
             switch (scenario) {
                 case 'dialog':
@@ -87,9 +87,9 @@ export function canonicalPlaygroundRoute(section: string, scenario: string): Pla
                     return route(section)
             }
         case 'navbar':
-            return route(section, navbarModes.some((title) => scenarioId(title) === scenario) ? scenario : '')
+            return route(section)
         case 'list':
-            return route(section, scenario === 'loading' ? 'skeleton' : listModes.some((title) => scenarioId(title) === scenario) ? scenario : '')
+            return route(section, scenario === 'loading' || scenario === 'skeleton' ? 'remote' : listModes.some((title) => scenarioId(title) === scenario) ? scenario : '')
         case 'actions':
         case 'navigation-result':
             return route(section)
@@ -119,8 +119,6 @@ export function parentPlaygroundRoute(section: string, scenario: string): Playgr
             if (scenario === 'swipe-edit') return route('family', 'swipe-cell')
             if (['validation', 'cross-field', 'server-error', 'dirty-back', 'submit-pending'].includes(scenario)) return route('form', 'validation-submit')
             return scenario ? route('form') : route()
-        case 'shared':
-            return scenario ? route('shared') : route()
         case 'actions':
             return route('family', 'swipe-cell')
         case 'navigation-result':

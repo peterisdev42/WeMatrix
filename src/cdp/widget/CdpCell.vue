@@ -1,11 +1,12 @@
 <template>
-    <Cell class="cdp-cell" :class="{ 'cdp-cell--arrow': showArrow, 'cdp-cell--danger': danger, 'cdp-cell--center-avatar': centerAvatar, 'cdp-cell--trailing-tags': hasTags && tagPosition !== 'label' }" :title="href || labelTags || statusInline ? renderTitle : title" v-bind="descriptionProps" :note="(avatar && trailingAvatar) || (hasTags && tagPosition !== 'label') || (status && !statusInline) ? renderNote : note" :image="avatar && !trailingAvatar ? renderAvatar : undefined" :left-icon="icon ? renderLeftIcon : undefined" :right-icon="checked !== undefined || rightContent || busy || rightIcon ? renderRightIcon : undefined" align="middle" :hover="interactive && !disabled && !busy" :arrow="showArrow" :bordered="bordered ?? true" :required="required" :role="checked !== undefined ? (radio ? 'radio' : 'checkbox') : interactive && !href ? 'button' : undefined" :aria-checked="checked" :tabindex="interactive && !disabled && !busy && !href ? 0 : undefined" :aria-disabled="(disabled && !avatarPreview) || busy ? true : undefined" :aria-busy="busy || undefined" @click="activate" @keydown="key">
+    <Cell class="cdp-cell" :class="{ 'cdp-cell--arrow': showArrow, 'cdp-cell--danger': danger, 'cdp-cell--center-avatar': centerAvatar, 'cdp-cell--trailing-tags': hasTags && tagPosition !== 'label' }" :title="href || labelTags || statusInline ? renderTitle : title" v-bind="descriptionProps" :note="(avatar && trailingAvatar) || (hasTags && tagPosition !== 'label') || (status && !statusInline) ? renderNote : note" :image="avatar && !trailingAvatar ? renderAvatar : undefined" :left-icon="icon ? renderLeftIcon : undefined" :right-icon="checked !== undefined || rightContent || busy || rightIcon ? renderRightIcon : undefined" align="middle" :hover="interactive && !disabled && !busy" :arrow="showArrow" :bordered="bordered" :required="required" :role="checked !== undefined ? (radio ? 'radio' : 'checkbox') : interactive && !href ? 'button' : undefined" :aria-checked="checked" :tabindex="interactive && !disabled && !busy && !href ? 0 : undefined" :aria-disabled="(disabled && !avatarPreview) || busy ? true : undefined" :aria-busy="busy || undefined" @click="activate" @keydown="key">
         <template v-if="slots.description" #description><slot name="description" /></template>
         <template v-if="slots.note" #note><slot name="note" /></template>
     </Cell>
 </template>
 
 <script setup lang="ts">
+import './cell-slider.css'
 import { Avatar, Badge, Cell, Checkbox, Loading, Radio } from 'tdesign-mobile-vue'
 import { computed, h, ref, watch } from 'vue'
 import type { TNode } from 'tdesign-mobile-vue/es/common'
@@ -45,7 +46,7 @@ const props = withDefaults(defineProps<{
     danger?: boolean
     bordered?: boolean
     required?: boolean
-}>(), { checked: undefined })
+}>(), { checked: undefined, bordered: true })
 const slots = defineSlots<{ description?: () => unknown; note?: () => unknown }>()
 const descriptionProps = computed(() => (typeof props.description === 'function' || props.description?.trim() ? { description: props.description } : {}))
 const showArrow = computed(() => props.arrow && !props.rightContent && !props.rightIcon && props.checked === undefined && props.interactive && !props.disabled && !props.busy)
@@ -215,8 +216,10 @@ function key(event: KeyboardEvent) {
 .cdp-cell :deep(.t-cell__note:not(:has(> *))) {
     display: block;
     flex: 0 1 auto;
-    max-width: 55%;
     text-align: end;
+}
+.cdp-cell:not(.cdp-cell--slider) :deep(.t-cell__note:not(:has(> *))) {
+    max-width: 55%;
 }
 .cdp-cell--arrow:has(.t-cell__note) :deep(.t-cell__title:not(:has(.t-cell__description))) {
     flex: 0 0 auto;
@@ -397,40 +400,5 @@ function key(event: KeyboardEvent) {
     --td-radio-horizontal-padding: 0px;
     --td-checkbox-horizontal-padding: 0px;
     --td-checkbox-vertical-padding: 0px;
-}
-.cdp-cell--slider {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: var(--td-spacer-2, 16px);
-    align-items: baseline;
-    position: relative;
-}
-.cdp-cell--slider :deep(.t-cell__left:empty) {
-    display: none;
-}
-.cdp-cell--slider :deep(.t-cell__title) {
-    display: contents;
-}
-.cdp-cell--slider :deep(.t-cell__description) {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    min-width: 0;
-}
-.cdp-cell--slider :deep(.t-cell__note) {
-    grid-column: 2;
-    grid-row: 1;
-    max-width: none;
-}
-.cdp-cell--slider :deep(.t-cell__right) {
-    position: absolute;
-    inset-inline-end: var(--td-cell-horizontal-padding, 16px);
-    inset-block-end: 4px;
-    pointer-events: none;
-}
-.cdp-cell--slider:has(.t-cell__left-icon) {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-}
-.cdp-cell--slider:has(.t-cell__left-icon) :deep(.t-cell__note) {
-    grid-column: 3;
 }
 </style>

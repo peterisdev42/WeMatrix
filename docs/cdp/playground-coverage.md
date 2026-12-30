@@ -19,31 +19,31 @@ Directory sections expand in place on the Playground home page. The Segmented de
 
 | Scope | Kind | Category | Composition | Detail query | Group Titles in render order |
 |---|---|---|---|---|---|
-| Widget | readonly | information | Cell + note | `?section=control&control=readonly` | Default · Empty · Long text |
-| Widget | readonly-multiline | information | Cell + description | `?section=control&control=readonly-multiline` | Default · Empty · Long text |
-| Widget | readonly-collapse | information | Collapse + CollapsePanel + native header Cell | `?section=control&control=readonly-collapse` | Collapsed · Expanded · Disabled |
-| Widget | copy-text | information | Cell + note + copy Icon | `?section=control&control=copy-text` | Available · Empty · Disabled · Failure |
-| Widget | secret | information | Cell + masked note + visibility Icon | `?section=control&control=secret` | Concealed · Empty · Disabled |
-| Widget | status | information | Cell + Badge + status text | `?section=control&control=status` | Trailing badge · Inline badge |
-| Widget | tag | information | Cell + Tag (note or label) | `?section=control&control=tag` | Trailing · Inline |
-| Widget | avatar | information | Cell + Avatar (left or right) | `?section=control&control=avatar` | Image · Fallback · Avatar badge |
-| Widget | text | text-editors | Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input | `?section=control&control=text` | Default · With editor description · Empty · Validation · Hex color input · Disabled · Read-only · Failure and retry |
-| Widget | textarea | text-editors | Cell → Sheet + Form + FormItem + Textarea | `?section=control&control=textarea` | Unlimited length · Empty · Character limit · Failure and retry · Disabled · Read-only |
-| Widget | password | text-editors | Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input | `?section=control&control=password` | Reveal permitted · Reveal prohibited · Validation · Disabled · Read-only |
-| Widget | number | text-editors | Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number) | `?section=control&control=number` | Default · Empty · Bounds · Disabled · Read-only |
-| Widget | stepper | direct-controls | Cell note + Stepper | `?section=control&control=stepper` | Default · Boundary values · Step · Disabled |
-| Widget | switch | direct-controls | Cell rightIcon + Switch | `?section=control&control=switch` | Basic switches · Switch with a description · Loading switches · Disabled · Read-only · Save failure and retry |
-| Widget | checkbox | direct-controls | Cell rightIcon + square Checkbox | `?section=control&control=checkbox` | Default · With description · Disabled · Read-only |
-| Widget | radio-group | selectors | Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons | `?section=control&control=radio-group` | Default · Unselected · Limited colors · Disabled group |
-| Widget | checkbox-group | selectors | Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons | `?section=control&control=checkbox-group` | Partial selection · Empty · Multiple selection · Disabled group |
+| Widget | readonly | information | Cell + note | `?section=control&control=readonly` | Default · Empty · Long text · Remote example · Sample data |
+| Widget | readonly-multiline | information | Cell + description | `?section=control&control=readonly-multiline` | Default · Empty · Long text · Remote example · Sample data |
+| Widget | readonly-collapse | information | Collapse + CollapsePanel + native header Cell | `?section=control&control=readonly-collapse` | Collapsed · Expanded · Disabled · Remote example · Sample data |
+| Widget | copy-text | information | Cell + note + copy Icon | `?section=control&control=copy-text` | Available · Empty · Disabled · Failure · Remote example · Sample data |
+| Widget | secret | information | Cell + masked note + visibility Icon | `?section=control&control=secret` | Concealed · Empty · Disabled · Remote example · Sample data |
+| Widget | status | information | Cell + Badge + status text | `?section=control&control=status` | Trailing badge · Inline badge · Remote example · Sample data |
+| Widget | tag | information | Cell + Tag (note or label) | `?section=control&control=tag` | Trailing · Inline · Remote example · Sample data |
+| Widget | avatar | information | Cell + Avatar (left or right) | `?section=control&control=avatar` | Image · Fallback · Avatar badge · Remote example · Sample data |
+| Widget | text | text-editors | Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input | `?section=control&control=text` | Default · With editor description · Empty · Validation · Hex color input · Disabled · Read-only · Failure and retry · Remote example · Sample data |
+| Widget | textarea | text-editors | Cell → Sheet + Form + FormItem + Textarea | `?section=control&control=textarea` | Unlimited length · Empty · Character limit · Failure and retry · Disabled · Read-only · Remote example · Sample data |
+| Widget | password | text-editors | Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input | `?section=control&control=password` | Reveal permitted · Reveal prohibited · Validation · Disabled · Read-only · Remote example · Sample data |
+| Widget | number | text-editors | Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number) | `?section=control&control=number` | Default · Empty · Bounds · Disabled · Read-only · Remote example · Sample data |
+| Widget | stepper | direct-controls | Cell note + Stepper | `?section=control&control=stepper` | Default · Boundary values · Step · Disabled · Remote example · Sample data |
+| Widget | switch | direct-controls | Cell rightIcon + Switch | `?section=control&control=switch` | Basic switches · Switch with a description · Loading switches · Disabled · Read-only · Save failure and retry · Remote example · Sample data |
+| Widget | checkbox | direct-controls | Cell rightIcon + square Checkbox | `?section=control&control=checkbox` | Default · With description · Disabled · Read-only · Remote example · Sample data |
+| Widget | radio-group | selectors | Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons | `?section=control&control=radio-group` | Default · Unselected · Limited colors · Disabled group · Remote example · Sample data |
+| Widget | checkbox-group | selectors | Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons | `?section=control&control=checkbox-group` | Partial selection · Empty · Multiple selection · Disabled group · Remote example · Sample data |
 | Widget | action-sheet | selectors | Cell → ActionSheet (immediate, no selection marker) | `?section=control&control=action-sheet` | Selection · Failure and retry · Disabled |
-| Widget | picker | selectors | Cell → Popup(bottom) + Picker | `?section=control&control=picker` | Single column · Empty · Multiple columns · Failure and retry · Disabled |
+| Widget | picker | selectors | Cell → Popup(bottom) + Picker | `?section=control&control=picker` | Single column · Empty · Multiple columns · Failure and retry · Disabled · Remote example · Sample data |
 | Widget | cascader | selectors | Cell → Cascader | `?section=control&control=cascader` | Selected path · Unselected · No choices available · Disabled |
 | Widget | tree-select | selectors | Cell → Popup + TreeSelect + Buttons | `?section=control&control=tree-select` | Selected path · Unselected · No choices available · Disabled |
-| Widget | slider | direct-controls | Cell description + Slider; live note | `?section=control&control=slider` | Default · Boundary values · Step · Failure and retry · Disabled |
-| Widget | range-slider | direct-controls | Cell description + Slider(range); live note | `?section=control&control=range-slider` | Default · Boundary values · Step · Failure and retry · Disabled |
-| Widget | rate | direct-controls | Cell note + Rate | `?section=control&control=rate` | Default · Empty · Half steps · Maximum · Disabled |
-| Widget | color-picker | selectors | Cell → Popup + palette/RGBA/HEX + Buttons | `?section=control&control=color-picker` | Custom color · With system presets · Disabled |
+| Widget | slider | direct-controls | Cell description + Slider; live note | `?section=control&control=slider` | Default · Boundary values · Step · Failure and retry · Disabled · Remote example · Sample data |
+| Widget | range-slider | direct-controls | Cell description + Slider(range); live note | `?section=control&control=range-slider` | Default · Boundary values · Step · Failure and retry · Disabled · Remote example · Sample data |
+| Widget | rate | direct-controls | Cell note + Rate | `?section=control&control=rate` | Default · Empty · Half steps · Maximum · Disabled · Remote example · Sample data |
+| Widget | color-picker | selectors | Cell → Popup + palette/RGBA/HEX + Buttons | `?section=control&control=color-picker` | Custom color · With system presets · Disabled · Remote example · Sample data |
 | Widget | calendar | date-time | Cell → Calendar(single) | `?section=control&control=calendar` | Selected date · Across years · Empty · Date bounds · Read-only |
 | Widget | date-range | date-time | Cell → Calendar(range) | `?section=control&control=date-range` | Selected range · Empty · Date bounds · Disabled |
 | Widget | date-picker | date-time | Cell → Popup(bottom) + DateTimePicker(date) | `?section=control&control=date-picker` | Default · Date bounds · Disabled |
@@ -52,9 +52,9 @@ Directory sections expand in place on the Playground home page. The Segmented de
 | Widget | duration | date-time | Cell → Popup(bottom) + Picker(amount and unit) | `?section=control&control=duration` | Units · Empty · Disabled |
 | Widget | file-picker | file-media | Cell → HTML file input | `?section=control&control=image-upload` | See canonical destination; previous fixtures remain in the historical inventory. |
 | Widget | file-upload | file-media | Cell → chooser or Popup + Upload | `?section=control&control=image-upload` | See canonical destination; previous fixtures remain in the historical inventory. |
-| Widget | image-upload | file-media | Cell → chooser or Popup + Upload + ImageViewer | `?section=control&control=image-upload` | Single file or image · Multiple files or images |
+| Widget | image-upload | file-media | Cell → chooser or Popup + Upload + ImageViewer | `?section=control&control=image-upload` | Single file or image · Multiple files or images · Image upload · Remote example · File upload · Remote example · Avatar upload · Remote example · Sample data |
 | Widget | avatar-upload | file-media | Cell + Avatar → chooser | `?section=control&control=image-upload` | See canonical destination; previous fixtures remain in the historical inventory. |
-| Widget | navigation | navigation-actions | Cell + optional account Avatar and SPA arrow | `?section=control&control=navigation` | Navigation · External link · Action · Action menu · Confirmation action · Destructive action · Download · Share |
+| Widget | navigation | navigation-actions | Cell + optional account Avatar and SPA arrow | `?section=control&control=navigation` | Navigation · External link · Action · Action menu · Confirmation action · Destructive action · Download · Share · Navigation · Remote example · Action · Remote example · Sample data |
 | Widget | external-link | navigation-actions | Cell + external-link Icon | `?section=control&control=navigation` | See canonical destination; previous fixtures remain in the historical inventory. |
 | Widget | action | navigation-actions | Cell + action label | `?section=control&control=navigation` | See canonical destination; previous fixtures remain in the historical inventory. |
 | Widget | action-menu | navigation-actions | Cell → ActionSheet | `?section=control&control=navigation` | See canonical destination; previous fixtures remain in the historical inventory. |
@@ -62,10 +62,10 @@ Directory sections expand in place on the Playground home page. The Segmented de
 | Widget | danger-action | navigation-actions | Cell(danger) → Dialog(danger confirm) | `?section=control&control=navigation` | See canonical destination; previous fixtures remain in the historical inventory. |
 | Widget | download | navigation-actions | Cell + download Icon | `?section=control&control=navigation` | See canonical destination; previous fixtures remain in the historical inventory. |
 | Widget | share | navigation-actions | Cell + share Icon | `?section=control&control=navigation` | See canonical destination; previous fixtures remain in the historical inventory. |
-| Widget | swipe-navigation | swipe | SwipeCell + navigation Cell + right Buttons | `?section=control&control=swipe-navigation` | Swipe actions · Disabled command |
-| Widget | swipe-avatar | swipe | SwipeCell + Cell(arrow) + Avatar + right Buttons | `?section=control&control=swipe-avatar` | Leading avatar · Trailing avatar |
-| Widget | swipe-status | swipe | SwipeCell + status Cell + right Buttons | `?section=control&control=swipe-status` | Status tones · Disabled command |
-| Widget | swipe-action | swipe | SwipeCell + action Cell + right Buttons | `?section=control&control=swipe-action` | Swipe actions · Disabled command |
+| Widget | swipe-navigation | swipe | SwipeCell + navigation Cell + right Buttons | `?section=control&control=swipe-navigation` | Swipe actions · Disabled command · Remote example · Sample data |
+| Widget | swipe-avatar | swipe | SwipeCell + Cell(arrow) + Avatar + right Buttons | `?section=control&control=swipe-avatar` | Leading avatar · Trailing avatar · Remote example · Sample data |
+| Widget | swipe-status | swipe | SwipeCell + status Cell + right Buttons | `?section=control&control=swipe-status` | Status tones · Disabled command · Remote example · Sample data |
+| Widget | swipe-action | swipe | SwipeCell + action Cell + right Buttons | `?section=control&control=swipe-action` | Swipe actions · Disabled command · Remote example · Sample data |
 | Widget | form-dialog | forms | Cell → Sheet + Form + FormItem | `?section=control-form&control=form-sheet` | See canonical destination; previous fixtures remain in the historical inventory. |
 | Widget | form-page | forms | Cell → CDP page + Form + FormItem | `?section=control-form&control=form-page` | See canonical destination; previous fixtures remain in the historical inventory. |
 | Widget | swipe-form-page | swipe | SwipeCell + form-page Cell + right Buttons | `?section=control&control=swipe-form-page` | Member record · Disabled command |
@@ -142,6 +142,70 @@ Directory sections expand in place on the Playground home page. The Segmented de
 | Manage members | SwipeCell | `?section=workflow&scenario=manage-members` |
 | Form (page) | Forms | `?section=control-form&control=form-page` |
 | Form (Sheet) | Forms | `?section=control-form&control=form-sheet` |
+| Navbar | Shared Foundations | `?section=navbar` |
+| List | Shared Foundations | `?section=list` |
+
+## Skeleton placement and replay
+
+Each listed remote Card uses the shared initial-read Skeleton and then renders real widgets. Reloading sample data repeats that read within the page. Local Forms use submit Loading.
+
+| Row kind | Layout | Destination | Remote block | Evidence |
+|---|---|---|---|---|
+| readonly | S1 | `?section=control&control=readonly` | `loading-readonly` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| readonly-multiline | S5 · lines=2 | `?section=control&control=readonly-multiline` | `loading-readonly-multiline` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| readonly-collapse | S2 · description | `?section=control&control=readonly-collapse` | `loading-readonly-collapse` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| copy-text | S1 | `?section=control&control=copy-text` | `loading-copy-text` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| secret | S1 | `?section=control&control=secret` | `loading-secret` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| status | S1 | `?section=control&control=status` | `loading-status` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| tag | S1 | `?section=control&control=tag` | `loading-tag` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| avatar | S3 | `?section=control&control=avatar` | `loading-avatar` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| text | S1 | `?section=control&control=text` | `loading-text` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| textarea | S2 · description | `?section=control&control=textarea` | `loading-textarea` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| password | S1 | `?section=control&control=password` | `loading-password` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| number | S1 | `?section=control&control=number` | `loading-number` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| stepper | S4 | `?section=control&control=stepper` | `loading-stepper` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| switch | S4 | `?section=control&control=switch` | `loading-switch` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| checkbox | S4 | `?section=control&control=checkbox` | `loading-checkbox` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| radio-group | S1 | `?section=control&control=radio-group` | `loading-radio-group` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| checkbox-group | S1 | `?section=control&control=checkbox-group` | `loading-checkbox-group` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| action-sheet | S1 | N/A in this showcase | Local draft, local chooser, synchronous command, or local options. The production Skeleton mapping remains available. |  |
+| picker | S1 | `?section=control&control=picker` | `loading-picker` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| cascader | S1 | N/A in this showcase | Local draft, local chooser, synchronous command, or local options. The production Skeleton mapping remains available. |  |
+| tree-select | S1 | N/A in this showcase | Local draft, local chooser, synchronous command, or local options. The production Skeleton mapping remains available. |  |
+| slider | S4 | `?section=control&control=slider` | `loading-slider` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| range-slider | S4 | `?section=control&control=range-slider` | `loading-range-slider` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| rate | S4 | `?section=control&control=rate` | `loading-rate` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| color-picker | S1 | `?section=control&control=color-picker` | `loading-color-picker` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| calendar | S1 | N/A in this showcase | Local draft, local chooser, synchronous command, or local options. The production Skeleton mapping remains available. |  |
+| date-range | S1 | N/A in this showcase | Local draft, local chooser, synchronous command, or local options. The production Skeleton mapping remains available. |  |
+| date-picker | S1 | N/A in this showcase | Local draft, local chooser, synchronous command, or local options. The production Skeleton mapping remains available. |  |
+| time-picker | S1 | N/A in this showcase | Local draft, local chooser, synchronous command, or local options. The production Skeleton mapping remains available. |  |
+| datetime-picker | S1 | N/A in this showcase | Local draft, local chooser, synchronous command, or local options. The production Skeleton mapping remains available. |  |
+| duration | S1 | N/A in this showcase | Local draft, local chooser, synchronous command, or local options. The production Skeleton mapping remains available. |  |
+| file-picker | S1 | N/A in this showcase | Local draft, local chooser, synchronous command, or local options. The production Skeleton mapping remains available. |  |
+| file-upload | S1 | `?section=control&control=image-upload` | `loading-file-upload` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| image-upload | S1 | `?section=control&control=image-upload` | `loading-image-upload` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| avatar-upload | S3 | `?section=control&control=image-upload` | `loading-avatar-upload` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| navigation | S6 | `?section=control&control=navigation` | `loading-navigation` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| external-link | S6 | N/A in this showcase | Local draft, local chooser, synchronous command, or local options. The production Skeleton mapping remains available. |  |
+| action | S1 | `?section=control&control=navigation` | `loading-action` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| action-menu | S6 | N/A in this showcase | Local draft, local chooser, synchronous command, or local options. The production Skeleton mapping remains available. |  |
+| confirm-action | S1 | N/A in this showcase | Local draft, local chooser, synchronous command, or local options. The production Skeleton mapping remains available. |  |
+| danger-action | S1 | N/A in this showcase | Local draft, local chooser, synchronous command, or local options. The production Skeleton mapping remains available. |  |
+| download | S1 | N/A in this showcase | Local draft, local chooser, synchronous command, or local options. The production Skeleton mapping remains available. |  |
+| share | S1 | N/A in this showcase | Local draft, local chooser, synchronous command, or local options. The production Skeleton mapping remains available. |  |
+| swipe-navigation | S6 | `?section=control&control=swipe-navigation` | `loading-swipe-navigation` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| swipe-avatar | S3 | `?section=control&control=swipe-avatar` | `loading-swipe-avatar` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| swipe-status | S1 | `?section=control&control=swipe-status` | `loading-swipe-status` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| swipe-action | S1 | `?section=control&control=swipe-action` | `loading-swipe-action` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| form-dialog | S6 | N/A in this showcase | Local draft, local chooser, synchronous command, or local options. The production Skeleton mapping remains available. |  |
+| form-page | S6 | N/A in this showcase | Local draft, local chooser, synchronous command, or local options. The production Skeleton mapping remains available. |  |
+| swipe-form-page | S6 | N/A in this showcase | Local draft, local chooser, synchronous command, or local options. The production Skeleton mapping remains available. |  |
+| readonly | S1 | `?section=list&scenario=remote` | `Remote A` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| readonly | S1 · icon | `?section=list&scenario=remote` | `Rows with icons` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| avatar | S3 | `?section=list&scenario=remote` | `Rows with avatars` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| avatar | S3 · icon | `?section=list&scenario=remote` | `Rows with icons and avatars` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
+| avatar | S3 · avatarPosition=right | `?section=list&scenario=remote` | `Rows with trailing avatars` | [Chromium initial read and loaded Card](../../e2e/cdp-reference/cdp-product-review-round-5.spec.ts) |
 
 ## Playground workflows
 
@@ -420,12 +484,16 @@ Includes historical fixtures retained for regression. A linked assertion records
 
 ## Shared foundation examples
 
-Navbar, List, Cell layout, theme, locale, Skeleton, keyboard and operation feedback have shared showcase routes.
+Shared Foundations contains Navbar and List. Theme, locale, focus, binding, layout and feedback are verified in their existing application or control contexts.
 
 49 existing regression references cover shared and production behavior, including retired multi-control fixtures. Only assertions linked to a current detail group count toward its showcase evidence.
 
-- `shared/theme-locale` · [shows localized long content without horizontal overflow on mobile or tablet](../../e2e/cdp-playground.spec.ts)
-- `shared/skeleton-layout` · [matches six native Skeleton layouts to the loaded Cells without replacing the Navbar](../../e2e/cdp-playground.spec.ts)
+- `control/readonly` · [shows localized long content without horizontal overflow on mobile or tablet](../../e2e/cdp-playground.spec.ts)
+- `control/loading` · [matches six native Skeleton layouts to the loaded Cells without replacing the Navbar](../../e2e/cdp-playground.spec.ts)
+- `control/navigation` · [displays real waiting, failed, and successful operations with a natural retry](../../e2e/cdp-playground.spec.ts)
+- `control/text` · [keeps a failed production Dialog draft for retry and aborts a pending write on route change](../../e2e/cdp-playground.spec.ts)
+- `control/swipe-navigation` · [uses native SwipeCell gesture and keyboard actions on a single control page](../../e2e/cdp-playground.spec.ts)
+- `navbar` · [updates Navbar in place and shows the pending spinner and result Toasts](../../e2e/cdp-playground.spec.ts)
 
 ## Control state decisions
 
@@ -516,77 +584,77 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/secret/concealed | secret-concealed · cdp-secret | Masks the value until you choose to reveal it. | a value rendered as a mask | Reset examples | [hides a revealed demo secret after remounting its fixture](../../e2e/cdp-playground.spec.ts#L1282) | Cell + masked note + visibility Icon |
 | Widget/secret/remount | secret-concealed · cdp-secret | Masks the value until you choose to reveal it. | sensitive visibility state that must be cleared when the example remounts | Reset examples | [hides a revealed demo secret after remounting its fixture](../../e2e/cdp-playground.spec.ts#L1282) | Cell + masked note + visibility Icon |
 | Widget/secret/revealed | secret-concealed · cdp-secret | Masks the value until you choose to reveal it. | a masked value shown after explicit user activation | Reset examples | [hides a revealed demo secret after remounting its fixture](../../e2e/cdp-playground.spec.ts#L1282) | Cell + masked note + visibility Icon |
-| Widget/tag/label-placement | tag-inline · cdp-tag-label | Shows one or more semantic Tags in the Cell note or beside the label. | an inline Tag next to the label | Reopen the page | [fits native Tags on one line and opens complete details from the remaining count](../../e2e/cdp-playground.spec.ts#L1539) | Cell + Tag (note or label) |
-| Widget/tag/multiple | tag-inline · cdp-tag-label | Shows one or more semantic Tags in the Cell note or beside the label. | a visible variant with multiple files, tags, choices or columns | Reopen the page | [fits native Tags on one line and opens complete details from the remaining count](../../e2e/cdp-playground.spec.ts#L1539) | Cell + Tag (note or label) |
-| Widget/tag/note-placement | tag-trailing · cdp-tag | Shows one or more semantic Tags in the Cell note or beside the label. | a trailing Tag in the Cell note | Reopen the page | [fits native Tags on one line and opens complete details from the remaining count](../../e2e/cdp-playground.spec.ts#L1539) | Cell + Tag (note or label) |
-| Widget/tag/single | tag-trailing · cdp-tag | Shows one or more semantic Tags in the Cell note or beside the label. | a separately observable single-item display variant | Reopen the page | [fits native Tags on one line and opens complete details from the remaining count](../../e2e/cdp-playground.spec.ts#L1539) | Cell + Tag (note or label) |
-| Widget/avatar/fallback | avatar-fallback · cdp-avatar, cdp-avatar-broken | Compares leading and trailing images and fallback initials. | an image substitute such as avatar initials | Reopen the page | [centers native Avatars in leading and trailing Cell positions](../../e2e/cdp-playground.spec.ts#L1513) | Cell + Avatar (left or right) |
-| Widget/avatar/image | avatar-image · cdp-avatar-image, cdp-avatar-right, cdp-avatar-icon | Compares leading and trailing images and fallback initials. | an avatar image source | Reopen the page | [centers native Avatars in leading and trailing Cell positions](../../e2e/cdp-playground.spec.ts#L1513) | Cell + Avatar (left or right) |
+| Widget/tag/label-placement | tag-inline · cdp-tag-label | Shows one or more semantic Tags in the Cell note or beside the label. | an inline Tag next to the label | Reopen the page | [fits native Tags on one line and opens complete details from the remaining count](../../e2e/cdp-playground.spec.ts#L1540) | Cell + Tag (note or label) |
+| Widget/tag/multiple | tag-inline · cdp-tag-label | Shows one or more semantic Tags in the Cell note or beside the label. | a visible variant with multiple files, tags, choices or columns | Reopen the page | [fits native Tags on one line and opens complete details from the remaining count](../../e2e/cdp-playground.spec.ts#L1540) | Cell + Tag (note or label) |
+| Widget/tag/note-placement | tag-trailing · cdp-tag | Shows one or more semantic Tags in the Cell note or beside the label. | a trailing Tag in the Cell note | Reopen the page | [fits native Tags on one line and opens complete details from the remaining count](../../e2e/cdp-playground.spec.ts#L1540) | Cell + Tag (note or label) |
+| Widget/tag/single | tag-trailing · cdp-tag | Shows one or more semantic Tags in the Cell note or beside the label. | a separately observable single-item display variant | Reopen the page | [fits native Tags on one line and opens complete details from the remaining count](../../e2e/cdp-playground.spec.ts#L1540) | Cell + Tag (note or label) |
+| Widget/avatar/fallback | avatar-fallback · cdp-avatar, cdp-avatar-broken | Compares leading and trailing images and fallback initials. | an image substitute such as avatar initials | Reopen the page | [centers native Avatars in leading and trailing Cell positions](../../e2e/cdp-playground.spec.ts#L1514) | Cell + Avatar (left or right) |
+| Widget/avatar/image | avatar-image · cdp-avatar-image, cdp-avatar-right, cdp-avatar-icon | Compares leading and trailing images and fallback initials. | an avatar image source | Reopen the page | [centers native Avatars in leading and trailing Cell positions](../../e2e/cdp-playground.spec.ts#L1514) | Cell + Avatar (left or right) |
 | Widget/text/aborted | text-retry · cdp-text-retry | The local save fails once. Confirm again to retry the same draft. | cancellation of an unresolved request | Reset examples | [aborts a pending showcase write when its lifetime ends and leaves the sibling untouched](../../src/cdp/__tests__/control-showcases.spec.ts#L78) | Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input |
 | Widget/text/canceled | text-default · cdp-text | Edits text in a native Dialog. Confirm applies the draft and Cancel discards it. | a staged edit or user decision that can be dismissed | Reset examples | [uses a native Input Dialog and only saves a confirmed draft](../../e2e/cdp-playground.spec.ts#L240) | Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input |
 | Widget/text/enabled | text-default · cdp-text | Edits text in a native Dialog. Confirm applies the draft and Cancel discards it. | an availability switch between operable and disabled configurations | Reset examples | [uses a native Input Dialog and only saves a confirmed draft](../../e2e/cdp-playground.spec.ts#L240) | Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input |
-| Widget/text/error | text-retry · cdp-text-retry | The local save fails once. Confirm again to retry the same draft. | an observable rejected asynchronous operation | Reset examples | [keeps a failed production Dialog draft for retry and aborts a pending write on route change](../../e2e/cdp-playground.spec.ts#L2834) | Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input |
-| Widget/text/opened | text-retry · cdp-text-retry | The local save fails once. Confirm again to retry the same draft. | an overlay, selector or form entry which opens for editing | Reset examples | [keeps a failed production Dialog draft for retry and aborts a pending write on route change](../../e2e/cdp-playground.spec.ts#L2834) | Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input |
-| Widget/text/pending | text-retry · cdp-text-retry | The local save fails once. Confirm again to retry the same draft. | observable waiting on an unresolved operation | Reset examples | [keeps a failed production Dialog draft for retry and aborts a pending write on route change](../../e2e/cdp-playground.spec.ts#L2834) | Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input |
+| Widget/text/error | text-retry · cdp-text-retry | The local save fails once. Confirm again to retry the same draft. | an observable rejected asynchronous operation | Reset examples | [keeps a failed production Dialog draft for retry and aborts a pending write on route change](../../e2e/cdp-playground.spec.ts#L2831) | Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input |
+| Widget/text/opened | text-retry · cdp-text-retry | The local save fails once. Confirm again to retry the same draft. | an overlay, selector or form entry which opens for editing | Reset examples | [keeps a failed production Dialog draft for retry and aborts a pending write on route change](../../e2e/cdp-playground.spec.ts#L2831) | Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input |
+| Widget/text/pending | text-retry · cdp-text-retry | The local save fails once. Confirm again to retry the same draft. | observable waiting on an unresolved operation | Reset examples | [keeps a failed production Dialog draft for retry and aborts a pending write on route change](../../e2e/cdp-playground.spec.ts#L2831) | Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input |
 | Widget/text/populated | text-default · cdp-text | Edits text in a native Dialog. Confirm applies the draft and Cancel discards it. | a visible nonempty content value or confirmed selection | Reset examples | [uses a native Input Dialog and only saves a confirmed draft](../../e2e/cdp-playground.spec.ts#L240) | Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input |
-| Widget/text/retry | text-retry · cdp-text-retry | The local save fails once. Confirm again to retry the same draft. | a fresh invocation after an operation fails | Reset examples | [keeps a failed production Dialog draft for retry and aborts a pending write on route change](../../e2e/cdp-playground.spec.ts#L2834) | Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input |
-| Widget/text/rollback | text-retry · cdp-text-retry | The local save fails once. Confirm again to retry the same draft. | a visible committed value preserved or restored after rejection | Reset examples | [keeps a failed production Dialog draft for retry and aborts a pending write on route change](../../e2e/cdp-playground.spec.ts#L2834) | Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input |
+| Widget/text/retry | text-retry · cdp-text-retry | The local save fails once. Confirm again to retry the same draft. | a fresh invocation after an operation fails | Reset examples | [keeps a failed production Dialog draft for retry and aborts a pending write on route change](../../e2e/cdp-playground.spec.ts#L2831) | Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input |
+| Widget/text/rollback | text-retry · cdp-text-retry | The local save fails once. Confirm again to retry the same draft. | a visible committed value preserved or restored after rejection | Reset examples | [keeps a failed production Dialog draft for retry and aborts a pending write on route change](../../e2e/cdp-playground.spec.ts#L2831) | Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input |
 | Widget/text/stale | text-retry · cdp-text-retry | The local save fails once. Confirm again to retry the same draft. | an obsolete asynchronous result which must not overwrite current data | Reset examples | [aborts a pending showcase write when its lifetime ends and leaves the sibling untouched](../../src/cdp/__tests__/control-showcases.spec.ts#L78) | Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input |
-| Widget/text/success | text-retry · cdp-text-retry | The local save fails once. Confirm again to retry the same draft. | a resolved operation reflected in the visible result | Reset examples | [keeps a failed production Dialog draft for retry and aborts a pending write on route change](../../e2e/cdp-playground.spec.ts#L2834) | Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input |
-| Widget/textarea/max-length | textarea-limit · cdp-textarea-limit | Edits multiline text in a bottom sheet and shows its first nonempty line in the Cell. | an editable string capped by a character limit | Reset examples | [shows the configured textarea counter and previews the first nonempty line while preserving the full draft](../../e2e/cdp-playground.spec.ts#L1428) | Cell → Sheet + Form + FormItem + Textarea |
-| Widget/textarea/opened | textarea-limit · cdp-textarea-limit | Edits multiline text in a bottom sheet and shows its first nonempty line in the Cell. | an overlay, selector or form entry which opens for editing | Reset examples | [shows the configured textarea counter and previews the first nonempty line while preserving the full draft](../../e2e/cdp-playground.spec.ts#L1428) | Cell → Sheet + Form + FormItem + Textarea |
-| Widget/textarea/populated | textarea-limit · cdp-textarea-limit | Edits multiline text in a bottom sheet and shows its first nonempty line in the Cell. | a visible nonempty content value or confirmed selection | Reset examples | [shows the configured textarea counter and previews the first nonempty line while preserving the full draft](../../e2e/cdp-playground.spec.ts#L1428) | Cell → Sheet + Form + FormItem + Textarea |
+| Widget/text/success | text-retry · cdp-text-retry | The local save fails once. Confirm again to retry the same draft. | a resolved operation reflected in the visible result | Reset examples | [keeps a failed production Dialog draft for retry and aborts a pending write on route change](../../e2e/cdp-playground.spec.ts#L2831) | Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input |
+| Widget/textarea/max-length | textarea-limit · cdp-textarea-limit | Edits multiline text in a bottom sheet and shows its first nonempty line in the Cell. | an editable string capped by a character limit | Reset examples | [shows the configured textarea counter and previews the first nonempty line while preserving the full draft](../../e2e/cdp-playground.spec.ts#L1427) | Cell → Sheet + Form + FormItem + Textarea |
+| Widget/textarea/opened | textarea-limit · cdp-textarea-limit | Edits multiline text in a bottom sheet and shows its first nonempty line in the Cell. | an overlay, selector or form entry which opens for editing | Reset examples | [shows the configured textarea counter and previews the first nonempty line while preserving the full draft](../../e2e/cdp-playground.spec.ts#L1427) | Cell → Sheet + Form + FormItem + Textarea |
+| Widget/textarea/populated | textarea-limit · cdp-textarea-limit | Edits multiline text in a bottom sheet and shows its first nonempty line in the Cell. | a visible nonempty content value or confirmed selection | Reset examples | [shows the configured textarea counter and previews the first nonempty line while preserving the full draft](../../e2e/cdp-playground.spec.ts#L1427) | Cell → Sheet + Form + FormItem + Textarea |
 | Widget/switch/aborted | switch-pending · cdp-switch-pending, cdp-switch-pending-off | Toggles a boolean value directly in the Cell. | cancellation of an unresolved request | Reset examples | [cancels both unresolved Switch writes when the showcase resets](../../src/cdp/__tests__/control-showcases.spec.ts#L59) | Cell rightIcon + Switch |
-| Widget/switch/disabled | switch-disabled · cdp-switch-disabled, cdp-switch-disabled-off | Toggles a boolean value directly in the Cell. | an operable control that can reject input when disabled | Reset examples | [shows six native Switch groups and preserves independent values across pending, failure and reset](../../e2e/cdp-playground.spec.ts#L2764) | Cell rightIcon + Switch |
-| Widget/switch/enabled | switch-default · cdp-switch, cdp-switch-off | Toggles a boolean value directly in the Cell. | an availability switch between operable and disabled configurations | Reset examples | [shows six native Switch groups and preserves independent values across pending, failure and reset](../../e2e/cdp-playground.spec.ts#L2764) | Cell rightIcon + Switch |
-| Widget/switch/error | switch-retry · cdp-switch-retry | The first save fails. Toggle again to retry. | an observable rejected asynchronous operation | Reset examples | [shows six native Switch groups and preserves independent values across pending, failure and reset](../../e2e/cdp-playground.spec.ts#L2764) | Cell rightIcon + Switch |
-| Widget/switch/off | switch-default · cdp-switch, cdp-switch-off | Toggles a boolean value directly in the Cell. | a switch that can be turned off | Reset examples | [shows six native Switch groups and preserves independent values across pending, failure and reset](../../e2e/cdp-playground.spec.ts#L2764) | Cell rightIcon + Switch |
-| Widget/switch/on | switch-default · cdp-switch, cdp-switch-off | Toggles a boolean value directly in the Cell. | a switch that can be turned on | Reset examples | [shows six native Switch groups and preserves independent values across pending, failure and reset](../../e2e/cdp-playground.spec.ts#L2764) | Cell rightIcon + Switch |
-| Widget/switch/pending | switch-pending · cdp-switch-pending, cdp-switch-pending-off | Toggles a boolean value directly in the Cell. | observable waiting on an unresolved operation | Reset examples | [shows six native Switch groups and preserves independent values across pending, failure and reset](../../e2e/cdp-playground.spec.ts#L2764) | Cell rightIcon + Switch |
-| Widget/switch/readonly | switch-readonly · cdp-switch-readonly, cdp-switch-readonly-off | Toggles a boolean value directly in the Cell. | a displayable value that has a distinct edit lock or read-only mode | Reset examples | [shows six native Switch groups and preserves independent values across pending, failure and reset](../../e2e/cdp-playground.spec.ts#L2764) | Cell rightIcon + Switch |
-| Widget/switch/reset | switch-default · cdp-switch, cdp-switch-off | Toggles a boolean value directly in the Cell. | a form draft restored to its initial data | Reset examples | [shows six native Switch groups and preserves independent values across pending, failure and reset](../../e2e/cdp-playground.spec.ts#L2764) | Cell rightIcon + Switch |
-| Widget/switch/retry | switch-retry · cdp-switch-retry | The first save fails. Toggle again to retry. | a fresh invocation after an operation fails | Reset examples | [shows six native Switch groups and preserves independent values across pending, failure and reset](../../e2e/cdp-playground.spec.ts#L2764) | Cell rightIcon + Switch |
-| Widget/switch/rollback | switch-retry · cdp-switch-retry | The first save fails. Toggle again to retry. | a visible committed value preserved or restored after rejection | Reset examples | [shows six native Switch groups and preserves independent values across pending, failure and reset](../../e2e/cdp-playground.spec.ts#L2764) | Cell rightIcon + Switch |
-| Widget/switch/success | switch-retry · cdp-switch-retry | The first save fails. Toggle again to retry. | a resolved operation reflected in the visible result | Reset examples | [shows six native Switch groups and preserves independent values across pending, failure and reset](../../e2e/cdp-playground.spec.ts#L2764) | Cell rightIcon + Switch |
-| Widget/checkbox/checked | checkbox-description · cdp-checkbox-described | Example description | a binary checkbox selection | Reset examples | [W15 switches the native Checkbox by its description and preserves the subject label](../../e2e/cdp-playground.spec.ts#L1899) | Cell rightIcon + square Checkbox |
-| Widget/checkbox/disabled | checkbox-disabled · cdp-checkbox-disabled | Toggles a boolean with a square Checkbox. | an operable control that can reject input when disabled | Reset examples | [W15 switches the native Checkbox by its description and preserves the subject label](../../e2e/cdp-playground.spec.ts#L1899) | Cell rightIcon + square Checkbox |
-| Widget/checkbox/readonly | checkbox-readonly · cdp-checkbox-readonly | Toggles a boolean with a square Checkbox. | a displayable value that has a distinct edit lock or read-only mode | Reset examples | [W15 switches the native Checkbox by its description and preserves the subject label](../../e2e/cdp-playground.spec.ts#L1899) | Cell rightIcon + square Checkbox |
-| Widget/checkbox/unchecked | checkbox-description · cdp-checkbox-described | Example description | a binary checkbox with no selection | Reset examples | [W15 switches the native Checkbox by its description and preserves the subject label](../../e2e/cdp-playground.spec.ts#L1899) | Cell rightIcon + square Checkbox |
-| Widget/checkbox-group/canceled | checkbox-group-empty · cdp-checkbox-group-empty | Stages multiple square Checkbox choices before confirmation. | a staged edit or user decision that can be dismissed | Reset examples | [uses native Calendar and group options with the keyboard and restores row focus on dismiss](../../e2e/cdp-playground.spec.ts#L395) | Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons |
-| Widget/checkbox-group/empty | checkbox-group-empty · cdp-checkbox-group-empty | Stages multiple square Checkbox choices before confirmation. | a meaningful empty value or selection | Reset examples | [uses native Calendar and group options with the keyboard and restores row focus on dismiss](../../e2e/cdp-playground.spec.ts#L395) | Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons |
-| Widget/slider/maximum | slider-default · cdp-slider | Shows the live value while dragging and commits on release. | an operable upper numerical endpoint | Reset examples | [P08 keeps the whole Slider track independent of summary width in Widget and Form Cards](../../e2e/cdp-playground.spec.ts#L1818) | Cell description + Slider; live note |
-| Widget/slider/minimum | slider-default · cdp-slider | Shows the live value while dragging and commits on release. | an operable lower numerical endpoint | Reset examples | [P08 keeps the whole Slider track independent of summary width in Widget and Form Cards](../../e2e/cdp-playground.spec.ts#L1818) | Cell description + Slider; live note |
-| Widget/picker/canceled | picker-default · cdp-picker | Confirms a selection from one or more native wheel columns. | a staged edit or user decision that can be dismissed | Reset examples | [uses native single and multicolumn pickers and three time modes](../../e2e/cdp-playground.spec.ts#L370) | Cell → Popup(bottom) + Picker |
-| Widget/picker/multiple | picker-multiple · cdp-picker-multiple | Confirms a selection from one or more native wheel columns. | a visible variant with multiple files, tags, choices or columns | Reset examples | [uses native single and multicolumn pickers and three time modes](../../e2e/cdp-playground.spec.ts#L370) | Cell → Popup(bottom) + Picker |
-| Widget/picker/opened | picker-default · cdp-picker | Confirms a selection from one or more native wheel columns. | an overlay, selector or form entry which opens for editing | Reset examples | [uses native single and multicolumn pickers and three time modes](../../e2e/cdp-playground.spec.ts#L370) | Cell → Popup(bottom) + Picker |
-| Widget/calendar/opened | calendar-default · cdp-calendar | Selects one day in the native Calendar. | an overlay, selector or form entry which opens for editing | Reset examples | [uses native Calendar and group options with the keyboard and restores row focus on dismiss](../../e2e/cdp-playground.spec.ts#L395) | Cell → Calendar(single) |
-| Widget/calendar/populated | calendar-default · cdp-calendar | Selects one day in the native Calendar. | a visible nonempty content value or confirmed selection | Reset examples | [uses native Calendar and group options with the keyboard and restores row focus on dismiss](../../e2e/cdp-playground.spec.ts#L395) | Cell → Calendar(single) |
-| Widget/date-picker/opened | date-picker-default · cdp-date-picker | Selects a date with a wheel picker. | an overlay, selector or form entry which opens for editing | Reset examples | [uses native single and multicolumn pickers and three time modes](../../e2e/cdp-playground.spec.ts#L370) | Cell → Popup(bottom) + DateTimePicker(date) |
-| Widget/date-picker/populated | date-picker-default · cdp-date-picker | Selects a date with a wheel picker. | a visible nonempty content value or confirmed selection | Reset examples | [shows native color presets and aligned Cell controls with slash dates and numeric slider values](../../e2e/cdp-playground.spec.ts#L1444) | Cell → Popup(bottom) + DateTimePicker(date) |
-| Widget/time-picker/opened | time-picker-default · cdp-time-picker | Selects an hour and minute with a wheel picker. | an overlay, selector or form entry which opens for editing | Reset examples | [uses native single and multicolumn pickers and three time modes](../../e2e/cdp-playground.spec.ts#L370) | Cell → Popup(bottom) + DateTimePicker(time) |
-| Widget/datetime-picker/opened | datetime-picker-default · cdp-datetime-picker | Confirms a date and time together. | an overlay, selector or form entry which opens for editing | Reset examples | [uses native single and multicolumn pickers and three time modes](../../e2e/cdp-playground.spec.ts#L370) | Cell → Popup(bottom) + DateTimePicker(datetime) |
-| Widget/color-picker/opened | color-picker-presets · cdp-color-picker-swatches | Chooses a custom color or a preset, then confirms the swatch. | an overlay, selector or form entry which opens for editing | Reset examples | [shows native color presets and aligned Cell controls with slash dates and numeric slider values](../../e2e/cdp-playground.spec.ts#L1444) | Cell → Popup + palette/RGBA/HEX + Buttons |
-| Widget/color-picker/preset | color-picker-presets · cdp-color-picker-swatches | Chooses a custom color or a preset, then confirms the swatch. | a native color palette with preset swatches | Reset examples | [shows native color presets and aligned Cell controls with slash dates and numeric slider values](../../e2e/cdp-playground.spec.ts#L1444) | Cell → Popup + palette/RGBA/HEX + Buttons |
+| Widget/switch/disabled | switch-disabled · cdp-switch-disabled, cdp-switch-disabled-off | Toggles a boolean value directly in the Cell. | an operable control that can reject input when disabled | Reset examples | [shows six native Switch groups and preserves independent values across pending, failure and reset](../../e2e/cdp-playground.spec.ts#L2761) | Cell rightIcon + Switch |
+| Widget/switch/enabled | switch-default · cdp-switch, cdp-switch-off | Toggles a boolean value directly in the Cell. | an availability switch between operable and disabled configurations | Reset examples | [shows six native Switch groups and preserves independent values across pending, failure and reset](../../e2e/cdp-playground.spec.ts#L2761) | Cell rightIcon + Switch |
+| Widget/switch/error | switch-retry · cdp-switch-retry | The first save fails. Toggle again to retry. | an observable rejected asynchronous operation | Reset examples | [shows six native Switch groups and preserves independent values across pending, failure and reset](../../e2e/cdp-playground.spec.ts#L2761) | Cell rightIcon + Switch |
+| Widget/switch/off | switch-default · cdp-switch, cdp-switch-off | Toggles a boolean value directly in the Cell. | a switch that can be turned off | Reset examples | [shows six native Switch groups and preserves independent values across pending, failure and reset](../../e2e/cdp-playground.spec.ts#L2761) | Cell rightIcon + Switch |
+| Widget/switch/on | switch-default · cdp-switch, cdp-switch-off | Toggles a boolean value directly in the Cell. | a switch that can be turned on | Reset examples | [shows six native Switch groups and preserves independent values across pending, failure and reset](../../e2e/cdp-playground.spec.ts#L2761) | Cell rightIcon + Switch |
+| Widget/switch/pending | switch-pending · cdp-switch-pending, cdp-switch-pending-off | Toggles a boolean value directly in the Cell. | observable waiting on an unresolved operation | Reset examples | [shows six native Switch groups and preserves independent values across pending, failure and reset](../../e2e/cdp-playground.spec.ts#L2761) | Cell rightIcon + Switch |
+| Widget/switch/readonly | switch-readonly · cdp-switch-readonly, cdp-switch-readonly-off | Toggles a boolean value directly in the Cell. | a displayable value that has a distinct edit lock or read-only mode | Reset examples | [shows six native Switch groups and preserves independent values across pending, failure and reset](../../e2e/cdp-playground.spec.ts#L2761) | Cell rightIcon + Switch |
+| Widget/switch/reset | switch-default · cdp-switch, cdp-switch-off | Toggles a boolean value directly in the Cell. | a form draft restored to its initial data | Reset examples | [shows six native Switch groups and preserves independent values across pending, failure and reset](../../e2e/cdp-playground.spec.ts#L2761) | Cell rightIcon + Switch |
+| Widget/switch/retry | switch-retry · cdp-switch-retry | The first save fails. Toggle again to retry. | a fresh invocation after an operation fails | Reset examples | [shows six native Switch groups and preserves independent values across pending, failure and reset](../../e2e/cdp-playground.spec.ts#L2761) | Cell rightIcon + Switch |
+| Widget/switch/rollback | switch-retry · cdp-switch-retry | The first save fails. Toggle again to retry. | a visible committed value preserved or restored after rejection | Reset examples | [shows six native Switch groups and preserves independent values across pending, failure and reset](../../e2e/cdp-playground.spec.ts#L2761) | Cell rightIcon + Switch |
+| Widget/switch/success | switch-retry · cdp-switch-retry | The first save fails. Toggle again to retry. | a resolved operation reflected in the visible result | Reset examples | [shows six native Switch groups and preserves independent values across pending, failure and reset](../../e2e/cdp-playground.spec.ts#L2761) | Cell rightIcon + Switch |
+| Widget/checkbox/checked | checkbox-description · cdp-checkbox-described | Example description | a binary checkbox selection | Reset examples | [W15 switches the native Checkbox by its description and preserves the subject label](../../e2e/cdp-playground.spec.ts#L1900) | Cell rightIcon + square Checkbox |
+| Widget/checkbox/disabled | checkbox-disabled · cdp-checkbox-disabled | Toggles a boolean with a square Checkbox. | an operable control that can reject input when disabled | Reset examples | [W15 switches the native Checkbox by its description and preserves the subject label](../../e2e/cdp-playground.spec.ts#L1900) | Cell rightIcon + square Checkbox |
+| Widget/checkbox/readonly | checkbox-readonly · cdp-checkbox-readonly | Toggles a boolean with a square Checkbox. | a displayable value that has a distinct edit lock or read-only mode | Reset examples | [W15 switches the native Checkbox by its description and preserves the subject label](../../e2e/cdp-playground.spec.ts#L1900) | Cell rightIcon + square Checkbox |
+| Widget/checkbox/unchecked | checkbox-description · cdp-checkbox-described | Example description | a binary checkbox with no selection | Reset examples | [W15 switches the native Checkbox by its description and preserves the subject label](../../e2e/cdp-playground.spec.ts#L1900) | Cell rightIcon + square Checkbox |
+| Widget/checkbox-group/canceled | checkbox-group-empty · cdp-checkbox-group-empty | Stages multiple square Checkbox choices before confirmation. | a staged edit or user decision that can be dismissed | Reset examples | [uses native Calendar and group options with the keyboard and restores row focus on dismiss](../../e2e/cdp-playground.spec.ts#L394) | Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons |
+| Widget/checkbox-group/empty | checkbox-group-empty · cdp-checkbox-group-empty | Stages multiple square Checkbox choices before confirmation. | a meaningful empty value or selection | Reset examples | [uses native Calendar and group options with the keyboard and restores row focus on dismiss](../../e2e/cdp-playground.spec.ts#L394) | Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons |
+| Widget/slider/maximum | slider-default · cdp-slider | Shows the live value while dragging and commits on release. | an operable upper numerical endpoint | Reset examples | [P08 keeps the whole Slider track independent of summary width in Widget and Form Cards](../../e2e/cdp-playground.spec.ts#L1819) | Cell description + Slider; live note |
+| Widget/slider/minimum | slider-default · cdp-slider | Shows the live value while dragging and commits on release. | an operable lower numerical endpoint | Reset examples | [P08 keeps the whole Slider track independent of summary width in Widget and Form Cards](../../e2e/cdp-playground.spec.ts#L1819) | Cell description + Slider; live note |
+| Widget/picker/canceled | picker-default · cdp-picker | Confirms a selection from one or more native wheel columns. | a staged edit or user decision that can be dismissed | Reset examples | [uses native single and multicolumn pickers and three time modes](../../e2e/cdp-playground.spec.ts#L369) | Cell → Popup(bottom) + Picker |
+| Widget/picker/multiple | picker-multiple · cdp-picker-multiple | Confirms a selection from one or more native wheel columns. | a visible variant with multiple files, tags, choices or columns | Reset examples | [uses native single and multicolumn pickers and three time modes](../../e2e/cdp-playground.spec.ts#L369) | Cell → Popup(bottom) + Picker |
+| Widget/picker/opened | picker-default · cdp-picker | Confirms a selection from one or more native wheel columns. | an overlay, selector or form entry which opens for editing | Reset examples | [uses native single and multicolumn pickers and three time modes](../../e2e/cdp-playground.spec.ts#L369) | Cell → Popup(bottom) + Picker |
+| Widget/calendar/opened | calendar-default · cdp-calendar | Selects one day in the native Calendar. | an overlay, selector or form entry which opens for editing | Reset examples | [uses native Calendar and group options with the keyboard and restores row focus on dismiss](../../e2e/cdp-playground.spec.ts#L394) | Cell → Calendar(single) |
+| Widget/calendar/populated | calendar-default · cdp-calendar | Selects one day in the native Calendar. | a visible nonempty content value or confirmed selection | Reset examples | [uses native Calendar and group options with the keyboard and restores row focus on dismiss](../../e2e/cdp-playground.spec.ts#L394) | Cell → Calendar(single) |
+| Widget/date-picker/opened | date-picker-default · cdp-date-picker | Selects a date with a wheel picker. | an overlay, selector or form entry which opens for editing | Reset examples | [uses native single and multicolumn pickers and three time modes](../../e2e/cdp-playground.spec.ts#L369) | Cell → Popup(bottom) + DateTimePicker(date) |
+| Widget/date-picker/populated | date-picker-default · cdp-date-picker | Selects a date with a wheel picker. | a visible nonempty content value or confirmed selection | Reset examples | [shows native color presets and aligned Cell controls with slash dates and numeric slider values](../../e2e/cdp-playground.spec.ts#L1443) | Cell → Popup(bottom) + DateTimePicker(date) |
+| Widget/time-picker/opened | time-picker-default · cdp-time-picker | Selects an hour and minute with a wheel picker. | an overlay, selector or form entry which opens for editing | Reset examples | [uses native single and multicolumn pickers and three time modes](../../e2e/cdp-playground.spec.ts#L369) | Cell → Popup(bottom) + DateTimePicker(time) |
+| Widget/datetime-picker/opened | datetime-picker-default · cdp-datetime-picker | Confirms a date and time together. | an overlay, selector or form entry which opens for editing | Reset examples | [uses native single and multicolumn pickers and three time modes](../../e2e/cdp-playground.spec.ts#L369) | Cell → Popup(bottom) + DateTimePicker(datetime) |
+| Widget/color-picker/opened | color-picker-presets · cdp-color-picker-swatches | Chooses a custom color or a preset, then confirms the swatch. | an overlay, selector or form entry which opens for editing | Reset examples | [shows native color presets and aligned Cell controls with slash dates and numeric slider values](../../e2e/cdp-playground.spec.ts#L1443) | Cell → Popup + palette/RGBA/HEX + Buttons |
+| Widget/color-picker/preset | color-picker-presets · cdp-color-picker-swatches | Chooses a custom color or a preset, then confirms the swatch. | a native color palette with preset swatches | Reset examples | [shows native color presets and aligned Cell controls with slash dates and numeric slider values](../../e2e/cdp-playground.spec.ts#L1443) | Cell → Popup + palette/RGBA/HEX + Buttons |
 | Widget/file-upload/empty | file-upload-default · cdp-file-upload | Chooses one file directly or stages several before confirmation. | a meaningful empty value or selection | Reset examples | [stages an Upload file locally and commits only after confirmation](../../e2e/cdp-playground.spec.ts#L1088) | Cell → chooser or Popup + Upload |
 | Widget/file-upload/opened | file-upload-default · cdp-file-upload | Chooses one file directly or stages several before confirmation. | an overlay, selector or form entry which opens for editing | Reset examples | [stages an Upload file locally and commits only after confirmation](../../e2e/cdp-playground.spec.ts#L1088) | Cell → chooser or Popup + Upload |
 | Widget/file-upload/populated | file-upload-default · cdp-file-upload | Chooses one file directly or stages several before confirmation. | a visible nonempty content value or confirmed selection | Reset examples | [stages an Upload file locally and commits only after confirmation](../../e2e/cdp-playground.spec.ts#L1088) | Cell → chooser or Popup + Upload |
-| Widget/external-link/enabled | external-link-default · cdp-external-link | Sends an HTTP link to a local browser adapter. | an availability switch between operable and disabled configurations | Reopen the page | [keeps external-link demo requests within the safe local mock and captures its result](../../e2e/cdp-playground.spec.ts#L2180) | Cell + external-link Icon |
-| Widget/external-link/error | external-link-failure · cdp-external-link-error | Sends an HTTP link to a local browser adapter. | an observable rejected asynchronous operation | Reopen the page | [keeps external-link demo requests within the safe local mock and captures its result](../../e2e/cdp-playground.spec.ts#L2180) | Cell + external-link Icon |
-| Widget/external-link/success | external-link-default · cdp-external-link | Sends an HTTP link to a local browser adapter. | a resolved operation reflected in the visible result | Reopen the page | [keeps external-link demo requests within the safe local mock and captures its result](../../e2e/cdp-playground.spec.ts#L2180) | Cell + external-link Icon |
-| Widget/swipe-navigation/disabled-option | swipe-navigation-disabled · cdp-swipe-navigation-disabled-option | Opens a link or reveals row commands on swipe. | selectable options with individual availability | Reset examples | [uses native SwipeCell gesture and keyboard actions on a single control page](../../e2e/cdp-playground.spec.ts#L2891) | SwipeCell + navigation Cell + right Buttons |
-| Widget/swipe-navigation/keyboard | swipe-navigation-default · cdp-swipe-navigation | Opens a link or reveals row commands on swipe. | the equivalent keyboard route for SwipeCell actions | Reset examples | [uses native SwipeCell gesture and keyboard actions on a single control page](../../e2e/cdp-playground.spec.ts#L2891) | SwipeCell + navigation Cell + right Buttons |
-| Widget/swipe-navigation/swipe-closed | swipe-navigation-default · cdp-swipe-navigation | Opens a link or reveals row commands on swipe. | a SwipeCell with hidden actions | Reset examples | [uses native SwipeCell gesture and keyboard actions on a single control page](../../e2e/cdp-playground.spec.ts#L2891) | SwipeCell + navigation Cell + right Buttons |
-| Widget/swipe-navigation/swipe-open | swipe-navigation-default · cdp-swipe-navigation | Opens a link or reveals row commands on swipe. | a swipe gesture exposing the action strip | Reset examples | [uses native SwipeCell gesture and keyboard actions on a single control page](../../e2e/cdp-playground.spec.ts#L2891) | SwipeCell + navigation Cell + right Buttons |
-| FormField/text/dirty | field-text-default · field-text-default-form | Edits a Form draft and validates it on save. | a mutable form draft with changes | Reset examples | [keeps isolated FormField drafts and restores them on reset](../../e2e/cdp-playground.spec.ts#L2813) | FormItem + Cell + Input |
-| FormField/text/disabled | field-text-disabled · field-text-disabled-form | Edits a Form draft and validates it on save. | an operable control that can reject input when disabled | Reset examples | [keeps isolated FormField drafts and restores them on reset](../../e2e/cdp-playground.spec.ts#L2813) | FormItem + Cell + Input |
-| FormField/text/enabled | field-text-default · field-text-default-form | Edits a Form draft and validates it on save. | an availability switch between operable and disabled configurations | Reset examples | [keeps isolated FormField drafts and restores them on reset](../../e2e/cdp-playground.spec.ts#L2813) | FormItem + Cell + Input |
-| FormField/text/populated | field-text-default · field-text-default-form | Edits a Form draft and validates it on save. | a visible nonempty content value or confirmed selection | Reset examples | [keeps isolated FormField drafts and restores them on reset](../../e2e/cdp-playground.spec.ts#L2813) | FormItem + Cell + Input |
-| FormField/text/pristine | field-text-default · field-text-default-form | Edits a Form draft and validates it on save. | a form draft matching its initial data | Reset examples | [keeps isolated FormField drafts and restores them on reset](../../e2e/cdp-playground.spec.ts#L2813) | FormItem + Cell + Input |
-| FormField/text/readonly | field-text-readonly · field-text-readonly-form | Edits a Form draft and validates it on save. | a displayable value that has a distinct edit lock or read-only mode | Reset examples | [keeps isolated FormField drafts and restores them on reset](../../e2e/cdp-playground.spec.ts#L2813) | FormItem + Cell + Input |
-| FormField/text/reset | field-text-default · field-text-default-form | Edits a Form draft and validates it on save. | a form draft restored to its initial data | Reset examples | [keeps isolated FormField drafts and restores them on reset](../../e2e/cdp-playground.spec.ts#L2813) | FormItem + Cell + Input |
-| FormField/slider/dirty | field-slider-default · field-slider-default-form | Shows a live preview and updates the Form draft on release. | a mutable form draft with changes | Reset examples | [P08 keeps the whole Slider track independent of summary width in Widget and Form Cards](../../e2e/cdp-playground.spec.ts#L1818) | FormItem + Cell description + Slider; live note |
-| FormField/slider/maximum | field-slider-default · field-slider-default-form | Shows a live preview and updates the Form draft on release. | an operable upper numerical endpoint | Reset examples | [P08 keeps the whole Slider track independent of summary width in Widget and Form Cards](../../e2e/cdp-playground.spec.ts#L1818) | FormItem + Cell description + Slider; live note |
-| FormField/slider/minimum | field-slider-default · field-slider-default-form | Shows a live preview and updates the Form draft on release. | an operable lower numerical endpoint | Reset examples | [P08 keeps the whole Slider track independent of summary width in Widget and Form Cards](../../e2e/cdp-playground.spec.ts#L1818) | FormItem + Cell description + Slider; live note |
+| Widget/external-link/enabled | external-link-default · cdp-external-link | Sends an HTTP link to a local browser adapter. | an availability switch between operable and disabled configurations | Reopen the page | [keeps external-link demo requests within the safe local mock and captures its result](../../e2e/cdp-playground.spec.ts#L2177) | Cell + external-link Icon |
+| Widget/external-link/error | external-link-failure · cdp-external-link-error | Sends an HTTP link to a local browser adapter. | an observable rejected asynchronous operation | Reopen the page | [keeps external-link demo requests within the safe local mock and captures its result](../../e2e/cdp-playground.spec.ts#L2177) | Cell + external-link Icon |
+| Widget/external-link/success | external-link-default · cdp-external-link | Sends an HTTP link to a local browser adapter. | a resolved operation reflected in the visible result | Reopen the page | [keeps external-link demo requests within the safe local mock and captures its result](../../e2e/cdp-playground.spec.ts#L2177) | Cell + external-link Icon |
+| Widget/swipe-navigation/disabled-option | swipe-navigation-disabled · cdp-swipe-navigation-disabled-option | Opens a link or reveals row commands on swipe. | selectable options with individual availability | Reset examples | [uses native SwipeCell gesture and keyboard actions on a single control page](../../e2e/cdp-playground.spec.ts#L2888) | SwipeCell + navigation Cell + right Buttons |
+| Widget/swipe-navigation/keyboard | swipe-navigation-default · cdp-swipe-navigation | Opens a link or reveals row commands on swipe. | the equivalent keyboard route for SwipeCell actions | Reset examples | [uses native SwipeCell gesture and keyboard actions on a single control page](../../e2e/cdp-playground.spec.ts#L2888) | SwipeCell + navigation Cell + right Buttons |
+| Widget/swipe-navigation/swipe-closed | swipe-navigation-default · cdp-swipe-navigation | Opens a link or reveals row commands on swipe. | a SwipeCell with hidden actions | Reset examples | [uses native SwipeCell gesture and keyboard actions on a single control page](../../e2e/cdp-playground.spec.ts#L2888) | SwipeCell + navigation Cell + right Buttons |
+| Widget/swipe-navigation/swipe-open | swipe-navigation-default · cdp-swipe-navigation | Opens a link or reveals row commands on swipe. | a swipe gesture exposing the action strip | Reset examples | [uses native SwipeCell gesture and keyboard actions on a single control page](../../e2e/cdp-playground.spec.ts#L2888) | SwipeCell + navigation Cell + right Buttons |
+| FormField/text/dirty | field-text-default · field-text-default-form | Edits a Form draft and validates it on save. | a mutable form draft with changes | Reset examples | [keeps isolated FormField drafts and restores them on reset](../../e2e/cdp-playground.spec.ts#L2810) | FormItem + Cell + Input |
+| FormField/text/disabled | field-text-disabled · field-text-disabled-form | Edits a Form draft and validates it on save. | an operable control that can reject input when disabled | Reset examples | [keeps isolated FormField drafts and restores them on reset](../../e2e/cdp-playground.spec.ts#L2810) | FormItem + Cell + Input |
+| FormField/text/enabled | field-text-default · field-text-default-form | Edits a Form draft and validates it on save. | an availability switch between operable and disabled configurations | Reset examples | [keeps isolated FormField drafts and restores them on reset](../../e2e/cdp-playground.spec.ts#L2810) | FormItem + Cell + Input |
+| FormField/text/populated | field-text-default · field-text-default-form | Edits a Form draft and validates it on save. | a visible nonempty content value or confirmed selection | Reset examples | [keeps isolated FormField drafts and restores them on reset](../../e2e/cdp-playground.spec.ts#L2810) | FormItem + Cell + Input |
+| FormField/text/pristine | field-text-default · field-text-default-form | Edits a Form draft and validates it on save. | a form draft matching its initial data | Reset examples | [keeps isolated FormField drafts and restores them on reset](../../e2e/cdp-playground.spec.ts#L2810) | FormItem + Cell + Input |
+| FormField/text/readonly | field-text-readonly · field-text-readonly-form | Edits a Form draft and validates it on save. | a displayable value that has a distinct edit lock or read-only mode | Reset examples | [keeps isolated FormField drafts and restores them on reset](../../e2e/cdp-playground.spec.ts#L2810) | FormItem + Cell + Input |
+| FormField/text/reset | field-text-default · field-text-default-form | Edits a Form draft and validates it on save. | a form draft restored to its initial data | Reset examples | [keeps isolated FormField drafts and restores them on reset](../../e2e/cdp-playground.spec.ts#L2810) | FormItem + Cell + Input |
+| FormField/slider/dirty | field-slider-default · field-slider-default-form | Shows a live preview and updates the Form draft on release. | a mutable form draft with changes | Reset examples | [P08 keeps the whole Slider track independent of summary width in Widget and Form Cards](../../e2e/cdp-playground.spec.ts#L1819) | FormItem + Cell description + Slider; live note |
+| FormField/slider/maximum | field-slider-default · field-slider-default-form | Shows a live preview and updates the Form draft on release. | an operable upper numerical endpoint | Reset examples | [P08 keeps the whole Slider track independent of summary width in Widget and Form Cards](../../e2e/cdp-playground.spec.ts#L1819) | FormItem + Cell description + Slider; live note |
+| FormField/slider/minimum | field-slider-default · field-slider-default-form | Shows a live preview and updates the Form draft on release. | an operable lower numerical endpoint | Reset examples | [P08 keeps the whole Slider track independent of summary width in Widget and Form Cards](../../e2e/cdp-playground.spec.ts#L1819) | FormItem + Cell description + Slider; live note |
 
 ### Blocked state evidence
 
@@ -1467,7 +1535,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/readonly | checked | readonly Widget (Cell + note) does not expose a binary checkbox selection in its production composition. |
 | Widget/readonly | collapsed | readonly Widget (Cell + note) does not expose expandable content with a closed panel in its production composition. |
 | Widget/readonly | concealed | readonly Widget (Cell + note) does not expose a value rendered as a mask in its production composition. |
-| Widget/readonly | dark | readonly Widget (Cell + note) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/readonly | dark | readonly Widget (Cell + note) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/readonly | destructive | readonly Widget (Cell + note) does not expose a command with destructive confirmation in its production composition. |
 | Widget/readonly | dirty | readonly Widget (Cell + note) does not expose a mutable form draft with changes in its production composition. |
 | Widget/readonly | disabled | readonly Widget (Cell + note) does not expose an operable control that can reject input when disabled in its production composition. |
@@ -1491,17 +1559,17 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/readonly | invalid-size | readonly Widget (Cell + note) does not expose an enforced upload byte limit in its production composition. |
 | Widget/readonly | invalid-type | readonly Widget (Cell + note) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/readonly | keyboard | readonly Widget (Cell + note) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/readonly | keyboard-focus | readonly Widget (Cell + note) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/readonly | keyboard-focus | readonly Widget (Cell + note) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/readonly | label-placement | readonly Widget (Cell + note) does not expose an inline Tag next to the label in its production composition. |
-| Widget/readonly | light | readonly Widget (Cell + note) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
-| Widget/readonly | long-localization | readonly Widget (Cell + note) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/readonly | light | readonly Widget (Cell + note) is exercised in its actual control or app settings context for the current control under the application light theme. |
+| Widget/readonly | long-localization | readonly Widget (Cell + note) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/readonly | max-length | readonly Widget (Cell + note) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/readonly | maximum | readonly Widget (Cell + note) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/readonly | milliseconds | readonly Widget (Cell + note) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/readonly | minimum | readonly Widget (Cell + note) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/readonly | missing-image | readonly Widget (Cell + note) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/readonly | multiple | readonly Widget (Cell + note) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/readonly | narrow-viewport | readonly Widget (Cell + note) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/readonly | narrow-viewport | readonly Widget (Cell + note) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/readonly | neutral | readonly Widget (Cell + note) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/readonly | note-placement | readonly Widget (Cell + note) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/readonly | off | readonly Widget (Cell + note) does not expose a switch that can be turned off in its production composition. |
@@ -1526,7 +1594,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/readonly | revealed | readonly Widget (Cell + note) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/readonly | rollback | readonly Widget (Cell + note) uses a local value or synchronous interaction in this example and has no asynchronous path for a visible committed value preserved or restored after rejection. |
 | Widget/readonly | single | readonly Widget (Cell + note) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/readonly | skeleton | readonly Widget (Cell + note) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/readonly | skeleton | readonly Widget (Cell + note) is classified in the first-read Skeleton placement table. |
 | Widget/readonly | stale | readonly Widget (Cell + note) uses a local value or synchronous interaction in this example and has no asynchronous path for an obsolete asynchronous result which must not overwrite current data. |
 | Widget/readonly | step | readonly Widget (Cell + note) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/readonly | submission-lock | readonly Widget (Cell + note) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
@@ -1547,7 +1615,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/readonly-multiline | checked | readonly-multiline Widget (Cell + description) does not expose a binary checkbox selection in its production composition. |
 | Widget/readonly-multiline | collapsed | readonly-multiline Widget (Cell + description) does not expose expandable content with a closed panel in its production composition. |
 | Widget/readonly-multiline | concealed | readonly-multiline Widget (Cell + description) does not expose a value rendered as a mask in its production composition. |
-| Widget/readonly-multiline | dark | readonly-multiline Widget (Cell + description) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/readonly-multiline | dark | readonly-multiline Widget (Cell + description) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/readonly-multiline | destructive | readonly-multiline Widget (Cell + description) does not expose a command with destructive confirmation in its production composition. |
 | Widget/readonly-multiline | dirty | readonly-multiline Widget (Cell + description) does not expose a mutable form draft with changes in its production composition. |
 | Widget/readonly-multiline | disabled | readonly-multiline Widget (Cell + description) does not expose an operable control that can reject input when disabled in its production composition. |
@@ -1571,17 +1639,17 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/readonly-multiline | invalid-size | readonly-multiline Widget (Cell + description) does not expose an enforced upload byte limit in its production composition. |
 | Widget/readonly-multiline | invalid-type | readonly-multiline Widget (Cell + description) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/readonly-multiline | keyboard | readonly-multiline Widget (Cell + description) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/readonly-multiline | keyboard-focus | readonly-multiline Widget (Cell + description) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/readonly-multiline | keyboard-focus | readonly-multiline Widget (Cell + description) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/readonly-multiline | label-placement | readonly-multiline Widget (Cell + description) does not expose an inline Tag next to the label in its production composition. |
-| Widget/readonly-multiline | light | readonly-multiline Widget (Cell + description) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
-| Widget/readonly-multiline | long-localization | readonly-multiline Widget (Cell + description) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/readonly-multiline | light | readonly-multiline Widget (Cell + description) is exercised in its actual control or app settings context for the current control under the application light theme. |
+| Widget/readonly-multiline | long-localization | readonly-multiline Widget (Cell + description) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/readonly-multiline | max-length | readonly-multiline Widget (Cell + description) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/readonly-multiline | maximum | readonly-multiline Widget (Cell + description) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/readonly-multiline | milliseconds | readonly-multiline Widget (Cell + description) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/readonly-multiline | minimum | readonly-multiline Widget (Cell + description) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/readonly-multiline | missing-image | readonly-multiline Widget (Cell + description) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/readonly-multiline | multiple | readonly-multiline Widget (Cell + description) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/readonly-multiline | narrow-viewport | readonly-multiline Widget (Cell + description) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/readonly-multiline | narrow-viewport | readonly-multiline Widget (Cell + description) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/readonly-multiline | neutral | readonly-multiline Widget (Cell + description) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/readonly-multiline | note-placement | readonly-multiline Widget (Cell + description) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/readonly-multiline | off | readonly-multiline Widget (Cell + description) does not expose a switch that can be turned off in its production composition. |
@@ -1606,7 +1674,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/readonly-multiline | revealed | readonly-multiline Widget (Cell + description) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/readonly-multiline | rollback | readonly-multiline Widget (Cell + description) uses a local value or synchronous interaction in this example and has no asynchronous path for a visible committed value preserved or restored after rejection. |
 | Widget/readonly-multiline | single | readonly-multiline Widget (Cell + description) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/readonly-multiline | skeleton | readonly-multiline Widget (Cell + description) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/readonly-multiline | skeleton | readonly-multiline Widget (Cell + description) is classified in the first-read Skeleton placement table. |
 | Widget/readonly-multiline | stale | readonly-multiline Widget (Cell + description) uses a local value or synchronous interaction in this example and has no asynchronous path for an obsolete asynchronous result which must not overwrite current data. |
 | Widget/readonly-multiline | step | readonly-multiline Widget (Cell + description) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/readonly-multiline | submission-lock | readonly-multiline Widget (Cell + description) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
@@ -1626,7 +1694,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/readonly-collapse | canceled | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) does not expose a staged edit or user decision that can be dismissed in its production composition. |
 | Widget/readonly-collapse | checked | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) does not expose a binary checkbox selection in its production composition. |
 | Widget/readonly-collapse | concealed | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) does not expose a value rendered as a mask in its production composition. |
-| Widget/readonly-collapse | dark | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/readonly-collapse | dark | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/readonly-collapse | destructive | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) does not expose a command with destructive confirmation in its production composition. |
 | Widget/readonly-collapse | dirty | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) does not expose a mutable form draft with changes in its production composition. |
 | Widget/readonly-collapse | disabled-fields | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) does not expose a form operation containing disabled fields in its production composition. |
@@ -1647,17 +1715,17 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/readonly-collapse | invalid-size | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) does not expose an enforced upload byte limit in its production composition. |
 | Widget/readonly-collapse | invalid-type | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/readonly-collapse | keyboard | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/readonly-collapse | keyboard-focus | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/readonly-collapse | keyboard-focus | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/readonly-collapse | label-placement | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) does not expose an inline Tag next to the label in its production composition. |
-| Widget/readonly-collapse | light | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
-| Widget/readonly-collapse | long-localization | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/readonly-collapse | light | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) is exercised in its actual control or app settings context for the current control under the application light theme. |
+| Widget/readonly-collapse | long-localization | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/readonly-collapse | max-length | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/readonly-collapse | maximum | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/readonly-collapse | milliseconds | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/readonly-collapse | minimum | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/readonly-collapse | missing-image | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/readonly-collapse | multiple | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/readonly-collapse | narrow-viewport | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/readonly-collapse | narrow-viewport | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/readonly-collapse | neutral | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/readonly-collapse | note-placement | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/readonly-collapse | off | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) does not expose a switch that can be turned off in its production composition. |
@@ -1682,7 +1750,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/readonly-collapse | revealed | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/readonly-collapse | rollback | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) uses a local value or synchronous interaction in this example and has no asynchronous path for a visible committed value preserved or restored after rejection. |
 | Widget/readonly-collapse | single | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/readonly-collapse | skeleton | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/readonly-collapse | skeleton | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) is classified in the first-read Skeleton placement table. |
 | Widget/readonly-collapse | stale | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) uses a local value or synchronous interaction in this example and has no asynchronous path for an obsolete asynchronous result which must not overwrite current data. |
 | Widget/readonly-collapse | step | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/readonly-collapse | submission-lock | readonly-collapse Widget (Collapse + CollapsePanel + native header Cell) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
@@ -1702,7 +1770,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/copy-text | checked | copy-text Widget (Cell + note + copy Icon) does not expose a binary checkbox selection in its production composition. |
 | Widget/copy-text | collapsed | copy-text Widget (Cell + note + copy Icon) does not expose expandable content with a closed panel in its production composition. |
 | Widget/copy-text | concealed | copy-text Widget (Cell + note + copy Icon) does not expose a value rendered as a mask in its production composition. |
-| Widget/copy-text | dark | copy-text Widget (Cell + note + copy Icon) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/copy-text | dark | copy-text Widget (Cell + note + copy Icon) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/copy-text | destructive | copy-text Widget (Cell + note + copy Icon) does not expose a command with destructive confirmation in its production composition. |
 | Widget/copy-text | dirty | copy-text Widget (Cell + note + copy Icon) does not expose a mutable form draft with changes in its production composition. |
 | Widget/copy-text | disabled-fields | copy-text Widget (Cell + note + copy Icon) does not expose a form operation containing disabled fields in its production composition. |
@@ -1721,18 +1789,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/copy-text | invalid-size | copy-text Widget (Cell + note + copy Icon) does not expose an enforced upload byte limit in its production composition. |
 | Widget/copy-text | invalid-type | copy-text Widget (Cell + note + copy Icon) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/copy-text | keyboard | copy-text Widget (Cell + note + copy Icon) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/copy-text | keyboard-focus | copy-text Widget (Cell + note + copy Icon) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/copy-text | keyboard-focus | copy-text Widget (Cell + note + copy Icon) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/copy-text | label-placement | copy-text Widget (Cell + note + copy Icon) does not expose an inline Tag next to the label in its production composition. |
-| Widget/copy-text | light | copy-text Widget (Cell + note + copy Icon) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/copy-text | light | copy-text Widget (Cell + note + copy Icon) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/copy-text | long | copy-text Widget (Cell + note + copy Icon) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/copy-text | long-localization | copy-text Widget (Cell + note + copy Icon) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/copy-text | long-localization | copy-text Widget (Cell + note + copy Icon) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/copy-text | max-length | copy-text Widget (Cell + note + copy Icon) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/copy-text | maximum | copy-text Widget (Cell + note + copy Icon) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/copy-text | milliseconds | copy-text Widget (Cell + note + copy Icon) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/copy-text | minimum | copy-text Widget (Cell + note + copy Icon) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/copy-text | missing-image | copy-text Widget (Cell + note + copy Icon) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/copy-text | multiple | copy-text Widget (Cell + note + copy Icon) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/copy-text | narrow-viewport | copy-text Widget (Cell + note + copy Icon) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/copy-text | narrow-viewport | copy-text Widget (Cell + note + copy Icon) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/copy-text | neutral | copy-text Widget (Cell + note + copy Icon) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/copy-text | note-placement | copy-text Widget (Cell + note + copy Icon) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/copy-text | off | copy-text Widget (Cell + note + copy Icon) does not expose a switch that can be turned off in its production composition. |
@@ -1755,7 +1823,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/copy-text | revealed | copy-text Widget (Cell + note + copy Icon) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/copy-text | rollback | copy-text Widget (Cell + note + copy Icon) does not expose a visible committed value preserved or restored after rejection in its production composition. |
 | Widget/copy-text | single | copy-text Widget (Cell + note + copy Icon) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/copy-text | skeleton | copy-text Widget (Cell + note + copy Icon) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/copy-text | skeleton | copy-text Widget (Cell + note + copy Icon) is classified in the first-read Skeleton placement table. |
 | Widget/copy-text | step | copy-text Widget (Cell + note + copy Icon) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/copy-text | submission-lock | copy-text Widget (Cell + note + copy Icon) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/copy-text | success-tone | copy-text Widget (Cell + note + copy Icon) does not expose a status indicator with a success tone in its production composition. |
@@ -1772,7 +1840,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/secret | canceled | secret Widget (Cell + masked note + visibility Icon) does not expose a staged edit or user decision that can be dismissed in its production composition. |
 | Widget/secret | checked | secret Widget (Cell + masked note + visibility Icon) does not expose a binary checkbox selection in its production composition. |
 | Widget/secret | collapsed | secret Widget (Cell + masked note + visibility Icon) does not expose expandable content with a closed panel in its production composition. |
-| Widget/secret | dark | secret Widget (Cell + masked note + visibility Icon) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/secret | dark | secret Widget (Cell + masked note + visibility Icon) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/secret | destructive | secret Widget (Cell + masked note + visibility Icon) does not expose a command with destructive confirmation in its production composition. |
 | Widget/secret | dirty | secret Widget (Cell + masked note + visibility Icon) does not expose a mutable form draft with changes in its production composition. |
 | Widget/secret | disabled-fields | secret Widget (Cell + masked note + visibility Icon) does not expose a form operation containing disabled fields in its production composition. |
@@ -1794,18 +1862,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/secret | invalid-size | secret Widget (Cell + masked note + visibility Icon) does not expose an enforced upload byte limit in its production composition. |
 | Widget/secret | invalid-type | secret Widget (Cell + masked note + visibility Icon) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/secret | keyboard | secret Widget (Cell + masked note + visibility Icon) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/secret | keyboard-focus | secret Widget (Cell + masked note + visibility Icon) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/secret | keyboard-focus | secret Widget (Cell + masked note + visibility Icon) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/secret | label-placement | secret Widget (Cell + masked note + visibility Icon) does not expose an inline Tag next to the label in its production composition. |
-| Widget/secret | light | secret Widget (Cell + masked note + visibility Icon) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/secret | light | secret Widget (Cell + masked note + visibility Icon) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/secret | long | secret Widget (Cell + masked note + visibility Icon) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/secret | long-localization | secret Widget (Cell + masked note + visibility Icon) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/secret | long-localization | secret Widget (Cell + masked note + visibility Icon) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/secret | max-length | secret Widget (Cell + masked note + visibility Icon) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/secret | maximum | secret Widget (Cell + masked note + visibility Icon) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/secret | milliseconds | secret Widget (Cell + masked note + visibility Icon) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/secret | minimum | secret Widget (Cell + masked note + visibility Icon) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/secret | missing-image | secret Widget (Cell + masked note + visibility Icon) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/secret | multiple | secret Widget (Cell + masked note + visibility Icon) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/secret | narrow-viewport | secret Widget (Cell + masked note + visibility Icon) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/secret | narrow-viewport | secret Widget (Cell + masked note + visibility Icon) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/secret | neutral | secret Widget (Cell + masked note + visibility Icon) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/secret | note-placement | secret Widget (Cell + masked note + visibility Icon) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/secret | off | secret Widget (Cell + masked note + visibility Icon) does not expose a switch that can be turned off in its production composition. |
@@ -1828,7 +1896,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/secret | reveal-readonly | secret Widget (Cell + masked note + visibility Icon) does not expose password reveal permission that is hidden while the field is read-only in its production composition. |
 | Widget/secret | rollback | secret Widget (Cell + masked note + visibility Icon) uses a local value or synchronous interaction in this example and has no asynchronous path for a visible committed value preserved or restored after rejection. |
 | Widget/secret | single | secret Widget (Cell + masked note + visibility Icon) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/secret | skeleton | secret Widget (Cell + masked note + visibility Icon) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/secret | skeleton | secret Widget (Cell + masked note + visibility Icon) is classified in the first-read Skeleton placement table. |
 | Widget/secret | stale | secret Widget (Cell + masked note + visibility Icon) uses a local value or synchronous interaction in this example and has no asynchronous path for an obsolete asynchronous result which must not overwrite current data. |
 | Widget/secret | step | secret Widget (Cell + masked note + visibility Icon) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/secret | submission-lock | secret Widget (Cell + masked note + visibility Icon) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
@@ -1849,7 +1917,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/status | checked | status Widget (Cell + Badge + status text) does not expose a binary checkbox selection in its production composition. |
 | Widget/status | collapsed | status Widget (Cell + Badge + status text) does not expose expandable content with a closed panel in its production composition. |
 | Widget/status | concealed | status Widget (Cell + Badge + status text) does not expose a value rendered as a mask in its production composition. |
-| Widget/status | dark | status Widget (Cell + Badge + status text) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/status | dark | status Widget (Cell + Badge + status text) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/status | destructive | status Widget (Cell + Badge + status text) does not expose a command with destructive confirmation in its production composition. |
 | Widget/status | dirty | status Widget (Cell + Badge + status text) does not expose a mutable form draft with changes in its production composition. |
 | Widget/status | disabled | status Widget (Cell + Badge + status text) does not expose an operable control that can reject input when disabled in its production composition. |
@@ -1873,18 +1941,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/status | invalid-size | status Widget (Cell + Badge + status text) does not expose an enforced upload byte limit in its production composition. |
 | Widget/status | invalid-type | status Widget (Cell + Badge + status text) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/status | keyboard | status Widget (Cell + Badge + status text) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/status | keyboard-focus | status Widget (Cell + Badge + status text) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/status | keyboard-focus | status Widget (Cell + Badge + status text) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/status | label-placement | status Widget (Cell + Badge + status text) does not expose an inline Tag next to the label in its production composition. |
-| Widget/status | light | status Widget (Cell + Badge + status text) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/status | light | status Widget (Cell + Badge + status text) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/status | long | status Widget (Cell + Badge + status text) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/status | long-localization | status Widget (Cell + Badge + status text) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/status | long-localization | status Widget (Cell + Badge + status text) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/status | max-length | status Widget (Cell + Badge + status text) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/status | maximum | status Widget (Cell + Badge + status text) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/status | milliseconds | status Widget (Cell + Badge + status text) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/status | minimum | status Widget (Cell + Badge + status text) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/status | missing-image | status Widget (Cell + Badge + status text) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/status | multiple | status Widget (Cell + Badge + status text) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/status | narrow-viewport | status Widget (Cell + Badge + status text) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/status | narrow-viewport | status Widget (Cell + Badge + status text) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/status | note-placement | status Widget (Cell + Badge + status text) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/status | off | status Widget (Cell + Badge + status text) does not expose a switch that can be turned off in its production composition. |
 | Widget/status | on | status Widget (Cell + Badge + status text) does not expose a switch that can be turned on in its production composition. |
@@ -1909,7 +1977,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/status | revealed | status Widget (Cell + Badge + status text) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/status | rollback | status Widget (Cell + Badge + status text) uses a local value or synchronous interaction in this example and has no asynchronous path for a visible committed value preserved or restored after rejection. |
 | Widget/status | single | status Widget (Cell + Badge + status text) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/status | skeleton | status Widget (Cell + Badge + status text) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/status | skeleton | status Widget (Cell + Badge + status text) is classified in the first-read Skeleton placement table. |
 | Widget/status | stale | status Widget (Cell + Badge + status text) uses a local value or synchronous interaction in this example and has no asynchronous path for an obsolete asynchronous result which must not overwrite current data. |
 | Widget/status | step | status Widget (Cell + Badge + status text) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/status | submission-lock | status Widget (Cell + Badge + status text) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
@@ -1928,7 +1996,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/tag | checked | tag Widget (Cell + Tag (note or label)) does not expose a binary checkbox selection in its production composition. |
 | Widget/tag | collapsed | tag Widget (Cell + Tag (note or label)) does not expose expandable content with a closed panel in its production composition. |
 | Widget/tag | concealed | tag Widget (Cell + Tag (note or label)) does not expose a value rendered as a mask in its production composition. |
-| Widget/tag | dark | tag Widget (Cell + Tag (note or label)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/tag | dark | tag Widget (Cell + Tag (note or label)) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/tag | destructive | tag Widget (Cell + Tag (note or label)) does not expose a command with destructive confirmation in its production composition. |
 | Widget/tag | dirty | tag Widget (Cell + Tag (note or label)) does not expose a mutable form draft with changes in its production composition. |
 | Widget/tag | disabled | tag Widget (Cell + Tag (note or label)) does not expose an operable control that can reject input when disabled in its production composition. |
@@ -1953,16 +2021,16 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/tag | invalid-size | tag Widget (Cell + Tag (note or label)) does not expose an enforced upload byte limit in its production composition. |
 | Widget/tag | invalid-type | tag Widget (Cell + Tag (note or label)) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/tag | keyboard | tag Widget (Cell + Tag (note or label)) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/tag | keyboard-focus | tag Widget (Cell + Tag (note or label)) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
-| Widget/tag | light | tag Widget (Cell + Tag (note or label)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/tag | keyboard-focus | tag Widget (Cell + Tag (note or label)) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
+| Widget/tag | light | tag Widget (Cell + Tag (note or label)) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/tag | long | tag Widget (Cell + Tag (note or label)) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/tag | long-localization | tag Widget (Cell + Tag (note or label)) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/tag | long-localization | tag Widget (Cell + Tag (note or label)) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/tag | max-length | tag Widget (Cell + Tag (note or label)) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/tag | maximum | tag Widget (Cell + Tag (note or label)) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/tag | milliseconds | tag Widget (Cell + Tag (note or label)) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/tag | minimum | tag Widget (Cell + Tag (note or label)) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/tag | missing-image | tag Widget (Cell + Tag (note or label)) does not expose an avatar intentionally configured without an image source in its production composition. |
-| Widget/tag | narrow-viewport | tag Widget (Cell + Tag (note or label)) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/tag | narrow-viewport | tag Widget (Cell + Tag (note or label)) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/tag | neutral | tag Widget (Cell + Tag (note or label)) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/tag | off | tag Widget (Cell + Tag (note or label)) does not expose a switch that can be turned off in its production composition. |
 | Widget/tag | on | tag Widget (Cell + Tag (note or label)) does not expose a switch that can be turned on in its production composition. |
@@ -1986,7 +2054,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/tag | reveal-readonly | tag Widget (Cell + Tag (note or label)) does not expose password reveal permission that is hidden while the field is read-only in its production composition. |
 | Widget/tag | revealed | tag Widget (Cell + Tag (note or label)) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/tag | rollback | tag Widget (Cell + Tag (note or label)) uses a local value or synchronous interaction in this example and has no asynchronous path for a visible committed value preserved or restored after rejection. |
-| Widget/tag | skeleton | tag Widget (Cell + Tag (note or label)) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/tag | skeleton | tag Widget (Cell + Tag (note or label)) is classified in the first-read Skeleton placement table. |
 | Widget/tag | stale | tag Widget (Cell + Tag (note or label)) uses a local value or synchronous interaction in this example and has no asynchronous path for an obsolete asynchronous result which must not overwrite current data. |
 | Widget/tag | step | tag Widget (Cell + Tag (note or label)) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/tag | submission-lock | tag Widget (Cell + Tag (note or label)) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
@@ -2006,7 +2074,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/avatar | checked | avatar Widget (Cell + Avatar (left or right)) does not expose a binary checkbox selection in its production composition. |
 | Widget/avatar | collapsed | avatar Widget (Cell + Avatar (left or right)) does not expose expandable content with a closed panel in its production composition. |
 | Widget/avatar | concealed | avatar Widget (Cell + Avatar (left or right)) does not expose a value rendered as a mask in its production composition. |
-| Widget/avatar | dark | avatar Widget (Cell + Avatar (left or right)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/avatar | dark | avatar Widget (Cell + Avatar (left or right)) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/avatar | destructive | avatar Widget (Cell + Avatar (left or right)) does not expose a command with destructive confirmation in its production composition. |
 | Widget/avatar | dirty | avatar Widget (Cell + Avatar (left or right)) does not expose a mutable form draft with changes in its production composition. |
 | Widget/avatar | disabled | avatar Widget (Cell + Avatar (left or right)) does not expose an operable control that can reject input when disabled in its production composition. |
@@ -2027,17 +2095,17 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/avatar | invalid-size | avatar Widget (Cell + Avatar (left or right)) does not expose an enforced upload byte limit in its production composition. |
 | Widget/avatar | invalid-type | avatar Widget (Cell + Avatar (left or right)) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/avatar | keyboard | avatar Widget (Cell + Avatar (left or right)) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/avatar | keyboard-focus | avatar Widget (Cell + Avatar (left or right)) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/avatar | keyboard-focus | avatar Widget (Cell + Avatar (left or right)) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/avatar | label-placement | avatar Widget (Cell + Avatar (left or right)) does not expose an inline Tag next to the label in its production composition. |
-| Widget/avatar | light | avatar Widget (Cell + Avatar (left or right)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/avatar | light | avatar Widget (Cell + Avatar (left or right)) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/avatar | long | avatar Widget (Cell + Avatar (left or right)) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/avatar | long-localization | avatar Widget (Cell + Avatar (left or right)) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/avatar | long-localization | avatar Widget (Cell + Avatar (left or right)) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/avatar | max-length | avatar Widget (Cell + Avatar (left or right)) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/avatar | maximum | avatar Widget (Cell + Avatar (left or right)) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/avatar | milliseconds | avatar Widget (Cell + Avatar (left or right)) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/avatar | minimum | avatar Widget (Cell + Avatar (left or right)) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/avatar | multiple | avatar Widget (Cell + Avatar (left or right)) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/avatar | narrow-viewport | avatar Widget (Cell + Avatar (left or right)) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/avatar | narrow-viewport | avatar Widget (Cell + Avatar (left or right)) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/avatar | neutral | avatar Widget (Cell + Avatar (left or right)) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/avatar | note-placement | avatar Widget (Cell + Avatar (left or right)) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/avatar | off | avatar Widget (Cell + Avatar (left or right)) does not expose a switch that can be turned off in its production composition. |
@@ -2063,7 +2131,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/avatar | revealed | avatar Widget (Cell + Avatar (left or right)) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/avatar | rollback | avatar Widget (Cell + Avatar (left or right)) uses a local value or synchronous interaction in this example and has no asynchronous path for a visible committed value preserved or restored after rejection. |
 | Widget/avatar | single | avatar Widget (Cell + Avatar (left or right)) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/avatar | skeleton | avatar Widget (Cell + Avatar (left or right)) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/avatar | skeleton | avatar Widget (Cell + Avatar (left or right)) is classified in the first-read Skeleton placement table. |
 | Widget/avatar | stale | avatar Widget (Cell + Avatar (left or right)) uses a local value or synchronous interaction in this example and has no asynchronous path for an obsolete asynchronous result which must not overwrite current data. |
 | Widget/avatar | step | avatar Widget (Cell + Avatar (left or right)) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/avatar | submission-lock | avatar Widget (Cell + Avatar (left or right)) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
@@ -2082,7 +2150,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/text | checked | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) does not expose a binary checkbox selection in its production composition. |
 | Widget/text | collapsed | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) does not expose expandable content with a closed panel in its production composition. |
 | Widget/text | concealed | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) does not expose a value rendered as a mask in its production composition. |
-| Widget/text | dark | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/text | dark | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/text | destructive | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) does not expose a command with destructive confirmation in its production composition. |
 | Widget/text | dirty | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) does not expose a mutable form draft with changes in its production composition. |
 | Widget/text | disabled-fields | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) does not expose a form operation containing disabled fields in its production composition. |
@@ -2100,18 +2168,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/text | invalid-size | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) does not expose an enforced upload byte limit in its production composition. |
 | Widget/text | invalid-type | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/text | keyboard | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/text | keyboard-focus | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/text | keyboard-focus | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/text | label-placement | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) does not expose an inline Tag next to the label in its production composition. |
-| Widget/text | light | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/text | light | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/text | long | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/text | long-localization | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/text | long-localization | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/text | max-length | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/text | maximum | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/text | milliseconds | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/text | minimum | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/text | missing-image | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/text | multiple | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/text | narrow-viewport | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/text | narrow-viewport | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/text | neutral | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/text | note-placement | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/text | off | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) does not expose a switch that can be turned off in its production composition. |
@@ -2131,7 +2199,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/text | reveal-readonly | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) does not expose password reveal permission that is hidden while the field is read-only in its production composition. |
 | Widget/text | revealed | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/text | single | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/text | skeleton | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/text | skeleton | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) is classified in the first-read Skeleton placement table. |
 | Widget/text | step | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/text | submission-lock | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/text | success-tone | text Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input) does not expose a status indicator with a success tone in its production composition. |
@@ -2146,7 +2214,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/password | bounds | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) does not expose configured constraints on the selectable input in its production composition. |
 | Widget/password | checked | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) does not expose a binary checkbox selection in its production composition. |
 | Widget/password | collapsed | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) does not expose expandable content with a closed panel in its production composition. |
-| Widget/password | dark | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/password | dark | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/password | destructive | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) does not expose a command with destructive confirmation in its production composition. |
 | Widget/password | dirty | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) does not expose a mutable form draft with changes in its production composition. |
 | Widget/password | disabled-fields | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) does not expose a form operation containing disabled fields in its production composition. |
@@ -2164,18 +2232,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/password | invalid-size | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) does not expose an enforced upload byte limit in its production composition. |
 | Widget/password | invalid-type | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/password | keyboard | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/password | keyboard-focus | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/password | keyboard-focus | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/password | label-placement | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) does not expose an inline Tag next to the label in its production composition. |
-| Widget/password | light | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/password | light | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/password | long | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/password | long-localization | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/password | long-localization | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/password | max-length | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/password | maximum | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/password | milliseconds | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/password | minimum | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/password | missing-image | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/password | multiple | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/password | narrow-viewport | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/password | narrow-viewport | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/password | neutral | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/password | note-placement | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/password | off | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) does not expose a switch that can be turned off in its production composition. |
@@ -2191,7 +2259,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/password | reset | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) does not expose a form draft restored to its initial data in its production composition. |
 | Widget/password | rollback | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) does not expose a visible committed value preserved or restored after rejection in its production composition. |
 | Widget/password | single | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/password | skeleton | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/password | skeleton | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) is classified in the first-read Skeleton placement table. |
 | Widget/password | step | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/password | submission-lock | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/password | success-tone | password Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + password input) does not expose a status indicator with a success tone in its production composition. |
@@ -2206,7 +2274,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/number | checked | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) does not expose a binary checkbox selection in its production composition. |
 | Widget/number | collapsed | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) does not expose expandable content with a closed panel in its production composition. |
 | Widget/number | concealed | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) does not expose a value rendered as a mask in its production composition. |
-| Widget/number | dark | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/number | dark | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/number | destructive | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) does not expose a command with destructive confirmation in its production composition. |
 | Widget/number | dirty | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) does not expose a mutable form draft with changes in its production composition. |
 | Widget/number | disabled-fields | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) does not expose a form operation containing disabled fields in its production composition. |
@@ -2224,18 +2292,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/number | invalid-size | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) does not expose an enforced upload byte limit in its production composition. |
 | Widget/number | invalid-type | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/number | keyboard | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/number | keyboard-focus | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/number | keyboard-focus | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/number | label-placement | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) does not expose an inline Tag next to the label in its production composition. |
-| Widget/number | light | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/number | light | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/number | long | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/number | long-localization | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/number | long-localization | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/number | max-length | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/number | maximum | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/number | milliseconds | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/number | minimum | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/number | missing-image | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/number | multiple | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/number | narrow-viewport | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/number | narrow-viewport | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/number | neutral | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/number | note-placement | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/number | off | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) does not expose a switch that can be turned off in its production composition. |
@@ -2256,7 +2324,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/number | revealed | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/number | rollback | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) does not expose a visible committed value preserved or restored after rejection in its production composition. |
 | Widget/number | single | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/number | skeleton | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/number | skeleton | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) is classified in the first-read Skeleton placement table. |
 | Widget/number | step | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/number | submission-lock | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/number | success-tone | number Widget (Cell → Dialog + Form + Card CellGroup + FormItem + Cell + Input(type=number)) does not expose a status indicator with a success tone in its production composition. |
@@ -2272,7 +2340,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/textarea | checked | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) does not expose a binary checkbox selection in its production composition. |
 | Widget/textarea | collapsed | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) does not expose expandable content with a closed panel in its production composition. |
 | Widget/textarea | concealed | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) does not expose a value rendered as a mask in its production composition. |
-| Widget/textarea | dark | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/textarea | dark | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/textarea | destructive | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) does not expose a command with destructive confirmation in its production composition. |
 | Widget/textarea | dirty | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) does not expose a mutable form draft with changes in its production composition. |
 | Widget/textarea | disabled-fields | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) does not expose a form operation containing disabled fields in its production composition. |
@@ -2290,17 +2358,17 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/textarea | invalid-size | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) does not expose an enforced upload byte limit in its production composition. |
 | Widget/textarea | invalid-type | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/textarea | keyboard | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/textarea | keyboard-focus | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/textarea | keyboard-focus | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/textarea | label-placement | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) does not expose an inline Tag next to the label in its production composition. |
-| Widget/textarea | light | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/textarea | light | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/textarea | long | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/textarea | long-localization | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/textarea | long-localization | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/textarea | maximum | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/textarea | milliseconds | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/textarea | minimum | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/textarea | missing-image | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/textarea | multiple | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/textarea | narrow-viewport | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/textarea | narrow-viewport | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/textarea | neutral | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/textarea | note-placement | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/textarea | off | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) does not expose a switch that can be turned off in its production composition. |
@@ -2321,7 +2389,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/textarea | revealed | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/textarea | rollback | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) does not expose a visible committed value preserved or restored after rejection in its production composition. |
 | Widget/textarea | single | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/textarea | skeleton | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/textarea | skeleton | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) is classified in the first-read Skeleton placement table. |
 | Widget/textarea | step | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/textarea | submission-lock | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/textarea | success-tone | textarea Widget (Cell → Sheet + Form + FormItem + Textarea) does not expose a status indicator with a success tone in its production composition. |
@@ -2338,7 +2406,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/stepper | checked | stepper Widget (Cell note + Stepper) does not expose a binary checkbox selection in its production composition. |
 | Widget/stepper | collapsed | stepper Widget (Cell note + Stepper) does not expose expandable content with a closed panel in its production composition. |
 | Widget/stepper | concealed | stepper Widget (Cell note + Stepper) does not expose a value rendered as a mask in its production composition. |
-| Widget/stepper | dark | stepper Widget (Cell note + Stepper) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/stepper | dark | stepper Widget (Cell note + Stepper) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/stepper | destructive | stepper Widget (Cell note + Stepper) does not expose a command with destructive confirmation in its production composition. |
 | Widget/stepper | dirty | stepper Widget (Cell note + Stepper) does not expose a mutable form draft with changes in its production composition. |
 | Widget/stepper | disabled-fields | stepper Widget (Cell note + Stepper) does not expose a form operation containing disabled fields in its production composition. |
@@ -2358,16 +2426,16 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/stepper | invalid-size | stepper Widget (Cell note + Stepper) does not expose an enforced upload byte limit in its production composition. |
 | Widget/stepper | invalid-type | stepper Widget (Cell note + Stepper) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/stepper | keyboard | stepper Widget (Cell note + Stepper) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/stepper | keyboard-focus | stepper Widget (Cell note + Stepper) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/stepper | keyboard-focus | stepper Widget (Cell note + Stepper) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/stepper | label-placement | stepper Widget (Cell note + Stepper) does not expose an inline Tag next to the label in its production composition. |
-| Widget/stepper | light | stepper Widget (Cell note + Stepper) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/stepper | light | stepper Widget (Cell note + Stepper) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/stepper | long | stepper Widget (Cell note + Stepper) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/stepper | long-localization | stepper Widget (Cell note + Stepper) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/stepper | long-localization | stepper Widget (Cell note + Stepper) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/stepper | max-length | stepper Widget (Cell note + Stepper) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/stepper | milliseconds | stepper Widget (Cell note + Stepper) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/stepper | missing-image | stepper Widget (Cell note + Stepper) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/stepper | multiple | stepper Widget (Cell note + Stepper) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/stepper | narrow-viewport | stepper Widget (Cell note + Stepper) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/stepper | narrow-viewport | stepper Widget (Cell note + Stepper) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/stepper | neutral | stepper Widget (Cell note + Stepper) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/stepper | note-placement | stepper Widget (Cell note + Stepper) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/stepper | off | stepper Widget (Cell note + Stepper) does not expose a switch that can be turned off in its production composition. |
@@ -2389,7 +2457,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/stepper | revealed | stepper Widget (Cell note + Stepper) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/stepper | rollback | stepper Widget (Cell note + Stepper) does not expose a visible committed value preserved or restored after rejection in its production composition. |
 | Widget/stepper | single | stepper Widget (Cell note + Stepper) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/stepper | skeleton | stepper Widget (Cell note + Stepper) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/stepper | skeleton | stepper Widget (Cell note + Stepper) is classified in the first-read Skeleton placement table. |
 | Widget/stepper | submission-lock | stepper Widget (Cell note + Stepper) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/stepper | success-tone | stepper Widget (Cell note + Stepper) does not expose a status indicator with a success tone in its production composition. |
 | Widget/stepper | swipe-cancel | stepper Widget (Cell note + Stepper) does not expose a partial swipe that closes without exposing operations in its production composition. |
@@ -2405,7 +2473,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/switch | checked | switch Widget (Cell rightIcon + Switch) does not expose a binary checkbox selection in its production composition. |
 | Widget/switch | collapsed | switch Widget (Cell rightIcon + Switch) does not expose expandable content with a closed panel in its production composition. |
 | Widget/switch | concealed | switch Widget (Cell rightIcon + Switch) does not expose a value rendered as a mask in its production composition. |
-| Widget/switch | dark | switch Widget (Cell rightIcon + Switch) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/switch | dark | switch Widget (Cell rightIcon + Switch) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/switch | destructive | switch Widget (Cell rightIcon + Switch) does not expose a command with destructive confirmation in its production composition. |
 | Widget/switch | dirty | switch Widget (Cell rightIcon + Switch) does not expose a mutable form draft with changes in its production composition. |
 | Widget/switch | disabled-fields | switch Widget (Cell rightIcon + Switch) does not expose a form operation containing disabled fields in its production composition. |
@@ -2426,18 +2494,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/switch | invalid-size | switch Widget (Cell rightIcon + Switch) does not expose an enforced upload byte limit in its production composition. |
 | Widget/switch | invalid-type | switch Widget (Cell rightIcon + Switch) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/switch | keyboard | switch Widget (Cell rightIcon + Switch) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/switch | keyboard-focus | switch Widget (Cell rightIcon + Switch) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/switch | keyboard-focus | switch Widget (Cell rightIcon + Switch) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/switch | label-placement | switch Widget (Cell rightIcon + Switch) does not expose an inline Tag next to the label in its production composition. |
-| Widget/switch | light | switch Widget (Cell rightIcon + Switch) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/switch | light | switch Widget (Cell rightIcon + Switch) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/switch | long | switch Widget (Cell rightIcon + Switch) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/switch | long-localization | switch Widget (Cell rightIcon + Switch) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/switch | long-localization | switch Widget (Cell rightIcon + Switch) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/switch | max-length | switch Widget (Cell rightIcon + Switch) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/switch | maximum | switch Widget (Cell rightIcon + Switch) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/switch | milliseconds | switch Widget (Cell rightIcon + Switch) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/switch | minimum | switch Widget (Cell rightIcon + Switch) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/switch | missing-image | switch Widget (Cell rightIcon + Switch) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/switch | multiple | switch Widget (Cell rightIcon + Switch) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/switch | narrow-viewport | switch Widget (Cell rightIcon + Switch) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/switch | narrow-viewport | switch Widget (Cell rightIcon + Switch) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/switch | neutral | switch Widget (Cell rightIcon + Switch) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/switch | note-placement | switch Widget (Cell rightIcon + Switch) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/switch | opened | switch Widget (Cell rightIcon + Switch) does not expose an overlay, selector or form entry which opens for editing in its production composition. |
@@ -2456,7 +2524,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/switch | reveal-readonly | switch Widget (Cell rightIcon + Switch) does not expose password reveal permission that is hidden while the field is read-only in its production composition. |
 | Widget/switch | revealed | switch Widget (Cell rightIcon + Switch) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/switch | single | switch Widget (Cell rightIcon + Switch) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/switch | skeleton | switch Widget (Cell rightIcon + Switch) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/switch | skeleton | switch Widget (Cell rightIcon + Switch) is classified in the first-read Skeleton placement table. |
 | Widget/switch | step | switch Widget (Cell rightIcon + Switch) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/switch | submission-lock | switch Widget (Cell rightIcon + Switch) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/switch | success-tone | switch Widget (Cell rightIcon + Switch) does not expose a status indicator with a success tone in its production composition. |
@@ -2472,7 +2540,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/checkbox | canceled | checkbox Widget (Cell rightIcon + square Checkbox) does not expose a staged edit or user decision that can be dismissed in its production composition. |
 | Widget/checkbox | collapsed | checkbox Widget (Cell rightIcon + square Checkbox) does not expose expandable content with a closed panel in its production composition. |
 | Widget/checkbox | concealed | checkbox Widget (Cell rightIcon + square Checkbox) does not expose a value rendered as a mask in its production composition. |
-| Widget/checkbox | dark | checkbox Widget (Cell rightIcon + square Checkbox) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/checkbox | dark | checkbox Widget (Cell rightIcon + square Checkbox) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/checkbox | destructive | checkbox Widget (Cell rightIcon + square Checkbox) does not expose a command with destructive confirmation in its production composition. |
 | Widget/checkbox | dirty | checkbox Widget (Cell rightIcon + square Checkbox) does not expose a mutable form draft with changes in its production composition. |
 | Widget/checkbox | disabled-fields | checkbox Widget (Cell rightIcon + square Checkbox) does not expose a form operation containing disabled fields in its production composition. |
@@ -2492,18 +2560,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/checkbox | invalid-size | checkbox Widget (Cell rightIcon + square Checkbox) does not expose an enforced upload byte limit in its production composition. |
 | Widget/checkbox | invalid-type | checkbox Widget (Cell rightIcon + square Checkbox) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/checkbox | keyboard | checkbox Widget (Cell rightIcon + square Checkbox) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/checkbox | keyboard-focus | checkbox Widget (Cell rightIcon + square Checkbox) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/checkbox | keyboard-focus | checkbox Widget (Cell rightIcon + square Checkbox) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/checkbox | label-placement | checkbox Widget (Cell rightIcon + square Checkbox) does not expose an inline Tag next to the label in its production composition. |
-| Widget/checkbox | light | checkbox Widget (Cell rightIcon + square Checkbox) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/checkbox | light | checkbox Widget (Cell rightIcon + square Checkbox) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/checkbox | long | checkbox Widget (Cell rightIcon + square Checkbox) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/checkbox | long-localization | checkbox Widget (Cell rightIcon + square Checkbox) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/checkbox | long-localization | checkbox Widget (Cell rightIcon + square Checkbox) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/checkbox | max-length | checkbox Widget (Cell rightIcon + square Checkbox) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/checkbox | maximum | checkbox Widget (Cell rightIcon + square Checkbox) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/checkbox | milliseconds | checkbox Widget (Cell rightIcon + square Checkbox) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/checkbox | minimum | checkbox Widget (Cell rightIcon + square Checkbox) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/checkbox | missing-image | checkbox Widget (Cell rightIcon + square Checkbox) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/checkbox | multiple | checkbox Widget (Cell rightIcon + square Checkbox) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/checkbox | narrow-viewport | checkbox Widget (Cell rightIcon + square Checkbox) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/checkbox | narrow-viewport | checkbox Widget (Cell rightIcon + square Checkbox) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/checkbox | neutral | checkbox Widget (Cell rightIcon + square Checkbox) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/checkbox | note-placement | checkbox Widget (Cell rightIcon + square Checkbox) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/checkbox | off | checkbox Widget (Cell rightIcon + square Checkbox) does not expose a switch that can be turned off in its production composition. |
@@ -2526,7 +2594,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/checkbox | revealed | checkbox Widget (Cell rightIcon + square Checkbox) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/checkbox | rollback | checkbox Widget (Cell rightIcon + square Checkbox) does not expose a visible committed value preserved or restored after rejection in its production composition. |
 | Widget/checkbox | single | checkbox Widget (Cell rightIcon + square Checkbox) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/checkbox | skeleton | checkbox Widget (Cell rightIcon + square Checkbox) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/checkbox | skeleton | checkbox Widget (Cell rightIcon + square Checkbox) is classified in the first-read Skeleton placement table. |
 | Widget/checkbox | step | checkbox Widget (Cell rightIcon + square Checkbox) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/checkbox | submission-lock | checkbox Widget (Cell rightIcon + square Checkbox) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/checkbox | success-tone | checkbox Widget (Cell rightIcon + square Checkbox) does not expose a status indicator with a success tone in its production composition. |
@@ -2541,7 +2609,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/checkbox-group | checked | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose a binary checkbox selection in its production composition. |
 | Widget/checkbox-group | collapsed | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose expandable content with a closed panel in its production composition. |
 | Widget/checkbox-group | concealed | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose a value rendered as a mask in its production composition. |
-| Widget/checkbox-group | dark | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/checkbox-group | dark | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/checkbox-group | destructive | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose a command with destructive confirmation in its production composition. |
 | Widget/checkbox-group | dirty | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose a mutable form draft with changes in its production composition. |
 | Widget/checkbox-group | disabled-fields | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose a form operation containing disabled fields in its production composition. |
@@ -2559,18 +2627,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/checkbox-group | invalid-size | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose an enforced upload byte limit in its production composition. |
 | Widget/checkbox-group | invalid-type | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/checkbox-group | keyboard | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/checkbox-group | keyboard-focus | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/checkbox-group | keyboard-focus | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/checkbox-group | label-placement | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose an inline Tag next to the label in its production composition. |
-| Widget/checkbox-group | light | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/checkbox-group | light | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/checkbox-group | long | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/checkbox-group | long-localization | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/checkbox-group | long-localization | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/checkbox-group | max-length | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/checkbox-group | maximum | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/checkbox-group | milliseconds | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/checkbox-group | minimum | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/checkbox-group | missing-image | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/checkbox-group | multiple | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/checkbox-group | narrow-viewport | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/checkbox-group | narrow-viewport | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/checkbox-group | neutral | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/checkbox-group | note-placement | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/checkbox-group | off | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose a switch that can be turned off in its production composition. |
@@ -2591,7 +2659,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/checkbox-group | revealed | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/checkbox-group | rollback | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose a visible committed value preserved or restored after rejection in its production composition. |
 | Widget/checkbox-group | single | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/checkbox-group | skeleton | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/checkbox-group | skeleton | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) is classified in the first-read Skeleton placement table. |
 | Widget/checkbox-group | step | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/checkbox-group | submission-lock | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/checkbox-group | success-tone | checkbox-group Widget (Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose a status indicator with a success tone in its production composition. |
@@ -2607,7 +2675,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/radio-group | checked | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose a binary checkbox selection in its production composition. |
 | Widget/radio-group | collapsed | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose expandable content with a closed panel in its production composition. |
 | Widget/radio-group | concealed | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose a value rendered as a mask in its production composition. |
-| Widget/radio-group | dark | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/radio-group | dark | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/radio-group | destructive | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose a command with destructive confirmation in its production composition. |
 | Widget/radio-group | dirty | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose a mutable form draft with changes in its production composition. |
 | Widget/radio-group | disabled-fields | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose a form operation containing disabled fields in its production composition. |
@@ -2625,18 +2693,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/radio-group | invalid-size | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose an enforced upload byte limit in its production composition. |
 | Widget/radio-group | invalid-type | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/radio-group | keyboard | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/radio-group | keyboard-focus | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/radio-group | keyboard-focus | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/radio-group | label-placement | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose an inline Tag next to the label in its production composition. |
-| Widget/radio-group | light | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/radio-group | light | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/radio-group | long | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/radio-group | long-localization | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/radio-group | long-localization | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/radio-group | max-length | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/radio-group | maximum | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/radio-group | milliseconds | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/radio-group | minimum | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/radio-group | missing-image | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/radio-group | multiple | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/radio-group | narrow-viewport | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/radio-group | narrow-viewport | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/radio-group | neutral | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/radio-group | note-placement | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/radio-group | off | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose a switch that can be turned off in its production composition. |
@@ -2658,7 +2726,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/radio-group | revealed | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/radio-group | rollback | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose a visible committed value preserved or restored after rejection in its production composition. |
 | Widget/radio-group | single | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/radio-group | skeleton | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/radio-group | skeleton | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) is classified in the first-read Skeleton placement table. |
 | Widget/radio-group | step | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/radio-group | submission-lock | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/radio-group | success-tone | radio-group Widget (Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose a status indicator with a success tone in its production composition. |
@@ -2676,7 +2744,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/slider | checked | slider Widget (Cell description + Slider; live note) does not expose a binary checkbox selection in its production composition. |
 | Widget/slider | collapsed | slider Widget (Cell description + Slider; live note) does not expose expandable content with a closed panel in its production composition. |
 | Widget/slider | concealed | slider Widget (Cell description + Slider; live note) does not expose a value rendered as a mask in its production composition. |
-| Widget/slider | dark | slider Widget (Cell description + Slider; live note) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/slider | dark | slider Widget (Cell description + Slider; live note) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/slider | destructive | slider Widget (Cell description + Slider; live note) does not expose a command with destructive confirmation in its production composition. |
 | Widget/slider | dirty | slider Widget (Cell description + Slider; live note) does not expose a mutable form draft with changes in its production composition. |
 | Widget/slider | disabled-fields | slider Widget (Cell description + Slider; live note) does not expose a form operation containing disabled fields in its production composition. |
@@ -2698,16 +2766,16 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/slider | invalid-size | slider Widget (Cell description + Slider; live note) does not expose an enforced upload byte limit in its production composition. |
 | Widget/slider | invalid-type | slider Widget (Cell description + Slider; live note) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/slider | keyboard | slider Widget (Cell description + Slider; live note) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/slider | keyboard-focus | slider Widget (Cell description + Slider; live note) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/slider | keyboard-focus | slider Widget (Cell description + Slider; live note) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/slider | label-placement | slider Widget (Cell description + Slider; live note) does not expose an inline Tag next to the label in its production composition. |
-| Widget/slider | light | slider Widget (Cell description + Slider; live note) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/slider | light | slider Widget (Cell description + Slider; live note) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/slider | long | slider Widget (Cell description + Slider; live note) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/slider | long-localization | slider Widget (Cell description + Slider; live note) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/slider | long-localization | slider Widget (Cell description + Slider; live note) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/slider | max-length | slider Widget (Cell description + Slider; live note) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/slider | milliseconds | slider Widget (Cell description + Slider; live note) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/slider | missing-image | slider Widget (Cell description + Slider; live note) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/slider | multiple | slider Widget (Cell description + Slider; live note) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/slider | narrow-viewport | slider Widget (Cell description + Slider; live note) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/slider | narrow-viewport | slider Widget (Cell description + Slider; live note) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/slider | neutral | slider Widget (Cell description + Slider; live note) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/slider | note-placement | slider Widget (Cell description + Slider; live note) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/slider | off | slider Widget (Cell description + Slider; live note) does not expose a switch that can be turned off in its production composition. |
@@ -2732,7 +2800,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/slider | revealed | slider Widget (Cell description + Slider; live note) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/slider | rollback | slider Widget (Cell description + Slider; live note) uses a local value or synchronous interaction in this example and has no asynchronous path for a visible committed value preserved or restored after rejection. |
 | Widget/slider | single | slider Widget (Cell description + Slider; live note) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/slider | skeleton | slider Widget (Cell description + Slider; live note) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/slider | skeleton | slider Widget (Cell description + Slider; live note) is classified in the first-read Skeleton placement table. |
 | Widget/slider | stale | slider Widget (Cell description + Slider; live note) uses a local value or synchronous interaction in this example and has no asynchronous path for an obsolete asynchronous result which must not overwrite current data. |
 | Widget/slider | submission-lock | slider Widget (Cell description + Slider; live note) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/slider | success | slider Widget (Cell description + Slider; live note) uses a local value or synchronous interaction in this example and has no asynchronous path for a resolved operation reflected in the visible result. |
@@ -2751,7 +2819,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/range-slider | checked | range-slider Widget (Cell description + Slider(range); live note) does not expose a binary checkbox selection in its production composition. |
 | Widget/range-slider | collapsed | range-slider Widget (Cell description + Slider(range); live note) does not expose expandable content with a closed panel in its production composition. |
 | Widget/range-slider | concealed | range-slider Widget (Cell description + Slider(range); live note) does not expose a value rendered as a mask in its production composition. |
-| Widget/range-slider | dark | range-slider Widget (Cell description + Slider(range); live note) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/range-slider | dark | range-slider Widget (Cell description + Slider(range); live note) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/range-slider | destructive | range-slider Widget (Cell description + Slider(range); live note) does not expose a command with destructive confirmation in its production composition. |
 | Widget/range-slider | dirty | range-slider Widget (Cell description + Slider(range); live note) does not expose a mutable form draft with changes in its production composition. |
 | Widget/range-slider | disabled-fields | range-slider Widget (Cell description + Slider(range); live note) does not expose a form operation containing disabled fields in its production composition. |
@@ -2773,16 +2841,16 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/range-slider | invalid-size | range-slider Widget (Cell description + Slider(range); live note) does not expose an enforced upload byte limit in its production composition. |
 | Widget/range-slider | invalid-type | range-slider Widget (Cell description + Slider(range); live note) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/range-slider | keyboard | range-slider Widget (Cell description + Slider(range); live note) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/range-slider | keyboard-focus | range-slider Widget (Cell description + Slider(range); live note) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/range-slider | keyboard-focus | range-slider Widget (Cell description + Slider(range); live note) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/range-slider | label-placement | range-slider Widget (Cell description + Slider(range); live note) does not expose an inline Tag next to the label in its production composition. |
-| Widget/range-slider | light | range-slider Widget (Cell description + Slider(range); live note) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/range-slider | light | range-slider Widget (Cell description + Slider(range); live note) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/range-slider | long | range-slider Widget (Cell description + Slider(range); live note) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/range-slider | long-localization | range-slider Widget (Cell description + Slider(range); live note) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/range-slider | long-localization | range-slider Widget (Cell description + Slider(range); live note) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/range-slider | max-length | range-slider Widget (Cell description + Slider(range); live note) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/range-slider | milliseconds | range-slider Widget (Cell description + Slider(range); live note) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/range-slider | missing-image | range-slider Widget (Cell description + Slider(range); live note) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/range-slider | multiple | range-slider Widget (Cell description + Slider(range); live note) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/range-slider | narrow-viewport | range-slider Widget (Cell description + Slider(range); live note) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/range-slider | narrow-viewport | range-slider Widget (Cell description + Slider(range); live note) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/range-slider | neutral | range-slider Widget (Cell description + Slider(range); live note) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/range-slider | note-placement | range-slider Widget (Cell description + Slider(range); live note) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/range-slider | off | range-slider Widget (Cell description + Slider(range); live note) does not expose a switch that can be turned off in its production composition. |
@@ -2806,7 +2874,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/range-slider | revealed | range-slider Widget (Cell description + Slider(range); live note) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/range-slider | rollback | range-slider Widget (Cell description + Slider(range); live note) uses a local value or synchronous interaction in this example and has no asynchronous path for a visible committed value preserved or restored after rejection. |
 | Widget/range-slider | single | range-slider Widget (Cell description + Slider(range); live note) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/range-slider | skeleton | range-slider Widget (Cell description + Slider(range); live note) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/range-slider | skeleton | range-slider Widget (Cell description + Slider(range); live note) is classified in the first-read Skeleton placement table. |
 | Widget/range-slider | stale | range-slider Widget (Cell description + Slider(range); live note) uses a local value or synchronous interaction in this example and has no asynchronous path for an obsolete asynchronous result which must not overwrite current data. |
 | Widget/range-slider | submission-lock | range-slider Widget (Cell description + Slider(range); live note) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/range-slider | success | range-slider Widget (Cell description + Slider(range); live note) uses a local value or synchronous interaction in this example and has no asynchronous path for a resolved operation reflected in the visible result. |
@@ -2825,7 +2893,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/rate | checked | rate Widget (Cell note + Rate) does not expose a binary checkbox selection in its production composition. |
 | Widget/rate | collapsed | rate Widget (Cell note + Rate) does not expose expandable content with a closed panel in its production composition. |
 | Widget/rate | concealed | rate Widget (Cell note + Rate) does not expose a value rendered as a mask in its production composition. |
-| Widget/rate | dark | rate Widget (Cell note + Rate) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/rate | dark | rate Widget (Cell note + Rate) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/rate | destructive | rate Widget (Cell note + Rate) does not expose a command with destructive confirmation in its production composition. |
 | Widget/rate | dirty | rate Widget (Cell note + Rate) does not expose a mutable form draft with changes in its production composition. |
 | Widget/rate | disabled-fields | rate Widget (Cell note + Rate) does not expose a form operation containing disabled fields in its production composition. |
@@ -2846,17 +2914,17 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/rate | invalid-size | rate Widget (Cell note + Rate) does not expose an enforced upload byte limit in its production composition. |
 | Widget/rate | invalid-type | rate Widget (Cell note + Rate) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/rate | keyboard | rate Widget (Cell note + Rate) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/rate | keyboard-focus | rate Widget (Cell note + Rate) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/rate | keyboard-focus | rate Widget (Cell note + Rate) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/rate | label-placement | rate Widget (Cell note + Rate) does not expose an inline Tag next to the label in its production composition. |
-| Widget/rate | light | rate Widget (Cell note + Rate) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/rate | light | rate Widget (Cell note + Rate) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/rate | long | rate Widget (Cell note + Rate) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/rate | long-localization | rate Widget (Cell note + Rate) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/rate | long-localization | rate Widget (Cell note + Rate) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/rate | max-length | rate Widget (Cell note + Rate) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/rate | milliseconds | rate Widget (Cell note + Rate) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/rate | minimum | rate Widget (Cell note + Rate) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/rate | missing-image | rate Widget (Cell note + Rate) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/rate | multiple | rate Widget (Cell note + Rate) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/rate | narrow-viewport | rate Widget (Cell note + Rate) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/rate | narrow-viewport | rate Widget (Cell note + Rate) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/rate | neutral | rate Widget (Cell note + Rate) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/rate | note-placement | rate Widget (Cell note + Rate) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/rate | off | rate Widget (Cell note + Rate) does not expose a switch that can be turned off in its production composition. |
@@ -2880,7 +2948,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/rate | revealed | rate Widget (Cell note + Rate) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/rate | rollback | rate Widget (Cell note + Rate) uses a local value or synchronous interaction in this example and has no asynchronous path for a visible committed value preserved or restored after rejection. |
 | Widget/rate | single | rate Widget (Cell note + Rate) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/rate | skeleton | rate Widget (Cell note + Rate) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/rate | skeleton | rate Widget (Cell note + Rate) is classified in the first-read Skeleton placement table. |
 | Widget/rate | stale | rate Widget (Cell note + Rate) uses a local value or synchronous interaction in this example and has no asynchronous path for an obsolete asynchronous result which must not overwrite current data. |
 | Widget/rate | step | rate Widget (Cell note + Rate) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/rate | submission-lock | rate Widget (Cell note + Rate) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
@@ -2899,7 +2967,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/action-sheet | checked | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) does not expose a binary checkbox selection in its production composition. |
 | Widget/action-sheet | collapsed | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) does not expose expandable content with a closed panel in its production composition. |
 | Widget/action-sheet | concealed | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) does not expose a value rendered as a mask in its production composition. |
-| Widget/action-sheet | dark | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/action-sheet | dark | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/action-sheet | destructive | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) does not expose a command with destructive confirmation in its production composition. |
 | Widget/action-sheet | dirty | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) does not expose a mutable form draft with changes in its production composition. |
 | Widget/action-sheet | disabled-fields | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) does not expose a form operation containing disabled fields in its production composition. |
@@ -2921,18 +2989,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/action-sheet | invalid-size | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) does not expose an enforced upload byte limit in its production composition. |
 | Widget/action-sheet | invalid-type | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/action-sheet | keyboard | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/action-sheet | keyboard-focus | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/action-sheet | keyboard-focus | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/action-sheet | label-placement | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) does not expose an inline Tag next to the label in its production composition. |
-| Widget/action-sheet | light | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/action-sheet | light | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/action-sheet | long | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/action-sheet | long-localization | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/action-sheet | long-localization | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/action-sheet | max-length | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/action-sheet | maximum | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/action-sheet | milliseconds | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/action-sheet | minimum | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/action-sheet | missing-image | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/action-sheet | multiple | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/action-sheet | narrow-viewport | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/action-sheet | narrow-viewport | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/action-sheet | neutral | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/action-sheet | note-placement | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/action-sheet | off | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) does not expose a switch that can be turned off in its production composition. |
@@ -2955,7 +3023,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/action-sheet | revealed | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/action-sheet | rollback | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) uses a local value or synchronous interaction in this example and has no asynchronous path for a visible committed value preserved or restored after rejection. |
 | Widget/action-sheet | single | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/action-sheet | skeleton | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/action-sheet | skeleton | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) is classified in the first-read Skeleton placement table. |
 | Widget/action-sheet | stale | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) uses a local value or synchronous interaction in this example and has no asynchronous path for an obsolete asynchronous result which must not overwrite current data. |
 | Widget/action-sheet | step | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/action-sheet | submission-lock | action-sheet Widget (Cell → ActionSheet (immediate, no selection marker)) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
@@ -2973,7 +3041,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/action-menu | checked | action-menu Widget (Cell → ActionSheet) does not expose a binary checkbox selection in its production composition. |
 | Widget/action-menu | collapsed | action-menu Widget (Cell → ActionSheet) does not expose expandable content with a closed panel in its production composition. |
 | Widget/action-menu | concealed | action-menu Widget (Cell → ActionSheet) does not expose a value rendered as a mask in its production composition. |
-| Widget/action-menu | dark | action-menu Widget (Cell → ActionSheet) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/action-menu | dark | action-menu Widget (Cell → ActionSheet) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/action-menu | dirty | action-menu Widget (Cell → ActionSheet) does not expose a mutable form draft with changes in its production composition. |
 | Widget/action-menu | disabled-fields | action-menu Widget (Cell → ActionSheet) does not expose a form operation containing disabled fields in its production composition. |
 | Widget/action-menu | drag | action-menu Widget (Cell → ActionSheet) does not expose direct dragging of a slider thumb in its production composition. |
@@ -2991,18 +3059,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/action-menu | invalid-size | action-menu Widget (Cell → ActionSheet) does not expose an enforced upload byte limit in its production composition. |
 | Widget/action-menu | invalid-type | action-menu Widget (Cell → ActionSheet) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/action-menu | keyboard | action-menu Widget (Cell → ActionSheet) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/action-menu | keyboard-focus | action-menu Widget (Cell → ActionSheet) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/action-menu | keyboard-focus | action-menu Widget (Cell → ActionSheet) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/action-menu | label-placement | action-menu Widget (Cell → ActionSheet) does not expose an inline Tag next to the label in its production composition. |
-| Widget/action-menu | light | action-menu Widget (Cell → ActionSheet) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/action-menu | light | action-menu Widget (Cell → ActionSheet) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/action-menu | long | action-menu Widget (Cell → ActionSheet) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/action-menu | long-localization | action-menu Widget (Cell → ActionSheet) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/action-menu | long-localization | action-menu Widget (Cell → ActionSheet) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/action-menu | max-length | action-menu Widget (Cell → ActionSheet) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/action-menu | maximum | action-menu Widget (Cell → ActionSheet) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/action-menu | milliseconds | action-menu Widget (Cell → ActionSheet) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/action-menu | minimum | action-menu Widget (Cell → ActionSheet) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/action-menu | missing-image | action-menu Widget (Cell → ActionSheet) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/action-menu | multiple | action-menu Widget (Cell → ActionSheet) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/action-menu | narrow-viewport | action-menu Widget (Cell → ActionSheet) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/action-menu | narrow-viewport | action-menu Widget (Cell → ActionSheet) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/action-menu | neutral | action-menu Widget (Cell → ActionSheet) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/action-menu | note-placement | action-menu Widget (Cell → ActionSheet) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/action-menu | off | action-menu Widget (Cell → ActionSheet) does not expose a switch that can be turned off in its production composition. |
@@ -3025,7 +3093,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/action-menu | revealed | action-menu Widget (Cell → ActionSheet) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/action-menu | rollback | action-menu Widget (Cell → ActionSheet) does not expose a visible committed value preserved or restored after rejection in its production composition. |
 | Widget/action-menu | single | action-menu Widget (Cell → ActionSheet) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/action-menu | skeleton | action-menu Widget (Cell → ActionSheet) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/action-menu | skeleton | action-menu Widget (Cell → ActionSheet) is classified in the first-read Skeleton placement table. |
 | Widget/action-menu | step | action-menu Widget (Cell → ActionSheet) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/action-menu | submission-lock | action-menu Widget (Cell → ActionSheet) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/action-menu | success-tone | action-menu Widget (Cell → ActionSheet) does not expose a status indicator with a success tone in its production composition. |
@@ -3041,7 +3109,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/picker | checked | picker Widget (Cell → Popup(bottom) + Picker) does not expose a binary checkbox selection in its production composition. |
 | Widget/picker | collapsed | picker Widget (Cell → Popup(bottom) + Picker) does not expose expandable content with a closed panel in its production composition. |
 | Widget/picker | concealed | picker Widget (Cell → Popup(bottom) + Picker) does not expose a value rendered as a mask in its production composition. |
-| Widget/picker | dark | picker Widget (Cell → Popup(bottom) + Picker) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/picker | dark | picker Widget (Cell → Popup(bottom) + Picker) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/picker | destructive | picker Widget (Cell → Popup(bottom) + Picker) does not expose a command with destructive confirmation in its production composition. |
 | Widget/picker | dirty | picker Widget (Cell → Popup(bottom) + Picker) does not expose a mutable form draft with changes in its production composition. |
 | Widget/picker | disabled-fields | picker Widget (Cell → Popup(bottom) + Picker) does not expose a form operation containing disabled fields in its production composition. |
@@ -3059,17 +3127,17 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/picker | invalid-size | picker Widget (Cell → Popup(bottom) + Picker) does not expose an enforced upload byte limit in its production composition. |
 | Widget/picker | invalid-type | picker Widget (Cell → Popup(bottom) + Picker) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/picker | keyboard | picker Widget (Cell → Popup(bottom) + Picker) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/picker | keyboard-focus | picker Widget (Cell → Popup(bottom) + Picker) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/picker | keyboard-focus | picker Widget (Cell → Popup(bottom) + Picker) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/picker | label-placement | picker Widget (Cell → Popup(bottom) + Picker) does not expose an inline Tag next to the label in its production composition. |
-| Widget/picker | light | picker Widget (Cell → Popup(bottom) + Picker) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/picker | light | picker Widget (Cell → Popup(bottom) + Picker) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/picker | long | picker Widget (Cell → Popup(bottom) + Picker) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/picker | long-localization | picker Widget (Cell → Popup(bottom) + Picker) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/picker | long-localization | picker Widget (Cell → Popup(bottom) + Picker) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/picker | max-length | picker Widget (Cell → Popup(bottom) + Picker) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/picker | maximum | picker Widget (Cell → Popup(bottom) + Picker) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/picker | milliseconds | picker Widget (Cell → Popup(bottom) + Picker) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/picker | minimum | picker Widget (Cell → Popup(bottom) + Picker) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/picker | missing-image | picker Widget (Cell → Popup(bottom) + Picker) does not expose an avatar intentionally configured without an image source in its production composition. |
-| Widget/picker | narrow-viewport | picker Widget (Cell → Popup(bottom) + Picker) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/picker | narrow-viewport | picker Widget (Cell → Popup(bottom) + Picker) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/picker | neutral | picker Widget (Cell → Popup(bottom) + Picker) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/picker | note-placement | picker Widget (Cell → Popup(bottom) + Picker) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/picker | off | picker Widget (Cell → Popup(bottom) + Picker) does not expose a switch that can be turned off in its production composition. |
@@ -3090,7 +3158,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/picker | revealed | picker Widget (Cell → Popup(bottom) + Picker) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/picker | rollback | picker Widget (Cell → Popup(bottom) + Picker) does not expose a visible committed value preserved or restored after rejection in its production composition. |
 | Widget/picker | single | picker Widget (Cell → Popup(bottom) + Picker) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/picker | skeleton | picker Widget (Cell → Popup(bottom) + Picker) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/picker | skeleton | picker Widget (Cell → Popup(bottom) + Picker) is classified in the first-read Skeleton placement table. |
 | Widget/picker | step | picker Widget (Cell → Popup(bottom) + Picker) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/picker | submission-lock | picker Widget (Cell → Popup(bottom) + Picker) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/picker | success-tone | picker Widget (Cell → Popup(bottom) + Picker) does not expose a status indicator with a success tone in its production composition. |
@@ -3106,7 +3174,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/duration | checked | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) does not expose a binary checkbox selection in its production composition. |
 | Widget/duration | collapsed | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) does not expose expandable content with a closed panel in its production composition. |
 | Widget/duration | concealed | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) does not expose a value rendered as a mask in its production composition. |
-| Widget/duration | dark | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/duration | dark | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/duration | destructive | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) does not expose a command with destructive confirmation in its production composition. |
 | Widget/duration | dirty | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) does not expose a mutable form draft with changes in its production composition. |
 | Widget/duration | disabled-fields | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) does not expose a form operation containing disabled fields in its production composition. |
@@ -3125,17 +3193,17 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/duration | invalid-size | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) does not expose an enforced upload byte limit in its production composition. |
 | Widget/duration | invalid-type | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/duration | keyboard | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/duration | keyboard-focus | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/duration | keyboard-focus | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/duration | label-placement | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) does not expose an inline Tag next to the label in its production composition. |
-| Widget/duration | light | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/duration | light | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/duration | long | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/duration | long-localization | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/duration | long-localization | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/duration | max-length | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/duration | maximum | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/duration | minimum | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/duration | missing-image | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/duration | multiple | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/duration | narrow-viewport | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/duration | narrow-viewport | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/duration | neutral | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/duration | note-placement | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/duration | off | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) does not expose a switch that can be turned off in its production composition. |
@@ -3156,7 +3224,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/duration | revealed | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/duration | rollback | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) does not expose a visible committed value preserved or restored after rejection in its production composition. |
 | Widget/duration | single | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/duration | skeleton | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/duration | skeleton | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) is classified in the first-read Skeleton placement table. |
 | Widget/duration | step | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/duration | submission-lock | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/duration | success-tone | duration Widget (Cell → Popup(bottom) + Picker(amount and unit)) does not expose a status indicator with a success tone in its production composition. |
@@ -3173,7 +3241,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/cascader | checked | cascader Widget (Cell → Cascader) does not expose a binary checkbox selection in its production composition. |
 | Widget/cascader | collapsed | cascader Widget (Cell → Cascader) does not expose expandable content with a closed panel in its production composition. |
 | Widget/cascader | concealed | cascader Widget (Cell → Cascader) does not expose a value rendered as a mask in its production composition. |
-| Widget/cascader | dark | cascader Widget (Cell → Cascader) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/cascader | dark | cascader Widget (Cell → Cascader) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/cascader | destructive | cascader Widget (Cell → Cascader) does not expose a command with destructive confirmation in its production composition. |
 | Widget/cascader | dirty | cascader Widget (Cell → Cascader) does not expose a mutable form draft with changes in its production composition. |
 | Widget/cascader | disabled-fields | cascader Widget (Cell → Cascader) does not expose a form operation containing disabled fields in its production composition. |
@@ -3193,18 +3261,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/cascader | invalid-size | cascader Widget (Cell → Cascader) does not expose an enforced upload byte limit in its production composition. |
 | Widget/cascader | invalid-type | cascader Widget (Cell → Cascader) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/cascader | keyboard | cascader Widget (Cell → Cascader) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/cascader | keyboard-focus | cascader Widget (Cell → Cascader) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/cascader | keyboard-focus | cascader Widget (Cell → Cascader) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/cascader | label-placement | cascader Widget (Cell → Cascader) does not expose an inline Tag next to the label in its production composition. |
-| Widget/cascader | light | cascader Widget (Cell → Cascader) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/cascader | light | cascader Widget (Cell → Cascader) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/cascader | long | cascader Widget (Cell → Cascader) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/cascader | long-localization | cascader Widget (Cell → Cascader) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/cascader | long-localization | cascader Widget (Cell → Cascader) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/cascader | max-length | cascader Widget (Cell → Cascader) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/cascader | maximum | cascader Widget (Cell → Cascader) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/cascader | milliseconds | cascader Widget (Cell → Cascader) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/cascader | minimum | cascader Widget (Cell → Cascader) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/cascader | missing-image | cascader Widget (Cell → Cascader) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/cascader | multiple | cascader Widget (Cell → Cascader) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/cascader | narrow-viewport | cascader Widget (Cell → Cascader) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/cascader | narrow-viewport | cascader Widget (Cell → Cascader) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/cascader | neutral | cascader Widget (Cell → Cascader) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/cascader | note-placement | cascader Widget (Cell → Cascader) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/cascader | off | cascader Widget (Cell → Cascader) does not expose a switch that can be turned off in its production composition. |
@@ -3227,7 +3295,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/cascader | revealed | cascader Widget (Cell → Cascader) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/cascader | rollback | cascader Widget (Cell → Cascader) uses a local value or synchronous interaction in this example and has no asynchronous path for a visible committed value preserved or restored after rejection. |
 | Widget/cascader | single | cascader Widget (Cell → Cascader) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/cascader | skeleton | cascader Widget (Cell → Cascader) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/cascader | skeleton | cascader Widget (Cell → Cascader) is classified in the first-read Skeleton placement table. |
 | Widget/cascader | stale | cascader Widget (Cell → Cascader) uses a local value or synchronous interaction in this example and has no asynchronous path for an obsolete asynchronous result which must not overwrite current data. |
 | Widget/cascader | step | cascader Widget (Cell → Cascader) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/cascader | submission-lock | cascader Widget (Cell → Cascader) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
@@ -3246,7 +3314,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/tree-select | checked | tree-select Widget (Cell → Popup + TreeSelect + Buttons) does not expose a binary checkbox selection in its production composition. |
 | Widget/tree-select | collapsed | tree-select Widget (Cell → Popup + TreeSelect + Buttons) does not expose expandable content with a closed panel in its production composition. |
 | Widget/tree-select | concealed | tree-select Widget (Cell → Popup + TreeSelect + Buttons) does not expose a value rendered as a mask in its production composition. |
-| Widget/tree-select | dark | tree-select Widget (Cell → Popup + TreeSelect + Buttons) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/tree-select | dark | tree-select Widget (Cell → Popup + TreeSelect + Buttons) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/tree-select | destructive | tree-select Widget (Cell → Popup + TreeSelect + Buttons) does not expose a command with destructive confirmation in its production composition. |
 | Widget/tree-select | dirty | tree-select Widget (Cell → Popup + TreeSelect + Buttons) does not expose a mutable form draft with changes in its production composition. |
 | Widget/tree-select | disabled-fields | tree-select Widget (Cell → Popup + TreeSelect + Buttons) does not expose a form operation containing disabled fields in its production composition. |
@@ -3266,18 +3334,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/tree-select | invalid-size | tree-select Widget (Cell → Popup + TreeSelect + Buttons) does not expose an enforced upload byte limit in its production composition. |
 | Widget/tree-select | invalid-type | tree-select Widget (Cell → Popup + TreeSelect + Buttons) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/tree-select | keyboard | tree-select Widget (Cell → Popup + TreeSelect + Buttons) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/tree-select | keyboard-focus | tree-select Widget (Cell → Popup + TreeSelect + Buttons) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/tree-select | keyboard-focus | tree-select Widget (Cell → Popup + TreeSelect + Buttons) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/tree-select | label-placement | tree-select Widget (Cell → Popup + TreeSelect + Buttons) does not expose an inline Tag next to the label in its production composition. |
-| Widget/tree-select | light | tree-select Widget (Cell → Popup + TreeSelect + Buttons) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/tree-select | light | tree-select Widget (Cell → Popup + TreeSelect + Buttons) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/tree-select | long | tree-select Widget (Cell → Popup + TreeSelect + Buttons) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/tree-select | long-localization | tree-select Widget (Cell → Popup + TreeSelect + Buttons) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/tree-select | long-localization | tree-select Widget (Cell → Popup + TreeSelect + Buttons) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/tree-select | max-length | tree-select Widget (Cell → Popup + TreeSelect + Buttons) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/tree-select | maximum | tree-select Widget (Cell → Popup + TreeSelect + Buttons) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/tree-select | milliseconds | tree-select Widget (Cell → Popup + TreeSelect + Buttons) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/tree-select | minimum | tree-select Widget (Cell → Popup + TreeSelect + Buttons) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/tree-select | missing-image | tree-select Widget (Cell → Popup + TreeSelect + Buttons) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/tree-select | multiple | tree-select Widget (Cell → Popup + TreeSelect + Buttons) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/tree-select | narrow-viewport | tree-select Widget (Cell → Popup + TreeSelect + Buttons) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/tree-select | narrow-viewport | tree-select Widget (Cell → Popup + TreeSelect + Buttons) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/tree-select | neutral | tree-select Widget (Cell → Popup + TreeSelect + Buttons) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/tree-select | note-placement | tree-select Widget (Cell → Popup + TreeSelect + Buttons) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/tree-select | off | tree-select Widget (Cell → Popup + TreeSelect + Buttons) does not expose a switch that can be turned off in its production composition. |
@@ -3300,7 +3368,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/tree-select | revealed | tree-select Widget (Cell → Popup + TreeSelect + Buttons) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/tree-select | rollback | tree-select Widget (Cell → Popup + TreeSelect + Buttons) uses a local value or synchronous interaction in this example and has no asynchronous path for a visible committed value preserved or restored after rejection. |
 | Widget/tree-select | single | tree-select Widget (Cell → Popup + TreeSelect + Buttons) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/tree-select | skeleton | tree-select Widget (Cell → Popup + TreeSelect + Buttons) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/tree-select | skeleton | tree-select Widget (Cell → Popup + TreeSelect + Buttons) is classified in the first-read Skeleton placement table. |
 | Widget/tree-select | stale | tree-select Widget (Cell → Popup + TreeSelect + Buttons) uses a local value or synchronous interaction in this example and has no asynchronous path for an obsolete asynchronous result which must not overwrite current data. |
 | Widget/tree-select | step | tree-select Widget (Cell → Popup + TreeSelect + Buttons) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/tree-select | submission-lock | tree-select Widget (Cell → Popup + TreeSelect + Buttons) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
@@ -3318,7 +3386,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/calendar | checked | calendar Widget (Cell → Calendar(single)) does not expose a binary checkbox selection in its production composition. |
 | Widget/calendar | collapsed | calendar Widget (Cell → Calendar(single)) does not expose expandable content with a closed panel in its production composition. |
 | Widget/calendar | concealed | calendar Widget (Cell → Calendar(single)) does not expose a value rendered as a mask in its production composition. |
-| Widget/calendar | dark | calendar Widget (Cell → Calendar(single)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/calendar | dark | calendar Widget (Cell → Calendar(single)) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/calendar | destructive | calendar Widget (Cell → Calendar(single)) does not expose a command with destructive confirmation in its production composition. |
 | Widget/calendar | dirty | calendar Widget (Cell → Calendar(single)) does not expose a mutable form draft with changes in its production composition. |
 | Widget/calendar | disabled-fields | calendar Widget (Cell → Calendar(single)) does not expose a form operation containing disabled fields in its production composition. |
@@ -3339,18 +3407,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/calendar | invalid-size | calendar Widget (Cell → Calendar(single)) does not expose an enforced upload byte limit in its production composition. |
 | Widget/calendar | invalid-type | calendar Widget (Cell → Calendar(single)) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/calendar | keyboard | calendar Widget (Cell → Calendar(single)) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/calendar | keyboard-focus | calendar Widget (Cell → Calendar(single)) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/calendar | keyboard-focus | calendar Widget (Cell → Calendar(single)) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/calendar | label-placement | calendar Widget (Cell → Calendar(single)) does not expose an inline Tag next to the label in its production composition. |
-| Widget/calendar | light | calendar Widget (Cell → Calendar(single)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/calendar | light | calendar Widget (Cell → Calendar(single)) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/calendar | long | calendar Widget (Cell → Calendar(single)) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/calendar | long-localization | calendar Widget (Cell → Calendar(single)) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/calendar | long-localization | calendar Widget (Cell → Calendar(single)) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/calendar | max-length | calendar Widget (Cell → Calendar(single)) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/calendar | maximum | calendar Widget (Cell → Calendar(single)) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/calendar | milliseconds | calendar Widget (Cell → Calendar(single)) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/calendar | minimum | calendar Widget (Cell → Calendar(single)) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/calendar | missing-image | calendar Widget (Cell → Calendar(single)) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/calendar | multiple | calendar Widget (Cell → Calendar(single)) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/calendar | narrow-viewport | calendar Widget (Cell → Calendar(single)) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/calendar | narrow-viewport | calendar Widget (Cell → Calendar(single)) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/calendar | neutral | calendar Widget (Cell → Calendar(single)) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/calendar | note-placement | calendar Widget (Cell → Calendar(single)) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/calendar | off | calendar Widget (Cell → Calendar(single)) does not expose a switch that can be turned off in its production composition. |
@@ -3373,7 +3441,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/calendar | revealed | calendar Widget (Cell → Calendar(single)) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/calendar | rollback | calendar Widget (Cell → Calendar(single)) uses a local value or synchronous interaction in this example and has no asynchronous path for a visible committed value preserved or restored after rejection. |
 | Widget/calendar | single | calendar Widget (Cell → Calendar(single)) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/calendar | skeleton | calendar Widget (Cell → Calendar(single)) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/calendar | skeleton | calendar Widget (Cell → Calendar(single)) is classified in the first-read Skeleton placement table. |
 | Widget/calendar | stale | calendar Widget (Cell → Calendar(single)) uses a local value or synchronous interaction in this example and has no asynchronous path for an obsolete asynchronous result which must not overwrite current data. |
 | Widget/calendar | step | calendar Widget (Cell → Calendar(single)) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/calendar | submission-lock | calendar Widget (Cell → Calendar(single)) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
@@ -3391,7 +3459,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/date-range | checked | date-range Widget (Cell → Calendar(range)) does not expose a binary checkbox selection in its production composition. |
 | Widget/date-range | collapsed | date-range Widget (Cell → Calendar(range)) does not expose expandable content with a closed panel in its production composition. |
 | Widget/date-range | concealed | date-range Widget (Cell → Calendar(range)) does not expose a value rendered as a mask in its production composition. |
-| Widget/date-range | dark | date-range Widget (Cell → Calendar(range)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/date-range | dark | date-range Widget (Cell → Calendar(range)) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/date-range | destructive | date-range Widget (Cell → Calendar(range)) does not expose a command with destructive confirmation in its production composition. |
 | Widget/date-range | dirty | date-range Widget (Cell → Calendar(range)) does not expose a mutable form draft with changes in its production composition. |
 | Widget/date-range | disabled-fields | date-range Widget (Cell → Calendar(range)) does not expose a form operation containing disabled fields in its production composition. |
@@ -3412,18 +3480,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/date-range | invalid-size | date-range Widget (Cell → Calendar(range)) does not expose an enforced upload byte limit in its production composition. |
 | Widget/date-range | invalid-type | date-range Widget (Cell → Calendar(range)) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/date-range | keyboard | date-range Widget (Cell → Calendar(range)) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/date-range | keyboard-focus | date-range Widget (Cell → Calendar(range)) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/date-range | keyboard-focus | date-range Widget (Cell → Calendar(range)) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/date-range | label-placement | date-range Widget (Cell → Calendar(range)) does not expose an inline Tag next to the label in its production composition. |
-| Widget/date-range | light | date-range Widget (Cell → Calendar(range)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/date-range | light | date-range Widget (Cell → Calendar(range)) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/date-range | long | date-range Widget (Cell → Calendar(range)) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/date-range | long-localization | date-range Widget (Cell → Calendar(range)) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/date-range | long-localization | date-range Widget (Cell → Calendar(range)) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/date-range | max-length | date-range Widget (Cell → Calendar(range)) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/date-range | maximum | date-range Widget (Cell → Calendar(range)) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/date-range | milliseconds | date-range Widget (Cell → Calendar(range)) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/date-range | minimum | date-range Widget (Cell → Calendar(range)) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/date-range | missing-image | date-range Widget (Cell → Calendar(range)) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/date-range | multiple | date-range Widget (Cell → Calendar(range)) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/date-range | narrow-viewport | date-range Widget (Cell → Calendar(range)) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/date-range | narrow-viewport | date-range Widget (Cell → Calendar(range)) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/date-range | neutral | date-range Widget (Cell → Calendar(range)) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/date-range | note-placement | date-range Widget (Cell → Calendar(range)) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/date-range | off | date-range Widget (Cell → Calendar(range)) does not expose a switch that can be turned off in its production composition. |
@@ -3445,7 +3513,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/date-range | revealed | date-range Widget (Cell → Calendar(range)) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/date-range | rollback | date-range Widget (Cell → Calendar(range)) uses a local value or synchronous interaction in this example and has no asynchronous path for a visible committed value preserved or restored after rejection. |
 | Widget/date-range | single | date-range Widget (Cell → Calendar(range)) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/date-range | skeleton | date-range Widget (Cell → Calendar(range)) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/date-range | skeleton | date-range Widget (Cell → Calendar(range)) is classified in the first-read Skeleton placement table. |
 | Widget/date-range | stale | date-range Widget (Cell → Calendar(range)) uses a local value or synchronous interaction in this example and has no asynchronous path for an obsolete asynchronous result which must not overwrite current data. |
 | Widget/date-range | step | date-range Widget (Cell → Calendar(range)) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/date-range | submission-lock | date-range Widget (Cell → Calendar(range)) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
@@ -3463,7 +3531,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/date-picker | checked | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) does not expose a binary checkbox selection in its production composition. |
 | Widget/date-picker | collapsed | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) does not expose expandable content with a closed panel in its production composition. |
 | Widget/date-picker | concealed | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) does not expose a value rendered as a mask in its production composition. |
-| Widget/date-picker | dark | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/date-picker | dark | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/date-picker | destructive | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) does not expose a command with destructive confirmation in its production composition. |
 | Widget/date-picker | dirty | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) does not expose a mutable form draft with changes in its production composition. |
 | Widget/date-picker | disabled-fields | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) does not expose a form operation containing disabled fields in its production composition. |
@@ -3486,18 +3554,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/date-picker | invalid-size | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) does not expose an enforced upload byte limit in its production composition. |
 | Widget/date-picker | invalid-type | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/date-picker | keyboard | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/date-picker | keyboard-focus | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/date-picker | keyboard-focus | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/date-picker | label-placement | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) does not expose an inline Tag next to the label in its production composition. |
-| Widget/date-picker | light | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/date-picker | light | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/date-picker | long | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/date-picker | long-localization | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/date-picker | long-localization | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/date-picker | max-length | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/date-picker | maximum | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/date-picker | milliseconds | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/date-picker | minimum | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/date-picker | missing-image | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/date-picker | multiple | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/date-picker | narrow-viewport | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/date-picker | narrow-viewport | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/date-picker | neutral | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/date-picker | note-placement | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/date-picker | off | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) does not expose a switch that can be turned off in its production composition. |
@@ -3520,7 +3588,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/date-picker | revealed | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/date-picker | rollback | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) uses a local value or synchronous interaction in this example and has no asynchronous path for a visible committed value preserved or restored after rejection. |
 | Widget/date-picker | single | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/date-picker | skeleton | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/date-picker | skeleton | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) is classified in the first-read Skeleton placement table. |
 | Widget/date-picker | stale | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) uses a local value or synchronous interaction in this example and has no asynchronous path for an obsolete asynchronous result which must not overwrite current data. |
 | Widget/date-picker | step | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/date-picker | submission-lock | date-picker Widget (Cell → Popup(bottom) + DateTimePicker(date)) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
@@ -3538,7 +3606,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/time-picker | checked | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) does not expose a binary checkbox selection in its production composition. |
 | Widget/time-picker | collapsed | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) does not expose expandable content with a closed panel in its production composition. |
 | Widget/time-picker | concealed | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) does not expose a value rendered as a mask in its production composition. |
-| Widget/time-picker | dark | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/time-picker | dark | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/time-picker | destructive | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) does not expose a command with destructive confirmation in its production composition. |
 | Widget/time-picker | dirty | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) does not expose a mutable form draft with changes in its production composition. |
 | Widget/time-picker | disabled-fields | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) does not expose a form operation containing disabled fields in its production composition. |
@@ -3561,18 +3629,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/time-picker | invalid-size | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) does not expose an enforced upload byte limit in its production composition. |
 | Widget/time-picker | invalid-type | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/time-picker | keyboard | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/time-picker | keyboard-focus | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/time-picker | keyboard-focus | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/time-picker | label-placement | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) does not expose an inline Tag next to the label in its production composition. |
-| Widget/time-picker | light | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/time-picker | light | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/time-picker | long | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/time-picker | long-localization | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/time-picker | long-localization | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/time-picker | max-length | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/time-picker | maximum | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/time-picker | milliseconds | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/time-picker | minimum | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/time-picker | missing-image | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/time-picker | multiple | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/time-picker | narrow-viewport | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/time-picker | narrow-viewport | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/time-picker | neutral | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/time-picker | note-placement | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/time-picker | off | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) does not expose a switch that can be turned off in its production composition. |
@@ -3595,7 +3663,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/time-picker | revealed | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/time-picker | rollback | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) uses a local value or synchronous interaction in this example and has no asynchronous path for a visible committed value preserved or restored after rejection. |
 | Widget/time-picker | single | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/time-picker | skeleton | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/time-picker | skeleton | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) is classified in the first-read Skeleton placement table. |
 | Widget/time-picker | stale | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) uses a local value or synchronous interaction in this example and has no asynchronous path for an obsolete asynchronous result which must not overwrite current data. |
 | Widget/time-picker | step | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/time-picker | submission-lock | time-picker Widget (Cell → Popup(bottom) + DateTimePicker(time)) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
@@ -3613,7 +3681,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/datetime-picker | checked | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) does not expose a binary checkbox selection in its production composition. |
 | Widget/datetime-picker | collapsed | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) does not expose expandable content with a closed panel in its production composition. |
 | Widget/datetime-picker | concealed | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) does not expose a value rendered as a mask in its production composition. |
-| Widget/datetime-picker | dark | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/datetime-picker | dark | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/datetime-picker | destructive | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) does not expose a command with destructive confirmation in its production composition. |
 | Widget/datetime-picker | dirty | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) does not expose a mutable form draft with changes in its production composition. |
 | Widget/datetime-picker | disabled-fields | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) does not expose a form operation containing disabled fields in its production composition. |
@@ -3636,18 +3704,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/datetime-picker | invalid-size | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) does not expose an enforced upload byte limit in its production composition. |
 | Widget/datetime-picker | invalid-type | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/datetime-picker | keyboard | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/datetime-picker | keyboard-focus | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/datetime-picker | keyboard-focus | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/datetime-picker | label-placement | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) does not expose an inline Tag next to the label in its production composition. |
-| Widget/datetime-picker | light | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/datetime-picker | light | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/datetime-picker | long | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/datetime-picker | long-localization | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/datetime-picker | long-localization | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/datetime-picker | max-length | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/datetime-picker | maximum | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/datetime-picker | milliseconds | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/datetime-picker | minimum | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/datetime-picker | missing-image | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/datetime-picker | multiple | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/datetime-picker | narrow-viewport | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/datetime-picker | narrow-viewport | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/datetime-picker | neutral | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/datetime-picker | note-placement | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/datetime-picker | off | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) does not expose a switch that can be turned off in its production composition. |
@@ -3670,7 +3738,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/datetime-picker | revealed | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/datetime-picker | rollback | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) uses a local value or synchronous interaction in this example and has no asynchronous path for a visible committed value preserved or restored after rejection. |
 | Widget/datetime-picker | single | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/datetime-picker | skeleton | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/datetime-picker | skeleton | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) is classified in the first-read Skeleton placement table. |
 | Widget/datetime-picker | stale | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) uses a local value or synchronous interaction in this example and has no asynchronous path for an obsolete asynchronous result which must not overwrite current data. |
 | Widget/datetime-picker | step | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/datetime-picker | submission-lock | datetime-picker Widget (Cell → Popup(bottom) + DateTimePicker(datetime)) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
@@ -3689,7 +3757,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/color-picker | checked | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) does not expose a binary checkbox selection in its production composition. |
 | Widget/color-picker | collapsed | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) does not expose expandable content with a closed panel in its production composition. |
 | Widget/color-picker | concealed | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) does not expose a value rendered as a mask in its production composition. |
-| Widget/color-picker | dark | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/color-picker | dark | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/color-picker | destructive | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) does not expose a command with destructive confirmation in its production composition. |
 | Widget/color-picker | dirty | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) does not expose a mutable form draft with changes in its production composition. |
 | Widget/color-picker | disabled-fields | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) does not expose a form operation containing disabled fields in its production composition. |
@@ -3712,18 +3780,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/color-picker | invalid-size | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) does not expose an enforced upload byte limit in its production composition. |
 | Widget/color-picker | invalid-type | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/color-picker | keyboard | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/color-picker | keyboard-focus | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/color-picker | keyboard-focus | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/color-picker | label-placement | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) does not expose an inline Tag next to the label in its production composition. |
-| Widget/color-picker | light | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/color-picker | light | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/color-picker | long | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/color-picker | long-localization | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/color-picker | long-localization | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/color-picker | max-length | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/color-picker | maximum | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/color-picker | milliseconds | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/color-picker | minimum | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/color-picker | missing-image | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/color-picker | multiple | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/color-picker | narrow-viewport | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/color-picker | narrow-viewport | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/color-picker | neutral | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/color-picker | note-placement | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/color-picker | off | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) does not expose a switch that can be turned off in its production composition. |
@@ -3745,7 +3813,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/color-picker | revealed | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/color-picker | rollback | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) uses a local value or synchronous interaction in this example and has no asynchronous path for a visible committed value preserved or restored after rejection. |
 | Widget/color-picker | single | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/color-picker | skeleton | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/color-picker | skeleton | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) is classified in the first-read Skeleton placement table. |
 | Widget/color-picker | stale | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) uses a local value or synchronous interaction in this example and has no asynchronous path for an obsolete asynchronous result which must not overwrite current data. |
 | Widget/color-picker | step | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/color-picker | submission-lock | color-picker Widget (Cell → Popup + palette/RGBA/HEX + Buttons) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
@@ -3763,7 +3831,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/file-picker | checked | file-picker Widget (Cell → HTML file input) does not expose a binary checkbox selection in its production composition. |
 | Widget/file-picker | collapsed | file-picker Widget (Cell → HTML file input) does not expose expandable content with a closed panel in its production composition. |
 | Widget/file-picker | concealed | file-picker Widget (Cell → HTML file input) does not expose a value rendered as a mask in its production composition. |
-| Widget/file-picker | dark | file-picker Widget (Cell → HTML file input) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/file-picker | dark | file-picker Widget (Cell → HTML file input) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/file-picker | destructive | file-picker Widget (Cell → HTML file input) does not expose a command with destructive confirmation in its production composition. |
 | Widget/file-picker | dirty | file-picker Widget (Cell → HTML file input) does not expose a mutable form draft with changes in its production composition. |
 | Widget/file-picker | disabled-fields | file-picker Widget (Cell → HTML file input) does not expose a form operation containing disabled fields in its production composition. |
@@ -3781,18 +3849,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/file-picker | invalid-count | file-picker Widget (Cell → HTML file input) does not expose an enforced limit on the number of uploaded files in its production composition. |
 | Widget/file-picker | invalid-size | file-picker Widget (Cell → HTML file input) does not expose an enforced upload byte limit in its production composition. |
 | Widget/file-picker | keyboard | file-picker Widget (Cell → HTML file input) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/file-picker | keyboard-focus | file-picker Widget (Cell → HTML file input) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/file-picker | keyboard-focus | file-picker Widget (Cell → HTML file input) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/file-picker | label-placement | file-picker Widget (Cell → HTML file input) does not expose an inline Tag next to the label in its production composition. |
-| Widget/file-picker | light | file-picker Widget (Cell → HTML file input) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/file-picker | light | file-picker Widget (Cell → HTML file input) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/file-picker | long | file-picker Widget (Cell → HTML file input) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/file-picker | long-localization | file-picker Widget (Cell → HTML file input) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/file-picker | long-localization | file-picker Widget (Cell → HTML file input) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/file-picker | max-length | file-picker Widget (Cell → HTML file input) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/file-picker | maximum | file-picker Widget (Cell → HTML file input) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/file-picker | milliseconds | file-picker Widget (Cell → HTML file input) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/file-picker | minimum | file-picker Widget (Cell → HTML file input) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/file-picker | missing-image | file-picker Widget (Cell → HTML file input) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/file-picker | multiple | file-picker Widget (Cell → HTML file input) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/file-picker | narrow-viewport | file-picker Widget (Cell → HTML file input) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/file-picker | narrow-viewport | file-picker Widget (Cell → HTML file input) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/file-picker | neutral | file-picker Widget (Cell → HTML file input) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/file-picker | note-placement | file-picker Widget (Cell → HTML file input) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/file-picker | off | file-picker Widget (Cell → HTML file input) does not expose a switch that can be turned off in its production composition. |
@@ -3814,7 +3882,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/file-picker | revealed | file-picker Widget (Cell → HTML file input) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/file-picker | rollback | file-picker Widget (Cell → HTML file input) does not expose a visible committed value preserved or restored after rejection in its production composition. |
 | Widget/file-picker | single | file-picker Widget (Cell → HTML file input) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/file-picker | skeleton | file-picker Widget (Cell → HTML file input) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/file-picker | skeleton | file-picker Widget (Cell → HTML file input) is classified in the first-read Skeleton placement table. |
 | Widget/file-picker | step | file-picker Widget (Cell → HTML file input) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/file-picker | submission-lock | file-picker Widget (Cell → HTML file input) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/file-picker | success-tone | file-picker Widget (Cell → HTML file input) does not expose a status indicator with a success tone in its production composition. |
@@ -3830,7 +3898,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/file-upload | checked | file-upload Widget (Cell → chooser or Popup + Upload) does not expose a binary checkbox selection in its production composition. |
 | Widget/file-upload | collapsed | file-upload Widget (Cell → chooser or Popup + Upload) does not expose expandable content with a closed panel in its production composition. |
 | Widget/file-upload | concealed | file-upload Widget (Cell → chooser or Popup + Upload) does not expose a value rendered as a mask in its production composition. |
-| Widget/file-upload | dark | file-upload Widget (Cell → chooser or Popup + Upload) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/file-upload | dark | file-upload Widget (Cell → chooser or Popup + Upload) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/file-upload | destructive | file-upload Widget (Cell → chooser or Popup + Upload) does not expose a command with destructive confirmation in its production composition. |
 | Widget/file-upload | dirty | file-upload Widget (Cell → chooser or Popup + Upload) does not expose a mutable form draft with changes in its production composition. |
 | Widget/file-upload | disabled-fields | file-upload Widget (Cell → chooser or Popup + Upload) does not expose a form operation containing disabled fields in its production composition. |
@@ -3847,18 +3915,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/file-upload | invalid | file-upload Widget (Cell → chooser or Popup + Upload) does not expose a rejected draft or selection with validation feedback in its production composition. |
 | Widget/file-upload | invalid-count | file-upload Widget (Cell → chooser or Popup + Upload) does not expose an enforced limit on the number of uploaded files in its production composition. |
 | Widget/file-upload | keyboard | file-upload Widget (Cell → chooser or Popup + Upload) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/file-upload | keyboard-focus | file-upload Widget (Cell → chooser or Popup + Upload) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/file-upload | keyboard-focus | file-upload Widget (Cell → chooser or Popup + Upload) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/file-upload | label-placement | file-upload Widget (Cell → chooser or Popup + Upload) does not expose an inline Tag next to the label in its production composition. |
-| Widget/file-upload | light | file-upload Widget (Cell → chooser or Popup + Upload) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/file-upload | light | file-upload Widget (Cell → chooser or Popup + Upload) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/file-upload | long | file-upload Widget (Cell → chooser or Popup + Upload) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/file-upload | long-localization | file-upload Widget (Cell → chooser or Popup + Upload) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/file-upload | long-localization | file-upload Widget (Cell → chooser or Popup + Upload) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/file-upload | max-length | file-upload Widget (Cell → chooser or Popup + Upload) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/file-upload | maximum | file-upload Widget (Cell → chooser or Popup + Upload) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/file-upload | milliseconds | file-upload Widget (Cell → chooser or Popup + Upload) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/file-upload | minimum | file-upload Widget (Cell → chooser or Popup + Upload) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/file-upload | missing-image | file-upload Widget (Cell → chooser or Popup + Upload) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/file-upload | multiple | file-upload Widget (Cell → chooser or Popup + Upload) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/file-upload | narrow-viewport | file-upload Widget (Cell → chooser or Popup + Upload) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/file-upload | narrow-viewport | file-upload Widget (Cell → chooser or Popup + Upload) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/file-upload | neutral | file-upload Widget (Cell → chooser or Popup + Upload) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/file-upload | note-placement | file-upload Widget (Cell → chooser or Popup + Upload) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/file-upload | off | file-upload Widget (Cell → chooser or Popup + Upload) does not expose a switch that can be turned off in its production composition. |
@@ -3878,7 +3946,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/file-upload | revealed | file-upload Widget (Cell → chooser or Popup + Upload) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/file-upload | rollback | file-upload Widget (Cell → chooser or Popup + Upload) does not expose a visible committed value preserved or restored after rejection in its production composition. |
 | Widget/file-upload | single | file-upload Widget (Cell → chooser or Popup + Upload) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/file-upload | skeleton | file-upload Widget (Cell → chooser or Popup + Upload) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/file-upload | skeleton | file-upload Widget (Cell → chooser or Popup + Upload) is classified in the first-read Skeleton placement table. |
 | Widget/file-upload | step | file-upload Widget (Cell → chooser or Popup + Upload) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/file-upload | submission-lock | file-upload Widget (Cell → chooser or Popup + Upload) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/file-upload | success-tone | file-upload Widget (Cell → chooser or Popup + Upload) does not expose a status indicator with a success tone in its production composition. |
@@ -3894,7 +3962,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/image-upload | checked | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) does not expose a binary checkbox selection in its production composition. |
 | Widget/image-upload | collapsed | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) does not expose expandable content with a closed panel in its production composition. |
 | Widget/image-upload | concealed | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) does not expose a value rendered as a mask in its production composition. |
-| Widget/image-upload | dark | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/image-upload | dark | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/image-upload | destructive | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) does not expose a command with destructive confirmation in its production composition. |
 | Widget/image-upload | dirty | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) does not expose a mutable form draft with changes in its production composition. |
 | Widget/image-upload | disabled-fields | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) does not expose a form operation containing disabled fields in its production composition. |
@@ -3910,17 +3978,17 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/image-upload | image-loading | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) does not expose an unresolved avatar image request in its production composition. |
 | Widget/image-upload | invalid | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) does not expose a rejected draft or selection with validation feedback in its production composition. |
 | Widget/image-upload | keyboard | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/image-upload | keyboard-focus | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/image-upload | keyboard-focus | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/image-upload | label-placement | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) does not expose an inline Tag next to the label in its production composition. |
-| Widget/image-upload | light | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/image-upload | light | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/image-upload | long | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/image-upload | long-localization | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/image-upload | long-localization | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/image-upload | max-length | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/image-upload | maximum | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/image-upload | milliseconds | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/image-upload | minimum | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/image-upload | missing-image | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) does not expose an avatar intentionally configured without an image source in its production composition. |
-| Widget/image-upload | narrow-viewport | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/image-upload | narrow-viewport | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/image-upload | neutral | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/image-upload | note-placement | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/image-upload | off | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) does not expose a switch that can be turned off in its production composition. |
@@ -3939,7 +4007,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/image-upload | revealed | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/image-upload | rollback | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) does not expose a visible committed value preserved or restored after rejection in its production composition. |
 | Widget/image-upload | single | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/image-upload | skeleton | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/image-upload | skeleton | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) is classified in the first-read Skeleton placement table. |
 | Widget/image-upload | step | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/image-upload | submission-lock | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/image-upload | success-tone | image-upload Widget (Cell → chooser or Popup + Upload + ImageViewer) does not expose a status indicator with a success tone in its production composition. |
@@ -3955,7 +4023,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/avatar-upload | checked | avatar-upload Widget (Cell + Avatar → chooser) does not expose a binary checkbox selection in its production composition. |
 | Widget/avatar-upload | collapsed | avatar-upload Widget (Cell + Avatar → chooser) does not expose expandable content with a closed panel in its production composition. |
 | Widget/avatar-upload | concealed | avatar-upload Widget (Cell + Avatar → chooser) does not expose a value rendered as a mask in its production composition. |
-| Widget/avatar-upload | dark | avatar-upload Widget (Cell + Avatar → chooser) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/avatar-upload | dark | avatar-upload Widget (Cell + Avatar → chooser) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/avatar-upload | destructive | avatar-upload Widget (Cell + Avatar → chooser) does not expose a command with destructive confirmation in its production composition. |
 | Widget/avatar-upload | dirty | avatar-upload Widget (Cell + Avatar → chooser) does not expose a mutable form draft with changes in its production composition. |
 | Widget/avatar-upload | disabled-fields | avatar-upload Widget (Cell + Avatar → chooser) does not expose a form operation containing disabled fields in its production composition. |
@@ -3972,18 +4040,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/avatar-upload | invalid | avatar-upload Widget (Cell + Avatar → chooser) does not expose a rejected draft or selection with validation feedback in its production composition. |
 | Widget/avatar-upload | invalid-count | avatar-upload Widget (Cell + Avatar → chooser) does not expose an enforced limit on the number of uploaded files in its production composition. |
 | Widget/avatar-upload | keyboard | avatar-upload Widget (Cell + Avatar → chooser) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/avatar-upload | keyboard-focus | avatar-upload Widget (Cell + Avatar → chooser) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/avatar-upload | keyboard-focus | avatar-upload Widget (Cell + Avatar → chooser) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/avatar-upload | label-placement | avatar-upload Widget (Cell + Avatar → chooser) does not expose an inline Tag next to the label in its production composition. |
-| Widget/avatar-upload | light | avatar-upload Widget (Cell + Avatar → chooser) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/avatar-upload | light | avatar-upload Widget (Cell + Avatar → chooser) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/avatar-upload | long | avatar-upload Widget (Cell + Avatar → chooser) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/avatar-upload | long-localization | avatar-upload Widget (Cell + Avatar → chooser) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/avatar-upload | long-localization | avatar-upload Widget (Cell + Avatar → chooser) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/avatar-upload | max-length | avatar-upload Widget (Cell + Avatar → chooser) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/avatar-upload | maximum | avatar-upload Widget (Cell + Avatar → chooser) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/avatar-upload | milliseconds | avatar-upload Widget (Cell + Avatar → chooser) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/avatar-upload | minimum | avatar-upload Widget (Cell + Avatar → chooser) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/avatar-upload | missing-image | avatar-upload Widget (Cell + Avatar → chooser) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/avatar-upload | multiple | avatar-upload Widget (Cell + Avatar → chooser) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/avatar-upload | narrow-viewport | avatar-upload Widget (Cell + Avatar → chooser) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/avatar-upload | narrow-viewport | avatar-upload Widget (Cell + Avatar → chooser) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/avatar-upload | neutral | avatar-upload Widget (Cell + Avatar → chooser) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/avatar-upload | note-placement | avatar-upload Widget (Cell + Avatar → chooser) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/avatar-upload | off | avatar-upload Widget (Cell + Avatar → chooser) does not expose a switch that can be turned off in its production composition. |
@@ -4002,7 +4070,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/avatar-upload | revealed | avatar-upload Widget (Cell + Avatar → chooser) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/avatar-upload | rollback | avatar-upload Widget (Cell + Avatar → chooser) does not expose a visible committed value preserved or restored after rejection in its production composition. |
 | Widget/avatar-upload | single | avatar-upload Widget (Cell + Avatar → chooser) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/avatar-upload | skeleton | avatar-upload Widget (Cell + Avatar → chooser) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/avatar-upload | skeleton | avatar-upload Widget (Cell + Avatar → chooser) is classified in the first-read Skeleton placement table. |
 | Widget/avatar-upload | step | avatar-upload Widget (Cell + Avatar → chooser) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/avatar-upload | submission-lock | avatar-upload Widget (Cell + Avatar → chooser) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/avatar-upload | success-tone | avatar-upload Widget (Cell + Avatar → chooser) does not expose a status indicator with a success tone in its production composition. |
@@ -4019,7 +4087,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/navigation | checked | navigation Widget (Cell + optional account Avatar and SPA arrow) does not expose a binary checkbox selection in its production composition. |
 | Widget/navigation | collapsed | navigation Widget (Cell + optional account Avatar and SPA arrow) does not expose expandable content with a closed panel in its production composition. |
 | Widget/navigation | concealed | navigation Widget (Cell + optional account Avatar and SPA arrow) does not expose a value rendered as a mask in its production composition. |
-| Widget/navigation | dark | navigation Widget (Cell + optional account Avatar and SPA arrow) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/navigation | dark | navigation Widget (Cell + optional account Avatar and SPA arrow) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/navigation | destructive | navigation Widget (Cell + optional account Avatar and SPA arrow) does not expose a command with destructive confirmation in its production composition. |
 | Widget/navigation | dirty | navigation Widget (Cell + optional account Avatar and SPA arrow) does not expose a mutable form draft with changes in its production composition. |
 | Widget/navigation | disabled-fields | navigation Widget (Cell + optional account Avatar and SPA arrow) does not expose a form operation containing disabled fields in its production composition. |
@@ -4039,18 +4107,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/navigation | invalid-size | navigation Widget (Cell + optional account Avatar and SPA arrow) does not expose an enforced upload byte limit in its production composition. |
 | Widget/navigation | invalid-type | navigation Widget (Cell + optional account Avatar and SPA arrow) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/navigation | keyboard | navigation Widget (Cell + optional account Avatar and SPA arrow) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/navigation | keyboard-focus | navigation Widget (Cell + optional account Avatar and SPA arrow) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/navigation | keyboard-focus | navigation Widget (Cell + optional account Avatar and SPA arrow) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/navigation | label-placement | navigation Widget (Cell + optional account Avatar and SPA arrow) does not expose an inline Tag next to the label in its production composition. |
-| Widget/navigation | light | navigation Widget (Cell + optional account Avatar and SPA arrow) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/navigation | light | navigation Widget (Cell + optional account Avatar and SPA arrow) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/navigation | long | navigation Widget (Cell + optional account Avatar and SPA arrow) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/navigation | long-localization | navigation Widget (Cell + optional account Avatar and SPA arrow) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/navigation | long-localization | navigation Widget (Cell + optional account Avatar and SPA arrow) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/navigation | max-length | navigation Widget (Cell + optional account Avatar and SPA arrow) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/navigation | maximum | navigation Widget (Cell + optional account Avatar and SPA arrow) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/navigation | milliseconds | navigation Widget (Cell + optional account Avatar and SPA arrow) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/navigation | minimum | navigation Widget (Cell + optional account Avatar and SPA arrow) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/navigation | missing-image | navigation Widget (Cell + optional account Avatar and SPA arrow) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/navigation | multiple | navigation Widget (Cell + optional account Avatar and SPA arrow) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/navigation | narrow-viewport | navigation Widget (Cell + optional account Avatar and SPA arrow) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/navigation | narrow-viewport | navigation Widget (Cell + optional account Avatar and SPA arrow) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/navigation | neutral | navigation Widget (Cell + optional account Avatar and SPA arrow) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/navigation | note-placement | navigation Widget (Cell + optional account Avatar and SPA arrow) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/navigation | off | navigation Widget (Cell + optional account Avatar and SPA arrow) does not expose a switch that can be turned off in its production composition. |
@@ -4074,7 +4142,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/navigation | revealed | navigation Widget (Cell + optional account Avatar and SPA arrow) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/navigation | rollback | navigation Widget (Cell + optional account Avatar and SPA arrow) does not expose a visible committed value preserved or restored after rejection in its production composition. |
 | Widget/navigation | single | navigation Widget (Cell + optional account Avatar and SPA arrow) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/navigation | skeleton | navigation Widget (Cell + optional account Avatar and SPA arrow) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/navigation | skeleton | navigation Widget (Cell + optional account Avatar and SPA arrow) is classified in the first-read Skeleton placement table. |
 | Widget/navigation | step | navigation Widget (Cell + optional account Avatar and SPA arrow) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/navigation | submission-lock | navigation Widget (Cell + optional account Avatar and SPA arrow) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/navigation | success-tone | navigation Widget (Cell + optional account Avatar and SPA arrow) does not expose a status indicator with a success tone in its production composition. |
@@ -4091,7 +4159,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/external-link | checked | external-link Widget (Cell + external-link Icon) does not expose a binary checkbox selection in its production composition. |
 | Widget/external-link | collapsed | external-link Widget (Cell + external-link Icon) does not expose expandable content with a closed panel in its production composition. |
 | Widget/external-link | concealed | external-link Widget (Cell + external-link Icon) does not expose a value rendered as a mask in its production composition. |
-| Widget/external-link | dark | external-link Widget (Cell + external-link Icon) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/external-link | dark | external-link Widget (Cell + external-link Icon) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/external-link | destructive | external-link Widget (Cell + external-link Icon) does not expose a command with destructive confirmation in its production composition. |
 | Widget/external-link | dirty | external-link Widget (Cell + external-link Icon) does not expose a mutable form draft with changes in its production composition. |
 | Widget/external-link | disabled-fields | external-link Widget (Cell + external-link Icon) does not expose a form operation containing disabled fields in its production composition. |
@@ -4111,18 +4179,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/external-link | invalid-size | external-link Widget (Cell + external-link Icon) does not expose an enforced upload byte limit in its production composition. |
 | Widget/external-link | invalid-type | external-link Widget (Cell + external-link Icon) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/external-link | keyboard | external-link Widget (Cell + external-link Icon) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/external-link | keyboard-focus | external-link Widget (Cell + external-link Icon) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/external-link | keyboard-focus | external-link Widget (Cell + external-link Icon) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/external-link | label-placement | external-link Widget (Cell + external-link Icon) does not expose an inline Tag next to the label in its production composition. |
-| Widget/external-link | light | external-link Widget (Cell + external-link Icon) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/external-link | light | external-link Widget (Cell + external-link Icon) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/external-link | long | external-link Widget (Cell + external-link Icon) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/external-link | long-localization | external-link Widget (Cell + external-link Icon) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/external-link | long-localization | external-link Widget (Cell + external-link Icon) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/external-link | max-length | external-link Widget (Cell + external-link Icon) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/external-link | maximum | external-link Widget (Cell + external-link Icon) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/external-link | milliseconds | external-link Widget (Cell + external-link Icon) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/external-link | minimum | external-link Widget (Cell + external-link Icon) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/external-link | missing-image | external-link Widget (Cell + external-link Icon) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/external-link | multiple | external-link Widget (Cell + external-link Icon) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/external-link | narrow-viewport | external-link Widget (Cell + external-link Icon) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/external-link | narrow-viewport | external-link Widget (Cell + external-link Icon) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/external-link | neutral | external-link Widget (Cell + external-link Icon) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/external-link | note-placement | external-link Widget (Cell + external-link Icon) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/external-link | off | external-link Widget (Cell + external-link Icon) does not expose a switch that can be turned off in its production composition. |
@@ -4146,7 +4214,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/external-link | revealed | external-link Widget (Cell + external-link Icon) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/external-link | rollback | external-link Widget (Cell + external-link Icon) does not expose a visible committed value preserved or restored after rejection in its production composition. |
 | Widget/external-link | single | external-link Widget (Cell + external-link Icon) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/external-link | skeleton | external-link Widget (Cell + external-link Icon) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/external-link | skeleton | external-link Widget (Cell + external-link Icon) is classified in the first-read Skeleton placement table. |
 | Widget/external-link | step | external-link Widget (Cell + external-link Icon) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/external-link | submission-lock | external-link Widget (Cell + external-link Icon) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/external-link | success-tone | external-link Widget (Cell + external-link Icon) does not expose a status indicator with a success tone in its production composition. |
@@ -4163,7 +4231,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/action | checked | action Widget (Cell + action label) does not expose a binary checkbox selection in its production composition. |
 | Widget/action | collapsed | action Widget (Cell + action label) does not expose expandable content with a closed panel in its production composition. |
 | Widget/action | concealed | action Widget (Cell + action label) does not expose a value rendered as a mask in its production composition. |
-| Widget/action | dark | action Widget (Cell + action label) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/action | dark | action Widget (Cell + action label) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/action | destructive | action Widget (Cell + action label) does not expose a command with destructive confirmation in its production composition. |
 | Widget/action | dirty | action Widget (Cell + action label) does not expose a mutable form draft with changes in its production composition. |
 | Widget/action | disabled-fields | action Widget (Cell + action label) does not expose a form operation containing disabled fields in its production composition. |
@@ -4183,18 +4251,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/action | invalid-size | action Widget (Cell + action label) does not expose an enforced upload byte limit in its production composition. |
 | Widget/action | invalid-type | action Widget (Cell + action label) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/action | keyboard | action Widget (Cell + action label) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/action | keyboard-focus | action Widget (Cell + action label) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/action | keyboard-focus | action Widget (Cell + action label) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/action | label-placement | action Widget (Cell + action label) does not expose an inline Tag next to the label in its production composition. |
-| Widget/action | light | action Widget (Cell + action label) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/action | light | action Widget (Cell + action label) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/action | long | action Widget (Cell + action label) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/action | long-localization | action Widget (Cell + action label) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/action | long-localization | action Widget (Cell + action label) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/action | max-length | action Widget (Cell + action label) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/action | maximum | action Widget (Cell + action label) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/action | milliseconds | action Widget (Cell + action label) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/action | minimum | action Widget (Cell + action label) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/action | missing-image | action Widget (Cell + action label) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/action | multiple | action Widget (Cell + action label) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/action | narrow-viewport | action Widget (Cell + action label) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/action | narrow-viewport | action Widget (Cell + action label) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/action | neutral | action Widget (Cell + action label) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/action | note-placement | action Widget (Cell + action label) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/action | off | action Widget (Cell + action label) does not expose a switch that can be turned off in its production composition. |
@@ -4218,7 +4286,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/action | revealed | action Widget (Cell + action label) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/action | rollback | action Widget (Cell + action label) does not expose a visible committed value preserved or restored after rejection in its production composition. |
 | Widget/action | single | action Widget (Cell + action label) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/action | skeleton | action Widget (Cell + action label) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/action | skeleton | action Widget (Cell + action label) is classified in the first-read Skeleton placement table. |
 | Widget/action | step | action Widget (Cell + action label) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/action | submission-lock | action Widget (Cell + action label) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/action | success-tone | action Widget (Cell + action label) does not expose a status indicator with a success tone in its production composition. |
@@ -4234,7 +4302,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/confirm-action | checked | confirm-action Widget (Cell → Dialog) does not expose a binary checkbox selection in its production composition. |
 | Widget/confirm-action | collapsed | confirm-action Widget (Cell → Dialog) does not expose expandable content with a closed panel in its production composition. |
 | Widget/confirm-action | concealed | confirm-action Widget (Cell → Dialog) does not expose a value rendered as a mask in its production composition. |
-| Widget/confirm-action | dark | confirm-action Widget (Cell → Dialog) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/confirm-action | dark | confirm-action Widget (Cell → Dialog) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/confirm-action | destructive | confirm-action Widget (Cell → Dialog) does not expose a command with destructive confirmation in its production composition. |
 | Widget/confirm-action | dirty | confirm-action Widget (Cell → Dialog) does not expose a mutable form draft with changes in its production composition. |
 | Widget/confirm-action | disabled-fields | confirm-action Widget (Cell → Dialog) does not expose a form operation containing disabled fields in its production composition. |
@@ -4254,18 +4322,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/confirm-action | invalid-size | confirm-action Widget (Cell → Dialog) does not expose an enforced upload byte limit in its production composition. |
 | Widget/confirm-action | invalid-type | confirm-action Widget (Cell → Dialog) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/confirm-action | keyboard | confirm-action Widget (Cell → Dialog) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/confirm-action | keyboard-focus | confirm-action Widget (Cell → Dialog) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/confirm-action | keyboard-focus | confirm-action Widget (Cell → Dialog) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/confirm-action | label-placement | confirm-action Widget (Cell → Dialog) does not expose an inline Tag next to the label in its production composition. |
-| Widget/confirm-action | light | confirm-action Widget (Cell → Dialog) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/confirm-action | light | confirm-action Widget (Cell → Dialog) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/confirm-action | long | confirm-action Widget (Cell → Dialog) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/confirm-action | long-localization | confirm-action Widget (Cell → Dialog) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/confirm-action | long-localization | confirm-action Widget (Cell → Dialog) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/confirm-action | max-length | confirm-action Widget (Cell → Dialog) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/confirm-action | maximum | confirm-action Widget (Cell → Dialog) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/confirm-action | milliseconds | confirm-action Widget (Cell → Dialog) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/confirm-action | minimum | confirm-action Widget (Cell → Dialog) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/confirm-action | missing-image | confirm-action Widget (Cell → Dialog) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/confirm-action | multiple | confirm-action Widget (Cell → Dialog) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/confirm-action | narrow-viewport | confirm-action Widget (Cell → Dialog) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/confirm-action | narrow-viewport | confirm-action Widget (Cell → Dialog) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/confirm-action | neutral | confirm-action Widget (Cell → Dialog) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/confirm-action | note-placement | confirm-action Widget (Cell → Dialog) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/confirm-action | off | confirm-action Widget (Cell → Dialog) does not expose a switch that can be turned off in its production composition. |
@@ -4288,7 +4356,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/confirm-action | revealed | confirm-action Widget (Cell → Dialog) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/confirm-action | rollback | confirm-action Widget (Cell → Dialog) does not expose a visible committed value preserved or restored after rejection in its production composition. |
 | Widget/confirm-action | single | confirm-action Widget (Cell → Dialog) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/confirm-action | skeleton | confirm-action Widget (Cell → Dialog) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/confirm-action | skeleton | confirm-action Widget (Cell → Dialog) is classified in the first-read Skeleton placement table. |
 | Widget/confirm-action | step | confirm-action Widget (Cell → Dialog) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/confirm-action | submission-lock | confirm-action Widget (Cell → Dialog) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/confirm-action | success-tone | confirm-action Widget (Cell → Dialog) does not expose a status indicator with a success tone in its production composition. |
@@ -4304,7 +4372,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/danger-action | checked | danger-action Widget (Cell(danger) → Dialog(danger confirm)) does not expose a binary checkbox selection in its production composition. |
 | Widget/danger-action | collapsed | danger-action Widget (Cell(danger) → Dialog(danger confirm)) does not expose expandable content with a closed panel in its production composition. |
 | Widget/danger-action | concealed | danger-action Widget (Cell(danger) → Dialog(danger confirm)) does not expose a value rendered as a mask in its production composition. |
-| Widget/danger-action | dark | danger-action Widget (Cell(danger) → Dialog(danger confirm)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/danger-action | dark | danger-action Widget (Cell(danger) → Dialog(danger confirm)) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/danger-action | dirty | danger-action Widget (Cell(danger) → Dialog(danger confirm)) does not expose a mutable form draft with changes in its production composition. |
 | Widget/danger-action | disabled-fields | danger-action Widget (Cell(danger) → Dialog(danger confirm)) does not expose a form operation containing disabled fields in its production composition. |
 | Widget/danger-action | disabled-option | danger-action Widget (Cell(danger) → Dialog(danger confirm)) does not expose selectable options with individual availability in its production composition. |
@@ -4323,18 +4391,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/danger-action | invalid-size | danger-action Widget (Cell(danger) → Dialog(danger confirm)) does not expose an enforced upload byte limit in its production composition. |
 | Widget/danger-action | invalid-type | danger-action Widget (Cell(danger) → Dialog(danger confirm)) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/danger-action | keyboard | danger-action Widget (Cell(danger) → Dialog(danger confirm)) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/danger-action | keyboard-focus | danger-action Widget (Cell(danger) → Dialog(danger confirm)) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/danger-action | keyboard-focus | danger-action Widget (Cell(danger) → Dialog(danger confirm)) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/danger-action | label-placement | danger-action Widget (Cell(danger) → Dialog(danger confirm)) does not expose an inline Tag next to the label in its production composition. |
-| Widget/danger-action | light | danger-action Widget (Cell(danger) → Dialog(danger confirm)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/danger-action | light | danger-action Widget (Cell(danger) → Dialog(danger confirm)) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/danger-action | long | danger-action Widget (Cell(danger) → Dialog(danger confirm)) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/danger-action | long-localization | danger-action Widget (Cell(danger) → Dialog(danger confirm)) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/danger-action | long-localization | danger-action Widget (Cell(danger) → Dialog(danger confirm)) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/danger-action | max-length | danger-action Widget (Cell(danger) → Dialog(danger confirm)) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/danger-action | maximum | danger-action Widget (Cell(danger) → Dialog(danger confirm)) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/danger-action | milliseconds | danger-action Widget (Cell(danger) → Dialog(danger confirm)) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/danger-action | minimum | danger-action Widget (Cell(danger) → Dialog(danger confirm)) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/danger-action | missing-image | danger-action Widget (Cell(danger) → Dialog(danger confirm)) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/danger-action | multiple | danger-action Widget (Cell(danger) → Dialog(danger confirm)) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/danger-action | narrow-viewport | danger-action Widget (Cell(danger) → Dialog(danger confirm)) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/danger-action | narrow-viewport | danger-action Widget (Cell(danger) → Dialog(danger confirm)) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/danger-action | neutral | danger-action Widget (Cell(danger) → Dialog(danger confirm)) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/danger-action | note-placement | danger-action Widget (Cell(danger) → Dialog(danger confirm)) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/danger-action | off | danger-action Widget (Cell(danger) → Dialog(danger confirm)) does not expose a switch that can be turned off in its production composition. |
@@ -4357,7 +4425,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/danger-action | revealed | danger-action Widget (Cell(danger) → Dialog(danger confirm)) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/danger-action | rollback | danger-action Widget (Cell(danger) → Dialog(danger confirm)) does not expose a visible committed value preserved or restored after rejection in its production composition. |
 | Widget/danger-action | single | danger-action Widget (Cell(danger) → Dialog(danger confirm)) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/danger-action | skeleton | danger-action Widget (Cell(danger) → Dialog(danger confirm)) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/danger-action | skeleton | danger-action Widget (Cell(danger) → Dialog(danger confirm)) is classified in the first-read Skeleton placement table. |
 | Widget/danger-action | step | danger-action Widget (Cell(danger) → Dialog(danger confirm)) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/danger-action | submission-lock | danger-action Widget (Cell(danger) → Dialog(danger confirm)) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/danger-action | success-tone | danger-action Widget (Cell(danger) → Dialog(danger confirm)) does not expose a status indicator with a success tone in its production composition. |
@@ -4374,7 +4442,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/download | checked | download Widget (Cell + download Icon) does not expose a binary checkbox selection in its production composition. |
 | Widget/download | collapsed | download Widget (Cell + download Icon) does not expose expandable content with a closed panel in its production composition. |
 | Widget/download | concealed | download Widget (Cell + download Icon) does not expose a value rendered as a mask in its production composition. |
-| Widget/download | dark | download Widget (Cell + download Icon) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/download | dark | download Widget (Cell + download Icon) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/download | destructive | download Widget (Cell + download Icon) does not expose a command with destructive confirmation in its production composition. |
 | Widget/download | dirty | download Widget (Cell + download Icon) does not expose a mutable form draft with changes in its production composition. |
 | Widget/download | disabled-fields | download Widget (Cell + download Icon) does not expose a form operation containing disabled fields in its production composition. |
@@ -4394,18 +4462,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/download | invalid-size | download Widget (Cell + download Icon) does not expose an enforced upload byte limit in its production composition. |
 | Widget/download | invalid-type | download Widget (Cell + download Icon) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/download | keyboard | download Widget (Cell + download Icon) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/download | keyboard-focus | download Widget (Cell + download Icon) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/download | keyboard-focus | download Widget (Cell + download Icon) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/download | label-placement | download Widget (Cell + download Icon) does not expose an inline Tag next to the label in its production composition. |
-| Widget/download | light | download Widget (Cell + download Icon) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/download | light | download Widget (Cell + download Icon) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/download | long | download Widget (Cell + download Icon) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/download | long-localization | download Widget (Cell + download Icon) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/download | long-localization | download Widget (Cell + download Icon) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/download | max-length | download Widget (Cell + download Icon) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/download | maximum | download Widget (Cell + download Icon) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/download | milliseconds | download Widget (Cell + download Icon) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/download | minimum | download Widget (Cell + download Icon) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/download | missing-image | download Widget (Cell + download Icon) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/download | multiple | download Widget (Cell + download Icon) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/download | narrow-viewport | download Widget (Cell + download Icon) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/download | narrow-viewport | download Widget (Cell + download Icon) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/download | neutral | download Widget (Cell + download Icon) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/download | note-placement | download Widget (Cell + download Icon) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/download | off | download Widget (Cell + download Icon) does not expose a switch that can be turned off in its production composition. |
@@ -4429,7 +4497,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/download | revealed | download Widget (Cell + download Icon) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/download | rollback | download Widget (Cell + download Icon) does not expose a visible committed value preserved or restored after rejection in its production composition. |
 | Widget/download | single | download Widget (Cell + download Icon) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/download | skeleton | download Widget (Cell + download Icon) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/download | skeleton | download Widget (Cell + download Icon) is classified in the first-read Skeleton placement table. |
 | Widget/download | step | download Widget (Cell + download Icon) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/download | submission-lock | download Widget (Cell + download Icon) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/download | success-tone | download Widget (Cell + download Icon) does not expose a status indicator with a success tone in its production composition. |
@@ -4446,7 +4514,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/share | checked | share Widget (Cell + share Icon) does not expose a binary checkbox selection in its production composition. |
 | Widget/share | collapsed | share Widget (Cell + share Icon) does not expose expandable content with a closed panel in its production composition. |
 | Widget/share | concealed | share Widget (Cell + share Icon) does not expose a value rendered as a mask in its production composition. |
-| Widget/share | dark | share Widget (Cell + share Icon) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/share | dark | share Widget (Cell + share Icon) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/share | destructive | share Widget (Cell + share Icon) does not expose a command with destructive confirmation in its production composition. |
 | Widget/share | dirty | share Widget (Cell + share Icon) does not expose a mutable form draft with changes in its production composition. |
 | Widget/share | disabled-fields | share Widget (Cell + share Icon) does not expose a form operation containing disabled fields in its production composition. |
@@ -4466,18 +4534,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/share | invalid-size | share Widget (Cell + share Icon) does not expose an enforced upload byte limit in its production composition. |
 | Widget/share | invalid-type | share Widget (Cell + share Icon) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/share | keyboard | share Widget (Cell + share Icon) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/share | keyboard-focus | share Widget (Cell + share Icon) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/share | keyboard-focus | share Widget (Cell + share Icon) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/share | label-placement | share Widget (Cell + share Icon) does not expose an inline Tag next to the label in its production composition. |
-| Widget/share | light | share Widget (Cell + share Icon) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/share | light | share Widget (Cell + share Icon) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/share | long | share Widget (Cell + share Icon) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/share | long-localization | share Widget (Cell + share Icon) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/share | long-localization | share Widget (Cell + share Icon) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/share | max-length | share Widget (Cell + share Icon) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/share | maximum | share Widget (Cell + share Icon) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/share | milliseconds | share Widget (Cell + share Icon) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/share | minimum | share Widget (Cell + share Icon) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/share | missing-image | share Widget (Cell + share Icon) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/share | multiple | share Widget (Cell + share Icon) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/share | narrow-viewport | share Widget (Cell + share Icon) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/share | narrow-viewport | share Widget (Cell + share Icon) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/share | neutral | share Widget (Cell + share Icon) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/share | note-placement | share Widget (Cell + share Icon) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/share | off | share Widget (Cell + share Icon) does not expose a switch that can be turned off in its production composition. |
@@ -4501,7 +4569,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/share | revealed | share Widget (Cell + share Icon) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/share | rollback | share Widget (Cell + share Icon) does not expose a visible committed value preserved or restored after rejection in its production composition. |
 | Widget/share | single | share Widget (Cell + share Icon) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/share | skeleton | share Widget (Cell + share Icon) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/share | skeleton | share Widget (Cell + share Icon) is classified in the first-read Skeleton placement table. |
 | Widget/share | step | share Widget (Cell + share Icon) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/share | submission-lock | share Widget (Cell + share Icon) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/share | success-tone | share Widget (Cell + share Icon) does not expose a status indicator with a success tone in its production composition. |
@@ -4517,7 +4585,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/swipe-navigation | checked | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) does not expose a binary checkbox selection in its production composition. |
 | Widget/swipe-navigation | collapsed | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) does not expose expandable content with a closed panel in its production composition. |
 | Widget/swipe-navigation | concealed | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) does not expose a value rendered as a mask in its production composition. |
-| Widget/swipe-navigation | dark | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/swipe-navigation | dark | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/swipe-navigation | destructive | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) does not expose a command with destructive confirmation in its production composition. |
 | Widget/swipe-navigation | dirty | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) does not expose a mutable form draft with changes in its production composition. |
 | Widget/swipe-navigation | disabled-fields | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) does not expose a form operation containing disabled fields in its production composition. |
@@ -4535,18 +4603,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/swipe-navigation | invalid-count | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) does not expose an enforced limit on the number of uploaded files in its production composition. |
 | Widget/swipe-navigation | invalid-size | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) does not expose an enforced upload byte limit in its production composition. |
 | Widget/swipe-navigation | invalid-type | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) does not expose a file selector with a file-type constraint in its production composition. |
-| Widget/swipe-navigation | keyboard-focus | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/swipe-navigation | keyboard-focus | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/swipe-navigation | label-placement | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) does not expose an inline Tag next to the label in its production composition. |
-| Widget/swipe-navigation | light | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/swipe-navigation | light | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/swipe-navigation | long | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/swipe-navigation | long-localization | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/swipe-navigation | long-localization | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/swipe-navigation | max-length | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/swipe-navigation | maximum | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/swipe-navigation | milliseconds | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/swipe-navigation | minimum | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/swipe-navigation | missing-image | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/swipe-navigation | multiple | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/swipe-navigation | narrow-viewport | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/swipe-navigation | narrow-viewport | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/swipe-navigation | neutral | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/swipe-navigation | note-placement | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/swipe-navigation | off | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) does not expose a switch that can be turned off in its production composition. |
@@ -4570,7 +4638,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/swipe-navigation | revealed | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/swipe-navigation | rollback | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) does not expose a visible committed value preserved or restored after rejection in its production composition. |
 | Widget/swipe-navigation | single | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/swipe-navigation | skeleton | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/swipe-navigation | skeleton | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) is classified in the first-read Skeleton placement table. |
 | Widget/swipe-navigation | step | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/swipe-navigation | submission-lock | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/swipe-navigation | success-tone | swipe-navigation Widget (SwipeCell + navigation Cell + right Buttons) does not expose a status indicator with a success tone in its production composition. |
@@ -4582,7 +4650,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/swipe-avatar | checked | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) does not expose a binary checkbox selection in its production composition. |
 | Widget/swipe-avatar | collapsed | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) does not expose expandable content with a closed panel in its production composition. |
 | Widget/swipe-avatar | concealed | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) does not expose a value rendered as a mask in its production composition. |
-| Widget/swipe-avatar | dark | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/swipe-avatar | dark | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/swipe-avatar | destructive | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) does not expose a command with destructive confirmation in its production composition. |
 | Widget/swipe-avatar | dirty | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) does not expose a mutable form draft with changes in its production composition. |
 | Widget/swipe-avatar | disabled-fields | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) does not expose a form operation containing disabled fields in its production composition. |
@@ -4600,18 +4668,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/swipe-avatar | invalid-count | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) does not expose an enforced limit on the number of uploaded files in its production composition. |
 | Widget/swipe-avatar | invalid-size | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) does not expose an enforced upload byte limit in its production composition. |
 | Widget/swipe-avatar | invalid-type | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) does not expose a file selector with a file-type constraint in its production composition. |
-| Widget/swipe-avatar | keyboard-focus | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/swipe-avatar | keyboard-focus | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/swipe-avatar | label-placement | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) does not expose an inline Tag next to the label in its production composition. |
-| Widget/swipe-avatar | light | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/swipe-avatar | light | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/swipe-avatar | long | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/swipe-avatar | long-localization | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/swipe-avatar | long-localization | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/swipe-avatar | max-length | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/swipe-avatar | maximum | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/swipe-avatar | milliseconds | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/swipe-avatar | minimum | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/swipe-avatar | missing-image | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/swipe-avatar | multiple | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/swipe-avatar | narrow-viewport | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/swipe-avatar | narrow-viewport | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/swipe-avatar | neutral | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/swipe-avatar | note-placement | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/swipe-avatar | off | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) does not expose a switch that can be turned off in its production composition. |
@@ -4635,7 +4703,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/swipe-avatar | revealed | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/swipe-avatar | rollback | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) does not expose a visible committed value preserved or restored after rejection in its production composition. |
 | Widget/swipe-avatar | single | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/swipe-avatar | skeleton | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/swipe-avatar | skeleton | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) is classified in the first-read Skeleton placement table. |
 | Widget/swipe-avatar | step | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/swipe-avatar | submission-lock | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/swipe-avatar | success-tone | swipe-avatar Widget (SwipeCell + Cell(arrow) + Avatar + right Buttons) does not expose a status indicator with a success tone in its production composition. |
@@ -4647,7 +4715,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/swipe-status | checked | swipe-status Widget (SwipeCell + status Cell + right Buttons) does not expose a binary checkbox selection in its production composition. |
 | Widget/swipe-status | collapsed | swipe-status Widget (SwipeCell + status Cell + right Buttons) does not expose expandable content with a closed panel in its production composition. |
 | Widget/swipe-status | concealed | swipe-status Widget (SwipeCell + status Cell + right Buttons) does not expose a value rendered as a mask in its production composition. |
-| Widget/swipe-status | dark | swipe-status Widget (SwipeCell + status Cell + right Buttons) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/swipe-status | dark | swipe-status Widget (SwipeCell + status Cell + right Buttons) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/swipe-status | destructive | swipe-status Widget (SwipeCell + status Cell + right Buttons) does not expose a command with destructive confirmation in its production composition. |
 | Widget/swipe-status | dirty | swipe-status Widget (SwipeCell + status Cell + right Buttons) does not expose a mutable form draft with changes in its production composition. |
 | Widget/swipe-status | disabled-fields | swipe-status Widget (SwipeCell + status Cell + right Buttons) does not expose a form operation containing disabled fields in its production composition. |
@@ -4664,18 +4732,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/swipe-status | invalid-count | swipe-status Widget (SwipeCell + status Cell + right Buttons) does not expose an enforced limit on the number of uploaded files in its production composition. |
 | Widget/swipe-status | invalid-size | swipe-status Widget (SwipeCell + status Cell + right Buttons) does not expose an enforced upload byte limit in its production composition. |
 | Widget/swipe-status | invalid-type | swipe-status Widget (SwipeCell + status Cell + right Buttons) does not expose a file selector with a file-type constraint in its production composition. |
-| Widget/swipe-status | keyboard-focus | swipe-status Widget (SwipeCell + status Cell + right Buttons) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/swipe-status | keyboard-focus | swipe-status Widget (SwipeCell + status Cell + right Buttons) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/swipe-status | label-placement | swipe-status Widget (SwipeCell + status Cell + right Buttons) does not expose an inline Tag next to the label in its production composition. |
-| Widget/swipe-status | light | swipe-status Widget (SwipeCell + status Cell + right Buttons) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/swipe-status | light | swipe-status Widget (SwipeCell + status Cell + right Buttons) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/swipe-status | long | swipe-status Widget (SwipeCell + status Cell + right Buttons) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/swipe-status | long-localization | swipe-status Widget (SwipeCell + status Cell + right Buttons) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/swipe-status | long-localization | swipe-status Widget (SwipeCell + status Cell + right Buttons) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/swipe-status | max-length | swipe-status Widget (SwipeCell + status Cell + right Buttons) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/swipe-status | maximum | swipe-status Widget (SwipeCell + status Cell + right Buttons) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/swipe-status | milliseconds | swipe-status Widget (SwipeCell + status Cell + right Buttons) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/swipe-status | minimum | swipe-status Widget (SwipeCell + status Cell + right Buttons) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/swipe-status | missing-image | swipe-status Widget (SwipeCell + status Cell + right Buttons) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/swipe-status | multiple | swipe-status Widget (SwipeCell + status Cell + right Buttons) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/swipe-status | narrow-viewport | swipe-status Widget (SwipeCell + status Cell + right Buttons) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/swipe-status | narrow-viewport | swipe-status Widget (SwipeCell + status Cell + right Buttons) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/swipe-status | note-placement | swipe-status Widget (SwipeCell + status Cell + right Buttons) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/swipe-status | off | swipe-status Widget (SwipeCell + status Cell + right Buttons) does not expose a switch that can be turned off in its production composition. |
 | Widget/swipe-status | on | swipe-status Widget (SwipeCell + status Cell + right Buttons) does not expose a switch that can be turned on in its production composition. |
@@ -4698,7 +4766,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/swipe-status | revealed | swipe-status Widget (SwipeCell + status Cell + right Buttons) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/swipe-status | rollback | swipe-status Widget (SwipeCell + status Cell + right Buttons) does not expose a visible committed value preserved or restored after rejection in its production composition. |
 | Widget/swipe-status | single | swipe-status Widget (SwipeCell + status Cell + right Buttons) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/swipe-status | skeleton | swipe-status Widget (SwipeCell + status Cell + right Buttons) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/swipe-status | skeleton | swipe-status Widget (SwipeCell + status Cell + right Buttons) is classified in the first-read Skeleton placement table. |
 | Widget/swipe-status | step | swipe-status Widget (SwipeCell + status Cell + right Buttons) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/swipe-status | submission-lock | swipe-status Widget (SwipeCell + status Cell + right Buttons) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/swipe-status | tag-themes | swipe-status Widget (SwipeCell + status Cell + right Buttons) does not expose a semantic native Tag theme in its production composition. |
@@ -4708,7 +4776,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/swipe-action | checked | swipe-action Widget (SwipeCell + action Cell + right Buttons) does not expose a binary checkbox selection in its production composition. |
 | Widget/swipe-action | collapsed | swipe-action Widget (SwipeCell + action Cell + right Buttons) does not expose expandable content with a closed panel in its production composition. |
 | Widget/swipe-action | concealed | swipe-action Widget (SwipeCell + action Cell + right Buttons) does not expose a value rendered as a mask in its production composition. |
-| Widget/swipe-action | dark | swipe-action Widget (SwipeCell + action Cell + right Buttons) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/swipe-action | dark | swipe-action Widget (SwipeCell + action Cell + right Buttons) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/swipe-action | destructive | swipe-action Widget (SwipeCell + action Cell + right Buttons) does not expose a command with destructive confirmation in its production composition. |
 | Widget/swipe-action | dirty | swipe-action Widget (SwipeCell + action Cell + right Buttons) does not expose a mutable form draft with changes in its production composition. |
 | Widget/swipe-action | disabled-fields | swipe-action Widget (SwipeCell + action Cell + right Buttons) does not expose a form operation containing disabled fields in its production composition. |
@@ -4726,18 +4794,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/swipe-action | invalid-count | swipe-action Widget (SwipeCell + action Cell + right Buttons) does not expose an enforced limit on the number of uploaded files in its production composition. |
 | Widget/swipe-action | invalid-size | swipe-action Widget (SwipeCell + action Cell + right Buttons) does not expose an enforced upload byte limit in its production composition. |
 | Widget/swipe-action | invalid-type | swipe-action Widget (SwipeCell + action Cell + right Buttons) does not expose a file selector with a file-type constraint in its production composition. |
-| Widget/swipe-action | keyboard-focus | swipe-action Widget (SwipeCell + action Cell + right Buttons) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/swipe-action | keyboard-focus | swipe-action Widget (SwipeCell + action Cell + right Buttons) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/swipe-action | label-placement | swipe-action Widget (SwipeCell + action Cell + right Buttons) does not expose an inline Tag next to the label in its production composition. |
-| Widget/swipe-action | light | swipe-action Widget (SwipeCell + action Cell + right Buttons) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/swipe-action | light | swipe-action Widget (SwipeCell + action Cell + right Buttons) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/swipe-action | long | swipe-action Widget (SwipeCell + action Cell + right Buttons) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/swipe-action | long-localization | swipe-action Widget (SwipeCell + action Cell + right Buttons) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/swipe-action | long-localization | swipe-action Widget (SwipeCell + action Cell + right Buttons) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/swipe-action | max-length | swipe-action Widget (SwipeCell + action Cell + right Buttons) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/swipe-action | maximum | swipe-action Widget (SwipeCell + action Cell + right Buttons) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/swipe-action | milliseconds | swipe-action Widget (SwipeCell + action Cell + right Buttons) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/swipe-action | minimum | swipe-action Widget (SwipeCell + action Cell + right Buttons) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/swipe-action | missing-image | swipe-action Widget (SwipeCell + action Cell + right Buttons) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/swipe-action | multiple | swipe-action Widget (SwipeCell + action Cell + right Buttons) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/swipe-action | narrow-viewport | swipe-action Widget (SwipeCell + action Cell + right Buttons) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/swipe-action | narrow-viewport | swipe-action Widget (SwipeCell + action Cell + right Buttons) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/swipe-action | neutral | swipe-action Widget (SwipeCell + action Cell + right Buttons) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/swipe-action | note-placement | swipe-action Widget (SwipeCell + action Cell + right Buttons) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/swipe-action | off | swipe-action Widget (SwipeCell + action Cell + right Buttons) does not expose a switch that can be turned off in its production composition. |
@@ -4761,7 +4829,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/swipe-action | revealed | swipe-action Widget (SwipeCell + action Cell + right Buttons) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/swipe-action | rollback | swipe-action Widget (SwipeCell + action Cell + right Buttons) does not expose a visible committed value preserved or restored after rejection in its production composition. |
 | Widget/swipe-action | single | swipe-action Widget (SwipeCell + action Cell + right Buttons) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/swipe-action | skeleton | swipe-action Widget (SwipeCell + action Cell + right Buttons) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/swipe-action | skeleton | swipe-action Widget (SwipeCell + action Cell + right Buttons) is classified in the first-read Skeleton placement table. |
 | Widget/swipe-action | step | swipe-action Widget (SwipeCell + action Cell + right Buttons) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/swipe-action | submission-lock | swipe-action Widget (SwipeCell + action Cell + right Buttons) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/swipe-action | success-tone | swipe-action Widget (SwipeCell + action Cell + right Buttons) does not expose a status indicator with a success tone in its production composition. |
@@ -4772,7 +4840,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/swipe-form-page | checked | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) does not expose a binary checkbox selection in its production composition. |
 | Widget/swipe-form-page | collapsed | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) does not expose expandable content with a closed panel in its production composition. |
 | Widget/swipe-form-page | concealed | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) does not expose a value rendered as a mask in its production composition. |
-| Widget/swipe-form-page | dark | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/swipe-form-page | dark | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/swipe-form-page | destructive | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) does not expose a command with destructive confirmation in its production composition. |
 | Widget/swipe-form-page | drag | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) does not expose direct dragging of a slider thumb in its production composition. |
 | Widget/swipe-form-page | empty | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) does not expose a meaningful empty value or selection in its production composition. |
@@ -4787,18 +4855,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/swipe-form-page | invalid-count | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) does not expose an enforced limit on the number of uploaded files in its production composition. |
 | Widget/swipe-form-page | invalid-size | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) does not expose an enforced upload byte limit in its production composition. |
 | Widget/swipe-form-page | invalid-type | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) does not expose a file selector with a file-type constraint in its production composition. |
-| Widget/swipe-form-page | keyboard-focus | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/swipe-form-page | keyboard-focus | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/swipe-form-page | label-placement | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) does not expose an inline Tag next to the label in its production composition. |
-| Widget/swipe-form-page | light | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/swipe-form-page | light | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/swipe-form-page | long | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/swipe-form-page | long-localization | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/swipe-form-page | long-localization | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/swipe-form-page | max-length | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/swipe-form-page | maximum | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/swipe-form-page | milliseconds | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/swipe-form-page | minimum | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/swipe-form-page | missing-image | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/swipe-form-page | multiple | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/swipe-form-page | narrow-viewport | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/swipe-form-page | narrow-viewport | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/swipe-form-page | neutral | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/swipe-form-page | note-placement | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/swipe-form-page | off | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) does not expose a switch that can be turned off in its production composition. |
@@ -4819,7 +4887,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/swipe-form-page | revealed | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/swipe-form-page | rollback | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) does not expose a visible committed value preserved or restored after rejection in its production composition. |
 | Widget/swipe-form-page | single | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/swipe-form-page | skeleton | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/swipe-form-page | skeleton | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) is classified in the first-read Skeleton placement table. |
 | Widget/swipe-form-page | step | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/swipe-form-page | submission-lock | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/swipe-form-page | success-tone | swipe-form-page Widget (SwipeCell + form-page Cell + right Buttons) does not expose a status indicator with a success tone in its production composition. |
@@ -4831,7 +4899,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/form-dialog | checked | form-dialog Widget (Cell → Sheet + Form + FormItem) does not expose a binary checkbox selection in its production composition. |
 | Widget/form-dialog | collapsed | form-dialog Widget (Cell → Sheet + Form + FormItem) does not expose expandable content with a closed panel in its production composition. |
 | Widget/form-dialog | concealed | form-dialog Widget (Cell → Sheet + Form + FormItem) does not expose a value rendered as a mask in its production composition. |
-| Widget/form-dialog | dark | form-dialog Widget (Cell → Sheet + Form + FormItem) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/form-dialog | dark | form-dialog Widget (Cell → Sheet + Form + FormItem) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/form-dialog | destructive | form-dialog Widget (Cell → Sheet + Form + FormItem) does not expose a command with destructive confirmation in its production composition. |
 | Widget/form-dialog | disabled-option | form-dialog Widget (Cell → Sheet + Form + FormItem) does not expose selectable options with individual availability in its production composition. |
 | Widget/form-dialog | drag | form-dialog Widget (Cell → Sheet + Form + FormItem) does not expose direct dragging of a slider thumb in its production composition. |
@@ -4848,18 +4916,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/form-dialog | invalid-size | form-dialog Widget (Cell → Sheet + Form + FormItem) does not expose an enforced upload byte limit in its production composition. |
 | Widget/form-dialog | invalid-type | form-dialog Widget (Cell → Sheet + Form + FormItem) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/form-dialog | keyboard | form-dialog Widget (Cell → Sheet + Form + FormItem) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/form-dialog | keyboard-focus | form-dialog Widget (Cell → Sheet + Form + FormItem) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/form-dialog | keyboard-focus | form-dialog Widget (Cell → Sheet + Form + FormItem) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/form-dialog | label-placement | form-dialog Widget (Cell → Sheet + Form + FormItem) does not expose an inline Tag next to the label in its production composition. |
-| Widget/form-dialog | light | form-dialog Widget (Cell → Sheet + Form + FormItem) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/form-dialog | light | form-dialog Widget (Cell → Sheet + Form + FormItem) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/form-dialog | long | form-dialog Widget (Cell → Sheet + Form + FormItem) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/form-dialog | long-localization | form-dialog Widget (Cell → Sheet + Form + FormItem) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/form-dialog | long-localization | form-dialog Widget (Cell → Sheet + Form + FormItem) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/form-dialog | max-length | form-dialog Widget (Cell → Sheet + Form + FormItem) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/form-dialog | maximum | form-dialog Widget (Cell → Sheet + Form + FormItem) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/form-dialog | milliseconds | form-dialog Widget (Cell → Sheet + Form + FormItem) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/form-dialog | minimum | form-dialog Widget (Cell → Sheet + Form + FormItem) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/form-dialog | missing-image | form-dialog Widget (Cell → Sheet + Form + FormItem) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/form-dialog | multiple | form-dialog Widget (Cell → Sheet + Form + FormItem) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/form-dialog | narrow-viewport | form-dialog Widget (Cell → Sheet + Form + FormItem) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/form-dialog | narrow-viewport | form-dialog Widget (Cell → Sheet + Form + FormItem) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/form-dialog | neutral | form-dialog Widget (Cell → Sheet + Form + FormItem) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/form-dialog | note-placement | form-dialog Widget (Cell → Sheet + Form + FormItem) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/form-dialog | off | form-dialog Widget (Cell → Sheet + Form + FormItem) does not expose a switch that can be turned off in its production composition. |
@@ -4880,7 +4948,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/form-dialog | revealed | form-dialog Widget (Cell → Sheet + Form + FormItem) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/form-dialog | rollback | form-dialog Widget (Cell → Sheet + Form + FormItem) does not expose a visible committed value preserved or restored after rejection in its production composition. |
 | Widget/form-dialog | single | form-dialog Widget (Cell → Sheet + Form + FormItem) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/form-dialog | skeleton | form-dialog Widget (Cell → Sheet + Form + FormItem) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/form-dialog | skeleton | form-dialog Widget (Cell → Sheet + Form + FormItem) is classified in the first-read Skeleton placement table. |
 | Widget/form-dialog | step | form-dialog Widget (Cell → Sheet + Form + FormItem) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/form-dialog | submission-lock | form-dialog Widget (Cell → Sheet + Form + FormItem) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/form-dialog | success-tone | form-dialog Widget (Cell → Sheet + Form + FormItem) does not expose a status indicator with a success tone in its production composition. |
@@ -4895,7 +4963,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/form-page | checked | form-page Widget (Cell → CDP page + Form + FormItem) does not expose a binary checkbox selection in its production composition. |
 | Widget/form-page | collapsed | form-page Widget (Cell → CDP page + Form + FormItem) does not expose expandable content with a closed panel in its production composition. |
 | Widget/form-page | concealed | form-page Widget (Cell → CDP page + Form + FormItem) does not expose a value rendered as a mask in its production composition. |
-| Widget/form-page | dark | form-page Widget (Cell → CDP page + Form + FormItem) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/form-page | dark | form-page Widget (Cell → CDP page + Form + FormItem) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | Widget/form-page | destructive | form-page Widget (Cell → CDP page + Form + FormItem) does not expose a command with destructive confirmation in its production composition. |
 | Widget/form-page | disabled-option | form-page Widget (Cell → CDP page + Form + FormItem) does not expose selectable options with individual availability in its production composition. |
 | Widget/form-page | drag | form-page Widget (Cell → CDP page + Form + FormItem) does not expose direct dragging of a slider thumb in its production composition. |
@@ -4912,18 +4980,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/form-page | invalid-size | form-page Widget (Cell → CDP page + Form + FormItem) does not expose an enforced upload byte limit in its production composition. |
 | Widget/form-page | invalid-type | form-page Widget (Cell → CDP page + Form + FormItem) does not expose a file selector with a file-type constraint in its production composition. |
 | Widget/form-page | keyboard | form-page Widget (Cell → CDP page + Form + FormItem) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| Widget/form-page | keyboard-focus | form-page Widget (Cell → CDP page + Form + FormItem) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| Widget/form-page | keyboard-focus | form-page Widget (Cell → CDP page + Form + FormItem) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | Widget/form-page | label-placement | form-page Widget (Cell → CDP page + Form + FormItem) does not expose an inline Tag next to the label in its production composition. |
-| Widget/form-page | light | form-page Widget (Cell → CDP page + Form + FormItem) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| Widget/form-page | light | form-page Widget (Cell → CDP page + Form + FormItem) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | Widget/form-page | long | form-page Widget (Cell → CDP page + Form + FormItem) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| Widget/form-page | long-localization | form-page Widget (Cell → CDP page + Form + FormItem) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| Widget/form-page | long-localization | form-page Widget (Cell → CDP page + Form + FormItem) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | Widget/form-page | max-length | form-page Widget (Cell → CDP page + Form + FormItem) does not expose an editable string capped by a character limit in its production composition. |
 | Widget/form-page | maximum | form-page Widget (Cell → CDP page + Form + FormItem) does not expose an operable upper numerical endpoint in its production composition. |
 | Widget/form-page | milliseconds | form-page Widget (Cell → CDP page + Form + FormItem) does not expose a duration converted from a unit and amount in its production composition. |
 | Widget/form-page | minimum | form-page Widget (Cell → CDP page + Form + FormItem) does not expose an operable lower numerical endpoint in its production composition. |
 | Widget/form-page | missing-image | form-page Widget (Cell → CDP page + Form + FormItem) does not expose an avatar intentionally configured without an image source in its production composition. |
 | Widget/form-page | multiple | form-page Widget (Cell → CDP page + Form + FormItem) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| Widget/form-page | narrow-viewport | form-page Widget (Cell → CDP page + Form + FormItem) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| Widget/form-page | narrow-viewport | form-page Widget (Cell → CDP page + Form + FormItem) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | Widget/form-page | neutral | form-page Widget (Cell → CDP page + Form + FormItem) does not expose a status indicator with a neutral tone in its production composition. |
 | Widget/form-page | note-placement | form-page Widget (Cell → CDP page + Form + FormItem) does not expose a trailing Tag in the Cell note in its production composition. |
 | Widget/form-page | off | form-page Widget (Cell → CDP page + Form + FormItem) does not expose a switch that can be turned off in its production composition. |
@@ -4944,7 +5012,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | Widget/form-page | revealed | form-page Widget (Cell → CDP page + Form + FormItem) does not expose a masked value shown after explicit user activation in its production composition. |
 | Widget/form-page | rollback | form-page Widget (Cell → CDP page + Form + FormItem) does not expose a visible committed value preserved or restored after rejection in its production composition. |
 | Widget/form-page | single | form-page Widget (Cell → CDP page + Form + FormItem) does not expose a separately observable single-item display variant in its production composition. |
-| Widget/form-page | skeleton | form-page Widget (Cell → CDP page + Form + FormItem) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| Widget/form-page | skeleton | form-page Widget (Cell → CDP page + Form + FormItem) is classified in the first-read Skeleton placement table. |
 | Widget/form-page | step | form-page Widget (Cell → CDP page + Form + FormItem) does not expose discrete numerical movement by a configured increment in its production composition. |
 | Widget/form-page | submission-lock | form-page Widget (Cell → CDP page + Form + FormItem) does not expose an unresolved form submit that locks a field in the draft in its production composition. |
 | Widget/form-page | success-tone | form-page Widget (Cell → CDP page + Form + FormItem) does not expose a status indicator with a success tone in its production composition. |
@@ -4962,7 +5030,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/text | checked | text FormField (FormItem + Cell + Input) does not expose a binary checkbox selection in its production composition. |
 | FormField/text | collapsed | text FormField (FormItem + Cell + Input) does not expose expandable content with a closed panel in its production composition. |
 | FormField/text | concealed | text FormField (FormItem + Cell + Input) does not expose a value rendered as a mask in its production composition. |
-| FormField/text | dark | text FormField (FormItem + Cell + Input) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/text | dark | text FormField (FormItem + Cell + Input) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | FormField/text | destructive | text FormField (FormItem + Cell + Input) does not expose a command with destructive confirmation in its production composition. |
 | FormField/text | disabled-fields | text FormField (FormItem + Cell + Input) does not expose a form operation containing disabled fields in its production composition. |
 | FormField/text | disabled-option | text FormField (FormItem + Cell + Input) does not expose selectable options with individual availability in its production composition. |
@@ -4981,17 +5049,17 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/text | invalid-size | text FormField (FormItem + Cell + Input) does not expose an enforced upload byte limit in its production composition. |
 | FormField/text | invalid-type | text FormField (FormItem + Cell + Input) does not expose a file selector with a file-type constraint in its production composition. |
 | FormField/text | keyboard | text FormField (FormItem + Cell + Input) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| FormField/text | keyboard-focus | text FormField (FormItem + Cell + Input) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| FormField/text | keyboard-focus | text FormField (FormItem + Cell + Input) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | FormField/text | label-placement | text FormField (FormItem + Cell + Input) does not expose an inline Tag next to the label in its production composition. |
-| FormField/text | light | text FormField (FormItem + Cell + Input) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/text | light | text FormField (FormItem + Cell + Input) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | FormField/text | long | text FormField (FormItem + Cell + Input) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| FormField/text | long-localization | text FormField (FormItem + Cell + Input) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| FormField/text | long-localization | text FormField (FormItem + Cell + Input) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | FormField/text | maximum | text FormField (FormItem + Cell + Input) does not expose an operable upper numerical endpoint in its production composition. |
 | FormField/text | milliseconds | text FormField (FormItem + Cell + Input) does not expose a duration converted from a unit and amount in its production composition. |
 | FormField/text | minimum | text FormField (FormItem + Cell + Input) does not expose an operable lower numerical endpoint in its production composition. |
 | FormField/text | missing-image | text FormField (FormItem + Cell + Input) does not expose an avatar intentionally configured without an image source in its production composition. |
 | FormField/text | multiple | text FormField (FormItem + Cell + Input) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| FormField/text | narrow-viewport | text FormField (FormItem + Cell + Input) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| FormField/text | narrow-viewport | text FormField (FormItem + Cell + Input) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | FormField/text | neutral | text FormField (FormItem + Cell + Input) does not expose a status indicator with a neutral tone in its production composition. |
 | FormField/text | note-placement | text FormField (FormItem + Cell + Input) does not expose a trailing Tag in the Cell note in its production composition. |
 | FormField/text | off | text FormField (FormItem + Cell + Input) does not expose a switch that can be turned off in its production composition. |
@@ -5011,7 +5079,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/text | revealed | text FormField (FormItem + Cell + Input) does not expose a masked value shown after explicit user activation in its production composition. |
 | FormField/text | rollback | text FormField (FormItem + Cell + Input) changes the local draft. The enclosing Form submits and owns a visible committed value preserved or restored after rejection. |
 | FormField/text | single | text FormField (FormItem + Cell + Input) does not expose a separately observable single-item display variant in its production composition. |
-| FormField/text | skeleton | text FormField (FormItem + Cell + Input) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| FormField/text | skeleton | text FormField (FormItem + Cell + Input) is classified in the first-read Skeleton placement table. |
 | FormField/text | stale | text FormField (FormItem + Cell + Input) changes the local draft. The enclosing Form submits and owns an obsolete asynchronous result which must not overwrite current data. |
 | FormField/text | step | text FormField (FormItem + Cell + Input) does not expose discrete numerical movement by a configured increment in its production composition. |
 | FormField/text | success-tone | text FormField (FormItem + Cell + Input) does not expose a status indicator with a success tone in its production composition. |
@@ -5029,7 +5097,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/textarea | checked | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) does not expose a binary checkbox selection in its production composition. |
 | FormField/textarea | collapsed | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) does not expose expandable content with a closed panel in its production composition. |
 | FormField/textarea | concealed | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) does not expose a value rendered as a mask in its production composition. |
-| FormField/textarea | dark | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/textarea | dark | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | FormField/textarea | destructive | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) does not expose a command with destructive confirmation in its production composition. |
 | FormField/textarea | disabled-fields | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) does not expose a form operation containing disabled fields in its production composition. |
 | FormField/textarea | disabled-option | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) does not expose selectable options with individual availability in its production composition. |
@@ -5049,17 +5117,17 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/textarea | invalid-size | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) does not expose an enforced upload byte limit in its production composition. |
 | FormField/textarea | invalid-type | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) does not expose a file selector with a file-type constraint in its production composition. |
 | FormField/textarea | keyboard | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| FormField/textarea | keyboard-focus | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| FormField/textarea | keyboard-focus | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | FormField/textarea | label-placement | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) does not expose an inline Tag next to the label in its production composition. |
-| FormField/textarea | light | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/textarea | light | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | FormField/textarea | long | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| FormField/textarea | long-localization | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| FormField/textarea | long-localization | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | FormField/textarea | maximum | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) does not expose an operable upper numerical endpoint in its production composition. |
 | FormField/textarea | milliseconds | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) does not expose a duration converted from a unit and amount in its production composition. |
 | FormField/textarea | minimum | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) does not expose an operable lower numerical endpoint in its production composition. |
 | FormField/textarea | missing-image | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) does not expose an avatar intentionally configured without an image source in its production composition. |
 | FormField/textarea | multiple | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| FormField/textarea | narrow-viewport | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| FormField/textarea | narrow-viewport | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | FormField/textarea | neutral | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) does not expose a status indicator with a neutral tone in its production composition. |
 | FormField/textarea | note-placement | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) does not expose a trailing Tag in the Cell note in its production composition. |
 | FormField/textarea | off | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) does not expose a switch that can be turned off in its production composition. |
@@ -5080,7 +5148,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/textarea | revealed | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) does not expose a masked value shown after explicit user activation in its production composition. |
 | FormField/textarea | rollback | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) changes the local draft. The enclosing Form submits and owns a visible committed value preserved or restored after rejection. |
 | FormField/textarea | single | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) does not expose a separately observable single-item display variant in its production composition. |
-| FormField/textarea | skeleton | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| FormField/textarea | skeleton | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) is classified in the first-read Skeleton placement table. |
 | FormField/textarea | stale | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) changes the local draft. The enclosing Form submits and owns an obsolete asynchronous result which must not overwrite current data. |
 | FormField/textarea | step | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) does not expose discrete numerical movement by a configured increment in its production composition. |
 | FormField/textarea | success | textarea FormField (FormItem + Cell → Sheet + Form + FormItem + Textarea) changes the local draft. The enclosing Form submits and owns a resolved operation reflected in the visible result. |
@@ -5099,7 +5167,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/password | canceled | password FormField (FormItem + Cell + password input) does not expose a staged edit or user decision that can be dismissed in its production composition. |
 | FormField/password | checked | password FormField (FormItem + Cell + password input) does not expose a binary checkbox selection in its production composition. |
 | FormField/password | collapsed | password FormField (FormItem + Cell + password input) does not expose expandable content with a closed panel in its production composition. |
-| FormField/password | dark | password FormField (FormItem + Cell + password input) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/password | dark | password FormField (FormItem + Cell + password input) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | FormField/password | destructive | password FormField (FormItem + Cell + password input) does not expose a command with destructive confirmation in its production composition. |
 | FormField/password | disabled-fields | password FormField (FormItem + Cell + password input) does not expose a form operation containing disabled fields in its production composition. |
 | FormField/password | disabled-option | password FormField (FormItem + Cell + password input) does not expose selectable options with individual availability in its production composition. |
@@ -5119,17 +5187,17 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/password | invalid-size | password FormField (FormItem + Cell + password input) does not expose an enforced upload byte limit in its production composition. |
 | FormField/password | invalid-type | password FormField (FormItem + Cell + password input) does not expose a file selector with a file-type constraint in its production composition. |
 | FormField/password | keyboard | password FormField (FormItem + Cell + password input) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| FormField/password | keyboard-focus | password FormField (FormItem + Cell + password input) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| FormField/password | keyboard-focus | password FormField (FormItem + Cell + password input) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | FormField/password | label-placement | password FormField (FormItem + Cell + password input) does not expose an inline Tag next to the label in its production composition. |
-| FormField/password | light | password FormField (FormItem + Cell + password input) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/password | light | password FormField (FormItem + Cell + password input) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | FormField/password | long | password FormField (FormItem + Cell + password input) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| FormField/password | long-localization | password FormField (FormItem + Cell + password input) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| FormField/password | long-localization | password FormField (FormItem + Cell + password input) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | FormField/password | maximum | password FormField (FormItem + Cell + password input) does not expose an operable upper numerical endpoint in its production composition. |
 | FormField/password | milliseconds | password FormField (FormItem + Cell + password input) does not expose a duration converted from a unit and amount in its production composition. |
 | FormField/password | minimum | password FormField (FormItem + Cell + password input) does not expose an operable lower numerical endpoint in its production composition. |
 | FormField/password | missing-image | password FormField (FormItem + Cell + password input) does not expose an avatar intentionally configured without an image source in its production composition. |
 | FormField/password | multiple | password FormField (FormItem + Cell + password input) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| FormField/password | narrow-viewport | password FormField (FormItem + Cell + password input) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| FormField/password | narrow-viewport | password FormField (FormItem + Cell + password input) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | FormField/password | neutral | password FormField (FormItem + Cell + password input) does not expose a status indicator with a neutral tone in its production composition. |
 | FormField/password | note-placement | password FormField (FormItem + Cell + password input) does not expose a trailing Tag in the Cell note in its production composition. |
 | FormField/password | off | password FormField (FormItem + Cell + password input) does not expose a switch that can be turned off in its production composition. |
@@ -5146,7 +5214,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/password | retry | password FormField (FormItem + Cell + password input) changes the local draft. The enclosing Form submits and owns a fresh invocation after an operation fails. |
 | FormField/password | rollback | password FormField (FormItem + Cell + password input) changes the local draft. The enclosing Form submits and owns a visible committed value preserved or restored after rejection. |
 | FormField/password | single | password FormField (FormItem + Cell + password input) does not expose a separately observable single-item display variant in its production composition. |
-| FormField/password | skeleton | password FormField (FormItem + Cell + password input) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| FormField/password | skeleton | password FormField (FormItem + Cell + password input) is classified in the first-read Skeleton placement table. |
 | FormField/password | stale | password FormField (FormItem + Cell + password input) changes the local draft. The enclosing Form submits and owns an obsolete asynchronous result which must not overwrite current data. |
 | FormField/password | step | password FormField (FormItem + Cell + password input) does not expose discrete numerical movement by a configured increment in its production composition. |
 | FormField/password | success | password FormField (FormItem + Cell + password input) changes the local draft. The enclosing Form submits and owns a resolved operation reflected in the visible result. |
@@ -5165,7 +5233,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/number | checked | number FormField (FormItem + Cell + Input(type=number)) does not expose a binary checkbox selection in its production composition. |
 | FormField/number | collapsed | number FormField (FormItem + Cell + Input(type=number)) does not expose expandable content with a closed panel in its production composition. |
 | FormField/number | concealed | number FormField (FormItem + Cell + Input(type=number)) does not expose a value rendered as a mask in its production composition. |
-| FormField/number | dark | number FormField (FormItem + Cell + Input(type=number)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/number | dark | number FormField (FormItem + Cell + Input(type=number)) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | FormField/number | destructive | number FormField (FormItem + Cell + Input(type=number)) does not expose a command with destructive confirmation in its production composition. |
 | FormField/number | disabled-fields | number FormField (FormItem + Cell + Input(type=number)) does not expose a form operation containing disabled fields in its production composition. |
 | FormField/number | disabled-option | number FormField (FormItem + Cell + Input(type=number)) does not expose selectable options with individual availability in its production composition. |
@@ -5185,18 +5253,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/number | invalid-size | number FormField (FormItem + Cell + Input(type=number)) does not expose an enforced upload byte limit in its production composition. |
 | FormField/number | invalid-type | number FormField (FormItem + Cell + Input(type=number)) does not expose a file selector with a file-type constraint in its production composition. |
 | FormField/number | keyboard | number FormField (FormItem + Cell + Input(type=number)) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| FormField/number | keyboard-focus | number FormField (FormItem + Cell + Input(type=number)) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| FormField/number | keyboard-focus | number FormField (FormItem + Cell + Input(type=number)) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | FormField/number | label-placement | number FormField (FormItem + Cell + Input(type=number)) does not expose an inline Tag next to the label in its production composition. |
-| FormField/number | light | number FormField (FormItem + Cell + Input(type=number)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/number | light | number FormField (FormItem + Cell + Input(type=number)) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | FormField/number | long | number FormField (FormItem + Cell + Input(type=number)) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| FormField/number | long-localization | number FormField (FormItem + Cell + Input(type=number)) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| FormField/number | long-localization | number FormField (FormItem + Cell + Input(type=number)) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | FormField/number | max-length | number FormField (FormItem + Cell + Input(type=number)) does not expose an editable string capped by a character limit in its production composition. |
 | FormField/number | maximum | number FormField (FormItem + Cell + Input(type=number)) does not expose an operable upper numerical endpoint in its production composition. |
 | FormField/number | milliseconds | number FormField (FormItem + Cell + Input(type=number)) does not expose a duration converted from a unit and amount in its production composition. |
 | FormField/number | minimum | number FormField (FormItem + Cell + Input(type=number)) does not expose an operable lower numerical endpoint in its production composition. |
 | FormField/number | missing-image | number FormField (FormItem + Cell + Input(type=number)) does not expose an avatar intentionally configured without an image source in its production composition. |
 | FormField/number | multiple | number FormField (FormItem + Cell + Input(type=number)) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| FormField/number | narrow-viewport | number FormField (FormItem + Cell + Input(type=number)) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| FormField/number | narrow-viewport | number FormField (FormItem + Cell + Input(type=number)) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | FormField/number | neutral | number FormField (FormItem + Cell + Input(type=number)) does not expose a status indicator with a neutral tone in its production composition. |
 | FormField/number | note-placement | number FormField (FormItem + Cell + Input(type=number)) does not expose a trailing Tag in the Cell note in its production composition. |
 | FormField/number | off | number FormField (FormItem + Cell + Input(type=number)) does not expose a switch that can be turned off in its production composition. |
@@ -5218,7 +5286,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/number | revealed | number FormField (FormItem + Cell + Input(type=number)) does not expose a masked value shown after explicit user activation in its production composition. |
 | FormField/number | rollback | number FormField (FormItem + Cell + Input(type=number)) changes the local draft. The enclosing Form submits and owns a visible committed value preserved or restored after rejection. |
 | FormField/number | single | number FormField (FormItem + Cell + Input(type=number)) does not expose a separately observable single-item display variant in its production composition. |
-| FormField/number | skeleton | number FormField (FormItem + Cell + Input(type=number)) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| FormField/number | skeleton | number FormField (FormItem + Cell + Input(type=number)) is classified in the first-read Skeleton placement table. |
 | FormField/number | stale | number FormField (FormItem + Cell + Input(type=number)) changes the local draft. The enclosing Form submits and owns an obsolete asynchronous result which must not overwrite current data. |
 | FormField/number | step | number FormField (FormItem + Cell + Input(type=number)) does not expose discrete numerical movement by a configured increment in its production composition. |
 | FormField/number | success | number FormField (FormItem + Cell + Input(type=number)) changes the local draft. The enclosing Form submits and owns a resolved operation reflected in the visible result. |
@@ -5238,7 +5306,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/stepper | checked | stepper FormField (FormItem + Cell note + Stepper) does not expose a binary checkbox selection in its production composition. |
 | FormField/stepper | collapsed | stepper FormField (FormItem + Cell note + Stepper) does not expose expandable content with a closed panel in its production composition. |
 | FormField/stepper | concealed | stepper FormField (FormItem + Cell note + Stepper) does not expose a value rendered as a mask in its production composition. |
-| FormField/stepper | dark | stepper FormField (FormItem + Cell note + Stepper) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/stepper | dark | stepper FormField (FormItem + Cell note + Stepper) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | FormField/stepper | destructive | stepper FormField (FormItem + Cell note + Stepper) does not expose a command with destructive confirmation in its production composition. |
 | FormField/stepper | disabled-fields | stepper FormField (FormItem + Cell note + Stepper) does not expose a form operation containing disabled fields in its production composition. |
 | FormField/stepper | disabled-option | stepper FormField (FormItem + Cell note + Stepper) does not expose selectable options with individual availability in its production composition. |
@@ -5259,16 +5327,16 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/stepper | invalid-size | stepper FormField (FormItem + Cell note + Stepper) does not expose an enforced upload byte limit in its production composition. |
 | FormField/stepper | invalid-type | stepper FormField (FormItem + Cell note + Stepper) does not expose a file selector with a file-type constraint in its production composition. |
 | FormField/stepper | keyboard | stepper FormField (FormItem + Cell note + Stepper) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| FormField/stepper | keyboard-focus | stepper FormField (FormItem + Cell note + Stepper) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| FormField/stepper | keyboard-focus | stepper FormField (FormItem + Cell note + Stepper) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | FormField/stepper | label-placement | stepper FormField (FormItem + Cell note + Stepper) does not expose an inline Tag next to the label in its production composition. |
-| FormField/stepper | light | stepper FormField (FormItem + Cell note + Stepper) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/stepper | light | stepper FormField (FormItem + Cell note + Stepper) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | FormField/stepper | long | stepper FormField (FormItem + Cell note + Stepper) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| FormField/stepper | long-localization | stepper FormField (FormItem + Cell note + Stepper) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| FormField/stepper | long-localization | stepper FormField (FormItem + Cell note + Stepper) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | FormField/stepper | max-length | stepper FormField (FormItem + Cell note + Stepper) does not expose an editable string capped by a character limit in its production composition. |
 | FormField/stepper | milliseconds | stepper FormField (FormItem + Cell note + Stepper) does not expose a duration converted from a unit and amount in its production composition. |
 | FormField/stepper | missing-image | stepper FormField (FormItem + Cell note + Stepper) does not expose an avatar intentionally configured without an image source in its production composition. |
 | FormField/stepper | multiple | stepper FormField (FormItem + Cell note + Stepper) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| FormField/stepper | narrow-viewport | stepper FormField (FormItem + Cell note + Stepper) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| FormField/stepper | narrow-viewport | stepper FormField (FormItem + Cell note + Stepper) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | FormField/stepper | neutral | stepper FormField (FormItem + Cell note + Stepper) does not expose a status indicator with a neutral tone in its production composition. |
 | FormField/stepper | note-placement | stepper FormField (FormItem + Cell note + Stepper) does not expose a trailing Tag in the Cell note in its production composition. |
 | FormField/stepper | off | stepper FormField (FormItem + Cell note + Stepper) does not expose a switch that can be turned off in its production composition. |
@@ -5291,7 +5359,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/stepper | revealed | stepper FormField (FormItem + Cell note + Stepper) does not expose a masked value shown after explicit user activation in its production composition. |
 | FormField/stepper | rollback | stepper FormField (FormItem + Cell note + Stepper) changes the local draft. The enclosing Form submits and owns a visible committed value preserved or restored after rejection. |
 | FormField/stepper | single | stepper FormField (FormItem + Cell note + Stepper) does not expose a separately observable single-item display variant in its production composition. |
-| FormField/stepper | skeleton | stepper FormField (FormItem + Cell note + Stepper) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| FormField/stepper | skeleton | stepper FormField (FormItem + Cell note + Stepper) is classified in the first-read Skeleton placement table. |
 | FormField/stepper | stale | stepper FormField (FormItem + Cell note + Stepper) changes the local draft. The enclosing Form submits and owns an obsolete asynchronous result which must not overwrite current data. |
 | FormField/stepper | success | stepper FormField (FormItem + Cell note + Stepper) changes the local draft. The enclosing Form submits and owns a resolved operation reflected in the visible result. |
 | FormField/stepper | success-tone | stepper FormField (FormItem + Cell note + Stepper) does not expose a status indicator with a success tone in its production composition. |
@@ -5310,7 +5378,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/switch | checked | switch FormField (FormItem + Cell rightIcon + Switch) does not expose a binary checkbox selection in its production composition. |
 | FormField/switch | collapsed | switch FormField (FormItem + Cell rightIcon + Switch) does not expose expandable content with a closed panel in its production composition. |
 | FormField/switch | concealed | switch FormField (FormItem + Cell rightIcon + Switch) does not expose a value rendered as a mask in its production composition. |
-| FormField/switch | dark | switch FormField (FormItem + Cell rightIcon + Switch) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/switch | dark | switch FormField (FormItem + Cell rightIcon + Switch) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | FormField/switch | destructive | switch FormField (FormItem + Cell rightIcon + Switch) does not expose a command with destructive confirmation in its production composition. |
 | FormField/switch | disabled-fields | switch FormField (FormItem + Cell rightIcon + Switch) does not expose a form operation containing disabled fields in its production composition. |
 | FormField/switch | disabled-option | switch FormField (FormItem + Cell rightIcon + Switch) does not expose selectable options with individual availability in its production composition. |
@@ -5331,18 +5399,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/switch | invalid-size | switch FormField (FormItem + Cell rightIcon + Switch) does not expose an enforced upload byte limit in its production composition. |
 | FormField/switch | invalid-type | switch FormField (FormItem + Cell rightIcon + Switch) does not expose a file selector with a file-type constraint in its production composition. |
 | FormField/switch | keyboard | switch FormField (FormItem + Cell rightIcon + Switch) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| FormField/switch | keyboard-focus | switch FormField (FormItem + Cell rightIcon + Switch) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| FormField/switch | keyboard-focus | switch FormField (FormItem + Cell rightIcon + Switch) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | FormField/switch | label-placement | switch FormField (FormItem + Cell rightIcon + Switch) does not expose an inline Tag next to the label in its production composition. |
-| FormField/switch | light | switch FormField (FormItem + Cell rightIcon + Switch) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/switch | light | switch FormField (FormItem + Cell rightIcon + Switch) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | FormField/switch | long | switch FormField (FormItem + Cell rightIcon + Switch) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| FormField/switch | long-localization | switch FormField (FormItem + Cell rightIcon + Switch) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| FormField/switch | long-localization | switch FormField (FormItem + Cell rightIcon + Switch) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | FormField/switch | max-length | switch FormField (FormItem + Cell rightIcon + Switch) does not expose an editable string capped by a character limit in its production composition. |
 | FormField/switch | maximum | switch FormField (FormItem + Cell rightIcon + Switch) does not expose an operable upper numerical endpoint in its production composition. |
 | FormField/switch | milliseconds | switch FormField (FormItem + Cell rightIcon + Switch) does not expose a duration converted from a unit and amount in its production composition. |
 | FormField/switch | minimum | switch FormField (FormItem + Cell rightIcon + Switch) does not expose an operable lower numerical endpoint in its production composition. |
 | FormField/switch | missing-image | switch FormField (FormItem + Cell rightIcon + Switch) does not expose an avatar intentionally configured without an image source in its production composition. |
 | FormField/switch | multiple | switch FormField (FormItem + Cell rightIcon + Switch) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| FormField/switch | narrow-viewport | switch FormField (FormItem + Cell rightIcon + Switch) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| FormField/switch | narrow-viewport | switch FormField (FormItem + Cell rightIcon + Switch) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | FormField/switch | neutral | switch FormField (FormItem + Cell rightIcon + Switch) does not expose a status indicator with a neutral tone in its production composition. |
 | FormField/switch | note-placement | switch FormField (FormItem + Cell rightIcon + Switch) does not expose a trailing Tag in the Cell note in its production composition. |
 | FormField/switch | opened | switch FormField (FormItem + Cell rightIcon + Switch) does not expose an overlay, selector or form entry which opens for editing in its production composition. |
@@ -5363,7 +5431,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/switch | revealed | switch FormField (FormItem + Cell rightIcon + Switch) does not expose a masked value shown after explicit user activation in its production composition. |
 | FormField/switch | rollback | switch FormField (FormItem + Cell rightIcon + Switch) changes the local draft. The enclosing Form submits and owns a visible committed value preserved or restored after rejection. |
 | FormField/switch | single | switch FormField (FormItem + Cell rightIcon + Switch) does not expose a separately observable single-item display variant in its production composition. |
-| FormField/switch | skeleton | switch FormField (FormItem + Cell rightIcon + Switch) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| FormField/switch | skeleton | switch FormField (FormItem + Cell rightIcon + Switch) is classified in the first-read Skeleton placement table. |
 | FormField/switch | stale | switch FormField (FormItem + Cell rightIcon + Switch) changes the local draft. The enclosing Form submits and owns an obsolete asynchronous result which must not overwrite current data. |
 | FormField/switch | step | switch FormField (FormItem + Cell rightIcon + Switch) does not expose discrete numerical movement by a configured increment in its production composition. |
 | FormField/switch | success | switch FormField (FormItem + Cell rightIcon + Switch) changes the local draft. The enclosing Form submits and owns a resolved operation reflected in the visible result. |
@@ -5382,7 +5450,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/checkbox | canceled | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) does not expose a staged edit or user decision that can be dismissed in its production composition. |
 | FormField/checkbox | collapsed | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) does not expose expandable content with a closed panel in its production composition. |
 | FormField/checkbox | concealed | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) does not expose a value rendered as a mask in its production composition. |
-| FormField/checkbox | dark | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/checkbox | dark | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | FormField/checkbox | destructive | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) does not expose a command with destructive confirmation in its production composition. |
 | FormField/checkbox | disabled-fields | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) does not expose a form operation containing disabled fields in its production composition. |
 | FormField/checkbox | disabled-option | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) does not expose selectable options with individual availability in its production composition. |
@@ -5403,18 +5471,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/checkbox | invalid-size | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) does not expose an enforced upload byte limit in its production composition. |
 | FormField/checkbox | invalid-type | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) does not expose a file selector with a file-type constraint in its production composition. |
 | FormField/checkbox | keyboard | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| FormField/checkbox | keyboard-focus | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| FormField/checkbox | keyboard-focus | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | FormField/checkbox | label-placement | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) does not expose an inline Tag next to the label in its production composition. |
-| FormField/checkbox | light | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/checkbox | light | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | FormField/checkbox | long | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| FormField/checkbox | long-localization | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| FormField/checkbox | long-localization | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | FormField/checkbox | max-length | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) does not expose an editable string capped by a character limit in its production composition. |
 | FormField/checkbox | maximum | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) does not expose an operable upper numerical endpoint in its production composition. |
 | FormField/checkbox | milliseconds | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) does not expose a duration converted from a unit and amount in its production composition. |
 | FormField/checkbox | minimum | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) does not expose an operable lower numerical endpoint in its production composition. |
 | FormField/checkbox | missing-image | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) does not expose an avatar intentionally configured without an image source in its production composition. |
 | FormField/checkbox | multiple | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| FormField/checkbox | narrow-viewport | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| FormField/checkbox | narrow-viewport | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | FormField/checkbox | neutral | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) does not expose a status indicator with a neutral tone in its production composition. |
 | FormField/checkbox | note-placement | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) does not expose a trailing Tag in the Cell note in its production composition. |
 | FormField/checkbox | off | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) does not expose a switch that can be turned off in its production composition. |
@@ -5437,7 +5505,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/checkbox | revealed | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) does not expose a masked value shown after explicit user activation in its production composition. |
 | FormField/checkbox | rollback | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) changes the local draft. The enclosing Form submits and owns a visible committed value preserved or restored after rejection. |
 | FormField/checkbox | single | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) does not expose a separately observable single-item display variant in its production composition. |
-| FormField/checkbox | skeleton | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| FormField/checkbox | skeleton | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) is classified in the first-read Skeleton placement table. |
 | FormField/checkbox | stale | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) changes the local draft. The enclosing Form submits and owns an obsolete asynchronous result which must not overwrite current data. |
 | FormField/checkbox | step | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) does not expose discrete numerical movement by a configured increment in its production composition. |
 | FormField/checkbox | success | checkbox FormField (FormItem + Cell rightIcon + square Checkbox) changes the local draft. The enclosing Form submits and owns a resolved operation reflected in the visible result. |
@@ -5456,7 +5524,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/radio-group | checked | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose a binary checkbox selection in its production composition. |
 | FormField/radio-group | collapsed | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose expandable content with a closed panel in its production composition. |
 | FormField/radio-group | concealed | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose a value rendered as a mask in its production composition. |
-| FormField/radio-group | dark | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/radio-group | dark | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | FormField/radio-group | destructive | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose a command with destructive confirmation in its production composition. |
 | FormField/radio-group | disabled-fields | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose a form operation containing disabled fields in its production composition. |
 | FormField/radio-group | drag | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose direct dragging of a slider thumb in its production composition. |
@@ -5475,18 +5543,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/radio-group | invalid-size | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose an enforced upload byte limit in its production composition. |
 | FormField/radio-group | invalid-type | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose a file selector with a file-type constraint in its production composition. |
 | FormField/radio-group | keyboard | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| FormField/radio-group | keyboard-focus | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| FormField/radio-group | keyboard-focus | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | FormField/radio-group | label-placement | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose an inline Tag next to the label in its production composition. |
-| FormField/radio-group | light | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/radio-group | light | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | FormField/radio-group | long | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| FormField/radio-group | long-localization | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| FormField/radio-group | long-localization | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | FormField/radio-group | max-length | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose an editable string capped by a character limit in its production composition. |
 | FormField/radio-group | maximum | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose an operable upper numerical endpoint in its production composition. |
 | FormField/radio-group | milliseconds | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose a duration converted from a unit and amount in its production composition. |
 | FormField/radio-group | minimum | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose an operable lower numerical endpoint in its production composition. |
 | FormField/radio-group | missing-image | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose an avatar intentionally configured without an image source in its production composition. |
 | FormField/radio-group | multiple | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| FormField/radio-group | narrow-viewport | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| FormField/radio-group | narrow-viewport | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | FormField/radio-group | neutral | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose a status indicator with a neutral tone in its production composition. |
 | FormField/radio-group | note-placement | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose a trailing Tag in the Cell note in its production composition. |
 | FormField/radio-group | off | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose a switch that can be turned off in its production composition. |
@@ -5508,7 +5576,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/radio-group | revealed | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose a masked value shown after explicit user activation in its production composition. |
 | FormField/radio-group | rollback | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) changes the local draft. The enclosing Form submits and owns a visible committed value preserved or restored after rejection. |
 | FormField/radio-group | single | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose a separately observable single-item display variant in its production composition. |
-| FormField/radio-group | skeleton | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| FormField/radio-group | skeleton | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) is classified in the first-read Skeleton placement table. |
 | FormField/radio-group | stale | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) changes the local draft. The enclosing Form submits and owns an obsolete asynchronous result which must not overwrite current data. |
 | FormField/radio-group | step | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) does not expose discrete numerical movement by a configured increment in its production composition. |
 | FormField/radio-group | success | radio-group FormField (FormItem + Cell → Popup(bottom) + RadioGroup + circular Radio + Buttons) changes the local draft. The enclosing Form submits and owns a resolved operation reflected in the visible result. |
@@ -5528,7 +5596,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/checkbox-group | checked | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose a binary checkbox selection in its production composition. |
 | FormField/checkbox-group | collapsed | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose expandable content with a closed panel in its production composition. |
 | FormField/checkbox-group | concealed | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose a value rendered as a mask in its production composition. |
-| FormField/checkbox-group | dark | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/checkbox-group | dark | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | FormField/checkbox-group | destructive | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose a command with destructive confirmation in its production composition. |
 | FormField/checkbox-group | disabled-fields | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose a form operation containing disabled fields in its production composition. |
 | FormField/checkbox-group | drag | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose direct dragging of a slider thumb in its production composition. |
@@ -5547,18 +5615,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/checkbox-group | invalid-size | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose an enforced upload byte limit in its production composition. |
 | FormField/checkbox-group | invalid-type | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose a file selector with a file-type constraint in its production composition. |
 | FormField/checkbox-group | keyboard | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| FormField/checkbox-group | keyboard-focus | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| FormField/checkbox-group | keyboard-focus | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | FormField/checkbox-group | label-placement | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose an inline Tag next to the label in its production composition. |
-| FormField/checkbox-group | light | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/checkbox-group | light | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | FormField/checkbox-group | long | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| FormField/checkbox-group | long-localization | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| FormField/checkbox-group | long-localization | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | FormField/checkbox-group | max-length | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose an editable string capped by a character limit in its production composition. |
 | FormField/checkbox-group | maximum | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose an operable upper numerical endpoint in its production composition. |
 | FormField/checkbox-group | milliseconds | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose a duration converted from a unit and amount in its production composition. |
 | FormField/checkbox-group | minimum | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose an operable lower numerical endpoint in its production composition. |
 | FormField/checkbox-group | missing-image | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose an avatar intentionally configured without an image source in its production composition. |
 | FormField/checkbox-group | multiple | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| FormField/checkbox-group | narrow-viewport | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| FormField/checkbox-group | narrow-viewport | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | FormField/checkbox-group | neutral | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose a status indicator with a neutral tone in its production composition. |
 | FormField/checkbox-group | note-placement | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose a trailing Tag in the Cell note in its production composition. |
 | FormField/checkbox-group | off | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose a switch that can be turned off in its production composition. |
@@ -5579,7 +5647,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/checkbox-group | revealed | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose a masked value shown after explicit user activation in its production composition. |
 | FormField/checkbox-group | rollback | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) changes the local draft. The enclosing Form submits and owns a visible committed value preserved or restored after rejection. |
 | FormField/checkbox-group | single | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose a separately observable single-item display variant in its production composition. |
-| FormField/checkbox-group | skeleton | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| FormField/checkbox-group | skeleton | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) is classified in the first-read Skeleton placement table. |
 | FormField/checkbox-group | stale | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) changes the local draft. The enclosing Form submits and owns an obsolete asynchronous result which must not overwrite current data. |
 | FormField/checkbox-group | step | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) does not expose discrete numerical movement by a configured increment in its production composition. |
 | FormField/checkbox-group | success | checkbox-group FormField (FormItem + Cell → Popup(bottom) + CheckboxGroup + square Checkbox + Buttons) changes the local draft. The enclosing Form submits and owns a resolved operation reflected in the visible result. |
@@ -5598,7 +5666,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/picker | checked | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) does not expose a binary checkbox selection in its production composition. |
 | FormField/picker | collapsed | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) does not expose expandable content with a closed panel in its production composition. |
 | FormField/picker | concealed | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) does not expose a value rendered as a mask in its production composition. |
-| FormField/picker | dark | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/picker | dark | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | FormField/picker | destructive | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) does not expose a command with destructive confirmation in its production composition. |
 | FormField/picker | disabled-fields | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) does not expose a form operation containing disabled fields in its production composition. |
 | FormField/picker | drag | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) does not expose direct dragging of a slider thumb in its production composition. |
@@ -5617,17 +5685,17 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/picker | invalid-size | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) does not expose an enforced upload byte limit in its production composition. |
 | FormField/picker | invalid-type | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) does not expose a file selector with a file-type constraint in its production composition. |
 | FormField/picker | keyboard | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| FormField/picker | keyboard-focus | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| FormField/picker | keyboard-focus | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | FormField/picker | label-placement | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) does not expose an inline Tag next to the label in its production composition. |
-| FormField/picker | light | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/picker | light | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | FormField/picker | long | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| FormField/picker | long-localization | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| FormField/picker | long-localization | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | FormField/picker | max-length | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) does not expose an editable string capped by a character limit in its production composition. |
 | FormField/picker | maximum | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) does not expose an operable upper numerical endpoint in its production composition. |
 | FormField/picker | milliseconds | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) does not expose a duration converted from a unit and amount in its production composition. |
 | FormField/picker | minimum | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) does not expose an operable lower numerical endpoint in its production composition. |
 | FormField/picker | missing-image | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) does not expose an avatar intentionally configured without an image source in its production composition. |
-| FormField/picker | narrow-viewport | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| FormField/picker | narrow-viewport | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | FormField/picker | neutral | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) does not expose a status indicator with a neutral tone in its production composition. |
 | FormField/picker | note-placement | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) does not expose a trailing Tag in the Cell note in its production composition. |
 | FormField/picker | off | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) does not expose a switch that can be turned off in its production composition. |
@@ -5648,7 +5716,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/picker | revealed | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) does not expose a masked value shown after explicit user activation in its production composition. |
 | FormField/picker | rollback | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) changes the local draft. The enclosing Form submits and owns a visible committed value preserved or restored after rejection. |
 | FormField/picker | single | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) does not expose a separately observable single-item display variant in its production composition. |
-| FormField/picker | skeleton | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| FormField/picker | skeleton | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) is classified in the first-read Skeleton placement table. |
 | FormField/picker | stale | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) changes the local draft. The enclosing Form submits and owns an obsolete asynchronous result which must not overwrite current data. |
 | FormField/picker | step | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) does not expose discrete numerical movement by a configured increment in its production composition. |
 | FormField/picker | success | picker FormField (FormItem + Cell(arrow) → Popup(bottom) + Picker) changes the local draft. The enclosing Form submits and owns a resolved operation reflected in the visible result. |
@@ -5667,7 +5735,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/cascader | checked | cascader FormField (FormItem + Cell(arrow) → Cascader) does not expose a binary checkbox selection in its production composition. |
 | FormField/cascader | collapsed | cascader FormField (FormItem + Cell(arrow) → Cascader) does not expose expandable content with a closed panel in its production composition. |
 | FormField/cascader | concealed | cascader FormField (FormItem + Cell(arrow) → Cascader) does not expose a value rendered as a mask in its production composition. |
-| FormField/cascader | dark | cascader FormField (FormItem + Cell(arrow) → Cascader) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/cascader | dark | cascader FormField (FormItem + Cell(arrow) → Cascader) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | FormField/cascader | destructive | cascader FormField (FormItem + Cell(arrow) → Cascader) does not expose a command with destructive confirmation in its production composition. |
 | FormField/cascader | disabled-fields | cascader FormField (FormItem + Cell(arrow) → Cascader) does not expose a form operation containing disabled fields in its production composition. |
 | FormField/cascader | drag | cascader FormField (FormItem + Cell(arrow) → Cascader) does not expose direct dragging of a slider thumb in its production composition. |
@@ -5685,18 +5753,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/cascader | invalid-size | cascader FormField (FormItem + Cell(arrow) → Cascader) does not expose an enforced upload byte limit in its production composition. |
 | FormField/cascader | invalid-type | cascader FormField (FormItem + Cell(arrow) → Cascader) does not expose a file selector with a file-type constraint in its production composition. |
 | FormField/cascader | keyboard | cascader FormField (FormItem + Cell(arrow) → Cascader) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| FormField/cascader | keyboard-focus | cascader FormField (FormItem + Cell(arrow) → Cascader) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| FormField/cascader | keyboard-focus | cascader FormField (FormItem + Cell(arrow) → Cascader) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | FormField/cascader | label-placement | cascader FormField (FormItem + Cell(arrow) → Cascader) does not expose an inline Tag next to the label in its production composition. |
-| FormField/cascader | light | cascader FormField (FormItem + Cell(arrow) → Cascader) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/cascader | light | cascader FormField (FormItem + Cell(arrow) → Cascader) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | FormField/cascader | long | cascader FormField (FormItem + Cell(arrow) → Cascader) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| FormField/cascader | long-localization | cascader FormField (FormItem + Cell(arrow) → Cascader) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| FormField/cascader | long-localization | cascader FormField (FormItem + Cell(arrow) → Cascader) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | FormField/cascader | max-length | cascader FormField (FormItem + Cell(arrow) → Cascader) does not expose an editable string capped by a character limit in its production composition. |
 | FormField/cascader | maximum | cascader FormField (FormItem + Cell(arrow) → Cascader) does not expose an operable upper numerical endpoint in its production composition. |
 | FormField/cascader | milliseconds | cascader FormField (FormItem + Cell(arrow) → Cascader) does not expose a duration converted from a unit and amount in its production composition. |
 | FormField/cascader | minimum | cascader FormField (FormItem + Cell(arrow) → Cascader) does not expose an operable lower numerical endpoint in its production composition. |
 | FormField/cascader | missing-image | cascader FormField (FormItem + Cell(arrow) → Cascader) does not expose an avatar intentionally configured without an image source in its production composition. |
 | FormField/cascader | multiple | cascader FormField (FormItem + Cell(arrow) → Cascader) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| FormField/cascader | narrow-viewport | cascader FormField (FormItem + Cell(arrow) → Cascader) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| FormField/cascader | narrow-viewport | cascader FormField (FormItem + Cell(arrow) → Cascader) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | FormField/cascader | neutral | cascader FormField (FormItem + Cell(arrow) → Cascader) does not expose a status indicator with a neutral tone in its production composition. |
 | FormField/cascader | note-placement | cascader FormField (FormItem + Cell(arrow) → Cascader) does not expose a trailing Tag in the Cell note in its production composition. |
 | FormField/cascader | off | cascader FormField (FormItem + Cell(arrow) → Cascader) does not expose a switch that can be turned off in its production composition. |
@@ -5717,7 +5785,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/cascader | revealed | cascader FormField (FormItem + Cell(arrow) → Cascader) does not expose a masked value shown after explicit user activation in its production composition. |
 | FormField/cascader | rollback | cascader FormField (FormItem + Cell(arrow) → Cascader) changes the local draft. The enclosing Form submits and owns a visible committed value preserved or restored after rejection. |
 | FormField/cascader | single | cascader FormField (FormItem + Cell(arrow) → Cascader) does not expose a separately observable single-item display variant in its production composition. |
-| FormField/cascader | skeleton | cascader FormField (FormItem + Cell(arrow) → Cascader) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| FormField/cascader | skeleton | cascader FormField (FormItem + Cell(arrow) → Cascader) is classified in the first-read Skeleton placement table. |
 | FormField/cascader | stale | cascader FormField (FormItem + Cell(arrow) → Cascader) changes the local draft. The enclosing Form submits and owns an obsolete asynchronous result which must not overwrite current data. |
 | FormField/cascader | step | cascader FormField (FormItem + Cell(arrow) → Cascader) does not expose discrete numerical movement by a configured increment in its production composition. |
 | FormField/cascader | success | cascader FormField (FormItem + Cell(arrow) → Cascader) changes the local draft. The enclosing Form submits and owns a resolved operation reflected in the visible result. |
@@ -5736,7 +5804,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/tree-select | checked | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) does not expose a binary checkbox selection in its production composition. |
 | FormField/tree-select | collapsed | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) does not expose expandable content with a closed panel in its production composition. |
 | FormField/tree-select | concealed | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) does not expose a value rendered as a mask in its production composition. |
-| FormField/tree-select | dark | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/tree-select | dark | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | FormField/tree-select | destructive | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) does not expose a command with destructive confirmation in its production composition. |
 | FormField/tree-select | disabled-fields | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) does not expose a form operation containing disabled fields in its production composition. |
 | FormField/tree-select | drag | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) does not expose direct dragging of a slider thumb in its production composition. |
@@ -5754,18 +5822,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/tree-select | invalid-size | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) does not expose an enforced upload byte limit in its production composition. |
 | FormField/tree-select | invalid-type | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) does not expose a file selector with a file-type constraint in its production composition. |
 | FormField/tree-select | keyboard | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| FormField/tree-select | keyboard-focus | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| FormField/tree-select | keyboard-focus | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | FormField/tree-select | label-placement | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) does not expose an inline Tag next to the label in its production composition. |
-| FormField/tree-select | light | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/tree-select | light | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | FormField/tree-select | long | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| FormField/tree-select | long-localization | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| FormField/tree-select | long-localization | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | FormField/tree-select | max-length | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) does not expose an editable string capped by a character limit in its production composition. |
 | FormField/tree-select | maximum | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) does not expose an operable upper numerical endpoint in its production composition. |
 | FormField/tree-select | milliseconds | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) does not expose a duration converted from a unit and amount in its production composition. |
 | FormField/tree-select | minimum | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) does not expose an operable lower numerical endpoint in its production composition. |
 | FormField/tree-select | missing-image | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) does not expose an avatar intentionally configured without an image source in its production composition. |
 | FormField/tree-select | multiple | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| FormField/tree-select | narrow-viewport | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| FormField/tree-select | narrow-viewport | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | FormField/tree-select | neutral | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) does not expose a status indicator with a neutral tone in its production composition. |
 | FormField/tree-select | note-placement | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) does not expose a trailing Tag in the Cell note in its production composition. |
 | FormField/tree-select | off | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) does not expose a switch that can be turned off in its production composition. |
@@ -5786,7 +5854,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/tree-select | revealed | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) does not expose a masked value shown after explicit user activation in its production composition. |
 | FormField/tree-select | rollback | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) changes the local draft. The enclosing Form submits and owns a visible committed value preserved or restored after rejection. |
 | FormField/tree-select | single | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) does not expose a separately observable single-item display variant in its production composition. |
-| FormField/tree-select | skeleton | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| FormField/tree-select | skeleton | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) is classified in the first-read Skeleton placement table. |
 | FormField/tree-select | stale | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) changes the local draft. The enclosing Form submits and owns an obsolete asynchronous result which must not overwrite current data. |
 | FormField/tree-select | step | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) does not expose discrete numerical movement by a configured increment in its production composition. |
 | FormField/tree-select | success | tree-select FormField (FormItem + Cell(arrow) → Popup + TreeSelect + Buttons) changes the local draft. The enclosing Form submits and owns a resolved operation reflected in the visible result. |
@@ -5804,7 +5872,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/calendar | checked | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) does not expose a binary checkbox selection in its production composition. |
 | FormField/calendar | collapsed | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) does not expose expandable content with a closed panel in its production composition. |
 | FormField/calendar | concealed | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) does not expose a value rendered as a mask in its production composition. |
-| FormField/calendar | dark | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/calendar | dark | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | FormField/calendar | destructive | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) does not expose a command with destructive confirmation in its production composition. |
 | FormField/calendar | disabled-fields | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) does not expose a form operation containing disabled fields in its production composition. |
 | FormField/calendar | disabled-option | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) does not expose selectable options with individual availability in its production composition. |
@@ -5824,18 +5892,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/calendar | invalid-size | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) does not expose an enforced upload byte limit in its production composition. |
 | FormField/calendar | invalid-type | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) does not expose a file selector with a file-type constraint in its production composition. |
 | FormField/calendar | keyboard | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| FormField/calendar | keyboard-focus | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| FormField/calendar | keyboard-focus | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | FormField/calendar | label-placement | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) does not expose an inline Tag next to the label in its production composition. |
-| FormField/calendar | light | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/calendar | light | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | FormField/calendar | long | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| FormField/calendar | long-localization | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| FormField/calendar | long-localization | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | FormField/calendar | max-length | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) does not expose an editable string capped by a character limit in its production composition. |
 | FormField/calendar | maximum | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) does not expose an operable upper numerical endpoint in its production composition. |
 | FormField/calendar | milliseconds | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) does not expose a duration converted from a unit and amount in its production composition. |
 | FormField/calendar | minimum | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) does not expose an operable lower numerical endpoint in its production composition. |
 | FormField/calendar | missing-image | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) does not expose an avatar intentionally configured without an image source in its production composition. |
 | FormField/calendar | multiple | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| FormField/calendar | narrow-viewport | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| FormField/calendar | narrow-viewport | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | FormField/calendar | neutral | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) does not expose a status indicator with a neutral tone in its production composition. |
 | FormField/calendar | note-placement | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) does not expose a trailing Tag in the Cell note in its production composition. |
 | FormField/calendar | off | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) does not expose a switch that can be turned off in its production composition. |
@@ -5856,7 +5924,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/calendar | revealed | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) does not expose a masked value shown after explicit user activation in its production composition. |
 | FormField/calendar | rollback | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) changes the local draft. The enclosing Form submits and owns a visible committed value preserved or restored after rejection. |
 | FormField/calendar | single | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) does not expose a separately observable single-item display variant in its production composition. |
-| FormField/calendar | skeleton | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| FormField/calendar | skeleton | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) is classified in the first-read Skeleton placement table. |
 | FormField/calendar | stale | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) changes the local draft. The enclosing Form submits and owns an obsolete asynchronous result which must not overwrite current data. |
 | FormField/calendar | step | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) does not expose discrete numerical movement by a configured increment in its production composition. |
 | FormField/calendar | success | calendar FormField (FormItem + Cell(arrow) → Calendar(single)) changes the local draft. The enclosing Form submits and owns a resolved operation reflected in the visible result. |
@@ -5874,7 +5942,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/date-range | checked | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) does not expose a binary checkbox selection in its production composition. |
 | FormField/date-range | collapsed | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) does not expose expandable content with a closed panel in its production composition. |
 | FormField/date-range | concealed | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) does not expose a value rendered as a mask in its production composition. |
-| FormField/date-range | dark | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/date-range | dark | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | FormField/date-range | destructive | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) does not expose a command with destructive confirmation in its production composition. |
 | FormField/date-range | disabled-fields | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) does not expose a form operation containing disabled fields in its production composition. |
 | FormField/date-range | disabled-option | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) does not expose selectable options with individual availability in its production composition. |
@@ -5894,18 +5962,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/date-range | invalid-size | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) does not expose an enforced upload byte limit in its production composition. |
 | FormField/date-range | invalid-type | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) does not expose a file selector with a file-type constraint in its production composition. |
 | FormField/date-range | keyboard | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| FormField/date-range | keyboard-focus | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| FormField/date-range | keyboard-focus | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | FormField/date-range | label-placement | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) does not expose an inline Tag next to the label in its production composition. |
-| FormField/date-range | light | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/date-range | light | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | FormField/date-range | long | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| FormField/date-range | long-localization | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| FormField/date-range | long-localization | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | FormField/date-range | max-length | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) does not expose an editable string capped by a character limit in its production composition. |
 | FormField/date-range | maximum | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) does not expose an operable upper numerical endpoint in its production composition. |
 | FormField/date-range | milliseconds | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) does not expose a duration converted from a unit and amount in its production composition. |
 | FormField/date-range | minimum | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) does not expose an operable lower numerical endpoint in its production composition. |
 | FormField/date-range | missing-image | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) does not expose an avatar intentionally configured without an image source in its production composition. |
 | FormField/date-range | multiple | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| FormField/date-range | narrow-viewport | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| FormField/date-range | narrow-viewport | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | FormField/date-range | neutral | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) does not expose a status indicator with a neutral tone in its production composition. |
 | FormField/date-range | note-placement | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) does not expose a trailing Tag in the Cell note in its production composition. |
 | FormField/date-range | off | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) does not expose a switch that can be turned off in its production composition. |
@@ -5925,7 +5993,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/date-range | revealed | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) does not expose a masked value shown after explicit user activation in its production composition. |
 | FormField/date-range | rollback | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) changes the local draft. The enclosing Form submits and owns a visible committed value preserved or restored after rejection. |
 | FormField/date-range | single | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) does not expose a separately observable single-item display variant in its production composition. |
-| FormField/date-range | skeleton | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| FormField/date-range | skeleton | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) is classified in the first-read Skeleton placement table. |
 | FormField/date-range | stale | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) changes the local draft. The enclosing Form submits and owns an obsolete asynchronous result which must not overwrite current data. |
 | FormField/date-range | step | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) does not expose discrete numerical movement by a configured increment in its production composition. |
 | FormField/date-range | success | date-range FormField (FormItem + Cell(arrow) → Calendar(range)) changes the local draft. The enclosing Form submits and owns a resolved operation reflected in the visible result. |
@@ -5943,7 +6011,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/date-picker | checked | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) does not expose a binary checkbox selection in its production composition. |
 | FormField/date-picker | collapsed | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) does not expose expandable content with a closed panel in its production composition. |
 | FormField/date-picker | concealed | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) does not expose a value rendered as a mask in its production composition. |
-| FormField/date-picker | dark | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/date-picker | dark | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | FormField/date-picker | destructive | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) does not expose a command with destructive confirmation in its production composition. |
 | FormField/date-picker | disabled-fields | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) does not expose a form operation containing disabled fields in its production composition. |
 | FormField/date-picker | disabled-option | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) does not expose selectable options with individual availability in its production composition. |
@@ -5964,18 +6032,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/date-picker | invalid-size | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) does not expose an enforced upload byte limit in its production composition. |
 | FormField/date-picker | invalid-type | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) does not expose a file selector with a file-type constraint in its production composition. |
 | FormField/date-picker | keyboard | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| FormField/date-picker | keyboard-focus | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| FormField/date-picker | keyboard-focus | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | FormField/date-picker | label-placement | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) does not expose an inline Tag next to the label in its production composition. |
-| FormField/date-picker | light | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/date-picker | light | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | FormField/date-picker | long | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| FormField/date-picker | long-localization | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| FormField/date-picker | long-localization | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | FormField/date-picker | max-length | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) does not expose an editable string capped by a character limit in its production composition. |
 | FormField/date-picker | maximum | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) does not expose an operable upper numerical endpoint in its production composition. |
 | FormField/date-picker | milliseconds | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) does not expose a duration converted from a unit and amount in its production composition. |
 | FormField/date-picker | minimum | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) does not expose an operable lower numerical endpoint in its production composition. |
 | FormField/date-picker | missing-image | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) does not expose an avatar intentionally configured without an image source in its production composition. |
 | FormField/date-picker | multiple | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| FormField/date-picker | narrow-viewport | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| FormField/date-picker | narrow-viewport | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | FormField/date-picker | neutral | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) does not expose a status indicator with a neutral tone in its production composition. |
 | FormField/date-picker | note-placement | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) does not expose a trailing Tag in the Cell note in its production composition. |
 | FormField/date-picker | off | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) does not expose a switch that can be turned off in its production composition. |
@@ -5996,7 +6064,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/date-picker | revealed | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) does not expose a masked value shown after explicit user activation in its production composition. |
 | FormField/date-picker | rollback | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) changes the local draft. The enclosing Form submits and owns a visible committed value preserved or restored after rejection. |
 | FormField/date-picker | single | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) does not expose a separately observable single-item display variant in its production composition. |
-| FormField/date-picker | skeleton | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| FormField/date-picker | skeleton | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) is classified in the first-read Skeleton placement table. |
 | FormField/date-picker | stale | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) changes the local draft. The enclosing Form submits and owns an obsolete asynchronous result which must not overwrite current data. |
 | FormField/date-picker | step | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) does not expose discrete numerical movement by a configured increment in its production composition. |
 | FormField/date-picker | success | date-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(date)) changes the local draft. The enclosing Form submits and owns a resolved operation reflected in the visible result. |
@@ -6014,7 +6082,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/time-picker | checked | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) does not expose a binary checkbox selection in its production composition. |
 | FormField/time-picker | collapsed | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) does not expose expandable content with a closed panel in its production composition. |
 | FormField/time-picker | concealed | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) does not expose a value rendered as a mask in its production composition. |
-| FormField/time-picker | dark | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/time-picker | dark | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | FormField/time-picker | destructive | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) does not expose a command with destructive confirmation in its production composition. |
 | FormField/time-picker | disabled-fields | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) does not expose a form operation containing disabled fields in its production composition. |
 | FormField/time-picker | disabled-option | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) does not expose selectable options with individual availability in its production composition. |
@@ -6035,18 +6103,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/time-picker | invalid-size | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) does not expose an enforced upload byte limit in its production composition. |
 | FormField/time-picker | invalid-type | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) does not expose a file selector with a file-type constraint in its production composition. |
 | FormField/time-picker | keyboard | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| FormField/time-picker | keyboard-focus | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| FormField/time-picker | keyboard-focus | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | FormField/time-picker | label-placement | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) does not expose an inline Tag next to the label in its production composition. |
-| FormField/time-picker | light | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/time-picker | light | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | FormField/time-picker | long | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| FormField/time-picker | long-localization | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| FormField/time-picker | long-localization | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | FormField/time-picker | max-length | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) does not expose an editable string capped by a character limit in its production composition. |
 | FormField/time-picker | maximum | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) does not expose an operable upper numerical endpoint in its production composition. |
 | FormField/time-picker | milliseconds | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) does not expose a duration converted from a unit and amount in its production composition. |
 | FormField/time-picker | minimum | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) does not expose an operable lower numerical endpoint in its production composition. |
 | FormField/time-picker | missing-image | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) does not expose an avatar intentionally configured without an image source in its production composition. |
 | FormField/time-picker | multiple | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| FormField/time-picker | narrow-viewport | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| FormField/time-picker | narrow-viewport | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | FormField/time-picker | neutral | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) does not expose a status indicator with a neutral tone in its production composition. |
 | FormField/time-picker | note-placement | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) does not expose a trailing Tag in the Cell note in its production composition. |
 | FormField/time-picker | off | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) does not expose a switch that can be turned off in its production composition. |
@@ -6067,7 +6135,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/time-picker | revealed | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) does not expose a masked value shown after explicit user activation in its production composition. |
 | FormField/time-picker | rollback | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) changes the local draft. The enclosing Form submits and owns a visible committed value preserved or restored after rejection. |
 | FormField/time-picker | single | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) does not expose a separately observable single-item display variant in its production composition. |
-| FormField/time-picker | skeleton | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| FormField/time-picker | skeleton | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) is classified in the first-read Skeleton placement table. |
 | FormField/time-picker | stale | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) changes the local draft. The enclosing Form submits and owns an obsolete asynchronous result which must not overwrite current data. |
 | FormField/time-picker | step | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) does not expose discrete numerical movement by a configured increment in its production composition. |
 | FormField/time-picker | success | time-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(time)) changes the local draft. The enclosing Form submits and owns a resolved operation reflected in the visible result. |
@@ -6085,7 +6153,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/datetime-picker | checked | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) does not expose a binary checkbox selection in its production composition. |
 | FormField/datetime-picker | collapsed | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) does not expose expandable content with a closed panel in its production composition. |
 | FormField/datetime-picker | concealed | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) does not expose a value rendered as a mask in its production composition. |
-| FormField/datetime-picker | dark | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/datetime-picker | dark | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | FormField/datetime-picker | destructive | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) does not expose a command with destructive confirmation in its production composition. |
 | FormField/datetime-picker | disabled-fields | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) does not expose a form operation containing disabled fields in its production composition. |
 | FormField/datetime-picker | disabled-option | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) does not expose selectable options with individual availability in its production composition. |
@@ -6106,18 +6174,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/datetime-picker | invalid-size | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) does not expose an enforced upload byte limit in its production composition. |
 | FormField/datetime-picker | invalid-type | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) does not expose a file selector with a file-type constraint in its production composition. |
 | FormField/datetime-picker | keyboard | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| FormField/datetime-picker | keyboard-focus | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| FormField/datetime-picker | keyboard-focus | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | FormField/datetime-picker | label-placement | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) does not expose an inline Tag next to the label in its production composition. |
-| FormField/datetime-picker | light | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/datetime-picker | light | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | FormField/datetime-picker | long | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| FormField/datetime-picker | long-localization | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| FormField/datetime-picker | long-localization | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | FormField/datetime-picker | max-length | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) does not expose an editable string capped by a character limit in its production composition. |
 | FormField/datetime-picker | maximum | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) does not expose an operable upper numerical endpoint in its production composition. |
 | FormField/datetime-picker | milliseconds | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) does not expose a duration converted from a unit and amount in its production composition. |
 | FormField/datetime-picker | minimum | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) does not expose an operable lower numerical endpoint in its production composition. |
 | FormField/datetime-picker | missing-image | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) does not expose an avatar intentionally configured without an image source in its production composition. |
 | FormField/datetime-picker | multiple | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| FormField/datetime-picker | narrow-viewport | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| FormField/datetime-picker | narrow-viewport | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | FormField/datetime-picker | neutral | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) does not expose a status indicator with a neutral tone in its production composition. |
 | FormField/datetime-picker | note-placement | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) does not expose a trailing Tag in the Cell note in its production composition. |
 | FormField/datetime-picker | off | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) does not expose a switch that can be turned off in its production composition. |
@@ -6138,7 +6206,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/datetime-picker | revealed | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) does not expose a masked value shown after explicit user activation in its production composition. |
 | FormField/datetime-picker | rollback | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) changes the local draft. The enclosing Form submits and owns a visible committed value preserved or restored after rejection. |
 | FormField/datetime-picker | single | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) does not expose a separately observable single-item display variant in its production composition. |
-| FormField/datetime-picker | skeleton | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| FormField/datetime-picker | skeleton | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) is classified in the first-read Skeleton placement table. |
 | FormField/datetime-picker | stale | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) changes the local draft. The enclosing Form submits and owns an obsolete asynchronous result which must not overwrite current data. |
 | FormField/datetime-picker | step | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) does not expose discrete numerical movement by a configured increment in its production composition. |
 | FormField/datetime-picker | success | datetime-picker FormField (FormItem + Cell(arrow) → Popup(bottom) + DateTimePicker(datetime)) changes the local draft. The enclosing Form submits and owns a resolved operation reflected in the visible result. |
@@ -6157,7 +6225,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/color-picker | checked | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) does not expose a binary checkbox selection in its production composition. |
 | FormField/color-picker | collapsed | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) does not expose expandable content with a closed panel in its production composition. |
 | FormField/color-picker | concealed | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) does not expose a value rendered as a mask in its production composition. |
-| FormField/color-picker | dark | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/color-picker | dark | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | FormField/color-picker | destructive | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) does not expose a command with destructive confirmation in its production composition. |
 | FormField/color-picker | disabled-fields | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) does not expose a form operation containing disabled fields in its production composition. |
 | FormField/color-picker | disabled-option | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) does not expose selectable options with individual availability in its production composition. |
@@ -6178,18 +6246,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/color-picker | invalid-size | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) does not expose an enforced upload byte limit in its production composition. |
 | FormField/color-picker | invalid-type | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) does not expose a file selector with a file-type constraint in its production composition. |
 | FormField/color-picker | keyboard | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| FormField/color-picker | keyboard-focus | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| FormField/color-picker | keyboard-focus | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | FormField/color-picker | label-placement | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) does not expose an inline Tag next to the label in its production composition. |
-| FormField/color-picker | light | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/color-picker | light | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | FormField/color-picker | long | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| FormField/color-picker | long-localization | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| FormField/color-picker | long-localization | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | FormField/color-picker | max-length | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) does not expose an editable string capped by a character limit in its production composition. |
 | FormField/color-picker | maximum | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) does not expose an operable upper numerical endpoint in its production composition. |
 | FormField/color-picker | milliseconds | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) does not expose a duration converted from a unit and amount in its production composition. |
 | FormField/color-picker | minimum | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) does not expose an operable lower numerical endpoint in its production composition. |
 | FormField/color-picker | missing-image | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) does not expose an avatar intentionally configured without an image source in its production composition. |
 | FormField/color-picker | multiple | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| FormField/color-picker | narrow-viewport | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| FormField/color-picker | narrow-viewport | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | FormField/color-picker | neutral | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) does not expose a status indicator with a neutral tone in its production composition. |
 | FormField/color-picker | note-placement | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) does not expose a trailing Tag in the Cell note in its production composition. |
 | FormField/color-picker | off | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) does not expose a switch that can be turned off in its production composition. |
@@ -6209,7 +6277,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/color-picker | revealed | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) does not expose a masked value shown after explicit user activation in its production composition. |
 | FormField/color-picker | rollback | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) changes the local draft. The enclosing Form submits and owns a visible committed value preserved or restored after rejection. |
 | FormField/color-picker | single | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) does not expose a separately observable single-item display variant in its production composition. |
-| FormField/color-picker | skeleton | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| FormField/color-picker | skeleton | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) is classified in the first-read Skeleton placement table. |
 | FormField/color-picker | stale | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) changes the local draft. The enclosing Form submits and owns an obsolete asynchronous result which must not overwrite current data. |
 | FormField/color-picker | step | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) does not expose discrete numerical movement by a configured increment in its production composition. |
 | FormField/color-picker | success | color-picker FormField (FormItem + Cell → Popup + palette/RGBA/HEX + Buttons) changes the local draft. The enclosing Form submits and owns a resolved operation reflected in the visible result. |
@@ -6229,7 +6297,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/slider | checked | slider FormField (FormItem + Cell description + Slider; live note) does not expose a binary checkbox selection in its production composition. |
 | FormField/slider | collapsed | slider FormField (FormItem + Cell description + Slider; live note) does not expose expandable content with a closed panel in its production composition. |
 | FormField/slider | concealed | slider FormField (FormItem + Cell description + Slider; live note) does not expose a value rendered as a mask in its production composition. |
-| FormField/slider | dark | slider FormField (FormItem + Cell description + Slider; live note) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/slider | dark | slider FormField (FormItem + Cell description + Slider; live note) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | FormField/slider | destructive | slider FormField (FormItem + Cell description + Slider; live note) does not expose a command with destructive confirmation in its production composition. |
 | FormField/slider | disabled-fields | slider FormField (FormItem + Cell description + Slider; live note) does not expose a form operation containing disabled fields in its production composition. |
 | FormField/slider | disabled-option | slider FormField (FormItem + Cell description + Slider; live note) does not expose selectable options with individual availability in its production composition. |
@@ -6249,16 +6317,16 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/slider | invalid-size | slider FormField (FormItem + Cell description + Slider; live note) does not expose an enforced upload byte limit in its production composition. |
 | FormField/slider | invalid-type | slider FormField (FormItem + Cell description + Slider; live note) does not expose a file selector with a file-type constraint in its production composition. |
 | FormField/slider | keyboard | slider FormField (FormItem + Cell description + Slider; live note) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| FormField/slider | keyboard-focus | slider FormField (FormItem + Cell description + Slider; live note) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| FormField/slider | keyboard-focus | slider FormField (FormItem + Cell description + Slider; live note) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | FormField/slider | label-placement | slider FormField (FormItem + Cell description + Slider; live note) does not expose an inline Tag next to the label in its production composition. |
-| FormField/slider | light | slider FormField (FormItem + Cell description + Slider; live note) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/slider | light | slider FormField (FormItem + Cell description + Slider; live note) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | FormField/slider | long | slider FormField (FormItem + Cell description + Slider; live note) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| FormField/slider | long-localization | slider FormField (FormItem + Cell description + Slider; live note) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| FormField/slider | long-localization | slider FormField (FormItem + Cell description + Slider; live note) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | FormField/slider | max-length | slider FormField (FormItem + Cell description + Slider; live note) does not expose an editable string capped by a character limit in its production composition. |
 | FormField/slider | milliseconds | slider FormField (FormItem + Cell description + Slider; live note) does not expose a duration converted from a unit and amount in its production composition. |
 | FormField/slider | missing-image | slider FormField (FormItem + Cell description + Slider; live note) does not expose an avatar intentionally configured without an image source in its production composition. |
 | FormField/slider | multiple | slider FormField (FormItem + Cell description + Slider; live note) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| FormField/slider | narrow-viewport | slider FormField (FormItem + Cell description + Slider; live note) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| FormField/slider | narrow-viewport | slider FormField (FormItem + Cell description + Slider; live note) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | FormField/slider | neutral | slider FormField (FormItem + Cell description + Slider; live note) does not expose a status indicator with a neutral tone in its production composition. |
 | FormField/slider | note-placement | slider FormField (FormItem + Cell description + Slider; live note) does not expose a trailing Tag in the Cell note in its production composition. |
 | FormField/slider | off | slider FormField (FormItem + Cell description + Slider; live note) does not expose a switch that can be turned off in its production composition. |
@@ -6281,7 +6349,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/slider | revealed | slider FormField (FormItem + Cell description + Slider; live note) does not expose a masked value shown after explicit user activation in its production composition. |
 | FormField/slider | rollback | slider FormField (FormItem + Cell description + Slider; live note) changes the local draft. The enclosing Form submits and owns a visible committed value preserved or restored after rejection. |
 | FormField/slider | single | slider FormField (FormItem + Cell description + Slider; live note) does not expose a separately observable single-item display variant in its production composition. |
-| FormField/slider | skeleton | slider FormField (FormItem + Cell description + Slider; live note) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| FormField/slider | skeleton | slider FormField (FormItem + Cell description + Slider; live note) is classified in the first-read Skeleton placement table. |
 | FormField/slider | stale | slider FormField (FormItem + Cell description + Slider; live note) changes the local draft. The enclosing Form submits and owns an obsolete asynchronous result which must not overwrite current data. |
 | FormField/slider | success | slider FormField (FormItem + Cell description + Slider; live note) changes the local draft. The enclosing Form submits and owns a resolved operation reflected in the visible result. |
 | FormField/slider | success-tone | slider FormField (FormItem + Cell description + Slider; live note) does not expose a status indicator with a success tone in its production composition. |
@@ -6300,7 +6368,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/range-slider | checked | range-slider FormField (FormItem + Cell description + Slider(range); live note) does not expose a binary checkbox selection in its production composition. |
 | FormField/range-slider | collapsed | range-slider FormField (FormItem + Cell description + Slider(range); live note) does not expose expandable content with a closed panel in its production composition. |
 | FormField/range-slider | concealed | range-slider FormField (FormItem + Cell description + Slider(range); live note) does not expose a value rendered as a mask in its production composition. |
-| FormField/range-slider | dark | range-slider FormField (FormItem + Cell description + Slider(range); live note) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/range-slider | dark | range-slider FormField (FormItem + Cell description + Slider(range); live note) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | FormField/range-slider | destructive | range-slider FormField (FormItem + Cell description + Slider(range); live note) does not expose a command with destructive confirmation in its production composition. |
 | FormField/range-slider | disabled-fields | range-slider FormField (FormItem + Cell description + Slider(range); live note) does not expose a form operation containing disabled fields in its production composition. |
 | FormField/range-slider | disabled-option | range-slider FormField (FormItem + Cell description + Slider(range); live note) does not expose selectable options with individual availability in its production composition. |
@@ -6320,16 +6388,16 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/range-slider | invalid-size | range-slider FormField (FormItem + Cell description + Slider(range); live note) does not expose an enforced upload byte limit in its production composition. |
 | FormField/range-slider | invalid-type | range-slider FormField (FormItem + Cell description + Slider(range); live note) does not expose a file selector with a file-type constraint in its production composition. |
 | FormField/range-slider | keyboard | range-slider FormField (FormItem + Cell description + Slider(range); live note) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| FormField/range-slider | keyboard-focus | range-slider FormField (FormItem + Cell description + Slider(range); live note) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| FormField/range-slider | keyboard-focus | range-slider FormField (FormItem + Cell description + Slider(range); live note) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | FormField/range-slider | label-placement | range-slider FormField (FormItem + Cell description + Slider(range); live note) does not expose an inline Tag next to the label in its production composition. |
-| FormField/range-slider | light | range-slider FormField (FormItem + Cell description + Slider(range); live note) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/range-slider | light | range-slider FormField (FormItem + Cell description + Slider(range); live note) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | FormField/range-slider | long | range-slider FormField (FormItem + Cell description + Slider(range); live note) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| FormField/range-slider | long-localization | range-slider FormField (FormItem + Cell description + Slider(range); live note) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| FormField/range-slider | long-localization | range-slider FormField (FormItem + Cell description + Slider(range); live note) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | FormField/range-slider | max-length | range-slider FormField (FormItem + Cell description + Slider(range); live note) does not expose an editable string capped by a character limit in its production composition. |
 | FormField/range-slider | milliseconds | range-slider FormField (FormItem + Cell description + Slider(range); live note) does not expose a duration converted from a unit and amount in its production composition. |
 | FormField/range-slider | missing-image | range-slider FormField (FormItem + Cell description + Slider(range); live note) does not expose an avatar intentionally configured without an image source in its production composition. |
 | FormField/range-slider | multiple | range-slider FormField (FormItem + Cell description + Slider(range); live note) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| FormField/range-slider | narrow-viewport | range-slider FormField (FormItem + Cell description + Slider(range); live note) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| FormField/range-slider | narrow-viewport | range-slider FormField (FormItem + Cell description + Slider(range); live note) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | FormField/range-slider | neutral | range-slider FormField (FormItem + Cell description + Slider(range); live note) does not expose a status indicator with a neutral tone in its production composition. |
 | FormField/range-slider | note-placement | range-slider FormField (FormItem + Cell description + Slider(range); live note) does not expose a trailing Tag in the Cell note in its production composition. |
 | FormField/range-slider | off | range-slider FormField (FormItem + Cell description + Slider(range); live note) does not expose a switch that can be turned off in its production composition. |
@@ -6351,7 +6419,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/range-slider | revealed | range-slider FormField (FormItem + Cell description + Slider(range); live note) does not expose a masked value shown after explicit user activation in its production composition. |
 | FormField/range-slider | rollback | range-slider FormField (FormItem + Cell description + Slider(range); live note) changes the local draft. The enclosing Form submits and owns a visible committed value preserved or restored after rejection. |
 | FormField/range-slider | single | range-slider FormField (FormItem + Cell description + Slider(range); live note) does not expose a separately observable single-item display variant in its production composition. |
-| FormField/range-slider | skeleton | range-slider FormField (FormItem + Cell description + Slider(range); live note) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| FormField/range-slider | skeleton | range-slider FormField (FormItem + Cell description + Slider(range); live note) is classified in the first-read Skeleton placement table. |
 | FormField/range-slider | stale | range-slider FormField (FormItem + Cell description + Slider(range); live note) changes the local draft. The enclosing Form submits and owns an obsolete asynchronous result which must not overwrite current data. |
 | FormField/range-slider | success | range-slider FormField (FormItem + Cell description + Slider(range); live note) changes the local draft. The enclosing Form submits and owns a resolved operation reflected in the visible result. |
 | FormField/range-slider | success-tone | range-slider FormField (FormItem + Cell description + Slider(range); live note) does not expose a status indicator with a success tone in its production composition. |
@@ -6370,7 +6438,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/rate | checked | rate FormField (FormItem + Cell note + Rate) does not expose a binary checkbox selection in its production composition. |
 | FormField/rate | collapsed | rate FormField (FormItem + Cell note + Rate) does not expose expandable content with a closed panel in its production composition. |
 | FormField/rate | concealed | rate FormField (FormItem + Cell note + Rate) does not expose a value rendered as a mask in its production composition. |
-| FormField/rate | dark | rate FormField (FormItem + Cell note + Rate) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/rate | dark | rate FormField (FormItem + Cell note + Rate) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | FormField/rate | destructive | rate FormField (FormItem + Cell note + Rate) does not expose a command with destructive confirmation in its production composition. |
 | FormField/rate | disabled-fields | rate FormField (FormItem + Cell note + Rate) does not expose a form operation containing disabled fields in its production composition. |
 | FormField/rate | disabled-option | rate FormField (FormItem + Cell note + Rate) does not expose selectable options with individual availability in its production composition. |
@@ -6389,17 +6457,17 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/rate | invalid-size | rate FormField (FormItem + Cell note + Rate) does not expose an enforced upload byte limit in its production composition. |
 | FormField/rate | invalid-type | rate FormField (FormItem + Cell note + Rate) does not expose a file selector with a file-type constraint in its production composition. |
 | FormField/rate | keyboard | rate FormField (FormItem + Cell note + Rate) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| FormField/rate | keyboard-focus | rate FormField (FormItem + Cell note + Rate) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| FormField/rate | keyboard-focus | rate FormField (FormItem + Cell note + Rate) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | FormField/rate | label-placement | rate FormField (FormItem + Cell note + Rate) does not expose an inline Tag next to the label in its production composition. |
-| FormField/rate | light | rate FormField (FormItem + Cell note + Rate) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/rate | light | rate FormField (FormItem + Cell note + Rate) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | FormField/rate | long | rate FormField (FormItem + Cell note + Rate) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| FormField/rate | long-localization | rate FormField (FormItem + Cell note + Rate) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| FormField/rate | long-localization | rate FormField (FormItem + Cell note + Rate) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | FormField/rate | max-length | rate FormField (FormItem + Cell note + Rate) does not expose an editable string capped by a character limit in its production composition. |
 | FormField/rate | milliseconds | rate FormField (FormItem + Cell note + Rate) does not expose a duration converted from a unit and amount in its production composition. |
 | FormField/rate | minimum | rate FormField (FormItem + Cell note + Rate) does not expose an operable lower numerical endpoint in its production composition. |
 | FormField/rate | missing-image | rate FormField (FormItem + Cell note + Rate) does not expose an avatar intentionally configured without an image source in its production composition. |
 | FormField/rate | multiple | rate FormField (FormItem + Cell note + Rate) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| FormField/rate | narrow-viewport | rate FormField (FormItem + Cell note + Rate) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| FormField/rate | narrow-viewport | rate FormField (FormItem + Cell note + Rate) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | FormField/rate | neutral | rate FormField (FormItem + Cell note + Rate) does not expose a status indicator with a neutral tone in its production composition. |
 | FormField/rate | note-placement | rate FormField (FormItem + Cell note + Rate) does not expose a trailing Tag in the Cell note in its production composition. |
 | FormField/rate | off | rate FormField (FormItem + Cell note + Rate) does not expose a switch that can be turned off in its production composition. |
@@ -6421,7 +6489,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/rate | revealed | rate FormField (FormItem + Cell note + Rate) does not expose a masked value shown after explicit user activation in its production composition. |
 | FormField/rate | rollback | rate FormField (FormItem + Cell note + Rate) changes the local draft. The enclosing Form submits and owns a visible committed value preserved or restored after rejection. |
 | FormField/rate | single | rate FormField (FormItem + Cell note + Rate) does not expose a separately observable single-item display variant in its production composition. |
-| FormField/rate | skeleton | rate FormField (FormItem + Cell note + Rate) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| FormField/rate | skeleton | rate FormField (FormItem + Cell note + Rate) is classified in the first-read Skeleton placement table. |
 | FormField/rate | stale | rate FormField (FormItem + Cell note + Rate) changes the local draft. The enclosing Form submits and owns an obsolete asynchronous result which must not overwrite current data. |
 | FormField/rate | step | rate FormField (FormItem + Cell note + Rate) does not expose discrete numerical movement by a configured increment in its production composition. |
 | FormField/rate | success | rate FormField (FormItem + Cell note + Rate) changes the local draft. The enclosing Form submits and owns a resolved operation reflected in the visible result. |
@@ -6441,7 +6509,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/upload | checked | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) does not expose a binary checkbox selection in its production composition. |
 | FormField/upload | collapsed | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) does not expose expandable content with a closed panel in its production composition. |
 | FormField/upload | concealed | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) does not expose a value rendered as a mask in its production composition. |
-| FormField/upload | dark | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/upload | dark | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | FormField/upload | destructive | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) does not expose a command with destructive confirmation in its production composition. |
 | FormField/upload | disabled-fields | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) does not expose a form operation containing disabled fields in its production composition. |
 | FormField/upload | disabled-option | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) does not expose selectable options with individual availability in its production composition. |
@@ -6458,17 +6526,17 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/upload | image-error | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) does not expose a failed avatar image request with fallback in its production composition. |
 | FormField/upload | image-loading | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) does not expose an unresolved avatar image request in its production composition. |
 | FormField/upload | keyboard | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| FormField/upload | keyboard-focus | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| FormField/upload | keyboard-focus | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | FormField/upload | label-placement | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) does not expose an inline Tag next to the label in its production composition. |
-| FormField/upload | light | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/upload | light | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | FormField/upload | long | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| FormField/upload | long-localization | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| FormField/upload | long-localization | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | FormField/upload | max-length | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) does not expose an editable string capped by a character limit in its production composition. |
 | FormField/upload | maximum | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) does not expose an operable upper numerical endpoint in its production composition. |
 | FormField/upload | milliseconds | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) does not expose a duration converted from a unit and amount in its production composition. |
 | FormField/upload | minimum | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) does not expose an operable lower numerical endpoint in its production composition. |
 | FormField/upload | missing-image | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) does not expose an avatar intentionally configured without an image source in its production composition. |
-| FormField/upload | narrow-viewport | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| FormField/upload | narrow-viewport | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | FormField/upload | neutral | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) does not expose a status indicator with a neutral tone in its production composition. |
 | FormField/upload | note-placement | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) does not expose a trailing Tag in the Cell note in its production composition. |
 | FormField/upload | off | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) does not expose a switch that can be turned off in its production composition. |
@@ -6489,7 +6557,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/upload | revealed | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) does not expose a masked value shown after explicit user activation in its production composition. |
 | FormField/upload | rollback | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) changes the local draft. The enclosing Form submits and owns a visible committed value preserved or restored after rejection. |
 | FormField/upload | single | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) does not expose a separately observable single-item display variant in its production composition. |
-| FormField/upload | skeleton | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| FormField/upload | skeleton | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) is classified in the first-read Skeleton placement table. |
 | FormField/upload | stale | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) changes the local draft. The enclosing Form submits and owns an obsolete asynchronous result which must not overwrite current data. |
 | FormField/upload | step | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) does not expose discrete numerical movement by a configured increment in its production composition. |
 | FormField/upload | success | upload FormField (FormItem + Cell → chooser or Popup + Upload(autoUpload=false)) changes the local draft. The enclosing Form submits and owns a resolved operation reflected in the visible result. |
@@ -6509,7 +6577,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/readonly | checked | readonly FormField (FormItem + Cell + note) does not expose a binary checkbox selection in its production composition. |
 | FormField/readonly | collapsed | readonly FormField (FormItem + Cell + note) does not expose expandable content with a closed panel in its production composition. |
 | FormField/readonly | concealed | readonly FormField (FormItem + Cell + note) does not expose a value rendered as a mask in its production composition. |
-| FormField/readonly | dark | readonly FormField (FormItem + Cell + note) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/readonly | dark | readonly FormField (FormItem + Cell + note) is exercised in its actual control or app settings context for the current control under the application dark theme. |
 | FormField/readonly | destructive | readonly FormField (FormItem + Cell + note) does not expose a command with destructive confirmation in its production composition. |
 | FormField/readonly | dirty | readonly FormField (FormItem + Cell + note) does not expose a mutable form draft with changes in its production composition. |
 | FormField/readonly | disabled | readonly FormField (FormItem + Cell + note) does not expose an operable control that can reject input when disabled in its production composition. |
@@ -6533,18 +6601,18 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/readonly | invalid-size | readonly FormField (FormItem + Cell + note) does not expose an enforced upload byte limit in its production composition. |
 | FormField/readonly | invalid-type | readonly FormField (FormItem + Cell + note) does not expose a file selector with a file-type constraint in its production composition. |
 | FormField/readonly | keyboard | readonly FormField (FormItem + Cell + note) does not expose the equivalent keyboard route for SwipeCell actions in its production composition. |
-| FormField/readonly | keyboard-focus | readonly FormField (FormItem + Cell + note) is exercised through its control behavior. The shared foundation owns a shared focus or overlay navigation contract. |
+| FormField/readonly | keyboard-focus | readonly FormField (FormItem + Cell + note) is exercised in its actual control or app settings context for a shared focus or overlay navigation contract. |
 | FormField/readonly | label-placement | readonly FormField (FormItem + Cell + note) does not expose an inline Tag next to the label in its production composition. |
-| FormField/readonly | light | readonly FormField (FormItem + Cell + note) is exercised through its control behavior. The shared foundation owns a dedicated shared theme comparison. |
+| FormField/readonly | light | readonly FormField (FormItem + Cell + note) is exercised in its actual control or app settings context for the current control under the application light theme. |
 | FormField/readonly | long | readonly FormField (FormItem + Cell + note) does not expose expandable or wrapping content which materially changes with length in its production composition. |
-| FormField/readonly | long-localization | readonly FormField (FormItem + Cell + note) is exercised through its control behavior. The shared foundation owns a shared layout stress test for long localized captions. |
+| FormField/readonly | long-localization | readonly FormField (FormItem + Cell + note) is exercised in its actual control or app settings context for a shared layout stress test for long localized captions. |
 | FormField/readonly | max-length | readonly FormField (FormItem + Cell + note) does not expose an editable string capped by a character limit in its production composition. |
 | FormField/readonly | maximum | readonly FormField (FormItem + Cell + note) does not expose an operable upper numerical endpoint in its production composition. |
 | FormField/readonly | milliseconds | readonly FormField (FormItem + Cell + note) does not expose a duration converted from a unit and amount in its production composition. |
 | FormField/readonly | minimum | readonly FormField (FormItem + Cell + note) does not expose an operable lower numerical endpoint in its production composition. |
 | FormField/readonly | missing-image | readonly FormField (FormItem + Cell + note) does not expose an avatar intentionally configured without an image source in its production composition. |
 | FormField/readonly | multiple | readonly FormField (FormItem + Cell + note) does not expose a visible variant with multiple files, tags, choices or columns in its production composition. |
-| FormField/readonly | narrow-viewport | readonly FormField (FormItem + Cell + note) is exercised through its control behavior. The shared foundation owns a shared layout stress test at a narrow width. |
+| FormField/readonly | narrow-viewport | readonly FormField (FormItem + Cell + note) is exercised in its actual control or app settings context for a shared layout stress test at a narrow width. |
 | FormField/readonly | neutral | readonly FormField (FormItem + Cell + note) does not expose a status indicator with a neutral tone in its production composition. |
 | FormField/readonly | note-placement | readonly FormField (FormItem + Cell + note) does not expose a trailing Tag in the Cell note in its production composition. |
 | FormField/readonly | off | readonly FormField (FormItem + Cell + note) does not expose a switch that can be turned off in its production composition. |
@@ -6568,7 +6636,7 @@ Required scenarios 937. Linked state assertions 74. Missing state evidence 863. 
 | FormField/readonly | revealed | readonly FormField (FormItem + Cell + note) does not expose a masked value shown after explicit user activation in its production composition. |
 | FormField/readonly | rollback | readonly FormField (FormItem + Cell + note) changes the local draft. The enclosing Form submits and owns a visible committed value preserved or restored after rejection. |
 | FormField/readonly | single | readonly FormField (FormItem + Cell + note) does not expose a separately observable single-item display variant in its production composition. |
-| FormField/readonly | skeleton | readonly FormField (FormItem + Cell + note) is exercised through its control behavior. The shared foundation owns a shared remote-data placeholder before rows exist. |
+| FormField/readonly | skeleton | readonly FormField (FormItem + Cell + note) is classified in the first-read Skeleton placement table. |
 | FormField/readonly | stale | readonly FormField (FormItem + Cell + note) changes the local draft. The enclosing Form submits and owns an obsolete asynchronous result which must not overwrite current data. |
 | FormField/readonly | step | readonly FormField (FormItem + Cell + note) does not expose discrete numerical movement by a configured increment in its production composition. |
 | FormField/readonly | submission-lock | readonly FormField (FormItem + Cell + note) does not expose an unresolved form submit that locks a field in the draft in its production composition. |

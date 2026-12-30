@@ -32,11 +32,11 @@ test('R01 card adjacency, copy by title, value and icon, empty value and revoked
     const row = page.getByTestId('cdp-copy-text').getByRole('button')
     for (const selector of ['.t-cell__title-text', '.t-cell__note', '.t-cell__right-icon']) {
         await row.locator(selector).click()
-        await expect(page.getByRole('status')).toBeVisible()
-        await expect(page.getByRole('status')).toHaveCount(1)
+        await expect(page.locator('.t-toast').getByRole('status')).toBeVisible()
+        await expect(page.locator('.t-toast').getByRole('status')).toHaveCount(1)
     }
     await row.press('Enter')
-    await expect(page.getByRole('status')).toBeVisible()
+    await expect(page.locator('.t-toast').getByRole('status')).toBeVisible()
     for (const id of ['cdp-copy-text-empty', 'cdp-copy-text-disabled']) {
         const unavailable = page.getByTestId(id)
         await expect(unavailable.locator('.t-cell__right')).toHaveCount(0)

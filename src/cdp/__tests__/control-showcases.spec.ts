@@ -6,7 +6,7 @@ import { fieldShowcases, widgetShowcases } from '../pages/playground/control-sho
 import { workflows } from '../pages/playground/workflow-catalog'
 import { playgroundPage } from '../pages/playground/fixtures'
 
-const page = (section: string, example = '', lifetime = new AbortController().signal) => playgroundPage(section, example, () => {}, ref(0), ref('en'), { read: () => 'light' }, undefined, { lifetime })
+const page = (section: string, example = '', lifetime = new AbortController().signal) => playgroundPage(section, example, () => {}, ref(0), undefined, { lifetime })
 const rows = (blocks: readonly ListBlock[]) => blocks.flatMap((block) => ('widgets' in block ? block.widgets : []))
 
 describe('Control-centric Playground', () => {

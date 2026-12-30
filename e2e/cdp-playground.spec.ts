@@ -290,10 +290,10 @@ test('demonstrates Input cancel, invalid numbers and shared write failure with p
     await confirm.click()
     await expect(number.locator('.t-cell__note')).toHaveText('9')
 
-    await open(page, 'shared', 'editing-binding')
-    await expect(page.getByTestId('runtime-disabled').locator('.t-cell__right .t-icon-chevron-right')).toHaveCount(0)
-    await expect(page.getByTestId('runtime-readonly').locator('.t-cell__right .t-icon-chevron-right')).toHaveCount(0)
-    const failed = page.getByTestId('runtime-text')
+    await showcase(page, 'control', 'text')
+    await expect(page.getByTestId('cdp-text-disabled').locator('.t-cell__right .t-icon-chevron-right')).toHaveCount(0)
+    await expect(page.getByTestId('cdp-text-readonly').locator('.t-cell__right .t-icon-chevron-right')).toHaveCount(0)
+    const failed = page.getByTestId('cdp-text-retry')
     await failed.getByRole('button').click()
     await input.fill('Unsaved draft')
     await confirm.click()
@@ -304,7 +304,6 @@ test('demonstrates Input cancel, invalid numbers and shared write failure with p
     await expect(input).not.toHaveAttribute('aria-invalid', 'true')
     await confirm.click()
     await expect(failed.locator('.t-cell__note')).toHaveText('Unsaved draft')
-    await expect(page.getByTestId('binding-write-count').locator('.t-cell__note')).toHaveText('1')
 })
 function nativeDialogStructure(dialog: Element) {
     const input = dialog.querySelector('.t-input')
@@ -592,16 +591,14 @@ test('shows localized long content without horizontal overflow on mobile or tabl
         await page.setViewportSize({ width, height: 844 })
         for (const theme of ['light', 'dark']) {
             for (const language of ['en-US', 'zh-CN']) {
-                await page.evaluate((locale) => localStorage.setItem('wematrix.locale', locale), language)
-                await open(page, 'shared', 'theme-locale')
+                await page.evaluate(({ language, theme }) => {
+                    localStorage.setItem('wematrix.locale', language)
+                    localStorage.setItem('wematrix.theme', theme)
+                }, { language, theme })
+                await showcase(page, 'control', 'readonly')
                 await expect(page.locator('html')).toHaveAttribute('lang', language)
-                await page.getByTestId('preview-theme').getByRole('button').click()
-                const caption = language === 'zh-CN' ? (theme === 'light' ? '浅色' : '深色') : theme === 'light' ? 'Light' : 'Dark'
-                await page.locator('.t-action-sheet:visible').getByRole('button', { name: caption, exact: true }).click()
-                await page.getByRole('button', { name: language === 'zh-CN' ? '返回' : 'Back', exact: true }).click()
-                await page.getByRole('button', { name: language === 'zh-CN' ? 'Cell 公共布局' : 'Cell Layout', exact: true }).click()
                 await expect(page.locator('html')).toHaveAttribute('theme-mode', theme)
-                await expect(page.getByTestId('layout-long')).toContainText(language === 'zh-CN' ? '换行' : 'wrapping')
+                await expect(page.getByTestId('cdp-readonly-long')).toContainText(language === 'zh-CN' ? '换行' : 'wrapping')
                 const overflow = await page.locator('.cdp-content:not([inert] *)').evaluate((element) => element.scrollWidth - element.clientWidth)
                 expect(overflow).toBeLessThanOrEqual(1)
                 const name = `${width}-${theme}-${language}`
@@ -614,35 +611,38 @@ test('shows localized long content without horizontal overflow on mobile or tabl
 })
 
 test('matches six native Skeleton layouts to the loaded Cells without replacing the Navbar', async ({ page }) => {
-    const start = performance.now()
-    await open(page, 'runtime', 'skeleton-layout')
-    await expect(page.getByRole('button', { name: 'Back' })).toBeVisible()
-    await expect(page.locator('.cdp-skeleton')).toHaveCount(6)
-    await expect(page.locator('.cdp-skeleton [tabindex]')).toHaveCount(0)
-
-    const measure = (cells: Locator) =>
-        cells.evaluateAll((elements) =>
-            elements.map((cell) => {
-                const { width, height } = cell.getBoundingClientRect()
-                const styles = getComputedStyle(cell)
-                return { width, height, padding: styles.padding, divider: getComputedStyle(cell, '::after').borderBottom }
-            }),
-        )
-    const placeholders = await measure(page.locator('.cdp-remote .cdp-skeleton .t-cell'))
-    expect(placeholders).toHaveLength(12)
-    await expect(page.locator('.cdp-skeleton')).toHaveCount(0, { timeout: 10_000 })
-    expect(performance.now() - start).toBeGreaterThanOrEqual(5000)
-    await expect(page.locator('.cdp-remote .cdp-widget .t-cell')).toHaveCount(12)
-    expect(await measure(page.locator('.cdp-remote .cdp-widget .t-cell'))).toEqual(placeholders)
+    const measure = (cells: Locator) => cells.evaluateAll((elements) => elements.map((cell) => {
+        const { width, height } = cell.getBoundingClientRect()
+        const styles = getComputedStyle(cell)
+        const divider = getComputedStyle(cell, '::after')
+        return { width, height, padding: styles.padding, divider: divider.display !== 'none' }
+    }))
+    for (const kind of ['readonly', 'textarea', 'avatar', 'switch', 'readonly-multiline', 'navigation']) {
+        await showcase(page, 'control', kind)
+        await expect(page.getByRole('button', { name: 'Back' })).toBeVisible()
+        const navbar = await page.locator('.cdp-navbar').elementHandle()
+        const block = page.locator('[data-cdp-block="loading-' + kind + '"]')
+        const skeleton = block.locator('.cdp-skeleton')
+        await expect(skeleton).toHaveCount(1)
+        await expect(skeleton.locator('[tabindex], button, input')).toHaveCount(0)
+        const placeholders = await measure(skeleton.locator('.t-cell'))
+        expect(placeholders).toHaveLength(2)
+        await expect(skeleton).toHaveCount(0, { timeout: 10000 })
+        const loaded = block.locator('.cdp-widget .t-cell')
+        await expect(loaded).toHaveCount(2)
+        expect(await measure(loaded), kind).toEqual(placeholders)
+        expect(await navbar?.evaluate((node) => node.isConnected)).toBe(true)
+    }
 })
 
 test('uses known List row icon and avatar positions while loading and after loading', async ({ page }) => {
-    await open(page, 'list', 'skeleton')
+    await open(page, 'list', 'remote')
     const combinations = [
-        ['Text rows', 0, 0, 0],
+        ['Remote A', 0, 0, 0],
         ['Rows with icons', 1, 0, 0],
         ['Rows with avatars', 0, 1, 0],
         ['Rows with icons and avatars', 1, 0, 1],
+        ['Rows with trailing avatars', 0, 0, 1],
     ] as const
     for (const [id, icons, leading, trailing] of combinations) {
         const row = page.locator(`[data-cdp-block="${id}"] .cdp-skeleton .t-cell`).first()
@@ -1152,8 +1152,8 @@ test('displays real waiting, failed, and successful operations with a natural re
     await open(page, 'family', 'navigation')
     await page.getByTestId('cdp-navigation').getByRole('button').click()
     await expect(page.getByTestId('navigation-complete')).toContainText('Navigation completed')
-    await open(page, 'shared', 'operation-feedback')
-    const pending = page.getByRole('button', { name: 'Refresh devices', exact: true })
+    await showcase(page, 'control', 'navigation')
+    const pending = page.getByTestId('cdp-action').getByRole('button')
     await pending.click()
     await expect(pending).toHaveAttribute('aria-busy', 'true')
     await pending.dispatchEvent('click')
@@ -1327,7 +1327,7 @@ for (const [category, kinds] of Object.entries(expectedWidgetDirectory)) {
                 await expect(rows).toHaveCount(kinds.length)
                 continue
             }
-            const groups = page.locator('.cdp-list:not([inert] *) [data-cdp-block]')
+            const groups = page.locator('.cdp-list:not([inert] *) [data-cdp-block]:not([data-cdp-block^=loading-], [data-cdp-block=reload-sample])')
             expect(await groups.count()).toBeGreaterThan(0)
             for (const group of await groups.all()) {
                 await expect(group.locator('.t-cell-group__title[role="heading"]')).toHaveText(/\S/)
@@ -1338,7 +1338,7 @@ for (const [category, kinds] of Object.entries(expectedWidgetDirectory)) {
                     await expect(widget).toHaveAttribute('data-cdp-widget', new RegExp('^cdp-' + prefix + '(?:-|$)'))
                 }
             }
-            await expect(page.locator('.cdp-skeleton, [data-cdp-widget^="state-"], [data-cdp-widget="preview-theme"]')).toHaveCount(0)
+            await expect(page.locator('[data-cdp-widget^="state-"], [data-cdp-widget="preview-theme"]')).toHaveCount(0)
             await page.getByRole('button', { name: 'Back', exact: true }).click()
             await expect(rows).toHaveCount(kinds.length)
         }
@@ -1353,38 +1353,37 @@ test('updates Navbar in place and shows the pending spinner and result Toasts', 
     await expect(page).toHaveURL(/section=navbar$/)
     const entries = await page.evaluate(() => history.length)
     const current = page.url()
+    const configure = async (label: string) => {
+        await page.getByTestId('navbar-mode').getByRole('button').click()
+        await page.locator('.t-action-sheet:visible').getByRole('button', { name: label, exact: true }).click()
+        await expect(page).toHaveURL(current)
+        expect(await page.evaluate(() => history.length)).toBe(entries)
+    }
     await expect(page.locator('.cdp-navbar .t-navbar__right button')).toHaveCount(0)
-    expect(await page.evaluate(() => history.length)).toBe(entries)
     const run = page.getByRole('button', { name: 'Run', exact: true })
-    await page.getByRole('button', { name: 'Pending', exact: true }).click()
+    await configure('Pending')
     await run.click()
     await expect(run).toBeDisabled()
     await expect(run.locator('.t-loading')).toBeVisible()
     await expect(page.locator('.t-toast').getByRole('status')).toHaveText('Done')
     await expect(run).toBeEnabled()
-    await page.getByRole('button', { name: 'Pending failure', exact: true }).click()
+    await configure('Pending failure')
     await run.click()
     await expect(run.locator('.t-loading')).toBeVisible()
     await expect(page.locator('.t-toast').getByRole('alert')).toHaveText('Example action failed')
-    await expect(page).toHaveURL(/scenario=pending-failure$/)
-    await page.getByRole('button', { name: 'Back', exact: true }).click()
-    await expect(page).toHaveURL(/scenario=pending$/)
-    await expect(run).toBeVisible()
-    await page.getByRole('button', { name: 'Back', exact: true }).click()
-    await expect(run).toHaveCount(0)
-    await page.getByRole('button', { name: 'Overflow title', exact: true }).click()
+    await configure('Overflow title')
     const heading = page.locator('.t-navbar__center-title:not([inert] *)')
     const back = page.getByRole('button', { name: 'Back', exact: true })
     await expect(heading).toHaveText(/Configuration-driven/iu)
     const titleLeft = await heading.evaluate((node) => node.getBoundingClientRect().left)
     const backRight = await back.evaluate((node) => node.getBoundingClientRect().right)
     expect(titleLeft).toBeGreaterThanOrEqual(backRight)
+    await page.getByTestId('navbar-reset').getByRole('button').click()
+    await expect(run).toHaveCount(0)
     await back.click()
-    await expect(page).toHaveURL(current)
-    await page.getByRole('button', { name: 'Back', exact: true }).click()
     await expect(page.getByRole('button', { name: 'Navbar', exact: true })).toBeVisible()
     await expect(page).toHaveURL(new RegExp(url + '$'))
-    expect(await page.evaluate(() => history.length)).toBeGreaterThan(entries)
+    expect(await page.evaluate(() => history.length)).toBe(entries)
 })
 
 test('restores the scroll offset when leaving a Playground widget and going back to the catalog', async ({ page }) => {
@@ -1491,10 +1490,12 @@ test('uses the app locale for Playground captions, options, and native buttons',
     await open(page, 'form', 'fields-selectors')
     await expect(page.getByRole('button', { name: '选择器 自动' })).toBeVisible()
     await expect(page.getByRole('button', { name: '树形选择器 团队 / 设计' })).toBeVisible()
+    await page.goto('/setting')
+    await page.getByTestId('language').getByRole('button').click()
+    await page.locator('.t-picker:visible').getByRole('button', { name: 'English', exact: true }).click()
+    await page.locator('.t-picker:visible').getByRole('button', { name: '确认', exact: true }).click()
     await open(page, 'runtime', 'locale')
-    await page.getByTestId('preview-language').getByRole('button').click()
-    await page.getByRole('button', { name: 'English', exact: true }).click()
-    await expect(page.getByRole('heading', { name: 'Theme & Locale', level: 1 })).toBeVisible()
+    await expect(page).toHaveURL(new RegExp(url + '$'))
     await expect(page.locator('html')).toHaveAttribute('lang', 'en-US')
 })
 
@@ -2067,34 +2068,30 @@ test('steps through compact validation, pending submission and a native Form blo
     await expect(page).toHaveURL(/section=form$/)
 })
 
-test('keeps preview theme across family navigation and restores it on exit', async ({ page }) => {
-    await open(page, 'shared', 'theme-locale')
+test('keeps the app theme and language across canonical controls, reset and returning to settings', async ({ page }) => {
+    await page.goto('/setting')
     const root = page.locator('html')
-    await expect(root).toHaveAttribute('theme-mode', /^(light|dark)$/)
-    const original = await root.getAttribute('theme-mode')
-    const mode = original === 'dark' ? 'light' : 'dark'
-    await page.getByTestId('preview-theme').getByRole('button').click()
-    await page.getByRole('button', { name: mode === 'dark' ? 'Dark' : 'Light', exact: true }).click()
-    await expect(root).toHaveAttribute('theme-mode', mode)
-    await page.getByTestId('theme-text').getByRole('button').click()
-    await page.locator('.t-dialog:visible input').fill('Retained across locale change')
-    await page.getByRole('button', { name: 'Confirm', exact: true }).click()
-    await page.getByTestId('preview-language').getByRole('button').click()
-    await page.getByRole('button', { name: '简体中文', exact: true }).click()
-    await expect(page.getByTestId('theme-text')).toContainText('Retained across locale change')
+    await page.getByTestId('theme').getByRole('button').click()
+    await page.locator('.t-action-sheet:visible').getByRole('button', { name: 'Dark', exact: true }).click()
+    await page.getByTestId('language').getByRole('button').click()
+    await page.locator('.t-picker:visible').getByRole('button', { name: '简体中文', exact: true }).click()
+    await page.locator('.t-picker:visible').getByRole('button', { name: 'Confirm', exact: true }).click()
     await expect(root).toHaveAttribute('lang', 'zh-CN')
-    await page.getByTestId('preview-language').getByRole('button').click()
-    await page.getByRole('button', { name: 'English', exact: true }).click()
-    for (const label of ['Back', 'Direct controls', 'Slider']) {
-        await page.getByRole('button', { name: label, exact: true }).click()
-    }
-    await expect(root).toHaveAttribute('theme-mode', mode)
-    await page.getByRole('button', { name: 'Reset examples', exact: true }).click()
-    await expect(root).toHaveAttribute('theme-mode', mode)
-    for (let depth = 0; depth < 2; depth++) await page.getByRole('button', { name: 'Back', exact: true }).click()
-    await expect(page).toHaveURL(/setting\/debug$/)
-    if (original === null) await expect(root).not.toHaveAttribute('theme-mode')
-    else await expect(root).toHaveAttribute('theme-mode', original)
+    await showcase(page, 'control', 'text')
+    await expect(root).toHaveAttribute('theme-mode', 'dark')
+    await page.getByTestId('cdp-text').getByRole('button').click()
+    await page.locator('.t-dialog:visible input').fill('Saved in the current language')
+    await page.getByRole('button', { name: '确认', exact: true }).click()
+    await expect(page.getByTestId('cdp-text')).toContainText('Saved in the current language')
+    await page.getByRole('button', { name: '返回', exact: true }).click()
+    await page.getByTestId('text').getByRole('button').click()
+    await expect(root).toHaveAttribute('theme-mode', 'dark')
+    await page.locator('.cdp-navbar .t-navbar__right button').click()
+    await expect(root).toHaveAttribute('theme-mode', 'dark')
+    await expect(root).toHaveAttribute('lang', 'zh-CN')
+    await page.goto('/setting')
+    await expect(page.getByTestId('theme')).toContainText('深色')
+    await expect(page.getByTestId('language')).toContainText('简体中文')
 })
 
 test('captures desktop and mobile evidence for control details and shared views', async ({ page }, testInfo) => {
@@ -2107,9 +2104,9 @@ test('captures desktop and mobile evidence for control details and shared views'
         ['control', 'status', 375],
         ['control', 'swipe-navigation', 390],
         ['field', 'switch', 768],
-        ['shared', 'theme-locale', 390],
-        ['shared', 'skeleton-layout', 390],
-        ['shared', 'operation-feedback', 390],
+        ['navbar', '', 390],
+        ['list', 'remote', 390],
+        ['control', 'navigation', 390],
     ] as const) {
         await page.setViewportSize({ width, height: 844 })
         await open(page, section, scenario)
@@ -2764,7 +2761,7 @@ test('CDP-FORM-PASSWORD verifies opt-in reveal, lockout, and draft reset', async
 test('shows six native Switch groups and preserves independent values across pending, failure and reset', async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await showcase(page, 'control', 'switch')
-    const nativeTitles = page.locator('.t-cell-group__title')
+    const nativeTitles = page.locator('[data-cdp-block^=switch-] .t-cell-group__title')
     await expect(nativeTitles).toHaveText(['Basic switches', 'Switch with a description', 'Loading switches', 'Disabled', 'Read-only', 'Save failure and retry'])
     const expected = ['true', 'false', 'false', 'true', 'false', 'true', 'false', 'true', 'false', 'false'] as const
     const switches = await page.getByRole('switch').all()
@@ -2882,7 +2879,7 @@ test('localizes the new catalog and native group headings in Simplified Chinese'
     await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN')
     await expect(page.getByRole('button', { name: '表单入口', exact: true })).toBeVisible()
     await showcase(page, 'control', 'switch')
-    await expect(page.locator('.t-cell-group__title')).toHaveText(['基础开关', '带描述开关', '加载中', '禁用', '只读', '保存失败与重试'])
+    await expect(page.locator('[data-cdp-block^=switch-] .t-cell-group__title')).toHaveText(['基础开关', '带描述开关', '加载中', '禁用', '只读', '保存失败与重试'])
     await expect(page.getByRole('switch', { name: '消息提醒' }).first()).toBeEnabled()
     await showcase(page, 'control', 'password')
     await expect(page.getByText('密码草稿默认遮蔽。权限允许时，可切换查看明文。')).toBeVisible()
@@ -2901,7 +2898,7 @@ test('uses native SwipeCell gesture and keyboard actions on a single control pag
     const command = row.getByRole('button', { name: 'Run example action' })
     await expect(command).toBeFocused()
     await command.press('Enter')
-    await expect(page.getByRole('status')).toContainText('Done')
+    await expect(page.locator('.t-toast').getByRole('status')).toContainText('Done')
     await expect(page).toHaveURL(/section=control&control=swipe-navigation$/)
     const disabled = page.getByTestId('cdp-swipe-navigation-disabled-option')
     await disabled.getByRole('group', { name: 'Row actions' }).press('Shift+F10')
@@ -3215,18 +3212,15 @@ test('captures editor and disclosure Cards at narrow and wide viewports', async 
     await page.goto('/setting/privacy')
     await expect(page.getByTestId('read-receipts').locator('.t-cell__right-icon [role=switch]')).toBeVisible()
     await photo('430-settings-privacy')
-    await open(page, 'shared', 'theme-locale')
-    await page.getByTestId('preview-theme').getByRole('button').click()
-    await page.locator('.t-action-sheet:visible').getByText('Dark', { exact: true }).click()
+    await page.evaluate(() => localStorage.setItem('wematrix.theme', 'dark'))
+    await showcase(page, 'control', 'readonly')
     await expect(page.locator('html')).toHaveAttribute('theme-mode', 'dark')
-    await page.getByRole('button', { name: 'Back', exact: true }).click()
-    await page.getByRole('button', { name: 'Cell Layout', exact: true }).click()
     await page.evaluate(() => {
         for (const node of document.querySelectorAll<HTMLElement>('.t-cell__title-text, .t-cell__description, .t-cell__note')) {
             node.style.fontSize = Number.parseFloat(getComputedStyle(node).fontSize) * 2 + 'px'
             node.style.lineHeight = '1.3'
         }
     })
-    await expect(page.getByTestId('layout-long').locator('.t-cell')).not.toHaveCSS('background-color', 'rgb(255, 255, 255)')
+    await expect(page.getByTestId('cdp-readonly-long').locator('.t-cell')).not.toHaveCSS('background-color', 'rgb(255, 255, 255)')
     await photo('430-dark-200-percent-text')
 })

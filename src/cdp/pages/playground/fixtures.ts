@@ -7,13 +7,17 @@ import { createStateSession, type StateSession } from './state-session'
 import { t } from '@/i18n'
 import { ref, type Ref } from 'vue'
 import { isFormFieldKind, isWidgetKind, widgetRegistry } from '@/cdp'
-import { commandKinds, directoryCategories, mediaKinds, listModes, navbarModes, parentPlaygroundRoute, playgroundLocation, sharedPages, widgetTitle } from './catalog'
+import { commandKinds, directoryCategories, mediaKinds, listModes, parentPlaygroundRoute, playgroundLocation, sharedFoundations, scenarioId, widgetTitle } from './catalog'
+import { delay, loadingExamples, loadingKinds } from './loading-examples'
+export { delay } from './loading-examples'
+import { createNavbarDemo, navbarMode } from './navbar-demo'
 import { controlDestination, fieldShowcases, widgetShowcases } from './control-showcases'
-import type { ListBlock, LocalText, NavigationTarget, PageAction, PageConfig, RemoteBlock, Scalar, SkeletonLayout, WidgetBinding, WidgetConfig, WidgetKind } from '@/cdp'
+import type { ListBlock, LocalText, NavigationTarget, PageAction, PageConfig, RemoteBlock, SkeletonLayout, WidgetConfig, WidgetKind } from '@/cdp'
 
 const success = { ok: true } as const
 
 interface FoundationEnvironment {
+    navbar?: PageConfig
     lifetime: AbortSignal
     session?: StateSession
     disabledCommand?: boolean
@@ -27,22 +31,7 @@ function navigation(id: string, label: LocalText, section?: string, scenario?: s
 const group = (id: string, title: LocalText, widgets: readonly WidgetConfig[]): ListBlock => ({ id, kind: 'group', title, widgets })
 const info = (id: string, label: LocalText, read: () => string): WidgetConfig<'readonly'> => ({ id, kind: 'readonly', label, binding: { read } })
 
-export async function delay(ms: number, signal?: AbortSignal) {
-    await new Promise<void>((resolve, reject) => {
-        signal?.throwIfAborted()
-        const timer = window.setTimeout(() => {
-            signal?.removeEventListener('abort', abort)
-            resolve()
-        }, ms)
-        function abort() {
-            window.clearTimeout(timer)
-            reject(signal?.reason)
-        }
-        signal?.addEventListener('abort', abort, { once: true })
-    })
-}
-
-type RemoteScenario = 'ready' | 'empty' | 'initial-error' | 'pagination-error' | 'retry' | 'skeleton' | 'refresh'
+type RemoteScenario = 'ready' | 'empty' | 'initial-error' | 'pagination-error' | 'retry' | 'remote' | 'refresh'
 function remote<K extends WidgetKind>(id: string, kind: K, scenario: RemoteScenario, pagination: 'none' | 'scroll' | 'manual', refreshVersion: () => number, translate: (text: string) => string, rowCount = 2, icon = false): RemoteBlock<K> {
     let failures = scenario === 'retry' ? 2 : 1
     let firstPages = 0
@@ -53,14 +42,14 @@ function remote<K extends WidgetKind>(id: string, kind: K, scenario: RemoteScena
         kind: 'remote' as const,
         rowKind: kind,
         ...(pagination === 'none' ? { pagination: 'none' as const } : { pagination: 'cursor' as const, paginationTrigger: pagination }),
-        group: { title: () => (id.startsWith('skeleton-') ? translate('Skeleton') : /^[A-Z][1-6]$/u.test(id) ? id : translate(id)) },
+        group: { title: () => translate(id) },
         refreshVersion,
         skeleton: { count: rowCount, layout },
         source: {
             async load({ cursor, signal }: { cursor: string | null; signal: AbortSignal }) {
                 if (!cursor) firstPages++
                 const updated = scenario === 'refresh' && firstPages > 1
-                await delay(scenario === 'skeleton' ? 5000 : updated && !cursor ? 900 : 400, signal)
+                await delay(scenario === 'remote' ? 2400 : updated && !cursor ? 900 : 400, signal)
                 if (failures && (((scenario === 'initial-error' || scenario === 'retry') && !cursor) || (scenario === 'pagination-error' && cursor))) {
                     failures--
                     throw new Error(translate('Example request failed'))
@@ -71,7 +60,7 @@ function remote<K extends WidgetKind>(id: string, kind: K, scenario: RemoteScena
                         : Array.from({ length: rowCount }, (_, index) => {
                               const letter = String.fromCharCode(97 + index)
                               const fixture = widgetFixture(kind, `${id}-${cursor ?? 'first'}-${letter}`, { translate })
-                              const label = () => `${/^[A-Z][1-6]$/u.test(id) ? id : translate(id.startsWith('skeleton-') ? 'Loaded row' : id)} ${translate(cursor ?? (updated ? 'refreshed' : 'first'))} ${letter}`
+                              const label = () => `${translate(id)} ${translate(cursor ?? (updated ? 'refreshed' : 'first'))} ${letter}`
                               return { ...fixture, labelKey: undefined, label, icon: layout.icon ? ('user' as const) : undefined, description: layout.description ? () => translate('Example description') : undefined }
                           })
                 return { items, nextCursor: pagination !== 'none' && !cursor ? 'second' : null }
@@ -89,7 +78,7 @@ function cases(section: string, labels: readonly string[], translate: (text: str
     })
 }
 
-export function playgroundPage(section: string, scenario: string, reset: () => void, refresh: Ref<number>, language: Ref<'en' | 'zh'>, theme: WidgetBinding<Scalar>, translate: (text: string) => string = (text) => text, environment: FoundationEnvironment = { lifetime: new AbortController().signal }): PageConfig {
+export function playgroundPage(section = '', scenario = '', reset: () => void = () => {}, refresh: Ref<number> = ref(0), translate: (text: string) => string = (text) => text, environment: FoundationEnvironment = { lifetime: new AbortController().signal }): PageConfig {
     const message = (text: string) => () => translate(text)
     const result = success
     const session = environment.session ?? createStateSession(environment.lifetime, translate)
@@ -103,13 +92,6 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
         'fixture-action': { execute: () => result },
         'fixture-danger': { execute: () => result },
         'fixture-submit': { kind: 'form', execute: () => result },
-        'navbar-example': {
-            async execute({ signal }) {
-                if (scenario === 'pending' || scenario === 'pending-failure') await delay(900, signal)
-                if (scenario === 'pending-failure') return { ok: false, error: translate('Example action failed') }
-                return result
-            },
-        },
     }
     const context = { message, translate, actions, lifetime: environment.lifetime, origin: environment.origin ?? 'http://localhost', navigate: environment.navigate }
     const parent = parentPlaygroundRoute(section, scenario)
@@ -123,27 +105,11 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
         actions,
     }
     const blocks: ListBlock[] = []
-    const themePreview: WidgetConfig<'action-sheet'> = {
-        kind: 'action-sheet',
-        id: 'preview-theme',
-        label: message('Preview theme'),
-        binding: theme,
-        options: [
-            { id: 'light', label: message('Light'), value: 'light' },
-            { id: 'dark', label: message('Dark'), value: 'dark' },
-        ],
-    }
     switch (section) {
         case 'navbar':
-            config.navbar.title = message(scenario === 'overflow-title' ? 'Configuration-driven pages with a long English title and 中文长标题示例' : 'Navbar')
-            config.navbar.titleMaxLength = scenario === 'overflow-title' ? 24 : undefined
-            if (scenario === 'default') config.navbar.right = undefined
-            else if (scenario === 'icon-action') config.navbar.right = { kind: 'icon', icon: 'edit', ariaLabel: message('Example icon action'), actionId: 'navbar-example' }
-            else if (scenario) config.navbar.right = { kind: 'text', label: message('Run'), actionId: 'navbar-example', disabled: scenario === 'disabled' }
-            blocks.push(group('navbar-cases', message('Navbar examples'), cases('navbar', navbarModes, translate)))
-            break
+            return environment.navbar ?? createNavbarDemo(navbarMode(scenario), translate).config
         case 'list': {
-            const sourceScenario = (['empty', 'initial-error', 'pagination-error', 'skeleton', 'refresh', 'retry'].includes(scenario) ? scenario : scenario === 'loading' ? 'skeleton' : 'ready') as RemoteScenario
+            const sourceScenario = (['empty', 'initial-error', 'pagination-error', 'remote', 'refresh', 'retry'].includes(scenario) ? scenario : 'ready') as RemoteScenario
             const rows = (id: string, caption: string, note: string, count: number) => Array.from({ length: count }, (_, index) => info(`${id}-${index + 1}`, () => `${translate(caption)} ${index + 1}`, message(note)))
             if (!scenario) blocks.push(group('list-cases', message('List examples'), cases('list', listModes, translate)))
             if (scenario === 'search') {
@@ -185,25 +151,32 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
                     blocks.push(group(`grouped-${index}`, () => `${translate('Grouped rows')} ${index}`, rows(`group-${index}-row`, 'Grouped row', 'Available', scenario === 'grouped' ? 8 : 4)))
                 }
             }
-            if (sourceScenario === 'skeleton') {
-                blocks.push(
-                    remote('Text rows', 'readonly', 'skeleton', 'none', () => refresh.value, translate, 2),
-                    remote('Rows with icons', 'readonly', 'skeleton', 'none', () => refresh.value, translate, 2, true),
-                    remote('Rows with avatars', 'avatar', 'skeleton', 'none', () => refresh.value, translate, 2),
-                    remote('Rows with icons and avatars', 'avatar', 'skeleton', 'none', () => refresh.value, translate, 2, true),
-                )
-                break
-            }
             if (scenario && scenario !== 'static' && scenario !== 'grouped') {
                 const mixed = scenario === 'mixed' || scenario === 'multiple-data-sources'
                 const paginated = mixed || ['paginated', 'pagination-error', 'refresh'].includes(scenario)
                 const pagination = paginated ? 'scroll' : scenario === 'manual-pagination' ? 'manual' : 'none'
-                blocks.push(remote('Remote A', 'readonly', sourceScenario, pagination, () => refresh.value, translate, 20))
+                blocks.push(remote('Remote A', 'readonly', scenario === 'mixed' ? 'remote' : sourceScenario, pagination, () => refresh.value, translate, 20))
                 if (mixed) blocks.push(remote('Remote B', 'avatar', 'ready', 'scroll', () => refresh.value, translate, 20))
                 if (scenario === 'refresh') {
                     config.pullToRefresh = true
                     blocks.push(remote('Remote B', 'avatar', 'refresh', 'none', () => refresh.value, translate, 12))
                 }
+            }
+            if (scenario === 'remote') {
+                const samples = loadingExamples(translate)
+                blocks.push(
+                    samples.block('readonly', 'Rows with icons', message('Rows with icons'), { icon: true }),
+                    samples.block('avatar', 'Rows with avatars', message('Rows with avatars')),
+                    samples.block('avatar', 'Rows with icons and avatars', message('Rows with icons and avatars'), { icon: true }),
+                    samples.block('avatar', 'Rows with trailing avatars', message('Rows with trailing avatars'), { avatarPosition: 'right' }),
+                )
+                actions['reload-list'] = {
+                    execute() {
+                        reset()
+                        return success
+                    },
+                }
+                config.navbar.right = { kind: 'icon', icon: 'rollback', ariaLabel: message('Reload sample data'), actionId: 'reload-list' }
             }
             break
         }
@@ -261,6 +234,20 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
                     group('multiple-file-selection', message('Multiple files or images'), samples.filter(multiple)),
                 )
             } else blocks.push(...showcase.blocks(context))
+            if (section === 'control' && isWidgetKind(scenario)) {
+                const kinds = loadingKinds(scenario)
+                if (kinds.length) {
+                    const samples = loadingExamples(translate)
+                    for (const kind of kinds) {
+                        const title = () => kinds.length === 1 ? translate('Remote example') : translate(widgetTitle(kind)) + ' · ' + translate('Remote example')
+                        blocks.push(samples.block(kind, 'loading-' + kind, title))
+                    }
+                    actions['reload-sample-data'] = samples.replay
+                    blocks.push(group('reload-sample', message('Sample data'), [
+                        { kind: 'action', id: 'reload-sample-data', label: message('Reload sample data'), actionId: 'reload-sample-data' },
+                    ]))
+                }
+            }
             break
         }
         case 'control-form':
@@ -283,129 +270,6 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
             blocks.push(...destination.blocks)
             break
         }
-        case 'shared': {
-            const shared = sharedPages.find(({ id }) => id === scenario)
-            config.navbar.title = message(shared?.title ?? 'Shared Foundations')
-            if (!shared) break
-            const fixture = <K extends WidgetKind>(kind: K, id: string) => {
-                const widget = widgetFixture(kind, id, { translate })
-                return { ...widget, label: widget.label ?? message(kind), labelKey: undefined }
-            }
-            switch (shared.id) {
-                case 'cell-layout':
-                    blocks.push(group('cell-layout', message('Cell Layout'), [fixture('readonly', 'layout-base'), { ...fixture('readonly', 'layout-icon'), label: message('Cell with icon'), icon: 'edit' }, { ...fixture('readonly', 'layout-description'), label: message('Cell with description'), description: message('Description for this row') }, { ...fixture('readonly', 'layout-long'), label: message('A long Widget title for testing wrapping 适用于测试换行的长中文控件标题') }, navigation('editor-description-link', message('Text with description'), 'control', 'text')]))
-                    blocks.push(group('swipe-layout', message('SwipeCell'), [navigation('cell-alignment', message('Swipe navigation'), 'control-result', 'swipe-navigation'), { ...fixture('swipe-navigation', 'layout-swipe'), target: playgroundLocation('control-result', 'swipe-navigation'), equivalent: playgroundLocation('control-actions', 'swipe-navigation') }]))
-                    break
-                case 'accessibility':
-                    blocks.push(group('keyboard', message('Focus & Keyboard'), [navigation('keyboard-swipe', message('Actions without swiping'), 'control-actions', 'swipe-navigation'), { ...fixture('copy-text', 'keyboard-copy'), description: message('Focus the copy action and press Enter.') }, { ...fixture('text', 'keyboard-dialog'), description: message('Cancel the Dialog to return focus to this row.') }]))
-                    break
-                case 'theme-locale':
-                    blocks.push(
-                        group('presentation', message('Theme & Locale'), [
-                            themePreview,
-                            {
-                                id: 'preview-language',
-                                kind: 'action-sheet',
-                                label: message('Language'),
-                                binding: {
-                                    read: () => language.value,
-                                    write(value, signal) {
-                                        if (signal.aborted || (value !== 'en' && value !== 'zh')) return { ok: false, error: translate('Canceled') }
-                                        language.value = value
-                                        return result
-                                    },
-                                },
-                                options: [
-                                    { id: 'en', value: 'en', label: 'English' },
-                                    { id: 'zh', value: 'zh', label: '简体中文' },
-                                ],
-                            },
-                        ]),
-                    )
-                    blocks.push(group('theme-examples', message('Examples'), [fixture('readonly', 'theme-note'), fixture('switch', 'theme-switch'), fixture('text', 'theme-text')]))
-                    break
-                case 'skeleton-layout':
-                    config.navbar.right = { kind: 'text', label: message('Refresh'), actionId: 'refresh' }
-                    blocks.push(group('content-during-loading', message('Cell Layout'), [info('static-skeleton-note', message('Static row'), message('Available while loading'))]))
-                    blocks.push(
-                        remote('S1', 'readonly', 'skeleton', 'none', () => refresh.value, translate),
-                        remote('S2', 'textarea', 'skeleton', 'none', () => refresh.value, translate),
-                        remote('S3', 'avatar', 'skeleton', 'none', () => refresh.value, translate),
-                        remote('S4', 'switch', 'skeleton', 'none', () => refresh.value, translate),
-                        remote('S5', 'readonly-multiline', 'skeleton', 'none', () => refresh.value, translate),
-                        remote('S6', 'navigation', 'skeleton', 'none', () => refresh.value, translate),
-                    )
-                    break
-                case 'editing-binding': {
-                    const writes = ref(0)
-                    const switchValue = ref(true)
-                    const fail = ref(true)
-                    const text = widgetFixture('text', 'runtime-text', {
-                        translate,
-                        async write() {
-                            if (fail.value) {
-                                fail.value = false
-                                return { ok: false, error: translate('Example write failed') }
-                            }
-                            writes.value++
-                            return result
-                        },
-                    })
-                    blocks.push(
-                        group('binding', message('Editing & Binding'), [
-                            {
-                                ...fixture('switch', 'runtime-switch'),
-                                binding: {
-                                    read: () => switchValue.value,
-                                    write(value: boolean, signal: AbortSignal) {
-                                        signal.throwIfAborted()
-                                        switchValue.value = value
-                                        writes.value++
-                                        return result
-                                    },
-                                },
-                            },
-                            text,
-                            { ...fixture('text', 'runtime-readonly'), label: message('Read-only text'), binding: { ...widgetFixture('text', 'readonly-binding', { translate }).binding, readonly: true } },
-                            { ...fixture('text', 'runtime-disabled'), label: message('Disabled input'), disabled: true, disabledReason: message('Example disabled setting') },
-                            info('binding-write-count', message('Completed writes'), () => String(writes.value)),
-                        ]),
-                    )
-                    break
-                }
-                case 'operation-feedback': {
-                    let refreshFailed = false
-                    let updateFailed = false
-                    actions['feedback-operation'] = {
-                        async execute({ signal }) {
-                            await delay(900, signal)
-                            if (refreshFailed) return result
-                            refreshFailed = true
-                            return { ok: false, error: translate('Example action failed') }
-                        },
-                    }
-                    blocks.push(group('feedback', message('Operation Feedback'), [
-                        { ...fixture('action', 'feedback-action'), label: message('Refresh devices'), actionId: 'feedback-operation' },
-                    ]))
-                    blocks.push(group('async-update', message('Async update'), [
-                        {
-                            ...fixture('text', 'feedback-text'),
-                            binding: widgetFixture('text', 'feedback-text', {
-                                translate,
-                                async write(signal) {
-                                    await delay(900, signal)
-                                    if (updateFailed) return result
-                                    updateFailed = true
-                                    return { ok: false, error: translate('Example write failed') }
-                                },
-                            }).binding,
-                        },
-                    ]))
-                    break
-                }
-            }
-            break
-        }
         default:
             for (const { id, title, kinds } of directoryCategories) {
                 blocks.push(
@@ -421,7 +285,7 @@ export function playgroundPage(section: string, scenario: string, reset: () => v
                 )
             }
             blocks.push(
-                group('shared', message('Shared Foundations'), [navigation('navbar', message('Navbar'), 'navbar'), navigation('list', message('List'), 'list'), ...sharedPages.map(({ id, title }) => navigation(id, message(title), 'shared', id))]),
+                group('shared', message('Shared Foundations'), sharedFoundations.map((label) => navigation(scenarioId(label), message(label), scenarioId(label)))),
             )
     }
     return { ...config, blocks }

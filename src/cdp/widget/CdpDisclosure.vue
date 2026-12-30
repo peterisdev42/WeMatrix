@@ -41,6 +41,21 @@ function key(event: KeyboardEvent) {
 </script>
 
 <style scoped>
+/* An expanded header separates the header from its body. The panel edge
+ * only separates rows when the outer Card has a following business row. */
+.cdp-collapse :deep(.t-collapse-panel__header--bottom::after) {
+    background-color: transparent;
+}
+.cdp-collapse :deep(.t-collapse-panel__header--bottom:not(.t-collapse-panel__header--expanded)::after),
+.cdp-collapse :deep(.t-collapse-panel--expanded.t-collapse-panel--bottom::after) {
+    display: var(--cdp-disclosure-end-divider, none);
+}
+.cdp-collapse :deep(.t-collapse-panel--expanded.t-collapse-panel--bottom::after) {
+    inset-inline-start: var(--td-border-left-space, var(--td-cell-horizontal-padding, 16px));
+    inset-inline-end: var(--td-cell-border-right-space, 0);
+    background-color: var(--td-cell-border-color, var(--td-component-stroke));
+}
+
 .cdp-collapse :deep(.cdp-collapse__description) {
     display: block;
     margin-top: 4px;

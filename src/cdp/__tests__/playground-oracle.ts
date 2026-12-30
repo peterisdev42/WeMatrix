@@ -57,4 +57,4 @@ export const specPlaygroundFieldGroups = [
     ['upload', 'readonly'],
 ] as const satisfies readonly (readonly FormFieldKind[])[]
 
-export const specPlaygroundSharedPages = ['cell-layout', 'theme-locale', 'skeleton-layout', 'editing-binding', 'operation-feedback'] as const
+export const specPlaygroundSharedPages = ['navbar', 'list'] as const

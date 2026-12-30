@@ -1,4 +1,4 @@
-import type { ListBlock, LocalText, NavigationTarget, PageAction, PageConfig, Scalar, WidgetBinding, WidgetConfig } from '@/cdp'
+import type { ListBlock, LocalText, NavigationTarget, PageAction, PageConfig, WidgetConfig } from '@/cdp'
 import type { Ref } from 'vue'
 import { demoCatalog, findFamily, widgetTitle } from '../../pages/playground/catalog'
 import { createStateSession, type StateSession } from '../../pages/playground/state-session'
@@ -26,8 +26,6 @@ export function playgroundPage(
     scenario: string,
     reset: () => void,
     refresh: Ref<number>,
-    language: Ref<'en' | 'zh'>,
-    theme: WidgetBinding<Scalar>,
     translate: (text: string) => string = (text) => text,
     environment: Pick<DemoContext, 'shareCapability' | 'lifetime' | 'externalLink'> & { session?: StateSession } = {
         shareCapability: { read: () => true },
@@ -35,12 +33,8 @@ export function playgroundPage(
         externalLink: { href: () => 'http://localhost/setting/debug/widgets', read: () => '' },
     },
 ): PageConfig {
-    if (['list', 'navbar', 'shared', 'widgets', 'control', 'field', 'fields'].includes(section)) {
-        const page = foundationPage(section, scenario, reset, refresh, language, theme, translate, environment)
-        if (section === 'shared' && scenario === 'cell-layout') {
-            return { ...page, blocks: [group('cell-layout', () => translate('Cell Layout'), [...page.blocks.flatMap((block) => (block.kind === 'group' ? block.widgets.filter(({ id }) => id !== 'editor-description-link') : [])), navigation('editor-description-link', () => translate('Text with description'), 'family', 'input')])] }
-        }
-        return page
+    if (['list', 'navbar', 'control', 'field', 'fields'].includes(section)) {
+        return foundationPage(section, scenario, reset, refresh, translate, environment)
     }
     const message = (text: string) => () => translate(text)
     const result = success
@@ -55,13 +49,6 @@ export function playgroundPage(
         },
         'fixture-action': { execute: () => result },
         'fixture-danger': { execute: () => result },
-        'navbar-example': {
-            async execute({ signal }) {
-                if (scenario === 'pending' || scenario === 'pending-failure') await delay(900, signal)
-                if (scenario === 'pending-failure') return { ok: false, error: translate('Example action failed') }
-                return result
-            },
-        },
         'fixture-submit': {
             kind: 'form',
             execute: async (_draft, { signal }) => {
@@ -165,7 +152,7 @@ export function playgroundPage(
             blocks.push(group('navigation-result', message('Navigation'), [info('navigation-complete', message('Result'), message('Navigation completed'))]))
             break
         default:
-            blocks.push(group('categories', message('Examples'), [navigation('navbar', message('Navbar'), 'navbar'), navigation('list', message('List'), 'list'), navigation('widgets', message('Widgets'), 'widgets'), navigation('form-fields', message('Form Fields'), 'form', 'field-catalog'), navigation('shared', message('Shared Foundations'), 'shared')]))
+            blocks.push(group('categories', message('Examples'), [navigation('navbar', message('Navbar'), 'navbar'), navigation('list', message('List'), 'list'), navigation('widgets', message('Widgets'), 'widgets'), navigation('form-fields', message('Form Fields'), 'form', 'field-catalog')]))
     }
     return { ...config, blocks }
 }

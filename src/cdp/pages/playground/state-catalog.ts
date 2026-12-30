@@ -99,7 +99,7 @@ export const stateRequirements = {
     checked: 'a binary checkbox selection',
     collapsed: 'expandable content with a closed panel',
     concealed: 'a value rendered as a mask',
-    dark: 'a dedicated shared theme comparison',
+    dark: 'the current control under the application dark theme',
     destructive: 'a command with destructive confirmation',
     dirty: 'a mutable form draft with changes',
     disabled: 'an operable control that can reject input when disabled',
@@ -126,7 +126,7 @@ export const stateRequirements = {
     keyboard: 'the equivalent keyboard route for SwipeCell actions',
     'keyboard-focus': 'a shared focus or overlay navigation contract',
     'label-placement': 'an inline Tag next to the label',
-    light: 'a dedicated shared theme comparison',
+    light: 'the current control under the application light theme',
     long: 'expandable or wrapping content which materially changes with length',
     'long-localization': 'a shared layout stress test for long localized captions',
     'max-length': 'an editable string capped by a character limit',
@@ -161,7 +161,7 @@ export const stateRequirements = {
     revealed: 'a masked value shown after explicit user activation',
     rollback: 'a visible committed value preserved or restored after rejection',
     single: 'a separately observable single-item display variant',
-    skeleton: 'a shared remote-data placeholder before rows exist',
+    skeleton: 'the corresponding Card placeholder before its remote rows arrive',
     stale: 'an obsolete asynchronous result which must not overwrite current data',
     step: 'discrete numerical movement by a configured increment',
     'submission-lock': 'an unresolved form submit that locks a field in the draft',
@@ -177,7 +177,7 @@ export const stateRequirements = {
     warning: 'a status indicator with a warning tone',
 } as const satisfies Record<DemoState, string>
 
-const foundationStates: ReadonlySet<DemoState> = new Set(['dark', 'light', 'narrow-viewport', 'long-localization', 'keyboard-focus', 'skeleton'])
+const foundationStates: ReadonlySet<DemoState> = new Set(['dark', 'light', 'narrow-viewport', 'long-localization', 'keyboard-focus'])
 const operationStates: ReadonlySet<DemoState> = new Set(['aborted', 'duplicate-action', 'error', 'idle', 'pending', 'retry', 'rollback', 'stale', 'success'])
 
 export function stateDecisions(profile: ControlStates, subject: string, scope: 'widget' | 'field') {
@@ -186,7 +186,7 @@ export function stateDecisions(profile: ControlStates, subject: string, scope: '
     return demoStates.map((state) => {
         const requirement = stateRequirements[state]
         if (applicable.has(state)) return { state, applicable: true, expected: requirement } as const
-        const reason = foundationStates.has(state) ? `${subject} is exercised through its control behavior. The shared foundation owns ${requirement}.` : scope === 'field' && operationStates.has(state) ? `${subject} changes the local draft. The enclosing Form submits and owns ${requirement}.` : operationStates.has(state) && !profile.async ? `${subject} uses a local value or synchronous interaction in this example and has no asynchronous path for ${requirement}.` : `${subject} does not expose ${requirement} in its production composition.`
+        const reason = state === 'skeleton' ? `${subject} is classified in the first-read Skeleton placement table.` : foundationStates.has(state) ? `${subject} is exercised in its actual control or app settings context for ${requirement}.` : scope === 'field' && operationStates.has(state) ? `${subject} changes the local draft. The enclosing Form submits and owns ${requirement}.` : operationStates.has(state) && !profile.async ? `${subject} uses a local value or synchronous interaction in this example and has no asynchronous path for ${requirement}.` : `${subject} does not expose ${requirement} in its production composition.`
         return { state, applicable: false, reason } as const
     })
 }
